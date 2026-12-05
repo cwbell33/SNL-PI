@@ -47,7 +47,7 @@ In short (draft, to be checked against the papers):
 
 ## Evidence that would answer it
 
-A first rough estimate, drafted by the agent, is in [estimate.md](estimate.md). For a typical Medium-area project, a 1% fee increase cuts housing built by roughly 0.01% to 0.03%. A permanent 60-80% cut would add roughly 0.6% to 2.3% more housing over about a decade. The temporary cut and 2024 market conditions likely make the near-term effect smaller. Not yet a finding.
+A first rough estimate, drafted by the agent, is in [estimate.md](estimate.md). For a typical Medium-area project, a 1% fee increase cuts housing built by roughly 0.01% to 0.03%. A permanent 60-80% cut would add roughly 0.6% to 2.3% more housing over about a decade. That could lower average rents by about 0.5% to 3.6%, worth roughly $31 million to $200 million a year to Seattle renters, compared with $13 million to $18 million a year of MHA revenue given up. The temporary cut and 2024 market conditions likely make the near-term effect much smaller. Not yet a finding.
 
 Draft list of evidence, for the owner to review:
 
@@ -72,4 +72,6 @@ The owner, cwbell33, testified in support of the Housing Accelerator at the 2026
 | Size and terms of the fee reduction | TODO bill text on Legistar | TODO section | TODO | TODO |
 | No overall decline in Seattle housing production after MHA, but construction shifted away from MHA blocks, especially low-rise multifamily | Krimmel, J. and Wang, B. (2023). Upzoning With Strings Attached. Cityscape 25(2). Full text: https://furmancenter.org/files/publications/Upzoning_with_Strings_Attached_508.pdf | Furman Center copy pp. 5, 13, 14, 18 | TODO | TODO |
 | 98 percent of developers chose the MHA payment option in its first full year | Same paper | Furman Center copy p. 10 | TODO | TODO |
+| Seattle has 223,713 renter households and 220,273 units paying rent, with median gross rent of $2,120 a month | U.S. Census Bureau, American Community Survey 2025 1-year, table DP04, Seattle city, WA. https://data.census.gov/table/ACSDP1Y2025.DP04?g=160XX00US5363000 | DP04_0047E, DP04_0126E, DP04_0134E | TODO | TODO |
+| Seattle has 408,579 homes, 80,332 built 2010-2019 and 28,988 built 2020 or later | Same table | DP04_0001E, DP04_0018E, DP04_0017E | TODO | TODO |
 | Without MHA, development was still typically infeasible in 2024, but fees would likely block some projects as markets improve; Seattle production in line with 13 peer cities | BERK Consulting and Heartland (2025). Seattle MHA Five Year Evaluation. https://seattle.gov/documents/Departments/OPCD/SeattlePlan/MHA5YearEvaluationBERK2025.pdf | pp. 1-2 | TODO | TODO |

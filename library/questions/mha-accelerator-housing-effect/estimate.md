@@ -46,16 +46,44 @@ These are long-run responses, over roughly a decade, **if the cut were permanent
 
 Mense (2025): a 1% increase in a year's new supply lowers average rents by about 0.19% in the short run.
 
-- **Illustrative result:** if the Medium-area figures above (+0.6% to +2.3%) are read as the change in yearly new supply, rents would be **about 0.1% to 0.4% lower**.
-- **That's probably an understatement.** Step 2 gives a change in the housing *stock*, while Mense measures the yearly *flow* of new homes. A given change in the stock is a larger percentage of the flow.
-- **To fix the units:** TODO add Seattle's annual new housing as a share of its stock (Census, City permit data).
-- **Range across studies:** Anenberg and Kung (2020) imply smaller effects; Auckland implies larger ones for large, sustained supply increases.
+**Converting units.** Step 2 gives a change in the housing *stock* over about a decade. Mense measures the yearly *flow* of new homes, so the stock change must be turned into a flow change first.
+
+- **How fast Seattle builds** (Census ACS 2025 1-year, table DP04, Seattle city; see Sources):
+  - 80,332 homes built 2010-2019 is about 8,000 a year, or 2.0% of today's 408,579 homes.
+  - 28,988 homes built 2020 or later is about 4,800 to 5,300 a year, or 1.2-1.3%.
+  - So **1.2% to 2.0% of the stock a year**. Year built is self-reported and counts only buildings still standing, so treat this as approximate.
+- **The conversion:** over a decade Seattle adds about 12% to 20% of its stock, so a change in the stock is 5 to 8 times larger as a share of new construction.
+
+> % change in yearly new supply ≈ % change in stock ÷ (10 × yearly build rate)
+
+**Result, for a typical Medium-area project applied citywide:**
+- A stock change of +0.6% to +2.3% means **2.9% to 18.8% more new homes a year** over the decade.
+- With Mense's estimate, **average rents would be about 0.5% to 3.6% lower** than otherwise.
+- Applying the High-area M2 fee share citywide would overstate the effect, because that tier covers only some areas.
+
+**How much to trust this range:**
+- Mense is a short-run estimate from Germany, applied here year by year.
+- It assumes the extra homes arrive evenly over the decade.
+- Over the longer run, people moving in would dampen the effect.
+- Anenberg and Kung (2020) imply smaller effects; Auckland implies larger ones for large, sustained supply increases.
 
 ## Step 4. Total rent paid
 
-Total rent effect ≈ rent change × number of renter households × average rent × 12.
+**Total rent paid in Seattle** ≈ occupied units paying rent × median gross rent × 12 = 220,273 × $2,120 × 12 ≈ **$5.6 billion a year** (Census ACS 2025 1-year, DP04).
 
-TODO: Seattle renter households and median rent, from the Census American Community Survey (latest 1-year or 5-year table). Not filled in, so no total is given yet.
+- **Inputs:** 220,273 ± 7,744 units paying rent, out of 223,713 ± 7,789 renter households; median gross rent $2,120 ± $47 a month.
+- **This total is probably an understatement.** It uses the median because the table of total rent (B25065) couldn't be retrieved, and rents skew high, so the average is above the median. TODO: replace with table B25065 when available.
+
+**Rent savings, if the Step 3 range holds:** 0.5% to 3.6% of $5.6 billion is about **$31 million to $200 million a year** for Seattle renters as a whole.
+
+## Step 4b. Comparison (read with the caveats)
+
+These figures do not settle the question:
+
+- **Rent savings versus revenue:** under a *permanent* cut, the rent savings ($31-200 million a year) are larger than the MHA revenue given up ($13-18 million a year, Step 5).
+- **But caveats 1 and 2 may shrink the savings to near zero** for a *temporary* cut in today's market.
+- **Different people benefit.** Rent savings are spread across all renters, while MHA revenue funds income-restricted homes for lower-income households.
+- **The decision depends on both:** how likely the market is to recover during the window, and how the Council weighs broad savings against targeted help.
 
 ## Step 5. Compare with the affordable-housing money given up
 
@@ -80,7 +108,7 @@ TODO: Seattle renter households and median rent, from the Census American Commun
 ## What would make this a finding
 
 - **Confirm the bill:** cut sizes, eligibility and dates.
-- **Fill the TODO data:** Seattle's construction-to-stock ratio, renter households and median rent.
+- **Firm up the Census inputs:** Seattle's build rate from permit or completion data rather than year built, and total rent from table B25065.
 - **Choose and justify** one elasticity, or present both.
 - **Have a member check every input** against the source.
 - **Send it to a skeptic reviewer.** The strongest counterarguments are caveats 2 and 3.
