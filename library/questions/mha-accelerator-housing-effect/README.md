@@ -37,6 +37,8 @@ Out of scope for now: permanent changes to MHA rates, and the companion resoluti
 
 The Housing, Arts, and Civil Rights Committee held a public hearing on the bill on 2026-12-03. The committee minutes record only "A Public Hearing was held" and no vote. The official video is on the Seattle Channel (see Sources). The owner attended and testified. Opponents who spoke were largely from nonprofit organizations that develop and run affordable housing, and argued that the cut would hurt the people MHA funding serves. Supporters included many construction workers, who said fewer projects means less work, and that their jobs depend on more projects moving ahead. TODO cite the Seattle Channel video of the hearing with timestamps for each of these points.
 
+Seattle's homebuilding has slowed sharply. Building permits averaged about 5,200 units a year in 2023-2025, 46% below the 2015-2022 average of about 9,600 (Census Building Permits Survey). The City's 2025 evaluation finds peer cities slowed too.
+
 The core disagreement is empirical: whether MHA fees produce affordable housing at little cost to overall construction, or whether they suppress enough construction to raise rents for everyone. That is what this question measures.
 
 ## Existing work
@@ -89,4 +91,5 @@ The owner, cwbell33, testified in support of the Housing Accelerator at the 2026
 | 98 percent of developers chose the MHA payment option in its first full year | Same paper | Furman Center copy p. 10 | TODO | TODO |
 | Seattle has 223,713 renter households and 220,273 units paying rent, with median gross rent of $2,120 a month | U.S. Census Bureau, American Community Survey 2025 1-year, table DP04, Seattle city, WA. https://data.census.gov/table/ACSDP1Y2025.DP04?g=160XX00US5363000 | DP04_0047E, DP04_0126E, DP04_0134E | TODO | TODO |
 | Seattle has 408,579 homes, 80,332 built 2010-2019 and 28,988 built 2020 or later | Same table | DP04_0001E, DP04_0018E, DP04_0017E | TODO | TODO |
+| Seattle permitted about 8,100 housing units a year in 2012-2025, about 9,600 a year in 2015-2022 and about 5,200 a year in 2023-2025 | U.S. Census Bureau, Building Permits Survey, annual place files for the West Region (we2012a.txt to we2025a.txt): https://www2.census.gov/econ/bps/Place/West%20Region/ | Row "Seattle", state 53; sum of 1-unit, 2-unit, 3-4 unit and 5+ unit "Units" columns (estimates with imputation) | TODO | TODO |
 | Without MHA, development was still typically infeasible in 2024, but fees would likely block some projects as markets improve; Seattle production in line with 13 peer cities | BERK Consulting and Heartland (2025). Seattle MHA Five Year Evaluation. https://seattle.gov/documents/Departments/OPCD/SeattlePlan/MHA5YearEvaluationBERK2025.pdf | pp. 1-2 | TODO | TODO |

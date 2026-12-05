@@ -58,10 +58,10 @@ Mense (2025): a 1% increase in a year's new supply lowers average rents by about
 
 **Converting units.** Step 2 gives a change in the housing *stock* over about a decade. Mense measures the yearly *flow* of new homes, so the stock change must be turned into a flow change first.
 
-- **How fast Seattle builds** (Census ACS 2025 1-year, table DP04, Seattle city; see Sources):
-  - 80,332 homes built 2010-2019 is about 8,000 a year, or 2.0% of today's 408,579 homes.
-  - 28,988 homes built 2020 or later is about 4,800 to 5,300 a year, or 1.2-1.3%.
-  - So **1.2% to 2.0% of the stock a year**. Year built is self-reported and counts only buildings still standing, so treat this as approximate.
+- **How fast Seattle builds** (two independent Census sources agree):
+  - *Building permits* (Census Building Permits Survey, annual place file for Seattle; see Sources; yearly counts in [seattle_permits_bps.csv](seattle_permits_bps.csv), retrieved 2026-12-05): Seattle permitted about **8,100 units a year from 2012 to 2025**, or 2.0% of its 408,579 homes. From 2023 to 2025 it averaged **5,200**, or 1.3%.
+  - *Year built* (ACS 2025 1-year, DP04): 80,332 homes were built 2010-2019, about 8,000 a year. Another 28,988 were built 2020 or later, about 4,800 to 5,300 a year. This is self-reported and counts only buildings still standing.
+  - So **1.2% to 2.0% of the stock a year.** Permits count homes authorized, not completed, so some may never be built.
 - **The conversion:** over a decade Seattle adds about 12% to 20% of its stock, so a change in the stock is 5 to 8 times larger as a share of new construction.
 
 > % change in yearly new supply ≈ % change in stock ÷ (10 × yearly build rate)
@@ -139,7 +139,7 @@ The bill's own fiscal note (Legistar attachment, Section 3d) replaces the rough 
 ## What would make this a finding
 
 - **Track the bill:** terms confirmed on 2026-12-05. Watch for amendments and the committee vote date.
-- **Firm up the Census inputs:** Seattle's build rate from permit or completion data rather than year built, and total rent from table B25065.
+- **Firm up the Census inputs:** the build rate is now confirmed by permit data. Total rent still needs table B25065, which data.census.gov didn't serve for Seattle on 2026-12-05.
 - **Choose and justify** one elasticity, or present both.
 - **Have a member check every input** against the source.
 - **Send it to a skeptic reviewer.** The strongest counterarguments are caveats 2 and 3.
