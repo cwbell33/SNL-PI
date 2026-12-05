@@ -355,6 +355,34 @@ class Checks(unittest.TestCase):
             self.assertIn("<strong>Not yet reviewed:</strong> 3 open item(s)", page)
             self.assertNotIn("Fails checks", page)
 
+    # Large data
+
+    def test_size_notes_never_block(self):
+        self.put("library/questions/q/README.md", question())
+        self.put("library/questions/q/big.csv", "a\n" + "1\n" * (3 * 1024 * 1024))
+        self.assertEqual(self.errors(), "")
+        notes = snl.size_notes(self.root)
+        self.assertEqual(len(notes), 1)
+        self.assertIn("library/questions/q/big.csv: 6 MB", notes[0])
+        with mock.patch.object(snl, "REPO_NOTE_BYTES", 1024):
+            self.assertIn("Repository: about", snl.size_notes(self.root)[-1])
+        code, out = self.cli("check", "--root", str(self.root))
+        self.assertEqual(code, 0)
+        self.assertIn("Size notes (these do not block merging):", out)
+
+    def test_raw_folders_stay_off_the_site(self):
+        self.put_dataset()
+        self.put("library/datasets/d/raw/full.csv", "route,riders\n7,1\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            website.build(self.root, out)
+            self.assertTrue((out / "files" / "library" / "datasets" / "d" / "riders.csv").is_file())
+            self.assertFalse((out / "files" / "library" / "datasets" / "d" / "raw").exists())
+
+    def test_raw_folders_are_ignored_by_git(self):
+        rules = (Path(__file__).resolve().parent.parent / ".gitignore").read_text(encoding="utf-8")
+        self.assertIn("\nraw/", rules)
+
     # PDFs and the index
 
     def test_pdf_fails(self):

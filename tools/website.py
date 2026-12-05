@@ -345,8 +345,8 @@ def copy_files(root, path, out):
         if file.is_symlink() or not file.is_file() or any(p.is_symlink() for p in file.parents
                                                             if source in p.parents):
             continue
-        if snl.secret_file(file.name):
-            continue
+        if snl.secret_file(file.name) or "raw" in rel.parts[:-1]:
+            continue  # raw/ holds big local downloads that are never committed
         dest = target / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(str(file), str(dest))
