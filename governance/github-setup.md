@@ -8,7 +8,7 @@ No subscription needed.
 
 1. Create a **private** repository on GitHub Free. Put it under a free organization if the institute may later want the Team plan; otherwise your personal account is fine. A repository can be moved to an organization later with its history.
 2. Push `main`. The `checks` workflow runs on every pull request (Free includes 2,000 Actions minutes a month for private repositories; one run takes under a minute).
-3. In `.github/CODEOWNERS`, replace `MAINTAINER` with real GitHub usernames and remove the leading `# `.
+3. `.github/CODEOWNERS` names `@cwbell33`. Add a second maintainer's username when there is one.
 4. In Settings > Actions, allow only actions made by GitHub (this repository uses `actions/checkout` and `actions/setup-python`) and keep the workflow token read-only.
 
 **Limit of this stage:** GitHub Free does not enforce branch protection or code owners on private repositories. Checks run, but nothing stops someone with write access from pushing straight to `main`. Give access only to maintainers and one or two trusted testers until Stage 2.

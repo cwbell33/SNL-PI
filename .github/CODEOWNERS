@@ -1,17 +1,16 @@
-# Replace MAINTAINER with a real GitHub username, then remove the leading "# ".
-# Until these lines are active, nothing stops a pull request from changing the rules,
-# the checker or the checks workflow itself.
-# /AGENTS.md        @MAINTAINER
-# /CLAUDE.md        @MAINTAINER
-# /CONTRIBUTING.md  @MAINTAINER
-# /.gitignore       @MAINTAINER
-# /.gitattributes   @MAINTAINER
-# /tools/           @MAINTAINER
-# /tests/           @MAINTAINER
-# /templates/       @MAINTAINER
-# /governance/      @MAINTAINER
-# /.github/         @MAINTAINER
-# /.claude/         @MAINTAINER
-# /.agents/         @MAINTAINER
-# /approved/        @MAINTAINER
-# /publications/    @MAINTAINER
+# Code owners must approve changes to these paths once main is protected
+# (governance/github-setup.md, Stage 2). Add a second maintainer after the username.
+/AGENTS.md        @cwbell33
+/CLAUDE.md        @cwbell33
+/CONTRIBUTING.md  @cwbell33
+/.gitignore       @cwbell33
+/.gitattributes   @cwbell33
+/tools/           @cwbell33
+/tests/           @cwbell33
+/templates/       @cwbell33
+/governance/      @cwbell33
+/.github/         @cwbell33
+/.claude/         @cwbell33
+/.agents/         @cwbell33
+/approved/        @cwbell33
+/publications/    @cwbell33

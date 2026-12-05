@@ -2,6 +2,6 @@
   "_levels": "member | trusted | domain-reviewer | editor | maintainer",
   "_topics": "housing | mobility | technology | markets | institutions",
   "contributors": [
-    {"handle": "chris", "name": "Christopher Bell", "level": "maintainer", "topics": []}
+    {"handle": "cwbell33", "name": "Christopher Bell", "level": "maintainer", "topics": []}
   ]
 }
