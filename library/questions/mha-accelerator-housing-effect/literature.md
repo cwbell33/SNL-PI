@@ -140,13 +140,23 @@ For the question [Net housing effect of Seattle's MHA Accelerator fee cut](READM
 
 ### 11. Baum-Snow and Han (2024), "The Microgeography of Housing Supply"
 
-- **Citation:** Nathaniel Baum-Snow and Lu Han. *Journal of Political Economy* 132(6): 1897-1946. DOI 10.1086/728110. https://ideas.repec.org/a/ucp/jpolec/doi10.1086-728110.html
-- **Type:** Peer-reviewed.
-- **Findings (abstract):**
+- **Citation:** Nathaniel Baum-Snow and Lu Han. *Journal of Political Economy* 132(6): 1897-1946. DOI 10.1086/728110. https://ideas.repec.org/a/ucp/jpolec/doi10.1086-728110.html. The published version is paywalled. Method details below come from the free NBER conference draft dated July 2, 2020: https://conference.nber.org/conf_papers/f138769.pdf
+- **Type:** Peer-reviewed (published version). The 2020 draft is a working paper.
+- **Findings (published abstract):**
   - Neighborhood supply elasticities average about 0.5 for floor space and 0.3 for housing units across U.S. urban neighborhoods.
   - New construction is about half of the unit response.
-  - Responses are larger farther from downtown.
-- **For our question:** The best available input for turning a cost change into a change in units at the neighborhood level. Check whether the replication data give Seattle values.
+  - Responses are larger farther from downtown, mostly because more land is undeveloped, flatter and less regulated.
+- **Use the published numbers only.** The 2020 draft reports much larger averages (3.0 for floor space, 0.5 for units). The estimates changed between the draft and the journal version.
+- **Data and method (2020 draft, read by the agent):**
+  - Data: Zillow's assessor and transaction data (ZTRAX), Census and ACS data for 1990, 2000 and 2008-12, commuting data, and satellite land cover for 2001-2011.
+  - Scope: census tracts in 306 metro areas.
+  - Measure: housing supply responses over roughly 2000-2010 to price changes, identified from labor demand shocks at commuting destinations within an urban economic model.
+  - The draft finds more variation in elasticities within metro areas than between them. Initial development density, flat land and zoning all matter.
+- **Seattle:** the paper does not report a Seattle figure. The replication package (Harvard Dataverse, doi:10.7910/DVN/LFGAAW, CC0) has no ready-made file of tract elasticities. Rebuilding them would need Zillow data that isn't included.
+- **For our question (agent's draft reasoning, owner to review):**
+  - This is a *price* elasticity: how much supply responds when the price a builder can get changes. A fee can be treated as a cut in the builder's net price, so the rough effect on units ≈ elasticity × (fee ÷ price per unit).
+  - With the published average unit elasticity of 0.3, a fee equal to 5% of a unit's price would cut units by about 1.5% over roughly a decade, other things equal. The 5% is only an illustration, not Seattle's actual fee share.
+  - Seattle's real-world central and lowrise areas may differ from the national average in either direction: denser places near downtown are less elastic, while the draft also finds zoning reduces elasticity.
 - **Opened by:** TODO
 
 ## E. How new supply affects rents
