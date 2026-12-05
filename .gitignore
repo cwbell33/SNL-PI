@@ -37,3 +37,6 @@ desktop.ini
 
 # Website built by python tools/snl.py site
 site/
+
+# Big downloads kept on your computer only (see 'Large data' in CONTRIBUTING.md)
+raw/

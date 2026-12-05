@@ -40,6 +40,24 @@ Step-by-step commands for a first contribution are in `README.md`.
 - **Data:** commit CSV. From Excel, use **File > Save As > CSV UTF-8 (Comma delimited)**. No names, addresses of people, emails, phone numbers, birth dates or voter IDs.
 - **Disclosure:** if the owner testified, lobbied, works for a party or funds a side on the topic, say so in the optional `## Disclosure` section.
 
+## Large data
+
+The repository should stay small, ideally under 1 GB in total, so it is quick to download and works on GitHub's free plan. Git keeps every version of every file forever, so a big file that changes often grows the repository each time.
+
+| Size of one file | What to do |
+| --- | --- |
+| Under 5 MB | Commit it as usual. Most city-level tables are far smaller. |
+| 5 to 20 MB | Allowed, but `check` notes it. Commit it only if it rarely changes; otherwise commit the cleaned subset or summary the analysis uses, and let the fetch script download the rest. |
+| Over 20 MB | Blocked. Don't commit it. Use one of the options below. |
+
+**Options for big data, best first:**
+
+1. **Leave it at its source.** Commit the fetch script and the link. Put the downloaded file in a folder named `raw/` inside the dataset folder: Git ignores any folder called `raw/`, so it stays on your computer.
+2. **Commit only what the analysis needs:** filter to Seattle, drop unused columns, or summarize, and say in `dictionary.md` how it was cut down.
+3. **Archive it elsewhere** when the source may change or disappear and we need the exact copy, such as a City file the analysis depends on. Ask a maintainer first. Our choice is [Zenodo](https://zenodo.org), a free research archive that gives each upload a permanent citation link (a DOI). Put that link in `## Sources` and in the fetch script.
+
+`check` adds a size note when any file is over 5 MB or the repository passes 500 MB. Notes never block merging; they are a signal to move data out of Git before GitHub's limits matter. Those limits are 100 MB for one file, and a recommended size under 5 GB for the whole repository.
+
 ## Post to the internal library
 
 1. Search first, then create from a template with `python tools/snl.py new`.

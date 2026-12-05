@@ -62,6 +62,10 @@ METHOD_SECTIONS = ("Question and decision", "Mission priority", "Datasets", "Ste
 PUBLIC_SECTIONS = ("Recommendation", "Mission goal", "Evidence", "Strongest counterargument",
                    "Limits", "Corrections")
 MAX_BYTES = 20 * 1024 * 1024
+# Large data (see CONTRIBUTING.md): notes that never block, before GitHub's own limits bite
+# (100 MB a file; under 1 GB a repository is comfortable).
+LARGE_FILE_BYTES = 5 * 1024 * 1024
+REPO_NOTE_BYTES = 500 * 1024 * 1024
 
 # Unfinished text: TODO or FIXME anywhere, or a value that is only a placeholder.
 PLACEHOLDER = re.compile(r"TODO|FIXME|(?i:\btodo\b|lorem ipsum)")
@@ -341,6 +345,40 @@ def repo_files(root):
     return sorted(found)
 
 
+def megabytes(size):
+    return f"{size / (1024 * 1024):.0f} MB"
+
+
+def history_bytes(root):
+    """Size of the Git history on disk (what GitHub stores), or 0 if Git is unavailable."""
+    try:
+        out = subprocess.run(["git", "-C", str(root), "count-objects", "-v"], stdout=subprocess.PIPE,
+                             stderr=subprocess.DEVNULL, check=True, timeout=60).stdout.decode()
+    except (OSError, subprocess.SubprocessError):
+        return 0
+    found = dict(line.split(": ", 1) for line in out.splitlines() if ": " in line)
+    return sum(int(found.get(key, 0)) for key in ("size", "size-pack")) * 1024
+
+
+def size_notes(root, files=None):
+    """Large-data notes. They never block; they say when to move data out of Git."""
+    notes, total = [], 0
+    for rel in repo_files(root) if files is None else files:
+        path = root / rel
+        if path.is_file() and not path.is_symlink():
+            size = path.stat().st_size
+            total += size
+            if LARGE_FILE_BYTES < size <= MAX_BYTES:
+                notes.append(f"{rel}: {megabytes(size)}. Git keeps every version, so each update adds "
+                             "this much again. If it will change often, commit a summary and let the "
+                             "fetch script get the rest")
+    largest = max(total, history_bytes(root))
+    if largest > REPO_NOTE_BYTES:
+        notes.append(f"Repository: about {megabytes(largest)}. Time to move big files out of Git "
+                     "(see 'Large data' in CONTRIBUTING.md)")
+    return notes
+
+
 def name_problem(part):
     if BAD_NAME_CHARS.search(part):
         return "has a character Windows cannot use"
@@ -410,7 +448,8 @@ def scan_file(root, rel, errors):
     if suffix in BLOCKED:
         errors.append(f"{rel}: {BLOCKED[suffix]}")
     if path.stat().st_size > MAX_BYTES:
-        errors.append(f"{rel}: over 20 MB; commit a fetch script and a link instead")
+        errors.append(f"{rel}: over 20 MB; commit a fetch script and a link instead "
+                      "(see 'Large data' in CONTRIBUTING.md)")
         return
     text, utf16 = decode(path.read_bytes())
     if utf16 and suffix in TEXT_SUFFIXES:
@@ -999,9 +1038,15 @@ def cmd_site(args):
 
 def cmd_check(args):
     gaps = []
-    errors = check(Path(args.root).resolve(), args.trusted_people, gaps)
+    root = Path(args.root).resolve()
+    errors = check(root, args.trusted_people, gaps)
     for line in report(errors, gaps):
         print(line)
+    notes = size_notes(root)
+    if notes:
+        print("\nSize notes (these do not block merging):")
+        for note in notes:
+            print(f"  - {note}")
     sys.exit(1 if errors else 0)
 
 
