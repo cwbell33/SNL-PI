@@ -47,7 +47,9 @@ In short (draft, to be checked against the papers):
 
 ## Evidence that would answer it
 
-Draft list, for the owner to review:
+A first rough estimate, drafted by the agent, is in [estimate.md](estimate.md). For a typical Medium-area project, a 1% fee increase cuts housing built by roughly 0.01% to 0.03%. A permanent 60-80% cut would add roughly 0.6% to 2.3% more housing over about a decade. The temporary cut and 2024 market conditions likely make the near-term effect smaller. Not yet a finding.
+
+Draft list of evidence, for the owner to review:
 
 - MHA payment amounts by area and tier, and the share they make of total development cost for typical projects. TODO verify in the Seattle Municipal Code (MHA is in SMC 23.58B and 23.58C).
 - Seattle permit and construction-start data before and after MHA (Seattle Department of Construction and Inspections).
