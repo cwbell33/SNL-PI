@@ -53,7 +53,12 @@ For the question [Net housing effect of Seattle's MHA Accelerator fee cut](READM
   - The affordable housing IZ produced was "modest" and depends mainly on how long the program has existed.
   - In suburban Boston, IZ contributed to higher prices and lower production during periods of regional price growth.
   - In the Bay Area, IZ appears to raise prices in hot markets and lower them in cool ones, with no statistically significant effect on new development.
-- **For our question:** The effect depends on the market cycle. Seattle's current slowdown matters when transferring results.
+- **Numbers from the June 2008 working paper** (read by the agent; https://www.minneapolisfed.org/-/media/files/community/2019-housing-event-series/200903_schuetz_meltzer_been_paper.pdf). The published version's numbers may differ.
+  - Suburban Boston: IZ in place at least two years "is associated with roughly 10 percent fewer single-family permits per year, significant at the five percent level."
+  - Suburban Boston: programs 5-9 years old show about a 2 percent price increase, "roughly $4860" on the 2000 median single-family price of about $243,000.
+  - Bay Area output: the median jurisdiction built 85 affordable units over its program's life, "roughly seven units per year." IZ units were about 2-3 percent of total housing production in San Francisco over 25 years.
+  - Suburban Boston output: 43 percent of communities with IZ reported no affordable units built as of December 2004.
+- **For our question:** The effect depends on the market cycle; Seattle's current slowdown matters when transferring results. The Boston permit result (about 10 percent fewer single-family permits) is one of the few direct production estimates in this list, though for single-family suburbs rather than city multifamily.
 - **Opened by:** TODO
 
 ### 3. Bento, Lowe, Knaap and Chakraborty (2009), "Housing Market Effects of Inclusionary Zoning"
@@ -76,6 +81,7 @@ For the question [Net housing effect of Seattle's MHA Accelerator fee cut](READM
 - **Findings (abstract):**
   - "Some evidence" that IZ raises market-rate prices, but none that it reduces new supply.
   - Most optional programs, which offer density in exchange for affordable units, produced few affordable units. Alexandria and Falls Church, Virginia, are exceptions, because there the density bonus is valuable.
+- **Working-paper version (Mercatus, September 23, 2019):** https://www.mercatus.org/publications/urban-economics/inclusionary-zoning-and-housing-market-outcomes. The Mercatus page says mandatory IZ in the region "has increased prices by about 1 percent for each year that the program has been in place," and finds "no evidence that inclusionary zoning has reduced the number of new building permits." That's the think tank's own summary; the full-text PDF couldn't be read.
 - **For our question:** Mandatory and optional programs behave differently. MHA's upzoning was meant to offset its cost, so whether the offset is large enough is central.
 - **Opened by:** TODO
 
