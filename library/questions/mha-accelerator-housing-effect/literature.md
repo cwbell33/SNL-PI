@@ -138,7 +138,7 @@ For the question [Net housing effect of Seattle's MHA Accelerator fee cut](READM
   - Gregory Burge and Keith Ihlanfeldt, "Impact fees and single-family home construction," *Journal of Urban Economics* 60(2): 284-306. https://ideas.repec.org/a/eee/juecon/v60y2006i2p284-306.html
   - Same authors, "The Effects of Impact Fees on Multifamily Housing Construction," *Journal of Regional Science* 46(1): 5-23. DOI 10.1111/j.0022-4146.2006.00431.x. https://ideas.repec.org/a/bla/jregsc/v46y2006i1p5-23.html
 - **Type:** Peer-reviewed.
-- **Findings (multifamily abstract):** Fees for services other than water and sewer "expand the stock of multifamily housing construction within inner suburban areas." Water and sewer fees "reduce construction throughout the entire metropolitan area." The single-family paper's abstract wasn't available. The author-hosted copy (sites.create.ou.edu) refused connections on 2026-12-04; TODO try again or use a library copy.
+- **Findings (multifamily abstract):** Fees for services other than water and sewer "expand the stock of multifamily housing construction within inner suburban areas." Water and sewer fees "reduce construction throughout the entire metropolitan area." The single-family paper is confirmed by OpenAlex (DOI 10.1016/j.jue.2006.03.002), but no index carries its abstract, and the author-hosted copy (sites.create.ou.edu) refused connections on 2026-12-04 and 2026-12-05. TODO: read it through a library copy.
 - **For our question:** What the fee pays for, and whether developers see a benefit in return, changes the effect. MHA payments fund affordable housing elsewhere, not services to the project, so they may act more like the water and sewer fees here. That's a hypothesis to test, not a finding.
 - **Opened by:** TODO
 
@@ -251,8 +251,12 @@ Added 2026-12-04 to fill the gap noted under Asquith, Mast and Reed. These estim
 ### 14. Ellickson (1981), "The Irony of 'Inclusionary' Zoning"
 
 - **Citation:** Robert C. Ellickson. *Southern California Law Review* 54: 1167 (1981). One catalog lists 1982; confirm.
+- **Record:** Yale Law School repository, http://hdl.handle.net/20.500.13051/4193 (record page https://openyls.law.yale.edu/entities/publication/201901c5-a5c4-4999-8850-1f1d7bdc3732, with a 1 MB PDF). The PDF opens for people on that page but was blocked for automated download on 2026-12-05.
 - **Type:** Theory (law and economics).
-- **Summary:** **Not read.** Later papers describe it as the first law-and-economics analysis of IZ, treating set-aside requirements as a tax on new construction. Read it before citing.
+- **What's verified (the repository's abstract, which is the article's opening):**
+  - Between 1973 and 1980, average single-family prices in the Los Angeles area rose 183%, from $40,700 to $115,000, against 92% for local consumer prices and 117% nationally.
+  - The article attributes "the recent boom in California real estate prices" in significant part to 1970s state laws and court decisions. These let local governments "levy heavier taxes on new development" and tighten "local controls on the supply of housing."
+- **Not yet verified:** its argument about inclusionary zoning itself. Later papers describe it as the first law-and-economics analysis of IZ, treating set-asides as a tax on new construction. Read the PDF before citing that.
 - **Opened by:** TODO
 
 ## G. Seattle reports (government; context only)
