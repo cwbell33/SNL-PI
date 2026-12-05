@@ -66,6 +66,14 @@ MAX_BYTES = 20 * 1024 * 1024
 # Unfinished text: TODO or FIXME anywhere, or a value that is only a placeholder.
 PLACEHOLDER = re.compile(r"TODO|FIXME|(?i:\btodo\b|lorem ipsum)")
 PLACEHOLDER_ONLY = {"tbd", "tbc", "tba", "xxx", "?", "??", "???", "...", "\u2026", "-", "--", "\u2014"}
+# A TODO marks a known gap. In library work a gap does not block merging: it becomes a review tag
+# shown in INDEX.md and on the website. Blank or careless values ('tbd', '?') still fail.
+# Approved work and publications allow no gaps.
+TODO_MARK = re.compile(r"TODO")
+REVIEW_TAGS = {"unchecked": "Owner hasn't checked", "unopened": "Sources not opened",
+               "todo": "Has TODOs", "checked": "Checked by owner"}
+STRICT_KEYS = ("title", "owner", "priority", "status")
+SOURCE_COLUMNS = ("claim", "source", "page/table/field", "retrieved", "opened by")
 
 # Secrets: known key formats, and passwords or keys written into code as quoted text.
 SECRETS = re.compile(
@@ -163,6 +171,26 @@ def filled(value):
     return bool(text) and not PLACEHOLDER.search(text) and text.lower() not in PLACEHOLDER_ONLY
 
 
+def marked_todo(value):
+    """True for an unfinished value that says TODO: a known gap, not a careless blank."""
+    text = " ".join(value) if isinstance(value, list) else str(value or "")
+    return not filled(value) and bool(TODO_MARK.search(text))
+
+
+class Gaps:
+    """Where known gaps go. With a list, library gaps are kept as (tag, message) review items;
+    without one, or for approved work, they are problems like any other."""
+
+    def __init__(self, errors, items=None, lenient=True):
+        self.errors, self.items, self.lenient = errors, items, lenient and items is not None
+
+    def add(self, tag, message):
+        if self.lenient:
+            self.items.append((tag, message))
+        else:
+            self.errors.append(message)
+
+
 def iso_date(value):
     """Return the date for a strict YYYY-MM-DD value, else None."""
     text = str(value or "").strip()
@@ -201,10 +229,15 @@ def table_rows(text):
     return [r for r in rows[2:] if any(r)]
 
 
-def need_sections(body, names, where, errors):
+def need_sections(body, names, where, errors, gaps=None):
     found = sections(body)
     for name in names:
-        if not filled(found.get(name, "")):
+        text = found.get(name, "")
+        if filled(text):
+            continue
+        if gaps is not None and marked_todo(text):
+            gaps.add("todo", f"{where}: section '## {name}' has a TODO")
+        else:
             errors.append(f"{where}: section '## {name}' is missing or unfinished")
 
 
@@ -212,19 +245,30 @@ def handles(cell):
     return [h.strip().lstrip("@") for h in re.split(r"[,;&/]|\s+and\s+", cell) if h.strip()]
 
 
-def need_sources(body, where, errors, people):
+def need_sources(body, where, errors, people, gaps=None):
     rows = table_rows(sections(body).get("Sources", ""))
     if not rows:
         errors.append(f"{where}: '## Sources' needs at least one row")
     for number, row in enumerate(rows, 1):
-        if len(row) != 5 or not all(filled(c) for c in row):
+        known = gaps is not None and len(row) == 5 and \
+            all(filled(c) or marked_todo(c) for c in row)
+        if len(row) != 5 or not (known or all(filled(c) for c in row)):
             errors.append(f"{where}: source row {number} needs all 5 columns "
                           "(claim, source, page/table/field, retrieved, opened by)")
             continue
-        problem = past_date_problem(row[3])
+        todo = [column for column, cell in zip(SOURCE_COLUMNS, row) if not filled(cell)]
+        if "opened by" in todo:
+            others = [c for c in todo if c not in ("opened by", "retrieved")]
+            gaps.add("unopened", f"{where}: source row {number}: no member has opened it yet")
+            if others:
+                gaps.add("todo", f"{where}: source row {number}: {', '.join(others)} TODO")
+        elif todo:
+            gaps.add("todo", f"{where}: source row {number}: {', '.join(todo)} TODO")
+        problem = past_date_problem(row[3]) if filled(row[3]) else None
         if problem:
             errors.append(f"{where}: source row {number}: retrieved '{row[3]}' {problem}")
-        strangers = [h for h in handles(row[4]) if h not in people] if people is not None else []
+        strangers = [h for h in handles(row[4]) if h not in people] \
+            if people is not None and filled(row[4]) else []
         if strangers:
             errors.append(f"{where}: source row {number}: 'Opened by' must be the handle of a registered "
                           f"member who opened it, not '{', '.join(strangers)}'")
@@ -380,8 +424,11 @@ def scan_file(root, rel, errors):
                           "(rename a column if it is not about individual people)")
 
 
-def check_entry(root, folder, stage, people, errors):
+def check_entry(root, folder, stage, people, errors, items=None):
+    """Problems go to 'errors'. Known gaps (TODOs, missing sign-offs) in library work go to 'items'
+    as (tag, message) when a list is given; otherwise they are problems too."""
     where = folder.relative_to(root).as_posix()
+    gaps = Gaps(errors, items, lenient=stage == "internal")
     readme = folder / "README.md"
     if not readme.is_file():
         errors.append(f"{where}: missing README.md")
@@ -391,9 +438,19 @@ def check_entry(root, folder, stage, people, errors):
     if kind not in TYPES:
         errors.append(f"{where}: type must be one of {', '.join(TYPES)}")
         return
+
+    def need(key, problem, tag="todo"):
+        value = meta.get(key)
+        if filled(value):
+            return
+        if key not in STRICT_KEYS and marked_todo(value):
+            gaps.add(tag, f"{where}: '{key}' is TODO")
+        else:
+            errors.append(f"{where}: {problem}")
+
     for key in ("title", "owner", "human_cleaned_by", "priority", "status") + FIELDS[kind]:
-        if not filled(meta.get(key)):
-            errors.append(f"{where}: '{key}' is missing or unfinished")
+        need(key, f"'{key}' is missing or unfinished",
+             "unchecked" if key == "human_cleaned_by" else "todo")
     if meta.get("status") != stage:
         errors.append(f"{where}: status must be '{stage}' in this folder")
     check_browsing(meta, where, errors)
@@ -403,7 +460,7 @@ def check_entry(root, folder, stage, people, errors):
     if people is not None and owner not in people:
         errors.append(f"{where}: owner '{owner}' is not in governance/contributors.json "
                       "(new members run 'python tools/snl.py join' once)")
-    if meta.get("human_cleaned_by") != owner:
+    if filled(meta.get("human_cleaned_by")) and meta.get("human_cleaned_by") != owner:
         errors.append(f"{where}: human_cleaned_by must be the owner, who has read and cleaned it")
     required = list(SECTIONS[kind])
     if kind == "question":
@@ -411,10 +468,9 @@ def check_entry(root, folder, stage, people, errors):
             errors.append(f"{where}: queue must be one of {', '.join(QUEUES)}")
         if meta.get("queue") in ("urgent", "upcoming"):
             for key in ("deciding_body", "next_date"):
-                if not filled(meta.get(key)):
-                    errors.append(f"{where}: '{key}' is required for {meta['queue']} questions")
-        if meta.get("queue") == "urgent" and not filled(meta.get("bill")):
-            errors.append(f"{where}: urgent questions need the bill or ordinance in 'bill'")
+                need(key, f"'{key}' is required for {meta['queue']} questions")
+        if meta.get("queue") == "urgent":
+            need("bill", "urgent questions need the bill or ordinance in 'bill'")
         if filled(meta.get("next_date")) and iso_date(meta["next_date"]) is None:
             errors.append(f"{where}: next_date must be YYYY-MM-DD")
     if kind == "dataset" and filled(meta.get("retrieved")):
@@ -426,11 +482,9 @@ def check_entry(root, folder, stage, people, errors):
             errors.append(f"{where}: kind must be 'applied' or 'descriptive'")
         if meta.get("kind") == "applied":
             for key in ("framework", "framework_source"):
-                if not filled(meta.get(key)):
-                    errors.append(f"{where}: applied analysis needs '{key}' (peer reviewed)")
+                need(key, f"applied analysis needs '{key}' (peer reviewed)")
             required.append("Local fit")
-        if not filled(meta.get("code")):
-            errors.append(f"{where}: 'code' must list the files that rerun the calculations")
+        need("code", "'code' must list the files that rerun the calculations")
     for key in FILE_FIELDS:
         values = meta.get(key)
         if not filled(values):
@@ -442,8 +496,8 @@ def check_entry(root, folder, stage, people, errors):
             elif not in_folder(folder, name):
                 errors.append(f"{where}: '{key}' points to '{name}', which is not a file in this folder "
                               "(the name must match exactly, including capitals)")
-    need_sections(body, required, where, errors)
-    need_sources(body, where, errors, people)
+    need_sections(body, required, where, errors, gaps)
+    need_sources(body, where, errors, people, gaps)
     if stage == "approved":
         check_promotion(root, folder, meta, people, errors)
 
@@ -576,12 +630,34 @@ def catalog(root):
     items = []
     for stage, where, (meta, body) in summary(root):
         topic, level, pinned = browsing(root, stage, meta)
+        gaps, broken = review_items(root, stage, where)
         items.append({"stage": stage, "path": where, "meta": meta, "body": body,
                       "type": "publication" if stage == "public" else meta.get("type", ""),
                       "title": meta.get("title") if filled(meta.get("title")) else where.split("/")[-1],
                       "topic": topic, "level": level, "pinned": pinned,
-                      "next_date": meta.get("next_date") if iso_date(meta.get("next_date")) else ""})
+                      "next_date": meta.get("next_date") if iso_date(meta.get("next_date")) else "",
+                      "gaps": [message.partition(": ")[2] for _, message in gaps],
+                      "review": review_tags(stage, gaps, broken)})
     return items
+
+
+def review_items(root, stage, where):
+    """(review items as (tag, message), whether it also fails checks) for one library entry."""
+    if stage != "internal":
+        return [], False
+    items, problems = [], []
+    check_entry(root, root / where, stage, None, problems, items)
+    return items, bool(problems)
+
+
+def review_tags(stage, gaps, broken=False):
+    """Tag keys for an entry, in REVIEW_TAGS order. Approved and public work has no gaps;
+    work that fails checks is never shown as checked."""
+    if stage != "internal":
+        return []
+    found = {tag for tag, _ in gaps}
+    tags = [tag for tag in REVIEW_TAGS if tag in found]
+    return tags or ([] if broken else ["checked"])
 
 
 def md_cell(text):
@@ -598,11 +674,14 @@ def index_text(root):
     def table(rows, last):
         if not rows:
             return ["Nothing yet.", ""]
-        out = ["| Title | Type | Stage | Level | " + last + " |", "| --- | --- | --- | --- | --- |"]
+        out = ["| Title | Type | Stage | Level | " + last + " | Review |",
+               "| --- | --- | --- | --- | --- | --- |"]
         for item in sorted(rows, key=lambda i: (i["next_date"] or "9999", i["title"].lower(), i["path"])):
             extra = item["next_date"] if last == "Next date" else TOPICS[item["topic"]]
+            review = ", ".join(REVIEW_TAGS[t] for t in item["review"])
             out.append(f"| [{md_cell(item['title'])}]({item['path']}/) | {item['type']} | "
-                       f"{STAGE_LABELS[item['stage']]} | {LEVELS.get(item['level'], '-')} | {extra or '-'} |")
+                       f"{STAGE_LABELS[item['stage']]} | {LEVELS.get(item['level'], '-')} | {extra or '-'} | "
+                       f"{review or '-'} |")
         return out + [""]
 
     lines += ["## Pinned", ""] + table([i for i in items if i["pinned"]], "Next date")
@@ -612,8 +691,11 @@ def index_text(root):
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
-def check(root, trusted_people=None):
+def check(root, trusted_people=None, gaps=None):
+    """Problems that block merging. Known gaps in library work are collected in 'gaps' if given,
+    as (tag, message) pairs; they never block."""
     errors = []
+    gaps = [] if gaps is None else gaps
     people = load_people(root, errors, trusted_people)
     for stage, folder in entries(root):
         if folder.is_symlink():
@@ -621,7 +703,7 @@ def check(root, trusted_people=None):
         elif stage == "public":
             check_publication(root, folder, people, errors)
         else:
-            check_entry(root, folder, stage, people, errors)
+            check_entry(root, folder, stage, people, errors, gaps)
     for top in ("library", "library/questions", "library/datasets", "library/analysis",
                 "library/visualizations", "library/maps", "approved", "publications"):
         base = root / top
@@ -654,25 +736,39 @@ def group_key(where):
     return where
 
 
-def report(errors):
-    """Problems grouped by contribution folder, in plain lines."""
-    if not errors:
-        return ["All checks passed."]
+def grouped(messages):
+    """{contribution folder: [messages]} for 'where: message' lines."""
     groups = {}
-    for error in errors:
-        where, _, message = error.partition(": ")
+    for text in messages:
+        where, _, message = text.partition(": ")
         key = group_key(where)
         detail = where[len(key):].lstrip("/")
         groups.setdefault(key, []).append(f"{detail}: {message}" if detail else message)
+    return groups
+
+
+def report(errors, gaps=()):
+    """Problems grouped by contribution folder, in plain lines, then open review items."""
     lines = []
-    for key, messages in groups.items():
-        lines.append(f"{key}: {len(messages)} thing(s) to fix")
-        lines.extend(f"  - {m}" for m in messages)
-    lines.append("")
-    lines.append(f"{len(errors)} problem(s) in {len(groups)} place(s).")
-    if any("unfinished" in e for e in errors):
-        lines.append("'Missing or unfinished' means a TODO still to fill in; a new contribution starts "
-                     "with a list like this.")
+    if errors:
+        groups = grouped(errors)
+        for key, messages in groups.items():
+            lines.append(f"{key}: {len(messages)} thing(s) to fix")
+            lines.extend(f"  - {m}" for m in messages)
+        lines.append("")
+        lines.append(f"{len(errors)} problem(s) in {len(groups)} place(s).")
+        if any("unfinished" in e for e in errors):
+            lines.append("'Missing or unfinished' means it is blank or a placeholder. Write TODO for a "
+                         "known gap: it is then tagged for review instead of blocking.")
+    else:
+        lines.append("All checks passed.")
+    if gaps:
+        groups = grouped(message for _, message in gaps)
+        lines += ["", "Not yet reviewed (shown as tags in INDEX.md and on the website; "
+                      "these do not block merging):"]
+        for key, messages in groups.items():
+            lines.append(f"{key}: {len(messages)} open item(s)")
+            lines.extend(f"  - {m}" for m in messages)
     return lines
 
 
@@ -720,6 +816,11 @@ def cmd_promote(args):
     target = DEFAULT_ROOT / "approved" / source.name
     if target.exists():
         sys.exit(f"{target.name} is already in approved/")
+    problems = []
+    check_entry(DEFAULT_ROOT, source, "internal", load_people(DEFAULT_ROOT, problems), problems)
+    if problems:
+        sys.exit("Finish these first: promotion needs every TODO filled and the owner's and sources' "
+                 "sign-offs.\n" + "\n".join(report(problems)))
     shutil.move(str(source), str(target))
     text = read(target / "README.md").replace("status: internal", "status: approved", 1)
     if "\ndatasets:" not in text:
@@ -897,8 +998,9 @@ def cmd_site(args):
 
 
 def cmd_check(args):
-    errors = check(Path(args.root).resolve(), args.trusted_people)
-    for line in report(errors):
+    gaps = []
+    errors = check(Path(args.root).resolve(), args.trusted_people, gaps)
+    for line in report(errors, gaps):
         print(line)
     sys.exit(1 if errors else 0)
 
