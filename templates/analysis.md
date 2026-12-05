@@ -16,6 +16,14 @@ framework_source: TODO
 code: [TODO]
 ---
 
+## Bottom line
+
+<!-- Optional, but it's the first thing readers see. Plain words, one line each. Update it as the work changes. -->
+- **Question:** TODO
+- **Answer so far:** TODO
+- **How sure we are:** TODO low, medium or high, and why
+- **Still open:** TODO
+
 ## Finding
 
 TODO

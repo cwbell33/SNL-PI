@@ -98,6 +98,15 @@ Or ask your agent: "help me add a new contribution". See `CONTRIBUTING.md`.
 
 - **On GitHub, nothing to install:** open `INDEX.md` in the repository. It lists pinned work first, then every topic, and each title links to the project.
 - **As a website:** run `python tools/snl.py site` and open the `site/index.html` file it prints. It has search, topic and type filters, project pages with charts, data previews and downloads. The `site/` folder is rebuilt each time and never committed.
+- **Website pages:**
+  - **Library:** "Coming up" lists the next council decisions, with an "Add to calendar" file for each, then pinned work and every topic. Search covers the full text.
+  - **Data:** every dataset, with years, source, terms, review status and what uses it.
+  - **To do:** everything open, and who can do it.
+  - **What's new:** recent changes, with corrections marked.
+- **On each project page:**
+  - A "Bottom line" box at the top.
+  - Plain-word definitions: tap a dotted-underlined term.
+  - "Print handout": a one-page version for meetings and testimony.
 - **Taking part from the website:**
   - Each project page has buttons to comment, report an error, suggest a source or suggest an edit. They open short forms on GitHub, under **Issues**, so the owner sees them and they stay on record.
   - Data tables can be searched, sorted and charted.

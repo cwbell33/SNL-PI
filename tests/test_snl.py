@@ -782,6 +782,125 @@ class Checks(unittest.TestCase):
             self.assertEqual(json.loads(data)["rows"], [["7", "</script><script>alert(1)</script>"]])
             self.assertEqual(json.loads(data)["total"], 1)
 
+    # More of the website: calendar, bottom line, to do, data catalog, handout, definitions, history
+
+    def dated_question(self, folder, when, title="Bus lanes, citywide"):
+        self.put(f"library/questions/{folder}/README.md", question().replace("title: t", f"title: {title}")
+                 .replace("queue: foundational", f"queue: urgent\nbill: CB 1\ndeciding_body: Council; Transportation\n"
+                                                 f"next_date: {when.isoformat()}"))
+
+    def test_coming_up_and_calendar_files(self):
+        from datetime import date, timedelta
+        soon, past = date.today() + timedelta(days=10), date.today() - timedelta(days=3)
+        self.dated_question("soon", soon)
+        self.dated_question("past", past, "Old vote")
+        with tempfile.TemporaryDirectory() as tmp:
+            out, home = self.build_site(tmp)
+            section = home.split('id="coming-up"')[1].split("</section>")[0]
+            self.assertIn("Bus lanes, citywide", section)
+            self.assertNotIn("Old vote", section)
+            self.assertIn(f'data-date="{soon.isoformat()}"', section)
+            self.assertIn('href="calendar/library--questions--soon.ics" download', section)
+            ics = (out / "calendar" / "library--questions--soon.ics").read_bytes().decode("utf-8")
+            self.assertIn(f"DTSTART;VALUE=DATE:{soon:%Y%m%d}\r\n", ics)
+            self.assertIn("SUMMARY:CB 1: Bus lanes\\, citywide", ics)
+            self.assertIn("Decided by Council\\; Transportation", ics)
+            self.assertTrue(all(len(line.encode("utf-8")) <= 75 for line in ics.split("\r\n")))
+            self.assertIn("Bus lanes", (out / "calendar.ics").read_text(encoding="utf-8"))
+            self.assertNotIn("Old vote", (out / "calendar.ics").read_text(encoding="utf-8"))
+
+    def test_bottom_line_box(self):
+        line = ("## Bottom line\n\n- **Question:** Do bus lanes speed buses?\n- **Answer so far:** Yes, by about "
+                "a tenth.\n- **How sure we are:** Medium.\n- **Still open:** Weekends.\n\n")
+        self.put("library/questions/q/README.md", question().replace("---\n## Scope", "---\n" + line + "## Scope"))
+        self.put("library/questions/r/README.md", question().replace("title: t", "title: r"))
+        with tempfile.TemporaryDirectory() as tmp:
+            out, home = self.build_site(tmp)
+            page = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
+            box = page.split('<section class="bottomline"')[1].split("</section>")[0]
+            self.assertIn("Yes, by about a tenth.", box)
+            self.assertIn("How far it has been checked:</strong> Checked by its owner; claims not yet reviewed.", box)
+            article = page.split('<article class="prose">')[1].split("</article>")[0]
+            self.assertNotIn("Bottom line", article)
+            items = {i["path"]: i for i in website.enrich(self.root, snl.catalog(self.root), [])}
+            self.assertEqual(items["library/questions/q"]["summary"], "Yes, by about a tenth.")  # cards show it
+            empty = (out / "pages" / "library--questions--r.html").read_text(encoding="utf-8")
+            self.assertIn("not written yet", empty)
+
+    def test_todo_page_lists_who_can_do_what(self):
+        self.reviewers()
+        self.put_dataset()
+        self.put("library/questions/q/README.md", self.unreviewed())
+        self.put("library/questions/q/reviews/claims.md", self.finished("claims", "cy", "return", "fail"))
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _ = self.build_site(tmp)
+            todo = (out / "todo.html").read_text(encoding="utf-8")
+            self.assertIn('data-who="ann"', todo)  # the owner's sign-offs
+            self.assertIn("sign off as read and cleaned; 1 source to open; 1 other TODO", todo)
+            data = todo.split("Waiting for a data review")[1].split("</section>")[0]
+            self.assertIn('data-who="bo"', data)  # the data reviewer, not the owner
+            self.assertIn("python tools/snl.py review library/datasets/d data", data)
+            returned = todo.split("Changes asked by a reviewer")[1]
+            self.assertIn("cy asked for changes in the claims review", returned)
+            self.assertIn('<option value="bo">bo</option>', todo)
+
+    def test_data_catalog_page(self):
+        self.put_dataset()
+        self.put("library/datasets/d/riders.csv", "year,riders\n2020,5\n2021,7\n")
+        self.put("library/questions/q/README.md", question().replace(
+            "## Scope\n\ntext", "## Scope\n\nUses [riders](../../datasets/d/README.md)."))
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _ = self.build_site(tmp)
+            page = (out / "data.html").read_text(encoding="utf-8")
+            row = page.split('<tr class="item"')[1].split("</tr>")[0]
+            self.assertIn("<td>2020–2021</td>", row)
+            self.assertIn("<td>CC0</td>", row)
+            self.assertIn('<td class="num">2</td>', row)
+            self.assertIn('href="pages/library--questions--q.html"', row)  # used by
+
+    def test_print_handout(self):
+        self.put("library/questions/q/README.md", question(extra="bill: CB 7\n"))
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _ = self.build_site(tmp)
+            page = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
+            sheet = page.split('<section class="handout">')[1]
+            self.assertIn("<dt>Bill or ordinance</dt><dd>CB 7</dd>", sheet)
+            self.assertIn("<h2>Sources</h2>", sheet)
+            self.assertIn("Cite as:", sheet)
+            self.assertIn("data-print", page)
+            self.assertIn("body.print-handout main > :not(.handout)", (out / "style.css").read_text(encoding="utf-8"))
+
+    def test_definitions_mark_first_use_outside_links_and_code(self):
+        glossary = {"MHA": "A fee & rule.", "elasticity": "Percent per percent."}
+        html = ("<h2>MHA</h2><p>The <a href='x'>MHA page</a> and <code>MHA</code>, then MHA again and MHA once "
+                "more. Elasticity matters.</p>")
+        used = set()
+        result = website.define(html, glossary, used)
+        self.assertEqual(result.count('class="term"'), 2)
+        self.assertIn("<h2>MHA</h2>", result)
+        self.assertIn("<a href='x'>MHA page</a>", result)
+        self.assertIn('title="A fee &amp; rule."', result)
+        self.assertIn(">Elasticity</abbr>", result)
+        self.assertEqual(used, {"MHA", "elasticity"})
+        self.put("glossary.md", "| Term | Meaning |\n| --- | --- |\n| MHA | A fee. |\n")
+        self.assertEqual(website.load_glossary(self.root), {"MHA": "A fee."})
+
+    def test_full_text_search_and_history_page(self):
+        self.put("library/questions/q/README.md", question())
+        self.put("library/questions/q/notes.md", "# Notes\n\nThe zebra crossing study.\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            out, home = self.build_site(tmp)
+            self.assertIn("zebra crossing", home)  # searchable, from a notes file
+            self.assertIn("No history available", (out / "changes.html").read_text(encoding="utf-8"))
+        log = ("\x1e2026-12-05\x1fabc1234\x1fCorrect: rent figure\n\nlibrary/questions/q/README.md\n"
+               "\x1e2026-12-04\x1fdef5678\x1fAdd a note\n\nlibrary/questions/q/notes.md\n")
+        items = website.enrich(self.root, snl.catalog(self.root), [])
+        with mock.patch.object(snl, "git", return_value=log):
+            page = website.changes_page(self.root, items, website.DEFAULT_REPO)
+        self.assertIn('Correct: rent figure <span class="badge draft">Correction</span>', page)
+        self.assertIn(f'{website.DEFAULT_REPO}/commit/def5678', page)
+        self.assertEqual(page.count('href="pages/library--questions--q.html"'), 2)
+
     def test_site_will_not_overwrite_another_folder(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "notes.txt").write_text("keep me", encoding="utf-8")

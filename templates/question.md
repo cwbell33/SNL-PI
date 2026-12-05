@@ -17,6 +17,14 @@ deciding_body:
 next_date:
 ---
 
+## Bottom line
+
+<!-- Optional, but it's the first thing readers see. Plain words, one line each. Update it as the work changes. -->
+- **Question:** TODO
+- **Answer so far:** TODO
+- **How sure we are:** TODO low, medium or high, and why
+- **Still open:** TODO
+
 ## Scope
 
 TODO

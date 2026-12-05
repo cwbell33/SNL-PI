@@ -17,6 +17,13 @@ deciding_body: Seattle City Council, Housing, Arts, and Civil Rights Committee
 next_date: TODO not yet scheduled; the 2026-12-09 committee meeting was cancelled and Legistar showed no later meeting as of 2026-12-05 (news reports about 2026-12-17 are unconfirmed)
 ---
 
+## Bottom line
+
+- **Question:** How many more homes would Seattle's temporary MHA fee cut (CB 121334) bring, what would it do to rents, and how much affordable-housing money would it give up?
+- **Answer so far:** A rough first estimate only (see [estimate.md](estimate.md)). If the cut were permanent, a typical project's numbers point to about 0.6% to 2.3% more housing over a decade, and average rents about 0.5% to 3.6% lower. But the cut is temporary, and the City's 2024 model shows most projects falling short of the returns investors need even without the fee. So the near-term effect may be close to zero.
+- **How sure we are:** Low. It's simple arithmetic using estimates from other places and times, not Seattle in 2026, and no person has checked it yet.
+- **Still open:** Whether vested projects would have been built anyway. The City's revenue effect ranges from a $138 million loss to a $35 million gain depending on that. Also open: total rent paid (Census table B25065), the owner's sign-offs and source checks, hearing timestamps, and the next council date.
+
 ## Scope
 
 Council Bill 121334, the "Housing Accelerator," would temporarily reduce Mandatory Housing Affordability (MHA) payments for residential projects that pay the fee. It adds a new Seattle Municipal Code section, 23.58C.060, with two categories:
