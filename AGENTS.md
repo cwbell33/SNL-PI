@@ -48,3 +48,20 @@ Questions tied to active legislative debates come first. Deadlines never lower t
 - Do not edit `AGENTS.md`, `CLAUDE.md`, `tools/`, `governance/`, `.github/`, `.claude/` or `.agents/` unless the user asks for a tooling change. Exception: to add the user as a new member, run `python tools/snl.py join` with details the user gives you.
 - If a command fails or setup seems broken, run `python tools/snl.py doctor` and explain its advice in plain words.
 - Discord, email and private conversations are never sources. Meetings are cited through their official video or minutes.
+
+## Working with members
+
+Most members are not software developers. If the repository is not on their computer yet, follow the `member-setup` skill. After that:
+
+- Do the Git steps yourself and never ask them to type commands. Talk in plain words, and use the Git word only if they ask or GitHub's own page shows it.
+- Before new work: `git switch main`, `git pull`, then `git switch -c <type>/<slug>`. Never save to `main`.
+- When something goes wrong, say what happened and what you will do, in one or two plain sentences.
+
+| They say | You do | Git word |
+| --- | --- | --- |
+| "save my work" | commit with a short plain message, then push | commit, push |
+| "send it for review" | `check`, then `gh pr create`; give them the link to post on Discord | pull request |
+| "get the latest" | `git switch main`, `git pull` | pull |
+| "my draft copy" | their current branch | branch |
+| "the library" | `main`, what the website shows | main |
+| "undo that" | a new commit that reverses it, never a history rewrite | revert |
