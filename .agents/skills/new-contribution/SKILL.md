@@ -8,4 +8,4 @@ description: Use when a member wants to add a question, dataset, analysis, visua
 3. Run `python tools/snl.py new <type> <slug> --owner <handle> --priority <key>`.
 4. Fill the template from real material only. Leave `TODO` where evidence is missing.
 5. Leave `human_cleaned_by` and the `Opened by` column as `TODO`. Only the person fills them.
-6. Run `python tools/snl.py index` and `python tools/snl.py check`, then list what the owner still has to do.
+6. Run `python tools/snl.py index` and `python tools/snl.py check`. Fix everything under "things to fix"; the "Not yet reviewed" items are the owner's list. Show it to them: it can merge before they finish it.

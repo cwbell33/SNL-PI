@@ -94,7 +94,7 @@ class Checks(unittest.TestCase):
             self.assertIn(f"library/{folder}/", found)
 
     def test_missing_source_fails(self):
-        self.put("library/questions/q/README.md", question().replace("| c | s | p1 |", "| c | TODO | p1 |"))
+        self.put("library/questions/q/README.md", question().replace("| c | s | p1 |", "| c | | p1 |"))
         self.assertIn("source row 1", self.errors())
 
     def test_unknown_owner_fails(self):
@@ -298,6 +298,63 @@ class Checks(unittest.TestCase):
         self.put("library/questions/q/README.md", question().replace("2026-12-04", "2999-01-01"))
         self.assertIn("is in the future", self.errors())
 
+    # Review tags: known gaps (TODO) are tagged, not blocked
+
+    def unreviewed(self):
+        return question().replace("human_cleaned_by: ann", "human_cleaned_by: TODO") \
+            .replace("| ann |\n", "| TODO |\n").replace("## Scope\n\ntext", "## Scope\n\nTODO")
+
+    def test_todo_gaps_are_tagged_not_blocking(self):
+        self.put("library/questions/q/README.md", self.unreviewed())
+        self.assertEqual(self.errors(), "")
+        gaps = []
+        snl.check(self.root, gaps=gaps)
+        self.assertEqual(sorted({tag for tag, _ in gaps}), ["todo", "unchecked", "unopened"])
+        item = snl.catalog(self.root)[0]
+        self.assertEqual(item["review"], ["unchecked", "unopened", "todo"])
+        self.assertIn("Owner hasn't checked, Sources not opened, Has TODOs |", snl.index_text(self.root))
+        lines = snl.report([], gaps)
+        self.assertEqual(lines[0], "All checks passed.")
+        self.assertIn("library/questions/q: 3 open item(s)", lines)
+        self.assertIn("  - source row 1: no member has opened it yet", lines)
+
+    def test_finished_work_is_tagged_checked(self):
+        self.put("library/questions/q/README.md", question())
+        self.assertEqual(snl.catalog(self.root)[0]["review"], ["checked"])
+        self.assertIn("| Checked by owner |", snl.index_text(self.root))
+
+    def test_blanks_and_wrong_sign_offs_still_fail(self):
+        self.put("library/questions/q/README.md", question().replace("human_cleaned_by: ann", "human_cleaned_by:"))
+        self.assertIn("'human_cleaned_by' is missing or unfinished", self.errors())
+        self.put("library/questions/q/README.md", question().replace("human_cleaned_by: ann", "human_cleaned_by: bo"))
+        self.assertIn("human_cleaned_by must be the owner", self.errors())
+        self.put("library/questions/q/README.md", question().replace("title: t", "title: TODO"))
+        self.assertIn("'title' is missing or unfinished", self.errors())
+
+    def test_approved_work_allows_no_gaps(self):
+        self.approved()
+        self.put("approved/q/README.md", question(status="approved", extra="datasets: [d]\n")
+                 .replace("| ann |\n", "| TODO |\n"))
+        self.assertIn("approved/q: source row 1: no member has opened it yet", self.errors())
+
+    def test_promote_needs_every_gap_closed(self):
+        self.put("library/questions/q/README.md", self.unreviewed())
+        self.put("templates/methodology.md", "m\n")
+        self.put("templates/review.md", "r {{role}}\n")
+        code, _ = self.cli("promote", str(self.root / "library" / "questions" / "q"))
+        self.assertIn("Finish these first", str(code))
+        self.assertTrue((self.root / "library" / "questions" / "q").is_dir())
+
+    def test_site_shows_review_tags(self):
+        self.put("library/questions/q/README.md", self.unreviewed())
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            home = website.build(self.root, out).read_text(encoding="utf-8")
+            self.assertIn('<span class="badge review">Owner hasn&#x27;t checked</span>', home)
+            page = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
+            self.assertIn("<strong>Not yet reviewed:</strong> 3 open item(s)", page)
+            self.assertNotIn("Fails checks", page)
+
     # PDFs and the index
 
     def test_pdf_fails(self):
@@ -451,8 +508,9 @@ class Checks(unittest.TestCase):
             self.assertNotIn("<script>alert", home)
             self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", home)
             draft = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
-            self.assertIn("thing(s) still to fill in", draft)
+            self.assertIn("thing(s) to fix before it can merge", draft)
             self.assertIn('badge draft', home)
+            self.assertNotIn("Checked by owner", draft)
 
     def test_markdown_is_safe(self):
         html = website.markdown("<b>x</b> [bad](javascript:alert(1)) [good](https://example.org)\n\n"

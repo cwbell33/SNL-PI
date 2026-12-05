@@ -44,7 +44,12 @@ When you have filled it in:
     python tools/snl.py index
     python tools/snl.py check
 
-`check` lists what is still missing, grouped by folder. A long list right after `new` is normal: each "missing or unfinished" line is a `TODO` to fill. When it says "All checks passed.", save your work to GitHub:
+`check` has two lists, both grouped by folder:
+
+- **Things to fix** block merging. Fix them first, such as a blank field, a personal-data column or a file in the wrong place.
+- **Not yet reviewed** is every `TODO` you left, including your own sign-offs. These don't block merging. They show as tags in `INDEX.md` and on the website, like "Owner hasn't checked", so readers know the work is unverified. Fill them in whenever you're ready.
+
+When it says "All checks passed.", save your work to GitHub, even with TODOs left:
 
     git add .
     git commit -m "Add question: permit timelines"
