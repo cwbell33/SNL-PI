@@ -12,7 +12,8 @@ The `.claude/` and `.github/` folders were extracted into this folder on 2026-12
 
 ## Next tasks
 
-- [ ] Create a private GitHub repository: Stage 1 (free) of `governance/github-setup.md`
+- [x] Create a private GitHub repository: https://github.com/cwbell33/SNL-PI, pushed 2026-12-04
+- [ ] Finish Stage 1 of `governance/github-setup.md`: in Settings > Actions, allow only actions made by GitHub
 - [ ] Pay for Pro or Team and protect `main` (Stage 2) before inviting members
 - [ ] Add real members, levels and topics to `governance/contributors.json` (members run `python tools/snl.py join`)
 - [ ] Write the pilot question (an active debate bearing on the mission). Draft on branch `question/mha-accelerator-net-housing`; content paused
