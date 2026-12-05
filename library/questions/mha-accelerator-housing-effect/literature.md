@@ -164,9 +164,24 @@ For the question [Net housing effect of Seattle's MHA Accelerator fee cut](READM
 ### 12. Asquith, Mast and Reed (2023), "Local Effects of Large New Apartment Buildings in Low-Income Areas"
 
 - **Citation:** Brian J. Asquith, Evan Mast, Davin Reed. *Review of Economics and Statistics* 105(2): 359-375. DOI 10.1162/rest_a_01055. https://ideas.repec.org/a/tpr/restat/v105y2023i2p359-375.html
+- **Earlier version:** Upjohn Institute Working Paper 19-316 (December 2019), "Supply Shock Versus Demand Shock: The Local Effects of New Housing in Low-Income Areas." https://research.upjohn.org/up_workingpapers/316/ (PDF is 18.3 MB; not read).
+- **Plain-language summary:** Upjohn Institute research highlight, https://www.upjohn.org/research-highlights/new-apartment-buildings-low-income-areas-decrease-nearby-rents
 - **Type:** Peer-reviewed.
-- **Findings (abstract):** New buildings "decrease rents in nearby units by about 6%." They draw in-migration from low-income areas and absorb many high-income households, and amenity effects are too small to raise rents.
-- **For our question:** Direct evidence that suppressed construction means higher rents nearby. It's a local effect, not a citywide one.
+- **Data and method (working-paper abstract and Upjohn highlight):**
+  - New market-rate buildings with 50 or more units in low-income areas, completed in 2015 or 2016.
+  - Rents are Zillow listings, plus address histories of the buildings' residents.
+  - Comparison 1: rents within about a two-block radius versus a ring just beyond, out to a little over a third of a mile.
+  - Comparison 2: areas around buildings that would be completed later (2019).
+  - The cities are not named in these sources; TODO confirm in the paper.
+- **Findings:**
+  - New buildings "decrease rents in nearby units by about 6%" (published abstract), or "5 to 7 percent" across approaches (working-paper abstract).
+  - They increase in-migration from low-income areas (below two-thirds of the metro median income, per the highlight).
+  - "Results are driven by a large supply effect—we show that new buildings absorb many high-income households—that overwhelms any offsetting endogenous amenity effect."
+  - "Contrary to common concerns, new buildings slow local rent increases rather than initiate or accelerate them."
+- **For our question:**
+  - **What it shows:** strong evidence for the direction of the rent effect. New supply lowers nearby rents, even in low-income areas, which answers the worry that new buildings drive rents up.
+  - **What it doesn't give:** a citywide figure. It compares rents a couple of blocks away with rents a few blocks farther out, so it measures the local spillover, not how Seattle-wide rents respond to total housing supply. The citywide rent step in the working model still needs another estimate (TODO).
+  - **Relevance to MHA:** Krimmel and Wang find construction moved only "just across MHA lines," so this local rent benefit probably shifted a few blocks rather than disappearing. The rent effect matters most for any homes that are not built at all.
 - **Opened by:** TODO
 
 ### 13. Mast (2023), "The effect of new market-rate housing construction on the low-income housing market"
