@@ -12,10 +12,11 @@ The `.claude/` and `.github/` folders were extracted into this folder on 2026-12
 
 ## Next tasks
 
-- [ ] Create a private GitHub repository and follow `governance/github-setup.md`
-- [ ] Add real members, levels and topics to `governance/contributors.json`
-- [ ] Write the pilot question (an active debate bearing on the mission)
-- [ ] Have two members try the setup from scratch and note where they get stuck
+- [ ] Create a private GitHub repository: Stage 1 (free) of `governance/github-setup.md`
+- [ ] Pay for Pro or Team and protect `main` (Stage 2) before inviting members
+- [ ] Add real members, levels and topics to `governance/contributors.json` (members run `python tools/snl.py join`)
+- [ ] Write the pilot question (an active debate bearing on the mission). Draft on branch `question/mha-accelerator-net-housing`; content paused
+- [ ] Have two members try the setup from scratch and note where they get stuck. A first dry run on 2026-12-04 led to `doctor`, `join` and the step-by-step README
 - [ ] Link checker for source URLs (report only)
 - [ ] Discord onboarding: sign-up form, contributor terms, then repository invite
 - [ ] Design system for briefs, charts and maps
