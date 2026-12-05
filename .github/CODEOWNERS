@@ -1,0 +1,17 @@
+# Replace MAINTAINER with a real GitHub username, then remove the leading "# ".
+# Until these lines are active, nothing stops a pull request from changing the rules,
+# the checker or the checks workflow itself.
+# /AGENTS.md        @MAINTAINER
+# /CLAUDE.md        @MAINTAINER
+# /CONTRIBUTING.md  @MAINTAINER
+# /.gitignore       @MAINTAINER
+# /.gitattributes   @MAINTAINER
+# /tools/           @MAINTAINER
+# /tests/           @MAINTAINER
+# /templates/       @MAINTAINER
+# /governance/      @MAINTAINER
+# /.github/         @MAINTAINER
+# /.claude/         @MAINTAINER
+# /.agents/         @MAINTAINER
+# /approved/        @MAINTAINER
+# /publications/    @MAINTAINER

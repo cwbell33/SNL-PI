@@ -1,0 +1,27 @@
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: actions/checkout@v4
+        with:
+          path: proposed
+          persist-credentials: false
+      # Pull requests are judged by the checker and member levels already on the base branch.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: trusted
+          persist-credentials: false
+      - run: python -I trusted/tools/snl.py check --root proposed --trusted-people trusted/governance/contributors.json
+      # The proposed tests, so a change to the checker is tested before it is merged.
+      - run: python -I proposed/tests/test_snl.py

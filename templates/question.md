@@ -1,0 +1,38 @@
+---
+title: TODO
+type: question
+status: internal
+owner: {{owner}}
+human_cleaned_by: TODO
+priority: {{priority}}
+# queue: urgent | upcoming | foundational
+queue: foundational
+# required for urgent and upcoming (bill: urgent only)
+bill:
+deciding_body:
+next_date:
+---
+
+## Scope
+
+TODO
+
+## Local relevance
+
+TODO
+
+## Existing work
+
+TODO
+
+## Evidence that would answer it
+
+TODO
+
+## Sources
+
+<!-- One row per factual claim. Retrieved is YYYY-MM-DD. 'Opened by' is the handle of the person who actually read it. -->
+
+| Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
+| --- | --- | --- | --- | --- |
+| TODO | TODO | TODO | TODO | TODO |

@@ -1,0 +1,692 @@
+#!/usr/bin/env python3
+"""Institute repository tool. Standard library only (Python 3.8+).
+
+  python tools/snl.py new <type> <slug> --owner HANDLE --priority KEY
+  python tools/snl.py check              validate every contribution and every file
+  python tools/snl.py search WORDS...    look for existing work first
+  python tools/snl.py queue              open questions, most urgent first
+  python tools/snl.py index              rebuild INDEX.md
+  python tools/snl.py promote PATH       move internal work into promotion review
+  python tools/snl.py publish SLUG --editor HANDLE
+  python tools/snl.py sync-skills        copy .claude/skills to .agents/skills
+
+This tool never runs contributors' scripts. A person reviews and reruns them.
+"""
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+DEFAULT_ROOT = Path(__file__).resolve().parent.parent
+TYPES = {"question": "questions", "dataset": "datasets", "analysis": "analysis",
+         "visualization": "visualizations", "map": "maps"}
+PRIORITIES = ("housing", "mobility", "technology", "markets", "institutions")
+QUEUES = ("urgent", "upcoming", "foundational")
+TENETS = ("source", "reproducible", "ownership", "evidence", "uncertainty",
+          "established-research", "actionable", "plain", "correctable")
+FIELDS = {
+    "question": ("queue",),
+    "dataset": ("license", "retrieved", "data_dictionary", "cleaning_script"),
+    "analysis": ("kind",),
+    "visualization": ("data_file", "script", "units", "data_date"),
+    "map": ("layers", "data_year", "boundaries", "projection", "script"),
+}
+FILE_FIELDS = ("data_dictionary", "cleaning_script", "data_file", "script", "code")
+SECTIONS = {
+    "question": ("Scope", "Local relevance", "Existing work", "Evidence that would answer it"),
+    "dataset": ("Summary",),
+    "analysis": ("Finding", "Limitations"),
+    "visualization": ("What it shows",),
+    "map": ("What it shows",),
+}
+METHOD_SECTIONS = ("Question and decision", "Mission priority", "Datasets", "Steps to reproduce",
+                   "Framework and local fit", "Sensitivity and limitations",
+                   "Strongest counterargument", "AI use and human verification")
+PUBLIC_SECTIONS = ("Recommendation", "Mission goal", "Evidence", "Strongest counterargument",
+                   "Limits", "Corrections")
+MAX_BYTES = 20 * 1024 * 1024
+
+# Unfinished text: TODO or FIXME anywhere, or a value that is only a placeholder.
+PLACEHOLDER = re.compile(r"TODO|FIXME|(?i:\btodo\b|lorem ipsum)")
+PLACEHOLDER_ONLY = {"tbd", "tbc", "tba", "xxx", "?", "??", "???", "...", "\u2026", "-", "--", "\u2014"}
+
+# Secrets: known key formats, and passwords or keys written into code as quoted text.
+SECRETS = re.compile(
+    r"\bsk-[A-Za-z0-9_\-]{20,}"                       # OpenAI, Anthropic
+    r"|\b[sr]k_live_[A-Za-z0-9]{16,}"                 # Stripe
+    r"|\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{40,}"
+    r"|\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"                 # AWS
+    r"|\bAIza[0-9A-Za-z_\-]{35}"                      # Google
+    r"|\bxox[abposr]-[A-Za-z0-9-]{10,}"               # Slack
+    r"|-----BEGIN [A-Z ]*PRIVATE KEY-----")
+ASSIGNED_SECRET = re.compile(r"""(?i)(?:password|passwd|pwd|secret|token|api_?key)["']?\s*(?:=|:|<-)\s*"""
+                             r"""["']([^"'\s]{8,})["']""")
+FAKE_SECRET = re.compile(r"(?i)todo|your|example|sample|dummy|xxx|changeme|replace|placeholder|[<{$]")
+SECRET_SUFFIXES = (".pem", ".key", ".p12", ".pfx", ".ppk", ".jks", ".keystore", ".env")
+SECRET_NAMES = {".env", "id_rsa", "id_dsa", "id_ecdsa", "id_ed25519", "credentials.json",
+                ".netrc", "_netrc", ".pgpass"}
+ENV_EXAMPLES = {".env.example", ".env.sample", ".env.template"}
+
+# Files the checker cannot look inside, or that the rules keep out.
+BLOCKED = {}
+for _s in (".pdf",):
+    BLOCKED[_s] = "PDFs are not stored here (paywall risk); link to the source in '## Sources' instead"
+for _s in (".xlsx", ".xls", ".xlsm", ".xlsb", ".ods"):
+    BLOCKED[_s] = "spreadsheets cannot be checked for personal data; save the data as CSV"
+for _s in (".zip", ".7z", ".rar", ".gz", ".tgz", ".tar", ".bz2", ".xz"):
+    BLOCKED[_s] = "archives cannot be checked; commit the files themselves or a fetch script"
+for _s in (".sqlite", ".sqlite3", ".db", ".accdb", ".mdb"):
+    BLOCKED[_s] = "database files cannot be checked; export the tables as CSV"
+TEXT_SUFFIXES = {".md", ".csv", ".tsv", ".txt", ".json", ".geojson", ".py", ".r", ".rmd", ".qmd",
+                 ".ipynb", ".yml", ".yaml", ".sql", ".html", ".svg"}
+
+# Personal data columns. Bare "name" and "address" are allowed: neighborhood names and
+# permit or parcel addresses are normal in housing data.
+PERSONAL_EXACT = {"dob", "ssn", "fname", "lname", "mname", "phone", "telephone", "cellphone"}
+PERSONAL_PARTS = ("voterid", "voterregistrationnumber", "birthdate", "dateofbirth", "birthyear",
+                  "birthday", "email", "phonenumber", "phoneno", "firstname", "lastname", "fullname",
+                  "middlename", "givenname", "surname", "homeaddress", "mailingaddress",
+                  "residenceaddress", "residentialaddress", "socialsecurity", "driverslicense",
+                  "driverlicense")
+
+# Names Windows cannot check out. Members use Windows, Mac and Linux.
+WINDOWS_RESERVED = {"con", "prn", "aux", "nul"} | {f"{d}{i}" for d in ("com", "lpt") for i in range(1, 10)}
+BAD_NAME_CHARS = re.compile(r'[<>:"\\|?*\x00-\x1f]')
+
+
+def decode(data):
+    """Return (text, is_utf16). UTF-16 is what Windows PowerShell 5.1 and Excel 'Unicode Text' write."""
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return data.decode("utf-16", errors="replace"), True
+    sample = data[:4000]
+    quarter = len(sample) // 4
+    if quarter and sample.count(0) > quarter:
+        odd, even = sample[1::2].count(0), sample[0::2].count(0)
+        if odd > quarter and even * 8 < odd:
+            return data.decode("utf-16-le", errors="replace"), True
+        if even > quarter and odd * 8 < even:
+            return data.decode("utf-16-be", errors="replace"), True
+    return data.decode("utf-8-sig", errors="replace"), False
+
+
+def read(path):
+    return decode(path.read_bytes())[0]
+
+
+def parse(path):
+    """Return (front matter dict, body). Front matter is flat 'key: value' lines."""
+    text = read(path).replace("\r\n", "\n")
+    match = re.match(r"---\n(.*?)\n---\n?(.*)", text, re.S)
+    if not match:
+        return {}, text
+    meta = {}
+    for line in match.group(1).split("\n"):
+        if ":" not in line or line.lstrip().startswith("#"):
+            continue
+        key, value = line.split(":", 1)
+        value = value.strip()
+        if value.startswith("[") and value.endswith("]"):
+            meta[key.strip()] = [v.strip().strip("\"'") for v in value[1:-1].split(",") if v.strip()]
+        else:
+            meta[key.strip()] = value.strip("\"'")
+    return meta, match.group(2)
+
+
+def as_list(value):
+    """A front matter value as a list: 'bo' and '[bo]' both mean one name."""
+    if isinstance(value, list):
+        return value
+    return [value] if value else []
+
+
+def filled(value):
+    if isinstance(value, list):
+        return bool(value) and all(filled(v) for v in value)
+    text = str(value or "").strip()
+    return bool(text) and not PLACEHOLDER.search(text) and text.lower() not in PLACEHOLDER_ONLY
+
+
+def iso_date(value):
+    """Return the date for a strict YYYY-MM-DD value, else None."""
+    text = str(value or "").strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return None
+    try:
+        return date.fromisoformat(text)
+    except ValueError:
+        return None
+
+
+def past_date_problem(value):
+    found = iso_date(value)
+    if found is None:
+        return "must be a date written YYYY-MM-DD"
+    if found > date.today() + timedelta(days=1):
+        return "is in the future"
+    return None
+
+
+def sections(body):
+    found, name = {}, None
+    for line in re.sub(r"<!--.*?-->", "", body, flags=re.S).split("\n"):
+        heading = re.match(r"##\s+(.*)", line)
+        if heading:
+            name = heading.group(1).strip()
+            found[name] = []
+        elif name:
+            found[name].append(line)
+    return {k: "\n".join(v).strip() for k, v in found.items()}
+
+
+def table_rows(text):
+    rows = [[c.strip() for c in line.strip().strip("|").split("|")]
+            for line in text.split("\n") if line.strip().startswith("|")]
+    return [r for r in rows[2:] if any(r)]
+
+
+def need_sections(body, names, where, errors):
+    found = sections(body)
+    for name in names:
+        if not filled(found.get(name, "")):
+            errors.append(f"{where}: section '## {name}' is missing or unfinished")
+
+
+def handles(cell):
+    return [h.strip().lstrip("@") for h in re.split(r"[,;&/]|\s+and\s+", cell) if h.strip()]
+
+
+def need_sources(body, where, errors, people):
+    rows = table_rows(sections(body).get("Sources", ""))
+    if not rows:
+        errors.append(f"{where}: '## Sources' needs at least one row")
+    for number, row in enumerate(rows, 1):
+        if len(row) != 5 or not all(filled(c) for c in row):
+            errors.append(f"{where}: source row {number} needs all 5 columns "
+                          "(claim, source, page/table/field, retrieved, opened by)")
+            continue
+        problem = past_date_problem(row[3])
+        if problem:
+            errors.append(f"{where}: source row {number}: retrieved '{row[3]}' {problem}")
+        strangers = [h for h in handles(row[4]) if h not in people]
+        if strangers:
+            errors.append(f"{where}: source row {number}: 'Opened by' must be the handle of a registered "
+                          f"member who opened it, not '{', '.join(strangers)}'")
+
+
+def read_people(path):
+    return {p["handle"]: p for p in json.loads(read(path))["contributors"]}
+
+
+def load_people(root, errors, trusted=None):
+    """Members from this tree. With 'trusted' (the base branch's file), levels and topics come
+    from there, and people new in this change count as plain members until it is merged."""
+    try:
+        people = read_people(root / "governance" / "contributors.json")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        errors.append(f"governance/contributors.json: cannot read ({exc})")
+        return {}
+    if trusted is None:
+        return people
+    try:
+        base = read_people(Path(trusted))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        errors.append(f"trusted contributors file: cannot read ({exc})")
+        return {}
+    return {handle: base.get(handle) or dict(person, level="member", topics=[])
+            for handle, person in people.items()}
+
+
+def in_folder(folder, name):
+    """True if 'name' is a file inside 'folder', spelled exactly as on disk (Linux is case-sensitive)."""
+    cur = folder
+    for part in name.split("/"):
+        if part in ("", ".", "..") or not cur.is_dir() or part not in os.listdir(str(cur)):
+            return False
+        cur = cur / part
+    return cur.is_file() and not cur.is_symlink()
+
+
+def repo_files(root):
+    """Relative paths of every file that is, or could be, committed. Falls back to every file."""
+    try:
+        out = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", "--others",
+                              "--exclude-standard"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                             check=True, timeout=120).stdout
+        return sorted({n for n in out.decode("utf-8", "replace").split("\0") if n})
+    except (OSError, subprocess.SubprocessError):
+        pass
+    found = []
+    for folder, dirs, files in os.walk(str(root)):
+        dirs[:] = [d for d in dirs if d != ".git"]
+        base = Path(folder)
+        for name in dirs + files:
+            path = base / name
+            if name in files or path.is_symlink():
+                found.append(path.relative_to(root).as_posix())
+    return sorted(found)
+
+
+def name_problem(part):
+    if BAD_NAME_CHARS.search(part):
+        return "has a character Windows cannot use"
+    if part.endswith((".", " ")):
+        return "ends with a dot or space, which Windows cannot keep"
+    if part.split(".")[0].strip().lower() in WINDOWS_RESERVED:
+        return "is a reserved name on Windows"
+    return None
+
+
+def check_names(paths, errors):
+    seen, reported = {}, set()
+    for rel in paths:
+        parts = rel.split("/")
+        for part in parts:
+            problem = name_problem(part)
+            if problem:
+                errors.append(f"{rel}: '{part}' {problem}; rename it")
+                break
+        for i in range(1, len(parts) + 1):
+            prefix = "/".join(parts[:i])
+            first = seen.setdefault(prefix.lower(), prefix)
+            if first != prefix and prefix.lower() not in reported:
+                reported.add(prefix.lower())
+                errors.append(f"{prefix}: differs from '{first}' only in capitals; Windows and Mac "
+                              "treat them as one file")
+
+
+def secret_file(name):
+    low = name.lower()
+    if low in ENV_EXAMPLES:
+        return False
+    return low in SECRET_NAMES or low.startswith(".env.") or low.endswith(SECRET_SUFFIXES)
+
+
+def has_secret(text):
+    if SECRETS.search(text):
+        return True
+    return any(not FAKE_SECRET.search(m.group(1)) for m in ASSIGNED_SECRET.finditer(text))
+
+
+def personal(header):
+    low = header.lower()
+    compact = re.sub(r"[^a-z0-9]", "", low)
+    tokens = set(re.split(r"[^a-z0-9]+", low))
+    return (compact in PERSONAL_EXACT or bool(tokens & {"dob", "ssn", "fname", "lname"})
+            or any(part in compact for part in PERSONAL_PARTS))
+
+
+def personal_columns(text):
+    """Look at the first few lines, so a title line above the header does not hide it."""
+    lines = [line for line in text.splitlines() if line.strip()][:5]
+    cells = {c.strip().strip("\"'").strip() for line in lines for c in re.split(r"[,;\t|]", line)}
+    return sorted(c for c in cells if c and personal(c))
+
+
+def scan_file(root, rel, errors):
+    path = root / rel
+    if path.is_symlink():
+        errors.append(f"{rel}: links are not allowed")
+        return
+    if not path.is_file():
+        return
+    suffix = path.suffix.lower()
+    if secret_file(path.name):
+        errors.append(f"{rel}: secret-style files are not allowed")
+    if suffix in BLOCKED:
+        errors.append(f"{rel}: {BLOCKED[suffix]}")
+    if path.stat().st_size > MAX_BYTES:
+        errors.append(f"{rel}: over 20 MB; commit a fetch script and a link instead")
+        return
+    text, utf16 = decode(path.read_bytes())
+    if utf16 and suffix in TEXT_SUFFIXES:
+        errors.append(f"{rel}: saved as UTF-16; save it as UTF-8")
+    if has_secret(text):
+        errors.append(f"{rel}: looks like it contains a key or password")
+    if suffix in (".csv", ".tsv") or (suffix == ".txt" and "\t" in text[:2000]):
+        bad = personal_columns(text)
+        if bad:
+            errors.append(f"{rel}: possible personal data columns: {', '.join(bad)} "
+                          "(rename a column if it is not about individual people)")
+
+
+def check_entry(root, folder, stage, people, errors):
+    where = folder.relative_to(root).as_posix()
+    readme = folder / "README.md"
+    if not readme.is_file():
+        errors.append(f"{where}: missing README.md")
+        return
+    meta, body = parse(readme)
+    kind = meta.get("type")
+    if kind not in TYPES:
+        errors.append(f"{where}: type must be one of {', '.join(TYPES)}")
+        return
+    for key in ("title", "owner", "human_cleaned_by", "priority", "status") + FIELDS[kind]:
+        if not filled(meta.get(key)):
+            errors.append(f"{where}: '{key}' is missing or unfinished")
+    if meta.get("status") != stage:
+        errors.append(f"{where}: status must be '{stage}' in this folder")
+    if meta.get("priority") not in PRIORITIES:
+        errors.append(f"{where}: priority must be one of {', '.join(PRIORITIES)}")
+    owner = meta.get("owner")
+    if owner not in people:
+        errors.append(f"{where}: owner '{owner}' is not in governance/contributors.json")
+    if meta.get("human_cleaned_by") != owner:
+        errors.append(f"{where}: human_cleaned_by must be the owner, who has read and cleaned it")
+    required = list(SECTIONS[kind])
+    if kind == "question":
+        if meta.get("queue") not in QUEUES:
+            errors.append(f"{where}: queue must be one of {', '.join(QUEUES)}")
+        if meta.get("queue") in ("urgent", "upcoming"):
+            for key in ("deciding_body", "next_date"):
+                if not filled(meta.get(key)):
+                    errors.append(f"{where}: '{key}' is required for {meta['queue']} questions")
+        if meta.get("queue") == "urgent" and not filled(meta.get("bill")):
+            errors.append(f"{where}: urgent questions need the bill or ordinance in 'bill'")
+        if filled(meta.get("next_date")) and iso_date(meta["next_date"]) is None:
+            errors.append(f"{where}: next_date must be YYYY-MM-DD")
+    if kind == "dataset" and filled(meta.get("retrieved")):
+        problem = past_date_problem(meta["retrieved"])
+        if problem:
+            errors.append(f"{where}: retrieved '{meta['retrieved']}' {problem}")
+    if kind == "analysis":
+        if meta.get("kind") not in ("applied", "descriptive"):
+            errors.append(f"{where}: kind must be 'applied' or 'descriptive'")
+        if meta.get("kind") == "applied":
+            for key in ("framework", "framework_source"):
+                if not filled(meta.get(key)):
+                    errors.append(f"{where}: applied analysis needs '{key}' (peer reviewed)")
+            required.append("Local fit")
+        if not filled(meta.get("code")):
+            errors.append(f"{where}: 'code' must list the files that rerun the calculations")
+    for key in FILE_FIELDS:
+        values = meta.get(key)
+        if not filled(values):
+            continue
+        for name in as_list(values):
+            if "\\" in name:
+                errors.append(f"{where}: '{key}' uses backslashes in '{name}'; write it with / "
+                              "(for example scripts/clean.py)")
+            elif not in_folder(folder, name):
+                errors.append(f"{where}: '{key}' points to '{name}', which is not a file in this folder "
+                              "(the name must match exactly, including capitals)")
+    need_sections(body, required, where, errors)
+    need_sources(body, where, errors, people)
+    if stage == "approved":
+        check_promotion(root, folder, meta, people, errors)
+
+
+def check_promotion(root, folder, meta, people, errors):
+    where = folder.relative_to(root).as_posix()
+    method = folder / "methodology.md"
+    if method.is_file():
+        need_sections(parse(method)[1], METHOD_SECTIONS, f"{where}/methodology.md", errors)
+    else:
+        errors.append(f"{where}: missing methodology.md")
+    if not filled(meta.get("datasets")):
+        errors.append(f"{where}: 'datasets' must list the data used (paths or URLs)")
+    authors = {meta.get("owner")} | set(as_list(meta.get("contributors")))
+    passed = {}
+    for path in sorted((folder / "reviews").glob("*.md")):
+        review, body = parse(path)
+        name = path.relative_to(root).as_posix()
+        reviewer, role = review.get("reviewer"), review.get("role")
+        person = people.get(reviewer)
+        if person is None or reviewer in authors:
+            errors.append(f"{name}: reviewer must be a registered member who did not write the work")
+            continue
+        rows = {r[0]: r[1].lower() for r in table_rows(sections(body).get("Tenets", "")) if len(r) > 1}
+        failed = [t for t in TENETS if rows.get(t) != "pass"]
+        if review.get("verdict") != "pass" or failed:
+            errors.append(f"{name}: not passed (open tenets: {', '.join(failed) or 'none, verdict not pass'})")
+            continue
+        level = person.get("level")
+        in_topic = meta.get("priority") in person.get("topics", [])
+        if role == "subject" and level in ("domain-reviewer", "editor", "maintainer") and in_topic:
+            passed["subject"] = reviewer
+        elif role == "skeptic" and level in ("trusted", "domain-reviewer", "editor", "maintainer"):
+            passed["skeptic"] = reviewer
+        else:
+            errors.append(f"{name}: {reviewer} lacks the level or topic to review as '{role}'")
+    if set(passed) != {"subject", "skeptic"} or passed["subject"] == passed["skeptic"]:
+        errors.append(f"{where}: needs passing reviews from a subject reviewer and a different skeptic")
+
+
+def check_publication(root, folder, people, errors):
+    where = folder.relative_to(root).as_posix()
+    readme = folder / "README.md"
+    if not readme.is_file():
+        errors.append(f"{where}: missing README.md")
+        return
+    meta, body = parse(readme)
+    for key in ("title", "source", "editor", "release_approved_by", "contributors", "version"):
+        if not filled(meta.get(key)):
+            errors.append(f"{where}: '{key}' is missing or unfinished")
+    if meta.get("status") != "public":
+        errors.append(f"{where}: status must be 'public'")
+    source = str(meta.get("source", ""))
+    if not re.fullmatch(r"approved/[a-z0-9-]+", source) or not (root / source / "README.md").is_file():
+        errors.append(f"{where}: source must be an existing approved/<slug>")
+        author = None
+    else:
+        author = parse(root / source / "README.md")[0].get("owner")
+    for key in ("editor", "release_approved_by"):
+        person = people.get(meta.get(key), {})
+        if person.get("level") not in ("editor", "maintainer"):
+            errors.append(f"{where}: '{key}' must be a registered editor or maintainer")
+    if author and meta.get("editor") == author:
+        errors.append(f"{where}: the editor must be someone other than the main author")
+    need_sections(body, PUBLIC_SECTIONS, where, errors)
+    need_sources(body, where, errors, people)
+
+
+def entries(root):
+    """Yield (stage, folder) for every contribution."""
+    for kind in TYPES.values():
+        base = root / "library" / kind
+        for folder in sorted(base.iterdir()) if base.is_dir() else []:
+            if folder.is_dir():
+                yield "internal", folder
+    for stage, name in (("approved", "approved"), ("public", "publications")):
+        base = root / name
+        for folder in sorted(base.iterdir()) if base.is_dir() else []:
+            if folder.is_dir():
+                yield stage, folder
+
+
+def skill_files(root, top):
+    base = root / top / "skills"
+    return {p.relative_to(base).as_posix(): read(p).replace("\r\n", "\n")
+            for p in base.rglob("*") if p.is_file()}
+
+
+def summary(root):
+    for stage, folder in entries(root):
+        readme = folder / "README.md"
+        if readme.is_file():
+            yield stage, folder.relative_to(root).as_posix(), parse(readme)
+
+
+def index_text(root):
+    lines = ["# Index", "", "Generated by `python tools/snl.py index`. Read this before opening files.", "",
+             "| Path | Stage | Type | Priority | Title |", "| --- | --- | --- | --- | --- |"]
+    for stage, where, (meta, _) in summary(root):
+        cells = (where, stage, meta.get("type", "publication"), meta.get("priority", ""), meta.get("title", ""))
+        lines.append("| " + " | ".join(str(c).replace("|", "/") for c in cells) + " |")
+    return "\n".join(lines) + "\n"
+
+
+def check(root, trusted_people=None):
+    errors = []
+    people = load_people(root, errors, trusted_people)
+    for stage, folder in entries(root):
+        if folder.is_symlink():
+            errors.append(f"{folder.name}: links are not allowed")
+        elif stage == "public":
+            check_publication(root, folder, people, errors)
+        else:
+            check_entry(root, folder, stage, people, errors)
+    for top in ("library", "library/questions", "library/datasets", "library/analysis",
+                "library/visualizations", "library/maps", "approved", "publications"):
+        base = root / top
+        for path in base.iterdir() if base.is_dir() else []:
+            if path.is_file() and path.name != ".gitkeep":
+                errors.append(f"{path.relative_to(root).as_posix()}: put work in its own folder")
+    library = root / "library"
+    for path in library.iterdir() if library.is_dir() else []:
+        if path.is_dir() and path.name not in TYPES.values():
+            errors.append(f"library/{path.name}: unknown folder; use one of {', '.join(TYPES.values())}")
+    if skill_files(root, ".claude") != skill_files(root, ".agents"):
+        errors.append("skills differ: run 'python tools/snl.py sync-skills'")
+    files = repo_files(root)
+    check_names(files, errors)
+    for rel in files:
+        scan_file(root, rel, errors)
+    index = root / "INDEX.md"
+    if not index.is_file() or read(index).replace("\r\n", "\n") != index_text(root):
+        errors.append("INDEX.md is out of date: run 'python tools/snl.py index'")
+    return errors
+
+
+def slug_ok(slug):
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+        sys.exit("slug must be lowercase words joined by hyphens")
+    if slug in WINDOWS_RESERVED:
+        sys.exit(f"'{slug}' is a reserved name on Windows; choose another")
+    if any(folder.name == slug for folder in DEFAULT_ROOT.glob("*/**/" + slug)):
+        sys.exit(f"'{slug}' already exists")
+
+
+def template(name, values):
+    text = read(DEFAULT_ROOT / "templates" / f"{name}.md")
+    for key, value in values.items():
+        text = text.replace("{{" + key + "}}", value)
+    return text
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(text.encode("utf-8"))
+
+
+def write_index():
+    write(DEFAULT_ROOT / "INDEX.md", index_text(DEFAULT_ROOT))
+
+
+def cmd_new(args):
+    slug_ok(args.slug)
+    folder = DEFAULT_ROOT / "library" / TYPES[args.type] / args.slug
+    write(folder / "README.md", template(args.type, {"owner": args.owner, "priority": args.priority}))
+    write_index()
+    print(f"Created {folder.relative_to(DEFAULT_ROOT).as_posix()}/README.md")
+
+
+def cmd_promote(args):
+    source = Path(args.path).resolve()
+    if (DEFAULT_ROOT / "library") not in source.parents or not (source / "README.md").is_file():
+        sys.exit("give a contribution folder under library/")
+    target = DEFAULT_ROOT / "approved" / source.name
+    if target.exists():
+        sys.exit(f"{target.name} is already in approved/")
+    shutil.move(str(source), str(target))
+    text = read(target / "README.md").replace("status: internal", "status: approved", 1)
+    if "\ndatasets:" not in text:
+        text = text.replace("status: approved", "status: approved\ndatasets: [TODO]\ncontributors: []", 1)
+    write(target / "README.md", text)
+    write(target / "methodology.md", template("methodology", {}))
+    for role in ("subject", "skeptic"):
+        write(target / "reviews" / f"{role}.md", template("review", {"role": role}))
+    write_index()
+    print(f"Moved to approved/{target.name}. It will fail checks until the methodology "
+          "and both reviews are complete. Open it as a pull request.")
+
+
+def cmd_publish(args):
+    if not re.fullmatch(r"[a-z0-9-]+", args.slug) or not (DEFAULT_ROOT / "approved" / args.slug).is_dir():
+        sys.exit("no such folder in approved/")
+    target = DEFAULT_ROOT / "publications" / args.slug / "README.md"
+    if target.exists():
+        sys.exit("already drafted")
+    write(target, template("publication", {"slug": args.slug, "editor": args.editor}))
+    write_index()
+    print(f"Drafted publications/{args.slug}/README.md")
+
+
+def cmd_search(args):
+    words = [w.lower() for w in args.words]
+    hits = []
+    for stage, where, (meta, body) in summary(DEFAULT_ROOT):
+        text = (where + " " + str(meta) + " " + body).lower()
+        score = sum(w in text for w in words)
+        if score:
+            hits.append((-score, where, stage, meta.get("title", "")))
+    for _, where, stage, title in sorted(hits):
+        print(f"{where}  [{stage}]  {title}")
+    if not hits:
+        print("No existing work matched. Try other words before starting.")
+
+
+def cmd_queue(_):
+    items = [(QUEUES.index(m["queue"]), m.get("next_date") or "9999", where, m)
+             for _, where, (m, _) in summary(DEFAULT_ROOT)
+             if m.get("type") == "question" and m.get("queue") in QUEUES]
+    for rank, when, where, meta in sorted(items, key=lambda i: i[:3]):
+        print(f"{QUEUES[rank]:<13}{'-' if when == '9999' else when:<12}{meta.get('title', '')}  ({where})")
+    if not items:
+        print("The queue is empty.")
+
+
+def cmd_index(_):
+    write_index()
+    print("Wrote INDEX.md")
+
+
+def cmd_sync(_):
+    for name, text in skill_files(DEFAULT_ROOT, ".claude").items():
+        write(DEFAULT_ROOT / ".agents" / "skills" / name, text)
+    print("Copied .claude/skills to .agents/skills")
+    extra = set(skill_files(DEFAULT_ROOT, ".agents")) - set(skill_files(DEFAULT_ROOT, ".claude"))
+    if extra:
+        print("Remove by hand, no longer in .claude/skills:", ", ".join(sorted(extra)))
+
+
+def cmd_check(args):
+    errors = check(Path(args.root).resolve(), args.trusted_people)
+    for error in errors:
+        print("FAIL", error)
+    print(f"{len(errors)} problem(s)" if errors else "All checks passed.")
+    sys.exit(1 if errors else 0)
+
+
+def main(argv=None):
+    # A Windows console or redirected output may not handle every character in a title.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("new"); p.add_argument("type", choices=TYPES); p.add_argument("slug")
+    p.add_argument("--owner", required=True); p.add_argument("--priority", required=True, choices=PRIORITIES)
+    p.set_defaults(func=cmd_new)
+    p = sub.add_parser("check"); p.add_argument("--root", default=str(DEFAULT_ROOT))
+    p.add_argument("--trusted-people", help="contributors.json from the base branch (used by CI)")
+    p.set_defaults(func=cmd_check)
+    p = sub.add_parser("search"); p.add_argument("words", nargs="+"); p.set_defaults(func=cmd_search)
+    sub.add_parser("queue").set_defaults(func=cmd_queue)
+    sub.add_parser("index").set_defaults(func=cmd_index)
+    p = sub.add_parser("promote"); p.add_argument("path"); p.set_defaults(func=cmd_promote)
+    p = sub.add_parser("publish"); p.add_argument("slug"); p.add_argument("--editor", required=True)
+    p.set_defaults(func=cmd_publish)
+    sub.add_parser("sync-skills").set_defaults(func=cmd_sync)
+    args = parser.parse_args(argv)
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()
