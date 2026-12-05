@@ -31,6 +31,15 @@ Then:
 
 Secret scanning for private repositories is a Team add-on (GitHub Secret Protection, $19 per active committer per month). The checker and `.gitignore` cover the basics without it.
 
+## Welcoming a new member
+
+1. **Invite them.** Ask for their GitHub username on Discord. Then go to the repository's **Settings > Collaborators > Add people** (on Team: the organization's **People** page) and invite them.
+2. **Send this welcome message:**
+
+   > Welcome! GitHub just emailed you an invitation to our research repository; accept it first. Then open the repository's README (https://github.com/cwbell33/SNL-PI#readme), copy the prompt under "Easiest setup", and paste it into Claude Code or another coding assistant. It sets up your computer, adds you as a member, and shows you the library. Ask here if you get stuck.
+
+3. **Approve their "Add … as a member" pull request** when they post it. It changes only `governance/contributors.json` and gives them the `member` level. Raising a level, such as to reviewer, is a separate change a maintainer makes by hand.
+
 ## Known limits
 
 - The `checks` workflow runs from the pull request's own copy of `.github/workflows/`, so a pull request could weaken it. Code owner review on `/.github/` is what stops that. Forcing a specific workflow to pass appears to need GitHub Enterprise.

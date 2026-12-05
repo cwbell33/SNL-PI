@@ -383,6 +383,19 @@ class Checks(unittest.TestCase):
         rules = (Path(__file__).resolve().parent.parent / ".gitignore").read_text(encoding="utf-8")
         self.assertIn("\nraw/", rules)
 
+    # Agent setup for new members
+
+    def test_setup_prompt_points_to_a_real_skill(self):
+        repo = Path(__file__).resolve().parent.parent
+        readme = (repo / "README.md").read_text(encoding="utf-8")
+        for top in (".claude", ".agents"):
+            path = f"{top}/skills/member-setup/SKILL.md"
+            self.assertIn(path, readme)
+            skill = (repo / path).read_text(encoding="utf-8")
+            self.assertIn("name: member-setup", skill)
+            self.assertIn("snl.py join", skill)
+        self.assertIn("## Working with members", (repo / "AGENTS.md").read_text(encoding="utf-8"))
+
     # PDFs and the index
 
     def test_pdf_fails(self):

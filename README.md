@@ -2,9 +2,27 @@
 
 A member research repository. The "back end" is this Git repository, a small Python checker and pull request review. There is no server or database to run.
 
-New here? Do **Setup** once, then follow **Your first contribution**. Ask on Discord if you get stuck. Words like *handle*, *slug* and *clean* are explained in `CONTRIBUTING.md`.
+New here? The easiest start is to let your AI assistant set things up (next section). Otherwise do **Setup by hand** once, then follow **Your first contribution**. Ask on Discord if you get stuck. Words like *handle*, *slug* and *clean* are explained in `CONTRIBUTING.md`.
 
-## Setup (once)
+## Easiest setup: let your AI assistant do it
+
+You need a GitHub account and an invitation to this repository. Send your GitHub username to a maintainer on Discord, then accept the email GitHub sends you. Then open Claude Code, or another coding assistant, and paste this:
+
+```
+I'm joining the Seattle New Liberal Policy Institute research repository on GitHub
+(cwbell33/SNL-PI, private; I have accepted the invitation). I'm not a software developer.
+Please set up my computer for it. Do the steps yourself and explain them in plain words:
+1. Make sure Git, Python 3 and the GitHub CLI (gh) are installed. Ask me before installing anything.
+2. Sign me in with "gh auth login --web". I will enter the code on GitHub myself.
+   Then run "gh auth setup-git".
+3. Download the repository with "gh repo clone cwbell33/SNL-PI" into my Documents folder.
+4. In the downloaded folder, open .claude/skills/member-setup/SKILL.md
+   (or .agents/skills/member-setup/SKILL.md) and follow it to finish.
+```
+
+It will ask your name and Discord username, add you as a member, and show you the library. From then on, ask it in plain words: "start a new question about bus lanes", "save my work", "send it for review".
+
+## Setup by hand (once)
 
 1. **GitHub account.** Create one at github.com if you don't have one. Your GitHub username is your *handle* here. Send it to a maintainer on Discord and ask for access to the repository.
 2. **Git and Python.**
