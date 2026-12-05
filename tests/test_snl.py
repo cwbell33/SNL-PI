@@ -471,6 +471,26 @@ class Checks(unittest.TestCase):
             for label in ("<h4>City</h4>", "<h4>State</h4>", "<h4>Regional &amp; transit agencies</h4>"):
                 self.assertIn(label, home)
 
+    def test_site_shows_notes_files_and_links_within_the_folder(self):
+        self.put("library/questions/q/README.md", question().replace(
+            "## Scope\n\ntext", "## Scope\n\nSee [the reading list](literature.md) and [data](d.csv). "
+            "Not [outside](../../../governance/contributors.json) or [secret](.env)."))
+        self.put("library/questions/q/literature.md", "# Reading list\n\n- Paper one, back to [README](README.md)\n")
+        self.put("library/questions/q/notes.md", "No heading here.\n")
+        self.put("library/questions/q/d.csv", "route,riders\n7,1\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            website.build(self.root, out)
+            page = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
+        self.assertIn('<a href="#doc-literature-md">the reading list</a>', page)
+        self.assertIn('<section class="doc prose" id="doc-literature-md"><h2>Reading list</h2>', page)
+        self.assertIn('<a href="#main">README</a>', page)
+        self.assertIn('<h2>notes.md</h2><p>No heading here.</p>', page)
+        self.assertIn('<a href="../files/library/questions/q/d.csv">data</a>', page)
+        self.assertNotIn("contributors.json\"", page)
+        self.assertNotIn('href=".env"', page)
+        self.assertIn("Not outside or secret.", page)
+
     def test_site_will_not_overwrite_another_folder(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "notes.txt").write_text("keep me", encoding="utf-8")

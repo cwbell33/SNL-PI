@@ -42,16 +42,22 @@ def esc(text):
     return html.escape(str(text), quote=True)
 
 
-def inline(text):
-    """Escape, then allow `code`, **bold**, *italic*, [text](https://...) and bare https addresses."""
+def inline(text, link=None):
+    """Escape, then allow `code`, **bold**, *italic*, [text](https://...) and bare https addresses.
+    'link', if given, turns a relative target such as literature.md into a safe address, or None."""
     codes = []
 
     def keep(match):
         codes.append(match.group(1))
         return f"\x00{len(codes) - 1}\x00"
 
+    def relative(match):
+        href = link(match.group(2)) if link else None
+        return f'<a href="{esc(href)}">{match.group(1)}</a>' if href else match.group(1)
+
     out = re.sub(r"`([^`]+)`", keep, esc(text))
     out = re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", r'<a href="\2">\1</a>', out)
+    out = re.sub(r"\[([^\]]+)\]\(([A-Za-z0-9_./-]+)\)", relative, out)
     out = re.sub(r'(?<![="\w>])(https?://[^\s<]+[^\s<.,;:)])', r'<a href="\1">\1</a>', out)
     out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", out)
     out = re.sub(r"(?<![\*\w])\*(?!\s)(.+?)(?<!\s)\*(?![\*\w])", r"<em>\1</em>", out)
@@ -62,8 +68,9 @@ def cells(line):
     return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
-def markdown(text):
-    """A small, safe Markdown subset: headings, paragraphs, lists, tables, quotes, code blocks."""
+def markdown(text, link=None):
+    """A small, safe Markdown subset: headings, paragraphs, lists, tables, quotes, code blocks.
+    'link' resolves relative links; see inline()."""
     lines = re.sub(r"<!--.*?-->", "", text.replace("\r\n", "\n"), flags=re.S).split("\n")
     out, para, i = [], [], 0
 
@@ -71,7 +78,7 @@ def markdown(text):
         if para:
             text = " ".join(para)
             style = "" if snl.filled(text) else ' class="missing"'  # an unwritten TODO section
-            out.append(f"<p{style}>{inline(text)}</p>")
+            out.append(f"<p{style}>{inline(text, link)}</p>")
             para.clear()
 
     while i < len(lines):
@@ -90,7 +97,7 @@ def markdown(text):
         elif heading:
             flush()
             level = min(max(len(heading.group(1)), 2), 6)  # the page title is the only h1
-            out.append(f"<h{level}>{inline(heading.group(2))}</h{level}>")
+            out.append(f"<h{level}>{inline(heading.group(2), link)}</h{level}>")
         elif line.startswith("|"):
             flush()
             rows = []
@@ -102,8 +109,8 @@ def markdown(text):
             body = rows[2:] if head else rows
             table = ["<div class=\"tablewrap\"><table>"]
             if head:
-                table.append("<thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead>")
-            table.append("<tbody>" + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in row) + "</tr>"
+                table.append("<thead><tr>" + "".join(f"<th>{inline(c, link)}</th>" for c in head) + "</tr></thead>")
+            table.append("<tbody>" + "".join("<tr>" + "".join(f"<td>{inline(c, link)}</td>" for c in row) + "</tr>"
                                              for row in body if any(row)) + "</tbody></table></div>")
             out.append("".join(table))
         elif re.match(r"([-*+]|\d+[.)])\s+", line):
@@ -114,7 +121,7 @@ def markdown(text):
                 items.append(re.sub(r"^\s*([-*+]|\d+[.)])\s+", "", lines[i]))
                 i += 1
             i -= 1
-            out.append(f"<{tag}>" + "".join(f"<li>{inline(item)}</li>" for item in items) + f"</{tag}>")
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(item, link)}</li>" for item in items) + f"</{tag}>")
         elif line.startswith(">"):
             flush()
             quoted = []
@@ -122,7 +129,7 @@ def markdown(text):
                 quoted.append(lines[i].strip()[1:].strip())
                 i += 1
             i -= 1
-            out.append(f"<blockquote>{inline(' '.join(quoted))}</blockquote>")
+            out.append(f"<blockquote>{inline(' '.join(quoted), link)}</blockquote>")
         elif re.fullmatch(r"(-{3,}|\*{3,})", line):
             flush()
             out.append("<hr>")
@@ -347,9 +354,38 @@ def file_link(path, rel):
     return "../files/" + quote(f"{path}/{rel}")
 
 
+def notes_of(files):
+    """Extra Markdown files shown on the project page, such as literature.md, with their anchors."""
+    docs = [(rel, f) for rel, f in files if f.suffix.lower() == ".md"
+            and rel not in ("README.md", "methodology.md") and not rel.startswith("reviews/")]
+    return [(rel, f, "doc-" + re.sub(r"[^a-z0-9]+", "-", rel.lower()).strip("-")) for rel, f in docs]
+
+
+def resolver(path, files, notes):
+    """Turn a relative link inside a contribution into a safe address on this page, or None."""
+    names = {rel for rel, _ in files}
+    anchors = {rel: anchor for rel, _, anchor in notes}
+
+    def link(target):
+        target = target[2:] if target.startswith("./") else target
+        if not target or target.startswith("/") or ".." in target.split("/"):
+            return None
+        if target in ("README.md", "methodology.md"):
+            return "#main"
+        if target in anchors:
+            return "#" + anchors[target]
+        if target in names:
+            return file_link(path, target)
+        return None
+
+    return link
+
+
 def project(root, item, out):
     path, meta = item["path"], item["meta"]
     files = copy_files(root, path, out)
+    notes = notes_of(files)
+    link = resolver(path, files, notes)
     topic = snl.TOPICS[item["topic"]]
     parts = [head(f"{item['title']} · Library", "../") + top("../"),
              '<main id="main" class="wrap narrow">',
@@ -362,7 +398,11 @@ def project(root, item, out):
                      "thing(s) still to fill in before review (show details)</summary><ul>"
                      + "".join(f"<li>{esc(p)}</li>" for p in item["problems"]) + "</ul></details>")
     parts.append(f'<section><h2>Key facts</h2>{facts(item)}</section>')
-    parts.append(f'<article class="prose">{markdown(item["body"])}</article>')
+    parts.append(f'<article class="prose">{markdown(item["body"], link)}</article>')
+    for rel, file, anchor in notes:
+        text = snl.decode(file.read_bytes())[0]
+        title = "" if re.search(r"(?m)^#\s+\S", text) else f"<h2>{esc(rel)}</h2>"
+        parts.append(f'<section class="doc prose" id="{anchor}">{title}{markdown(text, link)}</section>')
     images = [(rel, f) for rel, f in files if f.suffix.lower() in IMAGES]
     if images:
         parts.append('<section><h2>Charts and maps</h2><div class="gallery">' + "".join(
@@ -380,7 +420,7 @@ def project(root, item, out):
         parts.append("</section>")
     method = root / path / "methodology.md"
     if method.is_file():
-        parts.append(f'<section><h2>Methodology</h2><div class="prose">{markdown(snl.parse(method)[1])}</div></section>')
+        parts.append(f'<section><h2>Methodology</h2><div class="prose">{markdown(snl.parse(method)[1], link)}</div></section>')
     reviews = sorted((root / path / "reviews").glob("*.md"))
     if reviews:
         rows = []
@@ -459,6 +499,7 @@ STYLE = """:root {
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+[id] { scroll-margin-top: 84px; }
 body { margin: 0; font-size: 16px; }
 a { color: var(--accent); }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -514,6 +555,8 @@ h1 { font-size: 2rem; line-height: 1.2; margin: 6px 0 10px; }
 .facts dt { color: var(--muted); } .facts dd { margin: 0; overflow-wrap: anywhere; }
 .missing { color: var(--draft); font-style: italic; }
 section { margin: 26px 0; }
+.doc { border-top: 3px solid var(--line); margin-top: 40px; padding-top: 6px; }
+.prose { overflow-wrap: break-word; } .prose a { overflow-wrap: anywhere; }
 .prose h2 { font-size: 1.3rem; margin-top: 28px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
 .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 table { border-collapse: collapse; width: 100%; font-size: .92rem; }
