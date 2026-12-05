@@ -422,17 +422,32 @@ class Checks(unittest.TestCase):
     def test_join_adds_a_member_safely(self):
         self.put("governance/contributors.json", snl.people_json({"_levels": "member | maintainer",
                                                                   "contributors": PEOPLE}))
-        self.cli("join", "--handle", "new-member", "--name", "Néw Member", "--discord", "newbie")
+        self.cli("join", "--handle", "new-member", "--name", "Néw Member")
         added = snl.read_people(self.root / "governance" / "contributors.json")["new-member"]
-        self.assertEqual(added, {"handle": "new-member", "name": "Néw Member", "discord": "newbie",
-                                 "level": "member", "topics": []})
+        self.assertEqual(added, {"handle": "new-member", "name": "Néw Member", "level": "member", "topics": []})
         self.assertIn("_levels", json.loads(snl.read(self.root / "governance" / "contributors.json")))
         self.put("library/questions/q/README.md", question(owner="new-member").replace("| ann |", "| new-member |"))
         self.assertEqual(self.errors(), "")
-        self.assertIn("already in", str(self.cli("join", "--handle", "New-Member", "--name", "x",
-                                                 "--discord", "x")[0]))
-        self.assertIn("GitHub username", str(self.cli("join", "--handle", "bad name", "--name", "x",
-                                                      "--discord", "x")[0]))
+        self.assertIn("already in", str(self.cli("join", "--handle", "New-Member", "--name", "x")[0]))
+        self.assertIn("GitHub username", str(self.cli("join", "--handle", "bad name", "--name", "x")[0]))
+
+    def test_public_repository_basics(self):
+        repo = Path(__file__).resolve().parent.parent
+        license_text = (repo / "LICENSE.md").read_text(encoding="utf-8")
+        self.assertIn("CC BY 4.0", license_text)
+        self.assertIn("MIT License", license_text)
+        people = json.loads((repo / "governance" / "contributors.json").read_text(encoding="utf-8"))
+        for person in people["contributors"]:
+            self.assertLessEqual(set(person), snl.MEMBER_KEYS)
+        skill = (repo / ".claude" / "skills" / "member-setup" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("--discord", skill)
+        self.assertIn("gh repo fork", skill)
+
+    def test_member_entries_hold_only_public_fields(self):
+        people = [dict(PEOPLE[0], discord="ann#1", email="ann@example.org")] + PEOPLE[1:]
+        self.put("governance/contributors.json", json.dumps({"contributors": people}))
+        self.put("library/questions/q/README.md", question())
+        self.assertIn("'ann' has discord, email. The repository is public", self.errors())
 
     def test_people_json_keeps_the_current_layout(self):
         text = (snl.DEFAULT_ROOT / "governance" / "contributors.json").read_text(encoding="utf-8")

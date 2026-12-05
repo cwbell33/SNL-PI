@@ -2,7 +2,7 @@
 """Institute repository tool. Standard library only (Python 3.8+).
 
   python tools/snl.py doctor             check your setup, with plain fixes
-  python tools/snl.py join --handle GITHUB_USERNAME --name "Your Name" --discord DISCORD_USERNAME
+  python tools/snl.py join --handle GITHUB_USERNAME --name "Your Name"
   python tools/snl.py new <type> <slug> --owner HANDLE --priority KEY
   python tools/snl.py check              validate every contribution and every file
   python tools/snl.py search WORDS...    look for existing work first
@@ -279,6 +279,16 @@ def need_sources(body, where, errors, people, gaps=None):
 
 
 PEOPLE_FILE = Path("governance") / "contributors.json"
+# The repository is public: a member entry holds only these. Contact details stay off it.
+MEMBER_KEYS = {"handle", "name", "level", "topics"}
+
+
+def read_people_safely(root):
+    """This tree's members, or None if the file cannot be read (load_people explains why)."""
+    try:
+        return read_people(root / PEOPLE_FILE)
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
 
 
 def read_people(path):
@@ -736,6 +746,11 @@ def check(root, trusted_people=None, gaps=None):
     errors = []
     gaps = [] if gaps is None else gaps
     people = load_people(root, errors, trusted_people)
+    for handle, person in (read_people_safely(root) or {}).items():
+        extra = sorted(set(person) - MEMBER_KEYS)
+        if extra:
+            errors.append(f"governance/contributors.json: '{handle}' has {', '.join(extra)}. The repository is "
+                          f"public, so entries hold only {', '.join(sorted(MEMBER_KEYS))}")
     for stage, folder in entries(root):
         if folder.is_symlink():
             errors.append(f"{folder.name}: links are not allowed")
@@ -936,12 +951,13 @@ def people_json(data):
     return "\n".join(lines) + "\n"
 
 
-def join(root, handle, name, discord):
-    """Add a new member at the 'member' level. Maintainers change levels by hand."""
+def join(root, handle, name):
+    """Add a new member at the 'member' level. Maintainers change levels by hand.
+    The repository is public: only the GitHub username and the name a member chooses are stored."""
     if not GITHUB_HANDLE.fullmatch(handle):
         sys.exit("--handle must be your GitHub username: letters, numbers and single hyphens")
-    if not name.strip() or not discord.strip():
-        sys.exit("--name and --discord cannot be empty")
+    if not name.strip():
+        sys.exit("--name cannot be empty")
     path = root / PEOPLE_FILE
     try:
         data = json.loads(read(path))
@@ -950,8 +966,7 @@ def join(root, handle, name, discord):
         sys.exit(f"governance/contributors.json {people_problem(exc)}. Ask a maintainer to fix it first.")
     if any(str(p.get("handle", "")).lower() == handle.lower() for p in people):
         sys.exit(f"'{handle}' is already in governance/contributors.json")
-    people.append({"handle": handle, "name": name.strip(), "discord": discord.strip(),
-                   "level": "member", "topics": []})
+    people.append({"handle": handle, "name": name.strip(), "level": "member", "topics": []})
     write(path, people_json(data))
 
 
@@ -1014,7 +1029,7 @@ def doctor(root, cwd):
 
 
 def cmd_join(args):
-    join(DEFAULT_ROOT, args.handle, args.name, args.discord)
+    join(DEFAULT_ROOT, args.handle, args.name)
     print(f"Added {args.handle} to governance/contributors.json as a member.")
     print("Commit it on your branch and include it in your first pull request; a maintainer reviews it.")
 
@@ -1073,7 +1088,7 @@ def main(argv=None):
     p.set_defaults(func=cmd_publish)
     sub.add_parser("sync-skills").set_defaults(func=cmd_sync)
     p = sub.add_parser("join"); p.add_argument("--handle", required=True, help="your GitHub username")
-    p.add_argument("--name", required=True); p.add_argument("--discord", required=True, help="your Discord username")
+    p.add_argument("--name", required=True, help="the name to show publicly")
     p.set_defaults(func=cmd_join)
     sub.add_parser("doctor").set_defaults(func=cmd_doctor)
     p = sub.add_parser("site"); p.add_argument("--root", default=str(DEFAULT_ROOT))

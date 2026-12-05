@@ -1,35 +1,51 @@
 # Seattle New Liberal Policy Institute (working name)
 
-A member research repository. The "back end" is this Git repository, a small Python checker and pull request review. There is no server or database to run.
+Open research on housing, transportation and public institutions in the Puget Sound area. Anyone can read everything here. Members write the research, and trusted reviewers approve what goes into the library. There is no server or database: the "back end" is this Git repository, a small Python checker and review on GitHub.
+
+## Reading this repository
+
+- **Start with `INDEX.md`.** It lists every project by topic. Each title opens its folder, and GitHub shows the files as readable pages.
+- **Most of `library/` is research in progress.** Tags show how far each piece has been checked: "Owner hasn't checked", "Sources not opened" and "Has TODOs" mean no person has verified it yet. Work in `approved/` passed two reviews; `publications/` holds released briefs. Nothing here is a position of the institute unless it is in `publications/`.
+- **Reuse:** the research is CC BY 4.0 and the code is MIT. Data and quotations from others keep their own terms. See `LICENSE.md`.
+
+## Taking part without joining
+
+- **Comment or report an error:** open an issue with the forms under **Issues > New issue**. At first only members can comment; this opens up later.
+- **Propose a change:** fork the repository, make your change and open a pull request. A trusted reviewer checks it before anything merges.
+
+## Joining as a member
 
 New here? The easiest start is to let your AI assistant set things up (next section). Otherwise do **Setup by hand** once, then follow **Your first contribution**. Ask on Discord if you get stuck. Words like *handle*, *slug* and *clean* are explained in `CONTRIBUTING.md`.
 
+**Everything you commit is public,** including your GitHub username, the name you choose to show, and your words. Use GitHub's private "noreply" email (the setup does this for you).
+
 ## Easiest setup: let your AI assistant do it
 
-You need a GitHub account and an invitation to this repository. Send your GitHub username to a maintainer on Discord, then accept the email GitHub sends you. Then open Claude Code, or another coding assistant, and paste this:
+You need a GitHub account. To join as a member, send your GitHub username to a maintainer on Discord and accept the invitation GitHub emails you. You can also start without an invitation: your assistant will make your own copy (a fork) instead. Then open Claude Code, or another coding assistant, and paste this:
 
 ```
-I'm joining the Seattle New Liberal Policy Institute research repository on GitHub
-(cwbell33/SNL-PI, private; I have accepted the invitation). I'm not a software developer.
+I want to contribute to the Seattle New Liberal Policy Institute research repository on GitHub
+(cwbell33/SNL-PI, public). I'm not a software developer.
 Please set up my computer for it. Do the steps yourself and explain them in plain words:
 1. Make sure Git, Python 3 and the GitHub CLI (gh) are installed. Ask me before installing anything.
 2. Sign me in with "gh auth login --web". I will enter the code on GitHub myself.
    Then run "gh auth setup-git".
-3. Download the repository with "gh repo clone cwbell33/SNL-PI" into my Documents folder.
+3. Download the repository into my Documents folder: "gh repo clone cwbell33/SNL-PI" if I have
+   accepted a member invitation, otherwise "gh repo fork cwbell33/SNL-PI --clone".
 4. In the downloaded folder, open .claude/skills/member-setup/SKILL.md
    (or .agents/skills/member-setup/SKILL.md) and follow it to finish.
 ```
 
-It will ask your name and Discord username, add you as a member, and show you the library. From then on, ask it in plain words: "start a new question about bus lanes", "save my work", "send it for review".
+It will ask the name you want to show publicly, add you as a member, and show you the library. From then on, ask it in plain words: "start a new question about bus lanes", "save my work", "send it for review".
 
 ## Setup by hand (once)
 
-1. **GitHub account.** Create one at github.com if you don't have one. Your GitHub username is your *handle* here. Send it to a maintainer on Discord and ask for access to the repository.
+1. **GitHub account.** Create one at github.com if you don't have one. Your GitHub username is your *handle* here. To join as a member, send it to a maintainer on Discord and ask for an invitation.
 2. **Git and Python.**
    - Windows: install Git from git-scm.com (the default choices are fine) and Python from python.org. In the Python installer, tick **Add python.exe to PATH**.
    - Mac: open Terminal and type `xcode-select --install`. That installs Git and Python.
 3. **An AI coding tool (optional).** Use your own Claude Code or Codex account; either may need a paid plan. Never share logins or keys.
-4. **Download the repository.** The easiest way is GitHub Desktop (desktop.github.com): sign in, accept the invitation GitHub emailed you, then **File > Clone repository** and pick `cwbell33/SNL-PI`. Or, in a terminal with the GitHub CLI: `gh auth login`, then `gh repo clone cwbell33/SNL-PI`. The repository page is https://github.com/cwbell33/SNL-PI (private: you see it only after accepting the invitation).
+4. **Download the repository.** The easiest way is GitHub Desktop (desktop.github.com): sign in, accept the invitation GitHub emailed you, then **File > Clone repository** and pick `cwbell33/SNL-PI`. Or, in a terminal with the GitHub CLI: `gh auth login`, then `gh repo clone cwbell33/SNL-PI`. Without an invitation, fork it instead: `gh repo fork cwbell33/SNL-PI --clone`. The repository page is https://github.com/cwbell33/SNL-PI.
 5. **Open a terminal in the repository folder.** Every command below is typed there. In GitHub Desktop: **Repository > Open in Command Prompt** (Windows) or **Open in Terminal** (Mac).
 6. **Tell Git who you are.** GitHub shows a private "noreply" email under **Settings > Emails**; use it so your personal email stays out of the history:
 
@@ -50,10 +66,11 @@ Type these one at a time, changing `permit-timelines` and the other example word
     git pull
     git switch -c question/permit-timelines
     python tools/snl.py search permit timelines
-    python tools/snl.py join --handle yourgithubname --name "Your Name" --discord yourdiscordname
+    python tools/snl.py join --handle yourgithubname --name "Your Name"
     python tools/snl.py new question permit-timelines --owner yourgithubname --priority housing
 
-- Run `join` only the first time. It adds you to `governance/contributors.json` as a member.
+- Run `join` only the first time. It adds you to `governance/contributors.json` as a member, with your GitHub username and the name you choose to show. That file is public, so it holds no contact details.
+- If you work from a fork, `git pull` becomes `git pull upstream main`.
 - `git pull` needs the online repository; skip it if the maintainer says it isn't set up yet.
 - `new` creates `library/questions/permit-timelines/README.md`. Open it in any text editor and replace each `TODO` with real material. See "Filling in a contribution" in `CONTRIBUTING.md`.
 
@@ -118,3 +135,7 @@ It checks required fields, mission priority, source rows (dates and registered "
 In GitHub, member levels come from `main`, so a pull request cannot promote its own reviewers.
 
 It does not open links, judge whether a source supports a claim, rerun scripts, or prove who typed a name. People review those. Real access control comes from GitHub (see `governance/github-setup.md`).
+
+## License
+
+Research and our own data: CC BY 4.0. Code: MIT. Material from others keeps its own terms. Details in `LICENSE.md`.

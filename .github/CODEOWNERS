@@ -1,5 +1,17 @@
-# Code owners must approve changes to these paths once main is protected
-# (governance/github-setup.md, Stage 2). Add a second maintainer after the username.
+# Code owners must approve changes to these paths once the "Protect main" ruleset is on
+# (governance/github-setup.md). Anyone can propose a change; only these people can approve it.
+# Add trusted reviewers after the username, or name a team (@org/reviewers) once the repository
+# moves to a GitHub organization.
+
+# Research: a trusted reviewer approves before anything joins the library.
+/library/         @cwbell33
+/INDEX.md         @cwbell33
+/approved/        @cwbell33
+/publications/    @cwbell33
+
+# Rules, tools and settings: maintainers only.
+/README.md        @cwbell33
+/LICENSE.md       @cwbell33
 /AGENTS.md        @cwbell33
 /CLAUDE.md        @cwbell33
 /CONTRIBUTING.md  @cwbell33
@@ -12,5 +24,3 @@
 /.github/         @cwbell33
 /.claude/         @cwbell33
 /.agents/         @cwbell33
-/approved/        @cwbell33
-/publications/    @cwbell33

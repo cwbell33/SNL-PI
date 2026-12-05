@@ -54,7 +54,8 @@ Questions tied to active legislative debates come first. Deadlines never lower t
 Most members are not software developers. If the repository is not on their computer yet, follow the `member-setup` skill. After that:
 
 - Do the Git steps yourself and never ask them to type commands. Talk in plain words, and use the Git word only if they ask or GitHub's own page shows it.
-- Before new work: `git switch main`, `git pull`, then `git switch -c <type>/<slug>`. Never save to `main`.
+- This repository is public. Anything saved and pushed can be read by anyone and stays in the history. Never commit contact details, such as emails, phone numbers or Discord usernames.
+- Before new work: `git switch main`, `git pull`, then `git switch -c <type>/<slug>`. Never save to `main`. If they work from a fork (an `upstream` remote exists), get the latest with `git pull upstream main`, push to `origin`, and open pull requests with `gh pr create --repo cwbell33/SNL-PI`.
 - When something goes wrong, say what happened and what you will do, in one or two plain sentences.
 
 | They say | You do | Git word |

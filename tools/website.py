@@ -240,8 +240,8 @@ def foot(note):
     return (f'<footer class="wrap foot">Built {date.today().isoformat()} from the repository with '
             f'<code>python tools/snl.py site</code> · {esc(note)}. Tags such as '
             f'<span class="badge review">{esc(snl.REVIEW_TAGS["unchecked"])}</span> mean no person has '
-            f'verified that part yet; treat it as unreviewed. Comments and reports go to the private '
-            f'GitHub repository; saved and read marks stay in your browser.</footer>\n')
+            f'verified that part yet; treat it as unreviewed. Comments and reports go to the GitHub '
+            f'repository; saved and read marks stay in your browser.</footer>\n')
 
 
 # ---------- Home page ----------

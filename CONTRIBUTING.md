@@ -2,6 +2,8 @@
 
 Step-by-step commands for a first contribution are in `README.md`.
 
+**This repository is public.** Everything you save and push can be read by anyone, and stays in the history even if it's deleted later. That includes your GitHub username, the name you show, your words, and your comments on GitHub. Never commit contact details: no emails, phone numbers or Discord usernames, yours or anyone else's. Your contributions are shared under the licenses in `LICENSE.md`.
+
 ## Words used here
 
 | Word | Meaning |

@@ -1,6 +1,7 @@
 {
   "_levels": "member | trusted | domain-reviewer | editor | maintainer",
   "_topics": "housing | mobility | technology | markets | institutions",
+  "_public": "This file is public. Entries hold only a GitHub username, the name a member chose to show, a level and topics.",
   "contributors": [
     {"handle": "cwbell33", "name": "Christopher Bell", "level": "maintainer", "topics": []}
   ]
