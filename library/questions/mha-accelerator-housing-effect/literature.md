@@ -251,12 +251,18 @@ Added 2026-12-04 to fill the gap noted under Asquith, Mast and Reed. These estim
 ### 14. Ellickson (1981), "The Irony of 'Inclusionary' Zoning"
 
 - **Citation:** Robert C. Ellickson. *Southern California Law Review* 54: 1167 (1981). One catalog lists 1982; confirm.
-- **Record:** Yale Law School repository, http://hdl.handle.net/20.500.13051/4193 (record page https://openyls.law.yale.edu/entities/publication/201901c5-a5c4-4999-8850-1f1d7bdc3732, with a 1 MB PDF). The PDF opens for people on that page but was blocked for automated download on 2026-12-05.
-- **Type:** Theory (law and economics).
-- **What's verified (the repository's abstract, which is the article's opening):**
-  - Between 1973 and 1980, average single-family prices in the Los Angeles area rose 183%, from $40,700 to $115,000, against 92% for local consumer prices and 117% nationally.
-  - The article attributes "the recent boom in California real estate prices" in significant part to 1970s state laws and court decisions. These let local governments "levy heavier taxes on new development" and tighten "local controls on the supply of housing."
-- **Not yet verified:** its argument about inclusionary zoning itself. Later papers describe it as the first law-and-economics analysis of IZ, treating set-asides as a tax on new construction. Read the PDF before citing that.
+- **Record:** Yale Law School repository, http://hdl.handle.net/20.500.13051/4193 (record page https://openyls.law.yale.edu/entities/publication/201901c5-a5c4-4999-8850-1f1d7bdc3732).
+- **How it was read:** the full text, a scanned copy with a text layer, was read by the agent on 2026-12-05 in the browser from that page. Page numbers come from the law review's running headers in the scan.
+- **Type:** Theory (law and economics), with descriptive case studies of California programs (Palo Alto, Irvine, Orange County, the Coastal Commission).
+- **Context:** a version also appeared as a chapter in a 1981 book compiled by the Pacific Institute for Public Policy Research, a free-market think tank (acknowledgments note, p. 1167).
+- **Argument:**
+  - **The opening (p. 1167):** Los Angeles-area single-family prices rose 183% from 1973 to 1980, which the article attributes largely to 1970s state laws and court decisions that let local governments tax new development more heavily and tighten housing controls.
+  - **Three policies (Section II, about p. 1183):** an inclusionary program amounts to (a) a tax on new housing construction to fund local social programs, (b) deep subsidies for a small share of eligible, mostly middle-income families, and (c) spending outside the usual budget oversight. The author finds (b) and (c) unwise in all situations. The tax in (a) is "conceivably defensible" in some situations but likely undesirable in the markets where these programs exist.
+  - **Filtering (p. 1184):** low- and moderate-income families benefit from new housing at every price level, because new homes set off chains of moves that loosen the market for cheaper, older housing. The author argues officials who design inclusionary programs often ignore this.
+  - **Conclusion (Summary, pp. 1214-15):** inclusionary zoning as usually practiced is "likely to aggravate the housing crisis it has ostensibly been designed to help solve." Almost all inclusionary units in the programs studied went to middle-income families.
+- **For our question:** the original statement of the "it's a tax on new housing" view that underlies the owner's testimony.
+  - Its filtering argument was later measured empirically by Mast (2023, entry 13) and Mense (2025, entry 15).
+  - It's theory and 1970s California case studies, not evidence about Seattle's MHA, which is a fee-based program whose money is spent through the Office of Housing's competitive awards rather than outside budget oversight. Cite it for the framework, not for magnitudes.
 - **Opened by:** TODO
 
 ## G. Seattle reports (government; context only)
