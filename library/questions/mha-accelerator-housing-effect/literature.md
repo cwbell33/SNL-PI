@@ -255,11 +255,41 @@ Added 2026-12-04 to fill the gap noted under Asquith, Mast and Reed. These estim
 - **Summary:** **Not read.** Later papers describe it as the first law-and-economics analysis of IZ, treating set-aside requirements as a tax on new construction. Read it before citing.
 - **Opened by:** TODO
 
-## G. Seattle reports to read next (government; context only)
+## G. Seattle reports (government; context only)
 
-These couldn't be opened automatically. Seattle.gov serves them as downloads. Their findings are not summarized here.
+### 18. BERK Consulting and Heartland (2025), "Seattle Mandatory Housing Affordability Five Year Evaluation"
 
-- City of Seattle, MHA five-year evaluation (BERK Consulting and Heartland, 2025): https://seattle.gov/documents/Departments/OPCD/SeattlePlan/MHA5YearEvaluationBERK2025.pdf
+- **Citation:** BERK Consulting and Heartland, LLC, for the City of Seattle, March 2025. https://seattle.gov/documents/Departments/OPCD/SeattlePlan/MHA5YearEvaluationBERK2025.pdf
+- **Type:** Government or consultant report. Context only; it cannot be the basis for a transferred model. Read in full by the agent from a copy cwbell33 downloaded on 2026-12-04. Page numbers are the report's own.
+- **Method:** Developer financial modeling (internal rate of return by housing type and fee area, 2019 versus 2024), permit trends, a comparison with 13 peer cities, and developer interviews. It covers 2017-2024.
+- **Findings on market housing:**
+  - **Returns fell everywhere** (p. 1): developer returns "declined significantly between 2019 and 2024 for all housing types evaluated and in all MHA fee areas." The causes were the pandemic, construction costs, new building codes, and interest and cap rates. MHA "play[s] a relatively small but important role."
+  - **Removing MHA wouldn't fix 2024** (p. 1): "even if MHA requirements were removed entirely, development would still typically be infeasible for all project types as of 2024."
+  - **Fees bite when the market recovers** (p. 1): "if market conditions improved somewhat... MHA fees would likely have an impact," and near the go/no-go threshold "the impact of MHA fees can be significant enough to prevent a developer from proceeding."
+  - **Peer comparison** (p. 2): multifamily production declined "but not disproportionately more than neighboring or peer jurisdictions." Seattle's rate is "on par with, or higher than, nearly all the 13 peer cities," including cities with and without inclusionary zoning. Many peers' permits also fell in 2022-2023 (p. 49).
+  - **Low-rise shift** (pp. 2-3): the LR upzone "offered limited value to townhome developers." Combined with the 2019 ADU reforms, many townhome builders moved to Neighborhood Residential zones, where MHA does not apply.
+  - **Land prices** (p. 2): landowners hold out for peak prices, and the upzone itself signals higher land value, so land prices haven't adjusted to support feasible projects.
+  - **On raising fees** (p. 5): "strategies focused on increasing the costs associated with the in-lieu fee would result in a decrease in housing development overall."
+- **Findings on affordable housing:**
+  - **Revenue** (p. 3): over $300 million in payments through 2023. MHA was 21-57% of Office of Housing revenue in 2018-2021, but is budgeted at 7% from 2024 as other sources grow. Projected MHA revenue is about $22 million a year, "about a third of its peak revenue in 2021."
+  - **Units** (pp. 3-4): MHA payments contributed to projects with 4,702 income-restricted units through 2023, combined with other funding. On-site "performance" units: 404.
+  - **Payment versus on-site** (p. 4): "95% of all commercial, residential, and mixed-use development projects subject to MHA" paid the fee. Nearly all low-rise and high-rise projects paid, while close to a quarter of mid-rise projects built on site.
+  - **Location** (p. 4): 52% of MHA-funded affordable units are in High Opportunity Areas, versus 31% of on-site units.
+- **Policy options it lists** (pp. 4-6):
+  - Recalibrate fees regularly to market conditions.
+  - Move the payment deadline later, for example to after building permit, certificate of occupancy, or sale. Early payment "can sometimes double the total predevelopment costs" in High fee areas.
+  - Keep compliance options.
+  - Pursue other cost and time cuts, such as design review.
+- **For our question:**
+  - **Agrees with Krimmel and Wang:** MHA acts as a cost, and the low-rise shift happened.
+  - **Same conclusion on production:** Seattle's slowdown was not worse than its peers'.
+  - **Main point for the debate:** in today's market, fees are not the binding constraint, but they matter "at the margins" as conditions improve. That frames a temporary fee cut as a bet on recovery.
+  - **For the analysis:** the City's own consultant warns that higher fees reduce overall development, and suggests alternatives to a fee cut (payment timing) that the analysis could compare.
+  - **Fee share differs from Krimmel and Wang:** 95% here covers all project types through 2023, while Krimmel and Wang's 98% covers the first full year.
+- **Opened by:** TODO
+
+### Still to read
+
 - Seattle Office of Housing, 2025 MHA Annual Report (payments and affordable units by year): https://seattle.gov/documents/Departments/Housing/Reports/MHAReports/2025_MHA_Annual_Report.pdf
 - University of Washington evaluation of Seattle's Multifamily Tax Exemption (2024), a related incentive program: https://seattle.gov/documents/Departments/Housing/ProgramsInitiatives/MFTEReauthorization/UW_MFTE_FinalReport_112224.pdf
 - City of Seattle, Summary of MHA Production Modeling: https://seattle.gov/Documents/Departments/HALA/Policy/Summary%20of%20MHA%20Production%20Modeling.pdf

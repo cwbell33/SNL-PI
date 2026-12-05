@@ -35,12 +35,13 @@ The core disagreement is empirical: whether MHA fees produce affordable housing 
 
 ## Existing work
 
-An annotated bibliography is in [literature.md](literature.md): 17 studies and 4 City reports, each checked to exist. Krimmel and Wang and Baum-Snow and Han were read in full by the agent; the rest are summarized from abstracts. No member has read the full papers yet.
+An annotated bibliography is in [literature.md](literature.md): 17 studies and 4 City reports, each checked to exist. Krimmel and Wang, Baum-Snow and Han, Saiz, Mayer and Somerville, Schuetz and others, and the City's 2025 MHA evaluation were read in full by the agent; the rest are summarized from abstracts. No member has read the full papers yet.
 
 In short (draft, to be checked against the papers):
 
 - One study looks at Seattle's MHA directly (Krimmel and Wang, 2023; full text read by the agent, member to confirm). It finds "no overall decline in housing production" from 2019 to 2022, but strong substitution away from MHA blocks. Low-rise multifamily (3- and 4-story townhouses and duplexes) fell most on MHA land, and 98 percent of developers chose to pay the fee rather than build units. The authors read MHA as acting like a tax on development, and note that their data cover only three years, two of them affected by COVID-19.
 - Studies of inclusionary zoning elsewhere mostly find higher market-rate prices. Effects on construction are mixed: some find less building in hot markets, others find none.
+- The City's own five-year evaluation (BERK and Heartland, 2025) finds MHA is "one of several factors" that cut developer returns from 2019 to 2024. Even without MHA, most projects were infeasible in 2024, but fees would likely block some projects as the market recovers. Seattle's production slowdown was in line with 13 peer cities. MHA payments contributed to 4,702 income-restricted units through 2023, and 95 percent of projects paid the fee rather than building on site.
 - On rents, estimates of how citywide rents respond to supply range from small (Anenberg and Kung, 2020) to moderate (Mense, 2025: 1% more new supply lowers average rents about 0.19%) to large after a citywide upzoning (Auckland: rents about 28% lower than they would otherwise be after six years).
 - No study found gives a direct elasticity of construction with respect to an inclusionary fee. A working model would have to chain several estimates; see "Toward a working model" in [literature.md](literature.md).
 
@@ -69,3 +70,4 @@ The owner, cwbell33, testified in support of the Housing Accelerator at the 2026
 | Size and terms of the fee reduction | TODO bill text on Legistar | TODO section | TODO | TODO |
 | No overall decline in Seattle housing production after MHA, but construction shifted away from MHA blocks, especially low-rise multifamily | Krimmel, J. and Wang, B. (2023). Upzoning With Strings Attached. Cityscape 25(2). Full text: https://furmancenter.org/files/publications/Upzoning_with_Strings_Attached_508.pdf | Furman Center copy pp. 5, 13, 14, 18 | TODO | TODO |
 | 98 percent of developers chose the MHA payment option in its first full year | Same paper | Furman Center copy p. 10 | TODO | TODO |
+| Without MHA, development was still typically infeasible in 2024, but fees would likely block some projects as markets improve; Seattle production in line with 13 peer cities | BERK Consulting and Heartland (2025). Seattle MHA Five Year Evaluation. https://seattle.gov/documents/Departments/OPCD/SeattlePlan/MHA5YearEvaluationBERK2025.pdf | pp. 1-2 | TODO | TODO |
