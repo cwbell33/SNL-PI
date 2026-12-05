@@ -35,12 +35,13 @@ The core disagreement is empirical: whether MHA fees produce affordable housing 
 
 ## Existing work
 
-An annotated bibliography is in [literature.md](literature.md): 14 studies and 4 City reports, each checked to exist and summarized from its abstract only. No member has read the full papers yet.
+An annotated bibliography is in [literature.md](literature.md): 17 studies and 4 City reports, each checked to exist. Krimmel and Wang and Baum-Snow and Han were read in full by the agent; the rest are summarized from abstracts. No member has read the full papers yet.
 
 In short (draft, to be checked against the papers):
 
 - One study looks at Seattle's MHA directly (Krimmel and Wang, 2023; full text read by the agent, member to confirm). It finds "no overall decline in housing production" from 2019 to 2022, but strong substitution away from MHA blocks. Low-rise multifamily (3- and 4-story townhouses and duplexes) fell most on MHA land, and 98 percent of developers chose to pay the fee rather than build units. The authors read MHA as acting like a tax on development, and note that their data cover only three years, two of them affected by COVID-19.
 - Studies of inclusionary zoning elsewhere mostly find higher market-rate prices. Effects on construction are mixed: some find less building in hot markets, others find none.
+- On rents, estimates of how citywide rents respond to supply range from small (Anenberg and Kung, 2020) to moderate (Mense, 2025: 1% more new supply lowers average rents about 0.19%) to large after a citywide upzoning (Auckland: rents about 28% lower than they would otherwise be after six years).
 - No study found gives a direct elasticity of construction with respect to an inclusionary fee. A working model would have to chain several estimates; see "Toward a working model" in [literature.md](literature.md).
 
 ## Evidence that would answer it

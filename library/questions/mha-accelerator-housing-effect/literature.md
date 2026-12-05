@@ -192,6 +192,41 @@ For the question [Net housing effect of Seattle's MHA Accelerator fee cut](READM
 - **For our question:** Shows how lost market-rate construction affects lower-income renters through chains of moves, which speaks to the "who is hurt" argument at the hearing.
 - **Opened by:** TODO
 
+## E2. How citywide rents respond to total supply
+
+Added 2026-12-04 to fill the gap noted under Asquith, Mast and Reed. These estimate the citywide step: how much rents across a market move when the amount of housing changes. They disagree a lot, which is itself a finding.
+
+### 15. Mense (2025), "The Impact of New Housing Supply on the Distribution of Rents"
+
+- **Citation:** Andreas Mense. *Journal of Political Economy Macroeconomics*, 2025. DOI 10.1086/733977. Open access: https://researchonline.lse.ac.uk/id/eprint/127192 (CC BY-NC 4.0).
+- **Type:** Peer-reviewed.
+- **Setting and method:** German local rental markets. Weather shocks delay housing completions, giving quasi-random variation in how much new supply arrives.
+- **Findings (abstract):**
+  - "A 1% increase in new supply (i) lowers average rents by 0.19%, (ii) effectively reduces rents of lower-quality units, and (iii) disproportionately increases the number of second-hand units available for rent."
+  - "The impact on rents is equally strong in high-demand markets."
+  - The mechanism is moving chains that "free up units in all market segments."
+  - The estimate "translates into a short-run demand price elasticity of −0.025."
+- **For our question:** The closest thing found to a citywide, causal, marginal estimate, which is what a temporary fee change is. "1% more new supply" means 1% more completions in a year, not 1% more total housing. It's from Germany, so transferring it to Seattle needs a justification.
+- **Opened by:** TODO
+
+### 16. Anenberg and Kung (2020), "Can More Housing Supply Solve the Affordability Crisis? Evidence from a Neighborhood Choice Model"
+
+- **Citation:** Elliot Anenberg and Edward Kung. *Regional Science and Urban Economics* 80 (2020). Working paper: Federal Reserve FEDS 2018-035, DOI 10.17016/FEDS.2018.035. https://www.federalreserve.gov/econres/feds/can-more-housing-supply-solve-the-affordability-crisis-evidence-from-a-neighborhood-choice-model.htm
+- **Type:** Peer-reviewed (journal version).
+- **Method:** A neighborhood choice model estimated on 2014 American Community Survey data; simulates adding housing units to a neighborhood.
+- **Findings (abstract):** "The rent elasticity is low, and thus marginal reductions in supply constraints alone are unlikely to meaningfully reduce rent burdens." Rents track neighborhood amenities more than housing supply. TODO: read the full paper for the model's numbers.
+- **For our question:** The main counterweight. If it's right, a modest change in construction from a fee cut barely moves rents. The opposing side may cite it.
+- **Opened by:** TODO
+
+### 17. Greenaway-McGrevy and So (2024), "Can Zoning Reform Reduce Housing Costs? Evidence from Rents in Auckland"
+
+- **Citation:** Ryan Greenaway-McGrevy and Yun So. University of Auckland Economic Policy Centre Working Paper 016. https://ideas.repec.org/p/cyc/wpaper/016.html. Overview article by Greenaway-McGrevy: "Causes and Consequences of Zoning Reform in Auckland," *Cityscape* 26(2), https://www.huduser.gov/PORTAL/node/11061
+- **Type:** Working paper.
+- **Setting and method:** Auckland upzoned about three-quarters of its residential land in 2016, followed by a construction boom. A synthetic control builds a "no reform" Auckland, comparing quality-adjusted rents.
+- **Findings (abstract):** "Six years on from the reform... rents would be approximately 28% higher under the counterfactual," statistically significant at 5%. Earlier versions report different figures; cite this one.
+- **For our question:** Citywide evidence that a large, sustained supply increase lowers rents substantially. It's a much bigger policy than a temporary fee cut, in another country, and not yet peer-reviewed.
+- **Opened by:** TODO
+
 ## F. Theory
 
 ### 14. Ellickson (1981), "The Irony of 'Inclusionary' Zoning"
@@ -216,7 +251,12 @@ Draft by the agent, for the owner to review. No study above gives "the drop in c
 
 1. **Fee as a share of cost.** Express MHA payments as a percent of total development cost for typical Seattle projects. A 1% change in fees is a much smaller percent change in total cost. Inputs: MHA payment schedule (TODO verify in SMC 23.58B/C) and local construction cost data.
 2. **Cost to construction.** Apply a supply elasticity (Baum-Snow and Han, 2024; Saiz, 2010) to translate the cost change into a change in units. Cross-check against the Seattle-specific behavior in Krimmel and Wang (2023) and the city's own evaluation.
-3. **Construction to rents.** Apply evidence on how new supply moves rents (Asquith, Mast and Reed, 2023). A citywide rent response needs an additional estimate that isn't in this list yet: TODO search for estimates of how metro rents respond to the housing stock.
+3. **Construction to rents.** Use a citywide estimate, with the local one as a cross-check.
+   - **Central case:** Mense (2025). 1% less new supply in a year raises average rents about 0.19% in the short run.
+   - **Low case:** Anenberg and Kung (2020) find rents respond little to supply.
+   - **High case:** Auckland (Greenaway-McGrevy and So, 2024) shows a large, sustained supply increase can lower citywide rents a lot.
+   - **Local cross-check:** Asquith, Mast and Reed (2023), about 6% lower rents within a couple of blocks of a new building.
+   - **Unit caution:** step 2 gives a change in the housing *stock* over about a decade (Baum-Snow and Han), while Mense measures changes in the yearly *flow* of new homes. Convert one to the other explicitly before multiplying. Report a range across these sources, not a single number.
 4. **Rents to total rent paid.** Multiply the rent change by the number of renter households (Census American Community Survey) to get the aggregate rent effect.
 5. **Compare with MHA revenue.** Set those against the MHA payments and affordable units given up (Office of Housing annual reports), and the cost per affordable unit (Soltas, 2024 method).
 
