@@ -39,7 +39,7 @@ An annotated bibliography is in [literature.md](literature.md): 14 studies and 4
 
 In short (draft, to be checked against the papers):
 
-- One peer-reviewed study looks at Seattle's MHA directly (Krimmel and Wang, 2023). It finds new construction fell on the upzoned blocks that carry MHA requirements, and developers built on nearby blocks without them instead. It does not, from its abstract, give a citywide total.
+- One study looks at Seattle's MHA directly (Krimmel and Wang, 2023; full text read by the agent, member to confirm). It finds "no overall decline in housing production" from 2019 to 2022, but strong substitution away from MHA blocks. Low-rise multifamily (3- and 4-story townhouses and duplexes) fell most on MHA land, and 98 percent of developers chose to pay the fee rather than build units. The authors read MHA as acting like a tax on development, and note that their data cover only three years, two of them affected by COVID-19.
 - Studies of inclusionary zoning elsewhere mostly find higher market-rate prices. Effects on construction are mixed: some find less building in hot markets, others find none.
 - No study found gives a direct elasticity of construction with respect to an inclusionary fee. A working model would have to chain several estimates; see "Toward a working model" in [literature.md](literature.md).
 
@@ -66,4 +66,5 @@ The owner, cwbell33, testified in support of the Housing Accelerator at the 2026
 | The committee held a public hearing on the bill on 2026-12-03 | Public hearing notice, Housing Accelerator: https://www.seattle.gov/documents/Departments/Council/Committees/Housing/Public-Hearing-Notice_Housing%20Accelerator.pdf | Notice text | TODO | TODO |
 | What opponents and supporters said at the hearing | TODO Seattle Channel video of the 2026-12-03 hearing | TODO timestamps | TODO | TODO |
 | Size and terms of the fee reduction | TODO bill text on Legistar | TODO section | TODO | TODO |
-| Construction fell on MHA blocks; developers sited projects just outside them | Krimmel, J. and Wang, B. (2023). Upzoning With Strings Attached. Cityscape 25(2). https://www.huduser.gov/Portal/node/10431 | Abstract; TODO results table | TODO | TODO |
+| No overall decline in Seattle housing production after MHA, but construction shifted away from MHA blocks, especially low-rise multifamily | Krimmel, J. and Wang, B. (2023). Upzoning With Strings Attached. Cityscape 25(2). Full text: https://furmancenter.org/files/publications/Upzoning_with_Strings_Attached_508.pdf | Furman Center copy pp. 5, 13, 14, 18 | TODO | TODO |
+| 98 percent of developers chose the MHA payment option in its first full year | Same paper | Furman Center copy p. 10 | TODO | TODO |

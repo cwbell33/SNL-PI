@@ -16,11 +16,30 @@ For the question [Net housing effect of Seattle's MHA Accelerator fee cut](READM
 
 ### 1. Krimmel and Wang (2023), "Upzoning With Strings Attached: Evidence From Seattle's Affordable Housing Mandate"
 
-- **Citation:** Jacob Krimmel (Federal Reserve Board) and Betty Wang (University of Hong Kong). *Cityscape* 25(2), "Recent Reforms in Zoning" issue. https://www.huduser.gov/Portal/node/10431
+- **Citation:** Jacob Krimmel (Federal Reserve Board) and Betty Wang (University of Hong Kong). *Cityscape* 25(2), "Recent Reforms in Zoning" issue. Abstract: https://www.huduser.gov/Portal/node/10431. Full text as read: NYU Furman Center copy in its "Learning from Land Use Reforms" series, https://furmancenter.org/files/publications/Upzoning_with_Strings_Attached_508.pdf. Page numbers below are that copy's; the Cityscape version may differ.
 - **Type:** Journal (Cityscape, HUD); review status not confirmed.
-- **Setting and method:** Seattle's MHA, which upzoned 33 neighborhoods in 2017 and 2019 and required projects to include below-market units or pay into a citywide fund. The study compares affected and unaffected areas (difference-in-differences) and uses a border design.
-- **Findings (abstract):** New construction fell in the upzoned, affordability-mandated census blocks. There is "strong evidence of developers strategically siting projects away from MHA-zoned plots" toward nearby blocks without the requirement. Lowrise multifamily and mixed-use projects drive the effect.
-- **For our question:** The only study found that measures MHA itself. It shows the requirement changes developer behavior at the margin, which supports treating MHA as a cost on construction. From the abstract we can't tell how much construction was lost citywide rather than moved next door; that's the first thing to look for in the full text.
+- **Data and method:**
+  - Data: Seattle GeoData permits (issued and final since 1990) and the City's MHA zone map, as a census-block panel from five years before MHA through April 2022. A block counts as MHA if at least half its area is in an MHA zone; about 11 percent of blocks qualify.
+  - Method: difference-in-differences. The preferred estimates compare blocks inside and outside MHA within tracts that straddle an MHA boundary, with April 2019 as the start date.
+  - Outcomes: whether a block gets a permit, the number of permits, and net units (pp. 11-14).
+- **Findings (full text, read by the agent; member to confirm):**
+  - **No overall decline in production** (pp. 5, 13): "We find that there was no overall decline in housing production, but strong strategic substitution of new construction away from MHA zones."
+  - **Effect size** (p. 14): after MHA, a block is "differentially 4.8 percent less likely to receive a permit in a given year," against an average annual likelihood of about 2.4 percent. The authors call this "large and economically meaningful."
+  - **Low-rise multifamily hit hardest** (pp. 5, 18): fewer units were added in MHA low-rise zones, mostly "3- and 4-story townhouses and duplexes." The event-study plots show "significantly fewer multifamily units permitted" in MHA zones.
+  - **Interpretation** (pp. 5, 20): MHA's requirements "act as a tax on some additional development," and their cost "outweighed the benefit of additional units via upzoning, especially in low-rise zones."
+  - **Fee versus units** (p. 10): City estimates assumed half of developers would build affordable units on site, but "in the first year that MHA was in full swing, an overwhelming majority of developers (98%) chose the payment option." The paper reports MHA raised about $68 million, and roughly 850 affordable units, in its first full year (2020).
+  - **Small density bonus** (p. 10): for the most common rezone (LR3), the height limit rose from 40 to 50 feet, one more floor.
+  - **Authors' caveats** (pp. 20-21):
+    - Only the first three years are covered, two of them affected by COVID-19.
+    - The border design may bias estimates downward, and "we cannot speak to how MHA affected the interior" of MHA neighborhoods.
+    - There may be political or institutional benefits outside the analysis.
+    - Results depend on Seattle's demand and on room to build outside MHA areas.
+  - **Recommendation** (p. 21): "stronger upzonings (larger density bonuses) and lighter, more flexible affordability mandates."
+- **For our question:** This is the most important study here, and it cuts both ways.
+  - It supports treating MHA as a cost that changes where and what developers build, especially low-rise multifamily.
+  - It does **not** find that MHA reduced total housing production in Seattle in 2019-2022. That claim would need other evidence, or would rest on the authors' caveats about COVID and the short window.
+  - The 98% payment share suggests fee levels sit below the cost of building units on site. That bears on how a fee cut changes developer choices.
+- **Note on numbers:** this PDF encodes digits in a custom font. Each number above was decoded and checked against the paper's own arithmetic (for example, −0.004 × 12 months = 4.8 percent). Confirm them when you read it.
 - **Opened by:** TODO
 
 ## B. Inclusionary zoning elsewhere
