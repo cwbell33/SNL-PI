@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
@@ -56,6 +57,20 @@ class Checks(unittest.TestCase):
         self.put("approved/q/methodology.md", "".join(f"## {n}\n\ntext\n\n" for n in snl.METHOD_SECTIONS))
         self.put("approved/q/reviews/subject.md", review("bo", "subject"))
         self.put("approved/q/reviews/skeptic.md", review("cy", "skeptic"))
+
+    def cli(self, *argv):
+        """Run a command against the test root; return (exit code, output)."""
+        buffer = io.StringIO()
+        old_out, old_root = sys.stdout, snl.DEFAULT_ROOT
+        sys.stdout, snl.DEFAULT_ROOT = buffer, self.root
+        code = 0
+        try:
+            snl.main(list(argv))
+        except SystemExit as exc:
+            code = exc.code
+        finally:
+            sys.stdout, snl.DEFAULT_ROOT = old_out, old_root
+        return code, buffer.getvalue()
 
     # Original checks
 
@@ -285,8 +300,86 @@ class Checks(unittest.TestCase):
 
     def test_stale_index_fails(self):
         self.put("library/questions/q/README.md", question())
-        self.assertIn("INDEX.md is out of date", self.errors(index=False))
+        self.assertIn("INDEX.md: out of date", self.errors(index=False))
         self.assertEqual(self.errors(index=True), "")
+
+
+    # Onboarding fixes from the dry run
+
+    def test_branch_named_like_the_slug_does_not_block_new(self):
+        self.put(".git/refs/heads/question/permit-timelines", "abc\n")
+        self.put("templates/question.md", snl.read(snl.DEFAULT_ROOT / "templates" / "question.md"))
+        code, out = self.cli("new", "question", "permit-timelines", "--owner", "ann", "--priority", "housing")
+        self.assertIn("Created library/questions/permit-timelines/README.md", out)
+        code, out = self.cli("new", "question", "permit-timelines", "--owner", "ann", "--priority", "housing")
+        self.assertIn("already exists in library/questions/permit-timelines", str(code))
+
+    def test_join_adds_a_member_safely(self):
+        self.put("governance/contributors.json", snl.people_json({"_levels": "member | maintainer",
+                                                                  "contributors": PEOPLE}))
+        self.cli("join", "--handle", "new-member", "--name", "Néw Member", "--discord", "newbie")
+        added = snl.read_people(self.root / "governance" / "contributors.json")["new-member"]
+        self.assertEqual(added, {"handle": "new-member", "name": "Néw Member", "discord": "newbie",
+                                 "level": "member", "topics": []})
+        self.assertIn("_levels", json.loads(snl.read(self.root / "governance" / "contributors.json")))
+        self.put("library/questions/q/README.md", question(owner="new-member").replace("| ann |", "| new-member |"))
+        self.assertEqual(self.errors(), "")
+        self.assertIn("already in", str(self.cli("join", "--handle", "New-Member", "--name", "x",
+                                                 "--discord", "x")[0]))
+        self.assertIn("GitHub username", str(self.cli("join", "--handle", "bad name", "--name", "x",
+                                                      "--discord", "x")[0]))
+
+    def test_people_json_keeps_the_current_layout(self):
+        text = (snl.DEFAULT_ROOT / "governance" / "contributors.json").read_text(encoding="utf-8")
+        self.assertEqual(snl.people_json(json.loads(text)), text)
+
+    def test_json_typo_is_explained_without_a_cascade(self):
+        self.put("governance/contributors.json", '{"contributors": [{"handle": "ann"},]}')
+        self.put("library/questions/q/README.md", question())
+        found = self.errors()
+        self.assertIn("has a typo on line 1", found)
+        self.assertNotIn("is not in governance", found)
+
+    def test_doctor_outside_a_git_repository(self):
+        advice = dict((a, s) for s, a in snl.doctor(self.root, self.root.parent))
+        self.assertIn("FIX", [s for a, s in advice.items() if a.startswith("Run commands from")])
+        if shutil.which("git"):
+            self.assertTrue(any(a.startswith("This folder is not a Git repository") for a in advice))
+
+    @unittest.skipUnless(shutil.which("git"), "git is not installed")
+    def test_doctor_flags_missing_identity_and_main(self):
+        empty = self.root / "empty-gitconfig"
+        empty.write_text("", encoding="utf-8")
+        with mock.patch.dict("os.environ", {"GIT_CONFIG_GLOBAL": str(empty), "GIT_CONFIG_NOSYSTEM": "1"}):
+            subprocess.run(["git", "init", "-q", "-b", "main", str(self.root)], check=True)
+            found = snl.doctor(self.root, self.root)
+        text = "\n".join(f"{s} {a}" for s, a in found)
+        self.assertIn("FIX Git does not know your name", text)
+        self.assertIn("NOTE You are on 'main'", text)
+        self.assertIn("NOTE Not connected to GitHub yet", text)
+        self.assertIn("OK governance/contributors.json reads correctly", text)
+
+    def test_report_groups_problems_by_folder(self):
+        self.put("library/questions/q/README.md", question().replace("title: t", "title: TODO"))
+        self.put("library/questions/q/d.csv", "voter_id\n1\n")
+        lines = snl.report(snl.check(self.root))
+        self.assertEqual(lines[0], "library/questions/q: 2 thing(s) to fix")
+        self.assertIn("  - 'title' is missing or unfinished", lines)
+        self.assertTrue(any(line.startswith("  - d.csv: possible personal data") for line in lines))
+        self.assertIn("INDEX.md: 1 thing(s) to fix", lines)
+        self.assertEqual(snl.report([]), ["All checks passed."])
+
+    def test_queue_hides_unfilled_dates(self):
+        self.put("library/questions/q/README.md", question().replace(
+            "queue: foundational", "queue: urgent\nnext_date: TODO confirm on the council calendar"))
+        code, out = self.cli("queue")
+        self.assertIn("urgent       -", out)
+        self.assertNotIn("TODO", out)
+
+    def test_templates_offer_an_optional_disclosure(self):
+        for name in ("question", "analysis", "publication"):
+            self.assertIn("## Disclosure", snl.template(name, {}))
+        self.assertNotIn("Disclosure", " ".join(snl.SECTIONS["question"] + snl.PUBLIC_SECTIONS))
 
 
 if __name__ == "__main__":

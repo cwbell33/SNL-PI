@@ -29,6 +29,10 @@ TODO
 
 TODO
 
+## Disclosure
+
+<!-- Optional. Anything a reader should know about the owner's ties to this topic: testimony, lobbying, employment, clients, funding or advocacy roles. -->
+
 ## Sources
 
 <!-- One row per factual claim. Retrieved is YYYY-MM-DD. 'Opened by' is the handle of the person who actually read it. -->

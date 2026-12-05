@@ -2,21 +2,67 @@
 
 A member research repository. The "back end" is this Git repository, a small Python checker and pull request review. There is no server or database to run.
 
-## Setup
+New here? Do **Setup** once, then follow **Your first contribution**. Ask on Discord if you get stuck. Words like *handle*, *slug* and *clean* are explained in `CONTRIBUTING.md`.
 
-1. Ask a maintainer for repository access and add yourself (handle, name and Discord username) to `governance/contributors.json` in your first pull request.
-2. Install Git and Python 3.8 or newer. Use your own Claude Code or Codex account; never share logins or keys.
-3. Open this folder in Claude Code or Codex. Both read `AGENTS.md`.
-4. Run `python tools/snl.py check`.
+## Setup (once)
 
-## Contribute
+1. **GitHub account.** Create one at github.com if you don't have one. Your GitHub username is your *handle* here. Send it to a maintainer on Discord and ask for access to the repository.
+2. **Git and Python.**
+   - Windows: install Git from git-scm.com (the default choices are fine) and Python from python.org. In the Python installer, tick **Add python.exe to PATH**.
+   - Mac: open Terminal and type `xcode-select --install`. That installs Git and Python.
+3. **An AI coding tool (optional).** Use your own Claude Code or Codex account; either may need a paid plan. Never share logins or keys.
+4. **Download the repository.** The easiest way is GitHub Desktop (desktop.github.com): sign in, then **File > Clone repository** and pick the repository the maintainer shared. Or, in a terminal with the GitHub CLI: `gh auth login`, then `gh repo clone <address the maintainer sends you>`.
+5. **Open a terminal in the repository folder.** Every command below is typed there. In GitHub Desktop: **Repository > Open in Command Prompt** (Windows) or **Open in Terminal** (Mac).
+6. **Tell Git who you are.** GitHub shows a private "noreply" email under **Settings > Emails**; use it so your personal email stays out of the history:
 
-    python tools/snl.py search zoning permits
-    python tools/snl.py new question permit-timelines --owner yourhandle --priority housing
+       git config --global user.name "Your Name"
+       git config --global user.email "your-noreply-address"
+
+7. **Check your setup:**
+
+       python tools/snl.py doctor
+
+   It says `OK`, `NOTE` or `FIX` for each item and how to fix it. If `python` is not found, use `py` on Windows or `python3` on Mac, in this command and all the others.
+
+## Your first contribution
+
+Type these one at a time, changing `permit-timelines` and the other example words to your own:
+
+    git switch main
+    git pull
+    git switch -c question/permit-timelines
+    python tools/snl.py search permit timelines
+    python tools/snl.py join --handle yourgithubname --name "Your Name" --discord yourdiscordname
+    python tools/snl.py new question permit-timelines --owner yourgithubname --priority housing
+
+- Run `join` only the first time. It adds you to `governance/contributors.json` as a member.
+- `git pull` needs the online repository; skip it if the maintainer says it isn't set up yet.
+- `new` creates `library/questions/permit-timelines/README.md`. Open it in any text editor and replace each `TODO` with real material. See "Filling in a contribution" in `CONTRIBUTING.md`.
+
+When you have filled it in:
+
     python tools/snl.py index
     python tools/snl.py check
 
+`check` lists what is still missing, grouped by folder. A long list right after `new` is normal: each "missing or unfinished" line is a `TODO` to fill. When it says "All checks passed.", save your work to GitHub:
+
+    git add .
+    git commit -m "Add question: permit timelines"
+    git push -u origin question/permit-timelines
+
+The push prints a link. Open it to create a pull request, then post the link on Discord. A reviewer will comment there.
+
 Or ask your agent: "help me add a new contribution". See `CONTRIBUTING.md`.
+
+## Commands
+
+    python tools/snl.py doctor     check your setup
+    python tools/snl.py join       add yourself as a member (first time only)
+    python tools/snl.py search     look for existing work first
+    python tools/snl.py queue      open questions, most urgent first
+    python tools/snl.py new        start a question, dataset, analysis, visualization or map
+    python tools/snl.py index      rebuild INDEX.md after adding or renaming work
+    python tools/snl.py check      list what is missing before a pull request
 
 ## Layout
 

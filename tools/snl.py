@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Institute repository tool. Standard library only (Python 3.8+).
 
+  python tools/snl.py doctor             check your setup, with plain fixes
+  python tools/snl.py join --handle GITHUB_USERNAME --name "Your Name" --discord DISCORD_USERNAME
   python tools/snl.py new <type> <slug> --owner HANDLE --priority KEY
   python tools/snl.py check              validate every contribution and every file
   python tools/snl.py search WORDS...    look for existing work first
@@ -212,31 +214,45 @@ def need_sources(body, where, errors, people):
         problem = past_date_problem(row[3])
         if problem:
             errors.append(f"{where}: source row {number}: retrieved '{row[3]}' {problem}")
-        strangers = [h for h in handles(row[4]) if h not in people]
+        strangers = [h for h in handles(row[4]) if h not in people] if people is not None else []
         if strangers:
             errors.append(f"{where}: source row {number}: 'Opened by' must be the handle of a registered "
                           f"member who opened it, not '{', '.join(strangers)}'")
+
+
+PEOPLE_FILE = Path("governance") / "contributors.json"
 
 
 def read_people(path):
     return {p["handle"]: p for p in json.loads(read(path))["contributors"]}
 
 
+def people_problem(exc):
+    """A plain explanation of why contributors.json could not be read."""
+    if isinstance(exc, json.JSONDecodeError):
+        return (f"has a typo on line {exc.lineno}, column {exc.colno} ({exc.msg}). Usual causes: a "
+                "missing or extra comma, or a missing quote. 'python tools/snl.py join' avoids this")
+    if isinstance(exc, OSError):
+        return f"cannot be opened ({exc.strerror or exc})"
+    return "is missing the 'contributors' list, or an entry has no 'handle'"
+
+
 def load_people(root, errors, trusted=None):
-    """Members from this tree. With 'trusted' (the base branch's file), levels and topics come
-    from there, and people new in this change count as plain members until it is merged."""
+    """Members from this tree, or None if the file cannot be read. With 'trusted' (the base
+    branch's file), levels and topics come from there, and people new in this change count as
+    plain members until it is merged."""
     try:
-        people = read_people(root / "governance" / "contributors.json")
+        people = read_people(root / PEOPLE_FILE)
     except (OSError, ValueError, KeyError, TypeError) as exc:
-        errors.append(f"governance/contributors.json: cannot read ({exc})")
-        return {}
+        errors.append(f"governance/contributors.json: {people_problem(exc)}")
+        return None
     if trusted is None:
         return people
     try:
         base = read_people(Path(trusted))
     except (OSError, ValueError, KeyError, TypeError) as exc:
-        errors.append(f"trusted contributors file: cannot read ({exc})")
-        return {}
+        errors.append(f"trusted contributors file: {people_problem(exc)}")
+        return None
     return {handle: base.get(handle) or dict(person, level="member", topics=[])
             for handle, person in people.items()}
 
@@ -373,8 +389,9 @@ def check_entry(root, folder, stage, people, errors):
     if meta.get("priority") not in PRIORITIES:
         errors.append(f"{where}: priority must be one of {', '.join(PRIORITIES)}")
     owner = meta.get("owner")
-    if owner not in people:
-        errors.append(f"{where}: owner '{owner}' is not in governance/contributors.json")
+    if people is not None and owner not in people:
+        errors.append(f"{where}: owner '{owner}' is not in governance/contributors.json "
+                      "(new members run 'python tools/snl.py join' once)")
     if meta.get("human_cleaned_by") != owner:
         errors.append(f"{where}: human_cleaned_by must be the owner, who has read and cleaned it")
     required = list(SECTIONS[kind])
@@ -429,7 +446,9 @@ def check_promotion(root, folder, meta, people, errors):
         errors.append(f"{where}: missing methodology.md")
     if not filled(meta.get("datasets")):
         errors.append(f"{where}: 'datasets' must list the data used (paths or URLs)")
-    authors = {meta.get("owner")} | set(as_list(meta.get("contributors")))
+    if people is None:
+        return  # reviewers cannot be judged until contributors.json is fixed
+    authors ={meta.get("owner")} | set(as_list(meta.get("contributors")))
     passed = {}
     for path in sorted((folder / "reviews").glob("*.md")):
         review, body = parse(path)
@@ -475,8 +494,8 @@ def check_publication(root, folder, people, errors):
     else:
         author = parse(root / source / "README.md")[0].get("owner")
     for key in ("editor", "release_approved_by"):
-        person = people.get(meta.get(key), {})
-        if person.get("level") not in ("editor", "maintainer"):
+        person = (people or {}).get(meta.get(key), {})
+        if people is not None and person.get("level") not in ("editor", "maintainer"):
             errors.append(f"{where}: '{key}' must be a registered editor or maintainer")
     if author and meta.get("editor") == author:
         errors.append(f"{where}: the editor must be someone other than the main author")
@@ -541,15 +560,47 @@ def check(root, trusted_people=None):
         if path.is_dir() and path.name not in TYPES.values():
             errors.append(f"library/{path.name}: unknown folder; use one of {', '.join(TYPES.values())}")
     if skill_files(root, ".claude") != skill_files(root, ".agents"):
-        errors.append("skills differ: run 'python tools/snl.py sync-skills'")
+        errors.append(".agents/skills: differs from .claude/skills; run 'python tools/snl.py sync-skills'")
     files = repo_files(root)
     check_names(files, errors)
     for rel in files:
         scan_file(root, rel, errors)
     index = root / "INDEX.md"
     if not index.is_file() or read(index).replace("\r\n", "\n") != index_text(root):
-        errors.append("INDEX.md is out of date: run 'python tools/snl.py index'")
+        errors.append("INDEX.md: out of date; run 'python tools/snl.py index'")
     return errors
+
+
+def group_key(where):
+    """The contribution folder a problem belongs to, so problems print together."""
+    parts = where.split("/")
+    if parts[0] == "library" and len(parts) >= 3 and parts[1] in TYPES.values():
+        return "/".join(parts[:3])
+    if parts[0] in ("approved", "publications") and len(parts) >= 2:
+        return "/".join(parts[:2])
+    return where
+
+
+def report(errors):
+    """Problems grouped by contribution folder, in plain lines."""
+    if not errors:
+        return ["All checks passed."]
+    groups = {}
+    for error in errors:
+        where, _, message = error.partition(": ")
+        key = group_key(where)
+        detail = where[len(key):].lstrip("/")
+        groups.setdefault(key, []).append(f"{detail}: {message}" if detail else message)
+    lines = []
+    for key, messages in groups.items():
+        lines.append(f"{key}: {len(messages)} thing(s) to fix")
+        lines.extend(f"  - {m}" for m in messages)
+    lines.append("")
+    lines.append(f"{len(errors)} problem(s) in {len(groups)} place(s).")
+    if any("unfinished" in e for e in errors):
+        lines.append("'Missing or unfinished' means a TODO still to fill in; a new contribution starts "
+                     "with a list like this.")
+    return lines
 
 
 def slug_ok(slug):
@@ -557,8 +608,11 @@ def slug_ok(slug):
         sys.exit("slug must be lowercase words joined by hyphens")
     if slug in WINDOWS_RESERVED:
         sys.exit(f"'{slug}' is a reserved name on Windows; choose another")
-    if any(folder.name == slug for folder in DEFAULT_ROOT.glob("*/**/" + slug)):
-        sys.exit(f"'{slug}' already exists")
+    # Only contribution folders count; a Git branch with the same name is fine.
+    places = [DEFAULT_ROOT / "library" / kind for kind in TYPES.values()]
+    for place in places + [DEFAULT_ROOT / "approved", DEFAULT_ROOT / "publications"]:
+        if (place / slug).exists():
+            sys.exit(f"'{slug}' already exists in {(place / slug).relative_to(DEFAULT_ROOT).as_posix()}")
 
 
 def template(name, values):
@@ -583,6 +637,7 @@ def cmd_new(args):
     write(folder / "README.md", template(args.type, {"owner": args.owner, "priority": args.priority}))
     write_index()
     print(f"Created {folder.relative_to(DEFAULT_ROOT).as_posix()}/README.md")
+    print("Next: replace each TODO with real material, then run 'python tools/snl.py check'.")
 
 
 def cmd_promote(args):
@@ -631,7 +686,7 @@ def cmd_search(args):
 
 
 def cmd_queue(_):
-    items = [(QUEUES.index(m["queue"]), m.get("next_date") or "9999", where, m)
+    items = [(QUEUES.index(m["queue"]), m["next_date"] if iso_date(m.get("next_date")) else "9999", where, m)
              for _, where, (m, _) in summary(DEFAULT_ROOT)
              if m.get("type") == "question" and m.get("queue") in QUEUES]
     for rank, when, where, meta in sorted(items, key=lambda i: i[:3]):
@@ -654,11 +709,116 @@ def cmd_sync(_):
         print("Remove by hand, no longer in .claude/skills:", ", ".join(sorted(extra)))
 
 
+GITHUB_HANDLE = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}")
+
+
+def people_json(data):
+    """contributors.json with one member per line, so additions are easy to review."""
+    lines = ["{"]
+    for key, value in data.items():
+        if key != "contributors":
+            lines.append(f"  {json.dumps(key)}: {json.dumps(value, ensure_ascii=False)},")
+    rows = ",\n".join("    " + json.dumps(p, ensure_ascii=False) for p in data.get("contributors", []))
+    lines += ['  "contributors": [', rows, "  ]", "}"]
+    return "\n".join(lines) + "\n"
+
+
+def join(root, handle, name, discord):
+    """Add a new member at the 'member' level. Maintainers change levels by hand."""
+    if not GITHUB_HANDLE.fullmatch(handle):
+        sys.exit("--handle must be your GitHub username: letters, numbers and single hyphens")
+    if not name.strip() or not discord.strip():
+        sys.exit("--name and --discord cannot be empty")
+    path = root / PEOPLE_FILE
+    try:
+        data = json.loads(read(path))
+        people = data["contributors"]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        sys.exit(f"governance/contributors.json {people_problem(exc)}. Ask a maintainer to fix it first.")
+    if any(str(p.get("handle", "")).lower() == handle.lower() for p in people):
+        sys.exit(f"'{handle}' is already in governance/contributors.json")
+    people.append({"handle": handle, "name": name.strip(), "discord": discord.strip(),
+                   "level": "member", "topics": []})
+    write(path, people_json(data))
+
+
+def git(root, *args):
+    """Output of a git command, or None if git is missing or the command fails."""
+    try:
+        done = subprocess.run(["git", "-C", str(root)] + list(args), stdout=subprocess.PIPE,
+                              stderr=subprocess.DEVNULL, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout.decode("utf-8", "replace").strip() if done.returncode == 0 else None
+
+
+def doctor(root, cwd):
+    """(status, advice) pairs for a member's setup. Status is OK, FIX or NOTE."""
+    found = []
+    version = sys.version_info
+    if version >= (3, 8):
+        found.append(("OK", f"Python {version.major}.{version.minor}"))
+    else:
+        found.append(("FIX", f"Python {version.major}.{version.minor} is too old; install 3.8 or newer "
+                             "from python.org"))
+    if Path(cwd).resolve() == root.resolve():
+        found.append(("OK", "Running from the repository folder"))
+    else:
+        found.append(("FIX", f'Run commands from the repository folder. First type: cd "{root}"'))
+    if not shutil.which("git"):
+        found.append(("FIX", "Git is not installed. Install it from git-scm.com, then open a new terminal"))
+        return found
+    if git(root, "rev-parse", "--is-inside-work-tree") != "true":
+        found.append(("FIX", "This folder is not a Git repository. Download the repository with GitHub "
+                             "Desktop or 'gh repo clone' instead of copying the files"))
+        return found
+    found.append(("OK", "Git is installed and this is a Git repository"))
+    name, email = git(root, "config", "user.name"), git(root, "config", "user.email")
+    if name and email:
+        found.append(("OK", f"Git knows you as {name}"))
+    else:
+        found.append(("FIX", "Git does not know your name and email yet. Type:\n"
+                             '         git config --global user.name "Your Name"\n'
+                             '         git config --global user.email "your-noreply-address"\n'
+                             "       GitHub shows your private noreply address under Settings > Emails"))
+    branch = git(root, "symbolic-ref", "--short", "HEAD")
+    if branch in ("main", "master"):
+        found.append(("NOTE", f"You are on '{branch}'. Before changing anything, start a branch, "
+                              "for example: git switch -c question/your-slug"))
+    elif branch:
+        found.append(("OK", f"On branch '{branch}'"))
+    if git(root, "remote", "get-url", "origin") is None:
+        found.append(("NOTE", "Not connected to GitHub yet (no 'origin'). That is normal until the "
+                              "online repository exists"))
+    else:
+        found.append(("OK", "Connected to GitHub"))
+    errors = []
+    if load_people(root, errors) is None:
+        found.append(("FIX", errors[0]))
+    else:
+        found.append(("OK", "governance/contributors.json reads correctly"))
+    return found
+
+
+def cmd_join(args):
+    join(DEFAULT_ROOT, args.handle, args.name, args.discord)
+    print(f"Added {args.handle} to governance/contributors.json as a member.")
+    print("Commit it on your branch and include it in your first pull request; a maintainer reviews it.")
+
+
+def cmd_doctor(_):
+    found = doctor(DEFAULT_ROOT, Path.cwd())
+    for status, advice in found:
+        print(f"{status:<5}{advice}")
+    problems = sum(status == "FIX" for status, _ in found)
+    print(f"\n{problems} thing(s) to fix." if problems else "\nYour setup looks ready.")
+    sys.exit(1 if problems else 0)
+
+
 def cmd_check(args):
     errors = check(Path(args.root).resolve(), args.trusted_people)
-    for error in errors:
-        print("FAIL", error)
-    print(f"{len(errors)} problem(s)" if errors else "All checks passed.")
+    for line in report(errors):
+        print(line)
     sys.exit(1 if errors else 0)
 
 
@@ -684,6 +844,10 @@ def main(argv=None):
     p = sub.add_parser("publish"); p.add_argument("slug"); p.add_argument("--editor", required=True)
     p.set_defaults(func=cmd_publish)
     sub.add_parser("sync-skills").set_defaults(func=cmd_sync)
+    p = sub.add_parser("join"); p.add_argument("--handle", required=True, help="your GitHub username")
+    p.add_argument("--name", required=True); p.add_argument("--discord", required=True, help="your Discord username")
+    p.set_defaults(func=cmd_join)
+    sub.add_parser("doctor").set_defaults(func=cmd_doctor)
     args = parser.parse_args(argv)
     args.func(args)
 

@@ -1,5 +1,36 @@
 # Contributing
 
+Step-by-step commands for a first contribution are in `README.md`.
+
+## Words used here
+
+| Word | Meaning |
+| --- | --- |
+| handle | Your GitHub username. It goes in `owner`, `human_cleaned_by` and `Opened by`. |
+| slug | A short folder name: lowercase words joined by hyphens, like `permit-timelines`. |
+| owner | The member who answers for the work. |
+| clean | You read every sentence yourself and removed or rewrote anything you cannot stand behind, including agent-written text. Then you put your handle in `human_cleaned_by`. |
+| Opened by | The handle of the person who actually opened and read that source. |
+| priority | The mission goal it serves: `housing`, `mobility`, `technology`, `markets` or `institutions`. |
+| queue | For questions: `urgent` (a live bill or ordinance), `upcoming` (a known decision ahead) or `foundational` (no deadline). |
+| branch | Your own copy of the work in Git. Every change goes on a branch and reaches `main` through a pull request. |
+
+## Filling in a contribution
+
+- The block between the `---` lines at the top holds fields written `key: value`. Lists go in square brackets: `layers: [roads, parcels]`. Lines starting with `#` are hints.
+- Dates are written `YYYY-MM-DD`, like `2026-12-04`.
+- Leave `TODO` wherever something is missing. Never fill a gap with a guess.
+- After changing a title or adding work, run `python tools/snl.py index`.
+
+## What counts as a source
+
+- Every factual claim traces to something a member opened. Your memory is not a source.
+- **Meetings and hearings:** cite the official record, such as the Seattle Channel video or the Legistar minutes, with a timestamp or page.
+- **Discord, email and private conversations are never sources.** Use them as leads, then find and cite the public record.
+- **PDFs:** link to them in `## Sources`; don't commit them. That keeps paywalled documents out.
+- **Data:** commit CSV. From Excel, use **File > Save As > CSV UTF-8 (Comma delimited)**. No names, addresses of people, emails, phone numbers, birth dates or voter IDs.
+- **Disclosure:** if the owner testified, lobbied, works for a party or funds a side on the topic, say so in the optional `## Disclosure` section.
+
 ## Post to the internal library
 
 1. Search first, then create from a template with `python tools/snl.py new`.
