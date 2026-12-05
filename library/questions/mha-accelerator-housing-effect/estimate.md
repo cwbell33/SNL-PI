@@ -14,6 +14,16 @@ The City's 2025 evaluation (BERK and Heartland) lists 2024 MHA fees per square f
 
 Percentages are the fee's share of total development cost for the City's example low-rise project. Mid-rise shares are similar, and the downtown high-rise example is 4%.
 
+**2026 rates.** The City's construction department lists the residential rates in effect from March 1, 2026, outside downtown. They're adjusted each March by inflation (SDCI, "Mandatory Housing Affordability (MHA) Program" page; see Sources):
+
+| Fee area | M tier | M1 tier | M2 tier |
+| --- | --- | --- | --- |
+| Low | $10.78 | $17.33 | $19.26 |
+| Medium | $20.41 | $30.81 | $34.28 |
+| High | $31.97 | $45.83 | $50.46 |
+
+That's about 10% above the 2024 figures; for example, Medium M is $20.41 against $18.55. There are no 2026 price or cost figures to set them against, so the shares below use the City's 2024 fees, costs and prices together, which keeps them consistent. If prices rose less than 10% since 2024, today's shares are slightly higher.
+
 **Check against prices:** low-rise sale prices in 2024 were $516, $576 and $617 per square foot in the Low, Medium and High areas (p. 37). As a share of sale price, the fee is 1.9% (Low, M), 3.2% (Medium, M) and 7.4% (High, M2), close to its share of cost. So below, **the fee is about 2% to 7.6% of a home's price, and about 3% for a typical project in a Medium area.**
 
 ## Step 2. How much does construction respond to the fee?
@@ -102,8 +112,15 @@ The bill's own fiscal note (Legistar attachment, Section 3d) replaces the rough 
   - *If none would have been built without the cut:* the City gains about $35 million in fees it otherwise wouldn't collect, plus up to 10,474 homes. That is the supporters' case.
   - The truth lies between. The 2024 City model suggests few projects were feasible even without MHA (caveat 2), which points away from the first bound but doesn't show the cut is enough to reach the second.
 - **Ongoing revenue:** the 2027-2028 Proposed Budget projects about $20 million a year of MHA revenue through 2030 (fiscal note, Section 3d.d).
-- **Opponents' figure:** "more than $241 million" (news reports). It's larger than the fiscal note's $173 million for vested projects, so it may include new Category 2 projects. TODO: find its source and method.
-- **Affordable units per dollar:** TODO, from the City's Section 5 (pp. 62-70) and the Soltas (2024) method.
+- **Opponents' figure:** "more than $241 million" appeared on news-aggregator sites in early December 2026. It isn't in the bill's fiscal note, the City's records, or the Urbanist's July 2026 coverage (checked 2026-12-05). Treat it as unverified, and use the fiscal note's $173 million unless its source turns up.
+- **Affordable homes per MHA dollar.** The City's 2025 evaluation gives two very different answers:
+  - **The design assumption (2016):** one affordable home per **$80,000** of MHA money, assuming it's paired with tax credits and no other public funds (p. 69, footnote 39).
+  - **The evaluation's own estimate:** MHA's share of funding in the projects it supported equals about **829 homes** for $259 million awarded, or about **$313,000 per home** (Exhibit 62, p. 71). The report's text says "roughly 724 units," but its table says 806 rental plus 23 ownership. Only the table matches its stated total of 1,233 homes including on-site units, so this file uses the table.
+  - The evaluation adds that "it is likely that many would have been built" without MHA money, because other funding exists (p. 71).
+- **The revenue bounds in homes:**
+  - The $138 million loss in the "all would have been built anyway" bound equals roughly **440 to 1,700** affordable homes not funded. The low end uses the evaluation's $313,000; the high end uses the $80,000 design assumption.
+  - The $35 million gain in the opposite bound equals roughly **110 to 440** extra affordable homes funded.
+  - These are proportional equivalents, not a count of buildings.
 - **Cross-check on Step 2:** the 10,474 vested units equal about 2.6% of Seattle's 408,579 homes. If every one were built because of the cut, that would be the most the vested category could add. It's the same order as Step 2's long-run range of 0.6% to 2.3% for a typical project.
 
 ## Caveats (read before quoting any number)
