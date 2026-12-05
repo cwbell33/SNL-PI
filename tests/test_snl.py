@@ -549,6 +549,20 @@ class Checks(unittest.TestCase):
         self.assertNotIn('href=".env"', page)
         self.assertIn("Not outside or secret.", page)
 
+    def test_site_links_between_contributions(self):
+        self.put_dataset()
+        self.put("library/questions/q/README.md", question().replace(
+            "## Scope\n\ntext", "## Scope\n\nUses [the riders data](../../datasets/d/README.md) and "
+            "[the folder](../../datasets/d). Not [governance](../../../governance/contributors.json) "
+            "or [a missing one](../../datasets/nope/README.md)."))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            website.build(self.root, out)
+            page = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
+        self.assertIn('<a href="library--datasets--d.html">the riders data</a>', page)
+        self.assertIn('<a href="library--datasets--d.html">the folder</a>', page)
+        self.assertIn("Not governance or a missing one.", page)
+
     def test_site_will_not_overwrite_another_folder(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "notes.txt").write_text("keep me", encoding="utf-8")

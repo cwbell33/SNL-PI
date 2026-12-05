@@ -1,0 +1,67 @@
+building_type,fee_area,year,scenario,irr_pct,report_exhibit,report_page
+low-rise townhouse,Low,2019,no MHA,13,51,62
+low-rise townhouse,Low,2024,no MHA,5,51,62
+low-rise townhouse,Medium,2019,no MHA,18,51,62
+low-rise townhouse,Medium,2024,no MHA,0,51,62
+low-rise townhouse,High,2019,no MHA,25,51,62
+low-rise townhouse,High,2024,no MHA,3,51,62
+low-rise townhouse,Low,2019,MHA payment (M),11,51,62
+low-rise townhouse,Low,2024,MHA payment (M),3,51,62
+low-rise townhouse,Medium,2019,MHA payment (M),15,51,62
+low-rise townhouse,Medium,2024,MHA payment (M),-4,51,62
+low-rise townhouse,High,2019,MHA payment (M),19,51,62
+low-rise townhouse,High,2024,MHA payment (M),-3,51,62
+low-rise townhouse,Low,2019,MHA payment (M1),10,51,62
+low-rise townhouse,Low,2024,MHA payment (M1),1,51,62
+low-rise townhouse,Medium,2019,MHA payment (M1),13,51,62
+low-rise townhouse,Medium,2024,MHA payment (M1),-6,51,62
+low-rise townhouse,High,2019,MHA payment (M1),17,51,62
+low-rise townhouse,High,2024,MHA payment (M1),-5,51,62
+low-rise townhouse,Low,2019,MHA payment (M2),9,51,62
+low-rise townhouse,Low,2024,MHA payment (M2),1,51,62
+low-rise townhouse,Medium,2019,MHA payment (M2),12,51,62
+low-rise townhouse,Medium,2024,MHA payment (M2),-6,51,62
+low-rise townhouse,High,2019,MHA payment (M2),16,51,62
+low-rise townhouse,High,2024,MHA payment (M2),-5,51,62
+low-rise townhouse,Low,2019,MHA performance,-7,51,62
+low-rise townhouse,Low,2024,MHA performance,-16,51,62
+low-rise townhouse,Medium,2019,MHA performance,-2,51,62
+low-rise townhouse,Medium,2024,MHA performance,-21,51,62
+low-rise townhouse,High,2019,MHA performance,5,51,62
+low-rise townhouse,High,2024,MHA performance,-18,51,62
+mid-rise,Low,2019,no MHA,28,52,63
+mid-rise,Low,2024,no MHA,-1,52,63
+mid-rise,Medium,2019,no MHA,34,52,63
+mid-rise,Medium,2024,no MHA,4,52,63
+mid-rise,High,2019,no MHA,37,52,63
+mid-rise,High,2024,no MHA,4,52,63
+mid-rise,Low,2019,MHA payment (M),25,52,63
+mid-rise,Low,2024,MHA payment (M),-2,52,63
+mid-rise,Medium,2019,MHA payment (M),31,52,63
+mid-rise,Medium,2024,MHA payment (M),3,52,63
+mid-rise,High,2019,MHA payment (M),31,52,63
+mid-rise,High,2024,MHA payment (M),2,52,63
+mid-rise,Low,2019,MHA payment (M1),24,52,63
+mid-rise,Low,2024,MHA payment (M1),-2,52,63
+mid-rise,Medium,2019,MHA payment (M1),29,52,63
+mid-rise,Medium,2024,MHA payment (M1),2,52,63
+mid-rise,High,2019,MHA payment (M1),29,52,63
+mid-rise,High,2024,MHA payment (M1),1,52,63
+mid-rise,Low,2019,MHA payment (M2),24,52,63
+mid-rise,Low,2024,MHA payment (M2),-2,52,63
+mid-rise,Medium,2019,MHA payment (M2),29,52,63
+mid-rise,Medium,2024,MHA payment (M2),2,52,63
+mid-rise,High,2019,MHA payment (M2),29,52,63
+mid-rise,High,2024,MHA payment (M2),1,52,63
+mid-rise,Low,2019,MHA performance (M2),20,52,63
+mid-rise,Low,2024,MHA performance (M2),-7,52,63
+mid-rise,Medium,2019,MHA performance (M2),27,52,63
+mid-rise,Medium,2024,MHA performance (M2),-2,52,63
+mid-rise,High,2019,MHA performance (M2),28,52,63
+mid-rise,High,2024,MHA performance (M2),-3,52,63
+high-rise (DMR 280),Downtown DMR 280,2019,no MHA,11,53,63
+high-rise (DMR 280),Downtown DMR 280,2024,no MHA,-7,53,63
+high-rise (DMR 280),Downtown DMR 280,2019,MHA payment (DMR 280),10,53,63
+high-rise (DMR 280),Downtown DMR 280,2024,MHA payment (DMR 280),-8,53,63
+high-rise (DMR 280),Downtown DMR 280,2019,MHA performance,8,53,63
+high-rise (DMR 280),Downtown DMR 280,2024,MHA performance,-9,53,63

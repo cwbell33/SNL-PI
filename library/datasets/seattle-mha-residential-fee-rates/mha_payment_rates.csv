@@ -1,0 +1,231 @@
+program,area_group,zone_or_tier,rate_set,dollars_per_sq_ft,as_shown
+MHA-C,Zones listed by name,C2 40,Codified in 2023,,N/A
+MHA-C,Zones listed by name,C2 40,2026,,N/A
+MHA-C,Zones listed by name,DH1/45,Codified in 2023,,N/A
+MHA-C,Zones listed by name,DH1/45,2026,,N/A
+MHA-C,Zones listed by name,DH2/55,Codified in 2023,,N/A
+MHA-C,Zones listed by name,DH2/55,2026,,N/A
+MHA-C,Zones listed by name,DH2/75,Codified in 2023,20.25,$20.25
+MHA-C,Zones listed by name,DH2/75,2026,23.61,$23.61
+MHA-C,Zones listed by name,DH2/85,Codified in 2023,,N/A
+MHA-C,Zones listed by name,DH2/85,2026,,N/A
+MHA-C,Zones listed by name,DMC-75,Codified in 2023,11.14,$11.14
+MHA-C,Zones listed by name,DMC-75,2026,12.99,$12.99
+MHA-C,Zones listed by name,DMC 85/75-170,Codified in 2023,10.80,$10.80
+MHA-C,Zones listed by name,DMC 85/75-170,2026,12.59,$12.59
+MHA-C,Zones listed by name,DMC-95,Codified in 2023,10.80,$10.80
+MHA-C,Zones listed by name,DMC-95,2026,12.59,$12.59
+MHA-C,Zones listed by name,DMC-145,Codified in 2023,13.50,$13.50
+MHA-C,Zones listed by name,DMC-145,2026,15.74,$15.74
+MHA-C,Zones listed by name,DMC-170,Codified in 2023,10.80,$10.80
+MHA-C,Zones listed by name,DMC-170,2026,12.59,$12.59
+MHA-C,Zones listed by name,DMC 240/290-440,Codified in 2023,13.50,$13.50
+MHA-C,Zones listed by name,DMC 240/290-440,2026,15.74,$15.74
+MHA-C,Zones listed by name,DMC 340/290-440,Codified in 2023,16.88,$16.88
+MHA-C,Zones listed by name,DMC 340/290-440,2026,19.68,$19.68
+MHA-C,Zones listed by name,DMR/C 75/75-95,Codified in 2023,10.80,$10.80
+MHA-C,Zones listed by name,DMR/C 75/75-95,2026,12.59,$12.59
+MHA-C,Zones listed by name,DMR/C 75/75-170,Codified in 2023,10.80,$10.80
+MHA-C,Zones listed by name,DMR/C 75/75-170,2026,12.59,$12.59
+MHA-C,Zones listed by name,DMR/C 95/75,Codified in 2023,23.63,$23.63
+MHA-C,Zones listed by name,DMR/C 95/75,2026,27.55,$27.55
+MHA-C,Zones listed by name,DMR/C 145/75,Codified in 2023,23.63,$23.63
+MHA-C,Zones listed by name,DMR/C 145/75,2026,27.55,$27.55
+MHA-C,Zones listed by name,DMR/C 280/125,Codified in 2023,19.24,$19.24
+MHA-C,Zones listed by name,DMR/C 280/125,2026,22.43,$22.43
+MHA-C,Zones listed by name,DMR/R 95/65,Codified in 2023,18.90,$18.90
+MHA-C,Zones listed by name,DMR/R 95/65,2026,22.04,$22.04
+MHA-C,Zones listed by name,DMR/R 145/65,Codified in 2023,21.60,$21.60
+MHA-C,Zones listed by name,DMR/R 145/65,2026,25.19,$25.19
+MHA-C,Zones listed by name,DMR/R 280/65,Codified in 2023,21.60,$21.60
+MHA-C,Zones listed by name,DMR/R 280/65,2026,25.19,$25.19
+MHA-C,Zones listed by name,DOC1 U/450-U,Codified in 2023,19.92,$19.92
+MHA-C,Zones listed by name,DOC1 U/450-U,2026,23.22,$23.22
+MHA-C,Zones listed by name,DOC2 500/300-550,Codified in 2023,19.24,$19.24
+MHA-C,Zones listed by name,DOC2 500/300-550,2026,22.43,$22.43
+MHA-C,Zones listed by name,DRC 85-170,Codified in 2023,18.23,$18.23
+MHA-C,Zones listed by name,DRC 85-170,2026,21.25,$21.25
+MHA-C,Zones listed by name,IDM 65-150,Codified in 2023,,N/A
+MHA-C,Zones listed by name,IDM 65-150,2026,,N/A
+MHA-C,Zones listed by name,IDM 75-85,Codified in 2023,,N/A
+MHA-C,Zones listed by name,IDM 75-85,2026,,N/A
+MHA-C,Zones listed by name,IDM 85/85-170,Codified in 2023,10.80,$10.80
+MHA-C,Zones listed by name,IDM 85/85-170,2026,12.59,$12.59
+MHA-C,Zones listed by name,IDM 165/85-170,Codified in 2023,28.02,$28.02
+MHA-C,Zones listed by name,IDM 165/85-170,2026,32.66,$32.66
+MHA-C,Zones listed by name,IDR 45/125-270,Codified in 2023,10.80,$10.80
+MHA-C,Zones listed by name,IDR 45/125-270,2026,12.59,$12.59
+MHA-C,Zones listed by name,IDR 170,Codified in 2023,10.80,$10.80
+MHA-C,Zones listed by name,IDR 170,2026,12.59,$12.59
+MHA-C,Zones listed by name,IDR/C 125/150-270,Codified in 2023,28.02,$28.02
+MHA-C,Zones listed by name,IDR/C 125/150-270,2026,32.66,$32.66
+MHA-C,Zones listed by name,PMM 85,Codified in 2023,,N/A
+MHA-C,Zones listed by name,PMM 85,2026,,N/A
+MHA-C,Zones listed by name,PSM zones,Codified in 2023,,N/A
+MHA-C,Zones listed by name,PSM zones,2026,,N/A
+MHA-C,Zones listed by name,SM-NG 145,Codified in 2023,16.04,$16.04
+MHA-C,Zones listed by name,SM-NG 145,2026,18.70,$18.70
+MHA-C,Zones listed by name,SM-NG 240,Codified in 2023,24.21,$24.21
+MHA-C,Zones listed by name,SM-NG 240,2026,28.23,$28.23
+MHA-C,Zones listed by name,SM-SLU 85/65-160,Codified in 2023,,N/A
+MHA-C,Zones listed by name,SM-SLU 85/65-160,2026,,N/A
+MHA-C,Zones listed by name,SM-SLU 85-280,Codified in 2023,10.80,$10.80
+MHA-C,Zones listed by name,SM-SLU 85-280,2026,12.59,$12.59
+MHA-C,Zones listed by name,SM-SLU 100/65-145,Codified in 2023,10.80,$10.80
+MHA-C,Zones listed by name,SM-SLU 100/65-145,2026,12.59,$12.59
+MHA-C,Zones listed by name,SM-SLU 100/95,Codified in 2023,10.80,$10.80
+MHA-C,Zones listed by name,SM-SLU 100/95,2026,12.59,$12.59
+MHA-C,Zones listed by name,SM-SLU 145,Codified in 2023,12.49,$12.49
+MHA-C,Zones listed by name,SM-SLU 145,2026,14.56,$14.56
+MHA-C,Zones listed by name,SM-SLU 175/85-280,Codified in 2023,15.19,$15.19
+MHA-C,Zones listed by name,SM-SLU 175/85-280,2026,17.71,$17.71
+MHA-C,Zones listed by name,SM-SLU 240/125-440,Codified in 2023,13.50,$13.50
+MHA-C,Zones listed by name,SM-SLU 240/125-440,2026,15.74,$15.74
+MHA-C,Zones listed by name,SM-SLU/R 65/95,Codified in 2023,11.14,$11.14
+MHA-C,Zones listed by name,SM-SLU/R 65/95,2026,12.99,$12.99
+MHA-C,Zones listed by name,SM-U 75-240,Codified in 2023,27.01,$27.01
+MHA-C,Zones listed by name,SM-U 75-240,2026,31.48,$31.48
+MHA-C,Zones listed by name,SM-U 85,Codified in 2023,9.45,$9.45
+MHA-C,Zones listed by name,SM-U 85,2026,11.02,$11.02
+MHA-C,Zones listed by name,SM-U 95-320,Codified in 2023,27.01,$27.01
+MHA-C,Zones listed by name,SM-U 95-320,2026,31.48,$31.48
+MHA-C,Zones listed by name,SM-U/R 75-240,Codified in 2023,27.01,$27.01
+MHA-C,Zones listed by name,SM-U/R 75-240,2026,31.48,$31.48
+MHA-C,Zones listed by name,IB zones,Codified in 2023,,N/A
+MHA-C,Zones listed by name,IB zones,2026,,N/A
+MHA-C,Zones listed by name,IC 45,Codified in 2023,,N/A
+MHA-C,Zones listed by name,IC 45,2026,,N/A
+MHA-C,Zones listed by name,IC 65,Codified in 2023,,N/A
+MHA-C,Zones listed by name,IC 65,2026,,N/A
+MHA-C,Zones listed by name,IC 85-170,Codified in 2023,13.50,$13.50
+MHA-C,Zones listed by name,IC 85-170,2026,15.74,$15.74
+MHA-C,Zones listed by name,IG zones,Codified in 2023,,N/A
+MHA-C,Zones listed by name,IG zones,2026,,N/A
+MHA-C,Zones listed by name,II 85-240,Codified in 2023,13.50,$13.50
+MHA-C,Zones listed by name,II 85-240,2026,15.74,$15.74
+MHA-C,Zones listed by name,MML zones,Codified in 2023,,N/A
+MHA-C,Zones listed by name,MML zones,2026,,N/A
+MHA-C,Zones listed by name,MPC-YT zones,Codified in 2023,,N/A
+MHA-C,Zones listed by name,MPC-YT zones,2026,,N/A
+MHA-C,Low MHA Fee Area,Zones with an (M) suffix,Codified in 2023,6.75,$6.75
+MHA-C,Low MHA Fee Area,Zones with an (M) suffix,2026,7.87,$7.87
+MHA-C,Low MHA Fee Area,Zones with an (M1) suffix,Codified in 2023,10.80,$10.80
+MHA-C,Low MHA Fee Area,Zones with an (M1) suffix,2026,12.59,$12.59
+MHA-C,Low MHA Fee Area,Zones with an (M2) suffix,Codified in 2023,12.15,$12.15
+MHA-C,Low MHA Fee Area,Zones with an (M2) suffix,2026,14.17,$14.17
+MHA-C,Low MHA Fee Area,Other zones where provisions refer to Chapter 23.58B,Codified in 2023,6.75,$6.75
+MHA-C,Low MHA Fee Area,Other zones where provisions refer to Chapter 23.58B,2026,7.87,$7.87
+MHA-C,Medium MHA Fee Area,Zones with an (M) suffix,Codified in 2023,9.45,$9.45
+MHA-C,Medium MHA Fee Area,Zones with an (M) suffix,2026,11.02,$11.02
+MHA-C,Medium MHA Fee Area,Zones with an (M1) suffix,Codified in 2023,15.19,$15.19
+MHA-C,Medium MHA Fee Area,Zones with an (M1) suffix,2026,17.71,$17.71
+MHA-C,Medium MHA Fee Area,Zones with an (M2) suffix,Codified in 2023,16.88,$16.88
+MHA-C,Medium MHA Fee Area,Zones with an (M2) suffix,2026,19.68,$19.68
+MHA-C,Medium MHA Fee Area,Other zones where provisions refer to Chapter 23.58B,Codified in 2023,9.45,$9.45
+MHA-C,Medium MHA Fee Area,Other zones where provisions refer to Chapter 23.58B,2026,11.02,$11.02
+MHA-C,High MHA Fee Area,Zones with an (M) suffix,Codified in 2023,10.80,$10.80
+MHA-C,High MHA Fee Area,Zones with an (M) suffix,2026,12.59,$12.59
+MHA-C,High MHA Fee Area,Zones with an (M1) suffix,Codified in 2023,17.22,$17.22
+MHA-C,High MHA Fee Area,Zones with an (M1) suffix,2026,20.07,$20.07
+MHA-C,High MHA Fee Area,Zones with an (M2) suffix,Codified in 2023,19.58,$19.58
+MHA-C,High MHA Fee Area,Zones with an (M2) suffix,2026,22.83,$22.83
+MHA-C,High MHA Fee Area,Other zones where provisions refer to Chapter 23.58B,Codified in 2023,10.80,$10.80
+MHA-C,High MHA Fee Area,Other zones where provisions refer to Chapter 23.58B,2026,12.59,$12.59
+MHA-R,Zones listed by name,DH1/45,Codified in 2023,,N/A
+MHA-R,Zones listed by name,DH1/45,2026,,N/A
+MHA-R,Zones listed by name,DH2/55,Codified in 2023,,N/A
+MHA-R,Zones listed by name,DH2/55,2026,,N/A
+MHA-R,Zones listed by name,DH2/75,Codified in 2023,16.85,$16.85
+MHA-R,Zones listed by name,DH2/75,2026,19.64,$19.64
+MHA-R,Zones listed by name,DH2/85,Codified in 2023,,N/A
+MHA-R,Zones listed by name,DH2/85,2026,,N/A
+MHA-R,Zones listed by name,DMC-75,Codified in 2023,16.85,$16.85
+MHA-R,Zones listed by name,DMC-75,2026,19.64,$19.64
+MHA-R,Zones listed by name,DMC 85/75-170,Codified in 2023,27.42,$27.42
+MHA-R,Zones listed by name,DMC 85/75-170,2026,31.97,$31.97
+MHA-R,Zones listed by name,DMC-95,Codified in 2023,16.85,$16.85
+MHA-R,Zones listed by name,DMC-95,2026,19.64,$19.64
+MHA-R,Zones listed by name,DMC-145,Codified in 2023,17.18,$17.18
+MHA-R,Zones listed by name,DMC-145,2026,20.03,$20.03
+MHA-R,Zones listed by name,DMC-170,Codified in 2023,7.27,$7.27
+MHA-R,Zones listed by name,DMC-170,2026,8.47,$8.47
+MHA-R,Zones listed by name,DMC 240/290-440,Codified in 2023,10.90,$10.90
+MHA-R,Zones listed by name,DMC 240/290-440,2026,12.71,$12.71
+MHA-R,Zones listed by name,DMC 340/290-440,Codified in 2023,10.90,$10.90
+MHA-R,Zones listed by name,DMC 340/290-440,2026,12.71,$12.71
+MHA-R,Zones listed by name,DMR/C 75/75-95,Codified in 2023,27.42,$27.42
+MHA-R,Zones listed by name,DMR/C 75/75-95,2026,31.97,$31.97
+MHA-R,Zones listed by name,DMR/C 75/75-170,Codified in 2023,27.42,$27.42
+MHA-R,Zones listed by name,DMR/C 75/75-170,2026,31.97,$31.97
+MHA-R,Zones listed by name,DMR/C 95/75,Codified in 2023,16.85,$16.85
+MHA-R,Zones listed by name,DMR/C 95/75,2026,19.64,$19.64
+MHA-R,Zones listed by name,DMR/C 145/75,Codified in 2023,15.53,$15.53
+MHA-R,Zones listed by name,DMR/C 145/75,2026,18.10,$18.10
+MHA-R,Zones listed by name,DMR/C 280/125,Codified in 2023,17.18,$17.18
+MHA-R,Zones listed by name,DMR/C 280/125,2026,20.03,$20.03
+MHA-R,Zones listed by name,DMR/R 95/65,Codified in 2023,16.85,$16.85
+MHA-R,Zones listed by name,DMR/R 95/65,2026,19.64,$19.64
+MHA-R,Zones listed by name,DMR/R 145/65,Codified in 2023,15.53,$15.53
+MHA-R,Zones listed by name,DMR/R 145/65,2026,18.10,$18.10
+MHA-R,Zones listed by name,DMR/R 280/65,Codified in 2023,17.18,$17.18
+MHA-R,Zones listed by name,DMR/R 280/65,2026,20.03,$20.03
+MHA-R,Zones listed by name,DOC1 U/450-U,Codified in 2023,15.86,$15.86
+MHA-R,Zones listed by name,DOC1 U/450-U,2026,18.49,$18.49
+MHA-R,Zones listed by name,DOC2 500/300-550,Codified in 2023,13.55,$13.55
+MHA-R,Zones listed by name,DOC2 500/300-550,2026,15.79,$15.79
+MHA-R,Zones listed by name,DRC 85-170,Codified in 2023,13.22,$13.22
+MHA-R,Zones listed by name,DRC 85-170,2026,15.41,$15.41
+MHA-R,Zones listed by name,IDM 65-150,Codified in 2023,,N/A
+MHA-R,Zones listed by name,IDM 65-150,2026,,N/A
+MHA-R,Zones listed by name,IDM 75-85,Codified in 2023,,N/A
+MHA-R,Zones listed by name,IDM 75-85,2026,,N/A
+MHA-R,Zones listed by name,IDM 85/85-170,Codified in 2023,27.42,$27.42
+MHA-R,Zones listed by name,IDM 85/85-170,2026,31.97,$31.97
+MHA-R,Zones listed by name,IDM 165/85-170,Codified in 2023,27.42,$27.42
+MHA-R,Zones listed by name,IDM 165/85-170,2026,31.97,$31.97
+MHA-R,Zones listed by name,IDR and IDR/C zones,Codified in 2023,27.42,$27.42
+MHA-R,Zones listed by name,IDR and IDR/C zones,2026,31.97,$31.97
+MHA-R,Zones listed by name,PMM 85,Codified in 2023,,N/A
+MHA-R,Zones listed by name,PMM 85,2026,,N/A
+MHA-R,Zones listed by name,PSM zones,Codified in 2023,,N/A
+MHA-R,Zones listed by name,PSM zones,2026,,N/A
+MHA-R,Zones listed by name,SM-NG 145,Codified in 2023,16.24,$16.24
+MHA-R,Zones listed by name,SM-NG 145,2026,18.70,$18.70
+MHA-R,Zones listed by name,SM-NG 240,Codified in 2023,24.21,$24.21
+MHA-R,Zones listed by name,SM-NG 240,2026,28.23,$28.23
+MHA-R,Zones listed by name,SM-SLU 85/65-160,Codified in 2023,,N/A
+MHA-R,Zones listed by name,SM-SLU 85/65-160,2026,,N/A
+MHA-R,Zones listed by name,SM-SLU 85-280,Codified in 2023,13.22,$13.22
+MHA-R,Zones listed by name,SM-SLU 85-280,2026,15.41,$15.41
+MHA-R,Zones listed by name,SM-SLU 100/65-145,Codified in 2023,10.24,$10.24
+MHA-R,Zones listed by name,SM-SLU 100/65-145,2026,11.94,$11.94
+MHA-R,Zones listed by name,SM-SLU 100/95,Codified in 2023,9.91,$9.91
+MHA-R,Zones listed by name,SM-SLU 100/95,2026,11.56,$11.56
+MHA-R,Zones listed by name,SM-SLU 145,Codified in 2023,10.24,$10.24
+MHA-R,Zones listed by name,SM-SLU 145,2026,11.94,$11.94
+MHA-R,Zones listed by name,SM-SLU 175/85-280,Codified in 2023,13.22,$13.22
+MHA-R,Zones listed by name,SM-SLU 175/85-280,2026,15.41,$15.41
+MHA-R,Zones listed by name,SM-SLU 240/125-440,Codified in 2023,13.22,$13.22
+MHA-R,Zones listed by name,SM-SLU 240/125-440,2026,15.41,$15.41
+MHA-R,Zones listed by name,SM-SLU/R 65/95,Codified in 2023,16.85,$16.85
+MHA-R,Zones listed by name,SM-SLU/R 65/95,2026,19.64,"$19,64"
+MHA-R,Zones listed by name,SM-U 85,Codified in 2023,17.51,$17.51
+MHA-R,Zones listed by name,SM-U 85,2026,20.41,$20.41
+MHA-R,Low MHA Fee Areas,Zones with an (M) suffix,Codified in 2023,9.25,$9.25
+MHA-R,Low MHA Fee Areas,Zones with an (M) suffix,2026,10.78,$10.78
+MHA-R,Low MHA Fee Areas,Zones with an (M1) suffix,Codified in 2023,14.87,$14.87
+MHA-R,Low MHA Fee Areas,Zones with an (M1) suffix,2026,17.33,$17.33
+MHA-R,Low MHA Fee Areas,Zones with an (M2) suffix,Codified in 2023,16.52,$16.52
+MHA-R,Low MHA Fee Areas,Zones with an (M2) suffix,2026,19.26,$19.26
+MHA-R,Medium MHA Fee Areas,Zones with an (M) suffix,Codified in 2023,17.51,$17.51
+MHA-R,Medium MHA Fee Areas,Zones with an (M) suffix,2026,20.41,$20.41
+MHA-R,Medium MHA Fee Areas,Zones with an (M1) suffix,Codified in 2023,26.43,$26.43
+MHA-R,Medium MHA Fee Areas,Zones with an (M1) suffix,2026,30.81,$30.81
+MHA-R,Medium MHA Fee Areas,Zones with an (M2) suffix,Codified in 2023,29.40,$29.40
+MHA-R,Medium MHA Fee Areas,Zones with an (M2) suffix,2026,34.28,$34.28
+MHA-R,High MHA Fee Areas,Zones with an (M) suffix,Codified in 2023,27.42,$27.42
+MHA-R,High MHA Fee Areas,Zones with an (M) suffix,2026,31.97,$31.97
+MHA-R,High MHA Fee Areas,Zones with an (M1) suffix,Codified in 2023,39.31,$39.31
+MHA-R,High MHA Fee Areas,Zones with an (M1) suffix,2026,45.83,$45.83
+MHA-R,High MHA Fee Areas,Zones with an (M2) suffix,Codified in 2023,43.28,$43.28
+MHA-R,High MHA Fee Areas,Zones with an (M2) suffix,2026,50.46,$50.46

@@ -6,6 +6,6 @@ description: Use when a member wants to add a question, dataset, analysis, visua
 1. Run `python tools/snl.py search <words>` first. If related work exists, show it and ask whether to extend it.
 2. Ask for the owner's handle (their GitHub username) and the mission priority if unknown. If the owner is not in `governance/contributors.json`, run `python tools/snl.py join` with the handle, name and Discord username they give you.
 3. Run `python tools/snl.py new <type> <slug> --owner <handle> --priority <key>`.
-4. Fill the template from real material only. Leave `TODO` where evidence is missing.
+4. Fill the template from real material only. Leave `TODO` where evidence is missing. Any data you download or transcribe becomes its own dataset entry in `library/datasets/` (CSV, `dictionary.md`, refresh or check script, source row); search for an existing one first, and link to it from the contribution.
 5. Leave `human_cleaned_by` and the `Opened by` column as `TODO`. Only the person fills them.
 6. Run `python tools/snl.py index` and `python tools/snl.py check`. Fix everything under "things to fix"; the "Not yet reviewed" items are the owner's list. Show it to them: it can merge before they finish it.

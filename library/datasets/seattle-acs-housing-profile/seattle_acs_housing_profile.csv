@@ -1,0 +1,15 @@
+year,variable,label,estimate,margin_of_error
+2024,DP04_0001,Total housing units,411671,6112
+2024,DP04_0017,Housing units built 2020 or later,23551,3590
+2024,DP04_0018,Housing units built 2010 to 2019,81973,4928
+2024,DP04_0046,Owner-occupied housing units,160860,5363
+2024,DP04_0047,Renter-occupied housing units,222838,6276
+2024,DP04_0126,Occupied units paying rent,219704,6147
+2024,DP04_0134,Median gross rent (dollars per month),2007,55
+2025,DP04_0001,Total housing units,408579,6599
+2025,DP04_0017,Housing units built 2020 or later,28988,3897
+2025,DP04_0018,Housing units built 2010 to 2019,80332,5754
+2025,DP04_0046,Owner-occupied housing units,157627,6114
+2025,DP04_0047,Renter-occupied housing units,223713,7789
+2025,DP04_0126,Occupied units paying rent,220273,7744
+2025,DP04_0134,Median gross rent (dollars per month),2120,47
