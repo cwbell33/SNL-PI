@@ -9,7 +9,7 @@ priority: housing
 topic: housing
 # level (optional): city | county | regional | state | federal
 level: city
-license: TODO confirm reuse terms (City of Seattle public web page; no license stated)
+license: Public law or public record (MHA payment amounts set under Seattle Municipal Code chapters 23.58B and 23.58C, adjusted annually under SMC 23.58B.040 and 23.58C.040, as published by SDCI; cited facts)
 # retrieved: YYYY-MM-DD
 retrieved: 2026-12-05
 data_dictionary: dictionary.md

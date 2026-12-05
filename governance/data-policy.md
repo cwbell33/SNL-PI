@@ -16,7 +16,7 @@ This repository is public. Everything committed, and every comment on GitHub, is
 | --- | --- | --- |
 | U.S. federal government data (Census, BLS, HUD) | Yes | Public domain. `license`: "Public domain (U.S. government work)". |
 | City of Seattle Open Data Portal (data.seattle.gov) | Yes | The City's Open Data Policy publishes portal datasets without license requirements or restrictions on use. `license`: "Open data, no restrictions (City of Seattle Open Data Policy)", with the dataset's portal link. |
-| Laws and official rates or schedules (municipal code, fee tables, budgets) | Yes, as facts with a citation | Cite the code section or official document. `license`: "Public law or public record (cited source)". |
+| Laws, official rates and schedules (municipal code, fee tables, budgets), and figures from official public reports | Yes, as facts with a citation | Cite the code section, or the report with page numbers. Copy the figures, not the report's text or design. `license`: "Public law or public record (cited source)". |
 | Other government web pages and reports (City, county, state, agencies) | Check first | Look for the site's terms of use. Some restrict reuse; King County's website terms, for example, require written permission to republish web content. If terms are unclear, commit the script and link, write `TODO` in `license`, and ask a maintainer. |
 | Academic or think-tank data | Only if its license allows (for example CC BY) | Otherwise, commit the script and link, or derived summaries if the terms allow them. |
 | Commercial data (for example rent, listing or property data from paid or private providers) | No raw data | Summaries only where the provider's terms allow them, with credit. Otherwise cite and describe. |
