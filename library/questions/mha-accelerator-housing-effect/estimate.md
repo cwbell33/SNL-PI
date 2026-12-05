@@ -2,6 +2,15 @@
 
 **Status, 2026-12-04.** Drafted by an AI agent (Claude Code) for cwbell33 to review. This is not a finding. Every input comes from a source in [literature.md](literature.md), with page numbers. Inputs we don't have yet are left as gaps, not guessed. It uses simple partial-equilibrium arithmetic, so read the caveats before quoting any number.
 
+## Data used
+
+Every dataset here is cataloged in `library/datasets/`, with a script to refresh it:
+
+- [Seattle housing units permitted by year, 2012-2025](../../datasets/seattle-housing-permits-bps/README.md) (Census Building Permits Survey)
+- [Seattle housing stock, tenure and rent, 2024-2025](../../datasets/seattle-acs-housing-profile/README.md) (Census ACS, table DP04)
+- [Seattle MHA payment rates by zone and fee area](../../datasets/seattle-mha-residential-fee-rates/README.md) (SDCI)
+- [Tables from the City's 2025 MHA evaluation](../../datasets/seattle-mha-evaluation-2025-tables/README.md) (fees, costs, prices, developer returns, affordable units)
+
 ## Step 1. How big is the MHA fee compared with the price of a home?
 
 The City's 2025 evaluation (BERK and Heartland) lists 2024 MHA fees per square foot of building, and their share of total development cost. Pages: low-rise p. 34, mid-rise p. 35, high-rise p. 36. These pages are inferred from the order of the file's contents; confirm against the PDF.
@@ -59,7 +68,7 @@ Mense (2025): a 1% increase in a year's new supply lowers average rents by about
 **Converting units.** Step 2 gives a change in the housing *stock* over about a decade. Mense measures the yearly *flow* of new homes, so the stock change must be turned into a flow change first.
 
 - **How fast Seattle builds** (two independent Census sources agree):
-  - *Building permits* (Census Building Permits Survey, annual place file for Seattle; see Sources; yearly counts in [seattle_permits_bps.csv](seattle_permits_bps.csv), retrieved 2026-12-05): Seattle permitted about **8,100 units a year from 2012 to 2025**, or 2.0% of its 408,579 homes. From 2023 to 2025 it averaged **5,200**, or 1.3%.
+  - *Building permits* (Census Building Permits Survey, annual place file for Seattle; see Sources; yearly counts in the [Seattle permits dataset](../../datasets/seattle-housing-permits-bps/README.md)): Seattle permitted about **8,100 units a year from 2012 to 2025**, or 2.0% of its 408,579 homes. From 2023 to 2025 it averaged **5,200**, or 1.3%.
   - *Year built* (ACS 2025 1-year, DP04): 80,332 homes were built 2010-2019, about 8,000 a year. Another 28,988 were built 2020 or later, about 4,800 to 5,300 a year. This is self-reported and counts only buildings still standing.
   - So **1.2% to 2.0% of the stock a year.** Permits count homes authorized, not completed, so some may never be built.
 - **The conversion:** over a decade Seattle adds about 12% to 20% of its stock, so a change in the stock is 5 to 8 times larger as a share of new construction.

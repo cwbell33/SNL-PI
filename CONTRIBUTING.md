@@ -31,6 +31,10 @@ Step-by-step commands for a first contribution are in `README.md`.
 - **Meetings and hearings:** cite the official record, such as the Seattle Channel video or the Legistar minutes, with a timestamp or page.
 - **Discord, email and private conversations are never sources.** Use them as leads, then find and cite the public record.
 - **PDFs:** link to them in `## Sources`; don't commit them. That keeps paywalled documents out.
+- **Catalog every dataset you use.**
+  - **Search first:** run `python tools/snl.py search` before downloading anything; someone may already have it.
+  - **If it's new:** create it with `python tools/snl.py new dataset <slug>` and add the CSV, a `dictionary.md` explaining each column, and a script that downloads it again, or checks it if you typed it in from a report.
+  - **In analyses:** link to the dataset's folder rather than copying the file. For examples, see `library/datasets/seattle-housing-permits-bps`.
 - **Data:** commit CSV. From Excel, use **File > Save As > CSV UTF-8 (Comma delimited)**. No names, addresses of people, emails, phone numbers, birth dates or voter IDs.
 - **Disclosure:** if the owner testified, lobbied, works for a party or funds a side on the topic, say so in the optional `## Disclosure` section.
 

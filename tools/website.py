@@ -9,6 +9,7 @@ so the folder works opened straight from disk or copied to a host.
 import csv
 import html
 import io
+import posixpath
 import re
 import shutil
 import sys
@@ -361,14 +362,24 @@ def notes_of(files):
     return [(rel, f, "doc-" + re.sub(r"[^a-z0-9]+", "-", rel.lower()).strip("-")) for rel, f in docs]
 
 
-def resolver(path, files, notes):
-    """Turn a relative link inside a contribution into a safe address on this page, or None."""
+def resolver(path, files, notes, pages=None):
+    """Turn a relative link inside a contribution into a safe address on this page, or None.
+    'pages' maps other contributions' paths to their page names, so a link such as
+    ../../datasets/x/README.md opens that contribution's page. Anything else outside the
+    contribution stays plain text."""
     names = {rel for rel, _ in files}
     anchors = {rel: anchor for rel, _, anchor in notes}
+    pages = pages or {}
 
     def link(target):
         target = target[2:] if target.startswith("./") else target
-        if not target or target.startswith("/") or ".." in target.split("/"):
+        if not target or target.startswith("/") or "\\" in target:
+            return None
+        if ".." in target.split("/"):
+            full = posixpath.normpath(posixpath.join(path, target))
+            folder = full[:-len("/README.md")] if full.endswith("/README.md") else full
+            if folder != path and folder in pages:
+                return quote(pages[folder])
             return None
         if target in ("README.md", "methodology.md"):
             return "#main"
@@ -381,11 +392,11 @@ def resolver(path, files, notes):
     return link
 
 
-def project(root, item, out):
+def project(root, item, out, pages=None):
     path, meta = item["path"], item["meta"]
     files = copy_files(root, path, out)
     notes = notes_of(files)
-    link = resolver(path, files, notes)
+    link = resolver(path, files, notes, pages)
     topic = snl.TOPICS[item["topic"]]
     parts = [head(f"{item['title']} · Library", "../") + top("../"),
              '<main id="main" class="wrap narrow">',
@@ -452,8 +463,9 @@ def build(root, out):
     (out / "pages").mkdir(parents=True)
     (out / MARKER).write_text("Built by 'python tools/snl.py site'. Safe to delete.\n", encoding="utf-8")
     items = enrich(root, snl.catalog(root), snl.check(root))
+    pages = {item["path"]: item["page"] for item in items}
     for item in items:
-        snl.write(out / "pages" / item["page"], project(root, item, out))
+        snl.write(out / "pages" / item["page"], project(root, item, out, pages))
     snl.write(out / "index.html", home(items))
     snl.write(out / "style.css", STYLE)
     snl.write(out / "app.js", SCRIPT)

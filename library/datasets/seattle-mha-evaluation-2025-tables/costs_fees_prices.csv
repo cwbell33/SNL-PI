@@ -1,0 +1,109 @@
+building_type,fee_area,year,item,dollars_per_sq_ft,share_of_tdc_pct,report_page
+low-rise townhouse,Low,2019,land,86,23,34
+low-rise townhouse,Low,2024,land,107,22,34
+low-rise townhouse,Medium,2019,land,125,29,34
+low-rise townhouse,Medium,2024,land,161,28,34
+low-rise townhouse,High,2019,land,143,32,34
+low-rise townhouse,High,2024,land,179,30,34
+low-rise townhouse,Low,2019,soft cost,43,12,34
+low-rise townhouse,Low,2024,soft cost,59,12,34
+low-rise townhouse,Medium,2019,soft cost,46,9,34
+low-rise townhouse,Medium,2024,soft cost,63,9,34
+low-rise townhouse,High,2019,soft cost,47,9,34
+low-rise townhouse,High,2024,soft cost,65,9,34
+low-rise townhouse,Low,2019,hard cost,236,66,34
+low-rise townhouse,Low,2024,hard cost,327,69,34
+low-rise townhouse,Medium,2019,hard cost,255,66,34
+low-rise townhouse,Medium,2024,hard cost,352,68,34
+low-rise townhouse,High,2019,hard cost,260,66,34
+low-rise townhouse,High,2024,hard cost,359,68,34
+low-rise townhouse,Low,2019,total development cost,365,,34
+low-rise townhouse,Low,2024,total development cost,493,,34
+low-rise townhouse,Medium,2019,total development cost,426,,34
+low-rise townhouse,Medium,2024,total development cost,577,,34
+low-rise townhouse,High,2019,total development cost,449,,34
+low-rise townhouse,High,2024,total development cost,602,,34
+low-rise townhouse,Low,2019,MHA fee (M),7.64,2.1,34
+low-rise townhouse,Low,2024,MHA fee (M),9.80,2.0,34
+low-rise townhouse,Medium,2019,MHA fee (M),14.46,3.4,34
+low-rise townhouse,Medium,2024,MHA fee (M),18.55,3.2,34
+low-rise townhouse,High,2019,MHA fee (M),22.65,5.0,34
+low-rise townhouse,High,2024,MHA fee (M),29.06,4.8,34
+low-rise townhouse,Low,2019,MHA fee (M1),12.28,3.4,34
+low-rise townhouse,Low,2024,MHA fee (M1),15.75,3.2,34
+low-rise townhouse,Medium,2019,MHA fee (M1),21.83,5.1,34
+low-rise townhouse,Medium,2024,MHA fee (M1),28.01,4.9,34
+low-rise townhouse,High,2019,MHA fee (M1),32.47,7.2,34
+low-rise townhouse,High,2024,MHA fee (M1),41.66,6.9,34
+low-rise townhouse,Low,2019,MHA fee (M2),13.64,3.7,34
+low-rise townhouse,Low,2024,MHA fee (M2),17.50,3.5,34
+low-rise townhouse,Medium,2019,MHA fee (M2),24.29,5.7,34
+low-rise townhouse,Medium,2024,MHA fee (M2),31.16,5.4,34
+low-rise townhouse,High,2019,MHA fee (M2),35.75,8.0,34
+low-rise townhouse,High,2024,MHA fee (M2),45.66,7.6,34
+low-rise townhouse,Low,2019,sale price,412,,37
+low-rise townhouse,Low,2024,sale price,516,,37
+low-rise townhouse,Medium,2019,sale price,505,,37
+low-rise townhouse,Medium,2024,sale price,576,,37
+low-rise townhouse,High,2019,sale price,567,,37
+low-rise townhouse,High,2024,sale price,617,,37
+mid-rise,Low,2019,land,77,17,35
+mid-rise,Low,2024,land,77,13,35
+mid-rise,Medium,2019,land,80,17,35
+mid-rise,Medium,2024,land,88,14,35
+mid-rise,High,2019,land,80,17,35
+mid-rise,High,2024,land,88,14,35
+mid-rise,Low,2019,soft cost,41,9,35
+mid-rise,Low,2024,soft cost,52,9,35
+mid-rise,Medium,2019,soft cost,41,9,35
+mid-rise,Medium,2024,soft cost,54,9,35
+mid-rise,High,2019,soft cost,42,9,35
+mid-rise,High,2024,soft cost,56,9,35
+mid-rise,Low,2019,hard cost,295,66,35
+mid-rise,Low,2024,hard cost,410,69,35
+mid-rise,Medium,2019,hard cost,304,66,35
+mid-rise,Medium,2024,hard cost,422,68,35
+mid-rise,High,2019,hard cost,308,66,35
+mid-rise,High,2024,hard cost,428,68,35
+mid-rise,Low,2019,financing cost,36,8,35
+mid-rise,Low,2024,financing cost,59,10,35
+mid-rise,Medium,2019,financing cost,36,8,35
+mid-rise,Medium,2024,financing cost,59,9,35
+mid-rise,High,2019,financing cost,36,8,35
+mid-rise,High,2024,financing cost,59,9,35
+mid-rise,Low,2019,total development cost,450,,35
+mid-rise,Low,2024,total development cost,598,,35
+mid-rise,Medium,2019,total development cost,461,,35
+mid-rise,Medium,2024,total development cost,623,,35
+mid-rise,High,2019,total development cost,466,,35
+mid-rise,High,2024,total development cost,631,,35
+mid-rise,Low,2019,MHA fee (M),7.64,2,35
+mid-rise,Low,2024,MHA fee (M),9.80,2,35
+mid-rise,Medium,2019,MHA fee (M),14.46,3,35
+mid-rise,Medium,2024,MHA fee (M),18.55,3,35
+mid-rise,High,2019,MHA fee (M),22.65,5,35
+mid-rise,High,2024,MHA fee (M),29.06,5,35
+mid-rise,Low,2019,MHA fee (M1),12.28,3,35
+mid-rise,Low,2024,MHA fee (M1),15.75,3,35
+mid-rise,Medium,2019,MHA fee (M1),21.83,5,35
+mid-rise,Medium,2024,MHA fee (M1),28.01,4,35
+mid-rise,High,2019,MHA fee (M1),32.47,7,35
+mid-rise,High,2024,MHA fee (M1),41.66,7,35
+mid-rise,Low,2019,MHA fee (M2),13.64,3,35
+mid-rise,Low,2024,MHA fee (M2),17.50,3,35
+mid-rise,Medium,2019,MHA fee (M2),24.29,5,35
+mid-rise,Medium,2024,MHA fee (M2),31.16,5,35
+mid-rise,High,2019,MHA fee (M2),35.75,8,35
+mid-rise,High,2024,MHA fee (M2),45.66,7,35
+high-rise (DMR 280),Downtown DMR 280,2019,land,62,13,36
+high-rise (DMR 280),Downtown DMR 280,2024,land,62,10,36
+high-rise (DMR 280),Downtown DMR 280,2019,soft cost,41,9,36
+high-rise (DMR 280),Downtown DMR 280,2024,soft cost,57,9,36
+high-rise (DMR 280),Downtown DMR 280,2019,hard cost,347,74,36
+high-rise (DMR 280),Downtown DMR 280,2024,hard cost,482,76,36
+high-rise (DMR 280),Downtown DMR 280,2019,financing cost,19,4,36
+high-rise (DMR 280),Downtown DMR 280,2024,financing cost,31,5,36
+high-rise (DMR 280),Downtown DMR 280,2019,total development cost,468,,36
+high-rise (DMR 280),Downtown DMR 280,2024,total development cost,632,,36
+high-rise (DMR 280),Downtown DMR 280,2019,MHA fee (M),14.19,3,36
+high-rise (DMR 280),Downtown DMR 280,2024,MHA fee (M),22.89,4,36
