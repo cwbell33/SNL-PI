@@ -16,6 +16,7 @@ Step-by-step commands for a first contribution are in `README.md`.
 | topic | Optional. Where the work is listed when browsing: `housing`, `transportation`, `public-safety`, `technology`, `economy`, `government` or `other`. Left empty, it follows the priority (mobility becomes transportation). |
 | level | Optional. Which government decides: `city`, `county`, `regional` (including transit agencies), `state` or `federal`. Big topics are split by level. |
 | pinned | Set by maintainers only: `pinned: yes` keeps work at the top of the website. |
+| review tags | Labels the checker adds from your `TODO`s: "Owner hasn't checked" (`human_cleaned_by` is TODO), "Sources not opened" (an `Opened by` is TODO), "Has TODOs" (anything else) and "Checked by owner" (nothing left). They show in `INDEX.md` and on the website. |
 | branch | Your own copy of the work in Git. Every change goes on a branch and reaches `main` through a pull request. |
 
 ## Filling in a contribution
@@ -23,6 +24,7 @@ Step-by-step commands for a first contribution are in `README.md`.
 - The block between the `---` lines at the top holds fields written `key: value`. Lists go in square brackets: `layers: [roads, parcels]`. Lines starting with `#` are hints.
 - Dates are written `YYYY-MM-DD`, like `2026-12-04`.
 - Leave `TODO` wherever something is missing. Never fill a gap with a guess.
+- Work with `TODO`s can still merge into `main`: it is tagged as not yet reviewed instead of blocked. A blank field or a stand-in like `tbd` or `?` does block, so write `TODO` for a known gap.
 - After changing a title or adding work, run `python tools/snl.py index`.
 
 ## What counts as a source
@@ -42,12 +44,12 @@ Step-by-step commands for a first contribution are in `README.md`.
 
 1. Search first, then create from a template with `python tools/snl.py new`.
 2. Fill it in. Every contribution needs a mission priority and at least one source row.
-3. Read and clean it yourself. Put your handle in `human_cleaned_by` and in `Opened by` for sources you opened.
-4. Run `python tools/snl.py index` and `python tools/snl.py check`, push a branch and open a pull request.
+3. Run `python tools/snl.py index` and `python tools/snl.py check`, push a branch and open a pull request. It can merge once "Things to fix" is empty; leftover `TODO`s are shown as review tags.
+4. Read and clean it yourself, now or later. Put your handle in `human_cleaned_by`, and in `Opened by` for sources you opened. The tags then change to "Checked by owner".
 
 ## Promote
 
-1. `python tools/snl.py promote library/<type>/<slug>`
+1. `python tools/snl.py promote library/<type>/<slug>`. It refuses until every `TODO` is filled and the work is tagged "Checked by owner".
 2. Complete `methodology.md` and list `datasets`.
 3. A subject reviewer (domain reviewer or higher, in that priority) and a different skeptic (trusted or higher) each complete a file in `reviews/`. Authors cannot review.
 4. All nine tenets must pass.

@@ -189,7 +189,7 @@ def enrich(root, items, errors):
         item["page"] = page_name(item["path"])
         words = [item["title"], item["summary"], snl.TOPICS[item["topic"]], snl.LEVELS.get(item["level"], ""),
                  TYPE_LABELS.get(item["type"], ""), str(item["meta"].get("owner", "")),
-                 str(item["meta"].get("bill", ""))]
+                 str(item["meta"].get("bill", ""))] + [snl.REVIEW_TAGS[t] for t in item.get("review", [])]
         item["search"] = " ".join(words).lower()
     return items
 
@@ -205,7 +205,9 @@ def badges(item):
     if item["stage"] != "internal":
         out.append(badge(snl.STAGE_LABELS[item["stage"]], "stage"))
     if item["problems"]:
-        out.append(badge("Draft", "draft"))
+        out.append(badge("Fails checks", "draft"))
+    for tag in item.get("review", []):
+        out.append(badge(snl.REVIEW_TAGS[tag], "ok" if tag == "checked" else "review"))
     return " ".join(out)
 
 
@@ -226,8 +228,9 @@ def top(prefix, search=False):
 
 def foot(note):
     return (f'<footer class="wrap foot">Built {date.today().isoformat()} from the repository with '
-            f'<code>python tools/snl.py site</code> · {esc(note)}. Work marked '
-            f'<span class="badge draft">Draft</span> does not pass the checks yet.</footer>\n')
+            f'<code>python tools/snl.py site</code> · {esc(note)}. Tags such as '
+            f'<span class="badge review">{esc(snl.REVIEW_TAGS["unchecked"])}</span> mean no person has '
+            f'verified that part yet; treat it as unreviewed.</footer>\n')
 
 
 # ---------- Home page ----------
@@ -405,9 +408,13 @@ def project(root, item, out, pages=None):
              f'<h1>{esc(item["title"])}</h1><p class="badges">{badges(item)}'
              + (' <span class="badge pin">Pinned</span>' if item["pinned"] else "") + "</p>"]
     if item["problems"]:
-        parts.append(f'<details class="todo"><summary><strong>Draft:</strong> {len(item["problems"])} '
-                     "thing(s) still to fill in before review (show details)</summary><ul>"
+        parts.append(f'<details class="todo"><summary><strong>Fails checks:</strong> {len(item["problems"])} '
+                     "thing(s) to fix before it can merge (show details)</summary><ul>"
                      + "".join(f"<li>{esc(p)}</li>" for p in item["problems"]) + "</ul></details>")
+    if item.get("gaps"):
+        parts.append(f'<details class="todo"><summary><strong>Not yet reviewed:</strong> {len(item["gaps"])} '
+                     "open item(s) for a person to check or fill in (show details)</summary><ul>"
+                     + "".join(f"<li>{esc(p)}</li>" for p in item["gaps"]) + "</ul></details>")
     parts.append(f'<section><h2>Key facts</h2>{facts(item)}</section>')
     parts.append(f'<article class="prose">{markdown(item["body"], link)}</article>')
     for rel, file, anchor in notes:
@@ -549,6 +556,8 @@ main h2 { font-size: 1.4rem; margin: 8px 0 4px; }
 .when { color: var(--muted); font-size: .85rem; margin-left: auto; }
 .badge { display: inline-block; font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
 .badge.draft { background: var(--draft-soft); color: var(--draft); }
+.badge.review { background: var(--draft-soft); color: var(--draft); font-weight: 500; }
+.badge.ok { background: var(--line); color: var(--ink); }
 .badge.pin { background: var(--pin-soft); color: var(--pin); }
 .badge.stage { background: var(--line); color: var(--ink); }
 .topic { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 18px 12px; margin: 14px 0; }
