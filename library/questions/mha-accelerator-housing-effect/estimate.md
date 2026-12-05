@@ -1,6 +1,6 @@
 # First rough estimate (draft)
 
-**Status, 2026-12-04.** Drafted by an AI agent (Claude Code) for cwbell33 to review. This is not a finding. Every input comes from a source in [literature.md](literature.md), with page numbers. Inputs we don't have are marked TODO, not guessed. It uses simple partial-equilibrium arithmetic, so read the caveats before quoting any number.
+**Status, 2026-12-04.** Drafted by an AI agent (Claude Code) for cwbell33 to review. This is not a finding. Every input comes from a source in [literature.md](literature.md), with page numbers. Inputs we don't have yet are left as gaps, not guessed. It uses simple partial-equilibrium arithmetic, so read the caveats before quoting any number.
 
 ## Step 1. How big is the MHA fee compared with the price of a home?
 
