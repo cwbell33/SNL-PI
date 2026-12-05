@@ -5,6 +5,10 @@ status: internal
 owner: {{owner}}
 human_cleaned_by: TODO
 priority: {{priority}}
+# topic (optional, for browsing): housing | transportation | public-safety | technology | economy | government | other
+topic:
+# level (optional): city | county | regional | state | federal
+level:
 layers: [TODO]
 data_year: TODO
 boundaries: TODO
