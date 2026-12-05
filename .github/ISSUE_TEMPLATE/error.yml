@@ -1,0 +1,31 @@
+name: Report an error
+description: Something in the library is wrong, out of date or not supported by its source.
+title: "[Error] "
+body:
+  - type: markdown
+    attributes:
+      value: Thank you. Errors are fixed, dated and logged in the open. Please link the public record that shows the correct information; Discord and private conversations can't be used as sources.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The library folder this is about. It is filled in when you come from the website.
+      placeholder: library/questions/...
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where on the page
+      description: The section, table, row or sentence.
+  - type: input
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A link to a source showing the correct information, with a page or table if you can.

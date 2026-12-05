@@ -604,6 +604,75 @@ class Checks(unittest.TestCase):
         self.assertIn('<a href="library--datasets--d.html">the folder</a>', page)
         self.assertIn("Not governance or a missing one.", page)
 
+    # Interacting with the site
+
+    def build_site(self, tmp):
+        out = Path(tmp) / "site"
+        home = website.build(self.root, out).read_text(encoding="utf-8")
+        return out, home
+
+    def test_pages_offer_github_forms_and_edits(self):
+        self.put("library/questions/q/README.md", self.unreviewed())
+        with tempfile.TemporaryDirectory() as tmp:
+            out, home = self.build_site(tmp)
+            page = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
+            repo = website.DEFAULT_REPO
+            for template in ("comment.yml", "error.yml", "source.yml"):
+                self.assertIn(f"{repo}/issues/new?template={template}&amp;", page)
+            self.assertIn("page=library%2Fquestions%2Fq", page)
+            self.assertIn(f'href="{repo}/edit/main/library/questions/q/README.md"', page)
+            self.assertIn("%22library%2Fquestions%2Fq%22", page)  # what others have said
+            self.assertIn("template=question.yml", home)
+        forms = Path(__file__).resolve().parent.parent / ".github" / "ISSUE_TEMPLATE"
+        for template in ("comment.yml", "error.yml", "source.yml"):
+            self.assertIn("id: page", (forms / template).read_text(encoding="utf-8"))
+        self.assertTrue((forms / "question.yml").is_file())
+
+    def test_repo_url_comes_from_the_github_remote(self):
+        with mock.patch.object(snl, "git", return_value="git@github.com:someone/other-repo.git"):
+            self.assertEqual(website.repo_url(self.root), "https://github.com/someone/other-repo")
+        with mock.patch.object(snl, "git", return_value=None):
+            self.assertEqual(website.repo_url(self.root), website.DEFAULT_REPO)
+
+    def test_citation_says_how_far_it_was_reviewed(self):
+        self.put("library/questions/q/README.md", self.unreviewed())
+        self.put("library/questions/done/README.md", question().replace("title: t", "title: Done"))
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _ = self.build_site(tmp)
+            draft = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
+            done = (out / "pages" / "library--questions--done.html").read_text(encoding="utf-8")
+            self.assertIn("Internal draft, not yet reviewed.", draft)
+            self.assertIn("Checked by its owner; not peer reviewed.", done)
+            self.assertIn('data-path="library/questions/q"', draft)
+            self.assertIn("data-save", draft)
+            self.assertIn('<script src="../app.js"></script>', draft)
+
+    def test_assistant_requests_fit_the_page(self):
+        self.put("library/questions/q/README.md", self.unreviewed())
+        self.put_dataset()
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _ = self.build_site(tmp)
+            question_page = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
+            data_page = (out / "pages" / "library--datasets--d.html").read_text(encoding="utf-8")
+            self.assertIn("Fact-check its sources", question_page)
+            self.assertIn("Go through what&#x27;s unreviewed", question_page)
+            self.assertIn("look at library/questions/q.", question_page)
+            self.assertIn("Check the data is current", data_page)
+            self.assertIn("Ask me before running it", data_page)
+            self.assertNotIn("Go through what", data_page)
+
+    def test_table_data_is_embedded_safely(self):
+        self.put_dataset()
+        self.put("library/datasets/d/riders.csv", 'route,note\n7,"</script><script>alert(1)</script>"\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _ = self.build_site(tmp)
+            page = (out / "pages" / "library--datasets--d.html").read_text(encoding="utf-8")
+            self.assertIn('<div class="datatable" data-source="data-0">', page)
+            data = page.split('<script type="application/json" id="data-0">')[1].split("</script>")[0]
+            self.assertNotIn("<", data)
+            self.assertEqual(json.loads(data)["rows"], [["7", "</script><script>alert(1)</script>"]])
+            self.assertEqual(json.loads(data)["total"], 1)
+
     def test_site_will_not_overwrite_another_folder(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "notes.txt").write_text("keep me", encoding="utf-8")

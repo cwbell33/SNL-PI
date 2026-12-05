@@ -1,0 +1,26 @@
+name: Suggest a source
+description: A study, dataset or public record the work should use.
+title: "[Source] "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The library folder this is about. It is filled in when you come from the website.
+      placeholder: library/questions/...
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the source
+      description: Link to the publisher's page. Please don't attach PDFs; paywalled documents can't be stored here.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What it shows, and where
+      description: The claim it supports or challenges, with a page, table or timestamp if you can.
+    validations:
+      required: true

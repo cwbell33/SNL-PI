@@ -81,6 +81,11 @@ Or ask your agent: "help me add a new contribution". See `CONTRIBUTING.md`.
 
 - **On GitHub, nothing to install:** open `INDEX.md` in the repository. It lists pinned work first, then every topic, and each title links to the project.
 - **As a website:** run `python tools/snl.py site` and open the `site/index.html` file it prints. It has search, topic and type filters, project pages with charts, data previews and downloads. The `site/` folder is rebuilt each time and never committed.
+- **Taking part from the website:**
+  - Each project page has buttons to comment, report an error, suggest a source or suggest an edit. They open short forms on GitHub, under **Issues**, so the owner sees them and they stay on record.
+  - Data tables can be searched, sorted and charted.
+  - "Save for later", "Mark as read" and "Copy citation" work in your browser only.
+  - "Ask your AI assistant" copies a ready-made request about the page.
 
 Topics, in order: Housing, Transportation, Public safety & justice, Technology, Economy & markets, Government & institutions, Other. Urgent questions on live bills are pinned to the top automatically.
 

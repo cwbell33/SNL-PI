@@ -1,0 +1,37 @@
+name: Suggest a research question
+description: A decision coming up in the Puget Sound area that the institute could research.
+title: "[Question idea] "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: What should we find out? One or two sentences.
+    validations:
+      required: true
+  - type: input
+    id: decision
+    attributes:
+      label: The decision it bears on
+      description: The bill, ordinance, vote or plan, and who decides. A Legistar or agency link is ideal.
+  - type: input
+    id: date
+    attributes:
+      label: When it is decided
+      description: A date written YYYY-MM-DD, if you know one.
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Mission priority
+      options:
+        - housing
+        - mobility
+        - technology
+        - markets
+        - institutions
+        - not sure
+  - type: textarea
+    id: leads
+    attributes:
+      label: Leads
+      description: Sources or people that could help. Leads from Discord are fine here; the research will cite the public record.
