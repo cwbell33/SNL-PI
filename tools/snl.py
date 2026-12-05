@@ -129,7 +129,10 @@ PERSONAL_PARTS = ("voterid", "voterregistrationnumber", "birthdate", "dateofbirt
                   "birthday", "email", "phonenumber", "phoneno", "firstname", "lastname", "fullname",
                   "middlename", "givenname", "surname", "homeaddress", "mailingaddress",
                   "residenceaddress", "residentialaddress", "socialsecurity", "driverslicense",
-                  "driverlicense")
+                  "driverlicense",
+                  # names of private individuals common in public-records data (governance/data-policy.md)
+                  "ownername", "taxpayer", "applicantname", "contactname", "tenantname", "landlordname",
+                  "plaintiff", "defendant", "complainant", "victimname", "suspectname", "respondentname")
 
 # Names Windows cannot check out. Members use Windows, Mac and Linux.
 WINDOWS_RESERVED = {"con", "prn", "aux", "nul"} | {f"{d}{i}" for d in ("com", "lpt") for i in range(1, 10)}

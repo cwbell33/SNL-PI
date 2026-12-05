@@ -528,6 +528,15 @@ class Checks(unittest.TestCase):
         self.put(".github/CODEOWNERS", "/library/datasets/ @cy  # wrong kind\n")
         self.assertIn(".github/CODEOWNERS: @cy approves /library/datasets/ but is not a data reviewer", self.errors())
 
+    def test_public_records_name_columns_fail(self):
+        self.put("library/questions/q/README.md", question())
+        for header in ("parcel,Owner Name,value", "parcel,TAXPAYER_NAME", "case,plaintiff,defendant",
+                       "permit,applicant_name"):
+            self.put("library/questions/q/d.csv", header + "\n1,2,3\n")
+            self.assertIn("possible personal data", self.errors(), header)
+        self.put("library/questions/q/d.csv", "parcel,owner_occupied,owner_type\n1,yes,llc\n")
+        self.assertEqual(self.errors(), "")
+
     def test_member_entries_hold_only_public_fields(self):
         people = [dict(PEOPLE[0], discord="ann#1", email="ann@example.org")] + PEOPLE[1:]
         self.put("governance/contributors.json", json.dumps({"contributors": people}))

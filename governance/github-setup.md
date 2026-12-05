@@ -27,8 +27,35 @@ Plan limits were checked against docs.github.com on 2026-12-05. Check them again
    - remove the CSVs and keep only the scripts that rebuild them
 
    Because the history stays public, removing them later won't take them out of old versions. Decide before the flip.
-3. **Accept what the history shows.** Every saved change carries the author's name. Older versions of `governance/contributors.json` include the maintainer's Discord username, which the current file no longer has. If that username should not be public, change it on Discord first.
+3. **Make the public copy, without Discord usernames in its history.** Older versions of `governance/contributors.json` hold the maintainer's Discord username. The public repository is therefore a fresh copy whose history has that field removed from every version. Every change, date and author stays the same. See "Making the public copy" below. Every saved change still carries its author's name.
 4. **Delete merged branches** on GitHub (**Code > Branches**), so only `main` and work in progress are public.
+
+## Making the public copy
+
+Do this after every open pull request is merged. An AI assistant can do steps 1 to 3 on your computer. Steps 4 to 6 change GitHub, so do them yourself, or let the assistant do them once you've said yes.
+
+1. **Fresh copy of `main`, in a scratch folder:** `git clone --no-local <this folder> public-copy`.
+2. **Rewrite its history.** In `public-copy`, save the script below as `strip_discord.py` (outside the repository), then run, in Git Bash:
+
+       FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch --tree-filter 'python -I /path/to/strip_discord.py' main
+
+   ```python
+   import re
+   from pathlib import Path
+   path = Path("governance/contributors.json")
+   if path.is_file():
+       text = path.read_bytes().decode("utf-8")
+       new = re.sub(r'\n[ \t]*"_discord":[^\n]*', "", text)
+       new = re.sub(r'"discord":\s*"[^"]*",\s*', "", new)
+       new = re.sub(r',\s*"discord":\s*"[^"]*"', "", new)
+       if new != text:
+           path.write_bytes(new.encode("utf-8"))
+   ```
+
+3. **Check it.** No version may contain the username (`git grep` over `git rev-list main`). Every version of `contributors.json` must still read as JSON. `git diff <old main> main` must be empty, meaning today's files are identical. A trial run on 2026-12-05 passed all three, on 40 versions.
+4. **Rename this repository** to `SNL-PI-archive` (**Settings > General > Repository name**). It stays private, with its issues and pull requests.
+5. **Create a new, empty, private repository** named `SNL-PI`, with no README or license, so the website's links still work. Then push the rewritten `main` to it.
+6. **Do "The flip" on the new repository.** Rulesets and settings belong to each repository, so none carry over. On every computer with the old copy, download the new one fresh: the history has new commit IDs.
 
 ## The flip
 
