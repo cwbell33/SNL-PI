@@ -114,8 +114,16 @@ For the question [Net housing effect of Seattle's MHA Accelerator fee cut](READM
 
 - **Citation:** Christopher J. Mayer and C. Tsuriel Somerville. *Regional Science and Urban Economics* 30(6): 639-662. https://ideas.repec.org/a/eee/regeco/v30y2000i6p639-662.html (earlier version: Wharton Zell/Lurie Center Working Paper 331).
 - **Type:** Peer-reviewed.
-- **Findings (abstract, from the working paper):** Development or impact fees have "relatively little impact on new construction," while regulations that lengthen the development process have larger and more significant effects. More heavily regulated metro areas have substantially fewer starts. TODO confirm the exact figure in the full text.
-- **For our question:** Suggests fees alone may matter less than delays. The opposing side may cite this, so it needs to be addressed.
+- **Full text read by the agent:** working paper version, March 2000, https://realestate.wharton.upenn.edu/wp-content/uploads/2017/03/331.pdf. Funded in part by the National Association of Home Builders, per the acknowledgments.
+- **Data:** quarterly panel of 44 metro areas, 1985-96.
+- **Findings (working-paper abstract):**
+  - "Metro areas with more extensive regulation have up to 45 percent fewer starts and price elasticities that are more than 20 percent lower than those in less-regulated markets."
+  - "Development or impact fees have relatively little impact on new construction, but regulations that lengthen the development process or otherwise constrain new development have larger and more significant effects."
+  - In the text: "purely financial regulations, such as development fees, have a much smaller effect on new construction activity than regulations that induce additional delays."
+- **Context in the paper:** an NAHB survey found fees and charges in highly regulated places averaged $21,012 in the mid-1990s.
+- **For our question:** The strongest evidence that fees matter less than delays, and the opposing side may cite it. Two responses to weigh:
+  - Its fees are mostly infrastructure-type charges from the 1980s-90s, not inclusionary fees.
+  - It finds regulation overall does cut starts a lot, so permitting speed may matter more than the fee level. That would be a finding to report, not hide.
 - **Opened by:** TODO
 
 ### 9. Burge and Ihlanfeldt (2006), two papers on impact fees in Florida
@@ -124,7 +132,7 @@ For the question [Net housing effect of Seattle's MHA Accelerator fee cut](READM
   - Gregory Burge and Keith Ihlanfeldt, "Impact fees and single-family home construction," *Journal of Urban Economics* 60(2): 284-306. https://ideas.repec.org/a/eee/juecon/v60y2006i2p284-306.html
   - Same authors, "The Effects of Impact Fees on Multifamily Housing Construction," *Journal of Regional Science* 46(1): 5-23. DOI 10.1111/j.0022-4146.2006.00431.x. https://ideas.repec.org/a/bla/jregsc/v46y2006i1p5-23.html
 - **Type:** Peer-reviewed.
-- **Findings (multifamily abstract):** Fees for services other than water and sewer "expand the stock of multifamily housing construction within inner suburban areas." Water and sewer fees "reduce construction throughout the entire metropolitan area." The single-family paper's abstract wasn't available; TODO read it.
+- **Findings (multifamily abstract):** Fees for services other than water and sewer "expand the stock of multifamily housing construction within inner suburban areas." Water and sewer fees "reduce construction throughout the entire metropolitan area." The single-family paper's abstract wasn't available. The author-hosted copy (sites.create.ou.edu) refused connections on 2026-12-04; TODO try again or use a library copy.
 - **For our question:** What the fee pays for, and whether developers see a benefit in return, changes the effect. MHA payments fund affordable housing elsewhere, not services to the project, so they may act more like the water and sewer fees here. That's a hypothesis to test, not a finding.
 - **Opened by:** TODO
 
@@ -135,7 +143,12 @@ For the question [Net housing effect of Seattle's MHA Accelerator fee cut](READM
 - **Citation:** Albert Saiz. *Quarterly Journal of Economics* 125(3): 1253-1296. https://ideas.repec.org/a/oup/qjecon/v125y2010i3p1253-1296..html
 - **Type:** Peer-reviewed.
 - **Findings (abstract):** Uses satellite data on terrain and water to measure developable land. Supply elasticities depend on both physical and regulatory constraints, and land-constrained metros are inelastic.
-- **For our question:** Provides a metro-level supply elasticity. TODO look up the figure for Seattle in the paper's metro table.
+- **Seattle (full text read by the agent):**
+  - Table VI, "Supply elasticities (metro areas with population > 500,000)," lists **Seattle-Bellevue-Everett, WA at 0.88**, ranked 16th least elastic. Tacoma, WA is 1.21.
+  - The population-weighted average across metros is 1.75 (2.5 unweighted).
+  - In another table, 43.63 percent of land in the Seattle area is unavailable for development because of water and steep slopes.
+  - Page numbers: Table VI is on QJE p. 1283; the text on p. 1282 groups Seattle among the most inelastic cities.
+- **For our question:** A Seattle-specific metro elasticity of about 0.88, about half the national average. It measures how housing supply responded to prices over decades at the metro level. Baum-Snow and Han's neighborhood figure (0.3 for units) measures something narrower, so cite which one you use and why.
 - **Opened by:** TODO
 
 ### 11. Baum-Snow and Han (2024), "The Microgeography of Housing Supply"
