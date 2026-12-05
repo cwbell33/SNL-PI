@@ -29,7 +29,7 @@ Two supply elasticities from the bibliography bracket the answer:
 
 **The question's first answer: a 1% increase in MHA fees reduces housing built by roughly 0.01% to 0.03% for a typical Medium-area project.** Across all fee areas and tiers the range is 0.006% to 0.07%.
 
-**For the Accelerator's reported cuts** (60% or 80%; TODO confirm in the bill text):
+**For the Accelerator's cuts**, confirmed in CB 121334, new SMC 23.58C.060: 80% for already-vested projects and 60% for new projects filed before January 1, 2028.
 
 | Case | Price-equivalent change | More housing at 0.3 | More housing at 0.88 |
 | --- | --- | --- | --- |
@@ -80,21 +80,35 @@ Mense (2025): a 1% increase in a year's new supply lowers average rents by about
 
 These figures do not settle the question:
 
-- **Rent savings versus revenue:** under a *permanent* cut, the rent savings ($31-200 million a year) are larger than the MHA revenue given up ($13-18 million a year, Step 5).
+- **Rent savings versus revenue:** under a *permanent* cut, the rent savings ($31-200 million a year, recurring) compare with a one-time revenue effect that ranges from a loss of about $138 million to a gain of about $35 million (Step 5). Which end applies depends on how many vested projects would have been built anyway.
 - **But caveats 1 and 2 may shrink the savings to near zero** for a *temporary* cut in today's market.
 - **Different people benefit.** Rent savings are spread across all renters, while MHA revenue funds income-restricted homes for lower-income households.
 - **The decision depends on both:** how likely the market is to recover during the window, and how the Council weighs broad savings against targeted help.
 
 ## Step 5. Compare with the affordable-housing money given up
 
-- **Revenue:** the City budget office projects MHA payments at about $22 million a year (pp. 3, 66).
-- **A rough ceiling on revenue lost:** a 60% to 80% cut on that base is about **$13 million to $18 million a year**. The cut applies only to qualifying projects, and any extra projects it brings would still pay the reduced fee.
-- **Opponents' figure:** "more than $241 million" (news reports, unverified). TODO: find its source and method.
+The bill's own fiscal note (Legistar attachment, Section 3d) replaces the rough figure used in an earlier draft of this step:
+
+- **The vested cohort the 80% cut applies to:**
+  - 144 applications (3,117 units) were ready to issue, with about $49 million in potential MHA payments. After the cut, they would pay about $9.8 million.
+  - 205 vested applications (7,357 units) are in earlier review, with about $124 million in potential payments.
+  - Together that's about **$173 million** in potential payments. At 20%, the City would collect about $35 million.
+- **The revenue the City actually gives up depends on which projects would have been built anyway.**
+  - For each project that would have gone ahead without the cut, the City loses 80% of its fee.
+  - For each project the cut makes feasible, the City *gains* 20% of a fee it would otherwise never have collected, plus sales tax (the note estimates $7.8 million for the ready-to-issue cohort).
+  - The fiscal note says it's "unknown how many of these projects would proceed." Some predate the pandemic and may be abandoned; others "may no longer be feasible, even with an MHA-R reduction."
+- **Two simple bounds:**
+  - *If every vested project would have been built anyway:* the City gives up about $138 million (80% of $173 million) and gains no extra homes. That is the opponents' case.
+  - *If none would have been built without the cut:* the City gains about $35 million in fees it otherwise wouldn't collect, plus up to 10,474 homes. That is the supporters' case.
+  - The truth lies between. The 2024 City model suggests few projects were feasible even without MHA (caveat 2), which points away from the first bound but doesn't show the cut is enough to reach the second.
+- **Ongoing revenue:** the 2027-2028 Proposed Budget projects about $20 million a year of MHA revenue through 2030 (fiscal note, Section 3d.d).
+- **Opponents' figure:** "more than $241 million" (news reports). It's larger than the fiscal note's $173 million for vested projects, so it may include new Category 2 projects. TODO: find its source and method.
 - **Affordable units per dollar:** TODO, from the City's Section 5 (pp. 62-70) and the Soltas (2024) method.
+- **Cross-check on Step 2:** the 10,474 vested units equal about 2.6% of Seattle's 408,579 homes. If every one were built because of the cut, that would be the most the vested category could add. It's the same order as Step 2's long-run range of 0.6% to 2.3% for a typical project.
 
 ## Caveats (read before quoting any number)
 
-1. **The cut is temporary.** The reported terms are two years to start construction, or vesting by the end of next year. Steps 2-3 use long-run elasticities for permanent changes. A temporary cut mostly moves projects earlier, and adds few new ones, unless it pushes marginal projects over the line.
+1. **The cut is temporary.** Under the bill, vested projects must pass a first foundation inspection within two years, and new projects must apply before January 1, 2028 and pass within three years. Steps 2-3 use long-run elasticities for permanent changes. A temporary cut mostly moves projects earlier, and adds few new ones, unless it pushes marginal projects over the line.
 2. **Projects may not clear the threshold in 2024.** The City's model shows returns far below what investors need, even without MHA. For example:
    - Low-rise, Medium area: 0% without MHA, versus −4% with the M fee (Exhibit 51, p. 62).
    - Mid-rise, Medium area: 4% versus 3% (Exhibit 52, p. 63).
@@ -107,7 +121,7 @@ These figures do not settle the question:
 
 ## What would make this a finding
 
-- **Confirm the bill:** cut sizes, eligibility and dates.
+- **Track the bill:** terms confirmed on 2026-12-05. Watch for amendments and the committee vote date.
 - **Firm up the Census inputs:** Seattle's build rate from permit or completion data rather than year built, and total rent from table B25065.
 - **Choose and justify** one elasticity, or present both.
 - **Have a member check every input** against the source.
