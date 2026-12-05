@@ -1,0 +1,183 @@
+# Annotated bibliography: inclusionary zoning, development fees and housing supply
+
+For the question [Net housing effect of Seattle's MHA Accelerator fee cut](README.md).
+
+**Status, 2026-12-04.** Compiled by an AI agent (Claude Code) for cwbell33. Each entry was checked to exist on the linked page, and its summary comes only from that page's abstract or listing. **No one has read the full papers yet.** Numbers are as stated in abstracts. Before any entry supports a claim, a member reads it, corrects the summary, and adds a row with their handle to the Sources table in README.md.
+
+**Evidence type**, per AGENTS.md:
+
+- **Peer-reviewed:** can be the basis for a model.
+- **Journal (review status not confirmed):** check before relying on it.
+- **Working paper:** not yet peer-reviewed.
+- **Theory:** argument, not data.
+- **Government or consultant report:** context only; cannot be the basis for a transferred model.
+
+## A. Seattle's MHA directly
+
+### 1. Krimmel and Wang (2023), "Upzoning With Strings Attached: Evidence From Seattle's Affordable Housing Mandate"
+
+- **Citation:** Jacob Krimmel (Federal Reserve Board) and Betty Wang (University of Hong Kong). *Cityscape* 25(2), "Recent Reforms in Zoning" issue. https://www.huduser.gov/Portal/node/10431
+- **Type:** Journal (Cityscape, HUD); review status not confirmed.
+- **Setting and method:** Seattle's MHA, which upzoned 33 neighborhoods in 2017 and 2019 and required projects to include below-market units or pay into a citywide fund. The study compares affected and unaffected areas (difference-in-differences) and uses a border design.
+- **Findings (abstract):** New construction fell in the upzoned, affordability-mandated census blocks. There is "strong evidence of developers strategically siting projects away from MHA-zoned plots" toward nearby blocks without the requirement. Lowrise multifamily and mixed-use projects drive the effect.
+- **For our question:** The only study found that measures MHA itself. It shows the requirement changes developer behavior at the margin, which supports treating MHA as a cost on construction. From the abstract we can't tell how much construction was lost citywide rather than moved next door; that's the first thing to look for in the full text.
+- **Opened by:** TODO
+
+## B. Inclusionary zoning elsewhere
+
+### 2. Schuetz, Meltzer and Been (2011), "Silver Bullet or Trojan Horse? The Effects of Inclusionary Zoning on Local Housing Markets in the United States"
+
+- **Citation:** Jenny Schuetz, Rachel Meltzer, Vicki Been. *Urban Studies* 48(2): 297-329. https://ideas.repec.org/a/sae/urbstu/v48y2011i2p297-329.html
+- **Type:** Peer-reviewed.
+- **Setting:** Panel data on San Francisco metro and suburban Boston.
+- **Findings (abstract):**
+  - The affordable housing IZ produced was "modest" and depends mainly on how long the program has existed.
+  - In suburban Boston, IZ contributed to higher prices and lower production during periods of regional price growth.
+  - In the Bay Area, IZ appears to raise prices in hot markets and lower them in cool ones, with no statistically significant effect on new development.
+- **For our question:** The effect depends on the market cycle. Seattle's current slowdown matters when transferring results.
+- **Opened by:** TODO
+
+### 3. Bento, Lowe, Knaap and Chakraborty (2009), "Housing Market Effects of Inclusionary Zoning"
+
+- **Citation:** Antonio Bento, Scott E. Lowe, Gerrit-Jan Knaap, Arnab Chakraborty. *Cityscape* 11(2), 2009. Abstract: https://experts.boisestate.edu/en/publications/housing-market-effects-of-inclusionary-zoning/
+- **Type:** Peer-reviewed (listed as "Article › peer-review" by Boise State).
+- **Setting:** California cities with and without IZ, 1988 to 2005.
+- **Findings (abstract):**
+  - In adopting cities, single-family prices rose and house sizes fell.
+  - Single-family starts did not drop significantly, but multifamily starts rose (marginally significant), more so where requirements were stricter.
+  - The authors conclude IZ policies "do not come without costs."
+- **For our question:** Evidence on how much the strictness of the requirement matters, which is close to the fee-size question.
+- **Opened by:** TODO
+
+### 4. Hamilton (2021), "Inclusionary Zoning and Housing Market Outcomes"
+
+- **Citation:** Emily Hamilton (Mercatus Center at George Mason University). *Cityscape* 23(1), "Regulatory Reform and Affordable Housing" issue. https://www.huduser.gov/PORTAL/node/9103
+- **Type:** Journal (Cityscape, HUD); review status not confirmed. The author works at a policy think tank.
+- **Setting and method:** New dataset on IZ in the Baltimore-Washington region; difference-in-differences on prices and building permits.
+- **Findings (abstract):**
+  - "Some evidence" that IZ raises market-rate prices, but none that it reduces new supply.
+  - Most optional programs, which offer density in exchange for affordable units, produced few affordable units. Alexandria and Falls Church, Virginia, are exceptions, because there the density bonus is valuable.
+- **For our question:** Mandatory and optional programs behave differently. MHA's upzoning was meant to offset its cost, so whether the offset is large enough is central.
+- **Opened by:** TODO
+
+### 5. Mukhija and others (2010), "Can Inclusionary Zoning Be an Effective and Efficient Housing Policy? Evidence From Los Angeles and Orange Counties"
+
+- **Citation:** Vinit Mukhija, Lara Regus, Sara Slovin and possibly others; author order to confirm. *Journal of Urban Affairs* 32(2): 229-252, April 2010. https://planning.org/knowledgebase/resource/9162767/
+- **Type:** Journal article; review status not confirmed.
+- **Findings (listing abstract):**
+  - Programs vary but are "not heavily demanding" and include cost offsets.
+  - Many mandatory programs produce affordable housing effectively compared with other programs.
+  - No statistically significant evidence of reduced housing supply.
+- **For our question:** The strongest counterpoint in this list. Its programs were described as light; compare their requirements with MHA's.
+- **Opened by:** TODO
+
+### 6. Means and Stringham (2012), "Unintended or Intended Consequences? The Effect of Below-Market Housing Mandates on Housing Markets in California"
+
+- **Citation:** Tom Means (San Jose State University) and Edward P. Stringham. *Journal of Public Finance and Public Choice*, 2012, according to the Mercatus Center listing: https://www.mercatus.org/students/research/journal-articles/unintended-or-intended-consequences
+- **Type:** Journal article; review status and volume not confirmed.
+- **Method:** Panel of California cities, first-difference model, 1980 to 2000.
+- **Findings (listing):** Cities with mandates ended up with "9 percent higher prices and 8 percent fewer homes" (1980-1990) and "20 percent higher prices and 7 percent fewer homes" (1990-2000).
+- **For our question:** Large effects. Check the method and controls before using them; they're bigger than most other estimates here.
+- **Opened by:** TODO
+
+### 7. Soltas (2024), "The Price of Inclusion: Evidence from Housing Developer Behavior"
+
+- **Citation:** Evan J. Soltas (MIT). *Review of Economics and Statistics* 106(6): 1588-1606. DOI 10.1162/rest_a_01231. https://ideas.repec.org/a/tpr/restat/v106y2024i6p1588-1606.html
+- **Type:** Peer-reviewed.
+- **Setting:** New York City's tax incentive for including low-income units in market-rate buildings; development microdata 2003-2015; model of developers' trade-off between tax savings and pretax income.
+- **Findings (abstract):** A citywide marginal fiscal cost of about $1.6 million per low-income unit. Neighborhood differences, not developer windfalls, explain why that's higher than other programs. Middle-class neighborhoods offer "opportunity bargains."
+- **For our question:** A method for putting a cost per affordable unit on an inclusionary program, which is the comparison in part 3 of the scope.
+- **Opened by:** TODO
+
+## C. Development fees and construction
+
+### 8. Mayer and Somerville (2000), "Land use regulation and new construction"
+
+- **Citation:** Christopher J. Mayer and C. Tsuriel Somerville. *Regional Science and Urban Economics* 30(6): 639-662. https://ideas.repec.org/a/eee/regeco/v30y2000i6p639-662.html (earlier version: Wharton Zell/Lurie Center Working Paper 331).
+- **Type:** Peer-reviewed.
+- **Findings (abstract, from the working paper):** Development or impact fees have "relatively little impact on new construction," while regulations that lengthen the development process have larger and more significant effects. More heavily regulated metro areas have substantially fewer starts. TODO confirm the exact figure in the full text.
+- **For our question:** Suggests fees alone may matter less than delays. The opposing side may cite this, so it needs to be addressed.
+- **Opened by:** TODO
+
+### 9. Burge and Ihlanfeldt (2006), two papers on impact fees in Florida
+
+- **Citations:**
+  - Gregory Burge and Keith Ihlanfeldt, "Impact fees and single-family home construction," *Journal of Urban Economics* 60(2): 284-306. https://ideas.repec.org/a/eee/juecon/v60y2006i2p284-306.html
+  - Same authors, "The Effects of Impact Fees on Multifamily Housing Construction," *Journal of Regional Science* 46(1): 5-23. DOI 10.1111/j.0022-4146.2006.00431.x. https://ideas.repec.org/a/bla/jregsc/v46y2006i1p5-23.html
+- **Type:** Peer-reviewed.
+- **Findings (multifamily abstract):** Fees for services other than water and sewer "expand the stock of multifamily housing construction within inner suburban areas." Water and sewer fees "reduce construction throughout the entire metropolitan area." The single-family paper's abstract wasn't available; TODO read it.
+- **For our question:** What the fee pays for, and whether developers see a benefit in return, changes the effect. MHA payments fund affordable housing elsewhere, not services to the project, so they may act more like the water and sewer fees here. That's a hypothesis to test, not a finding.
+- **Opened by:** TODO
+
+## D. How much construction responds to cost (supply elasticity)
+
+### 10. Saiz (2010), "The Geographic Determinants of Housing Supply"
+
+- **Citation:** Albert Saiz. *Quarterly Journal of Economics* 125(3): 1253-1296. https://ideas.repec.org/a/oup/qjecon/v125y2010i3p1253-1296..html
+- **Type:** Peer-reviewed.
+- **Findings (abstract):** Uses satellite data on terrain and water to measure developable land. Supply elasticities depend on both physical and regulatory constraints, and land-constrained metros are inelastic.
+- **For our question:** Provides a metro-level supply elasticity. TODO look up the figure for Seattle in the paper's metro table.
+- **Opened by:** TODO
+
+### 11. Baum-Snow and Han (2024), "The Microgeography of Housing Supply"
+
+- **Citation:** Nathaniel Baum-Snow and Lu Han. *Journal of Political Economy* 132(6): 1897-1946. DOI 10.1086/728110. https://ideas.repec.org/a/ucp/jpolec/doi10.1086-728110.html
+- **Type:** Peer-reviewed.
+- **Findings (abstract):**
+  - Neighborhood supply elasticities average about 0.5 for floor space and 0.3 for housing units across U.S. urban neighborhoods.
+  - New construction is about half of the unit response.
+  - Responses are larger farther from downtown.
+- **For our question:** The best available input for turning a cost change into a change in units at the neighborhood level. Check whether the replication data give Seattle values.
+- **Opened by:** TODO
+
+## E. How new supply affects rents
+
+### 12. Asquith, Mast and Reed (2023), "Local Effects of Large New Apartment Buildings in Low-Income Areas"
+
+- **Citation:** Brian J. Asquith, Evan Mast, Davin Reed. *Review of Economics and Statistics* 105(2): 359-375. DOI 10.1162/rest_a_01055. https://ideas.repec.org/a/tpr/restat/v105y2023i2p359-375.html
+- **Type:** Peer-reviewed.
+- **Findings (abstract):** New buildings "decrease rents in nearby units by about 6%." They draw in-migration from low-income areas and absorb many high-income households, and amenity effects are too small to raise rents.
+- **For our question:** Direct evidence that suppressed construction means higher rents nearby. It's a local effect, not a citywide one.
+- **Opened by:** TODO
+
+### 13. Mast (2023), "The effect of new market-rate housing construction on the low-income housing market"
+
+- **Citation:** Evan Mast. *Journal of Urban Economics* 133: 103383. DOI 10.1016/j.jue.2021.103383. Working paper: Upjohn Institute WP 19-307. https://research.upjohn.org/up_workingpapers/307/
+- **Type:** Peer-reviewed (journal version).
+- **Findings (working paper abstract):** Using address histories of about 52,000 residents of new buildings and a simulation, "building 100 new market-rate units leads 45-70 and 17-39 people to move out of below-median and bottom-quintile income tracts, respectively," almost all within five years.
+- **For our question:** Shows how lost market-rate construction affects lower-income renters through chains of moves, which speaks to the "who is hurt" argument at the hearing.
+- **Opened by:** TODO
+
+## F. Theory
+
+### 14. Ellickson (1981), "The Irony of 'Inclusionary' Zoning"
+
+- **Citation:** Robert C. Ellickson. *Southern California Law Review* 54: 1167 (1981). One catalog lists 1982; confirm.
+- **Type:** Theory (law and economics).
+- **Summary:** **Not read.** Later papers describe it as the first law-and-economics analysis of IZ, treating set-aside requirements as a tax on new construction. Read it before citing.
+- **Opened by:** TODO
+
+## G. Seattle reports to read next (government; context only)
+
+These couldn't be opened automatically. Seattle.gov serves them as downloads. Their findings are not summarized here.
+
+- City of Seattle, MHA five-year evaluation (BERK Consulting and Heartland, 2025): https://seattle.gov/documents/Departments/OPCD/SeattlePlan/MHA5YearEvaluationBERK2025.pdf
+- Seattle Office of Housing, 2025 MHA Annual Report (payments and affordable units by year): https://seattle.gov/documents/Departments/Housing/Reports/MHAReports/2025_MHA_Annual_Report.pdf
+- University of Washington evaluation of Seattle's Multifamily Tax Exemption (2024), a related incentive program: https://seattle.gov/documents/Departments/Housing/ProgramsInitiatives/MFTEReauthorization/UW_MFTE_FinalReport_112224.pdf
+- City of Seattle, Summary of MHA Production Modeling: https://seattle.gov/Documents/Departments/HALA/Policy/Summary%20of%20MHA%20Production%20Modeling.pdf
+
+## Toward a working model
+
+Draft by the agent, for the owner to review. No study above gives "the drop in construction for a 1% rise in MHA fees" directly. A defensible estimate would chain established pieces:
+
+1. **Fee as a share of cost.** Express MHA payments as a percent of total development cost for typical Seattle projects. A 1% change in fees is a much smaller percent change in total cost. Inputs: MHA payment schedule (TODO verify in SMC 23.58B/C) and local construction cost data.
+2. **Cost to construction.** Apply a supply elasticity (Baum-Snow and Han, 2024; Saiz, 2010) to translate the cost change into a change in units. Cross-check against the Seattle-specific behavior in Krimmel and Wang (2023) and the city's own evaluation.
+3. **Construction to rents.** Apply evidence on how new supply moves rents (Asquith, Mast and Reed, 2023). A citywide rent response needs an additional estimate that isn't in this list yet: TODO search for estimates of how metro rents respond to the housing stock.
+4. **Rents to total rent paid.** Multiply the rent change by the number of renter households (Census American Community Survey) to get the aggregate rent effect.
+5. **Compare with MHA revenue.** Set those against the MHA payments and affordable units given up (Office of Housing annual reports), and the cost per affordable unit (Soltas, 2024 method).
+
+**Counterarguments the analysis must address:**
+
+- Mayer and Somerville (2000): fees matter less than delays.
+- Mukhija and others (2010) and Hamilton (2021): no measurable supply effect.
+- Burge and Ihlanfeldt (2006): some fees can even raise construction.
