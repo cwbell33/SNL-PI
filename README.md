@@ -54,6 +54,13 @@ The push prints a link. Open it to create a pull request, then post the link on 
 
 Or ask your agent: "help me add a new contribution". See `CONTRIBUTING.md`.
 
+## Browse the library
+
+- **On GitHub, nothing to install:** open `INDEX.md` in the repository. It lists pinned work first, then every topic, and each title links to the project.
+- **As a website:** run `python tools/snl.py site` and open the `site/index.html` file it prints. It has search, topic and type filters, project pages with charts, data previews and downloads. The `site/` folder is rebuilt each time and never committed.
+
+Topics, in order: Housing, Transportation, Public safety & justice, Technology, Economy & markets, Government & institutions, Other. Urgent questions on live bills are pinned to the top automatically.
+
 ## Commands
 
     python tools/snl.py doctor     check your setup
@@ -62,6 +69,7 @@ Or ask your agent: "help me add a new contribution". See `CONTRIBUTING.md`.
     python tools/snl.py queue      open questions, most urgent first
     python tools/snl.py new        start a question, dataset, analysis, visualization or map
     python tools/snl.py index      rebuild INDEX.md after adding or renaming work
+    python tools/snl.py site       build the website into site/ and print where to open it
     python tools/snl.py check      list what is missing before a pull request
 
 ## Layout

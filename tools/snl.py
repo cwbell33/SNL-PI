@@ -8,6 +8,7 @@
   python tools/snl.py search WORDS...    look for existing work first
   python tools/snl.py queue              open questions, most urgent first
   python tools/snl.py index              rebuild INDEX.md
+  python tools/snl.py site               build the browsable website into site/
   python tools/snl.py promote PATH       move internal work into promotion review
   python tools/snl.py publish SLUG --editor HANDLE
   python tools/snl.py sync-skills        copy .claude/skills to .agents/skills
@@ -28,6 +29,15 @@ DEFAULT_ROOT = Path(__file__).resolve().parent.parent
 TYPES = {"question": "questions", "dataset": "datasets", "analysis": "analysis",
          "visualization": "visualizations", "map": "maps"}
 PRIORITIES = ("housing", "mobility", "technology", "markets", "institutions")
+# Browsing topics for the site and INDEX.md, in display order. Separate from mission priorities.
+TOPICS = {"housing": "Housing", "transportation": "Transportation",
+          "public-safety": "Public safety & justice", "technology": "Technology",
+          "economy": "Economy & markets", "government": "Government & institutions", "other": "Other"}
+PRIORITY_TOPIC = {"housing": "housing", "mobility": "transportation", "technology": "technology",
+                  "markets": "economy", "institutions": "government"}
+LEVELS = {"city": "City", "county": "County", "regional": "Regional & transit agencies",
+          "state": "State", "federal": "Federal"}
+YES, NO = ("yes", "true"), ("no", "false")
 QUEUES = ("urgent", "upcoming", "foundational")
 TENETS = ("source", "reproducible", "ownership", "evidence", "uncertainty",
           "established-research", "actionable", "plain", "correctable")
@@ -386,6 +396,7 @@ def check_entry(root, folder, stage, people, errors):
             errors.append(f"{where}: '{key}' is missing or unfinished")
     if meta.get("status") != stage:
         errors.append(f"{where}: status must be '{stage}' in this folder")
+    check_browsing(meta, where, errors)
     if meta.get("priority") not in PRIORITIES:
         errors.append(f"{where}: priority must be one of {', '.join(PRIORITIES)}")
     owner = meta.get("owner")
@@ -435,6 +446,32 @@ def check_entry(root, folder, stage, people, errors):
     need_sources(body, where, errors, people)
     if stage == "approved":
         check_promotion(root, folder, meta, people, errors)
+
+
+def check_browsing(meta, where, errors):
+    """Optional fields for the website and INDEX.md. Empty means 'not set'."""
+    for key, allowed in (("topic", TOPICS), ("level", LEVELS)):
+        value = meta.get(key)
+        if value and value not in allowed:
+            errors.append(f"{where}: {key} must be one of {', '.join(allowed)} (or left empty)")
+    pinned = str(meta.get("pinned") or "").lower()
+    if pinned and pinned not in YES + NO:
+        errors.append(f"{where}: pinned must be yes or no")
+
+
+def browsing(root, stage, meta):
+    """Topic, level and pinned for an entry. Publications borrow them from their approved source."""
+    if stage == "public":
+        source = root / str(meta.get("source", "")) / "README.md"
+        base = parse(source)[0] if re.fullmatch(r"approved/[a-z0-9-]+", str(meta.get("source", ""))) \
+            and source.is_file() else {}
+        meta = dict(base, **{k: v for k, v in meta.items() if v})
+    topic = meta.get("topic") if meta.get("topic") in TOPICS else \
+        PRIORITY_TOPIC.get(meta.get("priority"), "other")
+    level = meta.get("level") if meta.get("level") in LEVELS else ""
+    pinned = str(meta.get("pinned") or "").lower() in YES or \
+        (meta.get("type") == "question" and meta.get("queue") == "urgent")
+    return topic, level, pinned
 
 
 def check_promotion(root, folder, meta, people, errors):
@@ -487,6 +524,7 @@ def check_publication(root, folder, people, errors):
             errors.append(f"{where}: '{key}' is missing or unfinished")
     if meta.get("status") != "public":
         errors.append(f"{where}: status must be 'public'")
+    check_browsing(meta, where, errors)
     source = str(meta.get("source", ""))
     if not re.fullmatch(r"approved/[a-z0-9-]+", source) or not (root / source / "README.md").is_file():
         errors.append(f"{where}: source must be an existing approved/<slug>")
@@ -530,13 +568,48 @@ def summary(root):
             yield stage, folder.relative_to(root).as_posix(), parse(readme)
 
 
+STAGE_LABELS = {"internal": "Library", "approved": "Approved", "public": "Public brief"}
+
+
+def catalog(root):
+    """One dict per contribution with what the index and website show."""
+    items = []
+    for stage, where, (meta, body) in summary(root):
+        topic, level, pinned = browsing(root, stage, meta)
+        items.append({"stage": stage, "path": where, "meta": meta, "body": body,
+                      "type": "publication" if stage == "public" else meta.get("type", ""),
+                      "title": meta.get("title") if filled(meta.get("title")) else where.split("/")[-1],
+                      "topic": topic, "level": level, "pinned": pinned,
+                      "next_date": meta.get("next_date") if iso_date(meta.get("next_date")) else ""})
+    return items
+
+
+def md_cell(text):
+    return str(text).replace("|", "/").replace("[", "(").replace("]", ")").replace("\n", " ")
+
+
 def index_text(root):
-    lines = ["# Index", "", "Generated by `python tools/snl.py index`. Read this before opening files.", "",
-             "| Path | Stage | Type | Priority | Title |", "| --- | --- | --- | --- | --- |"]
-    for stage, where, (meta, _) in summary(root):
-        cells = (where, stage, meta.get("type", "publication"), meta.get("priority", ""), meta.get("title", ""))
-        lines.append("| " + " | ".join(str(c).replace("|", "/") for c in cells) + " |")
-    return "\n".join(lines) + "\n"
+    """INDEX.md: pinned work, then every topic in order. GitHub shows it as a clickable directory."""
+    items = catalog(root)
+    lines = ["# Index", "",
+             "Generated by `python tools/snl.py index`. Read this before opening files. "
+             "For the full website, run `python tools/snl.py site`.", ""]
+
+    def table(rows, last):
+        if not rows:
+            return ["Nothing yet.", ""]
+        out = ["| Title | Type | Stage | Level | " + last + " |", "| --- | --- | --- | --- | --- |"]
+        for item in sorted(rows, key=lambda i: (i["next_date"] or "9999", i["title"].lower(), i["path"])):
+            extra = item["next_date"] if last == "Next date" else TOPICS[item["topic"]]
+            out.append(f"| [{md_cell(item['title'])}]({item['path']}/) | {item['type']} | "
+                       f"{STAGE_LABELS[item['stage']]} | {LEVELS.get(item['level'], '-')} | {extra or '-'} |")
+        return out + [""]
+
+    lines += ["## Pinned", ""] + table([i for i in items if i["pinned"]], "Next date")
+    for key, label in TOPICS.items():
+        rows = [i for i in items if i["topic"] == key]
+        lines += [f"## {label} ({len(rows)})", ""] + table(rows, "Topic")
+    return "\n".join(lines).rstrip("\n") + "\n"
 
 
 def check(root, trusted_people=None):
@@ -815,6 +888,14 @@ def cmd_doctor(_):
     sys.exit(1 if problems else 0)
 
 
+def cmd_site(args):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import website  # tools/website.py, next to this file
+    out = Path(args.out).resolve() if args.out else DEFAULT_ROOT / "site"
+    page = website.build(Path(args.root).resolve(), out)
+    print(f"Built the website. Open this file in your browser:\n  {page}")
+
+
 def cmd_check(args):
     errors = check(Path(args.root).resolve(), args.trusted_people)
     for line in report(errors):
@@ -848,6 +929,8 @@ def main(argv=None):
     p.add_argument("--name", required=True); p.add_argument("--discord", required=True, help="your Discord username")
     p.set_defaults(func=cmd_join)
     sub.add_parser("doctor").set_defaults(func=cmd_doctor)
+    p = sub.add_parser("site"); p.add_argument("--root", default=str(DEFAULT_ROOT))
+    p.add_argument("--out", help="folder to write the website to (default: site/)"); p.set_defaults(func=cmd_site)
     args = parser.parse_args(argv)
     args.func(args)
 

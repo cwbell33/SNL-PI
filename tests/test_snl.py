@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 sys.dont_write_bytecode = True
 import snl  # noqa: E402
+import website  # noqa: E402
 
 SOURCES = ("## Sources\n\n| Claim | Source | Locator | Retrieved | Opened by |\n"
            "| --- | --- | --- | --- | --- |\n| c | s | p1 | 2026-12-04 | ann |\n")
@@ -25,6 +26,12 @@ def question(owner="ann", status="internal", extra=""):
     body = "".join(f"## {n}\n\ntext\n\n" for n in snl.SECTIONS["question"])
     return (f"---\ntitle: t\ntype: question\nstatus: {status}\nowner: {owner}\n"
             f"human_cleaned_by: {owner}\npriority: housing\nqueue: foundational\n{extra}---\n{body}{SOURCES}")
+
+
+def dataset(title="Riders by route", extra=""):
+    return (f"---\ntitle: {title}\ntype: dataset\nstatus: internal\nowner: ann\nhuman_cleaned_by: ann\n"
+            f"priority: mobility\nlicense: CC0\nretrieved: 2026-12-01\ndata_dictionary: dict.md\n"
+            f"cleaning_script: clean.py\n{extra}---\n## Summary\n\nDaily riders by route.\n\n{SOURCES}")
 
 
 def review(who, role, verdict="pass"):
@@ -380,6 +387,96 @@ class Checks(unittest.TestCase):
         for name in ("question", "analysis", "publication"):
             self.assertIn("## Disclosure", snl.template(name, {}))
         self.assertNotIn("Disclosure", " ".join(snl.SECTIONS["question"] + snl.PUBLIC_SECTIONS))
+
+    # Browsing: topics, levels, pinning, INDEX.md and the website
+
+    def put_dataset(self, folder="library/datasets/d", title="Riders by route", extra=""):
+        self.put(f"{folder}/README.md", dataset(title, extra))
+        self.put(f"{folder}/dict.md", "route: route number\n")
+        self.put(f"{folder}/clean.py", "print('clean')\n")
+        self.put(f"{folder}/riders.csv", "route,riders\n7,1200\n44,900\n")
+        self.put(f"{folder}/chart.png", b"\x89PNG\r\n\x1a\n")
+
+    def test_topic_level_and_pinned_are_checked(self):
+        self.put("library/questions/q/README.md",
+                 question(extra="topic: roads\nlevel: galaxy\npinned: maybe\n"))
+        found = self.errors()
+        for text in ("topic must be one of", "level must be one of", "pinned must be yes or no"):
+            self.assertIn(text, found)
+        self.put("library/questions/q/README.md", question(extra="topic: public-safety\nlevel: state\n"))
+        self.assertEqual(self.errors(), "")
+
+    def test_topic_defaults_from_priority_and_urgent_questions_pin(self):
+        self.put("library/questions/q/README.md", question().replace("priority: housing", "priority: mobility")
+                 .replace("queue: foundational", "queue: urgent\nbill: CB 1\ndeciding_body: Council\n"
+                                                 "next_date: 2026-12-17"))
+        self.put_dataset(extra="topic: other\npinned: yes\n")
+        items = {i["path"]: i for i in snl.catalog(self.root)}
+        self.assertEqual(items["library/questions/q"]["topic"], "transportation")
+        self.assertTrue(items["library/questions/q"]["pinned"])
+        self.assertEqual(items["library/datasets/d"]["topic"], "other")
+        self.assertTrue(items["library/datasets/d"]["pinned"])
+
+    def test_index_lists_pinned_then_topics_in_order(self):
+        self.put("library/questions/q/README.md", question().replace("queue: foundational", "queue: urgent"))
+        text = snl.index_text(self.root)
+        order = [text.index(h) for h in ("## Pinned", "## Housing (1)", "## Transportation (0)",
+                                          "## Public safety & justice (0)", "## Other (0)")]
+        self.assertEqual(order, sorted(order))
+        self.assertIn("| [t](library/questions/q/) | question | Library |", text)
+
+    def test_site_shows_pinned_work_data_and_charts(self):
+        self.put("library/questions/q/README.md", question().replace("queue: foundational", "queue: urgent")
+                 .replace("title: t", "title: MHA fee cut"))
+        self.put_dataset()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            home = website.build(self.root, out).read_text(encoding="utf-8")
+            self.assertLess(home.index('id="pinned"'), home.index("MHA fee cut"))
+            self.assertLess(home.index("MHA fee cut"), home.index('id="directory"'))
+            ids = [home.index(f'id="topic-{key}"') for key in snl.TOPICS]
+            self.assertEqual(ids, sorted(ids))
+            page = (out / "pages" / "library--datasets--d.html").read_text(encoding="utf-8")
+            self.assertIn("<td>1200</td>", page)
+            self.assertIn('<img src="../files/library/datasets/d/chart.png"', page)
+            self.assertIn("Daily riders by route.", page)
+            self.assertTrue((out / "files" / "library" / "datasets" / "d" / "riders.csv").is_file())
+
+    def test_site_marks_drafts_and_escapes_member_text(self):
+        self.put_dataset(title="<script>alert(1)</script>")
+        self.put("library/questions/q/README.md", question().replace("title: t", "title: TODO"))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            home = website.build(self.root, out).read_text(encoding="utf-8")
+            self.assertNotIn("<script>alert", home)
+            self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", home)
+            draft = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
+            self.assertIn("thing(s) still to fill in", draft)
+            self.assertIn('badge draft', home)
+
+    def test_markdown_is_safe(self):
+        html = website.markdown("<b>x</b> [bad](javascript:alert(1)) [good](https://example.org)\n\n"
+                                "| a | b |\n| --- | --- |\n| 1 | 2 |\n\n- one\n- two")
+        self.assertNotIn("<b>", html)
+        self.assertNotIn('href="javascript', html)
+        self.assertIn('<a href="https://example.org">good</a>', html)
+        self.assertIn("<th>a</th>", html)
+        self.assertIn("<ul><li>one</li><li>two</li></ul>", html)
+
+    def test_big_topics_split_by_level(self):
+        for n, level in enumerate(["city", "city", "state", "state", "county", "regional"]):
+            self.put(f"library/questions/q{n}/README.md", question(extra=f"level: {level}\n"))
+        with tempfile.TemporaryDirectory() as tmp:
+            home = website.build(self.root, Path(tmp) / "site").read_text(encoding="utf-8")
+            for label in ("<h4>City</h4>", "<h4>State</h4>", "<h4>Regional &amp; transit agencies</h4>"):
+                self.assertIn(label, home)
+
+    def test_site_will_not_overwrite_another_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "notes.txt").write_text("keep me", encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                website.build(self.root, Path(tmp))
+            self.assertTrue((Path(tmp) / "notes.txt").is_file())
 
 
 if __name__ == "__main__":

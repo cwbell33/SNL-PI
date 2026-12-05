@@ -12,7 +12,10 @@ Step-by-step commands for a first contribution are in `README.md`.
 | clean | You read every sentence yourself and removed or rewrote anything you cannot stand behind, including agent-written text. Then you put your handle in `human_cleaned_by`. |
 | Opened by | The handle of the person who actually opened and read that source. |
 | priority | The mission goal it serves: `housing`, `mobility`, `technology`, `markets` or `institutions`. |
-| queue | For questions: `urgent` (a live bill or ordinance), `upcoming` (a known decision ahead) or `foundational` (no deadline). |
+| queue | For questions: `urgent` (a live bill or ordinance), `upcoming` (a known decision ahead) or `foundational` (no deadline). Urgent questions are pinned on the website. |
+| topic | Optional. Where the work is listed when browsing: `housing`, `transportation`, `public-safety`, `technology`, `economy`, `government` or `other`. Left empty, it follows the priority (mobility becomes transportation). |
+| level | Optional. Which government decides: `city`, `county`, `regional` (including transit agencies), `state` or `federal`. Big topics are split by level. |
+| pinned | Set by maintainers only: `pinned: yes` keeps work at the top of the website. |
 | branch | Your own copy of the work in Git. Every change goes on a branch and reaches `main` through a pull request. |
 
 ## Filling in a contribution
