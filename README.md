@@ -116,6 +116,7 @@ Topics, in order: Housing, Transportation, Public safety & justice, Technology, 
     python tools/snl.py index      rebuild INDEX.md after adding or renaming work
     python tools/snl.py site       build the website into site/ and print where to open it
     python tools/snl.py check      list what is missing before a pull request
+    python tools/snl.py review     start a data or claims review of someone else's work
 
 ## Layout
 

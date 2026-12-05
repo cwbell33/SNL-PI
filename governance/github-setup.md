@@ -10,8 +10,9 @@ Plan limits were checked against docs.github.com on 2026-12-05. Check them again
 | --- | --- |
 | Anyone | Read everything, fork it, and open pull requests from their fork. Once comments are open to everyone, they can also open issues. |
 | Members (collaborators with write access) | Push their own branches to this repository and open pull requests. They can't merge into `main` without a code owner's approval. |
-| Code owners (trusted reviewers) | Approve pull requests for the paths they own. Their approval, plus a passing `checks`, lets a pull request merge. |
-| Admin (the owner) | Settings, rulesets and membership. Can bypass the rules for their own pull requests while there is only one maintainer. |
+| Data reviewers (code owners of `library/datasets/`) | Approve changes to datasets, and record data reviews (`reviews/data.md`). |
+| Claims reviewers (code owners of `library/questions/`) | Approve changes to research questions, and record claims reviews (`reviews/claims.md`). |
+| Admin (the owner) | Settings, rulesets and membership. Merges their own pull requests without a second approval (the ruleset bypass). |
 
 ## Before the flip
 
@@ -36,7 +37,7 @@ Each step is a page in the repository's **Settings**.
 1. **General > Danger Zone > Change repository visibility > Make public.** GitHub asks you to type the repository name.
 2. **Rules > Rulesets > New ruleset > New branch ruleset**, named "Protect main":
    - Enforcement status: **Active**.
-   - Bypass list: add **Repository admin**, set to **For pull requests only**. GitHub does not let you approve your own pull request, so with one maintainer this is how you merge your own work. GitHub logs each bypass. Remove it once there is a second code owner.
+   - Bypass list: add **Repository admin**, set to **For pull requests only**. GitHub never lets a pull request's author approve it, on any plan. The bypass lets the admin merge their own pull requests anyway, with the `checks` result still shown. GitHub logs each bypass. This is a standing rule, not a temporary one. Everyone else still needs a code owner's approval.
    - Target branches: **Include default branch**.
    - Rules:
      - tick **Restrict deletions** and **Block force pushes**
@@ -64,7 +65,11 @@ Each step is a page in the repository's **Settings**.
    > Welcome! GitHub just emailed you an invitation to our research repository; accept it first. Then open the repository's README (https://github.com/cwbell33/SNL-PI#readme), copy the prompt under "Easiest setup", and paste it into Claude Code or another coding assistant. It sets up your computer, adds you as a member, and shows you the library. The repository is public, so it will ask the name you want to show; your contact details stay off it. Ask here if you get stuck.
 
 3. **Approve their "Add … as a member" pull request** when they post it. It changes only `governance/contributors.json` and gives them the `member` level.
-4. **To make someone a trusted reviewer,** raise their level in `governance/contributors.json` and add their username to `.github/CODEOWNERS` for the paths they review.
+4. **To make someone a reviewer,** do both in one pull request:
+   - in `governance/contributors.json`, set their `reviews` to `["data"]`, `["claims"]` or both
+   - in `.github/CODEOWNERS`, add their username to the matching lines: `library/datasets/` for data, `library/questions/` for claims, and both for analysis, visualizations and maps
+
+   The checker refuses a code owner who isn't a registered reviewer of that kind.
 
 ## Later: an organization
 
@@ -75,4 +80,5 @@ A free GitHub organization puts the repository under the institute's name instea
 - The `checks` workflow runs from the pull request's own copy of `.github/workflows/`, so a pull request could weaken it. Code owner review on `/.github/` is what stops that.
 - The workflow reads only, has no secrets and runs on `pull_request`, never `pull_request_target`. A fork's pull request therefore can't reach anything private. Keep it that way.
 - Review names inside files are a record, not proof. A maintainer should confirm each reviewer also approved the pull request.
+- On a path that needs both kinds of review (analysis, visualizations, maps), GitHub accepts an approval from either kind of code owner. The `reviews/data.md` and `reviews/claims.md` records, and the tags on the website, show which halves were actually reviewed.
 - Anything that becomes public can be copied before it's removed. Treat every push as published.

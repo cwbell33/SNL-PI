@@ -9,6 +9,7 @@
   python tools/snl.py queue              open questions, most urgent first
   python tools/snl.py index              rebuild INDEX.md
   python tools/snl.py site               build the browsable website into site/
+  python tools/snl.py review PATH data|claims   start a data or claims review of a contribution
   python tools/snl.py promote PATH       move internal work into promotion review
   python tools/snl.py publish SLUG --editor HANDLE
   python tools/snl.py sync-skills        copy .claude/skills to .agents/skills
@@ -75,7 +76,19 @@ PLACEHOLDER_ONLY = {"tbd", "tbc", "tba", "xxx", "?", "??", "???", "...", "\u2026
 # Approved work and publications allow no gaps.
 TODO_MARK = re.compile(r"TODO")
 REVIEW_TAGS = {"unchecked": "Owner hasn't checked", "unopened": "Sources not opened",
-               "todo": "Has TODOs", "checked": "Checked by owner"}
+               "todo": "Has TODOs", "checked": "Checked by owner",
+               "data-reviewed": "Data reviewed", "claims-reviewed": "Claims reviewed",
+               "data-returned": "Data review asked for changes",
+               "claims-returned": "Claims review asked for changes"}
+GOOD_TAGS = {"checked", "data-reviewed", "claims-reviewed"}
+# Data and claims are reviewed separately, by members marked as data or claims reviewers in
+# governance/contributors.json, who did not write the work. A review is reviews/data.md or
+# reviews/claims.md in the contribution's folder.
+REVIEW_KINDS = ("data", "claims")
+REVIEWS_FOR = {"data": {"dataset", "analysis", "visualization", "map"},
+               "claims": {"question", "analysis", "visualization", "map"}}
+REVIEW_CHECKS = {"data": ("matches-source", "reruns", "dictionary", "terms", "no-personal-data", "size"),
+                 "claims": ("sourced", "supported", "numbers", "uncertainty", "counterevidence", "plain")}
 STRICT_KEYS = ("title", "owner", "priority", "status")
 SOURCE_COLUMNS = ("claim", "source", "page/table/field", "retrieved", "opened by")
 
@@ -280,7 +293,7 @@ def need_sources(body, where, errors, people, gaps=None):
 
 PEOPLE_FILE = Path("governance") / "contributors.json"
 # The repository is public: a member entry holds only these. Contact details stay off it.
-MEMBER_KEYS = {"handle", "name", "level", "topics"}
+MEMBER_KEYS = {"handle", "name", "level", "topics", "reviews"}
 
 
 def read_people_safely(root):
@@ -321,7 +334,7 @@ def load_people(root, errors, trusted=None):
     except (OSError, ValueError, KeyError, TypeError) as exc:
         errors.append(f"trusted contributors file: {people_problem(exc)}")
         return None
-    return {handle: base.get(handle) or dict(person, level="member", topics=[])
+    return {handle: base.get(handle) or dict(person, level="member", topics=[], reviews=[])
             for handle, person in people.items()}
 
 
@@ -547,8 +560,55 @@ def check_entry(root, folder, stage, people, errors, items=None):
                               "(the name must match exactly, including capitals)")
     need_sections(body, required, where, errors, gaps)
     need_sources(body, where, errors, people, gaps)
+    reviews = check_reviews(root, folder, meta, people, errors, gaps)
     if stage == "approved":
-        check_promotion(root, folder, meta, people, errors)
+        check_promotion(root, folder, meta, people, errors, reviews)
+    return reviews
+
+
+def check_reviews(root, folder, meta, people, errors, gaps):
+    """Data and claims reviews (reviews/data.md, reviews/claims.md). Returns {kind: (reviewer, verdict,
+    date)} for finished ones. An unfinished review is a known gap, like any TODO."""
+    found, kind = {}, meta.get("type")
+    authors = {meta.get("owner")} | set(as_list(meta.get("contributors")))
+    for role in REVIEW_KINDS:
+        path = folder / "reviews" / f"{role}.md"
+        if not path.is_file():
+            continue
+        name = path.relative_to(root).as_posix()
+        if kind not in REVIEWS_FOR[role]:
+            errors.append(f"{name}: a {kind} has no {role} review"
+                          + (" (review the datasets it uses instead)" if role == "data" else ""))
+            continue
+        review, body = parse(path)
+        rows = {r[0]: r[1].lower() for r in table_rows(sections(body).get("Checks", "")) if len(r) > 1}
+        if review.get("role") != role:
+            errors.append(f"{name}: role must be '{role}'")
+            continue
+        if not all(filled(review.get(k)) for k in ("reviewer", "verdict", "date")) or \
+                not all(filled(rows.get(c)) for c in REVIEW_CHECKS[role]):
+            gaps.add("todo", f"{name}: the {role} review is not finished")
+            continue
+        reviewer, verdict = review["reviewer"], review["verdict"].lower()
+        person = (people or {}).get(reviewer)
+        if people is not None and (person is None or role not in person.get("reviews", [])):
+            errors.append(f"{name}: '{reviewer}' is not a registered {role} reviewer ('reviews' in "
+                          "governance/contributors.json)")
+            continue
+        if reviewer in authors:
+            errors.append(f"{name}: the reviewer must not have written the work")
+            continue
+        problem = past_date_problem(review["date"])
+        failed = [c for c in REVIEW_CHECKS[role] if rows.get(c) not in ("pass", "n/a")]
+        if verdict not in ("pass", "return"):
+            errors.append(f"{name}: verdict must be pass or return")
+        elif problem:
+            errors.append(f"{name}: date '{review['date']}' {problem}")
+        elif verdict == "pass" and failed:
+            errors.append(f"{name}: verdict is pass, but these checks did not pass: {', '.join(failed)}")
+        else:
+            found[role] = (reviewer, verdict, review["date"])
+    return found
 
 
 def check_browsing(meta, where, errors):
@@ -577,8 +637,17 @@ def browsing(root, stage, meta):
     return topic, level, pinned
 
 
-def check_promotion(root, folder, meta, people, errors):
+def check_promotion(root, folder, meta, people, errors, reviews=None):
     where = folder.relative_to(root).as_posix()
+    kind, reviews = meta.get("type"), reviews or {}
+    if kind in REVIEWS_FOR["data"] and reviews.get("data", ("", ""))[1] != "pass":
+        errors.append(f"{where}: needs a passing data review (reviews/data.md) by a data reviewer "
+                      "who did not write it")
+    if kind == "question":
+        missing = [d for d in as_list(meta.get("datasets")) if not dataset_reviewed(root, d, people)]
+        if missing:
+            errors.append(f"{where}: the datasets it uses need a passing data review first: "
+                          f"{', '.join(missing)}")
     method = folder / "methodology.md"
     if method.is_file():
         need_sections(parse(method)[1], METHOD_SECTIONS, f"{where}/methodology.md", errors)
@@ -591,6 +660,8 @@ def check_promotion(root, folder, meta, people, errors):
     authors ={meta.get("owner")} | set(as_list(meta.get("contributors")))
     passed = {}
     for path in sorted((folder / "reviews").glob("*.md")):
+        if path.stem in REVIEW_KINDS:
+            continue  # data and claims reviews are checked by check_reviews
         review, body = parse(path)
         name = path.relative_to(root).as_posix()
         reviewer, role = review.get("reviewer"), review.get("role")
@@ -613,6 +684,23 @@ def check_promotion(root, folder, meta, people, errors):
             errors.append(f"{name}: {reviewer} lacks the level or topic to review as '{role}'")
     if set(passed) != {"subject", "skeptic"} or passed["subject"] == passed["skeptic"]:
         errors.append(f"{where}: needs passing reviews from a subject reviewer and a different skeptic")
+
+
+def dataset_reviewed(root, entry, people):
+    """For a question's 'datasets' list: True if the entry is not a dataset in this repository (a
+    URL or outside source), or if it is one and has a passing data review."""
+    path = str(entry).strip().rstrip("/")
+    if not re.fullmatch(r"(library/datasets|approved)/[a-z0-9-]+", path):
+        return True
+    folder = root / path
+    if not (folder / "README.md").is_file():
+        return False
+    meta = parse(folder / "README.md")[0]
+    if meta.get("type") != "dataset":
+        return True
+    problems = []
+    found = check_reviews(root, folder, meta, people, problems, Gaps(problems, None, lenient=False))
+    return not problems and found.get("data", ("", ""))[1] == "pass"
 
 
 def check_publication(root, folder, people, errors):
@@ -679,34 +767,37 @@ def catalog(root):
     items = []
     for stage, where, (meta, body) in summary(root):
         topic, level, pinned = browsing(root, stage, meta)
-        gaps, broken = review_items(root, stage, where)
+        gaps, broken, reviews = review_items(root, stage, where)
         items.append({"stage": stage, "path": where, "meta": meta, "body": body,
                       "type": "publication" if stage == "public" else meta.get("type", ""),
                       "title": meta.get("title") if filled(meta.get("title")) else where.split("/")[-1],
                       "topic": topic, "level": level, "pinned": pinned,
                       "next_date": meta.get("next_date") if iso_date(meta.get("next_date")) else "",
                       "gaps": [message.partition(": ")[2] for _, message in gaps],
-                      "review": review_tags(stage, gaps, broken)})
+                      "reviews": reviews,
+                      "review": review_tags(stage, gaps, broken, reviews)})
     return items
 
 
 def review_items(root, stage, where):
-    """(review items as (tag, message), whether it also fails checks) for one library entry."""
-    if stage != "internal":
-        return [], False
+    """(known gaps as (tag, message), whether it fails checks, finished data and claims reviews)."""
+    if stage == "public":
+        return [], False, {}
     items, problems = [], []
-    check_entry(root, root / where, stage, None, problems, items)
-    return items, bool(problems)
+    reviews = check_entry(root, root / where, stage, read_people_safely(root), problems, items) or {}
+    return items, bool(problems), reviews
 
 
-def review_tags(stage, gaps, broken=False):
-    """Tag keys for an entry, in REVIEW_TAGS order. Approved and public work has no gaps;
-    work that fails checks is never shown as checked."""
-    if stage != "internal":
-        return []
-    found = {tag for tag, _ in gaps}
-    tags = [tag for tag in REVIEW_TAGS if tag in found]
-    return tags or ([] if broken else ["checked"])
+def review_tags(stage, gaps, broken=False, reviews=None):
+    """Tag keys for an entry, in REVIEW_TAGS order. Library work shows its gaps, or "checked" when
+    there are none; work that fails checks is never shown as checked. Data and claims reviews add
+    their own tags at any stage."""
+    found = set()
+    if stage == "internal":
+        found = {tag for tag, _ in gaps} or (set() if broken else {"checked"})
+    for role, (_, verdict, _) in (reviews or {}).items():
+        found.add(f"{role}-reviewed" if verdict == "pass" else f"{role}-returned")
+    return [tag for tag in REVIEW_TAGS if tag in found]
 
 
 def md_cell(text):
@@ -751,6 +842,11 @@ def check(root, trusted_people=None, gaps=None):
         if extra:
             errors.append(f"governance/contributors.json: '{handle}' has {', '.join(extra)}. The repository is "
                           f"public, so entries hold only {', '.join(sorted(MEMBER_KEYS))}")
+        wrong = [r for r in as_list(person.get("reviews")) if r not in REVIEW_KINDS]
+        if wrong:
+            errors.append(f"governance/contributors.json: '{handle}' reviews must be data and/or claims, "
+                          f"not {', '.join(map(str, wrong))}")
+    check_codeowners(root, people, errors)
     for stage, folder in entries(root):
         if folder.is_symlink():
             errors.append(f"{folder.name}: links are not allowed")
@@ -778,6 +874,30 @@ def check(root, trusted_people=None, gaps=None):
     if not index.is_file() or read(index).replace("\r\n", "\n") != index_text(root):
         errors.append("INDEX.md: out of date; run 'python tools/snl.py index'")
     return errors
+
+
+# Who may approve each part of the library on GitHub (.github/CODEOWNERS), by review kind.
+OWNED_PATHS = {"/library/datasets/": ("data",), "/library/questions/": ("claims",),
+               "/library/analysis/": REVIEW_KINDS, "/library/visualizations/": REVIEW_KINDS,
+               "/library/maps/": REVIEW_KINDS, "/INDEX.md": REVIEW_KINDS}
+
+
+def check_codeowners(root, people, errors):
+    """Code owners of library paths must be registered reviewers of the matching kind, so GitHub
+    approvals follow the data and claims split. Teams (@org/name) are not checked."""
+    path = root / ".github" / "CODEOWNERS"
+    if people is None or not path.is_file():
+        return
+    for line in read(path).splitlines():
+        parts = line.split("#", 1)[0].split()
+        roles = OWNED_PATHS.get(parts[0]) if parts else None
+        for owner in parts[1:] if roles else []:
+            handle = owner.lstrip("@")
+            if "/" in handle:
+                continue
+            if not set(roles) & set(as_list((people.get(handle) or {}).get("reviews"))):
+                errors.append(f".github/CODEOWNERS: {owner} approves {parts[0]} but is not a "
+                              f"{' or '.join(roles)} reviewer in governance/contributors.json")
 
 
 def group_key(where):
@@ -883,9 +1003,31 @@ def cmd_promote(args):
     write(target / "methodology.md", template("methodology", {}))
     for role in ("subject", "skeptic"):
         write(target / "reviews" / f"{role}.md", template("review", {"role": role}))
+    kind = parse(target / "README.md")[0].get("type")
+    if kind in REVIEWS_FOR["data"] and not (target / "reviews" / "data.md").is_file():
+        write(target / "reviews" / "data.md", template("data-review", {}))
     write_index()
     print(f"Moved to approved/{target.name}. It will fail checks until the methodology "
           "and both reviews are complete. Open it as a pull request.")
+
+
+def cmd_review(args):
+    """Start a data or claims review: copy the template into the folder for the reviewer to fill in."""
+    folder = Path(args.path).resolve()
+    places = [DEFAULT_ROOT / "library", DEFAULT_ROOT / "approved"]
+    if not any(p in folder.parents for p in places) or not (folder / "README.md").is_file():
+        sys.exit("give a contribution folder under library/ or approved/")
+    kind = parse(folder / "README.md")[0].get("type")
+    if kind not in REVIEWS_FOR[args.kind]:
+        sys.exit(f"a {kind} has no {args.kind} review"
+                 + ("; review the datasets it uses instead" if args.kind == "data" else ""))
+    target = folder / "reviews" / f"{args.kind}.md"
+    if target.exists():
+        sys.exit(f"{target.relative_to(DEFAULT_ROOT).as_posix()} already exists; edit it")
+    write(target, template(f"{args.kind}-review", {}))
+    print(f"Created {target.relative_to(DEFAULT_ROOT).as_posix()}. The reviewer fills it in: their handle, "
+          "each check, the verdict and the date. The reviewer must be a registered "
+          f"{args.kind} reviewer who did not write the work.")
 
 
 def cmd_publish(args):
@@ -966,7 +1108,7 @@ def join(root, handle, name):
         sys.exit(f"governance/contributors.json {people_problem(exc)}. Ask a maintainer to fix it first.")
     if any(str(p.get("handle", "")).lower() == handle.lower() for p in people):
         sys.exit(f"'{handle}' is already in governance/contributors.json")
-    people.append({"handle": handle, "name": name.strip(), "level": "member", "topics": []})
+    people.append({"handle": handle, "name": name.strip(), "level": "member", "topics": [], "reviews": []})
     write(path, people_json(data))
 
 
@@ -1084,6 +1226,8 @@ def main(argv=None):
     sub.add_parser("queue").set_defaults(func=cmd_queue)
     sub.add_parser("index").set_defaults(func=cmd_index)
     p = sub.add_parser("promote"); p.add_argument("path"); p.set_defaults(func=cmd_promote)
+    p = sub.add_parser("review"); p.add_argument("path"); p.add_argument("kind", choices=REVIEW_KINDS)
+    p.set_defaults(func=cmd_review)
     p = sub.add_parser("publish"); p.add_argument("slug"); p.add_argument("--editor", required=True)
     p.set_defaults(func=cmd_publish)
     sub.add_parser("sync-skills").set_defaults(func=cmd_sync)

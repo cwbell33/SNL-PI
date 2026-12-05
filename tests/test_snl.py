@@ -424,7 +424,8 @@ class Checks(unittest.TestCase):
                                                                   "contributors": PEOPLE}))
         self.cli("join", "--handle", "new-member", "--name", "Néw Member")
         added = snl.read_people(self.root / "governance" / "contributors.json")["new-member"]
-        self.assertEqual(added, {"handle": "new-member", "name": "Néw Member", "level": "member", "topics": []})
+        self.assertEqual(added, {"handle": "new-member", "name": "Néw Member", "level": "member", "topics": [],
+                                 "reviews": []})
         self.assertIn("_levels", json.loads(snl.read(self.root / "governance" / "contributors.json")))
         self.put("library/questions/q/README.md", question(owner="new-member").replace("| ann |", "| new-member |"))
         self.assertEqual(self.errors(), "")
@@ -442,6 +443,90 @@ class Checks(unittest.TestCase):
         skill = (repo / ".claude" / "skills" / "member-setup" / "SKILL.md").read_text(encoding="utf-8")
         self.assertNotIn("--discord", skill)
         self.assertIn("gh repo fork", skill)
+
+    # Separate data and claims reviews
+
+    def reviewers(self):
+        people = [dict(PEOPLE[0], reviews=[]), dict(PEOPLE[1], reviews=["data"]), dict(PEOPLE[2], reviews=["claims"])]
+        self.put("governance/contributors.json", json.dumps({"contributors": people}))
+
+    def finished(self, role, who, verdict="pass", result="pass"):
+        rows = "".join(f"| {c} | {result} | |\n" for c in snl.REVIEW_CHECKS[role])
+        return (f"---\nreviewer: {who}\nrole: {role}\nverdict: {verdict}\ndate: 2026-12-04\n---\n## Checks\n\n"
+                f"| Check | Result | Note |\n| --- | --- | --- |\n{rows}")
+
+    def test_data_and_claims_reviews_are_tagged_separately(self):
+        self.reviewers()
+        self.put_dataset()
+        self.put("library/datasets/d/reviews/data.md", self.finished("data", "bo"))
+        self.put("library/questions/q/README.md", question())
+        self.put("library/questions/q/reviews/claims.md", self.finished("claims", "cy", "return", "fail"))
+        self.assertEqual(self.errors(), "")
+        items = {i["path"]: i for i in snl.catalog(self.root)}
+        self.assertEqual(items["library/datasets/d"]["review"], ["checked", "data-reviewed"])
+        self.assertEqual(items["library/questions/q"]["review"], ["checked", "claims-returned"])
+        self.assertIn("Checked by owner, Data reviewed |", snl.index_text(self.root))
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _ = self.build_site(tmp)
+            page = (out / "pages" / "library--datasets--d.html").read_text(encoding="utf-8")
+            self.assertIn("<dt>Data review</dt><dd>Passed: bo, 2026-12-04</dd>", page)
+            self.assertNotIn("<dt>Claims review</dt>", page)
+            self.assertIn("Checked by its owner; data reviewed by bo.", page)
+
+    def test_review_rules(self):
+        self.reviewers()
+        self.put_dataset()
+        self.put("library/questions/q/README.md", question())
+        cases = [("library/datasets/d/reviews/data.md", self.finished("data", "cy"), "not a registered data reviewer"),
+                 ("library/datasets/d/reviews/data.md", self.finished("data", "ann"), "not a registered data reviewer"),
+                 ("library/datasets/d/reviews/data.md", self.finished("data", "bo", result="fail"),
+                  "verdict is pass, but these checks did not pass"),
+                 ("library/questions/q/reviews/data.md", self.finished("data", "bo"),
+                  "a question has no data review (review the datasets it uses instead)"),
+                 ("library/datasets/d/reviews/claims.md", self.finished("claims", "cy"), "a dataset has no claims review")]
+        for path, text, expected in cases:
+            self.put(path, text)
+            self.assertIn(expected, self.errors(), path)
+            (self.root / path).unlink()
+        people = json.loads(snl.read(self.root / "governance" / "contributors.json"))
+        people["contributors"][0]["reviews"] = ["data"]
+        self.put("governance/contributors.json", json.dumps(people))
+        self.put("library/datasets/d/reviews/data.md", self.finished("data", "ann"))
+        self.assertIn("the reviewer must not have written the work", self.errors())
+        self.put("library/datasets/d/reviews/data.md", snl.template("data-review", {}))
+        self.assertEqual(self.errors(), "")
+        gaps = []
+        snl.check(self.root, gaps=gaps)
+        self.assertIn(("todo", "library/datasets/d/reviews/data.md: the data review is not finished"), gaps)
+
+    def test_promotion_needs_data_reviews(self):
+        self.reviewers()
+        self.put_dataset()
+        self.approved()  # approved/q with passing subject and skeptic reviews
+        self.put("approved/q/README.md", question(status="approved", extra="datasets: [library/datasets/d]\n"))
+        self.assertIn("the datasets it uses need a passing data review first: library/datasets/d", self.errors())
+        self.put("library/datasets/d/reviews/data.md", self.finished("data", "bo"))
+        self.assertEqual(self.errors(), "")
+
+    def test_review_command_starts_the_right_file(self):
+        self.reviewers()
+        self.put_dataset()
+        self.put("library/questions/q/README.md", question())
+        for name in ("data-review", "claims-review"):
+            self.put(f"templates/{name}.md", snl.template(name, {}))  # the real templates
+        code, out = self.cli("review", str(self.root / "library" / "datasets" / "d"), "data")
+        self.assertIn("Created library/datasets/d/reviews/data.md", out)
+        self.assertIn("role: data", snl.read(self.root / "library" / "datasets" / "d" / "reviews" / "data.md"))
+        code, _ = self.cli("review", str(self.root / "library" / "questions" / "q"), "data")
+        self.assertIn("a question has no data review", str(code))
+
+    def test_code_owners_follow_the_review_split(self):
+        self.reviewers()
+        self.put("library/questions/q/README.md", question())
+        self.put(".github/CODEOWNERS", "/library/datasets/ @bo\n/library/questions/ @cy @org/team\n")
+        self.assertEqual(self.errors(), "")
+        self.put(".github/CODEOWNERS", "/library/datasets/ @cy  # wrong kind\n")
+        self.assertIn(".github/CODEOWNERS: @cy approves /library/datasets/ but is not a data reviewer", self.errors())
 
     def test_member_entries_hold_only_public_fields(self):
         people = [dict(PEOPLE[0], discord="ann#1", email="ann@example.org")] + PEOPLE[1:]
@@ -656,8 +741,8 @@ class Checks(unittest.TestCase):
             out, _ = self.build_site(tmp)
             draft = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
             done = (out / "pages" / "library--questions--done.html").read_text(encoding="utf-8")
-            self.assertIn("Internal draft, not yet reviewed.", draft)
-            self.assertIn("Checked by its owner; not peer reviewed.", done)
+            self.assertIn("Internal draft, not yet checked by its owner; claims not yet reviewed.", draft)
+            self.assertIn("Checked by its owner; claims not yet reviewed.", done)
             self.assertIn('data-path="library/questions/q"', draft)
             self.assertIn("data-save", draft)
             self.assertIn('<script src="../app.js"></script>', draft)

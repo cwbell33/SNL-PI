@@ -1,15 +1,27 @@
 # Code owners must approve changes to these paths once the "Protect main" ruleset is on
 # (governance/github-setup.md). Anyone can propose a change; only these people can approve it.
-# Add trusted reviewers after the username, or name a team (@org/reviewers) once the repository
-# moves to a GitHub organization.
+# The last matching line wins. The checker makes sure library owners are registered reviewers of
+# the right kind ("reviews" in governance/contributors.json). Once the repository moves to a GitHub
+# organization, teams such as @org/data-reviewers can replace usernames.
 
-# Research: a trusted reviewer approves before anything joins the library.
-/library/         @cwbell33
-/INDEX.md         @cwbell33
+# Data reviewers: numbers, files and scripts.
+/library/datasets/        @cwbell33
+
+# Claims reviewers: what the research text says against its sources.
+/library/questions/       @cwbell33
+
+# Both: work with its own data and its own claims. Either kind may approve here; the
+# reviews/data.md and reviews/claims.md records show which halves were reviewed.
+/library/analysis/        @cwbell33
+/library/visualizations/  @cwbell33
+/library/maps/            @cwbell33
+/INDEX.md                 @cwbell33
+
+# Promotion and publication: maintainers.
 /approved/        @cwbell33
 /publications/    @cwbell33
 
-# Rules, tools and settings: maintainers only.
+# Rules, tools and settings: maintainers.
 /README.md        @cwbell33
 /LICENSE.md       @cwbell33
 /AGENTS.md        @cwbell33

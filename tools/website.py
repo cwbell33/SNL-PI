@@ -217,7 +217,7 @@ def badges(item):
     if item["problems"]:
         out.append(badge("Fails checks", "draft"))
     for tag in item.get("review", []):
-        out.append(badge(snl.REVIEW_TAGS[tag], "ok" if tag == "checked" else "review"))
+        out.append(badge(snl.REVIEW_TAGS[tag], "ok" if tag in snl.GOOD_TAGS else "review"))
     return " ".join(out)
 
 
@@ -335,12 +335,25 @@ def fact_value(value):
     return esc(text)
 
 
+def review_fact(found):
+    """A data or claims review in words, for Key facts."""
+    if not found:
+        return '<span class="missing">Not reviewed yet</span>'
+    reviewer, verdict, when = found
+    if verdict == "pass":
+        return esc(f"Passed: {reviewer}, {when}")
+    return f'<span class="missing">{esc(f"Changes asked: {reviewer}, {when}")}</span>'
+
+
 def facts(item):
     meta = item["meta"]
     out = [("Topic", esc(snl.TOPICS[item["topic"]])), ("Level", esc(snl.LEVELS.get(item["level"], "Not set")))]
     for key, value in meta.items():
         if key not in HIDDEN_FACTS and not key.startswith("_"):
             out.append((FACT_LABELS.get(key, key.replace("_", " ").capitalize()), fact_value(value)))
+    for role, label in (("data", "Data review"), ("claims", "Claims review")):
+        if item["type"] in snl.REVIEWS_FOR[role]:
+            out.append((label, review_fact(item.get("reviews", {}).get(role))))
     out.append(("Last updated", esc(item["updated"] or "Not committed yet")))
     return "<dl class=\"facts\">" + "".join(f"<dt>{esc(k)}</dt><dd>{v}</dd>" for k, v in out) + "</dl>"
 
@@ -371,10 +384,19 @@ def review_status(item):
     if item["stage"] == "public":
         return "Public brief"
     if item["stage"] == "approved":
-        return "Peer reviewed"
-    if item.get("review") == ["checked"]:
-        return "Checked by its owner; not peer reviewed"
-    return "Internal draft, not yet reviewed"
+        status = "Peer reviewed"
+    elif "checked" in item.get("review", []):
+        status = "Checked by its owner"
+    else:
+        status = "Internal draft, not yet checked by its owner"
+    reviews, parts = item.get("reviews", {}), [status]
+    for role in snl.REVIEW_KINDS:
+        if item["type"] not in snl.REVIEWS_FOR[role]:
+            continue
+        found = reviews.get(role)
+        parts.append(f"{role} reviewed by {found[0]}" if found and found[1] == "pass"
+                     else f"{role} not yet reviewed")
+    return "; ".join(parts)
 
 
 def citation(item):
@@ -408,6 +430,16 @@ def assistant_requests(item):
                                                 "claims are not supported by their cited source."))
         asks.append(("Challenge the conclusion", f"{where} Act as a skeptic with the adversarial-review "
                                                   "skill: what is the strongest case against it?"))
+    if item["type"] in snl.REVIEWS_FOR["data"]:
+        asks.append(("Help me review the data", f"{where} I'm doing its data review. Use the "
+                                                 "reproducibility-check skill and go through each check in "
+                                                 "templates/data-review.md with me. Don't fill in the "
+                                                 "review file; I do that."))
+    if item["type"] in snl.REVIEWS_FOR["claims"]:
+        asks.append(("Help me review the claims", f"{where} I'm doing its claims review. Use the "
+                                                   "source-check skill and go through each check in "
+                                                   "templates/claims-review.md with me. Don't fill in the "
+                                                   "review file; I do that."))
     if item.get("gaps"):
         asks.append(("Go through what's unreviewed", f"{where} Walk me through its 'Not yet reviewed' items "
                                                       "one at a time and show me what to check for each. "
