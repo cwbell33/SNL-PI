@@ -9,7 +9,7 @@ priority: housing
 topic: housing
 # level (optional): city | county | regional | state | federal
 level: city
-license: TODO confirm reuse terms (City of Seattle publication; no license stated)
+license: Public law or public record (figures from the City of Seattle's 2025 MHA evaluation, prepared for the City by BERK; cited facts, with pages in the data dictionary)
 # retrieved: YYYY-MM-DD
 retrieved: 2026-12-04
 data_dictionary: dictionary.md

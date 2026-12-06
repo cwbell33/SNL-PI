@@ -422,17 +422,126 @@ class Checks(unittest.TestCase):
     def test_join_adds_a_member_safely(self):
         self.put("governance/contributors.json", snl.people_json({"_levels": "member | maintainer",
                                                                   "contributors": PEOPLE}))
-        self.cli("join", "--handle", "new-member", "--name", "Néw Member", "--discord", "newbie")
+        self.cli("join", "--handle", "new-member", "--name", "Néw Member")
         added = snl.read_people(self.root / "governance" / "contributors.json")["new-member"]
-        self.assertEqual(added, {"handle": "new-member", "name": "Néw Member", "discord": "newbie",
-                                 "level": "member", "topics": []})
+        self.assertEqual(added, {"handle": "new-member", "name": "Néw Member", "level": "member", "topics": [],
+                                 "reviews": []})
         self.assertIn("_levels", json.loads(snl.read(self.root / "governance" / "contributors.json")))
         self.put("library/questions/q/README.md", question(owner="new-member").replace("| ann |", "| new-member |"))
         self.assertEqual(self.errors(), "")
-        self.assertIn("already in", str(self.cli("join", "--handle", "New-Member", "--name", "x",
-                                                 "--discord", "x")[0]))
-        self.assertIn("GitHub username", str(self.cli("join", "--handle", "bad name", "--name", "x",
-                                                      "--discord", "x")[0]))
+        self.assertIn("already in", str(self.cli("join", "--handle", "New-Member", "--name", "x")[0]))
+        self.assertIn("GitHub username", str(self.cli("join", "--handle", "bad name", "--name", "x")[0]))
+
+    def test_public_repository_basics(self):
+        repo = Path(__file__).resolve().parent.parent
+        license_text = (repo / "LICENSE.md").read_text(encoding="utf-8")
+        self.assertIn("CC BY 4.0", license_text)
+        self.assertIn("MIT License", license_text)
+        people = json.loads((repo / "governance" / "contributors.json").read_text(encoding="utf-8"))
+        for person in people["contributors"]:
+            self.assertLessEqual(set(person), snl.MEMBER_KEYS)
+        skill = (repo / ".claude" / "skills" / "member-setup" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("--discord", skill)
+        self.assertIn("gh repo fork", skill)
+
+    # Separate data and claims reviews
+
+    def reviewers(self):
+        people = [dict(PEOPLE[0], reviews=[]), dict(PEOPLE[1], reviews=["data"]), dict(PEOPLE[2], reviews=["claims"])]
+        self.put("governance/contributors.json", json.dumps({"contributors": people}))
+
+    def finished(self, role, who, verdict="pass", result="pass"):
+        rows = "".join(f"| {c} | {result} | |\n" for c in snl.REVIEW_CHECKS[role])
+        return (f"---\nreviewer: {who}\nrole: {role}\nverdict: {verdict}\ndate: 2026-12-04\n---\n## Checks\n\n"
+                f"| Check | Result | Note |\n| --- | --- | --- |\n{rows}")
+
+    def test_data_and_claims_reviews_are_tagged_separately(self):
+        self.reviewers()
+        self.put_dataset()
+        self.put("library/datasets/d/reviews/data.md", self.finished("data", "bo"))
+        self.put("library/questions/q/README.md", question())
+        self.put("library/questions/q/reviews/claims.md", self.finished("claims", "cy", "return", "fail"))
+        self.assertEqual(self.errors(), "")
+        items = {i["path"]: i for i in snl.catalog(self.root)}
+        self.assertEqual(items["library/datasets/d"]["review"], ["checked", "data-reviewed"])
+        self.assertEqual(items["library/questions/q"]["review"], ["checked", "claims-returned"])
+        self.assertIn("Checked by owner, Data reviewed |", snl.index_text(self.root))
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _ = self.build_site(tmp)
+            page = (out / "pages" / "library--datasets--d.html").read_text(encoding="utf-8")
+            self.assertIn("<dt>Data review</dt><dd>Passed: bo, 2026-12-04</dd>", page)
+            self.assertNotIn("<dt>Claims review</dt>", page)
+            self.assertIn("Checked by its owner; data reviewed by bo.", page)
+
+    def test_review_rules(self):
+        self.reviewers()
+        self.put_dataset()
+        self.put("library/questions/q/README.md", question())
+        cases = [("library/datasets/d/reviews/data.md", self.finished("data", "cy"), "not a registered data reviewer"),
+                 ("library/datasets/d/reviews/data.md", self.finished("data", "ann"), "not a registered data reviewer"),
+                 ("library/datasets/d/reviews/data.md", self.finished("data", "bo", result="fail"),
+                  "verdict is pass, but these checks did not pass"),
+                 ("library/questions/q/reviews/data.md", self.finished("data", "bo"),
+                  "a question has no data review (review the datasets it uses instead)"),
+                 ("library/datasets/d/reviews/claims.md", self.finished("claims", "cy"), "a dataset has no claims review")]
+        for path, text, expected in cases:
+            self.put(path, text)
+            self.assertIn(expected, self.errors(), path)
+            (self.root / path).unlink()
+        people = json.loads(snl.read(self.root / "governance" / "contributors.json"))
+        people["contributors"][0]["reviews"] = ["data"]
+        self.put("governance/contributors.json", json.dumps(people))
+        self.put("library/datasets/d/reviews/data.md", self.finished("data", "ann"))
+        self.assertIn("the reviewer must not have written the work", self.errors())
+        self.put("library/datasets/d/reviews/data.md", snl.template("data-review", {}))
+        self.assertEqual(self.errors(), "")
+        gaps = []
+        snl.check(self.root, gaps=gaps)
+        self.assertIn(("todo", "library/datasets/d/reviews/data.md: the data review is not finished"), gaps)
+
+    def test_promotion_needs_data_reviews(self):
+        self.reviewers()
+        self.put_dataset()
+        self.approved()  # approved/q with passing subject and skeptic reviews
+        self.put("approved/q/README.md", question(status="approved", extra="datasets: [library/datasets/d]\n"))
+        self.assertIn("the datasets it uses need a passing data review first: library/datasets/d", self.errors())
+        self.put("library/datasets/d/reviews/data.md", self.finished("data", "bo"))
+        self.assertEqual(self.errors(), "")
+
+    def test_review_command_starts_the_right_file(self):
+        self.reviewers()
+        self.put_dataset()
+        self.put("library/questions/q/README.md", question())
+        for name in ("data-review", "claims-review"):
+            self.put(f"templates/{name}.md", snl.template(name, {}))  # the real templates
+        code, out = self.cli("review", str(self.root / "library" / "datasets" / "d"), "data")
+        self.assertIn("Created library/datasets/d/reviews/data.md", out)
+        self.assertIn("role: data", snl.read(self.root / "library" / "datasets" / "d" / "reviews" / "data.md"))
+        code, _ = self.cli("review", str(self.root / "library" / "questions" / "q"), "data")
+        self.assertIn("a question has no data review", str(code))
+
+    def test_code_owners_follow_the_review_split(self):
+        self.reviewers()
+        self.put("library/questions/q/README.md", question())
+        self.put(".github/CODEOWNERS", "/library/datasets/ @bo\n/library/questions/ @cy @org/team\n")
+        self.assertEqual(self.errors(), "")
+        self.put(".github/CODEOWNERS", "/library/datasets/ @cy  # wrong kind\n")
+        self.assertIn(".github/CODEOWNERS: @cy approves /library/datasets/ but is not a data reviewer", self.errors())
+
+    def test_public_records_name_columns_fail(self):
+        self.put("library/questions/q/README.md", question())
+        for header in ("parcel,Owner Name,value", "parcel,TAXPAYER_NAME", "case,plaintiff,defendant",
+                       "permit,applicant_name"):
+            self.put("library/questions/q/d.csv", header + "\n1,2,3\n")
+            self.assertIn("possible personal data", self.errors(), header)
+        self.put("library/questions/q/d.csv", "parcel,owner_occupied,owner_type\n1,yes,llc\n")
+        self.assertEqual(self.errors(), "")
+
+    def test_member_entries_hold_only_public_fields(self):
+        people = [dict(PEOPLE[0], discord="ann#1", email="ann@example.org")] + PEOPLE[1:]
+        self.put("governance/contributors.json", json.dumps({"contributors": people}))
+        self.put("library/questions/q/README.md", question())
+        self.assertIn("'ann' has discord, email. The repository is public", self.errors())
 
     def test_people_json_keeps_the_current_layout(self):
         text = (snl.DEFAULT_ROOT / "governance" / "contributors.json").read_text(encoding="utf-8")
@@ -603,6 +712,75 @@ class Checks(unittest.TestCase):
         self.assertIn('<a href="library--datasets--d.html">the riders data</a>', page)
         self.assertIn('<a href="library--datasets--d.html">the folder</a>', page)
         self.assertIn("Not governance or a missing one.", page)
+
+    # Interacting with the site
+
+    def build_site(self, tmp):
+        out = Path(tmp) / "site"
+        home = website.build(self.root, out).read_text(encoding="utf-8")
+        return out, home
+
+    def test_pages_offer_github_forms_and_edits(self):
+        self.put("library/questions/q/README.md", self.unreviewed())
+        with tempfile.TemporaryDirectory() as tmp:
+            out, home = self.build_site(tmp)
+            page = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
+            repo = website.DEFAULT_REPO
+            for template in ("comment.yml", "error.yml", "source.yml"):
+                self.assertIn(f"{repo}/issues/new?template={template}&amp;", page)
+            self.assertIn("page=library%2Fquestions%2Fq", page)
+            self.assertIn(f'href="{repo}/edit/main/library/questions/q/README.md"', page)
+            self.assertIn("%22library%2Fquestions%2Fq%22", page)  # what others have said
+            self.assertIn("template=question.yml", home)
+        forms = Path(__file__).resolve().parent.parent / ".github" / "ISSUE_TEMPLATE"
+        for template in ("comment.yml", "error.yml", "source.yml"):
+            self.assertIn("id: page", (forms / template).read_text(encoding="utf-8"))
+        self.assertTrue((forms / "question.yml").is_file())
+
+    def test_repo_url_comes_from_the_github_remote(self):
+        with mock.patch.object(snl, "git", return_value="git@github.com:someone/other-repo.git"):
+            self.assertEqual(website.repo_url(self.root), "https://github.com/someone/other-repo")
+        with mock.patch.object(snl, "git", return_value=None):
+            self.assertEqual(website.repo_url(self.root), website.DEFAULT_REPO)
+
+    def test_citation_says_how_far_it_was_reviewed(self):
+        self.put("library/questions/q/README.md", self.unreviewed())
+        self.put("library/questions/done/README.md", question().replace("title: t", "title: Done"))
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _ = self.build_site(tmp)
+            draft = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
+            done = (out / "pages" / "library--questions--done.html").read_text(encoding="utf-8")
+            self.assertIn("Internal draft, not yet checked by its owner; claims not yet reviewed.", draft)
+            self.assertIn("Checked by its owner; claims not yet reviewed.", done)
+            self.assertIn('data-path="library/questions/q"', draft)
+            self.assertIn("data-save", draft)
+            self.assertIn('<script src="../app.js"></script>', draft)
+
+    def test_assistant_requests_fit_the_page(self):
+        self.put("library/questions/q/README.md", self.unreviewed())
+        self.put_dataset()
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _ = self.build_site(tmp)
+            question_page = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
+            data_page = (out / "pages" / "library--datasets--d.html").read_text(encoding="utf-8")
+            self.assertIn("Fact-check its sources", question_page)
+            self.assertIn("Go through what&#x27;s unreviewed", question_page)
+            self.assertIn("look at library/questions/q.", question_page)
+            self.assertIn("Check the data is current", data_page)
+            self.assertIn("Ask me before running it", data_page)
+            self.assertNotIn("Go through what", data_page)
+
+    def test_table_data_is_embedded_safely(self):
+        self.put_dataset()
+        self.put("library/datasets/d/riders.csv", 'route,note\n7,"</script><script>alert(1)</script>"\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _ = self.build_site(tmp)
+            page = (out / "pages" / "library--datasets--d.html").read_text(encoding="utf-8")
+            self.assertIn('<div class="datatable" data-source="data-0">', page)
+            data = page.split('<script type="application/json" id="data-0">')[1].split("</script>")[0]
+            self.assertNotIn("<", data)
+            self.assertEqual(json.loads(data)["rows"], [["7", "</script><script>alert(1)</script>"]])
+            self.assertEqual(json.loads(data)["total"], 1)
 
     def test_site_will_not_overwrite_another_folder(self):
         with tempfile.TemporaryDirectory() as tmp:

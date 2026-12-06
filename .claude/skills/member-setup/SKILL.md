@@ -10,8 +10,8 @@ Most members are not software developers. Do every step yourself and never ask t
 Ask them for:
 
 - **A GitHub account.** If they don't have one, they create it themselves at github.com/signup.
-- **Access to the repository.** They send their GitHub username to a maintainer on Discord, then accept the invitation GitHub emails them. It is also at https://github.com/cwbell33/SNL-PI/invitations.
-- **Their name** as it should appear here, and **their Discord username**.
+- **Whether they are a member.** Members send their GitHub username to a maintainer on Discord, then accept the invitation GitHub emails them. It is also at https://github.com/cwbell33/SNL-PI/invitations. Anyone else can still contribute from their own copy (a fork).
+- **The name they want to show.** The repository is public: their GitHub username, this name and everything they save can be seen by anyone. Never put their email, Discord username or other contact details in the repository.
 
 ## Steps
 
@@ -25,14 +25,16 @@ Ask them for:
    - Set `git config --global user.name` to their name.
    - Set `git config --global user.email` to `<number>+<username>@users.noreply.github.com`. This is GitHub's private address, so their personal email never appears in the history.
    - Tell them what you set.
-4. **Download the repository.** Ask where, defaulting to their Documents folder, then run `gh repo clone cwbell33/SNL-PI`. "Not found" means the invitation isn't accepted yet.
+4. **Download the repository.** Ask where, defaulting to their Documents folder.
+   - **Members:** run `gh repo clone cwbell33/SNL-PI`.
+   - **Everyone else, or members whose invitation isn't accepted yet:** run `gh repo fork cwbell33/SNL-PI --clone`. Their copy on GitHub becomes `origin`, and the institute's becomes `upstream`. Tell them it's their own copy, and that changes reach the library through review.
 5. **Check the setup.** From the repository folder, run `python tools/snl.py doctor`. Fix every `FIX` and explain each `NOTE` in a sentence. On Windows `python` may be `py`; on Mac it may be `python3`.
 6. **Add them as a member.**
-   - Start from the latest library: `git switch main`, then `git pull`.
+   - Start from the latest library: `git switch main`, then `git pull` (with a fork: `git pull upstream main`).
    - Make a draft copy: `git switch -c join/<username>`.
-   - Run `python tools/snl.py join --handle <username> --name "<name>" --discord <discord>`, then `python tools/snl.py index` and `python tools/snl.py check`.
-   - Save it with the commit message "Add <username> as a member", and push it.
-   - Open it for review: `gh pr create --title "Add <username> as a member" --body "New member."`.
+   - Run `python tools/snl.py join --handle <username> --name "<name>"`, then `python tools/snl.py index` and `python tools/snl.py check`.
+   - Save it with the commit message "Add <username> as a member", and push it to `origin`.
+   - Open it for review: `gh pr create --repo cwbell33/SNL-PI --title "Add <username> as a member" --body "New member."`.
    - Give them the link and ask them to post it on Discord, so a maintainer can approve it.
 7. **Show them the library.** Run `python tools/snl.py site` and open the `site/index.html` it prints.
 8. **Finish.** Summarize what is set up in two or three sentences. Then tell them what they can ask you from now on:
