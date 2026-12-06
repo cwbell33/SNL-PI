@@ -150,7 +150,7 @@ def plain(text, limit=220):
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"[#*`>|]", "", text)
     text = " ".join(text.split())
-    if len(text) <= limit:
+    if limit is None or len(text) <= limit:
         return text
     return text[:limit].rsplit(" ", 1)[0] + "…"
 
@@ -177,7 +177,24 @@ def updated(root, path):
     return date.fromtimestamp(max(times)).isoformat() if times else ""
 
 
+BOTTOM_LINE = "Bottom line"
+BOTTOM_LINE_TYPES = {"question", "analysis", "visualization", "map"}
+
+
+def without_section(body, name):
+    """The write-up minus one '## name' section, so a section shown elsewhere isn't repeated."""
+    return re.sub(rf"(?ms)^##[ \t]+{re.escape(name)}[ \t]*\n.*?(?=^##[ \t]|\Z)", "", body)
+
+
+def answer_of(body):
+    """The 'Answer so far' line of the bottom line, if it is written."""
+    found = re.search(r"\*\*Answer so far:\*\*\s*(.+)", snl.sections(body).get(BOTTOM_LINE, ""))
+    return found.group(1).strip() if found and snl.filled(found.group(1)) else ""
+
+
 def summary_of(body):
+    if answer_of(body):
+        return plain(answer_of(body))
     found = snl.sections(body)
     for name in SUMMARY_SECTIONS:
         if snl.filled(found.get(name, "")):
@@ -197,11 +214,19 @@ def enrich(root, items, errors):
         item["summary"] = summary_of(item["body"])
         item["problems"] = problems.get(item["path"], [])
         item["page"] = page_name(item["path"])
+        item["text"] = all_text(root, item)
         words = [item["title"], item["summary"], snl.TOPICS[item["topic"]], snl.LEVELS.get(item["level"], ""),
                  TYPE_LABELS.get(item["type"], ""), str(item["meta"].get("owner", "")),
                  str(item["meta"].get("bill", ""))] + [snl.REVIEW_TAGS[t] for t in item.get("review", [])]
-        item["search"] = " ".join(words).lower()
+        item["search"] = " ".join(words + [plain(item["text"], 10 ** 7)]).lower()
     return items
+
+
+def all_text(root, item):
+    """The write-up and every notes file of a contribution, for full-text search and 'Used by'."""
+    folder = root / item["path"]
+    notes = sorted(p for p in folder.glob("*.md") if p.name not in ("README.md",))
+    return "\n".join([item["body"]] + [snl.decode(p.read_bytes())[0] for p in notes if not p.is_symlink()])
 
 
 # ---------- Shared pieces ----------
@@ -228,12 +253,19 @@ def head(title, prefix):
             f'<a class="skip" href="#main">Skip to content</a>\n')
 
 
-def top(prefix, search=False):
+SITE_PAGES = (("index.html", "Library"), ("data.html", "Data"), ("todo.html", "To do"),
+              ("changes.html", "What's new"))
+
+
+def top(prefix, search=False, current=""):
     box = ('<label class="search"><span class="sr">Search the library</span>'
-           '<input id="q" type="search" placeholder="Search titles, topics, owners, bills" autocomplete="off">'
-           '</label>') if search else f'<a class="back" href="{prefix}index.html">← All projects</a>'
+           '<input id="q" type="search" placeholder="Search the library: titles, text, bills, owners" '
+           'autocomplete="off"></label>') if search else ""
+    links = "".join(f'<a href="{prefix}{href}"' + (' aria-current="page"' if href == current else "")
+                    + f">{esc(label)}</a>" for href, label in SITE_PAGES)
     return (f'<header class="top"><div class="wrap bar"><a class="brand" href="{prefix}index.html">'
-            f'Seattle New Liberal Policy Institute<span>Member research library</span></a>{box}</div></header>\n')
+            f'Seattle New Liberal Policy Institute<span>Member research library</span></a>'
+            f'<nav class="sitenav" aria-label="Site">{links}</nav>{box}</div></header>\n')
 
 
 def foot(note):
@@ -294,11 +326,83 @@ def issue_link(repo, template, title, page=""):
     return f"{repo}/issues/new?{urlencode(fields)}"
 
 
+# ---------- Decision calendar ----------
+
+def upcoming(items, today=None):
+    """Questions with a decision date today or later, soonest first."""
+    today = (today or date.today()).isoformat()
+    return sorted((i for i in items if i["next_date"] and i["next_date"] >= today),
+                  key=lambda i: (i["next_date"], i["title"].lower()))
+
+
+def calendar_name(item):
+    return "calendar/" + item["page"].replace(".html", ".ics")
+
+
+def long_date(iso):
+    when = date.fromisoformat(iso)
+    return f"{when:%a}, {when:%b} {when.day}, {when.year}"
+
+
+def coming_up(items):
+    found = upcoming(items)
+    if not found:
+        rows = ('<p class="empty">No decision dates set. A question\'s <code>next_date</code> '
+                'puts it here.</p>')
+    else:
+        rows = '<ol class="agenda">' + "".join(
+            f'<li><span class="day"><strong>{esc(long_date(i["next_date"]))}</strong>'
+            f'<span class="countdown" data-date="{esc(i["next_date"])}"></span></span>'
+            f'<span class="what"><a href="pages/{esc(i["page"])}">{esc(i["title"])}</a>'
+            f'<span class="hint">{esc(" · ".join(str(x) for x in (i["meta"].get("bill"), i["meta"].get("deciding_body")) if snl.filled(x)))}</span></span>'
+            f'<a class="button small" href="{esc(calendar_name(i))}" download>Add to calendar</a></li>'
+            for i in found) + "</ol>"
+        rows += '<p class="hint"><a href="calendar.ics" download>Add all decision dates to your calendar</a></p>'
+    return ('<section id="coming-up"><h2>Coming up</h2><p class="hint">Council votes, hearings and other '
+            f'decisions our research bears on.</p>{rows}</section>')
+
+
+def ics_text(value):
+    return (str(value).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,")
+            .replace("\r\n", "\\n").replace("\n", "\\n"))
+
+
+def ics_fold(line):
+    """Lines longer than 75 bytes continue on the next line after a space (RFC 5545)."""
+    out, cur = [], ""
+    for ch in line:
+        if len((cur + ch).encode("utf-8")) > 74:
+            out.append(cur)
+            cur = " "
+        cur += ch
+    return "\r\n".join(out + [cur])
+
+
+def ics(events, repo):
+    """An iCalendar file of all-day decision dates."""
+    stamp = date.today().strftime("%Y%m%dT000000Z")
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Seattle New Liberal Policy Institute//Library//EN",
+             "CALSCALE:GREGORIAN"]
+    for item in events:
+        start = date.fromisoformat(item["next_date"])
+        link = f"{repo}/tree/main/{item['path']}"
+        bill, body = item["meta"].get("bill"), item["meta"].get("deciding_body")
+        summary = (f"{bill}: " if snl.filled(bill) else "") + item["title"]
+        detail = (f"Decided by {body}. " if snl.filled(body) else "") + f"Research: {link}"
+        lines += ["BEGIN:VEVENT", f"UID:{item['path'].replace('/', '-')}-{item['next_date']}@snl-library",
+                  f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{start:%Y%m%d}",
+                  f"DTEND;VALUE=DATE:{date.fromordinal(start.toordinal() + 1):%Y%m%d}",
+                  f"SUMMARY:{ics_text(summary)}", f"DESCRIPTION:{ics_text(detail)}", f"URL:{link}", "END:VEVENT"]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(ics_fold(line) for line in lines) + "\r\n"
+
+
 def home(items, repo=DEFAULT_REPO):
     pinned =sorted([i for i in items if i["pinned"]],
                     key=lambda i: (i["next_date"] or "9999", "" if i["updated"] else "~", i["title"].lower()))
     by_topic = {key: [i for i in items if i["topic"] == key] for key in snl.TOPICS}
-    nav = [f'<li><a href="#pinned">Pinned <span class="count">{len(pinned)}</span></a></li>']
+    nav = [f'<li><a href="#coming-up">Coming up <span class="count">{len(upcoming(items))}</span></a></li>',
+           f'<li><a href="#pinned">Pinned <span class="count">{len(pinned)}</span></a></li>']
     for key, label in snl.TOPICS.items():
         empty = "" if by_topic[key] else ' class="none"'
         nav.append(f'<li{empty}><a href="#topic-{key}">{esc(label)} <span class="count">{len(by_topic[key])}</span></a></li>')
@@ -306,7 +410,7 @@ def home(items, repo=DEFAULT_REPO):
                     f'{label}</button>' for key, label in FILTERS)
     cards = "".join(card(i) for i in pinned) or '<p class="empty">Nothing pinned right now.</p>'
     topics = "".join(topic_section(key, label, by_topic[key]) for key, label in snl.TOPICS.items())
-    return (head("Library · Seattle New Liberal Policy Institute", "") + top("", search=True)
+    return (head("Library · Seattle New Liberal Policy Institute", "") + top("", True, "index.html")
             + '<div class="wrap layout">'
             + f'<nav class="side" aria-label="Topics"><h2>Topics</h2><ul>{"".join(nav)}</ul>'
             + f'<h2>Show</h2><div class="chips" role="group" aria-label="Type">{chips}</div>'
@@ -315,7 +419,7 @@ def home(items, repo=DEFAULT_REPO):
             + '<p class="hint">Saved and read marks stay in this browser only.</p>'
             + f'<h2>Take part</h2><p><a class="button small" href="{esc(issue_link(repo, "question.yml", "[Question idea] "))}">'
               'Suggest a research question</a></p></nav>'
-            + '<main id="main">'
+            + '<main id="main">' + coming_up(items)
             + '<section id="pinned"><h2>Pinned</h2><p class="hint">Urgent questions on live bills, and work a '
               'maintainer pinned.</p>' + f'<div class="cards">{cards}</div></section>'
             + f'<section id="directory"><h2>Directory</h2><p class="hint">Every project by topic, newest first. '
@@ -406,13 +510,97 @@ def citation(item):
             f'library, {item["path"]}. Last updated {item["updated"] or "not yet saved"}. {review_status(item)}.')
 
 
+def bottom_line(item, link=None):
+    """The box at the top of a project: the owner's '## Bottom line', or what is known without it,
+    plus how far the work has been checked."""
+    if item["type"] not in BOTTOM_LINE_TYPES:
+        return ""
+    text = snl.sections(item["body"]).get(BOTTOM_LINE, "")
+    if text.strip():
+        inner = markdown(text, link)
+    else:
+        inner = (f'<ul><li><strong>Question:</strong> {esc(item["title"])}</li>'
+                 '<li class="missing"><strong>Answer so far:</strong> not written yet. The owner adds a '
+                 '"## Bottom line" section to the write-up.</li></ul>')
+    return (f'<section class="bottomline" aria-labelledby="bl-{esc(item["page"])}">'
+            f'<h2 id="bl-{esc(item["page"])}">Bottom line</h2>{inner}'
+            f'<p class="checked"><strong>How far it has been checked:</strong> {esc(review_status(item))}.</p>'
+            '</section>')
+
+
 def actions(item):
     """Save, read and cite: the first two are kept in the reader's browser by app.js."""
     return (f'<div class="actions" data-path="{esc(item["path"])}">'
             '<button type="button" class="act" data-save aria-pressed="false" hidden>Save for later</button>'
             '<button type="button" class="act" data-read aria-pressed="false" hidden>Mark as read</button>'
             f'<button type="button" class="act" data-copy="{esc(citation(item))}">Copy citation</button>'
+            '<button type="button" class="act" data-print hidden>Print handout</button>'
             '<a class="act" href="#take-part">Comment or report</a></div>')
+
+
+HANDOUT_FACTS = (("owner", "Owner"), ("bill", "Bill or ordinance"), ("deciding_body", "Deciding body"),
+                 ("next_date", "Next decision"))
+
+
+def handout(item, link, repo):
+    """A one-page version for printing: bottom line, key facts, sources and review status. Hidden on
+    screen; 'Print handout' prints only this."""
+    meta, rows = item["meta"], []
+    for key, label in HANDOUT_FACTS:
+        if snl.filled(meta.get(key)):
+            rows.append((label, esc(meta[key])))
+    for role, label in (("data", "Data review"), ("claims", "Claims review")):
+        if item["type"] in snl.REVIEWS_FOR[role]:
+            rows.append((label, review_fact(item.get("reviews", {}).get(role))))
+    sources = snl.sections(item["body"]).get("Sources", "")
+    address = f"{repo}/tree/main/{item['path']}"
+    return ('<section class="handout"><p class="kicker">Seattle New Liberal Policy Institute · research '
+            f'handout · {esc(date.today().isoformat())}</p><h1>{esc(item["title"])}</h1>'
+            + bottom_line(item, link).replace('"bl-', '"handout-bl-')
+            + '<dl class="facts">' + "".join(f"<dt>{esc(k)}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>"
+            + (f'<h2>Sources</h2>{markdown(sources, link)}' if sources.strip() else "")
+            + f'<p class="hint">Cite as: {esc(citation(item))}<br>Online: {esc(address)}</p></section>')
+
+
+def load_glossary(root):
+    """{term: meaning} from glossary.md's table, for plain-word definitions on project pages."""
+    path = root / "glossary.md"
+    if not path.is_file():
+        return {}
+    return {plain(r[0], None): plain(r[1], None) for r in snl.table_rows(snl.decode(path.read_bytes())[0])
+            if len(r) > 1 and r[0] and r[1]}
+
+
+def define(html_text, glossary, used):
+    """Mark the first use of each glossary term on a page, outside links, code and headings. 'used'
+    carries the terms already marked on this page."""
+    if not glossary:
+        return html_text
+    parts = re.split(r"(<[^>]+>)", html_text)
+    skip = 0
+    for n, part in enumerate(parts):
+        if part.startswith("<"):
+            tag = re.match(r"</?\s*([a-zA-Z0-9]+)", part)
+            if tag and tag.group(1).lower() in ("a", "code", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "abbr", "dt"):
+                skip += -1 if part.startswith("</") else (0 if part.endswith("/>") else 1)
+            continue
+        if skip > 0 or not part.strip():
+            continue
+        hits = []  # (start, end, meaning), found in the original text so definitions are never searched
+        for term, meaning in glossary.items():
+            if term in used:
+                continue
+            flags = re.IGNORECASE if term.islower() else 0
+            found = re.search(rf"(?<![\w-]){re.escape(esc(term))}(?![\w-])", part, flags)
+            if found and not any(s < found.end() and found.start() < e for s, e, _ in hits):
+                used.add(term)
+                hits.append((found.start(), found.end(), meaning))
+        for start, end, meaning in sorted(hits, reverse=True):
+            tip = esc(meaning)
+            part = (part[:start] + f'<abbr class="term" tabindex="0" title="{tip}" data-def="{tip}">'
+                    + part[start:end] + "</abbr>" + part[end:])
+        parts[n] = part
+    return "".join(parts)
 
 
 def assistant_requests(item):
@@ -526,11 +714,16 @@ def resolver(path, files, notes, pages=None):
     return link
 
 
-def project(root, item, out, pages=None, repo=DEFAULT_REPO):
+def project(root, item, out, pages=None, repo=DEFAULT_REPO, glossary=None):
     path, meta = item["path"], item["meta"]
     files = copy_files(root, path, out)
     notes = notes_of(files)
     link = resolver(path, files, notes, pages)
+    used = set()
+
+    def md(text):
+        return define(markdown(text, link), glossary or {}, used)
+
     topic = snl.TOPICS[item["topic"]]
     parts = [head(f"{item['title']} · Library", "../") + top("../"),
              '<main id="main" class="wrap narrow">',
@@ -538,7 +731,7 @@ def project(root, item, out, pages=None, repo=DEFAULT_REPO):
              f'<a href="../index.html#topic-{item["topic"]}">{esc(topic)}</a> › <span>{esc(item["title"])}</span></nav>',
              f'<h1>{esc(item["title"])}</h1><p class="badges">{badges(item)}'
              + (' <span class="badge pin">Pinned</span>' if item["pinned"] else "") + "</p>",
-             actions(item)]
+             actions(item), define(bottom_line(item, link), glossary or {}, used)]
     if item["problems"]:
         parts.append(f'<details class="todo"><summary><strong>Fails checks:</strong> {len(item["problems"])} '
                      "thing(s) to fix before it can merge (show details)</summary><ul>"
@@ -548,11 +741,11 @@ def project(root, item, out, pages=None, repo=DEFAULT_REPO):
                      "open item(s) for a person to check or fill in (show details)</summary><ul>"
                      + "".join(f"<li>{esc(p)}</li>" for p in item["gaps"]) + "</ul></details>")
     parts.append(f'<section><h2>Key facts</h2>{facts(item)}</section>')
-    parts.append(f'<article class="prose">{markdown(item["body"], link)}</article>')
+    parts.append(f'<article class="prose">{md(without_section(item["body"], BOTTOM_LINE))}</article>')
     for rel, file, anchor in notes:
         text = snl.decode(file.read_bytes())[0]
         title = "" if re.search(r"(?m)^#\s+\S", text) else f"<h2>{esc(rel)}</h2>"
-        parts.append(f'<section class="doc prose" id="{anchor}">{title}{markdown(text, link)}</section>')
+        parts.append(f'<section class="doc prose" id="{anchor}">{title}{md(text)}</section>')
     images = [(rel, f) for rel, f in files if f.suffix.lower() in IMAGES]
     if images:
         parts.append('<section><h2>Charts and maps</h2><div class="gallery">' + "".join(
@@ -585,8 +778,197 @@ def project(root, item, out, pages=None, repo=DEFAULT_REPO):
             f'<li><a href="{esc(file_link(path, rel))}">{esc(rel)}</a> '
             f'<span class="hint">{max(1, f.stat().st_size // 1024)} KB</span></li>' for rel, f in files)
             + "</ul></section>")
+    parts.append(handout(item, link, repo))
     parts.append("</main>" + foot(path) + '<script src="../app.js"></script>\n</body>\n</html>\n')
     return "\n".join(parts)
+
+
+# ---------- Site pages: to do, data catalog, what's new ----------
+
+def site_page(title, current, body, note):
+    return (head(f"{title} · Seattle New Liberal Policy Institute", "") + top("", False, current)
+            + f'<main id="main" class="wrap">{body}</main>' + foot(note)
+            + '<script src="app.js"></script>\n</body>\n</html>\n')
+
+
+def link_to(item):
+    return f'<a href="pages/{esc(item["page"])}">{esc(item["title"])}</a>'
+
+
+def plural(count, word):
+    return f"{count} {word}" + ("" if count == 1 else "s")
+
+
+def todo_page(items, people):
+    """Every open item across the library, by what it's waiting for and who can do it."""
+    people = people or {}
+    reviewers = {role: {h for h, p in people.items() if role in as_list(p.get("reviews"))}
+                 for role in snl.REVIEW_KINDS}
+    groups = {"owner": [], "data": [], "claims": [], "returned": []}
+    for item in sorted(items, key=lambda i: i["title"].lower()):
+        if item["stage"] == "public":
+            continue
+        meta = item["meta"]
+        owner = str(meta.get("owner", ""))
+        authors = {owner} | set(as_list(meta.get("contributors")))
+        tags = item.get("gap_tags", [])
+        needs = []
+        if item["problems"]:
+            needs.append(plural(len(item["problems"]), "failing check"))
+        if "unchecked" in tags:
+            needs.append("sign off as read and cleaned")
+        if tags.count("unopened"):
+            needs.append(plural(tags.count("unopened"), "source") + " to open")
+        if tags.count("todo"):
+            needs.append(plural(tags.count("todo"), "other TODO"))
+        if needs:
+            groups["owner"].append(({owner}, f'{link_to(item)} <span class="hint">{esc(owner)}: '
+                                              f'{esc("; ".join(needs))}</span>'))
+        reviews = item.get("reviews", {})
+        for role in snl.REVIEW_KINDS:
+            if item["type"] not in snl.REVIEWS_FOR[role]:
+                continue
+            found = reviews.get(role)
+            if not found:
+                groups[role].append((reviewers[role] - authors, f'{link_to(item)} <span class="hint">'
+                                     f'start with <code>python tools/snl.py review {esc(item["path"])} '
+                                     f'{role}</code></span>'))
+            elif found[1] != "pass":
+                groups["returned"].append(({owner}, f'{link_to(item)} <span class="hint">{esc(found[0])} '
+                                                    f'asked for changes in the {role} review</span>'))
+    names = sorted(set(people) | {str(i["meta"].get("owner", "")) for i in items if i["meta"].get("owner")})
+    choose = ('<label class="who">Show what <select id="who"><option value="">everyone</option>'
+              + "".join(f'<option value="{esc(n)}">{esc(n)}</option>' for n in names)
+              + '</select> can do</label>')
+    titles = {"owner": ("Waiting on the owner", "Sign-offs, sources to open, TODOs and failing checks. Only the "
+                                                "owner, or the person who opened a source, can fill these in."),
+              "data": ("Waiting for a data review", "Numbers, files and scripts, checked by a data reviewer who "
+                                                    "didn't write the work."),
+              "claims": ("Waiting for a claims review", "What the text says, checked against its sources by a "
+                                                        "claims reviewer who didn't write the work."),
+              "returned": ("Changes asked by a reviewer", "The owner revises the work, then asks for the review "
+                                                          "again.")}
+    body = ['<h1>What needs doing</h1><p class="hint">Everything open across the library, by what it is '
+            'waiting for. Pick a name to see what that person can do.</p>', choose]
+    for key, (title, hint) in titles.items():
+        rows = groups[key]
+        body.append(f'<section class="todolist"><h2>{esc(title)} <span class="count">{len(rows)}</span></h2>'
+                    f'<p class="hint">{esc(hint)}</p>')
+        body.append('<ul class="rows">' + "".join(
+            f'<li class="row" data-who="{esc(" ".join(sorted(who)))}">{text}</li>' for who, text in rows)
+            + "</ul>" if rows else '<p class="empty">Nothing waiting.</p>')
+        body.append("</section>")
+    body.append('<p id="nomatch" class="empty" hidden>Nothing for this person right now.</p>')
+    return site_page("What needs doing", "todo.html", "".join(body), "to do")
+
+
+def as_list(value):
+    return snl.as_list(value)
+
+
+def coverage(root, item):
+    """'first–last' year across a dataset's tables, from a column named like 'year', or ''."""
+    years = []
+    for path in sorted((root / item["path"]).glob("*.csv")):
+        try:
+            rows = list(csv.reader(io.StringIO(snl.decode(path.read_bytes())[0])))
+        except csv.Error:
+            continue
+        if not rows:
+            continue
+        columns = [i for i, h in enumerate(rows[0]) if re.search(r"(?i)(^|_)year$", h.strip())]
+        for row in rows[1:]:
+            for i in columns:
+                cell = row[i].strip() if i < len(row) else ""
+                if re.fullmatch(r"(19|20)\d\d", cell):
+                    years.append(int(cell))
+    return f"{min(years)}–{max(years)}" if years else ""
+
+
+def row_count(root, item):
+    total = 0
+    for path in (root / item["path"]).glob("*.csv"):
+        total += max(0, len([line for line in snl.decode(path.read_bytes())[0].splitlines() if line.strip()]) - 1)
+    return total
+
+
+def first_source(item):
+    rows = snl.table_rows(snl.sections(item["body"]).get("Sources", ""))
+    return plain(rows[0][1], 90) if rows and len(rows[0]) > 1 else ""
+
+
+def terms(value):
+    text = ", ".join(value) if isinstance(value, list) else str(value or "")
+    if not snl.filled(text):
+        return '<span class="missing">Not confirmed</span>'
+    return esc(text.split(" (")[0])
+
+
+def used_by(dataset, items):
+    slug = dataset["path"].split("/")[-1]
+    return [i for i in items if i is not dataset and (
+        f"datasets/{slug}" in i.get("text", "") or dataset["path"] in as_list(i["meta"].get("datasets")))]
+
+
+def data_page(root, items):
+    datasets = sorted((i for i in items if i["type"] == "dataset"), key=lambda i: i["title"].lower())
+    rows = []
+    for d in datasets:
+        users = used_by(d, items)
+        rows.append(
+            f'<tr class="item" data-search="{esc(d["search"][:4000])}"><td>{link_to(d)}</td>'
+            f'<td>{esc(coverage(root, d) or "—")}</td><td>{esc(snl.LEVELS.get(d["level"], "—"))}</td>'
+            f'<td>{esc(first_source(d) or "—")}</td><td>{terms(d["meta"].get("license"))}</td>'
+            f'<td>{esc(d["meta"].get("retrieved") or "—")}</td><td class="num">{row_count(root, d):,}</td>'
+            f'<td>{review_fact(d.get("reviews", {}).get("data"))}</td>'
+            f'<td>{", ".join(link_to(u) for u in users) or "—"}</td></tr>')
+    table = ('<div class="tablewrap"><table class="catalog"><thead><tr><th>Dataset</th><th>Years</th>'
+             '<th>Area</th><th>Source</th><th>Terms</th><th>Retrieved</th><th>Rows</th><th>Data review</th>'
+             '<th>Used by</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>"
+             ) if rows else '<p class="empty">No datasets yet.</p>'
+    body = ('<h1>Data catalog</h1><p class="hint">Every dataset in the library, so you can reuse one instead '
+            'of downloading the same data again. Each has a data dictionary and a script that rebuilds it. '
+            'Sharing terms follow <code>governance/data-policy.md</code>.</p>'
+            '<label class="search inline"><span class="sr">Search datasets</span><input id="q" type="search" '
+            'placeholder="Search datasets" autocomplete="off"></label>' + table
+            + '<p id="nomatch" class="empty" hidden>No matches.</p>')
+    return site_page("Data catalog", "data.html", body, f"{len(datasets)} dataset(s)")
+
+
+CORRECTION = re.compile(r"(?i)^(correct(ion)?|fix(es|ed)?)\b")
+
+
+def history(root, limit=80):
+    """(date, short id, subject, changed paths) for recent changes to library work, newest first."""
+    out = snl.git(root, "log", "--no-merges", f"-n{limit}", "--format=%x1e%cs%x1f%h%x1f%s", "--name-only",
+                  "--", "library", "approved", "publications") or ""
+    found = []
+    for chunk in out.split("\x1e"):
+        lines = [line for line in chunk.strip().splitlines() if line.strip()]
+        if lines and lines[0].count("\x1f") == 2:
+            when, short, subject = lines[0].split("\x1f")
+            found.append((when, short, subject, lines[1:]))
+    return found
+
+
+def changes_page(root, items, repo):
+    by_path = {i["path"]: i for i in items}
+    entries = []
+    for when, short, subject, paths in history(root):
+        touched = []
+        for path in paths:
+            item = by_path.get(snl.group_key(path))
+            if item and item not in touched:
+                touched.append(item)
+        mark = ' <span class="badge draft">Correction</span>' if CORRECTION.match(subject) else ""
+        entries.append(f'<li class="row"><span class="when">{esc(when)}</span><span class="what">'
+                       f'{esc(subject)}{mark}<span class="hint">{", ".join(link_to(i) for i in touched)}</span>'
+                       f'</span><a class="hint" href="{esc(repo)}/commit/{esc(short)}">{esc(short)}</a></li>')
+    body = ('<h1>What\'s new and corrected</h1><p class="hint">Recent changes to the research, newest first. '
+            'Corrections are marked, because errors are fixed, dated and logged in the open.</p>'
+            + (f'<ul class="rows changes">{"".join(entries)}</ul>' if entries
+               else '<p class="empty">No history available. The site was built outside a Git copy.</p>'))
+    return site_page("What's new", "changes.html", body, f"{len(entries)} recent change(s)")
 
 
 # ---------- Build ----------
@@ -605,9 +987,17 @@ def build(root, out):
     items = enrich(root, snl.catalog(root), snl.check(root))
     pages = {item["path"]: item["page"] for item in items}
     repo = repo_url(root)
+    glossary = load_glossary(root)
     for item in items:
-        snl.write(out / "pages" / item["page"], project(root, item, out, pages, repo))
+        snl.write(out / "pages" / item["page"], project(root, item, out, pages, repo, glossary))
     snl.write(out / "index.html", home(items, repo))
+    snl.write(out / "todo.html", todo_page(items, snl.read_people_safely(root)))
+    snl.write(out / "data.html", data_page(root, items))
+    snl.write(out / "changes.html", changes_page(root, items, repo))
+    events = upcoming(items)
+    snl.write(out / "calendar.ics", ics(events, repo))
+    for item in events:
+        snl.write(out / calendar_name(item), ics([item], repo))
     snl.write(out / "style.css", STYLE)
     snl.write(out / "app.js", SCRIPT)
     return out / "index.html"
@@ -697,6 +1087,8 @@ SCRIPT = r"""(function () {
                words.every(function (w) { return item.getAttribute('data-search').indexOf(w) >= 0; });
       item.hidden = !ok; if (ok) { shown++; }
     });
+    var upcoming = document.getElementById('coming-up');
+    if (upcoming) { upcoming.hidden = !!active; }
     document.querySelectorAll('.topic, #pinned').forEach(function (sec) {
       sec.hidden = active && !sec.querySelector('.item:not([hidden])');
     });
@@ -722,6 +1114,37 @@ SCRIPT = r"""(function () {
   }
   decorate();
   window.addEventListener('pageshow', function () { decorate(); apply(); });
+
+  // ---------- Decision calendar: days to go, counted from the reader's today ----------
+  document.querySelectorAll('.countdown[data-date]').forEach(function (span) {
+    var parts = span.getAttribute('data-date').split('-').map(Number), now = new Date();
+    var days = Math.round((new Date(parts[0], parts[1] - 1, parts[2]) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    span.textContent = days === 0 ? 'today' : days === 1 ? 'tomorrow' : days > 1 ? 'in ' + days + ' days' : Math.abs(days) + ' days ago';
+  });
+
+  // ---------- To do: show what one person can do ----------
+  var who = document.getElementById('who');
+  if (who) {
+    who.addEventListener('change', function () {
+      var name = who.value, shown = 0;
+      document.querySelectorAll('[data-who]').forEach(function (li) {
+        var ok = !name || (' ' + li.getAttribute('data-who') + ' ').indexOf(' ' + name + ' ') >= 0;
+        li.hidden = !ok; if (ok) { shown++; }
+      });
+      document.getElementById('nomatch').hidden = !name || shown > 0;
+    });
+  }
+
+  // ---------- Print handout: a one-page version of the project ----------
+  var printer = document.querySelector('[data-print]');
+  if (printer && document.querySelector('.handout')) {
+    printer.hidden = false;
+    printer.addEventListener('click', function () {
+      document.body.classList.add('print-handout');
+      window.print();
+    });
+    window.addEventListener('afterprint', function () { document.body.classList.remove('print-handout'); });
+  }
 
   // ---------- Data tables: search, sort, chart ----------
   function num(v) {
@@ -893,6 +1316,10 @@ SCRIPT = r"""(function () {
       chartBtn.textContent = chart.hidden ? 'Chart it' : 'Hide chart'; render();
     });
     xSel.addEventListener('change', render); ySel.addEventListener('change', render);
+    // Year-by-year data (a number in the first column) opens with its chart showing.
+    if (numeric[0] && yDefault.length) {
+      chart.hidden = false; chartBtn.setAttribute('aria-expanded', 'true'); chartBtn.textContent = 'Hide chart';
+    }
     render();
   });
 })();
@@ -1010,6 +1437,46 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .chart text { fill: var(--muted); font-size: 12px; }
 .chart .series { stroke: var(--accent); fill: none; stroke-width: 2; }
 .chart .bar, .chart .dot { fill: var(--accent); }
+.sitenav { display: flex; flex-wrap: wrap; gap: 4px; }
+.sitenav a { padding: 6px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); font-size: .95rem; }
+.sitenav a:hover { background: var(--accent-soft); }
+.sitenav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.agenda { list-style: none; margin: 0 0 8px; padding: 0; }
+.agenda li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 8px; }
+.agenda .day { display: flex; flex-direction: column; min-width: 150px; }
+.agenda .countdown { color: var(--pin); font-weight: 600; font-size: .9rem; }
+.agenda .what { flex: 1; display: flex; flex-direction: column; min-width: 200px; }
+.agenda .what a { font-weight: 600; text-decoration: none; }
+#coming-up { margin-bottom: 30px; }
+.bottomline { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 6px 18px 10px; margin: 14px 0; }
+.bottomline h2 { font-size: 1.15rem; margin: 8px 0 4px; }
+.bottomline ul { margin: 6px 0; padding-left: 18px; }
+.bottomline li { margin: 4px 0; }
+.bottomline .checked { font-size: .92rem; color: var(--muted); margin: 6px 0 2px; }
+.who { display: inline-block; margin: 4px 0 10px; }
+.who select { font: inherit; margin: 0 4px; }
+.todolist { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 18px 12px; }
+.todolist h2 { font-size: 1.15rem; }
+.todolist .row .hint { display: block; flex-basis: 100%; margin: 0; }
+.catalog td, .catalog th { white-space: normal; }
+.search.inline input { width: min(420px, 100%); margin: 4px 0 12px; }
+.changes .row { align-items: baseline; }
+.changes .when { margin-left: 0; min-width: 96px; }
+.changes .what { flex: 1; }
+.changes .what .hint { display: block; margin: 0; }
+abbr.term { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; position: relative; }
+abbr.term:focus::after { content: attr(data-def); position: absolute; left: 0; top: 1.6em; z-index: 6; width: min(320px, 80vw); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: .88rem; line-height: 1.4; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.handout { display: none; }
+@media print {
+  .top, .actions, .takepart, .tablebar, .chartbox, .datatable > .button, .skip, .foot, details.todo { display: none !important; }
+  body, :root { background: #fff; color: #000; }
+  a { color: #000; }
+  .bottomline { background: none; border: 1px solid #999; }
+  body.print-handout main > :not(.handout) { display: none !important; }
+  body.print-handout .handout { display: block; }
+  .handout h1 { font-size: 1.5rem; }
+  .handout table { font-size: .8rem; }
+}
 @media (max-width: 820px) {
   [id] { scroll-margin-top: 112px; }
   .layout { grid-template-columns: 1fr; gap: 8px; }

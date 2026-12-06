@@ -777,6 +777,7 @@ def catalog(root):
                       "topic": topic, "level": level, "pinned": pinned,
                       "next_date": meta.get("next_date") if iso_date(meta.get("next_date")) else "",
                       "gaps": [message.partition(": ")[2] for _, message in gaps],
+                      "gap_tags": [tag for tag, _ in gaps],
                       "reviews": reviews,
                       "review": review_tags(stage, gaps, broken, reviews)})
     return items

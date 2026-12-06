@@ -30,6 +30,9 @@ Step-by-step commands for a first contribution are in `README.md`.
 - Leave `TODO` wherever something is missing. Never fill a gap with a guess.
 - Work with `TODO`s can still merge into `main`: it is tagged as not yet reviewed instead of blocked. A blank field or a stand-in like `tbd` or `?` does block, so write `TODO` for a known gap.
 - After changing a title or adding work, run `python tools/snl.py index`.
+- **Bottom line:** questions and analyses start with an optional `## Bottom line` section: four short lines (question, answer so far, how sure we are, still open). The website shows it first, and cards show the answer. Keep it current, and say plainly when the answer is rough.
+- **Corrections:** when a change fixes an error, start its commit message with `Correct:`, for example `Correct: rent total used the wrong year`. The website's "What's new" page marks it as a correction.
+- **Terms:** if you use a term a non-specialist might not know, add it to `glossary.md`. The website then defines it on every project page that uses it.
 
 ## What counts as a source
 
