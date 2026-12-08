@@ -919,6 +919,115 @@ class Checks(unittest.TestCase):
                 website.build(self.root, Path(tmp))
             self.assertTrue((Path(tmp) / "notes.txt").is_file())
 
+    # Claims ledger: any member checks claims; a claims review passes on key claims plus a sample
+
+    def ledger(self, rows, folder="library/questions/q"):
+        header = ("| ID | Claim | Where | Source | Page, table or field | Must check | Assistant pre-check | "
+                  "Checked by | Result | Note | Date |\n" + "| --- " * 11 + "|\n")
+        lines = "".join("| " + " | ".join(r) + " |\n" for r in rows)
+        self.put(f"{folder}/reviews/claims-ledger.md", "# Claims ledger\n\n## Claims\n\n" + header + lines)
+
+    def row(self, n, must="", who="TODO", result="TODO", day="TODO", pre=""):
+        return [f"C{n}", f"claim {n}", "README.md", "s", "p1", must, pre, who, result, "", day]
+
+    def test_ledger_records_checks_by_registered_members(self):
+        self.put("library/questions/q/README.md", question())
+        self.ledger([self.row(1, "key", "bo", "supported", "2026-12-07"), self.row(2)])
+        self.assertEqual(self.errors(), "")
+        item = next(i for i in snl.catalog(self.root) if i["path"] == "library/questions/q")
+        self.assertEqual(item["claims"], {"claims": 2, "checked": 1, "must": 1, "must_checked": 1,
+                                          "must_supported": 1, "key": 1, "sample": 0})
+        self.assertNotIn("unverified", item["review"])
+
+    def test_ledger_refuses_checks_without_a_person_result_or_date(self):
+        self.put("library/questions/q/README.md", question())
+        self.ledger([self.row(1, who="TODO", result="supported", day="2026-12-07"),
+                     self.row(2, who="stranger", result="supported", day="2026-12-07"),
+                     self.row(3, who="bo", result="maybe", day="2026-12-07"),
+                     self.row(4, who="bo", result="TODO", day="TODO"),
+                     self.row(5, "important")])
+        errors = self.errors()
+        self.assertIn("claim C1: 'Checked by' must be the handle of the registered member", errors)
+        self.assertIn("claim C2: 'Checked by' must be the handle", errors)
+        self.assertIn("claim C3: result must be one of supported, partly, unsupported, unreachable", errors)
+        self.assertIn("claim C4: has 'Checked by' or 'Date' but no result", errors)
+        self.assertIn("claim C5: 'Must check' is key, sample or left empty", errors)
+
+    def test_unchecked_key_claims_and_bad_findings_are_tagged_not_blocked(self):
+        self.put("library/questions/q/README.md", question())
+        self.ledger([self.row(1, "key"), self.row(2, who="ann", result="unsupported", day="2026-12-07")])
+        self.assertEqual(self.errors(), "")
+        item = next(i for i in snl.catalog(self.root) if i["path"] == "library/questions/q")
+        self.assertIn("unverified", item["review"])
+        self.assertTrue(any("1 of 1 must-check claim(s) not checked yet" in g for g in item["gaps"]))
+        self.assertTrue(any("C2 was found unsupported: fix the text or the source" in g for g in item["gaps"]))
+
+    def test_claims_review_passes_only_when_key_and_sampled_claims_are_supported(self):
+        self.reviewers()
+        self.put("library/questions/q/README.md", question())
+        self.put("library/questions/q/reviews/claims.md", self.finished("claims", "cy"))
+        self.assertIn("there is no reviews/claims-ledger.md", self.errors())
+        self.ledger([self.row(1, "key", "bo", "supported", "2026-12-07"), self.row(2)])
+        self.assertIn("the random sample hasn't been drawn", self.errors())
+        self.ledger([self.row(1, "key", "bo", "supported", "2026-12-07"), self.row(2, "sample")])
+        self.assertIn("1 must-check claim(s) are not checked and supported", self.errors())
+        self.ledger([self.row(1, "key", "bo", "supported", "2026-12-07"),
+                     self.row(2, "sample", "ann", "supported", "2026-12-07")])
+        self.assertEqual(self.errors(), "")
+        item = next(i for i in snl.catalog(self.root) if i["path"] == "library/questions/q")
+        self.assertIn("claims-reviewed", item["review"])
+
+    def test_claims_command_builds_the_ledger_and_keeps_checks(self):
+        self.put("templates/claims-ledger.md", snl.read(snl.DEFAULT_ROOT / "templates" / "claims-ledger.md"))
+        sources = ("| A | Paper, https://example.org/a | p. 3 | 2026-12-01 | TODO |\n"
+                   "| B | Same paper | p. 9 | 2026-12-01 | TODO |\n")
+        self.put("library/questions/q/README.md", question() + sources)
+        code, out = self.cli("claims", str(self.root / "library/questions/q"))
+        self.assertIn("added 3 claim(s)", out)
+        path = self.root / "library/questions/q/reviews/claims-ledger.md"
+        _, rows = snl.ledger_table(path)
+        self.assertEqual([r["id"] for r in rows], ["C1", "C2", "C3"])
+        self.assertEqual(rows[2]["source"], "Paper, https://example.org/a")
+        self.assertEqual(rows[2]["where"], "README.md, Sources row 3")
+        text = path.read_text(encoding="utf-8").replace("| C1 | c | README.md, Sources row 1 | s | p1 |  |  | TODO "
+                                                        "| TODO |  | TODO |",
+                                                        "| C1 | c | README.md, Sources row 1 | s | p1 | key |  | bo "
+                                                        "| supported |  | 2026-12-07 |")
+        self.assertIn("| key |  | bo | supported |", text)
+        self.put("library/questions/q/reviews/claims-ledger.md", text)
+        self.put("library/questions/q/README.md", question() + sources + "| D | s | p | 2026-12-01 | TODO |\n")
+        code, out = self.cli("claims", str(self.root / "library/questions/q"), "--sample")
+        self.assertIn("added 1 claim(s)", out)
+        self.assertIn("drew 3 for the sample", out)
+        _, rows = snl.ledger_table(path)
+        self.assertEqual(rows[0]["checked by"], "bo")
+        self.assertEqual([r["must check"] for r in rows], ["key", "sample", "sample", "sample"])
+        self.assertIn("Drawn at random on", path.read_text(encoding="utf-8"))
+        self.assertNotIn("No sample drawn yet", path.read_text(encoding="utf-8"))
+        code, out = self.cli("claims", str(self.root / "library/questions/q"), "--sample")
+        self.assertIn("drew 0 for the sample", out)
+        self.assertEqual(self.errors(), "")
+
+    def test_sample_size_is_a_fifth_and_at_least_five(self):
+        self.assertEqual([snl.sample_size(n) for n in (0, 3, 5, 10, 25, 40)], [0, 3, 5, 5, 5, 8])
+
+    def test_datasets_have_no_claims_ledger(self):
+        self.put_dataset()
+        self.ledger([self.row(1)], folder="library/datasets/d")
+        self.assertIn("a dataset has no claims review, so no claims ledger", self.errors())
+
+    def test_todo_page_lists_claims_any_member_can_check(self):
+        self.put("library/questions/q/README.md", question())
+        self.ledger([self.row(1, "key"), self.row(2)])
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _ = self.build_site(tmp)
+            todo = (out / "todo.html").read_text(encoding="utf-8")
+            page = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
+        self.assertIn("Claims any member can check", todo)
+        self.assertIn("2 claims to check, 1 of them must-check", todo)
+        self.assertIn('data-who="ann bo cy"', todo)
+        self.assertIn("0 of 2 claims checked against their sources (0 of 1 must-check)", page)
+
 
 if __name__ == "__main__":
     unittest.main()

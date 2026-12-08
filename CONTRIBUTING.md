@@ -20,7 +20,8 @@ Step-by-step commands for a first contribution are in `README.md`.
 | pinned | Set by maintainers only: `pinned: yes` keeps work at the top of the website. |
 | data review | A check of the numbers, files and scripts by a data reviewer who did not write the work: values match the source, the script reruns, the dictionary is complete, reuse terms are known. Recorded in `reviews/data.md`. |
 | claims review | A check of what the text says by a claims reviewer who did not write the work: every claim is sourced, each source says what the text says, numbers match, uncertainty and counterevidence are stated. Recorded in `reviews/claims.md`. |
-| review tags | Labels the checker adds from your `TODO`s: "Owner hasn't checked" (`human_cleaned_by` is TODO), "Sources not opened" (an `Opened by` is TODO), "Has TODOs" (anything else) and "Checked by owner" (nothing left). They show in `INDEX.md` and on the website. |
+| review tags | Labels the checker adds from your `TODO`s: "Owner hasn't checked" (`human_cleaned_by` is TODO), "Sources not opened" (an `Opened by` is TODO), "Claims not checked" (must-check claims in the claims ledger still unchecked), "Has TODOs" (anything else) and "Checked by owner" (nothing left). They show in `INDEX.md` and on the website. |
+| claims ledger | `reviews/claims-ledger.md`: one row per factual claim, which any member can check against its source. See "Checking claims". |
 | branch | Your own copy of the work in Git. Every change goes on a branch and reaches `main` through a pull request. |
 
 ## Filling in a contribution
@@ -72,6 +73,22 @@ The repository should stay small, ideally under 1 GB in total, so it is quick to
 3. Run `python tools/snl.py index` and `python tools/snl.py check`, push a branch and open a pull request. It can merge once "Things to fix" is empty; leftover `TODO`s are shown as review tags.
 4. Read and clean it yourself, now or later. Put your handle in `human_cleaned_by`, and in `Opened by` for sources you opened. The tags then change to "Checked by owner".
 
+## Checking claims (any member)
+
+Every question, analysis, visualization and map can have a **claims ledger**: `reviews/claims-ledger.md`, one row per factual claim, with its source and the page, table or field. Checking claims is how most members help: you don't need to be the owner or a reviewer, only to open the source yourself.
+
+1. **Start the ledger:** `python tools/snl.py claims library/<type>/<slug>`. It adds a row for every row in `## Sources`. Add rows by hand for claims in other files, such as notes or an estimate, with "Where" saying which file and section.
+2. **The owner marks key claims:** write `key` in "Must check" for each claim in the bottom line or key numbers.
+3. **Check a claim:** pick an unchecked row, must-check ones first. The website's To do page lists projects with claims to check.
+   - Open the source yourself at the page, table or field given. For numbers, check every digit.
+   - Fill in your handle in "Checked by", the result, a short note on where you found it (quote at most about 40 words), and the date.
+   - Results: `supported`, `partly` (say what doesn't hold), `unsupported` (the source doesn't say it) or `unreachable` (you couldn't open it; say why).
+4. **Anything but `supported`** goes back to the owner, who fixes the text or the source. Then someone checks it again and updates the row. Commit a fix to the text with a message starting `Correct:`.
+
+**The "Assistant pre-check" column** is for an AI assistant's reading: where it thinks the source supports the claim, to help you find the place. It is not a check. An assistant never fills "Checked by", "Result" or "Date": a person does, after opening the source themselves.
+
+`check` makes sure every recorded check has a registered member, a valid result and a date. Until all must-check claims are checked, the work is tagged "Claims not checked".
+
 ## Data and claims reviews
 
 Data and claims are reviewed separately, by different checklists and, ideally, different people. A member's `reviews` entry in `governance/contributors.json` says which they may do: `data`, `claims` or both. Nobody reviews their own work.
@@ -82,10 +99,11 @@ Data and claims are reviewed separately, by different checklists and, ideally, d
 | question | no (its datasets are reviewed instead) | yes |
 | analysis, visualization, map | yes | yes |
 
-1. Start a review with `python tools/snl.py review library/<type>/<slug> data`, or `claims`. It creates `reviews/data.md` or `reviews/claims.md` from the template.
-2. The reviewer fills it in: their handle, each check (`pass`, `fail` or `n/a`), the verdict (`pass` or `return`) and the date. An unfinished review is just a TODO; it doesn't block anything.
-3. On the website and in `INDEX.md`, the work then shows "Data reviewed" or "Claims reviewed", or "asked for changes". Its citation says which halves were reviewed, and by whom.
-4. A review covers the version it was done on. If the work changes a lot afterwards, start a fresh review.
+1. Start a review with `python tools/snl.py review library/<type>/<slug> data`, or `claims`. It creates `reviews/data.md` or `reviews/claims.md` from the template. For a claims review it also starts or extends the claims ledger, and draws a random sample of the claims not marked key: 20% of them, and at least 5 (or all, if fewer). The sample is chosen by the tool, not the reviewer, so nobody picks the easy ones.
+2. **A claims review checks key numbers plus a sample.** It can pass only when every `key` and `sample` claim in the ledger is `supported`; `check` refuses a passing verdict before then. Anyone may check those claims, but the reviewer reads the ledger, re-opens any source that looks doubtful, and judges the other checks (numbers, uncertainty, counterevidence, plain words) across the whole piece.
+3. The reviewer fills it in: their handle, each check (`pass`, `fail` or `n/a`), the verdict (`pass` or `return`) and the date. An unfinished review is just a TODO; it doesn't block anything.
+4. On the website and in `INDEX.md`, the work then shows "Data reviewed" or "Claims reviewed", or "asked for changes". Its citation says which halves were reviewed, and by whom.
+5. A review covers the version it was done on. If the work changes a lot afterwards, start a fresh review.
 
 On GitHub, `.github/CODEOWNERS` follows the same split: data reviewers approve changes to `library/datasets/`, and claims reviewers approve `library/questions/`. The checker makes sure each code owner is a registered reviewer of the right kind.
 

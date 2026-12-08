@@ -13,7 +13,7 @@ A claims review checks what the text says against its sources. The data behind i
 What each check means:
 
 - **sourced:** every factual claim has a row in `## Sources`.
-- **supported:** you opened each source at the cited page, table or timestamp, and it says what the text says.
+- **supported:** every `key` and `sample` claim in `reviews/claims-ledger.md` was checked by a person and is `supported`, and you re-opened any source whose check looks doubtful. `check` won't accept a `pass` verdict until the ledger allows it.
 - **numbers:** every number in the text matches its source or the dataset it comes from.
 - **uncertainty:** ranges, limits and assumptions are stated, and correlation is not sold as cause.
 - **counterevidence:** findings that cut the other way are included, not dropped.

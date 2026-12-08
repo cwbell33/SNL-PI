@@ -12,13 +12,16 @@
   python tools/snl.py review PATH data|claims   start a data or claims review of a contribution
   python tools/snl.py promote PATH       move internal work into promotion review
   python tools/snl.py publish SLUG --editor HANDLE
+  python tools/snl.py claims PATH        start or extend a claims ledger (--sample: draw the review sample)
   python tools/snl.py sync-skills        copy .claude/skills to .agents/skills
 
 This tool never runs contributors' scripts. A person reviews and reruns them.
 """
 import argparse
 import json
+import math
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -76,7 +79,7 @@ PLACEHOLDER_ONLY = {"tbd", "tbc", "tba", "xxx", "?", "??", "???", "...", "\u2026
 # Approved work and publications allow no gaps.
 TODO_MARK = re.compile(r"TODO")
 REVIEW_TAGS = {"unchecked": "Owner hasn't checked", "unopened": "Sources not opened",
-               "todo": "Has TODOs", "checked": "Checked by owner",
+               "unverified": "Claims not checked", "todo": "Has TODOs", "checked": "Checked by owner",
                "data-reviewed": "Data reviewed", "claims-reviewed": "Claims reviewed",
                "data-returned": "Data review asked for changes",
                "claims-returned": "Claims review asked for changes"}
@@ -89,6 +92,15 @@ REVIEWS_FOR = {"data": {"dataset", "analysis", "visualization", "map"},
                "claims": {"question", "analysis", "visualization", "map"}}
 REVIEW_CHECKS = {"data": ("matches-source", "reruns", "dictionary", "terms", "no-personal-data", "size"),
                  "claims": ("sourced", "supported", "numbers", "uncertainty", "counterevidence", "plain")}
+# Claims ledger (reviews/claims-ledger.md): one row per factual claim, which any member may check
+# against its source. "Must check" rows (key claims, and a random sample drawn when the claims review
+# starts) must all be supported before a claims review can pass. An AI assistant may fill the
+# "Assistant pre-check" column, never "Checked by", "Result" or "Date".
+LEDGER_FILE = "claims-ledger.md"
+LEDGER_COLUMNS = ("id", "claim", "where", "source", "page, table or field", "must check",
+                  "assistant pre-check", "checked by", "result", "note", "date")
+LEDGER_RESULTS = ("supported", "partly", "unsupported", "unreachable")
+LEDGER_MUST = ("key", "sample")
 STRICT_KEYS = ("title", "owner", "priority", "status")
 SOURCE_COLUMNS = ("claim", "source", "page/table/field", "retrieved", "opened by")
 
@@ -565,15 +577,121 @@ def check_entry(root, folder, stage, people, errors, items=None):
                               "(the name must match exactly, including capitals)")
     need_sections(body, required, where, errors, gaps)
     need_sources(body, where, errors, people, gaps)
-    reviews = check_reviews(root, folder, meta, people, errors, gaps)
+    ledger = check_ledger(root, folder, meta, people, errors, gaps)
+    reviews = check_reviews(root, folder, meta, people, errors, gaps, ledger)
     if stage == "approved":
         check_promotion(root, folder, meta, people, errors, reviews)
     return reviews
 
 
-def check_reviews(root, folder, meta, people, errors, gaps):
+def sample_size(count):
+    """How many non-key claims a claims review samples: 20%, and at least 5 (or all, if fewer)."""
+    return max(min(5, count), math.ceil(0.2 * count)) if count else 0
+
+
+def ledger_table(path):
+    """(header, rows) of the '## Claims' table in a claims ledger; rows are dicts by column name."""
+    lines = [line for line in sections(parse(path)[1]).get("Claims", "").split("\n")
+             if line.strip().startswith("|")]
+    if not lines:
+        return [], []
+    split = lambda line: [c.strip() for c in line.strip().strip("|").split("|")]
+    header = [c.lower() for c in split(lines[0])]
+    rows = [split(line) for line in lines[2:] if any(split(line))]
+    return header, [{**dict(zip(LEDGER_COLUMNS, r)), "_cells": len(r)} for r in rows]
+
+
+def ledger_stats(rows):
+    """Counts for the website and INDEX: all claims, those checked, and the must-check ones."""
+    checked = [r for r in rows if r.get("result", "").lower() in LEDGER_RESULTS]
+    must = [r for r in rows if r.get("must check", "").lower() in LEDGER_MUST]
+    return {"claims": len(rows), "checked": len(checked), "must": len(must),
+            "must_checked": sum(r.get("result", "").lower() in LEDGER_RESULTS for r in must),
+            "must_supported": sum(r.get("result", "").lower() == "supported" for r in must),
+            "key": sum(r.get("must check", "").lower() == "key" for r in rows),
+            "sample": sum(r.get("must check", "").lower() == "sample" for r in rows)}
+
+
+def check_ledger(root, folder, meta, people, errors, gaps):
+    """reviews/claims-ledger.md, if there is one. Returns its stats, or None."""
+    path = folder / "reviews" / LEDGER_FILE
+    if not path.is_file():
+        return None
+    name = path.relative_to(root).as_posix()
+    if meta.get("type") not in REVIEWS_FOR["claims"]:
+        errors.append(f"{name}: a {meta.get('type')} has no claims review, so no claims ledger")
+        return None
+    header, rows = ledger_table(path)
+    if tuple(header) != LEDGER_COLUMNS:
+        errors.append(f"{name}: the '## Claims' table needs these columns: "
+                      + ", ".join(c.capitalize() for c in LEDGER_COLUMNS))
+        return None
+    seen = set()
+    for row in rows:
+        rid = row.get("id", "")
+        label = f"{name}: claim {rid or '(no ID)'}"
+        if row["_cells"] != len(LEDGER_COLUMNS):
+            errors.append(f"{label}: needs {len(LEDGER_COLUMNS)} cells, has {row['_cells']}")
+            continue
+        if not re.fullmatch(r"C\d+", rid) or rid in seen:
+            errors.append(f"{label}: IDs are C1, C2 and so on, each used once")
+        seen.add(rid)
+        for column in ("claim", "where", "source"):
+            if not filled(row[column]):
+                if marked_todo(row[column]):
+                    gaps.add("todo", f"{label}: '{column}' is TODO")
+                else:
+                    errors.append(f"{label}: '{column}' is missing")
+        must = row["must check"].lower()
+        if must and must not in LEDGER_MUST:
+            errors.append(f"{label}: 'Must check' is key, sample or left empty")
+        result, who, when = row["result"].lower(), row["checked by"], row["date"]
+        if not filled(result):
+            if filled(who) or filled(when):
+                errors.append(f"{label}: has 'Checked by' or 'Date' but no result")
+            continue
+        if result not in LEDGER_RESULTS:
+            errors.append(f"{label}: result must be one of {', '.join(LEDGER_RESULTS)}")
+            continue
+        strangers = [h for h in handles(who) if people is not None and h not in people]
+        if not filled(who) or strangers:
+            errors.append(f"{label}: 'Checked by' must be the handle of the registered member who opened "
+                          "the source and checked it")
+        problem = past_date_problem(when)
+        if problem:
+            errors.append(f"{label}: date '{when}' {problem}")
+        if result != "supported":
+            gaps.add("todo", f"{label} was found {result}: fix the text or the source, then check it again")
+    stats = ledger_stats(rows)
+    left = stats["must"] - stats["must_checked"]
+    if left:
+        gaps.add("unverified", f"{name}: {left} of {stats['must']} must-check claim(s) not checked yet "
+                               "(any member can check one)")
+    elif not stats["key"]:
+        gaps.add("todo", f"{name}: no claim is marked key yet (mark the claims in the bottom line or key "
+                         "numbers)")
+    return stats
+
+
+def ledger_problems(stats):
+    """Why a claims review can't pass yet, or [] when the ledger allows it."""
+    if stats is None:
+        return [f"there is no reviews/{LEDGER_FILE} (start it with 'python tools/snl.py claims <folder>')"]
+    found = []
+    if not stats["key"]:
+        found.append("no claim is marked key")
+    if stats["sample"] < sample_size(stats["claims"] - stats["key"]):
+        found.append("the random sample hasn't been drawn (python tools/snl.py claims <folder> --sample)")
+    if stats["must_supported"] < stats["must"]:
+        found.append(f"{stats['must'] - stats['must_supported']} must-check claim(s) are not checked and "
+                     "supported")
+    return found
+
+
+def check_reviews(root, folder, meta, people, errors, gaps, ledger=None):
     """Data and claims reviews (reviews/data.md, reviews/claims.md). Returns {kind: (reviewer, verdict,
-    date)} for finished ones. An unfinished review is a known gap, like any TODO."""
+    date)} for finished ones. An unfinished review is a known gap, like any TODO. A claims review can
+    pass only when the claims ledger's must-check claims are all supported."""
     found, kind = {}, meta.get("type")
     authors = {meta.get("owner")} | set(as_list(meta.get("contributors")))
     for role in REVIEW_KINDS:
@@ -611,6 +729,9 @@ def check_reviews(root, folder, meta, people, errors, gaps):
             errors.append(f"{name}: date '{review['date']}' {problem}")
         elif verdict == "pass" and failed:
             errors.append(f"{name}: verdict is pass, but these checks did not pass: {', '.join(failed)}")
+        elif verdict == "pass" and role == "claims" and ledger_problems(ledger):
+            errors.append(f"{name}: verdict is pass, but the claims ledger isn't finished: "
+                          + "; ".join(ledger_problems(ledger)))
         else:
             found[role] = (reviewer, verdict, review["date"])
     return found
@@ -781,8 +902,18 @@ def catalog(root):
                       "gaps": [message.partition(": ")[2] for _, message in gaps],
                       "gap_tags": [tag for tag, _ in gaps],
                       "reviews": reviews,
+                      "claims": ledger_summary(root / where),
                       "review": review_tags(stage, gaps, broken, reviews)})
     return items
+
+
+def ledger_summary(folder):
+    """Claims ledger counts for a contribution folder, or None when it has no ledger."""
+    path = folder / "reviews" / LEDGER_FILE
+    if not path.is_file():
+        return None
+    header, rows = ledger_table(path)
+    return ledger_stats(rows) if tuple(header) == LEDGER_COLUMNS else None
 
 
 def review_items(root, stage, where):
@@ -1040,6 +1171,83 @@ def cmd_review(args):
     print(f"Created {target.relative_to(DEFAULT_ROOT).as_posix()}. The reviewer fills it in: their handle, "
           "each check, the verdict and the date. The reviewer must be a registered "
           f"{args.kind} reviewer who did not write the work.")
+    if args.kind == "claims":
+        added, drawn = build_ledger(folder, sample=True)
+        print(f"Claims ledger: added {added} claim(s) from '## Sources' and drew {drawn} at random to check. "
+              f"The review can pass when every 'key' and 'sample' claim in reviews/{LEDGER_FILE} is supported.")
+
+
+def ledger_cell(text):
+    return re.sub(r"\s+", " ", str(text)).replace("|", "/").strip()
+
+
+def build_ledger(folder, sample=False, rng=None):
+    """Create or extend reviews/claims-ledger.md from the folder's '## Sources' rows, keeping every
+    existing row as it is. With sample=True, draw the random sample of non-key claims the claims review
+    needs, if it hasn't been drawn. Returns (rows added, rows sampled)."""
+    path = folder / "reviews" / LEDGER_FILE
+    text = read(path) if path.is_file() else template("claims-ledger", {})
+    _, rows = ledger_table(path) if path.is_file() else ([], [])
+    known = {ledger_cell(r.get("claim", "")).lower() for r in rows}
+    number = max([int(r["id"][1:]) for r in rows if re.fullmatch(r"C\d+", r.get("id", ""))] or [0])
+    added, previous = 0, ""
+    body = parse(folder / "README.md")[1]
+    for index, source in enumerate(table_rows(sections(body).get("Sources", "")), 1):
+        if len(source) != 5:
+            continue
+        # "Same paper" or "Same table" refers to the row above; spell it out, since ledger rows stand alone.
+        if re.match(r"(?i)same\b", source[1].strip()) and previous:
+            source = [source[0], previous, *source[2:]]
+        previous = source[1]
+        if ledger_cell(source[0]).lower() in known or not filled(source[0]):
+            continue
+        number += 1
+        added += 1
+        rows.append({"id": f"C{number}", "claim": ledger_cell(source[0]), "where": f"README.md, Sources row {index}",
+                     "source": ledger_cell(source[1]), "page, table or field": ledger_cell(source[2]),
+                     "must check": "", "assistant pre-check": "", "checked by": "TODO", "result": "TODO",
+                     "note": "", "date": "TODO"})
+    drawn = []
+    if sample:
+        others = [r for r in rows if r.get("must check", "").lower() != "key"]
+        need = sample_size(len(others)) - sum(r.get("must check", "").lower() == "sample" for r in others)
+        pool = [r for r in others if not r.get("must check", "").strip()]
+        drawn = (rng or random.SystemRandom()).sample(pool, min(max(need, 0), len(pool)))
+        for r in drawn:
+            r["must check"] = "sample"
+    header = "| " + " | ".join(c[0].upper() + c[1:] if c != "id" else "ID" for c in LEDGER_COLUMNS) + " |"
+    table = [header, "| " + " | ".join("---" for _ in LEDGER_COLUMNS) + " |"]
+    table += ["| " + " | ".join(r.get(c, "") for c in LEDGER_COLUMNS) + " |" for r in rows]
+    before, _, rest = text.partition("## Claims")
+    nl = "\n"
+    after = rest[rest.index(nl + "## ", 1):] if (nl + "## ") in rest[1:] else nl
+    if drawn:
+        ids = ", ".join(r["id"] for r in sorted(drawn, key=lambda r: int(r["id"][1:])))
+        line = f"Drawn at random on {date.today().isoformat()} by snl.py: {ids}."
+        after = after.replace("No sample drawn yet.", "").rstrip(nl)
+        if "## Sample" not in after:
+            after += nl + nl + "## Sample"
+        after += nl + nl + line + nl
+    write(path, before + "## Claims" + nl + nl + nl.join(table) + nl + after)
+    return added, len(drawn)
+
+
+def cmd_claims(args):
+    """Start or extend a claims ledger, and draw the claims review's random sample."""
+    folder = Path(args.path).resolve()
+    places = [DEFAULT_ROOT / "library", DEFAULT_ROOT / "approved"]
+    if not any(p in folder.parents for p in places) or not (folder / "README.md").is_file():
+        sys.exit("give a contribution folder under library/ or approved/")
+    kind = parse(folder / "README.md")[0].get("type")
+    if kind not in REVIEWS_FOR["claims"]:
+        sys.exit(f"a {kind} has no claims review, so no claims ledger")
+    added, drawn = build_ledger(folder, sample=args.sample)
+    name = (folder / "reviews" / LEDGER_FILE).relative_to(DEFAULT_ROOT).as_posix()
+    print(f"{name}: added {added} claim(s) from '## Sources'" + (f"; drew {drawn} for the sample" if args.sample
+                                                                   else "") + ".")
+    print("Mark the claims in the bottom line or key numbers as 'key', and add rows for claims in other "
+          "files. Any member can then check a claim: open the source, and fill in 'Checked by', 'Result' "
+          "and 'Date'.")
 
 
 def cmd_publish(args):
@@ -1241,6 +1449,9 @@ def main(argv=None):
     p = sub.add_parser("promote"); p.add_argument("path"); p.set_defaults(func=cmd_promote)
     p = sub.add_parser("review"); p.add_argument("path"); p.add_argument("kind", choices=REVIEW_KINDS)
     p.set_defaults(func=cmd_review)
+    p = sub.add_parser("claims"); p.add_argument("path")
+    p.add_argument("--sample", action="store_true", help="draw the claims review's random sample of claims")
+    p.set_defaults(func=cmd_claims)
     p = sub.add_parser("publish"); p.add_argument("slug"); p.add_argument("--editor", required=True)
     p.set_defaults(func=cmd_publish)
     sub.add_parser("sync-skills").set_defaults(func=cmd_sync)

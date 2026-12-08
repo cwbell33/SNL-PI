@@ -38,6 +38,7 @@ It asks before installing anything, and has you approve the sign-in on GitHub's 
 | "Add the dataset at this link: …" | Downloads it, catalogs it with a data dictionary and a script that downloads it again. |
 | "Save my work." | Saves your draft and uploads it to GitHub. |
 | "Send it for review." | Runs the checks and opens a pull request. Post the link it gives you on Discord. |
+| "Find me a claim to check." | Picks an unchecked claim from a claims ledger and shows you the source to open. You record what you found. |
 | "Get the latest version." | Brings your copy up to date. |
 | "Something's wrong." | Runs the setup check and explains the fix. |
 
@@ -46,6 +47,7 @@ It asks before installing anything, and has you approve the sign-in on GitHub's 
 - **Everything you save is public,** and stays in the history even if deleted later. No emails, phone numbers, Discord usernames, personal data, voter files or paywalled PDFs.
 - **Every factual claim needs a source a person opened.** The assistant must never invent one: it leaves `TODO` instead.
 - **You answer for the work, not the assistant.** `human_cleaned_by` and `Opened by` are yours to fill, after you've read every sentence and opened every source yourself.
+- **Checking claims is open to every member.** Each project's claims ledger lists its claims and sources. Open a source yourself, then record what you found; the assistant can point you to the page but never records a check for you.
 - **Leftover `TODO`s don't block.** Work can merge with gaps; it is tagged "not yet reviewed" on the website until they're filled.
 - **Discord, email and private chats are leads, never sources.** Find and cite the public record.
 - **Evidence decides.** Inconvenient findings stay in.
@@ -70,7 +72,8 @@ Do steps 1 to 3 first. Then the owner (cwbell33) opens a pull request that makes
   - "Show me the pull requests waiting for my review."
   - "Walk me through pull request 12."
   - "Start a data review of the permits dataset." It prepares the checklist; you fill in each check and the verdict yourself.
-- **Before you approve:** open every source and check it says what the text says. Data and claims reviews are separate. The checklists are in `templates/data-review.md` and `templates/claims-review.md`; the process is under "Data and claims reviews" in `CONTRIBUTING.md`.
+- **Claims reviews check key numbers plus a sample.** `python tools/snl.py review <folder> claims` draws the sample at random. The review can pass only when every key and sampled claim in the claims ledger is supported.
+- **Before you approve:** re-open any source whose check looks doubtful. Data and claims reviews are separate. The checklists are in `templates/data-review.md` and `templates/claims-review.md`; the process is under "Data and claims reviews" in `CONTRIBUTING.md`.
 
 ## Stuck?
 
