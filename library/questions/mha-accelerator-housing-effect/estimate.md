@@ -1,12 +1,12 @@
 # First rough estimate (draft)
 
-**Status:** drafted by an AI agent (Claude Code) for cwbell33 to review; last updated 2026-12-07 (see "Changes" at the end). **This is not a finding.** Every input comes from a source in [literature.md](literature.md) or a cataloged dataset, with page numbers. Missing inputs are left as gaps, not guessed. It uses simple partial-equilibrium arithmetic, so read the caveats before quoting any number.
+**Status:** drafted by an AI agent (Claude Code) for cwbell33 to review; last updated 2026-12-07 (see "Changes" at the end). **This is not a finding.** Every input comes from a source in [literature.md](literature.md) or a cataloged dataset, with page numbers. Missing inputs are left as gaps, not guessed. It uses simple arithmetic that looks at housing alone and holds everything else fixed (a partial-equilibrium estimate), so read the caveats before quoting any number.
 
 ## Summary
 
 - **If the cut were permanent,** a typical project's numbers point to about **0.6% to 2.3% more housing** over a decade, and average rents about **0.5% to 3.6% lower**, worth about **$33 million to $215 million a year** to Seattle renters (Steps 1-4). Treat this as a ceiling.
 - **But the cut is temporary.** Research on temporary incentives says it would mostly bring projects forward rather than add them, followed by a lull (Step 6). The City's 2024 model also shows most projects falling short of the returns investors need even without the fee (caveat 2). So the lasting effect may be close to zero, though homes could arrive sooner.
-- **On revenue,** already-vested projects owe about $173 million in MHA payments. Depending on how many would have been built anyway, the 80% cut means anything from **losing about $138 million to gaining about $35 million** (Step 5). New projects that move their applications into the window cost roughly **$9 to $10 million per 1,000 homes** on top (Step 6).
+- **On revenue,** projects already in the permit pipeline ("vested") owe about $173 million in MHA payments. Depending on how many would have been built anyway, the 80% cut means anything from **losing about $138 million to gaining about $35 million** (Step 5). New projects that move their applications into the window cost roughly **$9 to $10 million per 1,000 homes** on top (Step 6).
 - **Different people benefit.** Lower rents reach all renters; MHA money funds income-restricted homes for lower-income households (Step 7).
 - **The biggest unknowns:** how many vested projects would proceed anyway, how many homes the cut adds rather than moves earlier, and whether the market recovers during the window.
 
@@ -38,6 +38,10 @@ Every dataset here is cataloged in `library/datasets/`, with a script to refresh
 
 ## Step 1. How big is the MHA fee compared with the price of a home?
 
+**How the fee is set.** A project pays a fee for each square foot it builds. The rate depends on two things:
+- **Its fee area.** Map A in the code divides the city into Low, Medium and High fee areas.
+- **Its MHA tier,** shown by a suffix on the zone's name. When MHA began, the City allowed more building in many zones and labeled each by how big the change was. **(M)** is the mildest, roughly one more story, and covers 78% of the rezoned land. **(M1)** moved land up one zoning category (20%), and **(M2)** two or more (2%) (Krimmel and Wang, 2023, Furman Center copy pp. 7-8). Bigger changes pay higher rates.
+
 The City's 2025 evaluation (BERK and Heartland) lists 2024 MHA fees per square foot of building, and their share of total development cost. Pages: low-rise p. 34, mid-rise p. 35, high-rise p. 36. These pages are inferred from the order of the file's contents; confirm against the PDF.
 
 | Fee area | M tier | M1 tier | M2 tier |
@@ -46,9 +50,9 @@ The City's 2025 evaluation (BERK and Heartland) lists 2024 MHA fees per square f
 | Medium | $18.55 (3.2%) | $28.01 (4.9%) | $31.16 (5.4%) |
 | High | $29.06 (4.8%) | $41.66 (6.9%) | $45.66 (7.6%) |
 
-Percentages are the fee's share of total development cost for the City's example low-rise project. Mid-rise shares are similar, and the downtown high-rise example is 4%.
+Each cell is the 2024 fee per square foot, with its share of the total cost of building the City's example low-rise project in brackets. Mid-rise shares are similar, and the downtown high-rise example is 4%.
 
-**Checked against the code.** The code sets each fee in SMC 23.58C.040, Table B, and raises it every March 1 from 2024 by the change in Seattle's shelter price index. Eight of these nine 2024 fees equal the code's amount times about 1.06, the March 2024 adjustment. Two small exceptions, neither of which changes the shares above (details and a re-check script in the [fee-rates dataset](../../datasets/seattle-mha-residential-fee-rates/README.md)):
+**Checked against the code.** The code sets each fee in SMC 23.58C.040, Table B, and raises it every March 1 from 2024 by the rise in Seattle housing costs (the Consumer Price Index for shelter). Eight of these nine 2024 fees equal the code's amount times about 1.06, the March 2024 adjustment. Two small exceptions, neither of which changes the shares above (details and a re-check script in the [fee-rates dataset](../../datasets/seattle-mha-residential-fee-rates/README.md)):
 - **Medium area, M tier:** the code as published says $17.25, which would give about $18.28 in 2024, not $18.55. The City's construction department and this evaluation both use $17.51. The share of cost would be 3.2% either way. TODO: ask SDCI which amount governs.
 - **High area, M2 tier:** $45.66 is about $0.20 below the $45.86 the adjustment implies, probably rounding or a typo in the report. The share stays 7.6%.
 
@@ -66,20 +70,20 @@ That's about 10% above the 2024 figures; for example, Medium M is $20.41 against
 
 ## Step 2. How much does construction respond to the fee?
 
-Treat the fee as a cut in the price the builder receives. Then:
+Think of the fee as money taken off the price a builder gets for each home. Then:
 
 > % change in housing built ≈ supply elasticity × (fee's share of price) × (% change in fee)
 
-Two supply elasticities from the bibliography bracket the answer:
+A *supply elasticity* says how strongly building responds to price: at 0.3, a 1% higher price for builders brings about 0.3% more homes over time. Two estimates from the bibliography bracket the answer:
 
-- **0.3:** Baum-Snow and Han (2024), the U.S. neighborhood average for housing units.
+- **0.3:** Baum-Snow and Han (2024), the U.S. neighborhood average for homes.
 - **0.88:** Saiz (2010), the Seattle-Bellevue-Everett metro figure (Table VI).
 
-**The question's first answer: a 1% increase in MHA fees reduces housing built by roughly 0.01% to 0.03% for a typical Medium-area project.** Across all fee areas and tiers the range is 0.006% to 0.07%.
+**The question's first answer: a 1% increase in MHA fees reduces housing built by roughly 0.01% to 0.03% for a typical Medium-area project.** Across all fee areas and tiers the range is 0.006% to 0.07%. In plain terms: the fee is only about 3% of a home's price, so even a big change in the fee moves the price builders get, and so building, only a little.
 
-**For the Accelerator's cuts**, confirmed in CB 121334, new SMC 23.58C.060: 80% for already-vested projects and 60% for new projects filed before January 1, 2028.
+**For the Accelerator's cuts**, confirmed in CB 121334, new SMC 23.58C.060: 80% for already-vested projects and 60% for new projects filed before January 1, 2028. Each row below turns the cut into the same thing as a higher price for the builder: cutting a fee worth 3.2% of the price by 60% is like raising that price by about 1.9%.
 
-| Case | Price-equivalent change | More housing at 0.3 | More housing at 0.88 |
+| Case | Like raising the builder's price by | More homes at 0.3 | More homes at 0.88 |
 | --- | --- | --- | --- |
 | 60% cut, Low area, M | 1.2% | +0.4% | +1.1% |
 | 60% cut, Medium area, M | 1.9% | +0.6% | +1.7% |
@@ -94,10 +98,10 @@ These are long-run responses, over roughly a decade, **if the cut were permanent
 
 Mense (2025): a 1% increase in a year's new supply lowers average rents by about 0.19% in the short run.
 
-**Converting units.** Step 2 gives a change in the housing *stock* over about a decade. Mense measures the yearly *flow* of new homes, so the stock change must be turned into a flow change first.
+**Converting between the two.** Step 2 gives a change in the housing *stock*, all the homes in the city, over about a decade. Mense measures the *flow*, the new homes finished each year, so the stock change must be turned into a flow change first.
 
 - **How fast Seattle builds** (two independent Census sources agree):
-  - *Building permits* (Census Building Permits Survey, annual place file for Seattle; see Sources; yearly counts in the [Seattle permits dataset](../../datasets/seattle-housing-permits-bps/README.md)): Seattle permitted about **8,100 units a year from 2012 to 2025**, or 2.0% of its 408,579 homes. From 2023 to 2025 it averaged **5,200**, or 1.3%.
+  - *Building permits* (Census Building Permits Survey, annual place file for Seattle; see Sources; yearly counts in the [Seattle permits dataset](../../datasets/seattle-housing-permits-bps/README.md)): Seattle permitted about **8,100 homes a year from 2012 to 2025**, or 2.0% of its 408,579 homes. From 2023 to 2025 it averaged **5,200**, or 1.3%.
   - *Year built* (ACS 2025 1-year, DP04): 80,332 homes were built 2010-2019, about 8,000 a year. Another 28,988 were built 2020 or later, about 4,800 to 5,300 a year. This is self-reported and counts only buildings still standing.
   - So **1.2% to 2.0% of the stock a year.** Permits count homes authorized, not completed, so some may never be built.
 - **The conversion:** over a decade Seattle adds about 12% to 20% of its stock, so a change in the stock is 5 to 8 times larger as a share of new construction.
@@ -117,10 +121,10 @@ Mense (2025): a 1% increase in a year's new supply lowers average rents by about
 
 ## Step 4. Total rent paid
 
-**Total rent paid in Seattle** = aggregate gross rent × 12 = $501,951,500 × 12 ≈ **$6.0 billion a year** (Census ACS 2025 1-year, table B25065; ±$21.3 million a month, so about $5.8 to $6.3 billion a year at 90% confidence).
+**Total rent paid in Seattle** = aggregate gross rent × 12 = $501,951,500 × 12 ≈ **$6.0 billion a year** (Census ACS 2025 1-year, table B25065). The Census margin of error is ±$21.3 million a month, so the true total is very likely (90% confidence) between $5.8 and $6.3 billion a year.
 
-- **What it counts:** the monthly gross rent (rent plus utilities the renter pays) of all 220,273 ± 7,744 units paying cash rent, added up.
-- **Check:** divided by those units, it gives an average of about $2,279 a month, above the $2,120 median, as expected when some rents are much higher than the rest.
+- **What it counts:** the monthly gross rent (rent plus utilities the renter pays) of all 220,273 ± 7,744 rented homes paying cash rent, added up.
+- **Check:** divided by those homes, it gives an average of about $2,279 a month, above the $2,120 median, as expected when some rents are much higher than the rest.
 
 **Rent savings, if the Step 3 range holds:** 0.5% to 3.6% of $6.0 billion is about **$33 million to $215 million a year** for Seattle renters as a whole.
 
@@ -129,8 +133,8 @@ Mense (2025): a 1% increase in a year's new supply lowers average rents by about
 From the bill's fiscal note (Legistar attachment, Section 3d):
 
 - **The vested cohort the 80% cut applies to:**
-  - 144 applications (3,117 units) were ready to issue, with about $49 million in potential MHA payments. After the cut, they would pay about $9.8 million.
-  - 205 vested applications (7,357 units) are in earlier review, with about $124 million in potential payments.
+  - 144 applications (3,117 homes) were ready to issue (in SDCI's terms, ready except for payment of final permit fees), with about $49 million in potential MHA payments. After the cut, they would pay about $9.8 million.
+  - 205 vested applications (7,357 homes) are in earlier review, with about $124 million in potential payments.
   - Together that's about **$173 million** in potential payments. At 20%, the City would collect about $35 million.
 - **The revenue the City actually gives up depends on which projects would have been built anyway.**
   - For each project that would have gone ahead without the cut, the City loses 80% of its fee.
@@ -150,11 +154,11 @@ From the bill's fiscal note (Legistar attachment, Section 3d):
   - The $138 million loss in the "all would have been built anyway" bound equals roughly **440 to 1,700** affordable homes not funded. The low end uses the evaluation's $313,000; the high end uses the $80,000 design assumption.
   - The $35 million gain in the opposite bound equals roughly **110 to 440** extra affordable homes funded.
   - These are proportional equivalents, not a count of buildings.
-- **Cross-check on Step 2:** the 10,474 vested units equal about 2.6% of Seattle's 408,579 homes. If every one were built because of the cut, that would be the most the vested category could add. It's the same order as Step 2's long-run range of 0.6% to 2.3% for a typical project.
+- **Cross-check on Step 2:** the 10,474 vested homes equal about 2.6% of Seattle's 408,579 homes. If every one were built because of the cut, that would be the most the vested category could add. It's the same order as Step 2's long-run range of 0.6% to 2.3% for a typical project.
 
 ## Step 6. A temporary cut: more homes, or earlier homes?
 
-Steps 2-4 treat the cut as permanent, but the Accelerator ends: new projects must apply before January 1, 2028, and every project must reach its foundation inspection by a deadline (within two years for vested projects, three years from application for new ones). This step asks what research on *temporary* incentives says about that. The studies are in [literature.md](literature.md), section F2. None measures a housing fee cut, so they show the direction, not the size.
+Steps 2-4 treat the cut as permanent, but the Accelerator ends: new projects must apply before January 1, 2028, and every project must pass its first foundation inspection, which shows construction has really started, by a deadline (within two years for vested projects, three years from application for new ones). This step asks what research on *temporary* incentives says about that. The studies are in [literature.md](literature.md), section F2. None measures a housing fee cut, so they show the direction, not the size.
 
 **What the research says**
 
@@ -194,9 +198,9 @@ These figures do not settle the question:
    - Mid-rise, Medium area: 4% versus 3% (Exhibit 52, p. 63).
    - Developers typically need 15% or more (p. 38).
 
-   Even an 80% cut doesn't reach that in the 2024 model. The City says MHA fees caused only about −1 point of a −22 point fall in a townhome project's return from 2019 to 2024, while hard costs caused −28 (pp. 40-41). So **the near-term effect may be close to zero unless the market recovers during the window.** That's the City's "fees matter at the margins" point.
+   Even an 80% cut doesn't reach that in the 2024 model. The City says MHA fees caused only about −1 point of a −22 point fall in a townhome project's return from 2019 to 2024, while construction costs ("hard costs") caused −28 (pp. 40-41). So **the near-term effect may be close to zero unless the market recovers during the window.** That's the City's "fees matter at the margins" point.
 3. **Location versus total.** Krimmel and Wang found MHA mostly moved building to nearby non-MHA blocks rather than reducing it. A cut may partly move building back into MHA zones rather than add homes.
-4. **The elasticities are not Seattle-in-2026 estimates.** Saiz is a long-run metro figure; Baum-Snow and Han is a national neighborhood average. Using the fee's share of cost as its share of price is an approximation.
+4. **The elasticities are not Seattle-in-2026 estimates.** Saiz is a long-run figure for the whole metro area; Baum-Snow and Han is an average across U.S. neighborhoods. Using the fee's share of cost as its share of price is an approximation.
 5. **Government and consultant reports are context, not a model** (AGENTS.md). The City report supplies fee levels and prices (facts), not the elasticities.
 
 ## What would make this a finding
@@ -214,7 +218,7 @@ Dated record of what changed and why, newest first.
 - **2026-12-07, restructure:** added the Summary and Key numbers sections, and moved the comparison to the end as Step 7 (it was Step 4b, before the steps it compares). No figures changed.
 - **2026-12-07, temporary cut:** added Step 6, with research on temporary incentives and deadlines (literature.md, section F2), and the Seattle permit baseline dataset. Steps 2-4 are now labeled a ceiling for a temporary cut.
 - **2026-12-07, fees checked against the code:** compared the City evaluation's 2024 fees with SMC 23.58C.040, Table B (Step 1). One open discrepancy (Medium area, M tier: $17.25 in the code, $17.51 at SDCI) doesn't change the estimate.
-- **2026-12-07, total rent:** Step 4 now uses Census table B25065 (aggregate gross rent), $6.0 billion a year. The earlier draft multiplied units paying rent by the *median* rent ($5.6 billion), because the table couldn't be retrieved on 2026-12-05; the actual total is about 7.5% higher. The rent savings range moved from $31-200 million to $33-215 million a year.
+- **2026-12-07, total rent:** Step 4 now uses Census table B25065 (aggregate gross rent), $6.0 billion a year. The earlier draft multiplied rented homes by the *median* rent ($5.6 billion), because the table couldn't be retrieved on 2026-12-05; the actual total is about 7.5% higher. The rent savings range moved from $31-200 million to $33-215 million a year.
 - **2026-12-04 to 2026-12-05, first drafts:**
   - Step 5 switched to the bill's fiscal note, replacing a rough first ceiling of $13-18 million a year in lost revenue.
   - The build rate in Step 3 was confirmed with Census permit data.
