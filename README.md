@@ -4,7 +4,8 @@ Open research on housing, transportation and public institutions in the Puget So
 
 ## Reading this repository
 
-- **Start with `INDEX.md`.** It lists every project by topic. Each title opens its folder, and GitHub shows the files as readable pages.
+- **The easiest way in is the website:** https://cwbell33.github.io/SNL-PI/
+- **On GitHub, start with `INDEX.md`.** It lists every project by topic. Each title opens its folder, and GitHub shows the files as readable pages.
 - **Most of `library/` is research in progress.** Tags show how far each piece has been checked: "Owner hasn't checked", "Sources not opened" and "Has TODOs" mean no person has verified it yet. Work in `approved/` passed two reviews; `publications/` holds released briefs. Nothing here is a position of the institute unless it is in `publications/`.
 - **Reuse:** the research is CC BY 4.0 and the code is MIT. Data and quotations from others keep their own terms. See `LICENSE.md`.
 
@@ -97,7 +98,8 @@ Or ask your agent: "help me add a new contribution". See `CONTRIBUTING.md`.
 ## Browse the library
 
 - **On GitHub, nothing to install:** open `INDEX.md` in the repository. It lists pinned work first, then every topic, and each title links to the project.
-- **As a website:** run `python tools/snl.py site` and open the `site/index.html` file it prints. It has search, topic and type filters, project pages with charts, data previews and downloads. The `site/` folder is rebuilt each time and never committed.
+- **As a website:** https://cwbell33.github.io/SNL-PI/ has search, topic and type filters, project pages with charts, data previews and downloads. It is rebuilt from `main` a minute or two after each change merges.
+- **The website on your own computer,** for example to preview your work before it merges: run `python tools/snl.py site` and open the `site/index.html` file it prints. The `site/` folder is rebuilt each time and never committed.
 - **Website pages:**
   - **Library:** "Coming up" lists the next council decisions, with an "Add to calendar" file for each, then pinned work and every topic. Search covers the full text.
   - **Data:** every dataset, with years, source, terms, review status and what uses it.
