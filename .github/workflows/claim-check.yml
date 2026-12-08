@@ -1,0 +1,39 @@
+name: claim check
+# Records a "Check a claim" form in the claims ledger, on the claim-checks branch, for the maintainer
+# to review (tools/claim_form.py). Anyone can send the form, so nothing from it is ever placed in a
+# command here, and nothing reaches main without a person merging it.
+on:
+  issues:
+    types: [opened, edited, reopened]
+permissions:
+  contents: write   # save the check on the claim-checks branch; main stays protected
+  issues: write     # reply to the sender
+  actions: write    # start the usual checks on that branch
+jobs:
+  record:
+    if: >-
+      github.event.issue.user.type != 'Bot' &&
+      (startsWith(github.event.issue.title, '[Claim check]') || contains(github.event.issue.labels.*.name, 'claim-check'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - id: record
+        run: python -I tools/claim_form.py --reply "$RUNNER_TEMP/reply.md"
+      - if: steps.record.outputs.recorded == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run checks.yml --repo "$GITHUB_REPOSITORY" --ref claim-checks
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/reply.md" ]; then
+            echo "Something went wrong recording this. The maintainer can see why under the Actions tab." > "$RUNNER_TEMP/reply.md"
+          fi
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"

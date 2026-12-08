@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:  # started by claim-check.yml for the claim-checks branch
 permissions:
   contents: read
 jobs:
@@ -19,7 +20,7 @@ jobs:
       # Pull requests are judged by the checker and member levels already on the base branch.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          ref: ${{ github.event.pull_request.base.sha || (github.event_name == 'workflow_dispatch' && 'main') || github.sha }}
           path: trusted
           persist-credentials: false
       - run: python -I trusted/tools/snl.py check --root proposed --trusted-people trusted/governance/contributors.json

@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 sys.dont_write_bytecode = True
+import claim_form  # noqa: E402
 import snl  # noqa: E402
 import website  # noqa: E402
 
@@ -1023,10 +1024,141 @@ class Checks(unittest.TestCase):
             out, _ = self.build_site(tmp)
             todo = (out / "todo.html").read_text(encoding="utf-8")
             page = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
-        self.assertIn("Claims any member can check", todo)
+        self.assertIn("Claims anyone can check", todo)
         self.assertIn("2 claims to check, 1 of them must-check", todo)
         self.assertIn('data-who="ann bo cy"', todo)
         self.assertIn("0 of 2 claims checked against their sources (0 of 1 must-check)", page)
+
+    # The "Check a claim" form: anyone can send it, a maintainer merges it
+
+    def form(self, **change):
+        values = {"project": "library/questions/q", "claim": "C1", "claim_text": "claim 1",
+                  "result": "supported: the source says it", "found": "Page 3, table 2.", "name": "Dee Example",
+                  "confirm": "- [X] I opened the source myself.\n- [x] It will be public."}
+        values.update(change)
+        return "\n\n".join(f"### {claim_form.FIELDS[k]}\n\n{v or '_No response_'}" for k, v in values.items())
+
+    def form_project(self):
+        self.put("library/questions/q/README.md", question())
+        self.ledger([self.row(1, "key"), self.row(2, "", "bo", "supported", "2026-12-07")])
+        self.put("INDEX.md", snl.index_text(self.root))
+
+    def send(self, login="dee", **change):
+        return claim_form.record(self.root, login, claim_form.parse_form(self.form(**change)))
+
+    def test_form_records_the_check_and_adds_a_new_member(self):
+        self.form_project()
+        done = self.send()
+        self.assertEqual((done["claim"], done["result"], done["handle"], done["joined"]),
+                         ("C1", "supported", "dee", True))
+        _, rows = snl.ledger_table(self.root / "library/questions/q/reviews/claims-ledger.md")
+        self.assertEqual((rows[0]["checked by"], rows[0]["result"], rows[0]["note"]),
+                         ("dee", "supported", "Page 3, table 2."))
+        self.assertEqual(snl.read_people_safely(self.root)["dee"]["name"], "Dee Example")
+        self.assertEqual(self.errors(index=False), "")
+
+    def test_form_text_cannot_break_the_table_add_markup_or_mention_people(self):
+        self.form_project()
+        self.send(found="ok |\n| C2 | x | <img src=y> [link](http://e.example) @cwbell33 `code`", name="<b>")
+        _, rows = snl.ledger_table(self.root / "library/questions/q/reviews/claims-ledger.md")
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["_cells"], len(snl.LEDGER_COLUMNS))
+        for bad in ("|", "<", ">", "[", "]", "@", "`"):
+            self.assertNotIn(bad, rows[0]["note"])
+        self.assertEqual(rows[1]["claim"], "claim 2")
+        self.assertEqual(snl.read_people_safely(self.root)["dee"]["name"], "dee")
+
+    def test_form_is_refused_with_a_plain_reason(self):
+        self.form_project()
+        cases = [({"confirm": "- [X] one\n- [ ] two"}, "both boxes"),
+                 ({"project": "../../.github"}, "no claims ledger"),
+                 ({"claim": "C9"}, "isn't in that project's ledger"),
+                 ({"claim": "C1; rm -rf"}, "should look like C12"),
+                 ({"claim_text": "something else"}, "has changed since"),
+                 ({"result": "maybe"}, "choose what you found"),
+                 ({"found": ""}, "say where you found it"),
+                 ({"found": "write me at someone@example.org"}, "email address or phone number"),
+                 ({"found": "word " * 80}, "keep"),
+                 ({"claim": "C2", "claim_text": "claim 2"}, "already been checked and found supported")]
+        for change, reason in cases:
+            with self.subTest(reason):
+                with self.assertRaises(claim_form.Refused) as refused:
+                    self.send(**change)
+                self.assertIn(reason, str(refused.exception))
+                self.assertNotIn("example.org", str(refused.exception))
+        with self.assertRaises(claim_form.Refused):
+            self.send("not a username")
+        self.assertNotIn("dee", snl.read_people_safely(self.root))
+
+    def test_form_fields_match_the_issue_template(self):
+        repo = Path(__file__).resolve().parent.parent
+        template = (repo / ".github/ISSUE_TEMPLATE/claim-check.yml").read_text(encoding="utf-8")
+        for key, label in claim_form.FIELDS.items():
+            self.assertIn(f"id: {key}\n", template.replace("\r\n", "\n"))
+            self.assertIn(f"label: {label}\n", template.replace("\r\n", "\n"))
+        for result in snl.LEDGER_RESULTS:
+            self.assertIn(f'- "{result}: ', template)
+        workflow = (repo / ".github/workflows/claim-check.yml").read_text(encoding="utf-8")
+        self.assertNotIn("github.event.issue.body", workflow)
+        self.assertNotIn("${{ github.event.issue.title", workflow)
+
+    def test_saved_checks_collect_on_one_branch_and_survive_a_race(self):
+        self.form_project()
+        with tempfile.TemporaryDirectory() as tmp:
+            origin, work = Path(tmp) / "origin.git", Path(tmp) / "work"
+
+            def git(*args, cwd=self.root):
+                subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org",
+                                "-c", "core.autocrlf=false", *args], cwd=str(cwd), check=True, capture_output=True)
+
+            self.ledger([self.row(1, "key"), self.row(2, "sample")])
+            self.put("INDEX.md", snl.index_text(self.root))
+            git("init", "-q", "-b", "main")
+            git("add", "-A")
+            git("commit", "-q", "-m", "start")
+            git("clone", "-q", "--bare", str(self.root), str(origin), cwd=tmp)
+            git("clone", "-q", str(origin), str(work), cwd=tmp)
+            git("config", "core.autocrlf", "false", cwd=work)
+
+            claim_form.save(work, "dee", claim_form.parse_form(self.form()), 5)
+            real, pushes = claim_form.run, []
+
+            def lose_the_first_push(root, *args):
+                if args[0] == "push" and not pushes:
+                    pushes.append(1)
+                    return subprocess.CompletedProcess(args, 1, "", "rejected")
+                return real(root, *args)
+
+            with mock.patch.object(claim_form, "run", lose_the_first_push):
+                claim_form.save(work, "eve", claim_form.parse_form(self.form(claim="C2", claim_text="claim 2")), 6)
+            show = lambda *a: subprocess.run(["git", *a], cwd=str(origin), capture_output=True, text=True,
+                                             check=True).stdout
+            ledger = show("show", "claim-checks:library/questions/q/reviews/claims-ledger.md")
+            self.assertIn("| dee | supported |", ledger)
+            self.assertIn("| eve | supported |", ledger)
+            log = show("log", "--format=%B", "main..claim-checks")
+            self.assertIn("Closes #5", log)
+            self.assertIn("Closes #6", log)
+            self.assertNotIn("dee", show("show", "main:library/questions/q/reviews/claims-ledger.md"))
+
+    def test_check_claims_page_offers_unchecked_claims_with_a_filled_in_form(self):
+        self.put("library/questions/q/README.md", question())
+        rows = [self.row(1), self.row(2, "", "bo", "supported", "2026-12-07"), self.row(3, "key")]
+        rows[2][3] = "Paper, https://example.org/a_(b)."
+        self.ledger(rows)
+        with tempfile.TemporaryDirectory() as tmp:
+            out, home = self.build_site(tmp)
+            page = (out / "check.html").read_text(encoding="utf-8")
+            project = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
+        self.assertIn('href="check.html"', home)
+        self.assertEqual(page.count("data-claim>"), 2)
+        self.assertLess(page.index("claim C3"), page.index("claim C1"))
+        self.assertIn("template=claim-check.yml", page)
+        self.assertIn("claim=C3", page)
+        self.assertIn("project=library%2Fquestions%2Fq", page)
+        self.assertIn('href="https://example.org/a_(b)"', page)
+        self.assertIn("No link is recorded", page)
+        self.assertIn('href="../check.html">Check a claim</a>', project)
 
 
 if __name__ == "__main__":

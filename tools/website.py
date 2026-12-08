@@ -253,8 +253,8 @@ def head(title, prefix):
             f'<a class="skip" href="#main">Skip to content</a>\n')
 
 
-SITE_PAGES = (("index.html", "Library"), ("data.html", "Data"), ("todo.html", "To do"),
-              ("changes.html", "What's new"))
+SITE_PAGES = (("index.html", "Library"), ("check.html", "Check claims"), ("data.html", "Data"),
+              ("todo.html", "To do"), ("changes.html", "What's new"))
 
 
 def top(prefix, search=False, current=""):
@@ -645,6 +645,8 @@ def take_part(item, repo):
              ("Report an error", "error.yml", "[Error] "),
              ("Suggest a source", "source.yml", "[Source] ")]
     links = [(label, issue_link(repo, template, prefix + title, path)) for label, template, prefix in forms]
+    if item.get("claims"):
+        links.insert(0, ("Check a claim", "../check.html"))
     links.append(("Suggest an edit", f"{repo}/edit/main/{quote(path)}/README.md"))
     found = f'{repo}/issues?{urlencode({"q": f"is:issue {chr(34)}{path}{chr(34)}"})}'
     asks = "".join(f'<button type="button" class="button" data-copy="{esc(text)}">{esc(label)}</button>'
@@ -799,6 +801,91 @@ def link_to(item):
     return f'<a href="pages/{esc(item["page"])}">{esc(item["title"])}</a>'
 
 
+# ---------- Check claims: one claim at a time, recorded through a GitHub form ----------
+
+def source_url(text):
+    """The first web address in a source cell, or ''. Keeps brackets that belong to the address."""
+    found = re.search(r"https?://[^\s;<>\"]+", text)
+    if not found:
+        return ""
+    url = found.group(0).rstrip(".,:")
+    while url.endswith(")") and url.count(")") > url.count("("):
+        url = url[:-1].rstrip(".,:")
+    return url
+
+
+def claim_form(repo, path, row):
+    """A pre-filled "Check a claim" form (see .github/ISSUE_TEMPLATE/claim-check.yml)."""
+    return f"{repo}/issues/new?" + urlencode({
+        "template": "claim-check.yml", "title": f"[Claim check] {row['id']}", "project": path,
+        "claim": row["id"], "claim_text": " ".join(row["claim"].split())})
+
+
+def claim_card(item, row, repo):
+    must = row["must check"].lower()
+    badge = {"key": "Key claim", "sample": "Picked for review"}.get(must, "")
+    url = source_url(row["source"])
+    before = ""
+    if row["result"].lower() in snl.LEDGER_RESULTS:
+        before = (f'<p class="hint">An earlier check by {esc(row["checked by"])} found it '
+                  f'<strong>{esc(row["result"].lower())}</strong>: {esc(row["note"])}. If the text or source '
+                  "has been fixed since, please check it again.</p>")
+    hint = ""
+    if row["assistant pre-check"]:
+        said = re.sub(r"^Assistant:\s*", "", row["assistant pre-check"])
+        hint = ('<details><summary>Stuck? Show the AI assistant&#x27;s hint (look yourself first; it is not a '
+                f'check)</summary><p>{inline(said)}</p></details>')
+    source = (f'<a class="button" href="{esc(url)}" target="_blank" rel="noopener noreferrer">1. Open the '
+              'source</a>') if url else ""
+    missing = "" if url else ('<p class="hint">No link is recorded for this source. Search for it by name, or '
+                              "record that you couldn&#x27;t open it.</p>")
+    return (f'<article class="claim" data-claim>'
+            f'<p class="kicker">{link_to(item)} · claim {esc(row["id"])}'
+            + (f' <span class="badge draft">{badge}</span>' if badge else "") + "</p>"
+            f'<blockquote class="claimtext">{inline(row["claim"])}</blockquote>'
+            f'<p><strong>Look in:</strong> {inline(row["source"])}</p>'
+            f'<p><strong>Where:</strong> {inline(row["page, table or field"] or "Not given")}</p>'
+            f"{before}{missing}<div class=\"buttons\">{source}"
+            f'<a class="button primary" href="{esc(claim_form(repo, item["path"], row))}">2. Record what I '
+            f"found</a></div>{hint}</article>")
+
+
+def claims_page(root, items, repo):
+    """Every claim still waiting for a person. Unchecked ones with a link come first, then key and sampled."""
+    waiting, total, done = [], 0, 0
+    for item in items:
+        if not item.get("claims"):
+            continue
+        _, rows = snl.ledger_table(root / item["path"] / "reviews" / snl.LEDGER_FILE)
+        for row in rows:
+            if row["_cells"] != len(snl.LEDGER_COLUMNS):
+                continue
+            total += 1
+            if row["result"].lower() == "supported":
+                done += 1
+                continue
+            unchecked = row["result"].lower() not in snl.LEDGER_RESULTS
+            rank = (0 if unchecked else 1, 0 if source_url(row["source"]) else 1,
+                    0 if row["must check"].lower() in snl.LEDGER_MUST else 1,
+                    item["title"].lower(), int(re.sub(r"\D", "", row["id"]) or 0))
+            waiting.append((rank, claim_card(item, row, repo)))
+    body = ['<h1>Check a claim</h1>'
+            '<p>Does the source really say that? Pick up a claim, open its source and tell us what you see. '
+            'No expertise needed, and it takes a few minutes. You need a free '
+            '<a href="https://github.com/signup">GitHub account</a>; the form is public.</p>'
+            f'<p class="hint">{done} of {plural(total, "claim")} checked and supported so far.</p>']
+    if waiting:
+        body.append('<div class="claimnav" id="claimnav" hidden>'
+                    '<button type="button" class="button" data-prev>Previous</button>'
+                    '<span class="hint" id="claimcount"></span>'
+                    '<button type="button" class="button" data-next>Skip to the next one</button>'
+                    '<button type="button" class="button" data-all aria-pressed="false">Show all</button></div>')
+        body.extend(card for _, card in sorted(waiting, key=lambda pair: pair[0]))
+    else:
+        body.append('<p class="empty">Every claim has been checked. Thank you.</p>')
+    return site_page("Check a claim", "check.html", "".join(body), "check claims")
+
+
 def plural(count, word):
     return f"{count} {word}" + ("" if count == 1 else "s")
 
@@ -833,11 +920,10 @@ def todo_page(items, people):
         if claims and claims["checked"] < claims["claims"]:
             must = claims["must"] - claims["must_checked"]
             left = claims["claims"] - claims["checked"]
-            ledger = f'{item["path"]}/reviews/{snl.LEDGER_FILE}'
             groups["check"].append((members, f'{link_to(item)} <span class="hint">'
                                     f'{esc(plural(left, "claim"))} to check'
                                     + (f', {must} of them must-check' if must else "")
-                                    + f': open <code>{esc(ledger)}</code></span>'))
+                                    + ': <a href="check.html">check one</a></span>'))
         reviews = item.get("reviews", {})
         for role in snl.REVIEW_KINDS:
             if item["type"] not in snl.REVIEWS_FOR[role]:
@@ -856,9 +942,8 @@ def todo_page(items, people):
               + '</select> can do</label>')
     titles = {"owner": ("Waiting on the owner", "Sign-offs, sources to open, TODOs and failing checks. Only the "
                                                 "owner, or the person who opened a source, can fill these in."),
-              "check": ("Claims any member can check", "Open the claims ledger, pick an unchecked claim (must-check "
-                                                      "ones first), open its source yourself, and record what you "
-                                                      "found. See \"Checking claims\" in CONTRIBUTING.md."),
+              "check": ("Claims anyone can check", "Open a source and say whether it supports the claim. The Check "
+                                                  "claims page shows them one at a time."),
               "data": ("Waiting for a data review", "Numbers, files and scripts, checked by a data reviewer who "
                                                     "didn't write the work."),
               "claims": ("Waiting for a claims review", "What the text says, checked against its sources by a "
@@ -1009,6 +1094,7 @@ def build(root, out):
         snl.write(out / "pages" / item["page"], project(root, item, out, pages, repo, glossary))
     snl.write(out / "index.html", home(items, repo))
     snl.write(out / "todo.html", todo_page(items, snl.read_people_safely(root)))
+    snl.write(out / "check.html", claims_page(root, items, repo))
     snl.write(out / "data.html", data_page(root, items))
     snl.write(out / "changes.html", changes_page(root, items, repo))
     events = upcoming(items)
@@ -1150,6 +1236,31 @@ SCRIPT = r"""(function () {
       });
       document.getElementById('nomatch').hidden = !name || shown > 0;
     });
+  }
+
+  // ---------- Check claims: one at a time ----------
+  var claimNav = document.getElementById('claimnav');
+  if (claimNav) {
+    var claims = document.querySelectorAll('[data-claim]'), at = 0, all = false;
+    var allButton = claimNav.querySelector('[data-all]');
+    var showClaim = function () {
+      claims.forEach(function (c, i) { c.hidden = !all && i !== at; });
+      document.getElementById('claimcount').textContent = all ? claims.length + ' waiting'
+        : (at + 1) + ' of ' + claims.length + ' waiting';
+      claimNav.querySelector('[data-prev]').hidden = all;
+      claimNav.querySelector('[data-next]').hidden = all;
+      allButton.textContent = all ? 'One at a time' : 'Show all';
+      allButton.setAttribute('aria-pressed', String(all));
+    };
+    claimNav.querySelector('[data-prev]').addEventListener('click', function () {
+      at = (at + claims.length - 1) % claims.length; showClaim();
+    });
+    claimNav.querySelector('[data-next]').addEventListener('click', function () {
+      at = (at + 1) % claims.length; showClaim();
+    });
+    allButton.addEventListener('click', function () { all = !all; showClaim(); });
+    claimNav.hidden = false;
+    showClaim();
   }
 
   // ---------- Print handout: a one-page version of the project ----------
@@ -1434,6 +1545,10 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: 6px; }
 .act:hover, .button:hover { border-color: var(--accent); }
 .act[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .button.small { padding: 4px 11px; font-size: .85rem; }
+.button.primary { background: var(--accent); border-color: var(--accent); color: var(--panel); font-weight: 600; }
+.claimnav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.claim { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin: 12px 0; max-width: 760px; overflow-wrap: anywhere; }
+.claimtext { margin: 8px 0 14px; padding-left: 14px; border-left: 4px solid var(--accent); font-size: 1.2rem; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
 .takepart { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 18px 12px; }
 .takepart h3 { margin: 18px 0 4px; }

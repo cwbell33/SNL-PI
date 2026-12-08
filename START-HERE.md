@@ -1,6 +1,6 @@
 # Start here
 
-The Seattle New Liberal Policy Institute (working name) keeps all its research in one public GitHub repository: questions, datasets and analysis on housing, transportation and public institutions in the Puget Sound area. This page gets you contributing. There's a free way that needs nothing installed, and you never need to learn Git.
+The Seattle New Liberal Policy Institute (working name) keeps all its research in one public GitHub repository: questions, datasets and analysis on housing, transportation and public institutions in the Puget Sound area. This page gets you contributing. The quickest way is free, needs nothing installed and takes a few minutes: [check a claim](https://cwbell33.github.io/SNL-PI/check.html). You never need to learn Git.
 
 - **The library website:** https://cwbell33.github.io/SNL-PI/
 - **The repository:** https://github.com/cwbell33/SNL-PI
@@ -9,7 +9,7 @@ The Seattle New Liberal Policy Institute (working name) keeps all its research i
 
 1. **Get a GitHub account** at https://github.com/signup. Your username is public.
 2. **Keep your email private:** at https://github.com/settings/emails, tick **Keep my email addresses private**.
-3. **Say hello.** Send your GitHub username, and the name you want shown, to the person who sent you this page, so they can add you to the member list.
+3. **For ways B and C, say hello.** Send your GitHub username, and the name you want shown, to the person who sent you this page. Checking a claim (way A) needs none of this: just start.
 
 **An invitation is optional.** Anyone with a GitHub account can comment, report an error or propose a change: without an invitation, it comes from your own copy (a "fork"), which GitHub or your assistant makes for you. An invitation lets you work in the shared repository, and way B needs one. If you're sent one, accept it at https://github.com/cwbell33/SNL-PI/invitations.
 
@@ -19,21 +19,20 @@ The Seattle New Liberal Policy Institute (working name) keeps all its research i
 
 | Way | Cost | Install | Good for |
 | --- | --- | --- | --- |
-| **A. Check a claim** on GitHub | Free | Nothing | Verifying that our facts match their sources. The most useful place to start. |
+| **A. Check a claim** on the website | Free | Nothing | Verifying that our facts match their sources. The most useful place to start. |
 | **B. Claude Code in your browser** | A paid Claude plan (Pro was $20 a month in December 2026; the free plan doesn't include Claude Code) | Nothing | Starting a question, writing, reviewing |
 | **C. An assistant on your computer** (Claude Code or Codex) | A paid plan | Git, Python and the GitHub CLI | Downloading data and heavier work |
 
 Never share logins or keys.
 
-## A. Check a claim (free, about 10 minutes)
+## A. Check a claim (free, a few minutes)
 
-You need to be on the member list: the person who sent you this page adds you. No invitation needed.
+1. Open **https://cwbell33.github.io/SNL-PI/check.html**. It shows one claim at a time.
+2. Click **Open the source**, and find the page, table or number it's talking about.
+3. Click **Record what I found**. A short GitHub form opens with the claim filled in (sign in if asked).
+4. Pick what you found, say where you saw it, tick the two boxes and click **Create** (or **Submit**).
 
-1. **Pick a project** on the website's To do page (https://cwbell33.github.io/SNL-PI/todo.html), under "Claims any member can check". Today that's the [MHA claims ledger](https://github.com/cwbell33/SNL-PI/blob/main/library/questions/mha-accelerator-housing-effect/reviews/claims-ledger.md).
-2. **Pick an unchecked row** (it ends `| TODO | TODO |  | TODO |`). Rows marked `key` first.
-3. **Open its source yourself** and find the page, table or number. The "Assistant pre-check" column is only a hint.
-4. **Record it:** on the ledger's GitHub page, click the pencil icon (**Edit this file**). Replace that row's ending with `| your-username | supported | where you found it | YYYY-MM-DD |`. Use `partly`, `unsupported` or `unreachable` if that's what you found.
-5. **Send it:** click **Commit changes** (or **Propose changes**), keep the new branch it suggests, then **Create pull request**. Post the link on Discord.
+That's all. A reply on the form confirms it's saved, a maintainer reviews it, and you're added to the member list if you weren't on it. No invitation needed. Skip any claim that's beyond you: another will suit you.
 
 ## B. Claude Code in your browser
 
@@ -112,7 +111,8 @@ The details are in `CONTRIBUTING.md` and `governance/data-policy.md`.
 Do "Before you start" first. Then the owner (cwbell33) opens a pull request that makes you a reviewer: **data** (numbers, files, scripts), **claims** (what the text says against its sources), or both. Maintainers usually do both.
 
 - **What you can do:** approve and merge other people's pull requests in your area once checks pass. Your own pull requests need another reviewer. Nobody reviews their own work.
-- **Adding someone (owner):** ask your assistant "add (their username), shown as (their name), as a member". Without this, their claim checks fail. To also let them work in the shared repository, invite them under **Settings > Collaborators**.
+- **Claim checks (owner):** each form is saved to one waiting list, the `claim-checks` branch, with a reply linking to it. Open the link, click **Create pull request** if there isn't one yet, check the entries, and merge. One merge takes in everything waiting and closes the forms.
+- **Adding someone (owner):** ask your assistant "add (their username), shown as (their name), as a member". The claim form does this by itself. To also let them work in the shared repository, invite them under **Settings > Collaborators**.
 - **A first pull request from someone not invited** waits for you to click **Approve and run** before its checks start. Look at what it changes first, especially anything in `tools/`, `tests/` or `.github/`.
 - **If a check says INDEX.md is out of date,** ask your assistant to rebuild it on that pull request.
 - **What only the owner can do:** change settings, invite people, and approve changes to members, rules and tools. The repository is on a personal account, which has one admin. A free GitHub organization would allow more (see `governance/github-setup.md`).
