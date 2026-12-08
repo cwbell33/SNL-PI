@@ -13,6 +13,15 @@ Ask them for:
 - **Whether they are a member.** Members send their GitHub username to a maintainer on Discord, then accept the invitation GitHub emails them. It is also at https://github.com/cwbell33/SNL-PI/invitations. Anyone else can still contribute from their own copy (a fork).
 - **The name they want to show.** The repository is public: their GitHub username, this name and everything they save can be seen by anyone. Never put their email, Discord username or other contact details in the repository.
 
+## In the browser (claude.ai/code)
+
+The repository is already downloaded, so skip steps 1 to 5 below. Do not install anything or sign in again.
+
+- Check whether their GitHub username is in `governance/contributors.json`. If not, make a branch and run `python tools/snl.py join --handle <username> --name "<name>"`, then `index` and `check`, and commit.
+- Show them the library: https://cwbell33.github.io/SNL-PI/. Ask what they want to do.
+- To send work for review, push the branch and ask them to click **Create PR**. `gh pr create` may be refused in a browser session.
+- The session may not reach outside websites. Say so plainly; never fill in what you couldn't open.
+
 ## Steps
 
 1. **Tools.** Check for Git, Python 3.8 or newer, and the GitHub CLI (`gh`). Install what is missing, with their OK:

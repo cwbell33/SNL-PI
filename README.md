@@ -11,7 +11,7 @@ Open research on housing, transportation and public institutions in the Puget So
 
 ## Taking part without joining
 
-- **Comment or report an error:** open an issue with the forms under **Issues > New issue**. At first only members can comment; this opens up later.
+- **Comment or report an error:** use the buttons on any website page, or **Issues > New issue**.
 - **Propose a change:** fork the repository, make your change and open a pull request. A trusted reviewer checks it before anything merges.
 
 ## Joining as a member
