@@ -10,6 +10,7 @@ Every dataset here is cataloged in `library/datasets/`, with a script to refresh
 - [Seattle housing stock, tenure and rent, 2024-2025](../../datasets/seattle-acs-housing-profile/README.md) (Census ACS, tables DP04 and B25065)
 - [Seattle MHA payment rates by zone and fee area](../../datasets/seattle-mha-residential-fee-rates/README.md) (SDCI)
 - [Tables from the City's 2025 MHA evaluation](../../datasets/seattle-mha-evaluation-2025-tables/README.md) (fees, costs, prices, developer returns, affordable units)
+- [Seattle new-housing building permits by month, 2012 onward](../../datasets/seattle-new-housing-permits-monthly-sdci/README.md) (SDCI open data; the baseline for Step 6)
 
 ## Step 1. How big is the MHA fee compared with the price of a home?
 
@@ -157,7 +158,10 @@ Added 2026-12-07. Steps 2-4 treat the cut as permanent, but the Accelerator ends
 3. **A revenue cost the fiscal note doesn't count.** A new project that moves its application from after the window into it pays 40% of the fee instead of 100%. The fiscal note's vested figures average about $16,000 of MHA payment per home ($49 million for 3,117 homes; $124 million for 7,357). At that rate, **every 1,000 homes pulled forward costs the City roughly $9 to $10 million.** How many would move is unknown. TODO.
 4. **The foundation deadlines matter.** Portland shows vesting isn't building. The Accelerator ties the discount to a passed foundation inspection, which should limit discounts on projects that never start. The bill's yearly reports (June 2027-2030, Section 9) will show how many vested projects make it.
 
-**What would measure it:** application counts in the months around January 1, 2028, and the share of vested projects that pass their foundation inspection in time. A member could start a dataset of Seattle permit applications now, so there's a baseline to compare against.
+**What would measure it:** application counts in the months around January 1, 2028, and the share of vested projects that pass their foundation inspection in time. The baseline is now cataloged: [Seattle new-housing building permits by month](../../datasets/seattle-new-housing-permits-monthly-sdci/README.md), from the City's open data. It shows how low the starting point is:
+- Applications for new housing added 4,205 homes in 2025, against about 8,800 to 19,600 a year in 2012-2022.
+- Large projects (20 or more homes) fell to 24 permits with 2,325 homes in 2025, and 8 permits with 903 homes in January-November 2026.
+- So even a modest rush before the deadline would stand out. Rerun its script monthly to extend the series.
 
 ## Caveats (read before quoting any number)
 

@@ -75,7 +75,7 @@ Draft list of evidence, for the owner to review:
 
 - MHA payment amounts by area and tier, and the share they make of total development cost for typical projects. The City's 2025 evaluation reports these (see estimate.md). Checked against SMC 23.58C.040, Table B, on 2026-12-07: they match, except that the code as published gives $17.25 for Medium-area M zones where the City uses $17.51. The difference doesn't change the estimate. TODO: ask SDCI which amount governs.
 - The fate of the vested-project cohort in the fiscal note (3,117 ready-to-issue units and 7,357 earlier units): how many would proceed with and without the cut. The bill asks the City to report this each June 2027-2030 (Section 9).
-- Seattle permit and construction-start data before and after MHA (Seattle Department of Construction and Inspections).
+- Seattle permit and construction-start data before and after MHA (Seattle Department of Construction and Inspections). Monthly applications and issued permits for new housing since 2012 are now cataloged in `library/datasets/seattle-new-housing-permits-monthly-sdci`, the baseline for the timing effect in estimate.md, Step 6.
 - MHA payments and performance units by year (Office of Housing annual reports).
 - Housing supply elasticities for Seattle neighborhoods, to turn a cost change into a change in construction (Baum-Snow and Han, 2024; Saiz, 2010).
 - Evidence on how much new supply lowers rents (Asquith, Mast and Reed, 2023), plus the number of renter households and median rents (Census American Community Survey).
