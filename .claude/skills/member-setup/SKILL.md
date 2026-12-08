@@ -36,9 +36,10 @@ Ask them for:
    - Save it with the commit message "Add <username> as a member", and push it to `origin`.
    - Open it for review: `gh pr create --repo cwbell33/SNL-PI --title "Add <username> as a member" --body "New member."`.
    - Give them the link and ask them to post it on Discord, so a maintainer can approve it.
-7. **Show them the library.** Run `python tools/snl.py site` and open the `site/index.html` it prints.
+7. **Show them the library.** Open https://cwbell33.github.io/SNL-PI/. To preview their own work before it merges, run `python tools/snl.py site` and open the `site/index.html` it prints.
 8. **Finish.** Summarize what is set up in two or three sentences. Then tell them what they can ask you from now on:
    - "Show me the library."
+   - "What needs doing?" (the website's To do page)
    - "Start a new question about bus lanes."
    - "Save my work."
    - "Send it for review."

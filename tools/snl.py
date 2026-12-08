@@ -510,6 +510,8 @@ def check_entry(root, folder, stage, people, errors, items=None):
             return
         if key not in STRICT_KEYS and marked_todo(value):
             gaps.add(tag, f"{where}: '{key}' is TODO")
+        elif marked_todo(value):
+            errors.append(f"{where}: '{key}' can't be TODO: give it a real value")
         else:
             errors.append(f"{where}: {problem}")
 
@@ -981,9 +983,15 @@ def write_index():
 def cmd_new(args):
     slug_ok(args.slug)
     folder = DEFAULT_ROOT / "library" / TYPES[args.type] / args.slug
-    write(folder / "README.md", template(args.type, {"owner": args.owner, "priority": args.priority}))
+    text = template(args.type, {"owner": args.owner, "priority": args.priority})
+    if args.title:
+        title = " ".join(args.title.split())
+        text = re.sub(r"(?m)^title: TODO$", lambda _: f"title: {title}", text, count=1)
+    write(folder / "README.md", text)
     write_index()
     print(f"Created {folder.relative_to(DEFAULT_ROOT).as_posix()}/README.md")
+    if not args.title:
+        print("Give it a title first: 'title' is the one field that can't stay TODO.")
     print("Next: replace each TODO with real material, then run 'python tools/snl.py check'.")
 
 
@@ -1222,6 +1230,7 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("new"); p.add_argument("type", choices=TYPES); p.add_argument("slug")
     p.add_argument("--owner", required=True); p.add_argument("--priority", required=True, choices=PRIORITIES)
+    p.add_argument("--title", help="the title, in plain words (it can't stay TODO)")
     p.set_defaults(func=cmd_new)
     p = sub.add_parser("check"); p.add_argument("--root", default=str(DEFAULT_ROOT))
     p.add_argument("--trusted-people", help="contributors.json from the base branch (used by CI)")
