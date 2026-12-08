@@ -14,7 +14,7 @@ queue: urgent
 # required for urgent and upcoming (bill: urgent only)
 bill: CB 121334
 deciding_body: Seattle City Council, Housing, Arts, and Civil Rights Committee
-next_date: TODO not yet scheduled; the 2026-12-09 committee meeting was cancelled and Legistar showed no later meeting as of 2026-12-05 (news reports about 2026-12-17 are unconfirmed)
+next_date: TODO not yet on an official agenda as of 2026-12-07. The 2026-12-09 committee meeting was cancelled. News reports say the committee takes the bill up on 2026-12-17, but no official agenda lists it: Legistar is down, and the Council's temporary agendas page (https://clerk.seattle.gov/council/agendas/) runs only to 2026-12-09. Check that page again around 2026-12-11.
 ---
 
 ## Bottom line
