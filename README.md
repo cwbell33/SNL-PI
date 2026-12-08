@@ -11,7 +11,8 @@ Open research on housing, transportation and public institutions in the Puget So
 
 ## Taking part without joining
 
-For now, anyone can read, but only invited members can comment, report errors or send changes. This opens up later. To join, see below.
+- **Comment or report an error:** use the buttons on any website page, or **Issues > New issue**.
+- **Propose a change:** fork the repository, make your change and open a pull request. A trusted reviewer checks it before anything merges.
 
 ## Joining as a member
 
@@ -30,7 +31,7 @@ Follow **[START-HERE.md](START-HERE.md)**: one page with what you need, a prompt
    - Windows: install Git from git-scm.com (the default choices are fine) and Python from python.org. In the Python installer, tick **Add python.exe to PATH**.
    - Mac: open Terminal and type `xcode-select --install`. That installs Git and Python.
 3. **An AI coding tool (optional).** Use your own Claude Code or Codex account; either may need a paid plan. Never share logins or keys.
-4. **Download the repository.** The easiest way is GitHub Desktop (desktop.github.com): sign in, accept the invitation GitHub emailed you, then **File > Clone repository** and pick `cwbell33/SNL-PI`. Or, in a terminal with the GitHub CLI: `gh auth login`, then `gh repo clone cwbell33/SNL-PI`. You need the invitation to send work in for now. The repository page is https://github.com/cwbell33/SNL-PI.
+4. **Download the repository.** The easiest way is GitHub Desktop (desktop.github.com): sign in, accept the invitation GitHub emailed you, then **File > Clone repository** and pick `cwbell33/SNL-PI`. Or, in a terminal with the GitHub CLI: `gh auth login`, then `gh repo clone cwbell33/SNL-PI`. Without an invitation, fork it instead: `gh repo fork cwbell33/SNL-PI --clone`. The repository page is https://github.com/cwbell33/SNL-PI.
 5. **Open a terminal in the repository folder.** Every command below is typed there. In GitHub Desktop: **Repository > Open in Command Prompt** (Windows) or **Open in Terminal** (Mac).
 6. **Tell Git who you are.** GitHub shows a private "noreply" email under **Settings > Emails**; use it so your personal email stays out of the history:
 

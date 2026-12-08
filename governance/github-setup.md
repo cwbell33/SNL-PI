@@ -4,13 +4,13 @@ Plan: a **public** repository on GitHub Free. Anyone can read it and propose cha
 
 Plan limits were checked against docs.github.com on 2026-12-05. Check them again if something on GitHub looks different.
 
-**Status:** done on 2026-12-07. The public copy was made, the flip and the rule test were done, and the website is live on GitHub Pages. The old repository, with Discord usernames in its history, is the private `SNL-PI-ARCHIVE`. The steps below are kept as the record, and for setting up a new repository, such as under an organization.
+**Status:** done on 2026-12-07. The public copy was made, the flip and the rule test were done, and the website is live on GitHub Pages. On 2026-12-08 the owner lifted the members-only interaction limit, so anyone with a GitHub account can comment and propose changes. The old repository, with Discord usernames in its history, is the private `SNL-PI-ARCHIVE`. The steps below are kept as the record, and for setting up a new repository, such as under an organization.
 
 ## Who can do what
 
 | Who | Can |
 | --- | --- |
-| Anyone | Read everything and fork it. While interactions are limited to collaborators (see below), they cannot open issues, comment or open pull requests. Once the limit is lifted, they can. |
+| Anyone | Read everything, fork it, open issues, comment and open pull requests from their fork. Nothing merges without a code owner's approval. |
 | Members (collaborators with write access) | Push their own branches to this repository and open pull requests. They can't merge into `main` without a code owner's approval. |
 | Data reviewers (code owners of `library/datasets/`) | Approve changes to datasets, and record data reviews (`reviews/data.md`). |
 | Claims reviewers (code owners of `library/questions/`) | Approve changes to research questions, and record claims reviews (`reviews/claims.md`). |
@@ -77,7 +77,7 @@ Each step is a page in the repository's **Settings**.
    - Fork pull request workflows: **Require approval for all external contributors**.
    - Workflow permissions: **Read repository contents and packages permissions**.
 4. **Code security:** turn on **Secret scanning** and **Push protection**, if they aren't on already. Push protection refuses a push that contains a known kind of key or password.
-5. **Moderation options > Interaction limits: Limit to repository collaborators**, for 6 months. While it's on, only collaborators can open issues, comment or open pull requests, including pull requests from forks, so the website's comment and report buttons don't work for anyone else. GitHub asks you to renew it after each period. Turn it off when you want outside comments and contributions; nothing can merge without a code owner's approval either way.
+5. **Moderation options > Interaction limits: Limit to repository collaborators**, for 6 months. While it's on, only collaborators can open issues, comment or open pull requests, including pull requests from forks, so the website's comment and report buttons don't work for anyone else. It was lifted on 2026-12-08. Turn it back on if spam or abuse appears; nothing can merge without a code owner's approval either way.
 6. **General > Features:** keep **Issues** on, because the website's comment and report forms use them. Turn **Wikis** off.
 
 ## After the flip
@@ -88,7 +88,7 @@ Each step is a page in the repository's **Settings**.
 
 ## Welcoming a new member
 
-1. **Invite them.** Ask for their GitHub username and the name they want shown. Go to the repository's **Settings > Collaborators > Add people** and invite them, with the **Write** role. Add them to `governance/contributors.json` too, so they can record claim checks right away.
+1. **Invite them.** Ask for their GitHub username and the name they want shown. Go to the repository's **Settings > Collaborators > Add people** and invite them, with the **Write** role. Add them to `governance/contributors.json` too, so they can record claim checks right away. The invitation is optional for outside contributors; the member entry is what claim checks need.
 2. **Send this welcome message:**
 
    > Welcome! GitHub just emailed you an invitation to our research repository; accept it first. Then open https://github.com/cwbell33/SNL-PI/blob/main/START-HERE.md and pick your way in. The quickest, checking a claim, is free and needs nothing installed. The repository is public, so your contact details stay off it. Ask here if you get stuck.

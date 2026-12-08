@@ -9,9 +9,11 @@ The Seattle New Liberal Policy Institute (working name) keeps all its research i
 
 1. **Get a GitHub account** at https://github.com/signup. Your username is public.
 2. **Keep your email private:** at https://github.com/settings/emails, tick **Keep my email addresses private**.
-3. **Get invited.** Send your GitHub username, and the name you want shown, to the person who sent you this page. Accept the invitation GitHub emails you (also at https://github.com/cwbell33/SNL-PI/invitations).
+3. **Say hello.** Send your GitHub username, and the name you want shown, to the person who sent you this page, so they can add you to the member list.
 
-You need the invitation: for now, only invited members can send work in or comment. Everyone can read.
+**An invitation is optional.** Anyone with a GitHub account can comment, report an error or propose a change: without an invitation, it comes from your own copy (a "fork"), which GitHub or your assistant makes for you. An invitation lets you work in the shared repository, and way B needs one. If you're sent one, accept it at https://github.com/cwbell33/SNL-PI/invitations.
+
+**Just want to point something out?** Use the buttons at the bottom of any page on the website: comment, report an error or suggest a source.
 
 ## Pick your way in
 
@@ -25,15 +27,17 @@ Never share logins or keys.
 
 ## A. Check a claim (free, about 10 minutes)
 
-You need to be on the member list as well as invited. The person who invited you adds you.
+You need to be on the member list: the person who sent you this page adds you. No invitation needed.
 
 1. **Pick a project** on the website's To do page (https://cwbell33.github.io/SNL-PI/todo.html), under "Claims any member can check". Today that's the [MHA claims ledger](https://github.com/cwbell33/SNL-PI/blob/main/library/questions/mha-accelerator-housing-effect/reviews/claims-ledger.md).
 2. **Pick an unchecked row** (it ends `| TODO | TODO |  | TODO |`). Rows marked `key` first.
 3. **Open its source yourself** and find the page, table or number. The "Assistant pre-check" column is only a hint.
 4. **Record it:** on the ledger's GitHub page, click the pencil icon (**Edit this file**). Replace that row's ending with `| your-username | supported | where you found it | YYYY-MM-DD |`. Use `partly`, `unsupported` or `unreachable` if that's what you found.
-5. **Send it:** click **Commit changes**, choose **Create a new branch ... and start a pull request**, then **Create pull request**. Post the link on Discord.
+5. **Send it:** click **Commit changes** (or **Propose changes**), keep the new branch it suggests, then **Create pull request**. Post the link on Discord.
 
 ## B. Claude Code in your browser
+
+This needs an invitation; we haven't tried it from a fork.
 
 1. Go to https://claude.ai/code and sign in with your Claude account.
 2. Connect GitHub when asked, and pick the repository `cwbell33/SNL-PI`.
@@ -57,12 +61,13 @@ Open Claude Code (the desktop app's **Code** tab, or a terminal) or Codex, and p
 
 ```
 I want to contribute to the Seattle New Liberal Policy Institute research repository on GitHub
-(cwbell33/SNL-PI, public). I'm not a software developer. I've accepted a member invitation.
+(cwbell33/SNL-PI, public). I'm not a software developer.
 Please set up my computer for it. Do the steps yourself and explain them in plain words:
 1. Make sure Git, Python 3 and the GitHub CLI (gh) are installed. Ask me before installing anything.
 2. Sign me in with "gh auth login --web". I will enter the code on GitHub myself.
    Then run "gh auth setup-git".
-3. Download the repository into my Documents folder: "gh repo clone cwbell33/SNL-PI".
+3. Download the repository into my Documents folder: "gh repo clone cwbell33/SNL-PI" if I have
+   accepted a member invitation, otherwise "gh repo fork cwbell33/SNL-PI --clone".
 4. In the downloaded folder, open .claude/skills/member-setup/SKILL.md
    (or .agents/skills/member-setup/SKILL.md) and follow it to finish.
 ```
@@ -107,7 +112,8 @@ The details are in `CONTRIBUTING.md` and `governance/data-policy.md`.
 Do "Before you start" first. Then the owner (cwbell33) opens a pull request that makes you a reviewer: **data** (numbers, files, scripts), **claims** (what the text says against its sources), or both. Maintainers usually do both.
 
 - **What you can do:** approve and merge other people's pull requests in your area once checks pass. Your own pull requests need another reviewer. Nobody reviews their own work.
-- **Inviting someone (owner):** add them under **Settings > Collaborators**, then add them to the member list: ask your assistant "add (their username), shown as (their name), as a member". Without the second step, their claim checks fail.
+- **Adding someone (owner):** ask your assistant "add (their username), shown as (their name), as a member". Without this, their claim checks fail. To also let them work in the shared repository, invite them under **Settings > Collaborators**.
+- **A first pull request from someone not invited** waits for you to click **Approve and run** before its checks start. Look at what it changes first, especially anything in `tools/`, `tests/` or `.github/`.
 - **If a check says INDEX.md is out of date,** ask your assistant to rebuild it on that pull request.
 - **What only the owner can do:** change settings, invite people, and approve changes to members, rules and tools. The repository is on a personal account, which has one admin. A free GitHub organization would allow more (see `governance/github-setup.md`).
 - **Where the work is:** the website's **To do** page, and the repository's **Pull requests** tab. GitHub asks you to review anything in your area.
