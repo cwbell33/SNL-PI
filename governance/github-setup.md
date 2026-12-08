@@ -10,7 +10,7 @@ Plan limits were checked against docs.github.com on 2026-12-05. Check them again
 
 | Who | Can |
 | --- | --- |
-| Anyone | Read everything, fork it, and open pull requests from their fork. Once comments are open to everyone, they can also open issues. |
+| Anyone | Read everything and fork it. While interactions are limited to collaborators (see below), they cannot open issues, comment or open pull requests. Once the limit is lifted, they can. |
 | Members (collaborators with write access) | Push their own branches to this repository and open pull requests. They can't merge into `main` without a code owner's approval. |
 | Data reviewers (code owners of `library/datasets/`) | Approve changes to datasets, and record data reviews (`reviews/data.md`). |
 | Claims reviewers (code owners of `library/questions/`) | Approve changes to research questions, and record claims reviews (`reviews/claims.md`). |
@@ -77,7 +77,7 @@ Each step is a page in the repository's **Settings**.
    - Fork pull request workflows: **Require approval for all external contributors**.
    - Workflow permissions: **Read repository contents and packages permissions**.
 4. **Code security:** turn on **Secret scanning** and **Push protection**, if they aren't on already. Push protection refuses a push that contains a known kind of key or password.
-5. **Moderation options > Interaction limits: Limit to repository collaborators**, for 6 months. Until then, only members can open issues or comment. GitHub asks you to renew it after each period. Turn it off when you want public comments.
+5. **Moderation options > Interaction limits: Limit to repository collaborators**, for 6 months. While it's on, only collaborators can open issues, comment or open pull requests, including pull requests from forks, so the website's comment and report buttons don't work for anyone else. GitHub asks you to renew it after each period. Turn it off when you want outside comments and contributions; nothing can merge without a code owner's approval either way.
 6. **General > Features:** keep **Issues** on, because the website's comment and report forms use them. Turn **Wikis** off.
 
 ## After the flip
@@ -88,12 +88,12 @@ Each step is a page in the repository's **Settings**.
 
 ## Welcoming a new member
 
-1. **Invite them.** Ask for their GitHub username on Discord. Then go to the repository's **Settings > Collaborators > Add people** and invite them, with the **Write** role.
+1. **Invite them.** Ask for their GitHub username and the name they want shown. Go to the repository's **Settings > Collaborators > Add people** and invite them, with the **Write** role. Add them to `governance/contributors.json` too, so they can record claim checks right away.
 2. **Send this welcome message:**
 
-   > Welcome! GitHub just emailed you an invitation to our research repository; accept it first. Then open https://github.com/cwbell33/SNL-PI/blob/main/START-HERE.md, copy the prompt in step 2, and paste it into Claude Code or another coding assistant. It sets up your computer, adds you as a member, and shows you the library. The repository is public, so it will ask the name you want to show; your contact details stay off it. Ask here if you get stuck.
+   > Welcome! GitHub just emailed you an invitation to our research repository; accept it first. Then open https://github.com/cwbell33/SNL-PI/blob/main/START-HERE.md and pick your way in. The quickest, checking a claim, is free and needs nothing installed. The repository is public, so your contact details stay off it. Ask here if you get stuck.
 
-3. **Approve their "Add … as a member" pull request** when they post it. It changes only `governance/contributors.json` and gives them the `member` level.
+3. **If they added themselves,** approve their "Add … as a member" pull request when they post it. It changes only `governance/contributors.json` and gives them the `member` level.
 4. **To make someone a reviewer,** do both in one pull request:
    - in `governance/contributors.json`, set their `reviews` to `["data"]`, `["claims"]` or both
    - in `.github/CODEOWNERS`, add their username to the matching lines: `library/datasets/` for data, `library/questions/` for claims, and both for analysis, visualizations and maps

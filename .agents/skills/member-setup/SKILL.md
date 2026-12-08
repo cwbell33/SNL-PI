@@ -10,8 +10,17 @@ Most members are not software developers. Do every step yourself and never ask t
 Ask them for:
 
 - **A GitHub account.** If they don't have one, they create it themselves at github.com/signup.
-- **Whether they are a member.** Members send their GitHub username to a maintainer on Discord, then accept the invitation GitHub emails them. It is also at https://github.com/cwbell33/SNL-PI/invitations. Anyone else can still contribute from their own copy (a fork).
+- **Whether they are a member.** Members send their GitHub username to a maintainer on Discord, then accept the invitation GitHub emails them. It is also at https://github.com/cwbell33/SNL-PI/invitations. While the repository limits interactions to collaborators, someone without an invitation can read but cannot send work in, even from a fork: say so before they spend time.
 - **The name they want to show.** The repository is public: their GitHub username, this name and everything they save can be seen by anyone. Never put their email, Discord username or other contact details in the repository.
+
+## In the browser (claude.ai/code)
+
+The repository is already downloaded, so skip steps 1 to 5 below. Do not install anything or sign in again.
+
+- Check whether their GitHub username is in `governance/contributors.json`. If not, make a branch and run `python tools/snl.py join --handle <username> --name "<name>"`, then `index` and `check`, and commit.
+- Show them the library: https://cwbell33.github.io/SNL-PI/. Ask what they want to do.
+- To send work for review, push the branch and ask them to click **Create PR**. `gh pr create` may be refused in a browser session.
+- The session may not reach outside websites. Say so plainly; never fill in what you couldn't open.
 
 ## Steps
 
@@ -27,7 +36,7 @@ Ask them for:
    - Tell them what you set.
 4. **Download the repository.** Ask where, defaulting to their Documents folder.
    - **Members:** run `gh repo clone cwbell33/SNL-PI`.
-   - **Everyone else, or members whose invitation isn't accepted yet:** run `gh repo fork cwbell33/SNL-PI --clone`. Their copy on GitHub becomes `origin`, and the institute's becomes `upstream`. Tell them it's their own copy, and that changes reach the library through review.
+   - **No invitation accepted yet:** stop and ask them to accept it first. (If outside contributions are open again, `gh repo fork cwbell33/SNL-PI --clone` makes their own copy: `origin` is theirs and `upstream` the institute's.)
 5. **Check the setup.** From the repository folder, run `python tools/snl.py doctor`. Fix every `FIX` and explain each `NOTE` in a sentence. On Windows `python` may be `py`; on Mac it may be `python3`.
 6. **Add them as a member.**
    - Start from the latest library: `git switch main`, then `git pull` (with a fork: `git pull upstream main`).
