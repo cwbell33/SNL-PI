@@ -86,6 +86,7 @@ Or ask your agent: "help me add a new contribution". See `CONTRIBUTING.md`.
 - **The website on your own computer,** for example to preview your work before it merges: run `python tools/snl.py site` and open the `site/index.html` file it prints. The `site/` folder is rebuilt each time and never committed.
 - **Website pages:**
   - **Library:** "Coming up" lists the next council decisions, with an "Add to calendar" file for each, then pinned work and every topic. Search covers the full text.
+  - **Check claims:** one claim at a time, with its source and a short form to record what you found.
   - **Data:** every dataset, with years, source, terms, review status and what uses it.
   - **To do:** everything open, and who can do it.
   - **What's new:** recent changes, with corrections marked.

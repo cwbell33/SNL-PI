@@ -851,7 +851,7 @@ def claim_card(item, row, repo):
 
 
 def claims_page(root, items, repo):
-    """Every claim still waiting for a person, key and sampled ones first."""
+    """Every claim still waiting for a person. Unchecked ones with a link come first, then key and sampled."""
     waiting, total, done = [], 0, 0
     for item in items:
         if not item.get("claims"):
@@ -865,7 +865,8 @@ def claims_page(root, items, repo):
                 done += 1
                 continue
             unchecked = row["result"].lower() not in snl.LEDGER_RESULTS
-            rank = (0 if unchecked else 1, 0 if row["must check"].lower() in snl.LEDGER_MUST else 1,
+            rank = (0 if unchecked else 1, 0 if source_url(row["source"]) else 1,
+                    0 if row["must check"].lower() in snl.LEDGER_MUST else 1,
                     item["title"].lower(), int(re.sub(r"\D", "", row["id"]) or 0))
             waiting.append((rank, claim_card(item, row, repo)))
     body = ['<h1>Check a claim</h1>'

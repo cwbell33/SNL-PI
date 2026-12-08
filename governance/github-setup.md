@@ -86,6 +86,16 @@ Each step is a page in the repository's **Settings**.
 2. **Test the rules with a throwaway pull request:** for example, a CSV with a `voter_id` column. It must fail `checks` and wait for a code owner.
 3. **Free website hosting:** in **Settings > Pages**, set **Source** to **GitHub Actions**. The `website` workflow (`.github/workflows/pages.yml`) then runs `python tools/snl.py site` and publishes it at https://cwbell33.github.io/SNL-PI/ each time `main` changes. To rebuild by hand, open **Actions > website > Run workflow**. The site shows nothing that isn't already public in the repository.
 
+## Claim check forms
+
+The website's "Check claims" page opens the `claim-check.yml` issue form. The `claim check` workflow (`tools/claim_form.py`) writes each one into its claims ledger on the `claim-checks` branch, replies to the sender, and starts the usual checks. Nothing reaches `main` until the maintainer merges that branch.
+
+- **Label:** create a `claim-check` label once (**Issues > Labels**).
+- **Merging:** open the link in the form's reply, **Create pull request**, review, merge with the bypass. Delete the branch afterwards or leave it; either works.
+- **Review the entries:** the form shows who sent it, but can't prove they opened the source. Look at notes that seem thin, and spot-check.
+- **No extra setting is needed.** The workflow saves to a branch; it doesn't open or approve pull requests.
+- **If spam appears:** the handler stops at 50 waiting checks. Turn the `claim check` workflow off under **Actions**, and delete the branch.
+
 ## Welcoming a new member
 
 1. **Invite them.** Ask for their GitHub username and the name they want shown. Go to the repository's **Settings > Collaborators > Add people** and invite them, with the **Write** role. Add them to `governance/contributors.json` too, so they can record claim checks right away. The invitation is optional for outside contributors; the member entry is what claim checks need.

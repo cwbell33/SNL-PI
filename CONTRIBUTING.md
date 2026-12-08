@@ -79,7 +79,8 @@ Every question, analysis, visualization and map can have a **claims ledger**: `r
 
 1. **Start the ledger:** `python tools/snl.py claims library/<type>/<slug>`. It adds a row for every row in `## Sources`. Add rows by hand for claims in other files, such as notes or an estimate, with "Where" saying which file and section.
 2. **The owner marks key claims:** write `key` in "Must check" for each claim in the bottom line or key numbers.
-3. **Check a claim:** pick an unchecked row, must-check ones first. The website's To do page lists projects with claims to check.
+3. **Check a claim,** the easy way: on the website's **Check claims** page, open the source, then click **Record what I found** and send the form. It records your handle and the date, adds you to the member list if needed, and waits for a maintainer to merge.
+   By hand, if you'd rather: pick an unchecked row, must-check ones first, and fill it in as below.
    - Open the source yourself at the page, table or field given. For numbers, check every digit.
    - Fill in your handle in "Checked by", the result, a short note on where you found it (quote at most about 40 words), and the date.
    - Results: `supported`, `partly` (say what doesn't hold), `unsupported` (the source doesn't say it) or `unreachable` (you couldn't open it; say why).
