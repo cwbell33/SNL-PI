@@ -10,6 +10,8 @@
 - **Different people benefit.** Lower rents reach all renters; MHA money funds income-restricted homes for lower-income households (Step 7).
 - **The biggest unknowns:** how many vested projects would proceed anyway, how many homes the cut adds rather than moves earlier, and whether the market recovers during the window.
 
+**Figure 1** shows how the steps connect, from the fee to rents, with the two qualifications: [figure-1-fee-to-rents.svg](figure-1-fee-to-rents.svg). Both figures are drawn by [figures.py](figures.py) from the cataloged datasets, so rerunning it after a data refresh updates them.
+
 ## Key numbers
 
 | Figure | Value | Where it comes from | How sure |
@@ -181,6 +183,8 @@ Steps 2-4 treat the cut as permanent, but the Accelerator ends: new projects mus
 - Large projects (20 or more homes) fell to 24 permits with 2,325 homes in 2025, and 8 permits with 903 homes in January-November 2026.
 - So even a modest rush before the deadline would stand out. Rerun its script monthly to extend the series.
 
+**Figure 2** shows the same series by year and project size: [figure-2-permit-applications.svg](figure-2-permit-applications.svg).
+
 ## Step 7. Putting it together (read with the caveats)
 
 These figures do not settle the question:
@@ -215,6 +219,7 @@ These figures do not settle the question:
 
 Dated record of what changed and why, newest first.
 
+- **2026-12-07, figures and plain language:** added Figures 1 and 2 (drawn by figures.py), explained fee areas, MHA tiers and other terms in plain words, and used "homes" throughout. No figures changed.
 - **2026-12-07, restructure:** added the Summary and Key numbers sections, and moved the comparison to the end as Step 7 (it was Step 4b, before the steps it compares). No figures changed.
 - **2026-12-07, temporary cut:** added Step 6, with research on temporary incentives and deadlines (literature.md, section F2), and the Seattle permit baseline dataset. Steps 2-4 are now labeled a ceiling for a temporary cut.
 - **2026-12-07, fees checked against the code:** compared the City evaluation's 2024 fees with SMC 23.58C.040, Table B (Step 1). One open discrepancy (Medium area, M tier: $17.25 in the code, $17.51 at SDCI) doesn't change the estimate.
