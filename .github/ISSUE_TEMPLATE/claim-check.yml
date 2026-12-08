@@ -1,0 +1,65 @@
+name: Check a claim
+description: Say whether a source really says what the library says it does. Easiest from the website's "Check claims" page.
+title: "[Claim check] "
+labels: [claim-check]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. **Open the source yourself first**, then tell us what you found. You don't need to be an expert.
+
+        This is public: your GitHub username, the name you choose and your note can be seen by anyone.
+  - type: input
+    id: project
+    attributes:
+      label: Project
+      description: Filled in when you come from the website.
+      placeholder: library/questions/...
+    validations:
+      required: true
+  - type: input
+    id: claim
+    attributes:
+      label: Claim number
+      description: Filled in when you come from the website.
+      placeholder: C12
+    validations:
+      required: true
+  - type: textarea
+    id: claim_text
+    attributes:
+      label: The claim
+      description: What you're checking. Please leave it as it is.
+  - type: dropdown
+    id: result
+    attributes:
+      label: What did you find?
+      options:
+        - "supported: the source says it"
+        - "partly: only some of it holds"
+        - "unsupported: the source doesn't say it"
+        - "unreachable: I couldn't open the source"
+    validations:
+      required: true
+  - type: textarea
+    id: found
+    attributes:
+      label: Where you found it
+      description: The page, table or number you saw, in a sentence or two. If something differs, say what. Quote at most about 40 words.
+      placeholder: "Page 12, Table 3 shows 2,120, which matches."
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name to show (first time only)
+      description: How you want to appear on the member list. Leave empty to use your GitHub username.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: I opened the source myself and read the part that matters.
+          required: true
+        - label: I understand my GitHub username, this name and my note will be public.
+          required: true
