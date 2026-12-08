@@ -4,8 +4,7 @@ Open work for the institute's repository, newest decisions first. Done items are
 
 ## Next
 
-- [ ] Go public: follow `governance/github-setup.md` ("Before the flip", "The flip", "After the flip").
-- [ ] Have two members try the setup from scratch, ideally one on a Mac, and note where they get stuck.
+- [ ] Have two members try `START-HERE.md` from scratch, ideally one on a Mac, and note where they get stuck.
 - [ ] Finish the pilot question (`library/questions/mha-accelerator-housing-effect`): owner sign-offs, hearing timestamps, next council date.
 - [ ] Link checker for source URLs (report only).
 - [ ] Discord onboarding: sign-up form, contributor terms, then repository invite.
@@ -17,4 +16,3 @@ Open work for the institute's repository, newest decisions first. Done items are
 - Who approves releases.
 - How subject expertise is verified for reviewers.
 - Whether to move the repository to a GitHub organization.
-- Whether to publish the library website (free on GitHub Pages once the repository is public).

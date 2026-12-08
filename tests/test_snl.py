@@ -329,7 +329,7 @@ class Checks(unittest.TestCase):
         self.put("library/questions/q/README.md", question().replace("human_cleaned_by: ann", "human_cleaned_by: bo"))
         self.assertIn("human_cleaned_by must be the owner", self.errors())
         self.put("library/questions/q/README.md", question().replace("title: t", "title: TODO"))
-        self.assertIn("'title' is missing or unfinished", self.errors())
+        self.assertIn("'title' can't be TODO: give it a real value", self.errors())
 
     def test_approved_work_allows_no_gaps(self):
         self.approved()
@@ -387,10 +387,11 @@ class Checks(unittest.TestCase):
 
     def test_setup_prompt_points_to_a_real_skill(self):
         repo = Path(__file__).resolve().parent.parent
-        readme = (repo / "README.md").read_text(encoding="utf-8")
+        start = (repo / "START-HERE.md").read_text(encoding="utf-8")
+        self.assertIn("START-HERE.md", (repo / "README.md").read_text(encoding="utf-8"))
         for top in (".claude", ".agents"):
             path = f"{top}/skills/member-setup/SKILL.md"
-            self.assertIn(path, readme)
+            self.assertIn(path, start)
             skill = (repo / path).read_text(encoding="utf-8")
             self.assertIn("name: member-setup", skill)
             self.assertIn("snl.py join", skill)
@@ -418,6 +419,16 @@ class Checks(unittest.TestCase):
         self.assertIn("Created library/questions/permit-timelines/README.md", out)
         code, out = self.cli("new", "question", "permit-timelines", "--owner", "ann", "--priority", "housing")
         self.assertIn("already exists in library/questions/permit-timelines", str(code))
+
+    def test_new_can_set_the_title(self):
+        self.put("templates/question.md", snl.read(snl.DEFAULT_ROOT / "templates" / "question.md"))
+        code, out = self.cli("new", "question", "bus-lanes", "--owner", "ann", "--priority", "mobility",
+                             "--title", "How much faster are buses in bus lanes?")
+        self.assertNotIn("Give it a title first", out)
+        meta = snl.parse(self.root / "library" / "questions" / "bus-lanes" / "README.md")[0]
+        self.assertEqual(meta["title"], "How much faster are buses in bus lanes?")
+        code, out = self.cli("new", "question", "no-title", "--owner", "ann", "--priority", "mobility")
+        self.assertIn("Give it a title first", out)
 
     def test_join_adds_a_member_safely(self):
         self.put("governance/contributors.json", snl.people_json({"_levels": "member | maintainer",
@@ -578,7 +589,7 @@ class Checks(unittest.TestCase):
         self.put("library/questions/q/d.csv", "voter_id\n1\n")
         lines = snl.report(snl.check(self.root))
         self.assertEqual(lines[0], "library/questions/q: 2 thing(s) to fix")
-        self.assertIn("  - 'title' is missing or unfinished", lines)
+        self.assertIn("  - 'title' can't be TODO: give it a real value", lines)
         self.assertTrue(any(line.startswith("  - d.csv: possible personal data") for line in lines))
         self.assertIn("INDEX.md: 1 thing(s) to fix", lines)
         self.assertEqual(snl.report([]), ["All checks passed."])

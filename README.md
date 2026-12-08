@@ -16,28 +16,13 @@ Open research on housing, transportation and public institutions in the Puget So
 
 ## Joining as a member
 
-New here? The easiest start is to let your AI assistant set things up (next section). Otherwise do **Setup by hand** once, then follow **Your first contribution**. Ask on Discord if you get stuck. Words like *handle*, *slug* and *clean* are explained in `CONTRIBUTING.md`.
+New here? Start with **[START-HERE.md](START-HERE.md)**: your AI assistant sets everything up. Otherwise do **Setup by hand** once, then follow **Your first contribution**. Ask on Discord if you get stuck. Words like *handle*, *slug* and *clean* are explained in `CONTRIBUTING.md`.
 
 **Everything you commit is public,** including your GitHub username, the name you choose to show, and your words. Use GitHub's private "noreply" email (the setup does this for you).
 
 ## Easiest setup: let your AI assistant do it
 
-You need a GitHub account. To join as a member, send your GitHub username to a maintainer on Discord and accept the invitation GitHub emails you. You can also start without an invitation: your assistant will make your own copy (a fork) instead. Then open Claude Code, or another coding assistant, and paste this:
-
-```
-I want to contribute to the Seattle New Liberal Policy Institute research repository on GitHub
-(cwbell33/SNL-PI, public). I'm not a software developer.
-Please set up my computer for it. Do the steps yourself and explain them in plain words:
-1. Make sure Git, Python 3 and the GitHub CLI (gh) are installed. Ask me before installing anything.
-2. Sign me in with "gh auth login --web". I will enter the code on GitHub myself.
-   Then run "gh auth setup-git".
-3. Download the repository into my Documents folder: "gh repo clone cwbell33/SNL-PI" if I have
-   accepted a member invitation, otherwise "gh repo fork cwbell33/SNL-PI --clone".
-4. In the downloaded folder, open .claude/skills/member-setup/SKILL.md
-   (or .agents/skills/member-setup/SKILL.md) and follow it to finish.
-```
-
-It will ask the name you want to show publicly, add you as a member, and show you the library. From then on, ask it in plain words: "start a new question about bus lanes", "save my work", "send it for review".
+Follow **[START-HERE.md](START-HERE.md)**: one page with what you need, a prompt to paste into Claude Code or another coding assistant, and what to ask it afterwards. It's also the page to send someone you're inviting, member or reviewer.
 
 ## Setup by hand (once)
 
@@ -68,11 +53,10 @@ Type these one at a time, changing `permit-timelines` and the other example word
     git switch -c question/permit-timelines
     python tools/snl.py search permit timelines
     python tools/snl.py join --handle yourgithubname --name "Your Name"
-    python tools/snl.py new question permit-timelines --owner yourgithubname --priority housing
+    python tools/snl.py new question permit-timelines --owner yourgithubname --priority housing --title "How long do Seattle building permits take?"
 
 - Run `join` only the first time. It adds you to `governance/contributors.json` as a member, with your GitHub username and the name you choose to show. That file is public, so it holds no contact details.
 - If you work from a fork, `git pull` becomes `git pull upstream main`.
-- `git pull` needs the online repository; skip it if the maintainer says it isn't set up yet.
 - `new` creates `library/questions/permit-timelines/README.md`. Open it in any text editor and replace each `TODO` with real material. See "Filling in a contribution" in `CONTRIBUTING.md`.
 
 When you have filled it in:

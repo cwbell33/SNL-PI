@@ -4,6 +4,8 @@ Plan: a **public** repository on GitHub Free. Anyone can read it and propose cha
 
 Plan limits were checked against docs.github.com on 2026-12-05. Check them again if something on GitHub looks different.
 
+**Status:** done on 2026-12-07. The public copy was made, the flip and the rule test were done, and the website is live on GitHub Pages. The old repository, with Discord usernames in its history, is the private `SNL-PI-ARCHIVE`. The steps below are kept as the record, and for setting up a new repository, such as under an organization.
+
 ## Who can do what
 
 | Who | Can |
@@ -12,7 +14,7 @@ Plan limits were checked against docs.github.com on 2026-12-05. Check them again
 | Members (collaborators with write access) | Push their own branches to this repository and open pull requests. They can't merge into `main` without a code owner's approval. |
 | Data reviewers (code owners of `library/datasets/`) | Approve changes to datasets, and record data reviews (`reviews/data.md`). |
 | Claims reviewers (code owners of `library/questions/`) | Approve changes to research questions, and record claims reviews (`reviews/claims.md`). |
-| Admin (the owner) | Settings, rulesets and membership. Merges their own pull requests without a second approval (the ruleset bypass). |
+| Admin (the owner) | Settings, rulesets and membership. Merges their own pull requests without a second approval (the ruleset bypass). A repository on a personal account has only this one admin; other maintainers are reviewers of both kinds. |
 
 ## Before the flip
 
@@ -89,7 +91,7 @@ Each step is a page in the repository's **Settings**.
 1. **Invite them.** Ask for their GitHub username on Discord. Then go to the repository's **Settings > Collaborators > Add people** and invite them, with the **Write** role.
 2. **Send this welcome message:**
 
-   > Welcome! GitHub just emailed you an invitation to our research repository; accept it first. Then open the repository's README (https://github.com/cwbell33/SNL-PI#readme), copy the prompt under "Easiest setup", and paste it into Claude Code or another coding assistant. It sets up your computer, adds you as a member, and shows you the library. The repository is public, so it will ask the name you want to show; your contact details stay off it. Ask here if you get stuck.
+   > Welcome! GitHub just emailed you an invitation to our research repository; accept it first. Then open https://github.com/cwbell33/SNL-PI/blob/main/START-HERE.md, copy the prompt in step 2, and paste it into Claude Code or another coding assistant. It sets up your computer, adds you as a member, and shows you the library. The repository is public, so it will ask the name you want to show; your contact details stay off it. Ask here if you get stuck.
 
 3. **Approve their "Add … as a member" pull request** when they post it. It changes only `governance/contributors.json` and gives them the `member` level.
 4. **To make someone a reviewer,** do both in one pull request:

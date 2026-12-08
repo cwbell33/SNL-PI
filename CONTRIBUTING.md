@@ -103,4 +103,4 @@ On GitHub, `.github/CODEOWNERS` follows the same split: data reviewers approve c
 2. Rewrite as a brief of about two pages. Re-verify numbers and sources.
 3. A release approver (editor or maintainer) adds their handle in their own commit.
 
-`publications/` is still inside the private repository. Copy releases to a public site or repo only after approval.
+This repository is public, so `publications/` is readable as soon as a brief merges. A brief counts as released only once a release approver has signed it.
