@@ -2,7 +2,7 @@
 
 For the question [Net housing effect of Seattle's MHA Accelerator fee cut](README.md).
 
-**Status, 2026-12-04.** Compiled by an AI agent (Claude Code) for cwbell33. Each entry was checked to exist on the linked page, and its summary comes only from that page's abstract or listing. **No one has read the full papers yet.** Numbers are as stated in abstracts. Before any entry supports a claim, a member reads it, corrects the summary, and adds a row with their handle to the Sources table in README.md.
+**Status, 2026-12-04; section F2 and entry 23 added 2026-12-07.** Compiled by an AI agent (Claude Code) for cwbell33. Each entry was checked to exist on the linked page, and its summary comes only from that page's abstract or listing. **No one has read the full papers yet.** Numbers are as stated in abstracts. Before any entry supports a claim, a member reads it, corrects the summary, and adds a row with their handle to the Sources table in README.md.
 
 **Evidence type**, per AGENTS.md:
 
@@ -217,15 +217,22 @@ Added 2026-12-04 to fill the gap noted under Asquith, Mast and Reed. These estim
 
 ### 15. Mense (2025), "The Impact of New Housing Supply on the Distribution of Rents"
 
-- **Citation:** Andreas Mense. *Journal of Political Economy Macroeconomics*, 2025. DOI 10.1086/733977. Open access: https://researchonline.lse.ac.uk/id/eprint/127192 (CC BY-NC 4.0).
+- **Citation:** Andreas Mense (Institute for Employment Research, Nuremberg, and London School of Economics). *Journal of Political Economy Macroeconomics* 3(1), March 2025. DOI 10.1086/733977. Open access, published version: https://researchonline.lse.ac.uk/id/eprint/127192 (CC BY-NC 4.0). Page numbers below are the PDF pages of the LSE copy, which adds a cover page.
 - **Type:** Peer-reviewed.
-- **Setting and method:** German local rental markets. Weather shocks delay housing completions, giving quasi-random variation in how much new supply arrives.
-- **Findings (abstract):**
-  - "A 1% increase in new supply (i) lowers average rents by 0.19%, (ii) effectively reduces rents of lower-quality units, and (iii) disproportionately increases the number of second-hand units available for rent."
-  - "The impact on rents is equally strong in high-demand markets."
-  - The mechanism is moving chains that "free up units in all market segments."
-  - The estimate "translates into a short-run demand price elasticity of −0.025."
-- **For our question:** The closest thing found to a citywide, causal, marginal estimate, which is what a temporary fee change is. "1% more new supply" means 1% more completions in a year, not 1% more total housing. It's from Germany, so transferring it to Seattle needs a justification.
+- **Full text read by the agent on 2026-12-07; member to confirm.**
+- **Setting and method:**
+  - 94 German planning regions, 2011-2018, a period of strong rent growth.
+  - Weather shocks delay housing completions, which makes the amount of new supply arriving in a given year close to random (PDF p. 3).
+- **Findings:**
+  - "A 1% increase in new supply (i) lowers average rents by 0.19%, (ii) effectively reduces rents of lower-quality units, and (iii) disproportionately increases the number of second-hand units available for rent" (abstract).
+  - **It's a flow measure.** The main text calls it a "rent price elasticity with respect to the flow of new supply" (PDF p. 17): 1% more homes completed in a year, not 1% more homes in total.
+  - **Germany builds slowly.** "The average annual new supply at PR level is 0.48% of the stock" (PDF p. 19). On that basis the paper converts the estimate into a short-run demand price elasticity of −0.025, with a 95% confidence interval of −0.074 to −0.015.
+  - **The paper's own model gives larger effects:** −0.44 when the new supply is owner-occupied, and −0.79 when it is rental (PDF p. 3, footnote 2).
+  - **The effect reaches the whole market.** It ranges from about −0.13 at the cheap end to −0.28 at the top. Each new home brings about four second-hand rentals onto the market through moving chains, and the effect is "equally strong in high-demand markets" (abstract; PDF p. 3).
+- **For our question:** The closest thing found to a citywide, causal, marginal estimate, which is what a temporary fee change is. It is from Germany, so transferring it to Seattle needs care:
+  - The estimate is used as a flow elasticity, which matches the paper.
+  - Seattle builds 1.2% to 2.0% of its stock a year, 2.5 to 4 times Germany's 0.48%. If rents respond to homes added relative to all homes, rather than to the percentage change in the yearly flow, the same 1% rise in Seattle's flow adds more homes, and the rent effect would be larger.
+  - Together with the larger model-based figures, that suggests the estimate's rent range is more likely too low than too high. It's still a short-run estimate.
 - **Opened by:** TODO
 
 ### 16. Anenberg and Kung (2020), "Can More Housing Supply Solve the Affordability Crisis? Evidence from a Neighborhood Choice Model"
@@ -265,7 +272,48 @@ Added 2026-12-04 to fill the gap noted under Asquith, Mast and Reed. These estim
   - It's theory and 1970s California case studies, not evidence about Seattle's MHA, which is a fee-based program whose money is spent through the Office of Housing's competitive awards rather than outside budget oversight. Cite it for the framework, not for magnitudes.
 - **Opened by:** TODO
 
-## G. Seattle reports (government; context only)
+## F2. Temporary incentives and deadlines
+
+Added 2026-12-07 for caveat 1 in [estimate.md](estimate.md): the Accelerator is temporary, and most of the studies above are about permanent changes. Same rules as above: summaries come from what the agent opened, and no member has read these yet.
+
+### 19. House and Shapiro (2008), "Temporary Investment Tax Incentives: Theory with Evidence from Bonus Depreciation"
+
+- **Citation:** Christopher L. House and Matthew D. Shapiro. *American Economic Review* 98(3): 737-768. DOI 10.1257/aer.98.3.737. Full text as read: the authors' copy of the published version, https://public.websites.umich.edu/~shapiro/papers/aer2008.pdf
+- **Type:** Peer-reviewed.
+- **The framework (full text, read by the agent; member to confirm):**
+  - For long-lived capital and a short-lived subsidy, timing is extremely sensitive to price: the abstract says the intertemporal elasticity "is nearly infinite." Firms that would have invested later invest during the subsidy instead.
+  - When the subsidy expires, investment "will simply return to its steady-state value"; the reduction in later investment "is spread out over a long period of time" (p. 742). So no sharp collapse is predicted after the window, just fewer projects for years.
+  - It needs few assumptions: a stable supply curve, long-lived investment and a "sufficiently temporary" policy (p. 742).
+- **Evidence:** bonus depreciation in 2002-2004. Investment in qualifying long-lived equipment rose sharply. The estimated supply elasticity is "between 6 and 14" (abstract).
+- **Authors' caveat that matters here:** the expiration didn't show up clearly in their data. They suggest projects with long time-to-build and lead times, such as buildings and other structures, can't respond quickly (p. 757).
+- **For our question:** Buildings last for decades, so the theory predicts the Accelerator mostly moves projects *into* the window rather than adding them. But housing has long lead times, which slows the response, and the authors flag exactly that. It is about business equipment, not housing, so use it for the direction and the mechanism, not the size.
+- **Opened by:** TODO
+
+### 20. Mian and Sufi (2012), "The Effects of Fiscal Stimulus: Evidence from the 2009 Cash for Clunkers Program"
+
+- **Citation:** Atif Mian and Amir Sufi. *Quarterly Journal of Economics* 127(3): 1107-1142. https://ideas.repec.org/a/oup/qjecon/v127y2012i3p1107-1142.html
+- **Type:** Peer-reviewed.
+- **Findings (abstract):** The program brought forward about 370,000 extra car purchases in July and August 2009. There was "strong evidence of reversal": high-exposure areas bought fewer cars in the 10 months after it ended, "which offset most of the initial purchases."
+- **For our question:** The clearest evidence that a short, temporary incentive can mostly move purchases in time rather than add them. Cars aren't buildings, so this shows the risk, not its size for housing.
+- **Opened by:** TODO
+
+### 21. Berger, Turner and Zwick (2020), "Stimulating Housing Markets"
+
+- **Citation:** David Berger, Nicholas Turner and Eric Zwick. *Journal of Finance* 75(1): 277-321. DOI 10.1111/jofi.12847. https://ideas.repec.org/a/bla/jfinan/v75y2020i1p277-321.html
+- **Type:** Peer-reviewed.
+- **Findings (abstract):** The temporary First-Time Homebuyer Credit raised home sales by 490,000 (9.8%). The response "did not reverse immediately": demand came "from several years in the future."
+- **For our question:** A housing case where a temporary incentive pulled activity forward by years, without a sharp drop right after. It is about buyers, not builders, so it bears on timing patterns only.
+- **Opened by:** TODO
+
+### 22. Cunningham (2007), "Growth Controls, Real Options, and Land Development"
+
+- **Citation:** Christopher R. Cunningham. *Review of Economics and Statistics* 89(2): 343-358. https://ideas.repec.org/a/tpr/restat/v89y2007i2p343-358.html
+- **Type:** Peer-reviewed. Seattle-area data.
+- **Findings (abstract):** Land may be left undeveloped "to preserve its real-option value." After the urban growth boundary around Seattle, development outside it fell 28% to 39%, and price volatility was "no longer a deterrent to development."
+- **For our question:** The real-options view of timing, tested on Seattle-area land. Owners delay building while waiting has value. A discount that expires adds a cost to waiting, so it should speed up projects being held back, which fits the Accelerator's foundation deadlines. It doesn't measure fee effects.
+- **Opened by:** TODO
+
+## G. Government reports (Seattle and Portland; context only)
 
 ### 18. BERK Consulting and Heartland (2025), "Seattle Mandatory Housing Affordability Five Year Evaluation"
 
@@ -298,10 +346,23 @@ Added 2026-12-04 to fill the gap noted under Asquith, Mast and Reed. These estim
   - **Fee share differs from Krimmel and Wang:** 95% here covers all project types through 2023, while Krimmel and Wang's 98% covers the first full year.
 - **Opened by:** TODO
 
+### 23. Portland Housing Bureau (2018), "18-Month Review of Inclusionary Housing Program"
+
+- **Citation:** Memo to the Housing Director, September 26, 2018. https://efiles.portlandoregon.gov/Record/12325043/File/Document. A one-year memo from the Bureau of Planning and Sustainability, February 9, 2018 (draft), says the same: https://efiles.portlandoregon.gov/record/11663585/file/document
+- **Type:** Government report; context only.
+- **What it reports (read by the agent; member to confirm):**
+  - Before Portland's inclusionary rules took effect on February 1, 2017, "an estimated 19,000 residential total units were vested" between March 5, 2016 and February 1, 2017. The memo calls that "4-5 years' worth" of the multifamily housing the city needs.
+  - Eighteen months later, 8,294 units in buildings of 20 or more from that pre-deadline pipeline were still in permitting.
+  - The one-year memo found new applications "significantly slower" after the deadline, and also points to higher construction costs, tighter lending and flattening rents.
+- **For our question:** A nearby city where a deadline moved a very large volume of filings forward. Vesting didn't mean building: much of the rush was still unbuilt 18 months later. That's the mirror image of the Accelerator, a cost added rather than removed, and the reports can't separate the deadline from the market.
+- **Opened by:** TODO
+
 ### Still to read
 
 - Seattle Office of Housing, 2025 MHA Annual Report (payments and affordable units by year): https://seattle.gov/documents/Departments/Housing/Reports/MHAReports/2025_MHA_Annual_Report.pdf
 - University of Washington evaluation of Seattle's Multifamily Tax Exemption (2024), a related incentive program: https://seattle.gov/documents/Departments/Housing/ProgramsInitiatives/MFTEReauthorization/UW_MFTE_FinalReport_112224.pdf
+- Cunningham (2006), "House price uncertainty, timing of development, and vacant land prices: Evidence for real options in Seattle," *Journal of Urban Economics* 59(1): 1-31, DOI 10.1016/j.jue.2005.08.003. Seattle parcel data. The publisher's page asked for a human check (captcha) on 2026-12-07, and no index carried the abstract, so it hasn't been opened. TODO: read it through a library copy.
+- New York City's 421-a tax exemption expired in June 2022, after a reported surge in permits. The City Planning department's brief on the first half of 2022 didn't download on 2026-12-07: https://www.nyc.gov/assets/planning/download/pdf/planning-level/housing-economy/permitting-first-half-of-2022-info-brief.pdf
 - City of Seattle, Summary of MHA Production Modeling: https://seattle.gov/Documents/Departments/HALA/Policy/Summary%20of%20MHA%20Production%20Modeling.pdf
 
 ## Toward a working model

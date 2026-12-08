@@ -1,0 +1,50 @@
+table,area_group,zone_or_tier,dollars_per_sq_ft,as_shown
+A,Zones listed by name,DH1/45,,Not applicable
+A,Zones listed by name,DH2/55,,Not applicable
+A,Zones listed by name,DH2/75,16.85,$16.85
+A,Zones listed by name,DH2/85,,Not applicable
+A,Zones listed by name,DMC 75,16.85,$16.85
+A,Zones listed by name,DMC 85/75-170,27.42,$27.42
+A,Zones listed by name,DMC 95,16.85,$16.85
+A,Zones listed by name,DMC 145,15.95,$15.95
+A,Zones listed by name,DMC 170,7.27,$7.27
+A,Zones listed by name,DMC 240/290-440,10.90,$10.90
+A,Zones listed by name,DMC 340/290-440,10.90,$10.90
+A,Zones listed by name,DMR/C 75/75-95,27.42,$27.42
+A,Zones listed by name,DMR/C 75/75-170,27.42,$27.42
+A,Zones listed by name,DMR/C 95/75,16.85,$16.85
+A,Zones listed by name,DMR/C 145/75,13.53,$13.53
+A,Zones listed by name,DMR/C 280/125,15.95,$15.95
+A,Zones listed by name,DMR/R 95/65,16.85,$16.85
+A,Zones listed by name,DMR/R 145/65,13.53,$13.53
+A,Zones listed by name,DMR/R 280/65,15.95,$15.95
+A,Zones listed by name,DOC1 U/450-U,15.86,$15.86
+A,Zones listed by name,DOC2 500/300-550,13.55,$13.55
+A,Zones listed by name,DRC 85-170,13.22,$13.22
+A,Zones listed by name,IDM-65-150,,Not applicable
+A,Zones listed by name,IDM-75-85,,Not applicable
+A,Zones listed by name,IDM 85/85-170,27.42,$27.42
+A,Zones listed by name,IDM 165/85-170,27.42,$27.42
+A,Zones listed by name,All IDR and IDR/C zones,27.42,$27.42
+A,Zones listed by name,PMM-85,,Not applicable
+A,Zones listed by name,All PSM zones,,Not applicable
+A,Zones listed by name,SM-NG 145,16.04,$16.04
+A,Zones listed by name,SM-NG 240,24.21,$24.21
+A,Zones listed by name,SM-SLU 85/65-160,,Not applicable
+A,Zones listed by name,SM-SLU 85-280,13.22,$13.22
+A,Zones listed by name,SM-SLU 100/95,9.91,$9.91
+A,Zones listed by name,SM-SLU 100/65-145,10.24,$10.24
+A,Zones listed by name,SM-SLU 145,10.24,$10.24
+A,Zones listed by name,SM-SLU 175/85-280,13.22,$13.22
+A,Zones listed by name,SM-SLU 240/125-440,13.22,$13.22
+A,Zones listed by name,SM-SLU/R 65/95,16.85,$16.85
+A,Zones listed by name,SM-U 85,17.51,$17.51
+B,Low,Zones with an (M) suffix,9.25,$9.25
+B,Low,Zones with an (M1) suffix,14.87,$14.87
+B,Low,Zones with an (M2) suffix,16.52,$16.52
+B,Medium,Zones with an (M) suffix,17.25,$17.25
+B,Medium,Zones with an (M1) suffix,26.43,$26.43
+B,Medium,Zones with an (M2) suffix,29.40,$29.40
+B,High,Zones with an (M) suffix,27.42,$27.42
+B,High,Zones with an (M1) suffix,39.31,$39.31
+B,High,Zones with an (M2) suffix,43.28,$43.28

@@ -1,0 +1,50 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='920' height='470' viewBox='0 0 920 470' role='img' aria-label='Diagram of the estimate, from the MHA fee to rent savings, with the temporary-cut and revenue qualifications'>
+<defs><marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#6b6b6b'/></marker></defs>
+<rect width='920' height='470' fill='white'/>
+<text x='40' y='30' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='17' font-weight='bold' fill='#222222' text-anchor='start'>Figure 1. How the estimate gets from the fee to rents</text>
+<text x='40' y='52' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#6b6b6b' text-anchor='start'>If the cut were permanent, for a typical Medium-area project. Each box is a step in estimate.md.</text>
+<rect x='40' y='86' width='250' height='78' rx='8' fill='#eef5fb' stroke='#0072B2'/>
+<text x='52' y='108' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0072B2' text-anchor='start'>Step 1. The fee</text>
+<text x='52' y='130' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>About 3.2% of the cost of a</text>
+<text x='52' y='148' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>typical Medium-area home</text>
+<line x1='165.0' y1='164' x2='165.0' y2='188' stroke='#6b6b6b' stroke-width='2' marker-end='url(#arrow)'/>
+<rect x='40' y='190' width='250' height='78' rx='8' fill='#eef5fb' stroke='#0072B2'/>
+<text x='52' y='212' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0072B2' text-anchor='start'>Step 2. The cut</text>
+<text x='52' y='234' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>Cutting it 60-80% is like raising the</text>
+<text x='52' y='252' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>builder's price 1.9% to 2.6%</text>
+<line x1='165.0' y1='268' x2='165.0' y2='292' stroke='#6b6b6b' stroke-width='2' marker-end='url(#arrow)'/>
+<rect x='40' y='294' width='250' height='78' rx='8' fill='#eef5fb' stroke='#0072B2'/>
+<text x='52' y='316' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0072B2' text-anchor='start'>Step 2. More homes</text>
+<text x='52' y='338' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>0.6% to 2.3% more homes</text>
+<text x='52' y='356' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>over about a decade</text>
+<rect x='380' y='86' width='250' height='78' rx='8' fill='#eef5fb' stroke='#0072B2'/>
+<text x='392' y='108' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0072B2' text-anchor='start'>Step 3. New homes a year</text>
+<text x='392' y='130' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>2.9% to 18.8% more</text>
+<text x='392' y='148' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>new homes each year</text>
+<line x1='505.0' y1='164' x2='505.0' y2='188' stroke='#6b6b6b' stroke-width='2' marker-end='url(#arrow)'/>
+<rect x='380' y='190' width='250' height='78' rx='8' fill='#eef5fb' stroke='#0072B2'/>
+<text x='392' y='212' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0072B2' text-anchor='start'>Step 3. Rents</text>
+<text x='392' y='234' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>Average rents 0.5% to</text>
+<text x='392' y='252' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>3.6% lower</text>
+<line x1='505.0' y1='268' x2='505.0' y2='292' stroke='#6b6b6b' stroke-width='2' marker-end='url(#arrow)'/>
+<rect x='380' y='294' width='250' height='78' rx='8' fill='#eef5fb' stroke='#0072B2'/>
+<text x='392' y='316' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0072B2' text-anchor='start'>Step 4. For renters</text>
+<text x='392' y='338' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>$33 to $215 million a year,</text>
+<text x='392' y='356' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>of $6.0 billion total rent</text>
+<path d='M290 333.0 H335 V125.0 H378' fill='none' stroke='#6b6b6b' stroke-width='2' marker-end='url(#arrow)'/>
+<rect x='670' y='86' width='240' height='118' rx='8' fill='#fdf3e1' stroke='#E69F00'/>
+<text x='682' y='108' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#8a5a00' text-anchor='start'>But the cut is temporary (Step 6)</text>
+<text x='682' y='130' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>Research says it mostly brings</text>
+<text x='682' y='148' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>projects forward rather than</text>
+<text x='682' y='166' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>adding them. Read these boxes</text>
+<text x='682' y='184' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>as a ceiling.</text>
+<rect x='670' y='236' width='240' height='118' rx='8' fill='#fdf3e1' stroke='#E69F00'/>
+<text x='682' y='258' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#8a5a00' text-anchor='start'>And it costs MHA money (Step 5)</text>
+<text x='682' y='280' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>Vested projects: from −$138 million</text>
+<text x='682' y='298' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>to +$35 million, one-time.</text>
+<text x='682' y='316' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>New projects pulled into the</text>
+<text x='682' y='334' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#222222' text-anchor='start'>window: ~$9-10 million per 1,000.</text>
+<text x='40' y='418' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='start'>Inputs: City of Seattle 2025 MHA evaluation (fee share); Baum-Snow and Han (2024) and Saiz (2010) (supply response); Census ACS 2025 and</text>
+<text x='40' y='434' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='start'>Building Permits Survey (build rate, total rent); Mense (2025) (rents); CB 121334 and its fiscal note (cut sizes, revenue). Datasets in</text>
+<text x='40' y='450' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='start'>library/datasets/; numbers recomputed from them by figures.py, matching estimate.md. Draft: not yet reviewed.</text>
+</svg>

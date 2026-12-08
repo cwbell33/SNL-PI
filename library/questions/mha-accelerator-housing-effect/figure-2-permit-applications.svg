@@ -1,0 +1,100 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='470' viewBox='0 0 760 470' role='img' aria-label='Bar chart of homes in new-housing permit applications in Seattle by year, 2012 to 2026'>
+<rect width='760' height='470' fill='white'/>
+<text x='70' y='28' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='17' font-weight='bold' fill='#222222' text-anchor='start'>Figure 2. Applications for new housing in Seattle have fallen sharply</text>
+<text x='70' y='50' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#6b6b6b' text-anchor='start'>Homes in building permit applications for new housing, by the year the City accepted the application as complete</text>
+<line x1='70' x2='740' y1='380.0' y2='380.0' stroke='#e3e3e3'/>
+<text x='62' y='384.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#6b6b6b' text-anchor='end'>0</text>
+<line x1='70' x2='740' y1='307.5' y2='307.5' stroke='#e3e3e3'/>
+<text x='62' y='311.5' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#6b6b6b' text-anchor='end'>5,000</text>
+<line x1='70' x2='740' y1='235.0' y2='235.0' stroke='#e3e3e3'/>
+<text x='62' y='239.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#6b6b6b' text-anchor='end'>10,000</text>
+<line x1='70' x2='740' y1='162.5' y2='162.5' stroke='#e3e3e3'/>
+<text x='62' y='166.5' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#6b6b6b' text-anchor='end'>15,000</text>
+<line x1='70' x2='740' y1='90.0' y2='90.0' stroke='#e3e3e3'/>
+<text x='62' y='94.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#6b6b6b' text-anchor='end'>20,000</text>
+<rect x='74.0' y='366.2' width='36.7' height='13.8' fill='#009E73'/>
+<rect x='74.0' y='362.5' width='36.7' height='3.7' fill='#E69F00'/>
+<rect x='74.0' y='252.3' width='36.7' height='110.1' fill='#0072B2'/>
+<text x='92.33333333333333' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2012</text>
+<text x='92.33333333333333' y='247.313' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>8.8k</text>
+<rect x='118.7' y='357.6' width='36.7' height='22.4' fill='#009E73'/>
+<rect x='118.7' y='352.6' width='36.7' height='5.0' fill='#E69F00'/>
+<rect x='118.7' y='238.6' width='36.7' height='114.1' fill='#0072B2'/>
+<text x='137.0' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2013</text>
+<text x='137.0' y='233.567' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>9.8k</text>
+<rect x='163.3' y='354.8' width='36.7' height='25.2' fill='#009E73'/>
+<rect x='163.3' y='348.9' width='36.7' height='5.8' fill='#E69F00'/>
+<rect x='163.3' y='239.1' width='36.7' height='109.8' fill='#0072B2'/>
+<text x='181.66666666666666' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2014</text>
+<text x='181.66666666666666' y='234.10349999999997' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>9.7k</text>
+<rect x='208.0' y='356.5' width='36.7' height='23.5' fill='#009E73'/>
+<rect x='208.0' y='349.3' width='36.7' height='7.2' fill='#E69F00'/>
+<rect x='208.0' y='225.3' width='36.7' height='124.0' fill='#0072B2'/>
+<text x='226.33333333333334' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2015</text>
+<text x='226.33333333333334' y='220.27049999999997' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>10.7k</text>
+<rect x='252.7' y='356.0' width='36.7' height='24.0' fill='#009E73'/>
+<rect x='252.7' y='346.6' width='36.7' height='9.4' fill='#E69F00'/>
+<rect x='252.7' y='150.2' width='36.7' height='196.5' fill='#0072B2'/>
+<text x='271.0' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2016</text>
+<text x='271.0' y='145.17499999999995' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>15.8k</text>
+<rect x='297.3' y='356.6' width='36.7' height='23.4' fill='#009E73'/>
+<rect x='297.3' y='345.2' width='36.7' height='11.4' fill='#E69F00'/>
+<rect x='297.3' y='239.5' width='36.7' height='105.6' fill='#0072B2'/>
+<text x='315.66666666666663' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2017</text>
+<text x='315.66666666666663' y='234.5385' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>9.7k</text>
+<rect x='342.0' y='355.8' width='36.7' height='24.2' fill='#009E73'/>
+<rect x='342.0' y='335.5' width='36.7' height='20.4' fill='#E69F00'/>
+<rect x='342.0' y='225.3' width='36.7' height='110.1' fill='#0072B2'/>
+<text x='360.3333333333333' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2018</text>
+<text x='360.3333333333333' y='220.34300000000002' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>10.7k</text>
+<rect x='386.7' y='362.1' width='36.7' height='17.9' fill='#009E73'/>
+<rect x='386.7' y='343.0' width='36.7' height='19.2' fill='#E69F00'/>
+<rect x='386.7' y='227.1' width='36.7' height='115.8' fill='#0072B2'/>
+<text x='404.99999999999994' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2019</text>
+<text x='404.99999999999994' y='222.14100000000002' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>10.5k</text>
+<rect x='431.3' y='357.9' width='36.7' height='22.1' fill='#009E73'/>
+<rect x='431.3' y='342.9' width='36.7' height='15.1' fill='#E69F00'/>
+<rect x='431.3' y='95.3' width='36.7' height='247.6' fill='#0072B2'/>
+<text x='449.66666666666663' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2020</text>
+<text x='449.66666666666663' y='90.27799999999999' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>19.6k</text>
+<rect x='476.0' y='354.8' width='36.7' height='25.2' fill='#009E73'/>
+<rect x='476.0' y='339.8' width='36.7' height='15.0' fill='#E69F00'/>
+<rect x='476.0' y='207.2' width='36.7' height='132.6' fill='#0072B2'/>
+<text x='494.3333333333333' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2021</text>
+<text x='494.3333333333333' y='202.2325' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>11.9k</text>
+<rect x='520.7' y='350.6' width='36.7' height='29.4' fill='#009E73'/>
+<rect x='520.7' y='335.2' width='36.7' height='15.4' fill='#E69F00'/>
+<rect x='520.7' y='173.7' width='36.7' height='161.6' fill='#0072B2'/>
+<text x='539.0' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2022</text>
+<text x='539.0' y='168.6505' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>14.2k</text>
+<rect x='565.3' y='360.6' width='36.7' height='19.4' fill='#009E73'/>
+<rect x='565.3' y='352.8' width='36.7' height='7.9' fill='#E69F00'/>
+<rect x='565.3' y='264.8' width='36.7' height='87.9' fill='#0072B2'/>
+<text x='583.6666666666666' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2023</text>
+<text x='583.6666666666666' y='259.812' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>7.9k</text>
+<rect x='610.0' y='354.5' width='36.7' height='25.5' fill='#009E73'/>
+<rect x='610.0' y='350.1' width='36.7' height='4.4' fill='#E69F00'/>
+<rect x='610.0' y='285.2' width='36.7' height='64.9' fill='#0072B2'/>
+<text x='628.3333333333334' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2024</text>
+<text x='628.3333333333334' y='280.199' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>6.5k</text>
+<rect x='654.7' y='355.8' width='36.7' height='24.2' fill='#009E73'/>
+<rect x='654.7' y='352.7' width='36.7' height='3.0' fill='#E69F00'/>
+<rect x='654.7' y='319.0' width='36.7' height='33.7' fill='#0072B2'/>
+<text x='673.0' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2025</text>
+<text x='673.0' y='314.0275' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>4.2k</text>
+<rect x='699.3' y='363.3' width='36.7' height='16.7' fill='#009E73'/>
+<rect x='699.3' y='359.3' width='36.7' height='3.9' fill='#E69F00'/>
+<rect x='699.3' y='346.2' width='36.7' height='13.1' fill='#0072B2'/>
+<text x='717.6666666666666' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='middle'>2026*</text>
+<text x='717.6666666666666' y='341.215' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='middle'>2.3k</text>
+<line x1='70' x2='740' y1='380' y2='380' stroke='#222222'/>
+<rect x='70' y='64' width='12' height='12' fill='#0072B2'/>
+<text x='87' y='75' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='start'>20 or more homes on one permit</text>
+<rect x='300' y='64' width='12' height='12' fill='#E69F00'/>
+<text x='317' y='75' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='start'>5-19 homes on one permit</text>
+<rect x='530' y='64' width='12' height='12' fill='#009E73'/>
+<text x='547' y='75' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#222222' text-anchor='start'>1-4 homes on one permit</text>
+<text x='70' y='422' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='start'>* 2026 covers January to November only. Homes are gross homes added; a project can have more than one permit.</text>
+<text x='70' y='440' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='start'>Source: City of Seattle open data, "Building Permits" (SDCI), new-building permits adding housing; cataloged as</text>
+<text x='70' y='456' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#6b6b6b' text-anchor='start'>library/datasets/seattle-new-housing-permits-monthly-sdci, data through 2026-11. Chart: figures.py.</text>
+</svg>

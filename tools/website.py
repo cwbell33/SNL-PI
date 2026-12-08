@@ -500,6 +500,10 @@ def review_status(item):
         found = reviews.get(role)
         parts.append(f"{role} reviewed by {found[0]}" if found and found[1] == "pass"
                      else f"{role} not yet reviewed")
+    claims = item.get("claims")
+    if claims and claims["claims"]:
+        parts.append(f"{claims['checked']} of {claims['claims']} claims checked against their sources"
+                     + (f" ({claims['must_checked']} of {claims['must']} must-check)" if claims["must"] else ""))
     return "; ".join(parts)
 
 
@@ -804,7 +808,8 @@ def todo_page(items, people):
     people = people or {}
     reviewers = {role: {h for h, p in people.items() if role in as_list(p.get("reviews"))}
                  for role in snl.REVIEW_KINDS}
-    groups = {"owner": [], "data": [], "claims": [], "returned": []}
+    groups = {"owner": [], "check": [], "data": [], "claims": [], "returned": []}
+    members = set(people)
     for item in sorted(items, key=lambda i: i["title"].lower()):
         if item["stage"] == "public":
             continue
@@ -824,6 +829,15 @@ def todo_page(items, people):
         if needs:
             groups["owner"].append(({owner}, f'{link_to(item)} <span class="hint">{esc(owner)}: '
                                               f'{esc("; ".join(needs))}</span>'))
+        claims = item.get("claims")
+        if claims and claims["checked"] < claims["claims"]:
+            must = claims["must"] - claims["must_checked"]
+            left = claims["claims"] - claims["checked"]
+            ledger = f'{item["path"]}/reviews/{snl.LEDGER_FILE}'
+            groups["check"].append((members, f'{link_to(item)} <span class="hint">'
+                                    f'{esc(plural(left, "claim"))} to check'
+                                    + (f', {must} of them must-check' if must else "")
+                                    + f': open <code>{esc(ledger)}</code></span>'))
         reviews = item.get("reviews", {})
         for role in snl.REVIEW_KINDS:
             if item["type"] not in snl.REVIEWS_FOR[role]:
@@ -842,6 +856,9 @@ def todo_page(items, people):
               + '</select> can do</label>')
     titles = {"owner": ("Waiting on the owner", "Sign-offs, sources to open, TODOs and failing checks. Only the "
                                                 "owner, or the person who opened a source, can fill these in."),
+              "check": ("Claims any member can check", "Open the claims ledger, pick an unchecked claim (must-check "
+                                                      "ones first), open its source yourself, and record what you "
+                                                      "found. See \"Checking claims\" in CONTRIBUTING.md."),
               "data": ("Waiting for a data review", "Numbers, files and scripts, checked by a data reviewer who "
                                                     "didn't write the work."),
               "claims": ("Waiting for a claims review", "What the text says, checked against its sources by a "
