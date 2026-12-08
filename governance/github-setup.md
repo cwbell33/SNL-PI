@@ -82,7 +82,7 @@ Each step is a page in the repository's **Settings**.
 
 1. **Check access from a private browser window,** signed out. You should be able to read the repository, but not change anything.
 2. **Test the rules with a throwaway pull request:** for example, a CSV with a `voter_id` column. It must fail `checks` and wait for a code owner.
-3. **Optional, free website hosting:** turn on **Pages** with a workflow that runs `python tools/snl.py site` and publishes `site/`. Anyone could then browse the library website. It shows nothing that isn't already public in the repository.
+3. **Free website hosting:** in **Settings > Pages**, set **Source** to **GitHub Actions**. The `website` workflow (`.github/workflows/pages.yml`) then runs `python tools/snl.py site` and publishes it at https://cwbell33.github.io/SNL-PI/ each time `main` changes. To rebuild by hand, open **Actions > website > Run workflow**. The site shows nothing that isn't already public in the repository.
 
 ## Welcoming a new member
 
@@ -100,7 +100,7 @@ Each step is a page in the repository's **Settings**.
 
 ## Later: an organization
 
-A free GitHub organization puts the repository under the institute's name instead of a personal account. It also adds finer roles, such as Triage for members who moderate comments without changing files, and reviewer teams like `@org/housing-reviewers` in `CODEOWNERS`. To move, use **Settings > General > Danger Zone > Transfer**. The history, issues and pull requests move with it, and the old address redirects.
+A free GitHub organization puts the repository under the institute's name instead of a personal account. It also adds finer roles, such as Triage for members who moderate comments without changing files, and reviewer teams like `@org/housing-reviewers` in `CODEOWNERS`. To move, use **Settings > General > Danger Zone > Transfer**. The history, issues and pull requests move with it, and the old address redirects. The website moves to `<org>.github.io/SNL-PI/`, and the old website address does not redirect, so update the links in `README.md`.
 
 ## Known limits
 
