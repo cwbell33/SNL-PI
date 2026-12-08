@@ -76,11 +76,11 @@ def main():
             by_month = {r["month"][:7]: r for r in found}
             for month in months(START, last_month):
                 r = by_month.get(month, {})
-                rows.append({"month": month, "date_basis": basis, "size_class": size,
+                rows.append({"year": month[:4], "month": month, "date_basis": basis, "size_class": size,
                              "permits": int(float(r.get("permits", 0))),
                              "homes": int(float(r.get("homes", 0) or 0))})
     with (HERE / "permits_by_month.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["month", "date_basis", "size_class", "permits", "homes"],
+        writer = csv.DictWriter(f, fieldnames=["year", "month", "date_basis", "size_class", "permits", "homes"],
                                 lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)

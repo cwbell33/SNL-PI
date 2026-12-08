@@ -13,6 +13,7 @@ One row per month, date basis and project size, from January 2012 to the last co
 
 | Column | Meaning |
 | --- | --- |
+| year | Calendar year of the month, for filtering |
 | month | Calendar month, `YYYY-MM` |
 | date_basis | `applied`: counted in the month SDCI accepted the application as a complete submittal (the City's `applieddate`). `issued`: counted in the month SDCI issued the permit (`issueddate`). |
 | size_class | Homes added by the single permit: `1-4 homes`, `5-19 homes` or `20 or more homes` |
