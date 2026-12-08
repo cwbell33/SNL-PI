@@ -1,6 +1,30 @@
 # First rough estimate (draft)
 
-**Status, 2026-12-04; updated 2026-12-07** (total rent from Census table B25065; fees checked against the code; Step 6 on the temporary cut). Drafted by an AI agent (Claude Code) for cwbell33 to review. This is not a finding. Every input comes from a source in [literature.md](literature.md), with page numbers. Inputs we don't have yet are left as gaps, not guessed. It uses simple partial-equilibrium arithmetic, so read the caveats before quoting any number.
+**Status:** drafted by an AI agent (Claude Code) for cwbell33 to review; last updated 2026-12-07 (see "Changes" at the end). **This is not a finding.** Every input comes from a source in [literature.md](literature.md) or a cataloged dataset, with page numbers. Missing inputs are left as gaps, not guessed. It uses simple partial-equilibrium arithmetic, so read the caveats before quoting any number.
+
+## Summary
+
+- **If the cut were permanent,** a typical project's numbers point to about **0.6% to 2.3% more housing** over a decade, and average rents about **0.5% to 3.6% lower**, worth about **$33 million to $215 million a year** to Seattle renters (Steps 1-4). Treat this as a ceiling.
+- **But the cut is temporary.** Research on temporary incentives says it would mostly bring projects forward rather than add them, followed by a lull (Step 6). The City's 2024 model also shows most projects falling short of the returns investors need even without the fee (caveat 2). So the lasting effect may be close to zero, though homes could arrive sooner.
+- **On revenue,** already-vested projects owe about $173 million in MHA payments. Depending on how many would have been built anyway, the 80% cut means anything from **losing about $138 million to gaining about $35 million** (Step 5). New projects that move their applications into the window cost roughly **$9 to $10 million per 1,000 homes** on top (Step 6).
+- **Different people benefit.** Lower rents reach all renters; MHA money funds income-restricted homes for lower-income households (Step 7).
+- **The biggest unknowns:** how many vested projects would proceed anyway, how many homes the cut adds rather than moves earlier, and whether the market recovers during the window.
+
+## Key numbers
+
+| Figure | Value | Where it comes from | How sure |
+| --- | --- | --- | --- |
+| MHA fee as a share of a home's cost | About 3% for a typical Medium-area project; 2% to 7.6% across areas and tiers | City's 2025 evaluation, pp. 34-37; checked against the code (Step 1) | Fairly sure: the City's own 2024 figures |
+| More housing if the cut were permanent | +0.6% to +2.3% over about a decade (typical Medium-area project) | Step 2: supply elasticities from Baum-Snow and Han (2024) and Saiz (2010) | Low. A ceiling for a temporary cut |
+| Lower average rents if the cut were permanent | 0.5% to 3.6% | Step 3: Mense (2025) | Low |
+| Total rent paid in Seattle | $6.0 billion a year ($5.8 to $6.3 billion, 90% range) | Census ACS 2025, table B25065 (Step 4) | High |
+| Yearly rent savings if the cut were permanent | $33 million to $215 million | Steps 3-4 | Low. A ceiling |
+| Homes in vested projects the 80% cut covers | 10,474 | Bill's fiscal note (Step 5) | High: the City's count |
+| MHA payments those projects owe | About $173 million | Bill's fiscal note (Step 5) | High: the City's count |
+| One-time revenue effect of the 80% cut | From −$138 million to +$35 million | Step 5 | Bounds; the truth lies between |
+| Affordable homes those dollars equal | $138 million ≈ 440 to 1,700 homes; $35 million ≈ 110 to 440 | Step 5; City's 2025 evaluation | Low: two very different costs per home |
+| Revenue cost of pulling new projects into the window | About $9 to $10 million per 1,000 homes | Step 6; fiscal note average of about $16,000 per home | The rate is fairly sure; how many homes would move is unknown |
+| Homes in applications for new housing, 2025 | 4,205, against about 8,800 to 19,600 a year in 2012-2022 | SDCI open permit data (Step 6) | High: City records |
 
 ## Data used
 
@@ -8,7 +32,7 @@ Every dataset here is cataloged in `library/datasets/`, with a script to refresh
 
 - [Seattle housing units permitted by year, 2012-2025](../../datasets/seattle-housing-permits-bps/README.md) (Census Building Permits Survey)
 - [Seattle housing stock, tenure and rent, 2024-2025](../../datasets/seattle-acs-housing-profile/README.md) (Census ACS, tables DP04 and B25065)
-- [Seattle MHA payment rates by zone and fee area](../../datasets/seattle-mha-residential-fee-rates/README.md) (SDCI)
+- [Seattle MHA payment rates by zone and fee area](../../datasets/seattle-mha-residential-fee-rates/README.md) (SDCI, and the code's own tables)
 - [Tables from the City's 2025 MHA evaluation](../../datasets/seattle-mha-evaluation-2025-tables/README.md) (fees, costs, prices, developer returns, affordable units)
 - [Seattle new-housing building permits by month, 2012 onward](../../datasets/seattle-new-housing-permits-monthly-sdci/README.md) (SDCI open data; the baseline for Step 6)
 
@@ -24,7 +48,7 @@ The City's 2025 evaluation (BERK and Heartland) lists 2024 MHA fees per square f
 
 Percentages are the fee's share of total development cost for the City's example low-rise project. Mid-rise shares are similar, and the downtown high-rise example is 4%.
 
-**Checked against the code (2026-12-07).** The code sets each fee in SMC 23.58C.040, Table B, and raises it every March 1 from 2024 by the change in Seattle's shelter price index. Eight of these nine 2024 fees equal the code's amount times about 1.06, the March 2024 adjustment. Two small exceptions, neither of which changes the shares above (details and a re-check script in the [fee-rates dataset](../../datasets/seattle-mha-residential-fee-rates/README.md)):
+**Checked against the code.** The code sets each fee in SMC 23.58C.040, Table B, and raises it every March 1 from 2024 by the change in Seattle's shelter price index. Eight of these nine 2024 fees equal the code's amount times about 1.06, the March 2024 adjustment. Two small exceptions, neither of which changes the shares above (details and a re-check script in the [fee-rates dataset](../../datasets/seattle-mha-residential-fee-rates/README.md)):
 - **Medium area, M tier:** the code as published says $17.25, which would give about $18.28 in 2024, not $18.55. The City's construction department and this evaluation both use $17.51. The share of cost would be 3.2% either way. TODO: ask SDCI which amount governs.
 - **High area, M2 tier:** $45.66 is about $0.20 below the $45.86 the adjustment implies, probably rounding or a typo in the report. The share stays 7.6%.
 
@@ -64,7 +88,7 @@ Two supply elasticities from the bibliography bracket the answer:
 | 80% cut, Medium area, M | 2.6% | +0.8% | +2.3% |
 | 80% cut, High area, M2 | 6.1% | +1.8% | +5.4% |
 
-These are long-run responses, over roughly a decade, **if the cut were permanent**. See the caveats.
+These are long-run responses, over roughly a decade, **if the cut were permanent**. Step 6 explains why a temporary cut adds less.
 
 ## Step 3. How much would rents change?
 
@@ -97,22 +121,12 @@ Mense (2025): a 1% increase in a year's new supply lowers average rents by about
 
 - **What it counts:** the monthly gross rent (rent plus utilities the renter pays) of all 220,273 ± 7,744 units paying cash rent, added up.
 - **Check:** divided by those units, it gives an average of about $2,279 a month, above the $2,120 median, as expected when some rents are much higher than the rest.
-- **What changed:** an earlier draft multiplied units by the *median* rent ($5.6 billion), because this table couldn't be retrieved on 2026-12-05. The actual total is about 7.5% higher.
 
 **Rent savings, if the Step 3 range holds:** 0.5% to 3.6% of $6.0 billion is about **$33 million to $215 million a year** for Seattle renters as a whole.
 
-## Step 4b. Comparison (read with the caveats)
+## Step 5. The affordable-housing money given up
 
-These figures do not settle the question:
-
-- **Rent savings versus revenue:** under a *permanent* cut, the rent savings ($33-215 million a year, recurring) compare with a one-time revenue effect that ranges from a loss of about $138 million to a gain of about $35 million (Step 5). Which end applies depends on how many vested projects would have been built anyway.
-- **But caveats 1 and 2 may shrink the savings to near zero** for a *temporary* cut in today's market.
-- **Different people benefit.** Rent savings are spread across all renters, while MHA revenue funds income-restricted homes for lower-income households.
-- **The decision depends on both:** how likely the market is to recover during the window, and how the Council weighs broad savings against targeted help.
-
-## Step 5. Compare with the affordable-housing money given up
-
-The bill's own fiscal note (Legistar attachment, Section 3d) replaces the rough figure used in an earlier draft of this step:
+From the bill's fiscal note (Legistar attachment, Section 3d):
 
 - **The vested cohort the 80% cut applies to:**
   - 144 applications (3,117 units) were ready to issue, with about $49 million in potential MHA payments. After the cut, they would pay about $9.8 million.
@@ -140,7 +154,7 @@ The bill's own fiscal note (Legistar attachment, Section 3d) replaces the rough 
 
 ## Step 6. A temporary cut: more homes, or earlier homes?
 
-Added 2026-12-07. Steps 2-4 treat the cut as permanent, but the Accelerator ends: new projects must apply before January 1, 2028, and every project must reach its foundation inspection by a deadline. This step asks what research on *temporary* incentives says about that. The studies are in [literature.md](literature.md), section F2. None measures a housing fee cut, so they show the direction, not the size.
+Steps 2-4 treat the cut as permanent, but the Accelerator ends: new projects must apply before January 1, 2028, and every project must reach its foundation inspection by a deadline (within two years for vested projects, three years from application for new ones). This step asks what research on *temporary* incentives says about that. The studies are in [literature.md](literature.md), section F2. None measures a housing fee cut, so they show the direction, not the size.
 
 **What the research says**
 
@@ -158,14 +172,23 @@ Added 2026-12-07. Steps 2-4 treat the cut as permanent, but the Accelerator ends
 3. **A revenue cost the fiscal note doesn't count.** A new project that moves its application from after the window into it pays 40% of the fee instead of 100%. The fiscal note's vested figures average about $16,000 of MHA payment per home ($49 million for 3,117 homes; $124 million for 7,357). At that rate, **every 1,000 homes pulled forward costs the City roughly $9 to $10 million.** How many would move is unknown. TODO.
 4. **The foundation deadlines matter.** Portland shows vesting isn't building. The Accelerator ties the discount to a passed foundation inspection, which should limit discounts on projects that never start. The bill's yearly reports (June 2027-2030, Section 9) will show how many vested projects make it.
 
-**What would measure it:** application counts in the months around January 1, 2028, and the share of vested projects that pass their foundation inspection in time. The baseline is now cataloged: [Seattle new-housing building permits by month](../../datasets/seattle-new-housing-permits-monthly-sdci/README.md), from the City's open data. It shows how low the starting point is:
+**What would measure it:** application counts in the months around January 1, 2028, and the share of vested projects that pass their foundation inspection in time. The baseline is cataloged: [Seattle new-housing building permits by month](../../datasets/seattle-new-housing-permits-monthly-sdci/README.md), from the City's open data. It shows how low the starting point is:
 - Applications for new housing added 4,205 homes in 2025, against about 8,800 to 19,600 a year in 2012-2022.
 - Large projects (20 or more homes) fell to 24 permits with 2,325 homes in 2025, and 8 permits with 903 homes in January-November 2026.
 - So even a modest rush before the deadline would stand out. Rerun its script monthly to extend the series.
 
+## Step 7. Putting it together (read with the caveats)
+
+These figures do not settle the question:
+
+- **Rent savings versus revenue:** under a *permanent* cut, the rent savings ($33-215 million a year, recurring) compare with a one-time revenue effect that ranges from a loss of about $138 million to a gain of about $35 million (Step 5), plus the cost of pulling new projects into the window (Step 6). Which end applies depends on how many vested projects would have been built anyway.
+- **For the temporary cut actually proposed,** Step 6 and caveat 2 suggest the lasting savings are much smaller, possibly near zero, though earlier homes would lower rents for a while.
+- **Different people benefit.** Rent savings are spread across all renters, while MHA revenue funds income-restricted homes for lower-income households.
+- **The decision depends on both:** how likely the market is to recover during the window, and how the Council weighs broad savings against targeted help.
+
 ## Caveats (read before quoting any number)
 
-1. **The cut is temporary.** Under the bill, vested projects must pass a first foundation inspection within two years, and new projects must apply before January 1, 2028 and pass within three years. Steps 2-3 use long-run elasticities for permanent changes. A temporary cut mostly moves projects earlier, and adds few new ones, unless it pushes marginal projects over the line. Step 6 sets out the research on this.
+1. **The cut is temporary.** Steps 2-4 use long-run elasticities for permanent changes. A temporary cut mostly moves projects earlier, and adds few new ones, unless it pushes marginal projects over the line. Step 6 sets out the research.
 2. **Projects may not clear the threshold in 2024.** The City's model shows returns far below what investors need, even without MHA. For example:
    - Low-rise, Medium area: 0% without MHA, versus −4% with the M fee (Exhibit 51, p. 62).
    - Mid-rise, Medium area: 4% versus 3% (Exhibit 52, p. 63).
@@ -179,8 +202,21 @@ Added 2026-12-07. Steps 2-4 treat the cut as permanent, but the Accelerator ends
 ## What would make this a finding
 
 - **Track the bill:** terms confirmed on 2026-12-05. Watch for amendments and the committee vote date.
-- **Census inputs:** the build rate is confirmed by permit data, and total rent comes from table B25065 (added 2026-12-07).
 - **Choose and justify** one elasticity, or present both.
 - **Size the timing shift** in Step 6: how many homes move earlier versus how many are added.
 - **Have a member check every input** against the source.
 - **Send it to a skeptic reviewer.** The strongest counterarguments are caveats 2 and 3.
+
+## Changes
+
+Dated record of what changed and why, newest first.
+
+- **2026-12-07, restructure:** added the Summary and Key numbers sections, and moved the comparison to the end as Step 7 (it was Step 4b, before the steps it compares). No figures changed.
+- **2026-12-07, temporary cut:** added Step 6, with research on temporary incentives and deadlines (literature.md, section F2), and the Seattle permit baseline dataset. Steps 2-4 are now labeled a ceiling for a temporary cut.
+- **2026-12-07, fees checked against the code:** compared the City evaluation's 2024 fees with SMC 23.58C.040, Table B (Step 1). One open discrepancy (Medium area, M tier: $17.25 in the code, $17.51 at SDCI) doesn't change the estimate.
+- **2026-12-07, total rent:** Step 4 now uses Census table B25065 (aggregate gross rent), $6.0 billion a year. The earlier draft multiplied units paying rent by the *median* rent ($5.6 billion), because the table couldn't be retrieved on 2026-12-05; the actual total is about 7.5% higher. The rent savings range moved from $31-200 million to $33-215 million a year.
+- **2026-12-04 to 2026-12-05, first drafts:**
+  - Step 5 switched to the bill's fiscal note, replacing a rough first ceiling of $13-18 million a year in lost revenue.
+  - The build rate in Step 3 was confirmed with Census permit data.
+  - The bill's terms were confirmed against the full text of CB 121334.
+  - Added the 2026 fee rates and affordable homes per dollar.

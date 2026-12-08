@@ -63,13 +63,15 @@ In short (draft, to be checked against the papers):
 
 ## Evidence that would answer it
 
-A first rough estimate, drafted by the agent, is in [estimate.md](estimate.md). For a typical Medium-area project, a 1% fee increase cuts housing built by roughly 0.01% to 0.03%. A permanent 60-80% cut would add roughly 0.6% to 2.3% more housing over about a decade. That could lower average rents by about 0.5% to 3.6%, worth roughly $33 million to $215 million a year to Seattle renters.
+A first rough estimate, drafted by the agent, is in [estimate.md](estimate.md). Its Summary and Key numbers sections hold the figures, with where each comes from and how sure it is; they're kept in that one place so they don't drift apart. In short:
 
-On the other side, the bill's fiscal note lists about $173 million of potential MHA payments from already-vested projects. The City gives up most of that only for projects that would have been built anyway. For projects the cut makes feasible, it collects 20% of a fee it otherwise wouldn't get at all.
+- **If the cut were permanent,** it would add a little housing and lower rents slightly. Treat that as a ceiling.
+- **Because it's temporary,** research suggests it would mostly bring projects forward rather than add them.
+- **On revenue,** the effect ranges from a sizable loss to a small gain, depending on how many vested projects would have been built anyway.
 
-The temporary cut and 2024 market conditions likely make the lasting construction effect much smaller. Research on temporary incentives (estimate.md, Step 6) predicts mostly a shift in timing: a rush of applications before January 1, 2028, then fewer. Projects that move into the window also pay less than they would have later, a revenue cost the fiscal note doesn't count. Not yet a finding.
+Not yet a finding.
 
-The estimate's data are cataloged as four reusable datasets in `library/datasets/`, listed under "Data used" in [estimate.md](estimate.md).
+The estimate's data are cataloged as five reusable datasets in `library/datasets/`, listed under "Data used" in [estimate.md](estimate.md).
 
 Draft list of evidence, for the owner to review:
 
