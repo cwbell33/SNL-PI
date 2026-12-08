@@ -20,7 +20,7 @@ next_date: TODO not yet on an official agenda as of 2026-12-07. The 2026-12-09 c
 ## Bottom line
 
 - **Question:** How many more homes would Seattle's temporary MHA fee cut (CB 121334) bring, what would it do to rents, and how much affordable-housing money would it give up?
-- **Answer so far:** A rough first estimate only (see [estimate.md](estimate.md)). If the cut were permanent, a typical project's numbers point to about 0.6% to 2.3% more housing over a decade, and average rents about 0.5% to 3.6% lower. But the cut is temporary, and the City's 2024 model shows most projects falling short of the returns investors need even without the fee. So the near-term effect may be close to zero.
+- **Answer so far:** A rough first estimate only (see [estimate.md](estimate.md)). If the cut were permanent, a typical project's numbers point to about 0.6% to 2.3% more housing over a decade, and average rents about 0.5% to 3.6% lower. But the cut is temporary, and research on temporary incentives suggests it would mostly bring projects forward rather than add them, followed by a lull. The City's 2024 model also shows most projects falling short of the returns investors need even without the fee. So the lasting effect may be close to zero, though homes could arrive sooner.
 - **How sure we are:** Low. It's simple arithmetic using estimates from other places and times, not Seattle in 2026, and no person has checked it yet.
 - **Still open:** Whether vested projects would have been built anyway. The City's revenue effect ranges from a $138 million loss to a $35 million gain depending on that. Also open: the owner's sign-offs and source checks, hearing timestamps, and the next council date.
 
@@ -50,7 +50,7 @@ The core disagreement is empirical: whether MHA fees produce affordable housing 
 
 ## Existing work
 
-An annotated bibliography is in [literature.md](literature.md): 17 studies and 4 City reports, each checked to exist. Krimmel and Wang, Baum-Snow and Han, Saiz, Mayer and Somerville, Schuetz and others, and the City's 2025 MHA evaluation were read in full by the agent; the rest are summarized from abstracts. No member has read the full papers yet.
+An annotated bibliography is in [literature.md](literature.md): 21 studies and 5 government reports, each checked to exist. Krimmel and Wang, Baum-Snow and Han, Saiz, Mayer and Somerville, Schuetz and others, House and Shapiro, and the City's 2025 MHA evaluation were read in full by the agent; the rest are summarized from abstracts. No member has read the full papers yet.
 
 In short (draft, to be checked against the papers):
 
@@ -58,6 +58,7 @@ In short (draft, to be checked against the papers):
 - Studies of inclusionary zoning elsewhere mostly find higher market-rate prices. Effects on construction are mixed: some find less building in hot markets, others find none.
 - The City's own five-year evaluation (BERK and Heartland, 2025) finds MHA is "one of several factors" that cut developer returns from 2019 to 2024. Even without MHA, most projects were infeasible in 2024, but fees would likely block some projects as the market recovers. Seattle's production slowdown was in line with 13 peer cities. MHA payments contributed to 4,702 income-restricted units through 2023, and 95 percent of projects paid the fee rather than building on site.
 - On rents, estimates of how citywide rents respond to supply range from small (Anenberg and Kung, 2020) to moderate (Mense, 2025: 1% more new supply lowers average rents about 0.19%) to large after a citywide upzoning (Auckland: rents about 28% lower than they would otherwise be after six years).
+- On temporary incentives, studies of tax breaks, car rebates and a homebuyer credit find they mostly move activity earlier (House and Shapiro, 2008; Mian and Sufi, 2012; Berger, Turner and Zwick, 2020). Before Portland's 2017 inclusionary rules took effect, about 19,000 homes were vested in under a year, and many were still unbuilt 18 months later (city report, context only).
 - No study found gives a direct elasticity of construction with respect to an inclusionary fee. A working model would have to chain several estimates; see "Toward a working model" in [literature.md](literature.md).
 
 ## Evidence that would answer it
@@ -66,7 +67,7 @@ A first rough estimate, drafted by the agent, is in [estimate.md](estimate.md). 
 
 On the other side, the bill's fiscal note lists about $173 million of potential MHA payments from already-vested projects. The City gives up most of that only for projects that would have been built anyway. For projects the cut makes feasible, it collects 20% of a fee it otherwise wouldn't get at all.
 
-The temporary cut and 2024 market conditions likely make the near-term construction effect much smaller. Not yet a finding.
+The temporary cut and 2024 market conditions likely make the lasting construction effect much smaller. Research on temporary incentives (estimate.md, Step 6) predicts mostly a shift in timing: a rush of applications before January 1, 2028, then fewer. Projects that move into the window also pay less than they would have later, a revenue cost the fiscal note doesn't count. Not yet a finding.
 
 The estimate's data are cataloged as four reusable datasets in `library/datasets/`, listed under "Data used" in [estimate.md](estimate.md).
 

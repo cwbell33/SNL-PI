@@ -1,6 +1,6 @@
 # First rough estimate (draft)
 
-**Status, 2026-12-04; updated 2026-12-07** (total rent from Census table B25065; fees checked against the code). Drafted by an AI agent (Claude Code) for cwbell33 to review. This is not a finding. Every input comes from a source in [literature.md](literature.md), with page numbers. Inputs we don't have yet are left as gaps, not guessed. It uses simple partial-equilibrium arithmetic, so read the caveats before quoting any number.
+**Status, 2026-12-04; updated 2026-12-07** (total rent from Census table B25065; fees checked against the code; Step 6 on the temporary cut). Drafted by an AI agent (Claude Code) for cwbell33 to review. This is not a finding. Every input comes from a source in [literature.md](literature.md), with page numbers. Inputs we don't have yet are left as gaps, not guessed. It uses simple partial-equilibrium arithmetic, so read the caveats before quoting any number.
 
 ## Data used
 
@@ -137,9 +137,31 @@ The bill's own fiscal note (Legistar attachment, Section 3d) replaces the rough 
   - These are proportional equivalents, not a count of buildings.
 - **Cross-check on Step 2:** the 10,474 vested units equal about 2.6% of Seattle's 408,579 homes. If every one were built because of the cut, that would be the most the vested category could add. It's the same order as Step 2's long-run range of 0.6% to 2.3% for a typical project.
 
+## Step 6. A temporary cut: more homes, or earlier homes?
+
+Added 2026-12-07. Steps 2-4 treat the cut as permanent, but the Accelerator ends: new projects must apply before January 1, 2028, and every project must reach its foundation inspection by a deadline. This step asks what research on *temporary* incentives says about that. The studies are in [literature.md](literature.md), section F2. None measures a housing fee cut, so they show the direction, not the size.
+
+**What the research says**
+
+- **Theory: mostly a shift in timing.** House and Shapiro (2008) show that for long-lived investments, a temporary discount mainly moves projects that would have happened later into the discount window. Afterward, investment goes back to normal, and the shortfall is spread over many years rather than arriving as a sharp drop. Buildings last for decades, so this applies strongly. The authors also note that projects with long lead times, like buildings, respond more slowly.
+- **Pull-forward is real.** The 2009 Cash for Clunkers program mostly moved car purchases a few months earlier: most of the extra sales were offset within 10 months (Mian and Sufi, 2012). The temporary first-time homebuyer credit pulled home purchases forward by several years, without an immediate reversal (Berger, Turner and Zwick, 2020).
+- **A deadline raises the cost of waiting.** Seattle-area evidence shows landowners hold off building when waiting has value (Cunningham, 2007). A discount that expires makes waiting costlier, so it should speed up projects that are being held back.
+- **A nearby deadline (context only).** Before Portland's inclusionary rules took effect in February 2017, about 19,000 homes were vested in under a year, which the city called "4-5 years' worth" of the apartments it needed. Eighteen months later, 8,294 of those homes were still in permitting (Portland Housing Bureau, 2018). A deadline can move filings far more than construction.
+
+**What that means for the Accelerator**
+
+1. **The two groups behave differently.**
+   - *Vested projects* (10,474 homes, about two years of Seattle's 2023-2025 permitting): these are already planned. The 80% cut and two-year foundation deadline mostly decide whether stalled projects restart, and when. Projects that would have started anyway get a discount without adding homes. That's the range in Step 5.
+   - *New projects* (60% cut for complete applications before January 1, 2028): the research predicts a rush of applications before the deadline and fewer for some years after. Mostly, homes would come earlier rather than in addition.
+2. **Earlier homes still lower rents, but only for a while.** Homes that arrive sooner lower rents sooner, as in Step 3. But the lasting gain in the housing stock is much smaller than Step 2's 0.6% to 2.3%, which assumes a permanent cut. **Read Steps 2-4 as an upper bound for a temporary cut.** How much smaller isn't known.
+3. **A revenue cost the fiscal note doesn't count.** A new project that moves its application from after the window into it pays 40% of the fee instead of 100%. The fiscal note's vested figures average about $16,000 of MHA payment per home ($49 million for 3,117 homes; $124 million for 7,357). At that rate, **every 1,000 homes pulled forward costs the City roughly $9 to $10 million.** How many would move is unknown. TODO.
+4. **The foundation deadlines matter.** Portland shows vesting isn't building. The Accelerator ties the discount to a passed foundation inspection, which should limit discounts on projects that never start. The bill's yearly reports (June 2027-2030, Section 9) will show how many vested projects make it.
+
+**What would measure it:** application counts in the months around January 1, 2028, and the share of vested projects that pass their foundation inspection in time. A member could start a dataset of Seattle permit applications now, so there's a baseline to compare against.
+
 ## Caveats (read before quoting any number)
 
-1. **The cut is temporary.** Under the bill, vested projects must pass a first foundation inspection within two years, and new projects must apply before January 1, 2028 and pass within three years. Steps 2-3 use long-run elasticities for permanent changes. A temporary cut mostly moves projects earlier, and adds few new ones, unless it pushes marginal projects over the line.
+1. **The cut is temporary.** Under the bill, vested projects must pass a first foundation inspection within two years, and new projects must apply before January 1, 2028 and pass within three years. Steps 2-3 use long-run elasticities for permanent changes. A temporary cut mostly moves projects earlier, and adds few new ones, unless it pushes marginal projects over the line. Step 6 sets out the research on this.
 2. **Projects may not clear the threshold in 2024.** The City's model shows returns far below what investors need, even without MHA. For example:
    - Low-rise, Medium area: 0% without MHA, versus −4% with the M fee (Exhibit 51, p. 62).
    - Mid-rise, Medium area: 4% versus 3% (Exhibit 52, p. 63).
@@ -155,5 +177,6 @@ The bill's own fiscal note (Legistar attachment, Section 3d) replaces the rough 
 - **Track the bill:** terms confirmed on 2026-12-05. Watch for amendments and the committee vote date.
 - **Census inputs:** the build rate is confirmed by permit data, and total rent comes from table B25065 (added 2026-12-07).
 - **Choose and justify** one elasticity, or present both.
+- **Size the timing shift** in Step 6: how many homes move earlier versus how many are added.
 - **Have a member check every input** against the source.
 - **Send it to a skeptic reviewer.** The strongest counterarguments are caveats 2 and 3.
