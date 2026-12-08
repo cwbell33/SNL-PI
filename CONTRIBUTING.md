@@ -84,7 +84,8 @@ Every question, analysis, visualization and map can have a **claims ledger**: `r
    - Open the source yourself at the page, table or field given. For numbers, check every digit.
    - Fill in your handle in "Checked by", the result, a short note on where you found it (quote at most about 40 words), and the date.
    - Results: `supported`, `partly` (say what doesn't hold), `unsupported` (the source doesn't say it) or `unreachable` (you couldn't open it; say why).
-4. **Anything but `supported`** goes back to the owner, who fixes the text or the source. Then someone checks it again and updates the row. Commit a fix to the text with a message starting `Correct:`.
+4. **Anything but `supported`** goes back to the owner, who fixes the text or the source, then sets that row's "Checked by", "Result" and "Date" back to `TODO` so someone checks it again. Commit a fix to the text with a message starting `Correct:`.
+5. **Two people, one claim:** both checks are kept. The row shows the weightier one (a problem outranks `supported`, and anything outranks `unreachable`); the other goes under "Other checks".
 
 **The "Assistant pre-check" column** is for an AI assistant's reading: where it thinks the source supports the claim, to help you find the place. It is not a check. An assistant never fills "Checked by", "Result" or "Date": a person does, after opening the source themselves.
 

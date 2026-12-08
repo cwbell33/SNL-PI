@@ -32,7 +32,7 @@ Never share logins or keys.
 3. Click **Record what I found**. A short GitHub form opens with the claim filled in (sign in if asked).
 4. Pick what you found, say where you saw it, tick the two boxes and click **Create** (or **Submit**).
 
-That's all. A reply on the form confirms it's saved, a maintainer reviews it, and you're added to the member list if you weren't on it. No invitation needed. Skip any claim that's beyond you: another will suit you.
+That's all. A reply on the form confirms it's saved, a maintainer reviews it, and you're added to the member list if you weren't on it. No invitation needed. Skip any claim that's beyond you: another will suit you. If someone else got to it first, yours is kept as a second opinion.
 
 ## B. Claude Code in your browser
 

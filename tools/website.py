@@ -821,15 +821,14 @@ def claim_form(repo, path, row):
         "claim": row["id"], "claim_text": " ".join(row["claim"].split())})
 
 
-def claim_card(item, row, repo):
+def claim_card(item, row, repo, tier=""):
     must = row["must check"].lower()
     badge = {"key": "Key claim", "sample": "Picked for review"}.get(must, "")
     url = source_url(row["source"])
     before = ""
-    if row["result"].lower() in snl.LEDGER_RESULTS:
-        before = (f'<p class="hint">An earlier check by {esc(row["checked by"])} found it '
-                  f'<strong>{esc(row["result"].lower())}</strong>: {esc(row["note"])}. If the text or source '
-                  "has been fixed since, please check it again.</p>")
+    if row["result"].lower() == "unreachable":
+        before = (f'<p class="hint">{esc(row["checked by"])} couldn&#x27;t open this source: {esc(row["note"])}. '
+                  "Can you?</p>")
     hint = ""
     if row["assistant pre-check"]:
         said = re.sub(r"^Assistant:\s*", "", row["assistant pre-check"])
@@ -839,7 +838,7 @@ def claim_card(item, row, repo):
               'source</a>') if url else ""
     missing = "" if url else ('<p class="hint">No link is recorded for this source. Search for it by name, or '
                               "record that you couldn&#x27;t open it.</p>")
-    return (f'<article class="claim" data-claim>'
+    return (f'<article class="claim" data-tier="{esc(tier)}" data-claim>'
             f'<p class="kicker">{link_to(item)} · claim {esc(row["id"])}'
             + (f' <span class="badge draft">{badge}</span>' if badge else "") + "</p>"
             f'<blockquote class="claimtext">{inline(row["claim"])}</blockquote>'
@@ -851,8 +850,10 @@ def claim_card(item, row, repo):
 
 
 def claims_page(root, items, repo):
-    """Every claim still waiting for a person. Unchecked ones with a link come first, then key and sampled."""
-    waiting, total, done = [], 0, 0
+    """Every claim still waiting for a volunteer. Unchecked ones with a link come first, then key and
+    sampled. A claim found partly or not supported waits for its owner instead. app.js shuffles claims
+    of equal priority, so visitors don't all start on the same one."""
+    waiting, total, done, flagged = [], 0, 0, 0
     for item in items:
         if not item.get("claims"):
             continue
@@ -864,16 +865,20 @@ def claims_page(root, items, repo):
             if row["result"].lower() == "supported":
                 done += 1
                 continue
+            if row["result"].lower() in ("partly", "unsupported"):
+                flagged += 1
+                continue
             unchecked = row["result"].lower() not in snl.LEDGER_RESULTS
             rank = (0 if unchecked else 1, 0 if source_url(row["source"]) else 1,
                     0 if row["must check"].lower() in snl.LEDGER_MUST else 1,
                     item["title"].lower(), int(re.sub(r"\D", "", row["id"]) or 0))
-            waiting.append((rank, claim_card(item, row, repo)))
+            waiting.append((rank, claim_card(item, row, repo, "".join(str(n) for n in rank[:3]))))
     body = ['<h1>Check a claim</h1>'
             '<p>Does the source really say that? Pick up a claim, open its source and tell us what you see. '
             'No expertise needed, and it takes a few minutes. You need a free '
             '<a href="https://github.com/signup">GitHub account</a>; the form is public.</p>'
-            f'<p class="hint">{done} of {plural(total, "claim")} checked and supported so far.</p>']
+            f'<p class="hint">{done} of {plural(total, "claim")} checked and supported so far.'
+            + (f" {flagged} found a problem and wait for the owner to fix." if flagged else "") + "</p>"]
     if waiting:
         body.append('<div class="claimnav" id="claimnav" hidden>'
                     '<button type="button" class="button" data-prev>Previous</button>'
@@ -1241,6 +1246,12 @@ SCRIPT = r"""(function () {
   // ---------- Check claims: one at a time ----------
   var claimNav = document.getElementById('claimnav');
   if (claimNav) {
+    // Different visitors start on different claims: shuffle within each priority group.
+    Array.prototype.map.call(document.querySelectorAll('[data-claim]'), function (c) {
+      return { card: c, tier: c.getAttribute('data-tier'), key: Math.random() };
+    }).sort(function (a, b) {
+      return a.tier < b.tier ? -1 : a.tier > b.tier ? 1 : a.key - b.key;
+    }).forEach(function (x) { x.card.parentNode.appendChild(x.card); });
     var claims = document.querySelectorAll('[data-claim]'), at = 0, all = false;
     var allButton = claimNav.querySelector('[data-all]');
     var showClaim = function () {
