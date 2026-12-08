@@ -98,7 +98,7 @@ These are long-run responses, over roughly a decade, **if the cut were permanent
 
 ## Step 3. How much would rents change?
 
-Mense (2025): a 1% increase in a year's new supply lowers average rents by about 0.19% in the short run.
+Mense (2025): a 1% increase in a year's new supply lowers average rents by about 0.19% in the short run. The paper measures it against the yearly *flow* of new homes, which is how it's used here (literature.md, entry 15).
 
 **Converting between the two.** Step 2 gives a change in the housing *stock*, all the homes in the city, over about a decade. Mense measures the *flow*, the new homes finished each year, so the stock change must be turned into a flow change first.
 
@@ -117,6 +117,7 @@ Mense (2025): a 1% increase in a year's new supply lowers average rents by about
 
 **How much to trust this range:**
 - Mense is a short-run estimate from Germany, applied here year by year.
+- **It may understate the effect in Seattle.** Germany's new homes average 0.48% of the stock a year; Seattle's are 1.2% to 2.0%, 2.5 to 4 times as many. If rents respond to the number of homes added relative to all homes, a 1% rise in Seattle's yearly flow adds more homes than in Germany, and lowers rents more. The paper's own model also gives larger effects (0.44% for new owner-occupied homes, 0.79% for new rentals, against 0.19%). So the range above is more likely too low than too high. It isn't adjusted, because the paper doesn't say which reading transfers.
 - It assumes the extra homes arrive evenly over the decade.
 - Over the longer run, people moving in would dampen the effect.
 - Anenberg and Kung (2020) imply smaller effects; Auckland implies larger ones for large, sustained supply increases.
@@ -219,6 +220,7 @@ These figures do not settle the question:
 
 Dated record of what changed and why, newest first.
 
+- **2026-12-07, Mense full text:** read the full paper. It confirms the 0.19% is per 1% of the yearly flow, as used in Step 3. Added a caveat to Step 3 that the rent range may understate the effect in Seattle. No figures changed.
 - **2026-12-07, figures and plain language:** added Figures 1 and 2 (drawn by figures.py), explained fee areas, MHA tiers and other terms in plain words, and used "homes" throughout. No figures changed.
 - **2026-12-07, restructure:** added the Summary and Key numbers sections, and moved the comparison to the end as Step 7 (it was Step 4b, before the steps it compares). No figures changed.
 - **2026-12-07, temporary cut:** added Step 6, with research on temporary incentives and deadlines (literature.md, section F2), and the Seattle permit baseline dataset. Steps 2-4 are now labeled a ceiling for a temporary cut.

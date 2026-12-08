@@ -217,15 +217,22 @@ Added 2026-12-04 to fill the gap noted under Asquith, Mast and Reed. These estim
 
 ### 15. Mense (2025), "The Impact of New Housing Supply on the Distribution of Rents"
 
-- **Citation:** Andreas Mense. *Journal of Political Economy Macroeconomics*, 2025. DOI 10.1086/733977. Open access: https://researchonline.lse.ac.uk/id/eprint/127192 (CC BY-NC 4.0).
+- **Citation:** Andreas Mense (Institute for Employment Research, Nuremberg, and London School of Economics). *Journal of Political Economy Macroeconomics* 3(1), March 2025. DOI 10.1086/733977. Open access, published version: https://researchonline.lse.ac.uk/id/eprint/127192 (CC BY-NC 4.0). Page numbers below are the PDF pages of the LSE copy, which adds a cover page.
 - **Type:** Peer-reviewed.
-- **Setting and method:** German local rental markets. Weather shocks delay housing completions, giving quasi-random variation in how much new supply arrives.
-- **Findings (abstract):**
-  - "A 1% increase in new supply (i) lowers average rents by 0.19%, (ii) effectively reduces rents of lower-quality units, and (iii) disproportionately increases the number of second-hand units available for rent."
-  - "The impact on rents is equally strong in high-demand markets."
-  - The mechanism is moving chains that "free up units in all market segments."
-  - The estimate "translates into a short-run demand price elasticity of −0.025."
-- **For our question:** The closest thing found to a citywide, causal, marginal estimate, which is what a temporary fee change is. "1% more new supply" means 1% more completions in a year, not 1% more total housing. It's from Germany, so transferring it to Seattle needs a justification.
+- **Full text read by the agent on 2026-12-07; member to confirm.**
+- **Setting and method:**
+  - 94 German planning regions, 2011-2018, a period of strong rent growth.
+  - Weather shocks delay housing completions, which makes the amount of new supply arriving in a given year close to random (PDF p. 3).
+- **Findings:**
+  - "A 1% increase in new supply (i) lowers average rents by 0.19%, (ii) effectively reduces rents of lower-quality units, and (iii) disproportionately increases the number of second-hand units available for rent" (abstract).
+  - **It's a flow measure.** The main text calls it a "rent price elasticity with respect to the flow of new supply" (PDF p. 17): 1% more homes completed in a year, not 1% more homes in total.
+  - **Germany builds slowly.** "The average annual new supply at PR level is 0.48% of the stock" (PDF p. 19). On that basis the paper converts the estimate into a short-run demand price elasticity of −0.025, with a 95% confidence interval of −0.074 to −0.015.
+  - **The paper's own model gives larger effects:** −0.44 when the new supply is owner-occupied, and −0.79 when it is rental (PDF p. 3, footnote 2).
+  - **The effect reaches the whole market.** It ranges from about −0.13 at the cheap end to −0.28 at the top. Each new home brings about four second-hand rentals onto the market through moving chains, and the effect is "equally strong in high-demand markets" (abstract; PDF p. 3).
+- **For our question:** The closest thing found to a citywide, causal, marginal estimate, which is what a temporary fee change is. It is from Germany, so transferring it to Seattle needs care:
+  - The estimate is used as a flow elasticity, which matches the paper.
+  - Seattle builds 1.2% to 2.0% of its stock a year, 2.5 to 4 times Germany's 0.48%. If rents respond to homes added relative to all homes, rather than to the percentage change in the yearly flow, the same 1% rise in Seattle's flow adds more homes, and the rent effect would be larger.
+  - Together with the larger model-based figures, that suggests the estimate's rent range is more likely too low than too high. It's still a short-run estimate.
 - **Opened by:** TODO
 
 ### 16. Anenberg and Kung (2020), "Can More Housing Supply Solve the Affordability Crisis? Evidence from a Neighborhood Choice Model"
