@@ -1,13 +1,13 @@
 # First rough estimate (draft)
 
-**Status, 2026-12-04.** Drafted by an AI agent (Claude Code) for cwbell33 to review. This is not a finding. Every input comes from a source in [literature.md](literature.md), with page numbers. Inputs we don't have yet are left as gaps, not guessed. It uses simple partial-equilibrium arithmetic, so read the caveats before quoting any number.
+**Status, 2026-12-04; updated 2026-12-07** (total rent from Census table B25065; fees checked against the code). Drafted by an AI agent (Claude Code) for cwbell33 to review. This is not a finding. Every input comes from a source in [literature.md](literature.md), with page numbers. Inputs we don't have yet are left as gaps, not guessed. It uses simple partial-equilibrium arithmetic, so read the caveats before quoting any number.
 
 ## Data used
 
 Every dataset here is cataloged in `library/datasets/`, with a script to refresh it:
 
 - [Seattle housing units permitted by year, 2012-2025](../../datasets/seattle-housing-permits-bps/README.md) (Census Building Permits Survey)
-- [Seattle housing stock, tenure and rent, 2024-2025](../../datasets/seattle-acs-housing-profile/README.md) (Census ACS, table DP04)
+- [Seattle housing stock, tenure and rent, 2024-2025](../../datasets/seattle-acs-housing-profile/README.md) (Census ACS, tables DP04 and B25065)
 - [Seattle MHA payment rates by zone and fee area](../../datasets/seattle-mha-residential-fee-rates/README.md) (SDCI)
 - [Tables from the City's 2025 MHA evaluation](../../datasets/seattle-mha-evaluation-2025-tables/README.md) (fees, costs, prices, developer returns, affordable units)
 
@@ -22,6 +22,10 @@ The City's 2025 evaluation (BERK and Heartland) lists 2024 MHA fees per square f
 | High | $29.06 (4.8%) | $41.66 (6.9%) | $45.66 (7.6%) |
 
 Percentages are the fee's share of total development cost for the City's example low-rise project. Mid-rise shares are similar, and the downtown high-rise example is 4%.
+
+**Checked against the code (2026-12-07).** The code sets each fee in SMC 23.58C.040, Table B, and raises it every March 1 from 2024 by the change in Seattle's shelter price index. Eight of these nine 2024 fees equal the code's amount times about 1.06, the March 2024 adjustment. Two small exceptions, neither of which changes the shares above (details and a re-check script in the [fee-rates dataset](../../datasets/seattle-mha-residential-fee-rates/README.md)):
+- **Medium area, M tier:** the code as published says $17.25, which would give about $18.28 in 2024, not $18.55. The City's construction department and this evaluation both use $17.51. The share of cost would be 3.2% either way. TODO: ask SDCI which amount governs.
+- **High area, M2 tier:** $45.66 is about $0.20 below the $45.86 the adjustment implies, probably rounding or a typo in the report. The share stays 7.6%.
 
 **2026 rates.** The City's construction department lists the residential rates in effect from March 1, 2026, outside downtown. They're adjusted each March by inflation (SDCI, "Mandatory Housing Affordability (MHA) Program" page; see Sources):
 
@@ -88,18 +92,19 @@ Mense (2025): a 1% increase in a year's new supply lowers average rents by about
 
 ## Step 4. Total rent paid
 
-**Total rent paid in Seattle** ≈ occupied units paying rent × median gross rent × 12 = 220,273 × $2,120 × 12 ≈ **$5.6 billion a year** (Census ACS 2025 1-year, DP04).
+**Total rent paid in Seattle** = aggregate gross rent × 12 = $501,951,500 × 12 ≈ **$6.0 billion a year** (Census ACS 2025 1-year, table B25065; ±$21.3 million a month, so about $5.8 to $6.3 billion a year at 90% confidence).
 
-- **Inputs:** 220,273 ± 7,744 units paying rent, out of 223,713 ± 7,789 renter households; median gross rent $2,120 ± $47 a month.
-- **This total is probably an understatement.** It uses the median because the table of total rent (B25065) couldn't be retrieved, and rents skew high, so the average is above the median. TODO: replace with table B25065 when available.
+- **What it counts:** the monthly gross rent (rent plus utilities the renter pays) of all 220,273 ± 7,744 units paying cash rent, added up.
+- **Check:** divided by those units, it gives an average of about $2,279 a month, above the $2,120 median, as expected when some rents are much higher than the rest.
+- **What changed:** an earlier draft multiplied units by the *median* rent ($5.6 billion), because this table couldn't be retrieved on 2026-12-05. The actual total is about 7.5% higher.
 
-**Rent savings, if the Step 3 range holds:** 0.5% to 3.6% of $5.6 billion is about **$31 million to $200 million a year** for Seattle renters as a whole.
+**Rent savings, if the Step 3 range holds:** 0.5% to 3.6% of $6.0 billion is about **$33 million to $215 million a year** for Seattle renters as a whole.
 
 ## Step 4b. Comparison (read with the caveats)
 
 These figures do not settle the question:
 
-- **Rent savings versus revenue:** under a *permanent* cut, the rent savings ($31-200 million a year, recurring) compare with a one-time revenue effect that ranges from a loss of about $138 million to a gain of about $35 million (Step 5). Which end applies depends on how many vested projects would have been built anyway.
+- **Rent savings versus revenue:** under a *permanent* cut, the rent savings ($33-215 million a year, recurring) compare with a one-time revenue effect that ranges from a loss of about $138 million to a gain of about $35 million (Step 5). Which end applies depends on how many vested projects would have been built anyway.
 - **But caveats 1 and 2 may shrink the savings to near zero** for a *temporary* cut in today's market.
 - **Different people benefit.** Rent savings are spread across all renters, while MHA revenue funds income-restricted homes for lower-income households.
 - **The decision depends on both:** how likely the market is to recover during the window, and how the Council weighs broad savings against targeted help.
@@ -148,7 +153,7 @@ The bill's own fiscal note (Legistar attachment, Section 3d) replaces the rough 
 ## What would make this a finding
 
 - **Track the bill:** terms confirmed on 2026-12-05. Watch for amendments and the committee vote date.
-- **Firm up the Census inputs:** the build rate is now confirmed by permit data. Total rent still needs table B25065, which data.census.gov didn't serve for Seattle on 2026-12-05.
+- **Census inputs:** the build rate is confirmed by permit data, and total rent comes from table B25065 (added 2026-12-07).
 - **Choose and justify** one elasticity, or present both.
 - **Have a member check every input** against the source.
 - **Send it to a skeptic reviewer.** The strongest counterarguments are caveats 2 and 3.
