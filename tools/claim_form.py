@@ -31,6 +31,9 @@ MAX_PENDING = 50  # saved checks waiting for the maintainer, so a flood of forms
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE = re.compile(r"(?<!\d)\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?!\d)")
 NAME = re.compile(r"[^\W\d_][\w .'\-]{0,59}")
+# Which check a claim's row shows when two people check it: a problem outranks "supported", so no later
+# form can quietly clear one, and anything outranks "couldn't open it".
+RANK = {"": 0, "unreachable": 1, "supported": 2, "partly": 3, "unsupported": 3}
 
 
 class Refused(Exception):
@@ -72,7 +75,9 @@ def ledgers(root):
 
 def record(root, login, fields, today=None):
     """Write one check into its ledger (and the sender into the member list, if new).
-    Returns {claim, result, project, handle, joined}. Raises Refused."""
+    If someone else checked the claim first, nobody is turned away: the weightier check goes on the
+    claim's row (see RANK) and the other under "Other checks".
+    Returns {claim, result, project, handle, joined, second, earlier}. Raises Refused."""
     if not snl.GITHUB_HANDLE.fullmatch(login or ""):
         raise Refused("the GitHub username couldn't be read")
     if len(re.findall(r"(?m)^- \[[xX]\] ", fields.get("confirm", ""))) < 2:
@@ -107,8 +112,6 @@ def record(root, login, fields, today=None):
 
     people = snl.read_people_safely(root) or {}
     handle = next((h for h in people if h.lower() == login.lower()), None)
-    if row["result"].lower() == "supported" and handle != row["checked by"]:
-        raise Refused(f"claim {claim} has already been checked and found supported. Please pick another")
     joined = handle is None
     if joined:
         handle = login
@@ -118,18 +121,31 @@ def record(root, login, fields, today=None):
         except SystemExit:
             raise Refused("you couldn't be added to the member list. The maintainer will look")
 
-    lines = path.read_bytes().decode("utf-8").split("\n")
-    number = next(i for i, line in enumerate(lines) if line.startswith(f"| {claim} |"))
-    cells = [c.strip() for c in lines[number].strip().strip("|").split("|")]
-    for column, value in (("checked by", handle), ("result", result), ("note", note),
-                          ("date", (today or date.today()).isoformat())):
-        cells[snl.LEDGER_COLUMNS.index(column)] = value
-    lines[number] = "| " + " | ".join(cells) + " |"
-    path.write_bytes("\n".join(lines).encode("utf-8"))
+    new = {"claim": claim, "checked by": handle, "result": result, "note": note,
+           "date": (today or date.today()).isoformat()}
+    current = row["result"].lower() if row["result"].lower() in snl.LEDGER_RESULTS else ""
+    someone_else = bool(current) and row["checked by"] != handle
+    on_row = not someone_else or RANK[result] > RANK[current]
+    others = [o for o in snl.other_checks(path) if (o["claim"], o["checked by"]) != (claim, handle)]
+    text = path.read_bytes().decode("utf-8").replace("\r\n", "\n")
+    if on_row:
+        if someone_else:
+            others.append(dict({c: row[c] for c in snl.OTHER_COLUMNS if c != "claim"}, claim=claim))
+        lines = text.split("\n")
+        number = next(i for i, line in enumerate(lines) if line.startswith(f"| {claim} |"))
+        cells = [c.strip() for c in lines[number].strip().strip("|").split("|")]
+        for column in ("checked by", "result", "note", "date"):
+            cells[snl.LEDGER_COLUMNS.index(column)] = new[column]
+        lines[number] = "| " + " | ".join(cells) + " |"
+        text = "\n".join(lines)
+    else:
+        others.append(new)
+    path.write_bytes(snl.set_other_checks(text, others).encode("utf-8"))
     snl.write(root / "INDEX.md", snl.index_text(root))
     if snl.check(root):
         raise Refused("saving it would break the library's checks. The maintainer will look")
-    return {"claim": claim, "result": result, "project": project, "handle": handle, "joined": joined}
+    return {"claim": claim, "result": result, "project": project, "handle": handle, "joined": joined,
+            "second": someone_else, "earlier": current if someone_else else ""}
 
 
 def run(root, *args):
@@ -181,8 +197,14 @@ def main(argv=None):
     try:
         done = save(Path(args.root).resolve(), issue["user"]["login"], parse_form(issue.get("body")), issue["number"])
         recorded = True
+        second = ""
+        if done["second"]:
+            second = (f"Someone else checked this claim too and found it **{done['earlier']}**. Both are kept"
+                      + (", and the maintainer will compare them.\n\n" if done["earlier"] != done["result"]
+                         else ": a second opinion is useful.\n\n"))
         reply = (f"Thank you. Your check of claim {done['claim']} (**{done['result']}**) is saved for review. "
                  "It appears on the website once the maintainer merges it, and this closes then.\n\n"
+                 + second
                  + ("You've also been added to the member list.\n\n" if done["joined"] else "")
                  + f"Maintainer: [review the waiting claim checks]({repo}/compare/main...{BRANCH}"
                    "?quick_pull=1&title=Claim+checks).")

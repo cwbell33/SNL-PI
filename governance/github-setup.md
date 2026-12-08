@@ -93,6 +93,7 @@ The website's "Check claims" page opens the `claim-check.yml` issue form. The `c
 - **Label:** create a `claim-check` label once (**Issues > Labels**).
 - **Merging:** open the link in the form's reply, **Create pull request**, review, merge with the bypass. Delete the branch afterwards or leave it; either works.
 - **Review the entries:** the form shows who sent it, but can't prove they opened the source. Look at notes that seem thin, and spot-check.
+- **Two checks of one claim:** both are kept. If they disagree, the problem stays on the claim's row and the other is under "Other checks"; open the source and decide.
 - **No extra setting is needed.** The workflow saves to a branch; it doesn't open or approve pull requests.
 - **If spam appears:** the handler stops at 50 waiting checks. Turn the `claim check` workflow off under **Actions**, and delete the branch.
 

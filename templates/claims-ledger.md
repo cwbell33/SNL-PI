@@ -14,7 +14,9 @@ One row per factual claim in this work. Any member can check a claim; you don't 
 - `unsupported`: the source doesn't say it.
 - `unreachable`: you couldn't open the source; say why.
 
-Anything other than `supported` goes back to the owner to fix the text or the source, and then someone checks it again.
+Anything other than `supported` goes back to the owner to fix the text or the source. Then the owner sets that row's "Checked by", "Result" and "Date" back to `TODO`, so someone checks it again.
+
+A second check of the same claim is listed under "Other checks", below the table. A problem always stays on the claim's own row, so a later check can't clear it.
 
 **Must check:**
 - `key`: a claim in the bottom line or the key numbers. The owner marks these.

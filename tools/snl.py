@@ -101,6 +101,8 @@ LEDGER_COLUMNS = ("id", "claim", "where", "source", "page, table or field", "mus
                   "assistant pre-check", "checked by", "result", "note", "date")
 LEDGER_RESULTS = ("supported", "partly", "unsupported", "unreachable")
 LEDGER_MUST = ("key", "sample")
+# Second opinions and earlier checks, under "## Other checks" in the same file.
+OTHER_COLUMNS = ("claim", "checked by", "result", "note", "date")
 STRICT_KEYS = ("title", "owner", "priority", "status")
 SOURCE_COLUMNS = ("claim", "source", "page/table/field", "retrieved", "opened by")
 
@@ -601,6 +603,25 @@ def ledger_table(path):
     return header, [{**dict(zip(LEDGER_COLUMNS, r)), "_cells": len(r)} for r in rows]
 
 
+def other_checks(path):
+    """Rows of a ledger's '## Other checks' table: second opinions and earlier checks of a claim."""
+    rows = table_rows(sections(parse(path)[1]).get("Other checks", ""))
+    return [{**dict(zip(OTHER_COLUMNS, r)), "_cells": len(r)} for r in rows]
+
+
+def set_other_checks(text, rows):
+    """The ledger text with its '## Other checks' section rewritten, kept above '## Sample'."""
+    nl = "\n"
+    text = re.sub(r"\n## Other checks\n.*?(?=\n## |\Z)", "", text, flags=re.S)
+    if not rows:
+        return text
+    table = ["| Claim | Checked by | Result | Note | Date |", "| --- | --- | --- | --- | --- |"]
+    table += ["| " + " | ".join(r.get(c, "") for c in OTHER_COLUMNS) + " |" for r in rows]
+    block = nl + "## Other checks" + nl + nl + nl.join(table) + nl
+    before, marker, after = text.partition(nl + "## Sample")
+    return before.rstrip(nl) + nl + block + marker + after
+
+
 def ledger_stats(rows):
     """Counts for the website and INDEX: all claims, those checked, and the must-check ones."""
     checked = [r for r in rows if r.get("result", "").lower() in LEDGER_RESULTS]
@@ -662,6 +683,19 @@ def check_ledger(root, folder, meta, people, errors, gaps):
             errors.append(f"{label}: date '{when}' {problem}")
         if result != "supported":
             gaps.add("todo", f"{label} was found {result}: fix the text or the source, then check it again")
+    for other in other_checks(path):
+        label = f"{name}: other check of {other.get('claim') or '(no claim)'}"
+        if other["_cells"] != len(OTHER_COLUMNS) or other["claim"] not in seen:
+            errors.append(f"{label}: needs a claim number from the table above and all {len(OTHER_COLUMNS)} cells")
+            continue
+        if other["result"].lower() not in LEDGER_RESULTS:
+            errors.append(f"{label}: result must be one of {', '.join(LEDGER_RESULTS)}")
+        who = handles(other["checked by"])
+        if not who or (people is not None and any(h not in people for h in who)):
+            errors.append(f"{label}: 'Checked by' must be the handle of a registered member")
+        problem = past_date_problem(other["date"])
+        if problem:
+            errors.append(f"{label}: date '{other['date']}' {problem}")
     stats = ledger_stats(rows)
     left = stats["must"] - stats["must_checked"]
     if left:

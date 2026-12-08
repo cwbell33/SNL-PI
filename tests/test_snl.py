@@ -1078,8 +1078,7 @@ class Checks(unittest.TestCase):
                  ({"result": "maybe"}, "choose what you found"),
                  ({"found": ""}, "say where you found it"),
                  ({"found": "write me at someone@example.org"}, "email address or phone number"),
-                 ({"found": "word " * 80}, "keep"),
-                 ({"claim": "C2", "claim_text": "claim 2"}, "already been checked and found supported")]
+                 ({"found": "word " * 80}, "keep")]
         for change, reason in cases:
             with self.subTest(reason):
                 with self.assertRaises(claim_form.Refused) as refused:
@@ -1159,6 +1158,75 @@ class Checks(unittest.TestCase):
         self.assertIn('href="https://example.org/a_(b)"', page)
         self.assertIn("No link is recorded", page)
         self.assertIn('href="../check.html">Check a claim</a>', project)
+
+    # Two people checking the same claim: nobody is turned away
+
+    def ledger_state(self):
+        path = self.root / "library/questions/q/reviews/claims-ledger.md"
+        row = snl.ledger_table(path)[1][0]
+        return ((row["checked by"], row["result"]),
+                [(o["checked by"], o["result"]) for o in snl.other_checks(path)])
+
+    def test_second_check_is_kept_and_a_problem_outranks_supported(self):
+        self.form_project()
+        self.assertFalse(self.send("dee")["second"])
+        done = self.send("eve")
+        self.assertEqual((done["second"], done["earlier"]), (True, "supported"))
+        self.assertEqual(self.ledger_state(), (("dee", "supported"), [("eve", "supported")]))
+        self.send("fay", result="partly: only some of it holds", found="The year differs.")
+        self.assertEqual(self.ledger_state(),
+                         (("fay", "partly"), [("eve", "supported"), ("dee", "supported")]))
+        self.send("gil")
+        self.assertEqual(self.ledger_state()[0], ("fay", "partly"))  # a later form can't clear a problem
+        self.assertIn(("gil", "supported"), self.ledger_state()[1])
+        self.assertEqual(self.errors(index=False), "")
+
+    def test_anything_outranks_could_not_open_and_people_can_correct_themselves(self):
+        self.form_project()
+        self.send("dee", result="unreachable: I couldn't open the source", found="Link is dead.")
+        self.send("eve")
+        self.assertEqual(self.ledger_state(), (("eve", "supported"), [("dee", "unreachable")]))
+        self.send("eve", result="unsupported: the source doesn't say it", found="Misread it first.")
+        self.send("eve")
+        self.assertEqual(self.ledger_state(), (("eve", "supported"), [("dee", "unreachable")]))
+        self.send("dee")
+        self.send("dee")
+        self.assertEqual(self.ledger_state(), (("eve", "supported"), [("dee", "supported")]))
+
+    def test_other_checks_are_validated_and_survive_drawing_the_sample(self):
+        self.form_project()
+        self.send("dee")
+        self.send("eve")
+        self.put("templates/claims-ledger.md", snl.read(snl.DEFAULT_ROOT / "templates" / "claims-ledger.md"))
+        path = self.root / "library/questions/q/reviews/claims-ledger.md"
+        self.cli("claims", str(self.root / "library/questions/q"), "--sample")
+        self.assertEqual([o["checked by"] for o in snl.other_checks(path)], ["eve"])
+        body = path.read_text(encoding="utf-8")
+        self.assertLess(body.index("## Other checks"), body.index("## Sample"))
+        self.assertLess(body.index("## Sample"), body.index("Drawn at random"))
+        self.put("library/questions/q/reviews/claims-ledger.md",
+                 body.replace("| C1 | eve | supported |", "| C9 | eve | supported |"))
+        self.assertIn("other check of C9: needs a claim number from the table above", self.errors())
+        self.put("library/questions/q/reviews/claims-ledger.md",
+                 body.replace("| C1 | eve | supported |", "| C1 | stranger | maybe |"))
+        errors = self.errors()
+        self.assertIn("other check of C1: result must be one of", errors)
+        self.assertIn("other check of C1: 'Checked by' must be the handle", errors)
+
+    def test_check_page_leaves_problems_to_the_owner_and_groups_for_shuffling(self):
+        self.put("library/questions/q/README.md", question())
+        self.ledger([self.row(1, "key"), self.row(2, "", "bo", "partly", "2026-12-07"),
+                     self.row(3, "", "bo", "unreachable", "2026-12-07")])
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _ = self.build_site(tmp)
+            page = (out / "check.html").read_text(encoding="utf-8")
+            script = (out / "app.js").read_text(encoding="utf-8")
+        self.assertEqual(page.count("data-claim>"), 2)
+        self.assertNotIn("claim C2", page)
+        self.assertIn("1 found a problem and wait for the owner to fix.", page)
+        self.assertIn("couldn&#x27;t open this source", page)
+        self.assertIn('data-tier="010" data-claim', page)
+        self.assertIn("getAttribute('data-tier')", script)
 
 
 if __name__ == "__main__":
