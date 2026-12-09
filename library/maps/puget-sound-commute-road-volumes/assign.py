@@ -26,16 +26,18 @@ assumptions, not from a source; time_check.csv compares the result with r5py.
 
 Writes into raw/ next to this file (not committed; about 100 MB):
 - segments.csv: one row per road segment between intersections, with its
-  OpenStreetMap way, class, name, length, speed, and weekday commute trips
-  in each direction;
+  OpenStreetMap way, class, name, length, speed, and weekday commute trips in each
+  direction: commuters as if all drove (trips_*), and vehicles (vehicles_*), which
+  weight each commuter by their home tract's vehicles per worker (ACS B08301;
+  ../../datasets/puget-sound-tract-commute-modes);
 - segment_lines.npy: each segment's coordinates, for map.py;
 - graph_times.csv: fastest driving time between every pair of tracts on this
   network, to compare with the r5py car times;
-- morning_by_departure.npy and departure_bands.txt: morning (home-to-work) trips
+- morning_by_departure.npy and departure_bands.txt: morning (home-to-work) vehicles
   on each segment, split by the time commuters leave home, using each home tract's
   mix of departure times from the ACS (../../datasets/puget-sound-tract-departure-times).
 It also writes (committed) top_roads.csv: vehicle-kilometres of commute travel
-by road name or route number; and time_check.csv: how this network's fastest
+by road name or route number (and commuter-kilometres if all drove); and time_check.csv: how this network's fastest
 times compare with the r5py car times in the travel-time dataset.
 """
 import csv
@@ -59,6 +61,11 @@ OSM = DATA / "puget-sound-tract-travel-times" / "raw" / "washington-latest.osm.p
 FLOWS = DATA / "puget-sound-commute-flows-lodes" / "raw" / "tract_flows_full_2024.csv"
 TRACTS = DATA / "puget-sound-commute-flows-lodes" / "tracts.csv"
 DEPARTURES = DATA / "puget-sound-tract-departure-times" / "raw" / "departure_times_full.csv"
+MODES = DATA / "puget-sound-tract-commute-modes" / "raw" / "commute_modes_full.csv"
+# Vehicles per commuter in each kind of car trip (ACS B08301). Carpools of 5-6 and 7 or more are
+# our assumptions (5.5 and 7 people); taxis and ride-hailing count one vehicle per rider.
+VEHICLES_PER_WORKER = {"B08301_003": 1, "B08301_005": 1 / 2, "B08301_006": 1 / 3, "B08301_007": 1 / 4,
+                       "B08301_008": 1 / 5.5, "B08301_009": 1 / 7, "B08301_016": 1, "B08301_017": 1}
 # A box around King, Pierce and Snohomish counties with some margin (lon, lat).
 BBOX = (-123.0, 46.6, -120.8, 48.35)
 DEFAULT_MPH = {  # assumptions where OpenStreetMap has no maxspeed tag
@@ -225,8 +232,26 @@ def main():
         for w, k in dests.items():
             back[w][h] = k
 
-    load = np.zeros(len(eu))
+    load = np.zeros(len(eu))  # commuters, as if all drove
+    vload = np.zeros(len(eu))  # vehicles: commuters times their home tract's vehicles per worker
     graph_minutes = {}
+
+    # Vehicles per worker in each home tract (ACS B08301): car trips, counting carpools, divided by all
+    # workers, including those who work from home or go by transit, foot or bike.
+    vehicles = {t: 1.0 for t in names}
+    if MODES.exists():
+        m = defaultdict(dict)
+        with open(MODES, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                m[r["tract"]][r["variable"]] = int(r["workers"])
+        num = {t: sum(m[t].get(v, 0) * k for v, k in VEHICLES_PER_WORKER.items()) for t in m}
+        region_rate = sum(num.values()) / sum(m[t].get("B08301_001", 0) for t in m)
+        for t in names:
+            tot = m.get(t, {}).get("B08301_001", 0)
+            vehicles[t] = num[t] / tot if tot > 0 else region_rate  # no workers estimated: region's rate
+        print(f"Vehicles per worker: region {region_rate:.3f}")
+    else:
+        print(f"No commute modes at {MODES}; counting every commuter as a car")
     keys = eu.astype(np.int64) * n + ev  # edges are sorted by (from, to), so keys are sorted
     tract_nodes = np.array([node_of[t] for t in names])
 
@@ -248,7 +273,7 @@ def main():
         print(f"No departure times at {DEPARTURES}; skipping time of day")
     band_load = np.zeros((len(band_names), len(eu)))
 
-    def assign(od, record_times):
+    def assign(od, record_times):  # record_times: morning trips, from home (od keys are home tracts)
         for count, (o, dests) in enumerate(sorted(od.items())):
             src = node_of[o]
             dist, pred = dijkstra(G, indices=src, return_predecessors=True)
@@ -258,23 +283,29 @@ def main():
             # Walk every destination's route back to the origin at once, one step per loop.
             cur = np.array([node_of[d] for d in dests])
             w = np.array(list(dests.values()), dtype=float)
+            # Vehicles: the home tract's rate; home is the origin in the morning, the destination at night.
+            rate = np.array([vehicles[o] if record_times else vehicles[d] for d in dests])
+            wv = w * rate
             ok = np.isfinite(dist[cur]) & (cur != src)
-            cur, w = cur[ok], w[ok]
-            steps_from, steps_to, steps_w = [], [], []
+            cur, w, wv = cur[ok], w[ok], wv[ok]
+            steps_from, steps_to, steps_w, steps_v = [], [], [], []
             while len(cur):
                 p = pred[cur]
                 steps_from.append(p)
                 steps_to.append(cur)
                 steps_w.append(w)
+                steps_v.append(wv)
                 more = p != src
-                cur, w = p[more], w[more]
+                cur, w, wv = p[more], w[more], wv[more]
             if steps_from:
-                f, t, ww = np.concatenate(steps_from), np.concatenate(steps_to), np.concatenate(steps_w)
+                f, t = np.concatenate(steps_from), np.concatenate(steps_to)
+                ww, vv = np.concatenate(steps_w), np.concatenate(steps_v)
                 idx = np.searchsorted(keys, f.astype(np.int64) * n + t)
                 np.add.at(load, idx, ww)
-                if record_times and band_names:  # morning trips: split by the home tract's departure mix
+                np.add.at(vload, idx, vv)
+                if record_times and band_names:  # morning vehicles: split by the home tract's departure mix
                     used, inverse = np.unique(idx, return_inverse=True)
-                    per_edge = np.bincount(inverse, weights=ww)
+                    per_edge = np.bincount(inverse, weights=vv)
                     band_load[:, used] += shares[o][:, None] * per_edge[None, :]
             if count % 100 == 0:
                 print(f"  {count} of {len(od)} tracts routed")
@@ -287,15 +318,20 @@ def main():
     seg_fwd, seg_back = np.zeros(len(segs)), np.zeros(len(segs))
     np.add.at(seg_fwd, eseg[edir == 1], load[edir == 1])
     np.add.at(seg_back, eseg[edir == -1], load[edir == -1])
+    veh_fwd, veh_back = np.zeros(len(segs)), np.zeros(len(segs))
+    np.add.at(veh_fwd, eseg[edir == 1], vload[edir == 1])
+    np.add.at(veh_back, eseg[edir == -1], vload[edir == -1])
     with open(RAW / "segments.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["segment", "osm_way", "highway", "name", "ref", "oneway", "km", "kmh", "speed_tagged",
-                    "trips_along_way", "trips_against_way", "trips_total"])
+                    "trips_along_way", "trips_against_way", "trips_total",
+                    "vehicles_along_way", "vehicles_against_way", "vehicles_total"])
         for i, s in enumerate(segs):
             w.writerow([i, s["way"], s["hw"], s["name"], s["ref"], s["oneway"], f"{s['km']:.4f}", f"{s['kmh']:.1f}",
-                        int(s["tagged"]), round(seg_fwd[i]), round(seg_back[i]), round(seg_fwd[i] + seg_back[i])])
+                        int(s["tagged"]), round(seg_fwd[i]), round(seg_back[i]), round(seg_fwd[i] + seg_back[i]),
+                        round(veh_fwd[i]), round(veh_back[i]), round(veh_fwd[i] + veh_back[i])])
     np.save(RAW / "segment_lines.npy", np.array(lines, dtype=object), allow_pickle=True)
-    if band_names:  # morning trips on each segment (both directions together), by departure band
+    if band_names:  # morning vehicles on each segment (both directions together), by departure band
         seg_band = np.zeros((len(band_names), len(segs)))
         for b in range(len(band_names)):
             np.add.at(seg_band[b], eseg, band_load[b])
@@ -309,16 +345,17 @@ def main():
             if o != d:
                 w.writerow([o, d, f"{m:.1f}"])
 
-    vkm = defaultdict(float)
+    vkm, pkm = defaultdict(float), defaultdict(float)
     for i, s in enumerate(segs):
         label_ = s["ref"] or s["name"] or f"(unnamed {s['hw']})"
-        vkm[label_] += (seg_fwd[i] + seg_back[i]) * s["km"]
-    total = sum(vkm.values())
+        vkm[label_] += (veh_fwd[i] + veh_back[i]) * s["km"]
+        pkm[label_] += (seg_fwd[i] + seg_back[i]) * s["km"]
+    total, ptotal = sum(vkm.values()), sum(pkm.values())
     with open(HERE / "top_roads.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["road", "commute_vehicle_km_per_weekday", "share_of_all"])
+        w.writerow(["road", "commute_vehicle_km_per_weekday", "share_of_all", "commuter_km_if_all_drove"])
         for name, v in sorted(vkm.items(), key=lambda x: -x[1])[:50]:
-            w.writerow([name, round(v), f"{v / total:.4f}"])
+            w.writerow([name, round(v), f"{v / total:.4f}", round(pkm[name])])
     # Check: fastest times on this network against r5py's car times (same roads, R5's own speed rules).
     r5 = DATA / "puget-sound-tract-travel-times" / "raw" / "travel_times.csv"
     if r5.exists():
@@ -337,7 +374,8 @@ def main():
             w.writerow([len(a), f"{np.corrcoef(a, b)[0, 1]:.3f}", f"{np.median(a / b):.3f}",
                         f"{np.median(np.abs(a - b)):.1f}"])
     trips = sum(sum(d.values()) for d in flows.values())
-    print(f"Assigned {trips:,} commuters, {2 * trips:,} trips; {total:,.0f} vehicle-km per weekday; "
+    print(f"Assigned {trips:,} commuters, {2 * trips:,} trips; {ptotal:,.0f} commuter-km if all drove, "
+          f"{total:,.0f} vehicle-km; "
           f"left out {skipped:,} commuters to or from {sorted(left_out)}")
 
 

@@ -46,7 +46,7 @@ How these times look for the trips people actually make, weighted by LODES commu
 - **Missing car times:** R5 doesn't drive onto ferries, so Vashon Island's two tracts have no car times; nor does tract 53053070100 (around Wilkeson and Carbonado), whose point R5 couldn't link to a drivable road (see dictionary.md).
 - R5 tolerated two empty fare tables in Everett Transit's feed (fares aren't used).
 
-Used by: [Commuter gravity model for the Seattle metro area, by census tract](../../analysis/puget-sound-commute-gravity-model/README.md); its OpenStreetMap file also feeds [Commute trips on each road](../../maps/puget-sound-commute-road-volumes/README.md).
+Used by: [Commuter gravity model for the Seattle metro area, by census tract](../../analysis/puget-sound-commute-gravity-model/README.md); its OpenStreetMap file also feeds [Commute car trips on each road](../../maps/puget-sound-commute-road-volumes/README.md).
 
 Credits: © OpenStreetMap contributors (ODbL). Transit scheduling, geographic, and real-time data provided by permission of King County. Schedule data from Sound Transit, Community Transit, Pierce Transit, Everett Transit, Washington State Ferries and Seattle Center Monorail, provided "as is".
 

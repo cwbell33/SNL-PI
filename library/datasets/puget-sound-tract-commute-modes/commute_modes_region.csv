@@ -1,0 +1,22 @@
+acs_period,variable,mode,workers,share_of_total
+2020-2024,B08301_001,Total,2107042,1.0000
+2020-2024,B08301_002,"Car, truck, or van",1384131,0.6569
+2020-2024,B08301_003,"Car, truck, or van: drove alone",1215400,0.5768
+2020-2024,B08301_004,"Car, truck, or van: carpooled",168731,0.0801
+2020-2024,B08301_005,Carpooled: in 2-person carpool,129792,0.0616
+2020-2024,B08301_006,Carpooled: in 3-person carpool,22943,0.0109
+2020-2024,B08301_007,Carpooled: in 4-person carpool,8597,0.0041
+2020-2024,B08301_008,Carpooled: in 5- or 6-person carpool,4822,0.0023
+2020-2024,B08301_009,Carpooled: in 7-or-more-person carpool,2577,0.0012
+2020-2024,B08301_010,Public transportation,105322,0.0500
+2020-2024,B08301_011,Public transportation: bus,82866,0.0393
+2020-2024,B08301_012,Public transportation: subway or elevated rail,3933,0.0019
+2020-2024,B08301_013,Public transportation: long-distance train or commuter rail,5218,0.0025
+2020-2024,B08301_014,"Public transportation: light rail, streetcar or trolley",11950,0.0057
+2020-2024,B08301_015,Public transportation: ferryboat,1355,0.0006
+2020-2024,B08301_016,Taxi or ride-hailing services,2741,0.0013
+2020-2024,B08301_017,Motorcycle,2841,0.0013
+2020-2024,B08301_018,Bicycle,15833,0.0075
+2020-2024,B08301_019,Walked,69674,0.0331
+2020-2024,B08301_020,Other means,19828,0.0094
+2020-2024,B08301_021,Worked from home,506672,0.2405

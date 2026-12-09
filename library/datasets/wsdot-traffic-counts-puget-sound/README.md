@@ -27,7 +27,7 @@ The Washington State Department of Transportation's annual average daily traffic
 - WSDOT replaces the layer each year; a later download will hold a later year (column `ReportingYear`).
 - Field meanings are from the field names and WSDOT's layer description; `TODO` find WSDOT's documentation for `RelatedRouteType` codes.
 
-Used by: [Commute trips on each road](../../maps/puget-sound-commute-road-volumes/README.md) (check against traffic counts).
+Used by: [Commute car trips on each road](../../maps/puget-sound-commute-road-volumes/README.md) (check against traffic counts).
 
 ## Sources
 
