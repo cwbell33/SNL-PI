@@ -71,6 +71,8 @@ A first rough estimate, drafted by the agent, is in [estimate.md](estimate.md). 
 
 Not yet a finding.
 
+A two-page draft brief for the Council decision is in [brief-draft.md](brief-draft.md). It restates estimate.md in plain words and leaves the recommendation to the owner. It isn't released.
+
 The estimate's data are cataloged as five reusable datasets in `library/datasets/`, listed under "Data used" in [estimate.md](estimate.md).
 
 Draft list of evidence, for the owner to review:
