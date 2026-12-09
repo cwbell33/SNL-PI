@@ -42,7 +42,8 @@ Every dataset here is cataloged in `library/datasets/`, with a script to refresh
 - [Seattle housing stock, tenure and rent, 2024-2025](../../datasets/seattle-acs-housing-profile/README.md) (Census ACS, tables DP04 and B25065)
 - [Seattle MHA payment rates by zone and fee area](../../datasets/seattle-mha-residential-fee-rates/README.md) (SDCI, and the code's own tables)
 - [Tables from the City's 2025 MHA evaluation](../../datasets/seattle-mha-evaluation-2025-tables/README.md) (fees, costs, prices, developer returns, affordable units)
-- [Seattle new-housing building permits by month, 2012 onward](../../datasets/seattle-new-housing-permits-monthly-sdci/README.md) (SDCI open data; the baseline for Step 6)
+- [Seattle new-housing building permits by month, 2012 onward](../../datasets/seattle-new-housing-permits-monthly-sdci/README.md) (SDCI open data; the baseline for Step 6, and the waiting-application rates in Step 5)
+- [Washington tax-credit affordable project costs, fiscal year 2025](../../datasets/wa-lihtc-project-costs-fy2025/README.md) (state Housing Finance Commission; building costs in Step 5)
 
 ## Step 1. How big is the MHA fee compared with the price of a home?
 
