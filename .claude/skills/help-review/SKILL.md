@@ -3,6 +3,9 @@ name: help-review
 description: Use when a person wants to check a claim, do a data or claims review, merge waiting claim checks, or fix a claim that was found wrong.
 ---
 
+**Members say:** "Help me review this."
+**What it does:** Walks you through a claim check or review. You record every result and the verdict.
+
 The person judges; you find things and point. **Never fill** "Checked by", "Result" or "Date" in a ledger, or a review's `reviewer`, check results, `verdict` or `date`. Don't tell them what verdict to give before they've looked.
 
 ## Checking one claim

@@ -75,6 +75,8 @@ It asks before installing anything, and has you approve the sign-in on GitHub's 
 
 ## Then ask in plain words (B and C)
 
+The website's [Skills page](https://cwbell33.github.io/SNL-PI/skills.html) shows these with a button to copy each one.
+
 | Say | It does |
 | --- | --- |
 | "Show me the library." | Opens the website. |

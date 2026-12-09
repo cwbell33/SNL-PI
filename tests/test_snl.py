@@ -1261,6 +1261,22 @@ class Checks(unittest.TestCase):
                 self.assertGreater(len(meta.get("description", "")), 20)
                 self.assertNotRegex(text, r"(?i)(discord|email|phone)[^.\n]{0,40}they give")
 
+    def test_skills_page_is_built_from_every_skill(self):
+        repo = Path(__file__).resolve().parent.parent
+        names = sorted(p.parent.name for p in repo.glob(".claude/skills/*/SKILL.md"))
+        self.assertEqual(sorted(website.read_skills(repo)), names)  # every skill has both plain-words lines
+        self.put(".claude/skills/make-tea/SKILL.md",
+                 '---\nname: make-tea\ndescription: Use when tea is wanted by anyone.\n---\n\n'
+                 '**Members say:** "Make <tea>."\n**What it does:** Boils water.\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            out, home = self.build_site(tmp)
+            page = (out / "skills.html").read_text(encoding="utf-8")
+        self.assertIn('href="skills.html"', home)
+        self.assertIn("<h2>Other</h2>", page)
+        self.assertIn('data-copy="Make &lt;tea&gt;."', page)
+        self.assertIn("Boils water.", page)
+        self.assertIn("/blob/main/.claude/skills/make-tea/SKILL.md", page)
+
 
 if __name__ == "__main__":
     unittest.main()
