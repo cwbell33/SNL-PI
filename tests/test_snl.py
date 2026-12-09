@@ -1,5 +1,6 @@
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -1227,6 +1228,38 @@ class Checks(unittest.TestCase):
         self.assertIn("couldn&#x27;t open this source", page)
         self.assertIn('data-tier="010" data-claim', page)
         self.assertIn("getAttribute('data-tier')", script)
+
+    # Skills and guides must not drift from the tool
+
+    def test_every_command_in_the_skills_and_guides_exists(self):
+        repo = Path(__file__).resolve().parent.parent
+        files = sorted(repo.glob(".claude/skills/*/SKILL.md")) + [repo / n for n in
+                 ("AGENTS.md", "README.md", "START-HERE.md", "CONTRIBUTING.md")]
+        helps, seen = {}, 0
+        for path in files:
+            text = path.read_text(encoding="utf-8")
+            for command, rest in re.findall(r"python tools/snl\.py ([a-z][a-z-]*)([^`\n]*)", text):
+                with self.subTest(f"{path.name}: {command}"):
+                    if command not in helps:
+                        helps[command] = self.cli(command, "--help")
+                    code, help_text = helps[command]
+                    self.assertEqual(code, 0, f"{path}: no such command '{command}'")
+                    for flag in re.findall(r"(?<!\S)(--[a-z][a-z-]*)", rest):
+                        self.assertIn(flag, help_text, f"{path}: '{command}' has no {flag}")
+                    seen += 1
+        self.assertGreater(seen, 20)
+
+    def test_skills_are_named_described_and_ask_for_no_contact_details(self):
+        repo = Path(__file__).resolve().parent.parent
+        skills = sorted(repo.glob(".claude/skills/*/SKILL.md"))
+        self.assertGreaterEqual(len(skills), 11)
+        for path in skills:
+            with self.subTest(path.parent.name):
+                text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+                meta = snl.parse(path)[0]
+                self.assertEqual(meta.get("name"), path.parent.name)
+                self.assertGreater(len(meta.get("description", "")), 20)
+                self.assertNotRegex(text, r"(?i)(discord|email|phone)[^.\n]{0,40}they give")
 
 
 if __name__ == "__main__":

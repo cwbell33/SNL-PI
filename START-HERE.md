@@ -80,7 +80,13 @@ It asks before installing anything, and has you approve the sign-in on GitHub's 
 | "Show me the library." | Opens the website. |
 | "What needs doing?" | Lists open work: sources to find, sign-offs, reviews. |
 | "Start a new question about bus lane speeds." | Searches for existing work first, then creates the question from the template. |
-| "Add the dataset at this link: …" | Downloads it, catalogs it with a data dictionary and a script that downloads it again. |
+| "Add the dataset at this link: …" | Checks it may be shared, then catalogs it with a data dictionary and a script that downloads it again. |
+| "Is there research we can build on for this?" | Looks for established, peer-reviewed methods and opens each one. |
+| "Make a chart of this." | Draws it from the data with a script, with units and source on the chart. |
+| "Check the sources on this page." | Opens each source and notes where it thinks the support is. You still check. |
+| "Argue against this conclusion." | Plays the skeptic: the strongest case that it's wrong. |
+| "Can this be rerun?" | Tests that the data and calculations can be reproduced. |
+| "Help me review this." | Walks you through a review. You record every result and the verdict. |
 | "Save my work." | Saves your draft and uploads it to GitHub. |
 | "Send it for review." | Runs the checks and opens a pull request. Post the link it gives you on Discord. |
 | "Find me a claim to check." | Picks an unchecked claim from a claims ledger and shows you the source to open. You record what you found. |
