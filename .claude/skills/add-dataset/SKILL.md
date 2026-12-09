@@ -3,6 +3,9 @@ name: add-dataset
 description: Use when a member wants to add, download, transcribe or refresh data, or when research needs data the library doesn't have yet.
 ---
 
+**Members say:** "Add the dataset at this link: …"
+**What it does:** Checks it may be shared, then catalogs it with a data dictionary and a script that downloads it again.
+
 Every dataset is its own entry, so the next person reuses it instead of downloading it again.
 
 1. **Search first:** `python tools/snl.py search <words>`, and look through `library/datasets/`. If the data is there, or one more table or year would cover it, extend that entry instead.

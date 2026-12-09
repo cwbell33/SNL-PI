@@ -3,6 +3,9 @@ name: member-setup
 description: Use when someone is joining the institute and wants their computer set up, says they are a new member, or the repository is not on their computer yet.
 ---
 
+**Members say:** "Set up my computer for the institute's library."
+**What it does:** Installs what's needed, signs you in to GitHub, downloads the library and adds you as a member.
+
 Most members are not software developers. Do every step yourself and never ask them to type a command. Say what you are doing in plain words, using the word list in `AGENTS.md`. Ask before installing anything. Leave anything that involves a password or a one-time code to them, on GitHub's own pages.
 
 ## Before you start

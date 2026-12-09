@@ -253,8 +253,8 @@ def head(title, prefix):
             f'<a class="skip" href="#main">Skip to content</a>\n')
 
 
-SITE_PAGES = (("index.html", "Library"), ("check.html", "Check claims"), ("data.html", "Data"),
-              ("todo.html", "To do"), ("changes.html", "What's new"))
+SITE_PAGES = (("index.html", "Library"), ("check.html", "Check claims"), ("skills.html", "Skills"),
+              ("data.html", "Data"), ("todo.html", "To do"), ("changes.html", "What's new"))
 
 
 def top(prefix, search=False, current=""):
@@ -849,6 +849,51 @@ def claim_card(item, row, repo, tier=""):
             f"found</a></div>{hint}</article>")
 
 
+# ---------- Skills: what members can ask their AI assistant ----------
+
+# Page groups. A skill not listed here still appears, under "Other".
+SKILL_GROUPS = (("Getting started", ("member-setup", "new-contribution", "duplicate-search")),
+                ("Doing research", ("framework-search", "add-dataset", "chart-and-map", "methodology-draft")),
+                ("Testing and review", ("source-check", "reproducibility-check", "adversarial-review",
+                                        "help-review")))
+
+
+def read_skills(root):
+    """{name: (what members say, what it does)} from each skill's own file."""
+    found = {}
+    for path in sorted((root / ".claude" / "skills").glob("*/SKILL.md")):
+        text = snl.decode(path.read_bytes())[0].replace("\r\n", "\n")
+        say = re.search(r'(?m)^\*\*Members say:\*\*\s*"?(.*?)"?\s*$', text)
+        does = re.search(r"(?m)^\*\*What it does:\*\*\s*(.*?)\s*$", text)
+        if say and does:
+            found[path.parent.name] = (say.group(1), does.group(1))
+    return found
+
+
+def skills_page(root, repo):
+    skills = read_skills(root)
+    guide = f"{repo}/blob/main/START-HERE.md"
+    body = ['<h1>What your assistant can do</h1>'
+            '<p>If you use Claude Code or Codex with a copy of the library, just ask in your own words. These are '
+            'the jobs it has written instructions for, called skills. You never need their names: copy a sentence, '
+            f'or say your own. <a href="{esc(guide)}">How to get set up</a>.</p>'
+            '<p class="hint">No assistant? You can still <a href="check.html">check a claim</a> for free in your '
+            'browser. An assistant can be wrong: read what it gives you before you rely on it.</p>']
+    listed = {n for _, names in SKILL_GROUPS for n in names}
+    groups = list(SKILL_GROUPS) + [("Other", tuple(n for n in skills if n not in listed))]
+    for title, names in groups:
+        cards = "".join(
+            f'<article class="skill"><p class="say">&ldquo;{esc(skills[n][0])}&rdquo;</p><p>{esc(skills[n][1])}</p>'
+            f'<div class="buttons"><button type="button" class="button" data-copy="{esc(skills[n][0])}">Copy</button>'
+            f'<a class="hint" href="{esc(repo)}/blob/main/.claude/skills/{quote(n)}/SKILL.md">Read its instructions'
+            "</a></div></article>" for n in names if n in skills)
+        if cards:
+            body.append(f'<section><h2>{esc(title)}</h2><div class="skills">{cards}</div></section>')
+    if not skills:
+        body.append('<p class="empty">No skills yet.</p>')
+    return site_page("What your assistant can do", "skills.html", "".join(body), "skills")
+
+
 def claims_page(root, items, repo):
     """Every claim still waiting for a volunteer. Unchecked ones with a link come first, then key and
     sampled. A claim found partly or not supported waits for its owner instead. app.js shuffles claims
@@ -1100,6 +1145,7 @@ def build(root, out):
     snl.write(out / "index.html", home(items, repo))
     snl.write(out / "todo.html", todo_page(items, snl.read_people_safely(root)))
     snl.write(out / "check.html", claims_page(root, items, repo))
+    snl.write(out / "skills.html", skills_page(root, repo))
     snl.write(out / "data.html", data_page(root, items))
     snl.write(out / "changes.html", changes_page(root, items, repo))
     events = upcoming(items)
@@ -1558,6 +1604,10 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: 6px; }
 .button.small { padding: 4px 11px; font-size: .85rem; }
 .button.primary { background: var(--accent); border-color: var(--accent); color: var(--panel); font-weight: 600; }
 .claimnav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.skill { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; }
+.skill .say { font-size: 1.1rem; font-weight: 600; margin: 0; }
+.skill .buttons { margin: auto 0 0; align-items: center; }
 .claim { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin: 12px 0; max-width: 760px; overflow-wrap: anywhere; }
 .claimtext { margin: 8px 0 14px; padding-left: 14px; border-left: 4px solid var(--accent); font-size: 1.2rem; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
