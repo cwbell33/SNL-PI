@@ -8,7 +8,7 @@ Bill: Council Bill 121334, Housing, Arts, and Civil Rights Committee. TODO: the 
 
 TODO: the owner writes this. The evidence below supports these points, and the owner may choose among them:
 
-- **Neither side's headline is likely.** The cut is unlikely to add a large number of homes for good. Recent permit records suggest neither revenue extreme (losing $138 million or gaining $35 million) is likely, but can't yet say where in between.
+- **Neither side's headline is likely.** Our rough estimate is that the 80% cut for vested projects costs the City about $20 million to $49 million and brings about 60 to 700 more homes within two years.
 - **Get the City's list before voting.** The fiscal note counts 349 vested applications (10,474 homes). Their permit numbers would show how old they are and how many have stalled.
 - **Measure it as it runs.** The bill already asks for yearly reports, June 2027-2030 (Section 9). Applications around January 1, 2028, and the share of vested projects that pass their foundation inspection in time, would show whether it added homes or moved them earlier.
 
@@ -39,7 +39,11 @@ Housing: more homes, sooner, at lower rents. The decision is whether a temporary
 | would all have been built anyway | loses about $138 million | none |
 | would none have been built without the cut | gains about $35 million it wouldn't otherwise collect | up to 10,474 |
 
-The truth lies between. As a rough guide, we applied past two-year permit rates, by building size and age, to the applications waiting today. About **15% to 36%** of waiting homes would get a permit within two years without any cut. If the vested projects are similar, that is about 1,600 to 3,700 of their homes, and the City's result would fall **between a $49 million loss and a $9 million gain**. A gain would need the cut to raise the share that proceeds more than fivefold.
+The truth lies between. As a rough estimate:
+
+- **Without the cut,** about 15% to 36% of waiting homes would get a permit within two years (past rates by building size and age, applied to today's applications).
+- **With the cut,** standard estimates of how building responds to price add only 4% to 19% to that, so about 16% to 43% would proceed.
+- **So the City loses about $20 million to $49 million** and gets about **60 to 700 more homes**. Breaking even would need the cut to multiply the share that proceeds by five.
 
 This covers all new housing, not the City's list. If the vested projects skew newer or older, the result could fall outside that range. The share was above 70% in 2016-2018, so a market recovery would raise the City's loss.
 
@@ -59,6 +63,7 @@ TODO: the owner picks the one that answers their recommendation. The strongest o
 ## Limits
 
 - **Rough arithmetic, not a Seattle study.** It chains estimates from other places and times (U.S. neighborhoods, the Seattle metro over decades, Germany for rents) and holds everything else fixed.
+- **The response to the cut is borrowed.** The elasticities describe decade-long responses to lasting price changes. A temporary cut with a deadline could move more projects, or, if they are far from profitable, fewer.
 - **The biggest unknowns are barely measured:** how many vested projects would proceed anyway, and how many homes the cut adds rather than moves earlier.
 - **The rent estimate may run either way.** It comes from Germany, where new homes are a much smaller share of the stock; for Seattle it may understate the effect. Over the longer run, people moving in would dampen it.
 - **A cut may partly move building back into MHA zones** rather than add homes.
@@ -79,6 +84,7 @@ The owner, cwbell33, testified in support of the Housing Accelerator at the comm
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
 | About 15% to 36% of homes in today's waiting applications would get a permit within two years, at past rates by size and age; above 70% of waiting homes did in 2016-2018 | City of Seattle open data, Building Permits (SDCI), https://data.seattle.gov/d/76t5-zqzr; library/datasets/seattle-new-housing-permits-monthly-sdci | project.py output; pipeline_current.csv and pipeline_outcomes.csv | 2026-12-08 | TODO |
+| With the cut, 16% to 43% would proceed; the City loses about $20 million to $49 million for about 60 to 700 more homes | Our calculation from the rows above and below: vested.py; Baum-Snow and Han (2024); Saiz (2010); fiscal note | vested.py output | 2026-12-08 | TODO |
 | Terms of the fee reduction: 20% or 40% of the normal fee, eligibility and foundation deadline | CB 121334, full text, new Section 23.58C.060 (Legistar attachment "Full Text: CB 121334") | Section 6, subsections A-C | TODO | TODO |
 | Vested projects: 3,117 ready-to-issue homes ($49 million) and 7,357 in earlier review ($124 million); yearly reports June 2027-2030 | CB 121334 Summary and Fiscal Note (Legistar attachment); CB 121334 full text | Fiscal note Section 3d.a; bill Section 9 | TODO | TODO |
 | MHA fee is about 3% of cost for a typical Medium-area project, 2% to 7.6% across areas and tiers | BERK Consulting and Heartland (2025). Seattle MHA Five Year Evaluation. https://seattle.gov/documents/Departments/OPCD/SeattlePlan/MHA5YearEvaluationBERK2025.pdf | pp. 34-37 | TODO | TODO |
