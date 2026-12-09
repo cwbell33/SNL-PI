@@ -13,7 +13,7 @@ layers: [Transit commuters between consecutive stops, from LODES 2024 flows and 
 data_year: 2024
 boundaries: None drawn. Transit lines and main roads only, for King, Pierce and Snohomish counties.
 projection: UTM zone 10N (EPSG:32610), kilometres
-script: [transit_assign.py, map.py]
+script: [transit_assign.py, map.py, compare_ridership.py]
 ---
 
 ## What it shows
@@ -40,9 +40,24 @@ How many morning commuters ride each stretch of the region's bus, rail and ferry
 
 **Check against r5py.** Across 394,016 tract pairs both can reach, the quickest times on this network correlate at 0.97 with the r5py transit times in the travel-time dataset, with a median ratio of 1.00 and a median difference of 4.7 minutes ([time_check.csv](time_check.csv)). 31,412 pairs r5py reaches are unreachable here, mostly because of the 1.2 km walking limit; 7% of transit commuters (5,774) live in such pairs and are not on the map.
 
-**Not yet checked against ridership.** The agencies publish route ridership; comparing boardings by route would test the pattern (`TODO` find and catalog the sources).
+**Check against Metro's ridership.** `compare_ridership.py` compares the model's morning commute boardings by route with King County Metro's average weekday rides by route in fall 2024 ([dataset](../../datasets/king-county-metro-route-ridership/README.md), from Metro's 2025 System Evaluation). The two measure different things (the model counts only commuters between tracts boarding for 6:45-8:45 a.m. service; Metro counts every ride all day), so the test is whether the model ranks routes the way the counts do ([ridership_fit.csv](ridership_fit.csv), [ridership_comparison.csv](ridership_comparison.csv)):
 
-**To rerun,** from the repository folder: the fetch scripts of the LODES, travel-mode and travel-time datasets, then `python library/maps/puget-sound-commute-transit-routes/transit_assign.py` (about 15 seconds) and `map.py` (it also needs the road map's `assign.py` output for the grey roads). The stop-by-stop loads stay in `raw/`.
+| Metro routes | Routes in both | Rank correlation | Model as a share of Metro's rides: median (middle half) |
+| --- | --- | --- | --- |
+| All matched | 99 | 0.76 | 26% (11% to 46%) |
+| RapidRide | 8 | 0.26 | 36% (31% to 42%) |
+| Other routes | 81 | 0.70 | 24% (11% to 40%) |
+| DART and shuttles (600-999) | 10 | 0.63 | 54% (15% to 135%) |
+
+![Model boardings by route against King County Metro's ridership](figure-ridership.png)
+
+- **The ranking mostly holds:** busy Metro routes get many model riders and quiet ones few (rank correlation 0.76). A morning commute share of about a quarter of all-day rides is plausible, since the evening trip home and non-work trips are not counted, but no source here measures it.
+- **Peak-only commuter routes come out high** (for example 269, 111, 204 and 224, at 1.5 to 3 times Metro's all-day rides), as expected when the model counts only peak commuters and gives each rider the quickest path.
+- **Some local routes on shared streets come out very low** (routes 13, 2 and 3 get 9 to 45 model riders against 1,400 to 3,900 Metro rides). This is the shared-corridor problem: riders go to whichever line on the street has the shortest wait. Within RapidRide the ranking is weak (0.26 over eight lines).
+- **Different years, different networks:** 23 Metro routes in the fall 2024 table (20,167 rides) have no model riders, and 24 routes in the 2027 timetables (14,837 model boardings) aren't in Metro's table. Some were renumbered or restructured between 2024 and 2027; others, such as Sound Transit Express routes that Metro operates (500s) and the First Hill Streetcar, are not in Metro's table at all. Routing on fall 2024 timetables would make a cleaner test (`TODO`: archived feeds are available from feed archives such as the Mobility Database).
+- **Other agencies not checked yet:** Sound Transit, Community Transit and Pierce Transit report route ridership in PDF reports (`TODO`).
+
+**To rerun,** from the repository folder: the fetch scripts of the LODES, travel-mode and travel-time datasets, then `python library/maps/puget-sound-commute-transit-routes/transit_assign.py` (about 15 seconds) and `map.py` (it also needs the road map's `assign.py` output for the grey roads); for the ridership check, the Metro ridership dataset's fetch.py and then `compare_ridership.py`. The stop-by-stop loads stay in `raw/`.
 
 ## Limits
 
@@ -65,6 +80,8 @@ How many morning commuters ride each stretch of the region's bus, rail and ferry
 | Transit routes, stops and timetables | Agency GTFS feeds in [puget-sound-tract-travel-times](../../datasets/puget-sound-tract-travel-times/README.md) | feeds.csv | 2026-12-08 | TODO |
 | r5py transit times used in the check | [puget-sound-tract-travel-times](../../datasets/puget-sound-tract-travel-times/README.md) | raw/travel_times.csv transit_min | 2026-12-08 | TODO |
 | Optimal strategies: a frequency-based transit assignment that shares riders among lines with common stops | Spiess, H. and Florian, M. (1989), "Optimal strategies: A new assignment model for transit networks", Transportation Research Part B 23(2), 83-102, https://doi.org/10.1016/0191-2615(89)90034-9 (DOI not yet checked) | TODO page (not opened by our agent) | 2026-12-08 | TODO |
+| King County Metro average weekday rides by route, fall 2024 | [king-county-metro-route-ridership](../../datasets/king-county-metro-route-ridership/README.md) (Metro 2025 System Evaluation, Table 18) | rides_fall_2024 | 2026-12-08 | TODO |
+| Comparison with Metro's ridership | This map: compare_ridership.py | ridership_fit.csv; ridership_comparison.csv; figure-ridership.png | 2026-12-08 | TODO |
 | Riders, boardings and passenger-km by route; demand routed; time check | This map: transit_assign.py | route_totals.csv; demand_summary.csv; time_check.csv | 2026-12-08 | TODO |
 
 Credits: Transit scheduling, geographic, and real-time data provided by permission of King County. Schedule data from Sound Transit, Community Transit, Pierce Transit, Everett Transit, Washington State Ferries and Seattle Center Monorail, provided "as is". Roads © OpenStreetMap contributors (ODbL).

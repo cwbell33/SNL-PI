@@ -1,0 +1,7 @@
+group,routes,spearman_rank_correlation,median_ratio,ratio_25th,ratio_75th,metro_rides,model_boardings
+All matched,99,0.763,0.257,0.114,0.459,253207,76965
+RapidRide,8,0.262,0.361,0.306,0.424,62141,22678
+Other Metro routes,81,0.699,0.239,0.113,0.398,188731,52403
+DART and shuttles (600-999),10,0.632,0.537,0.151,1.350,2335,1884
+Metro routes without model riders,23,,,,,20167,0
+Model routes not in Metro's table,24,,,,,0,14837
