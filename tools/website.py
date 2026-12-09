@@ -347,8 +347,8 @@ def long_date(iso):
 def coming_up(items):
     found = upcoming(items)
     if not found:
-        rows = ('<p class="empty">No decision dates set. A question\'s <code>next_date</code> '
-                'puts it here.</p>')
+        rows = ('<p class="empty">No dates confirmed yet. Council votes and hearings appear here once '
+                'an official date is set.</p>')
     else:
         rows = '<ol class="agenda">' + "".join(
             f'<li><span class="day"><strong>{esc(long_date(i["next_date"]))}</strong>'
