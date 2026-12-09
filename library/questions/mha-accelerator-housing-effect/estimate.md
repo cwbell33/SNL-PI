@@ -286,6 +286,27 @@ Above 1, rent savings exceed the revenue lost. At 7% the figures run from 0.2 to
 - **Not counted:** sales tax on extra construction (small), and the 60% cut for new projects.
 - **This compares money moving between groups,** not the full gain to society. Lower rents come largely out of landlords' income; MHA payments come out of developers' budgets.
 
+### Weighing a rent dollar against an affordable home
+
+A dollar of lower rent is mostly money moving from landlords to renters of all incomes. An affordable home moves it to a lower-income household. How much more that counts is a **values choice**, so this shows the break-even rather than choosing.
+
+**If every dollar counts the same,** lower rent largely cancels out: landlords lose what renters gain. The real gain is from homes the fee was blocking, roughly **$0.6 million to $7 million, once**. This is our approximation: 60 to 700 homes, each worth about 60% of the average fee of $16,500 more than it costs to build.
+
+**Break-even:** what each affordable home would need to save its tenant, a month, to match the yearly rent savings above. The number of homes is what the lost revenue would support (script: [vested.py](vested.py)).
+
+| Rent case | Affordable homes supported | Tenant's dollar counts the same | Tenant's dollar counts 2.4 times |
+| --- | --- | --- | --- |
+| Low | 260 | $270 | $120 |
+| Low | 65 | $1,070 | $450 |
+| High | 600 | $2,320 | $980 |
+| High | 150 | $9,080 | $3,820 |
+
+- **The 2.4** is the UK Treasury's weighting formula, (typical income ÷ group income) to the power 1.25 (Green Book 2026, chapter 7), with the affordable tenant assumed to earn **half** what a typical renter does. TODO: source both incomes. The Green Book compares equivalised incomes against the national median, so this is an adaptation.
+- **Reading it:** in the low case the affordable homes very likely do more good. In the high case they can if the money supports many homes; if it supports only 150, the saving needed exceeds Seattle's median rent of $2,120.
+- **Assumes both benefits last equally long.** Affordable rents are restricted for a long period, while extra market homes may only arrive early.
+- **Ignores:** whether the affordable homes would exist anyway (the City says many likely would), their own effect on other rents, and that people often value a particular home below the same amount in cash.
+- **A fuller method to apply next:** the marginal value of public funds, which divides what beneficiaries would pay for a policy by its net cost to government (Hendren and Sprung-Keyser, 2020; [literature.md](literature.md), entry 24). TODO.
+
 ## Caveats (read before quoting any number)
 
 1. **The cut is temporary.** Steps 2-4 use long-run elasticities for permanent changes. A temporary cut mostly moves projects earlier, and adds few new ones, unless it pushes marginal projects over the line. Step 6 sets out the research.
@@ -312,6 +333,7 @@ Above 1, rent savings exceed the revenue lost. At 7% the figures run from 0.2 to
 
 Dated record of what changed and why, newest first.
 
+- **2026-12-08, weighing who gains:** added to Step 7 a break-even between rent savings and affordable homes. No earlier figures changed.
 - **2026-12-08, building costs:** added to Step 5 what affordable and market-rate homes cost to build, with a new state dataset. No earlier figures changed.
 - **2026-12-08, cost-benefit:** added to Step 7 the rent savings from the extra vested homes against the MHA revenue lost (vested.py). No earlier figures changed.
 - **2026-12-08, *w* from supply elasticities:** estimated the share proceeding with the cut (vested.py). The narrower revenue figure is now a loss of $20 million to $49 million; the small possible gain relied on letting *w* run to 100%. Outer bounds unchanged.

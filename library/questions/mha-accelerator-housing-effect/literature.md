@@ -365,6 +365,26 @@ Added 2026-12-07 for caveat 1 in [estimate.md](estimate.md): the Accelerator is 
 - New York City's 421-a tax exemption expired in June 2022, after a reported surge in permits. The City Planning department's brief on the first half of 2022 didn't download on 2026-12-07: https://www.nyc.gov/assets/planning/download/pdf/planning-level/housing-economy/permitting-first-half-of-2022-info-brief.pdf
 - City of Seattle, Summary of MHA Production Modeling: https://seattle.gov/Documents/Departments/HALA/Policy/Summary%20of%20MHA%20Production%20Modeling.pdf
 
+## H. Weighing who gains
+
+### 24. Hendren and Sprung-Keyser (2020), "A Unified Welfare Analysis of Government Policies"
+
+- **Citation:** Nathaniel Hendren and Ben Sprung-Keyser. *Quarterly Journal of Economics* 135(3): 1209-1318. Working paper: https://www.nber.org/papers/w26144
+- **Type:** Peer-reviewed.
+- **Read so far:** only a web search's summary of the abstract, on 2026-12-08. The paper's page didn't load. TODO: read it.
+- **Findings (from that summary):** a policy's "marginal value of public funds" is what its beneficiaries would pay for it divided by its net cost to government, which puts unlike policies on one scale.
+- **For our question:** a recognized way to compare lower rents with affordable homes. Not yet applied.
+- **Opened by:** TODO
+
+### 25. HM Treasury (2026), "The Green Book", distributional weighting
+
+- **Citation:** UK government appraisal guidance, updated 28 October 2026: https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026
+- **Type:** Government guidance (a convention for appraisal, not a research finding).
+- **Read so far:** chapter 7 through an agent's page summary on 2026-12-08, not the full text. TODO: confirm.
+- **Content:** the weight for a group is (national median equivalised income / group's median equivalised income) to the power 1.25. Weighted results are shown beside unweighted ones.
+- **For our question:** a stated convention for how much more a lower-income household's dollar counts. Choosing to use it is a values choice.
+- **Opened by:** TODO
+
 ## Toward a working model
 
 Draft by the agent, for the owner to review. No study above gives "the drop in construction for a 1% rise in MHA fees" directly. A defensible estimate would chain established pieces:

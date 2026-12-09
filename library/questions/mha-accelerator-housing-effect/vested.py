@@ -23,6 +23,7 @@ RENT_FLOW = 0.19             # % fall in rents per 1% more homes built in a year
 COST_PER_AFFORDABLE = (0.313, 0.080)  # $ million of MHA money per income-restricted home (Step 5)
 DISCOUNT = (0.03, 0.07)      # illustrative discount rates; not from a source
 YEARS = (5, 10, 30)          # how long the extra homes stay extra
+WEIGHTS = (1, 2 ** 1.25)   # an affordable tenant's dollar: counted equally, or by the UK Green Book weight at half the income (assumed)
 
 
 def increase(elasticity, fee_share, build_rate):
@@ -59,6 +60,10 @@ def cost_benefit():
                 total = saving * (1 - (1 + rate) ** -years) / rate
                 values.append(f"{years} years ${total:.0f} million (ratio {total / loss:.1f})")
             print(f"   at {rate:.0%}: " + "; ".join(values))
+        # Monthly saving each affordable home must give its tenant to match the rent savings.
+        for homes_funded in (loss / COST_PER_AFFORDABLE[1], loss / COST_PER_AFFORDABLE[0]):
+            needed = ", ".join(f"weight {w:.2f}: ${saving / homes_funded / w / 12 * 1e6:,.0f}" for w in WEIGHTS)
+            print(f"   break-even a month with {homes_funded:.0f} affordable homes: {needed}")
         # Check: Mense's own short-run reading, extra homes as a share of one year's building.
         build = BUILD_RATE[1] if name == "low" else BUILD_RATE[0]
         short = RENT_FLOW * (homes / 2) / (STOCK * build) * RENT
