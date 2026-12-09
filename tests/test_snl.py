@@ -393,14 +393,14 @@ class Checks(unittest.TestCase):
         self.assertIn("JOIN.md", (repo / "START-HERE.md").read_text(encoding="utf-8"))
         self.assertIn("START-HERE.md", (repo / "README.md").read_text(encoding="utf-8"))
         for top in (".claude", ".agents"):
-            path = f"{top}/skills/member-setup/SKILL.md"
-            self.assertIn(path, join)
-            skill = (repo / path).read_text(encoding="utf-8")
+            skill = (repo / top / "skills" / "member-setup" / "SKILL.md").read_text(encoding="utf-8")
             self.assertIn("name: member-setup", skill)
-            self.assertIn("snl.py join", skill)
-        self.assertIn("## Working with members", (repo / "AGENTS.md").read_text(encoding="utf-8"))
-
-    # PDFs and the index
+            self.assertIn("Follow `JOIN.md`", skill)
+        self.assertIn(".claude/skills/member-setup/SKILL.md", join)  # the browser route
+        steps = re.findall(r"(?m)^## Step (\d) of 7: ", join)
+        self.assertEqual(steps, [str(n) for n in range(1, 8)])
+        for command in ("doctor", "join", "index", "check"):
+            self.assertIn(f"python tools/snl.py {command}", join)
 
     def test_pdf_fails(self):
         self.put("library/questions/q/README.md", question())
@@ -456,7 +456,8 @@ class Checks(unittest.TestCase):
             self.assertLessEqual(set(person), snl.MEMBER_KEYS)
         skill = (repo / ".claude" / "skills" / "member-setup" / "SKILL.md").read_text(encoding="utf-8")
         self.assertNotIn("--discord", skill)
-        self.assertIn("gh repo fork", skill)
+        join = (repo / "JOIN.md").read_text(encoding="utf-8")
+        self.assertIn("gh repo fork cwbell33/SNL-PI --clone", join)  # people without an invitation
 
     # Separate data and claims reviews
 
