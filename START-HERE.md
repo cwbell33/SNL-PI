@@ -56,22 +56,11 @@ The browser version can't reach most websites by default, so open sources yourse
 
 ## C. An assistant on your computer
 
-Open Claude Code (the desktop app's **Code** tab, or a terminal) or Codex, and paste this:
+1. Download **[JOIN.md](https://github.com/cwbell33/SNL-PI/blob/main/JOIN.md)**: open it and click the download button above the text.
+2. Open Claude Code (the desktop app's **Code** tab, or a terminal) or Codex.
+3. Drop the file into the chat and type **set me up**.
 
-```
-I want to contribute to the Seattle New Liberal Policy Institute research repository on GitHub
-(cwbell33/SNL-PI, public). I'm not a software developer.
-Please set up my computer for it. Do the steps yourself and explain them in plain words:
-1. Make sure Git, Python 3 and the GitHub CLI (gh) are installed. Ask me before installing anything.
-2. Sign me in with "gh auth login --web". I will enter the code on GitHub myself.
-   Then run "gh auth setup-git".
-3. Download the repository into my Documents folder: "gh repo clone cwbell33/SNL-PI" if I have
-   accepted a member invitation, otherwise "gh repo fork cwbell33/SNL-PI --clone".
-4. In the downloaded folder, open .claude/skills/member-setup/SKILL.md
-   (or .agents/skills/member-setup/SKILL.md) and follow it to finish.
-```
-
-It asks before installing anything, and has you approve the sign-in on GitHub's own page.
+It says what it's going to do and asks before installing or publishing anything. You approve the GitHub sign-in on GitHub's own page.
 
 ## Then ask in plain words (B and C)
 

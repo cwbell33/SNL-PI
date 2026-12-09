@@ -43,6 +43,7 @@ The repository is already downloaded, so skip steps 1 to 5 below. Do not install
 5. **Check the setup.** From the repository folder, run `python tools/snl.py doctor`. Fix every `FIX` and explain each `NOTE` in a sentence. On Windows `python` may be `py`; on Mac it may be `python3`.
 6. **Add them as a member.**
    - Start from the latest library: `git switch main`, then `git pull` (with a fork: `git pull upstream main`).
+   - Tell them this puts their username and chosen name on the public member list, and ask whether to go ahead.
    - Make a draft copy: `git switch -c join/<username>`.
    - Run `python tools/snl.py join --handle <username> --name "<name>"`, then `python tools/snl.py index` and `python tools/snl.py check`.
    - Save it with the commit message "Add <username> as a member", and push it to `origin`.
