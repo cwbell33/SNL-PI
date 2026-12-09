@@ -7,6 +7,7 @@
 - **If the cut were permanent,** a typical project's numbers point to about **0.6% to 2.3% more housing** over a decade, and average rents about **0.5% to 3.6% lower**, worth about **$33 million to $215 million a year** to Seattle renters (Steps 1-4). Treat this as a ceiling.
 - **But the cut is temporary.** Research on temporary incentives says it would mostly bring projects forward rather than add them, followed by a lull (Step 6). The City's 2024 model also shows most projects falling short of the returns investors need even without the fee (caveat 2). So the lasting effect may be close to zero, though homes could arrive sooner.
 - **On revenue,** projects already in the permit pipeline ("vested") owe about $173 million in MHA payments. Depending on how many would have been built anyway, the 80% cut means anything from **losing about $138 million to gaining about $35 million** (Step 5). Combining recent permit records with the supply elasticities of Step 2 gives a narrower figure: **a loss of about $20 million to $49 million, for about 60 to 700 more homes within two years** (a projection, not the City's list). New projects that move their applications into the window cost roughly **$9 to $10 million per 1,000 homes** on top (Step 6).
+- **Cost against benefit for vested projects:** the extra homes would save Seattle renters about **$0.8 million to $16 million a year**, against a one-time loss of **$20 million to $49 million**. That repays itself in about **3 to 24 years**, if the homes are additional for that long and not just earlier (Step 7).
 - **Different people benefit.** Lower rents reach all renters; MHA money funds income-restricted homes for lower-income households (Step 7).
 - **The biggest unknowns:** how many vested projects would proceed anyway, how many homes the cut adds rather than moves earlier, and whether the market recovers during the window.
 
@@ -244,6 +245,35 @@ These figures do not settle the question:
 - **Different people benefit.** Rent savings are spread across all renters, while MHA revenue funds income-restricted homes for lower-income households.
 - **The decision depends on both:** how likely the market is to recover during the window, and how the Council weighs broad savings against targeted help.
 
+### Rent savings against lost revenue, vested projects only
+
+Script: [vested.py](vested.py). The low case uses the low share without the cut (15%), the low elasticity and the weaker rent response; the high case uses the high ones.
+
+| | Low case | High case |
+| --- | --- | --- |
+| Extra homes (Step 5) | about 60 | about 700 |
+| Fall in average rents | 0.014% | 0.27% |
+| **Rent savings, all Seattle renters, per year** | **$0.8 million** | **$16 million** |
+| **MHA revenue lost, one time** | **$21 million** | **$47 million** |
+| Years of savings to equal the loss | 24 | 3 |
+
+**How long the savings last decides it.** Value of the savings today, discounted at 3% a year, divided by the revenue lost:
+
+| The homes stay extra for | Low case | High case |
+| --- | --- | --- |
+| 5 years | 0.2 | 1.6 |
+| 10 years | 0.4 | 3.0 |
+| 30 years | 0.8 | 6.8 |
+
+Above 1, rent savings exceed the revenue lost. At 7% the figures run from 0.2 to 4.3. The discount rates are illustrations, not taken from a source.
+
+- **Rent response used:** a lasting 1% more homes lowers average rents 0.95% to 1.58%, which is Step 3's method (Mense's 0.19% spread over a decade of building).
+- **Mense read literally gives more, for a short time:** treating the extra homes as a share of one year's building gives about $4 million to $83 million in each of the two years they arrive. The study doesn't say how long that lasts, so it isn't used above.
+- **Anenberg and Kung (2020) would give less:** they find rents barely respond to supply.
+- **Not counted: the income-restricted homes the lost money would fund,** about 65 to 600 of them. If every one were additional, the net change in homes would run from about 200 fewer to 550 more, and the rent savings could vanish or reverse in the low case. The City says many would likely be built anyway (p. 71). Their tenants' below-market rents aren't counted either.
+- **Not counted:** sales tax on extra construction (small), and the 60% cut for new projects.
+- **This compares money moving between groups,** not the full gain to society. Lower rents come largely out of landlords' income; MHA payments come out of developers' budgets.
+
 ## Caveats (read before quoting any number)
 
 1. **The cut is temporary.** Steps 2-4 use long-run elasticities for permanent changes. A temporary cut mostly moves projects earlier, and adds few new ones, unless it pushes marginal projects over the line. Step 6 sets out the research.
@@ -270,6 +300,7 @@ These figures do not settle the question:
 
 Dated record of what changed and why, newest first.
 
+- **2026-12-08, cost-benefit:** added to Step 7 the rent savings from the extra vested homes against the MHA revenue lost (vested.py). No earlier figures changed.
 - **2026-12-08, *w* from supply elasticities:** estimated the share proceeding with the cut (vested.py). The narrower revenue figure is now a loss of $20 million to $49 million; the small possible gain relied on letting *w* run to 100%. Outer bounds unchanged.
 - **2026-12-08, weighted by today's applications:** the narrower revenue range is now −$49 million to +$9 million (past rates by size and age, applied to the applications waiting on 2026-12-08). It replaces −$37 million to +$7 million, which used one pooled rate. Outer bounds unchanged.
 - **2026-12-08, baseline by age:** added to Step 5 the same shares split by time since filing. The −$37 million to +$7 million range holds only if the vested projects look like the whole waiting list.
