@@ -37,7 +37,7 @@ Transit's share ranges from none to 47% of a tract's workers; half the tracts ar
 To refresh it, run `python library/datasets/puget-sound-tract-commute-modes/fetch.py` from the repository folder. It writes the committed files and `raw/commute_modes_full.csv`, which keeps exact small estimates for the commute road map. Without a `CENSUS_API_KEY` it reads the public data behind data.census.gov. Tested on 2026-12-08 (no-key path).
 
 **Limits:**
-- By where workers live, not where they work, and not by trip: a tract's transit share is the same whether its residents work downtown or in a suburb. Tract-to-tract modes need another source (CTPP, `TODO`).
+- By where workers live, not where they work, and not by trip: a tract's transit share is the same whether its residents work downtown or in a suburb. Tract-to-tract modes need another source: CTPP 2017-2021, on hold for now (see the road map's Next steps).
 - One mode per worker: the one used for most of the distance on the usual commute "last week". People who sometimes work from home and sometimes commute are counted by what they did that week.
 - 2020-2024 averages include the pandemic years, when working from home peaked.
 - Tract estimates have large margins of error.

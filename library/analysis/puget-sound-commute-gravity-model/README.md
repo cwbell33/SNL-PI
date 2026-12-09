@@ -89,7 +89,9 @@ It writes `scenario_result.csv`: commuters between counties and total straight-l
 
 ## Next steps
 
-1. **Mode split.** Pair the driving and transit times with an established mode-choice model, fitted to Census means-of-transportation data by tract, so the model can say how many commuters would drive or ride transit, and how that changes with better service.
+1. **Mode split.** Pair the driving and transit times with an established mode-choice model, so the model can say how many commuters would drive or ride transit, and how that changes with better service. Done so far: each home tract's observed travel modes (ACS B08301) turn commuters into car trips on the [road map](../../maps/puget-sound-commute-road-volumes/README.md). Next, fit the mode-choice model to tract-to-tract mode data:
+
+   **Tract-to-tract travel modes (CTPP), on hold.** Census Transportation Planning Products 2017-2021 (AASHTO) has home-tract-to-work-tract commute flows with travel mode (Part 3 flow tables; tract to tract is among its flow geographies). Its privacy protection swaps values between nearby areas, rounds results and publishes a tract pair only if at least 3 survey respondents made that trip, so it suits patterns over many pairs. Two ways to get it: the CTPP data portal's API, which needs a free API key from registering at ctppdata.transportation.org, or the nationwide Part 3 bulk file, about 18 GB, from https://downloads.transportation.org/CensusData/. `TODO` before using it: the exact flow table and its mode categories, and AASHTO's terms of use. Paused on 2026-12-08; the tract mode shares (step 1) are in use meanwhile.
 2. **Congested driving times,** if an open source exists for this region (`TODO`).
 3. **A curve for long commutes.** Test a combined power-and-exponential decay, which is common in practice (`TODO` source it from peer-reviewed work before using it).
 4. **Check by people.** Open each source, confirm the `TODO` items above, and rerun the scripts.
