@@ -6,7 +6,7 @@
 
 - **If the cut were permanent,** a typical project's numbers point to about **0.6% to 2.3% more housing** over a decade, and average rents about **0.5% to 3.6% lower**, worth about **$33 million to $215 million a year** to Seattle renters (Steps 1-4). Treat this as a ceiling.
 - **But the cut is temporary.** Research on temporary incentives says it would mostly bring projects forward rather than add them, followed by a lull (Step 6). The City's 2024 model also shows most projects falling short of the returns investors need even without the fee (caveat 2). So the lasting effect may be close to zero, though homes could arrive sooner.
-- **On revenue,** projects already in the permit pipeline ("vested") owe about $173 million in MHA payments. Depending on how many would have been built anyway, the 80% cut means anything from **losing about $138 million to gaining about $35 million** (Step 5). Recent permit records suggest a narrower range, from **losing about $37 million to gaining about $7 million**, if vested projects behave like other waiting applications did in 2022-2026 (a rough comparison, not the City's list). That depends heavily on how old the vested applications are, which we don't know: by age group the range widens to **a loss of about $89 million to a gain of about $24 million**. New projects that move their applications into the window cost roughly **$9 to $10 million per 1,000 homes** on top (Step 6).
+- **On revenue,** projects already in the permit pipeline ("vested") owe about $173 million in MHA payments. Depending on how many would have been built anyway, the 80% cut means anything from **losing about $138 million to gaining about $35 million** (Step 5). Recent permit records suggest a narrower range, from **losing about $49 million to gaining about $9 million**, if the vested projects behave like the new-housing applications waiting today (a projection from past rates, not the City's list). New projects that move their applications into the window cost roughly **$9 to $10 million per 1,000 homes** on top (Step 6).
 - **Different people benefit.** Lower rents reach all renters; MHA money funds income-restricted homes for lower-income households (Step 7).
 - **The biggest unknowns:** how many vested projects would proceed anyway, how many homes the cut adds rather than moves earlier, and whether the market recovers during the window.
 
@@ -24,9 +24,8 @@
 | Homes in vested projects the 80% cut covers | 10,474 | Bill's fiscal note (Step 5) | High: the City's count |
 | MHA payments those projects owe | About $173 million | Bill's fiscal note (Step 5) | High: the City's count |
 | One-time revenue effect of the 80% cut | From −$138 million to +$35 million | Step 5 | Bounds; the truth lies between |
-| Waiting homes that got a permit within two years, with no fee cut on offer | 20% to 27% (16% to 24% for permits with 20 or more homes), waiting December 2022-2024 | Step 5; SDCI open permit data | High as a count; low as a guide to the vested projects |
-| Revenue effect of the 80% cut at those rates | From about −$37 million to +$7 million | Step 5 | Low: borrows the rate from all new housing |
-| The same, by how long applications had waited | Share with a permit: 6% to 64%; revenue effect from about −$89 million to +$24 million | Step 5 | Low: the vested projects' ages are unknown |
+| Share of today's waiting homes likely to get a permit within two years, with no fee cut | 15% to 36% | Step 5; SDCI open permit data, past rates by size and age | Low: a projection, and not the City's list |
+| Revenue effect of the 80% cut at those rates | From about −$49 million to +$9 million | Step 5 | Low |
 | Affordable homes those dollars equal | $138 million ≈ 440 to 1,700 homes; $35 million ≈ 110 to 440 | Step 5; City's 2025 evaluation | Low: two very different costs per home |
 | Revenue cost of pulling new projects into the window | About $9 to $10 million per 1,000 homes | Step 6; fiscal note average of about $16,000 per home | The rate is fairly sure; how many homes would move is unknown |
 | Homes in applications for new housing, 2025 | 4,205, against about 8,800 to 19,600 a year in 2012-2022 | SDCI open permit data (Step 6) | High: City records |
@@ -159,20 +158,28 @@ From the bill's fiscal note (Legistar attachment, Section 3d):
   | 2021 | 44% | 41% |
   | 2022-2024 | 20% to 27% | 16% to 24% |
 
-  - **Applied to the vested cohort,** the 2022-2024 rates mean roughly 1,700 to 2,800 of the 10,474 homes would get permits without the cut.
-  - **For revenue:** call the share that proceeds without the cut *a*, and with it *w*. The effect is $173 million × (0.2 × *w* − *a*), assuming fees are spread like homes and ignoring sales tax. With *a* between 16% and 27%, and *w* anywhere from *a* up to 100%, that is **a loss of up to about $37 million to a gain of up to about $7 million.** A gain needs *a* below 20% and the cut to raise the share more than fivefold.
-  - **Age changes the answer a lot.** The rates above pool every waiting application. Split by time since filing, for those waiting December 2022-2024, across both size groups:
+  - **The formula.** Call the share that proceeds without the cut *a*, and with it *w*. The revenue effect is $173 million × (0.2 × *w* − *a*), assuming fees are spread like homes and ignoring sales tax.
+  - **Age and size change the rate a lot.** For applications waiting December 2022-2024, across both size groups:
 
-    | Time waiting since filing | Share with a permit two years later (*a*) | Revenue effect at those rates |
+    | Time waiting since filing | Share with a permit two years later |
+    | --- | --- |
+    | Under 1 year | 12% to 64% |
+    | 1 to 3 years | 16% to 30% |
+    | 3 years or more | 6% to 23% |
+
+  - **So the rates are weighted by what is waiting now.** On 2026-12-08, open applications held 20,747 homes: 1,759 filed within the year, 5,484 waiting 1 to 3 years and 13,504 waiting 3 years or more. Each size and age group gets the rate of the same group in December 2022, 2023 and 2024:
+
+    | Rates of the group waiting in | Homes with a permit within two years | Share (*a*) |
     | --- | --- | --- |
-    | Under 1 year | 12% to 64% | −$89 million to +$14 million |
-    | 1 to 3 years | 16% to 30% | −$42 million to +$7 million |
-    | 3 years or more | 6% to 23% | −$32 million to +$24 million |
+    | December 2022 | about 7,400 | 36% |
+    | December 2023 | about 4,600 | 22% |
+    | December 2024 | about 3,800 | 18% |
 
-    - Old applications usually did worst: of those 3 years or older in December 2024, 7% got a permit (6% for 20 or more homes).
-    - Recent ones swung most: 24% in 2022, 64% in 2023 and 40% in 2024 (all new housing). Being recent doesn't reliably mean a high share.
-    - The City hasn't published the vested applications' ages in anything read here. Its list would show which rows apply.
-  - **This is a description, not a model of the vested projects.** It covers all new housing, not only projects that owe MHA. The City's cohort has 3,117 homes ready to issue, but the public data showed only 1,583 with that status on 2026-12-07.
+    Applying the rates only to applications still open, rather than also to unexpired withdrawn ones as the past groups were counted, gives as low as 15%. The script is `project.py` in the [dataset](../../datasets/seattle-new-housing-permits-monthly-sdci/README.md).
+  - **Result:** with *a* between 15% and 36%, and *w* anywhere from *a* up to 100%, the cut means **a loss of up to about $49 million to a gain of up to about $9 million.** A gain needs *a* below 20% and the cut to raise the share more than fivefold. If the vested projects have the same mix, about 1,600 to 3,700 of their 10,474 homes would get permits without the cut.
+  - **It could fall outside that range.** We don't know the vested projects' ages. If they are mostly one age group, the rates by age above allow from about an $89 million loss to a $24 million gain.
+  - **Most of today's waiting homes are old, large projects.** Permits with 20 or more homes waiting 3 years or more are 60% of the total, and many may be abandoned.
+  - **This projects past rates forward; it is not a model of the vested projects.** It covers all new housing, not only projects that owe MHA. The City's cohort has 3,117 homes ready to issue, but the public data showed only 1,583 with that status on 2026-12-07.
   - **It may be too low** for the vested projects: some applications counted as waiting were probably already abandoned, and some owners may have held back recently in hope of a cut.
   - **It may be too high:** a permit isn't a built home.
   - **It moves with the market.** At 2021's 44% (all new housing), the City would lose at least $41 million however many projects the cut brought in.
@@ -219,7 +226,7 @@ Steps 2-4 treat the cut as permanent, but the Accelerator ends: new projects mus
 
 These figures do not settle the question:
 
-- **Rent savings versus revenue:** under a *permanent* cut, the rent savings ($33-215 million a year, recurring) compare with a one-time revenue effect that ranges from a loss of about $138 million to a gain of about $35 million (Step 5), plus the cost of pulling new projects into the window (Step 6). Which end applies depends on how many vested projects would have been built anyway; recent permit records point to somewhere between a $37 million loss and a $7 million gain, as a rough guide (Step 5).
+- **Rent savings versus revenue:** under a *permanent* cut, the rent savings ($33-215 million a year, recurring) compare with a one-time revenue effect that ranges from a loss of about $138 million to a gain of about $35 million (Step 5), plus the cost of pulling new projects into the window (Step 6). Which end applies depends on how many vested projects would have been built anyway; recent permit records point to somewhere between a $49 million loss and a $9 million gain, as a rough guide (Step 5).
 - **For the temporary cut actually proposed,** Step 6 and caveat 2 suggest the lasting savings are much smaller, possibly near zero, though earlier homes would lower rents for a while.
 - **Different people benefit.** Rent savings are spread across all renters, while MHA revenue funds income-restricted homes for lower-income households.
 - **The decision depends on both:** how likely the market is to recover during the window, and how the Council weighs broad savings against targeted help.
@@ -250,6 +257,7 @@ These figures do not settle the question:
 
 Dated record of what changed and why, newest first.
 
+- **2026-12-08, weighted by today's applications:** the narrower revenue range is now −$49 million to +$9 million (past rates by size and age, applied to the applications waiting on 2026-12-08). It replaces −$37 million to +$7 million, which used one pooled rate. Outer bounds unchanged.
 - **2026-12-08, baseline by age:** added to Step 5 the same shares split by time since filing. The −$37 million to +$7 million range holds only if the vested projects look like the whole waiting list.
 - **2026-12-08, baseline for vested projects:** added to Step 5 how often waiting new-housing applications got a permit within two years, from SDCI open data. The outer revenue bounds are unchanged; the narrower range is new.
 - **2026-12-07, Mense full text:** read the full paper. It confirms the 0.19% is per 1% of the yearly flow, as used in Step 3. Added a caveat to Step 3 that the rent range may understate the effect in Seattle. No figures changed.
