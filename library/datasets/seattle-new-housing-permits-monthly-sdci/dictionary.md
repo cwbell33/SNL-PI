@@ -49,6 +49,21 @@ Written by `outcomes.py`. For December 1 of each year from 2016 to 2024: the app
 - **A permit is not a finished home.**
 - **`ready to issue` is thin in early years** (almost none before 2019), perhaps because the field wasn't filled in then. TODO confirm with SDCI.
 
+## pipeline_current.csv
+
+Written by `project.py`: applications for new housing accepted since January 1, 2012 that had no permit and had not expired on the day it ran. Rerunning replaces it.
+
+| Column | Meaning |
+| --- | --- |
+| as_of | Date the script ran |
+| stage | `ready to issue`: has a `readytoissuedate`. `earlier review`: all others |
+| size_class | `under 20 homes` or `20 or more homes` on one permit |
+| waiting_since_applied | As in pipeline_outcomes.csv |
+| status_group | `open`, or `withdrawn or canceled` |
+| applications, homes | Applications and the homes they would add |
+
+`project.py` multiplies these by the past rates in pipeline_outcomes.csv and prints the result. The projection is not saved as data.
+
 ## Notes
 
 - **The City's counts run higher than the Census Building Permits Survey in most years.** For homes on issued permits, 2023-2025 totals 17,931 here against 15,560 in the Census series (`seattle-housing-permits-bps`). The yearly pattern matches: both fall sharply after 2022.
