@@ -23,3 +23,10 @@ Plain-word meanings of terms used in the library. On the website, the first use 
 | SMC | Seattle Municipal Code: the City's laws. |
 | ACS | American Community Survey: the Census Bureau's yearly survey of housing and households. |
 | HUD | U.S. Department of Housing and Urban Development. |
+| census tract | A small area the Census Bureau draws to hold about 4,000 people, used to report survey and census data. The three-county Seattle metro area has 863. |
+| LODES | LEHD Origin-Destination Employment Statistics: Census Bureau data pairing where each job is with where the person holding it lives, by census block. |
+| gravity model | A model of travel between places: more people travel between two places when both are big (many homes, many jobs) and fewer when they are far apart, like gravity between two masses. |
+| doubly constrained | A gravity model adjusted so that every zone sends exactly its known number of trips and receives exactly its known number, for example every tract's commuters and every tract's jobs. |
+| deterrence function | The part of a gravity model that says how fast travel falls with distance or travel time, such as halving every 9 km. |
+| CPC | Common part of commuters: the share of commuters a model places in the right pair of home and work zones. 100% is a perfect match. |
+| GTFS | General Transit Feed Specification: the standard file format transit agencies use to publish their routes, stops and timetables. |
