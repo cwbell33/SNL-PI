@@ -32,3 +32,6 @@ Plain-word meanings of terms used in the library. On the website, the first use 
 | GTFS | General Transit Feed Specification: the standard file format transit agencies use to publish their routes, stops and timetables. |
 | r5py | Free software that computes travel times by car, transit, walking or bike from map data and transit timetables. |
 | free-flow | Travel at the speed limit or typical road speed, with no traffic congestion. |
+| traffic assignment | Putting trips onto a road network: choosing which roads each trip uses, to estimate how many vehicles use each road. |
+| all-or-nothing assignment | The simplest traffic assignment: every trip between two places takes the single fastest route, ignoring congestion. |
+| vehicle-kilometres | Total distance driven by all vehicles: one car driving 10 km is 10 vehicle-kilometres. |
