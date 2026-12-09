@@ -1,0 +1,37 @@
+year,project,state_trust_fund,city,county,construction,total_units,cost_per_unit,cost_per_residential_sq_ft,population_served
+2025,Baker Heights Legacy Apartments,yes,Everett,Snohomish,new,105,418738,484,General
+2025,CHS Shoreline,yes,Shoreline,King,new,100,345126,524,Homeless
+2025,DESC Burien,yes,Burien,King,new,95,412332,655,Homeless
+2025,DESC Greenlake,no,Seattle,King,new,124,501371,1228,Homeless
+2025,Elizabeth Thomas Homes,yes,Seattle,King,new,119,383679,451,Disabled/Large Household
+2025,Englewood Gardens,yes,Yakima,Yakima,acquisition/rehab,257,204511,306,Elderly
+2025,Four Corners,no,Everett,Snohomish,new,430,389261,335,Disabled/Large Household
+2025,Fourth Plain Commons,yes,Vancouver,Clark,new,106,361221,445,General
+2025,Fruitvale Housing,yes,Yakima,Yakima,new,54,314296,434,Homeless
+2025,Grata at Totem Lake 4%,no,Kirkland,King,new,125,592533,608,Disabled/Large Household
+2025,Highland Village Phase II,yes,Airway Heights,Spokane,new,51,413776,278,Disabled/Large Household
+2025,Housing Hilltop,no,Tacoma,Pierce,new,231,490782,434,Large Household
+2025,Jefferson Terrace Rehabilitation,no,Seattle,King,acquisition/rehab,283,307625,368,General
+2025,KWA 15TH & Tacoma,yes,Tacoma,Pierce,new,88,496658,694,Elderly
+2025,Lam Bow Apartments,no,Seattle,King,new,82,521743,487,Large Household
+2025,Laurel and Forest,yes,Bellingham,Whatcom,new,56,455223,423,Disabled/Elderly
+2025,MADISON/BOYLSTON 9%,yes,Seattle,King,new,115,374476,233,Homeless
+2025,Millworks Family Housing,yes,Bellingham,Whatcom,new,83,457587,462,Large Household
+2025,Mother Teresa Haven,no,Spokane,Spokane,new,48,315258,304,Homeless
+2025,Nesbit Family Housing,yes,Seattle,King,new,104,387619,504,Disabled
+2025,Ovation at Meeker Apartments,no,Kent,King,new,218,301501,362,Disabled/Elderly
+2025,Pasco Haven,yes,Pasco,Franklin,new,60,295373,391,Homeless
+2025,Polaris at Eastgate 4%,no,Bellevue,King,new,360,385644,479,Disabled/Large Household
+2025,Polaris at Lake City,no,Seattle,King,new,260,341070,446,Disabled/Large Household
+2025,Redondo Heights TOD Phase I (Rehab),yes,Federal Way,King,acquisition/rehab,132,400274,458,Disabled/Large Household
+2025,Rose Street II,no,Seattle,King,new,182,504159,490,Disabled/Large Household
+2025,Sacred Medicine House,yes,Seattle,King,new,120,396242,757,Homeless
+2025,Samish Way Family Housing LLLP,no,Bellingham,Whatcom,new,49,524997,426,General
+2025,Samish Way Senior Housing LLLP,yes,Bellingham,Whatcom,new,53,395808,355,Disabled/Elderly
+2025,Skagit County Permanent Supportive Housing,yes,Mount Vernon,Skagit,new,70,317708,526,Homeless
+2025,Solera Apartments,no,Renton,King,new,275,477890,267,Disabled/Large Household
+2025,Sunset Gardens,no,Renton,King,new,76,673094,1105,Elderly
+2025,TC 8 Wishram,yes,Wishram,Klickitat,new,46,500389,352,Homeless
+2025,Twin Lakes Landing II,yes,Marysville,Snohomish,new,60,534949,570,Homeless
+2025,Warrior Ridge Supportive Housing Project,yes,Kingston,Kitsap,new,29,474140,729,Homeless
+2025,Watershed Renton,no,Renton,King,new,145,439158,437,Disabled/Large Household
