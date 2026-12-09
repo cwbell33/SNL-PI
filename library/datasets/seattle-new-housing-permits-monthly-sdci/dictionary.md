@@ -32,6 +32,23 @@ Applications for new housing accepted since January 1, 2015 that had no issue da
 | homes | Housing units those applications would add |
 | earliest_applied | Earliest application date among them |
 
+## pipeline_outcomes.csv
+
+Written by `outcomes.py`. For December 1 of each year from 2016 to 2024: the applications for new housing still waiting for a permit that day, and how many had one 24 months later. Applications accepted since January 1, 2012.
+
+| Column | Meaning |
+| --- | --- |
+| as_of | The past day on which the applications were waiting |
+| stage | `ready to issue`: SDCI's `readytoissuedate` was before that day. `earlier review`: all others |
+| size_class | `all sizes`, or `20 or more homes` on one permit (a subset of all sizes) |
+| waiting_since_applied | Time since the application was accepted: `under 1 year`, `1 to 3 years`, `3 years or more`, or `any age` (the total of the three) |
+| applications, homes | Waiting applications and the homes they would add |
+| applications_issued_in_24_months, homes_issued_in_24_months | Those with an issue date within the next 24 months |
+
+- **Some "waiting" applications were already dead.** The City records no withdrawal or cancellation date, so an unissued application counts as waiting unless its expiration date had passed. That pushes the shares down.
+- **A permit is not a finished home.**
+- **`ready to issue` is thin in early years** (almost none before 2019), perhaps because the field wasn't filled in then. TODO confirm with SDCI.
+
 ## Notes
 
 - **The City's counts run higher than the Census Building Permits Survey in most years.** For homes on issued permits, 2023-2025 totals 17,931 here against 15,560 in the Census series (`seattle-housing-permits-bps`). The yearly pattern matches: both fall sharply after 2022.
