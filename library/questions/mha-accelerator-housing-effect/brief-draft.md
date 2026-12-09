@@ -8,7 +8,7 @@ Bill: Council Bill 121334, Housing, Arts, and Civil Rights Committee. TODO: the 
 
 TODO: the owner writes this. The evidence below supports these points, and the owner may choose among them:
 
-- **Neither side's headline is likely.** The cut is unlikely to add a large number of homes for good. Recent permit records also point away from both revenue extremes, losing $138 million or gaining $35 million.
+- **Neither side's headline is likely.** The cut is unlikely to add a large number of homes for good. Recent permit records suggest neither revenue extreme (losing $138 million or gaining $35 million) is likely, but can't yet say where in between.
 - **Get the City's list before voting.** The fiscal note counts 349 vested applications (10,474 homes). Their permit numbers would show how old they are and how many have stalled.
 - **Measure it as it runs.** The bill already asks for yearly reports, June 2027-2030 (Section 9). Applications around January 1, 2028, and the share of vested projects that pass their foundation inspection in time, would show whether it added homes or moved them earlier.
 
@@ -41,6 +41,8 @@ Housing: more homes, sooner, at lower rents. The decision is whether a temporary
 
 The truth lies between. As a rough guide: of homes waiting for a Seattle permit in December 2022-2024, only **16% to 27%** got one within two years. At those rates, about 1,700 to 2,800 vested homes would get permits without the cut, and the City's result would fall **between a $37 million loss and a $7 million gain**. A gain would need the cut to raise the share that proceeds more than fivefold. This covers all new housing, not the City's list, and the share was above 70% in 2016-2018, so a recovery would raise the City's loss.
 
+**Age matters, and we don't know the vested projects' ages.** Split by time since filing, the share ran from 6% to 64%, which widens the result to **between an $89 million loss and a $24 million gain**. Applications waiting three years or more usually did worst; recent ones varied most.
+
 $138 million equals roughly 440 to 1,700 income-restricted homes, depending on which of the City's two costs per home is used ($313,000 or $80,000). New projects that move their applications into the window cost about $9 to $10 million more per 1,000 homes.
 
 **6. Building has slowed sharply.** Seattle permitted about 5,200 homes a year in 2023-2025, 46% below the 2015-2022 average of about 9,600. Applications for new housing added 4,205 homes in 2025. The City's evaluation finds 13 peer cities slowed too.
@@ -51,7 +53,7 @@ $138 million equals roughly 440 to 1,700 income-restricted homes, depending on w
 
 TODO: the owner picks the one that answers their recommendation. The strongest on each side:
 
-- **Against the cut:** even at recent low rates, about 1,700 to 2,800 vested homes would likely get permits anyway and still receive the 80% discount. If the market recovers and most go ahead, the City's loss grows toward $138 million. And the temporary window mainly rewards projects for timing. Seattle's own study of MHA (Krimmel and Wang, 2023) found no overall drop in building after MHA, only a shift to nearby blocks without the fee.
+- **Against the cut:** if the vested projects behave like the recent waiting list, about 1,700 to 2,800 of their homes would get permits anyway and still receive the 80% discount. If the market recovers and most go ahead, the City's loss grows toward $138 million. And the temporary window mainly rewards projects for timing. Seattle's own study of MHA (Krimmel and Wang, 2023) found no overall drop in building after MHA, only a shift to nearby blocks without the fee.
 - **For the cut:** Seattle permitted 4,366 homes in 2025, the fewest of any year since at least 2012, when the Census series used here begins. A project that never starts pays no fee at all, so for stalled projects the City's real choice may be 20% of a fee or nothing. The foundation deadlines limit discounts on projects that never break ground.
 
 ## Limits
@@ -77,6 +79,7 @@ The owner, cwbell33, testified in support of the Housing Accelerator at the comm
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
 | 16% to 27% of homes waiting for a permit on December 1, 2022-2024 got one within 24 months; above 70% in 2016-2018 | City of Seattle open data, Building Permits (SDCI), https://data.seattle.gov/d/76t5-zqzr; library/datasets/seattle-new-housing-permits-monthly-sdci | pipeline_outcomes.csv, waiting_since_applied = any age, both stages added | 2026-12-08 | TODO |
+| By time since filing, the share ran from 6% to 64% (waiting December 2022-2024, both size groups) | Same data | pipeline_outcomes.csv, by waiting_since_applied, both stages added | 2026-12-08 | TODO |
 | Terms of the fee reduction: 20% or 40% of the normal fee, eligibility and foundation deadline | CB 121334, full text, new Section 23.58C.060 (Legistar attachment "Full Text: CB 121334") | Section 6, subsections A-C | TODO | TODO |
 | Vested projects: 3,117 ready-to-issue homes ($49 million) and 7,357 in earlier review ($124 million); yearly reports June 2027-2030 | CB 121334 Summary and Fiscal Note (Legistar attachment); CB 121334 full text | Fiscal note Section 3d.a; bill Section 9 | TODO | TODO |
 | MHA fee is about 3% of cost for a typical Medium-area project, 2% to 7.6% across areas and tiers | BERK Consulting and Heartland (2025). Seattle MHA Five Year Evaluation. https://seattle.gov/documents/Departments/OPCD/SeattlePlan/MHA5YearEvaluationBERK2025.pdf | pp. 34-37 | TODO | TODO |
