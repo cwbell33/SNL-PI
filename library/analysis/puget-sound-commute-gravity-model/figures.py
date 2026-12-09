@@ -29,11 +29,13 @@ def main():
     with (HERE / "trip_lengths.csv").open(encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["year"] == YEAR and int(r["to_km"]) <= MAX_KM]
     with (HERE / "parameters.csv").open(encoding="utf-8") as f:
-        params = {r["deterrence"]: r for r in csv.DictReader(f)
-                  if r["year"] == YEAR and r["beta_from_year"] == YEAR}
+        beta = {(r["cost"], r["deterrence"]): float(r["beta"]) for r in csv.DictReader(f)
+                if r["year"] == YEAR and r["beta_from_year"] == YEAR}
     series = [("observed_share", DARK, "Observed (LODES)", "none"),
-              ("exponential_share", BLUE, f"Model, exponential (beta {float(params['exponential']['beta']):.3f}/km)", "6,4"),
-              ("power_share", ORANGE, f"Model, power (beta {float(params['power']['beta']):.2f})", "2,3")]
+              ("car_min_exponential_share", BLUE,
+               f"Model on car time (beta {beta[('car_min', 'exponential')]:.3f}/min)", "6,4"),
+              ("distance_km_exponential_share", ORANGE,
+               f"Model on distance (beta {beta[('distance_km', 'exponential')]:.3f}/km)", "2,3")]
     top = max(float(r[k]) for r in rows for k, *_ in series)
     top = (int(top * 100) + 2) / 100
     width, height, left, right, plot_top, bottom = 760, 470, 70, 30, 100, 390
@@ -62,12 +64,14 @@ def main():
         out.append(f"<polyline points='{pts}' fill='none' stroke='{color}' stroke-width='2.2'{dash_attr}/>")
     for n, (key, color, label, dash) in enumerate(series):
         y = 76
-        x = left + n * 215
+        x = left + n * 225
         dash_attr = "" if dash == "none" else f" stroke-dasharray='{dash}'"
         out.append(f"<line x1='{x}' x2='{x + 24}' y1='{y - 4}' y2='{y - 4}' stroke='{color}' stroke-width='2.2'{dash_attr}/>")
         out.append(text(x + 30, y, label, 11))
-    out.append(text(left, height - 22, "Source: U.S. Census Bureau, LEHD Origin-Destination Employment Statistics "
-                    f"(LODES 8), primary jobs, {YEAR}. Flows within a tract left out. Model: this analysis.", 10, GREY))
+    out.append(text(left, height - 30, "Source: U.S. Census Bureau, LEHD Origin-Destination Employment Statistics "
+                    f"(LODES 8), primary jobs, {YEAR}. Flows within a tract left out.", 10, GREY))
+    out.append(text(left, height - 15, "Model: this analysis. Car times computed with r5py on OpenStreetMap data, "
+                    "© OpenStreetMap contributors (ODbL).", 10, GREY))
     out.append("</svg>")
     (HERE / "figure-1-trip-lengths.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("Wrote figure-1-trip-lengths.svg")

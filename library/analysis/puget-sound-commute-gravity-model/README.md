@@ -11,7 +11,7 @@ topic: transportation
 level: regional
 # kind: applied (uses an established framework) | descriptive
 kind: applied
-framework: Doubly constrained gravity (spatial interaction) model of commuting, with exponential and power distance decay, calibrated by the common part of commuters
+framework: Doubly constrained gravity (spatial interaction) model of commuting, with exponential and power decay in distance or travel time, calibrated by the common part of commuters
 framework_source: Wilson, A. G. (1967), "A statistical theory of spatial distribution models", Transportation Research 1(3), 253-269, https://doi.org/10.1016/0041-1647(67)90035-4 ; Lenormand, M., Bassolas, A. and Ramasco, J. J. (2016), "Systematic comparison of trip distribution laws and models", Journal of Transport Geography 51, 158-169, https://doi.org/10.1016/j.jtrangeo.2015.12.008 (preprint https://arxiv.org/abs/1506.04889)
 code: [model.py, figures.py]
 ---
@@ -19,40 +19,45 @@ code: [model.py, figures.py]
 ## Bottom line
 
 - **Question:** How many commuters travel between any two parts of the Seattle metro area, and how would that change if homes or jobs were added somewhere? This is a foundation for later questions, not an answer to one.
-- **Answer so far:** A first version works. Knowing only how many workers live in each census tract, how many jobs each tract has, and the straight-line distance between them, it puts 73% of the region's 1.64 million cross-tract commuters in the right home-and-work tract pair (2024). Without distance, the same setup gets 54%. The pull of a job falls by half for every 9 km of distance. It is stable over time: the 2019 calibration does almost as well on 2024 (72.7%).
-- **How sure we are:** Medium for short and middle-distance commutes; low for long ones. The model gives about 1,600 Pierce-to-Snohomish commuters where the data show about 13,600.
-- **Still open:** Car and transit travel times instead of straight-line distance; which mode people use; a distance-decay curve that fits long commutes; and checks by a person.
+- **Answer so far:** The model works. Knowing only how many workers live in each census tract, how many jobs each tract has, and the weekday-morning driving time between them, it puts 73% of the region's 1.64 million cross-tract commuters in the right home-and-work tract pair (2024). Without any travel cost, the same setup gets 54%. A job's pull halves for every 8 extra minutes of driving. Driving time fits slightly better than straight-line distance (72.8%) and clearly better than transit time (69.5%). The fit held from 2019 to 2024.
+- **How sure we are:** Medium for short and middle-length commutes; low for long ones. It gives about 2,600 Pierce-to-Snohomish commuters where the data show about 13,600. Car times assume no traffic.
+- **Still open:** Which mode people use (car, bus, train), congested driving times, a decay curve that fits long commutes, and checks by a person.
 
 ![How far commuters travel: observed and modelled](figure-1-trip-lengths.svg)
 
 ## Finding
 
-**What the model does.** The region is split into its 863 census tracts (zones). For each tract we know how many people live there and commute to another tract in the region (trip origins), and how many jobs there are filled by people from other tracts (trip destinations). The model spreads each tract's commuters over every possible workplace tract in proportion to that tract's jobs, discounted by distance. It then adjusts so that every tract sends exactly its number of commuters and every tract receives exactly its number of workers. This is the "doubly constrained" gravity model (Wilson 1967). The distance discount (the deterrence function) is either exponential, exp(-beta × km), or a power, km^-beta. Its one parameter, beta, is set to put as many commuters as possible in the right tract pair. That measure is the common part of commuters (CPC), as in Lenormand, Bassolas and Ramasco (2016). The observed flows are Census LODES home-to-work data for primary jobs ([dataset](../../datasets/puget-sound-commute-flows-lodes/README.md)). People who live and work in the same tract (40,276 in 2024, 2.4%) are left out, as in that paper.
+**What the model does.** The region is split into its 863 census tracts (zones). For each tract we know how many people live there and commute to another tract in the region (trip origins), and how many jobs there are filled by people from other tracts (trip destinations). The model spreads each tract's commuters over every possible workplace tract in proportion to that tract's jobs, discounted by the cost of getting there. It then adjusts so that every tract sends exactly its number of commuters and every tract receives exactly its number of workers. This is the "doubly constrained" gravity model (Wilson 1967).
 
-**Results** ([parameters.csv](parameters.csv)):
+The cost is one of three: straight-line distance, driving time, or transit time. Times are for a weekday morning, from the [travel-time dataset](../../datasets/puget-sound-tract-travel-times/README.md). The discount (the deterrence function) is either exponential, exp(-beta × cost), or a power, cost^-beta. Its one parameter, beta, is set to put as many commuters as possible in the right tract pair. That measure is the common part of commuters (CPC), as in Lenormand, Bassolas and Ramasco (2016). The observed flows are Census LODES home-to-work data for primary jobs ([dataset](../../datasets/puget-sound-commute-flows-lodes/README.md)). People who live and work in the same tract (40,276 in 2024, 2.4%) are left out, as in that paper.
 
-| Year | Distance decay | beta | Commuters in the right pair (CPC) | Mean trip, observed | Mean trip, model |
-| --- | --- | --- | --- | --- | --- |
-| 2024 | none (baseline) | 0 | 54.5% | 19.9 km | 34.4 km |
-| 2024 | exponential | 0.0759 per km | 72.8% | 19.9 km | 18.0 km |
-| 2024 | power | 1.028 | 70.1% | 19.9 km | 22.2 km |
-| 2019 | exponential | 0.0839 per km | 73.7% | 19.2 km | 17.2 km |
-| 2024, using 2019's beta | exponential | 0.0839 per km | 72.7% | 19.9 km | 17.2 km |
+**Results for 2024** ([parameters.csv](parameters.csv)):
 
-Distances are straight lines between tract points, so they are shorter than road distances.
+| Cost | Decay | beta | Commuters in the right pair (CPC) | Mean trip, model (observed: 19.9 km) |
+| --- | --- | --- | --- | --- |
+| none (baseline) | none | 0 | 54.5% | 34.4 km |
+| Driving time | exponential | 0.0854 per minute | **73.4%** | 18.4 km |
+| Straight-line distance | exponential | 0.0759 per km | 72.8% | 18.0 km |
+| Driving time | power | 1.561 | 70.0% | 22.3 km |
+| Straight-line distance | power | 1.028 | 70.1% | 22.2 km |
+| Transit time | exponential | 0.0287 per minute | 69.5% | 23.0 km |
+| Transit time | power | 2.076 | 66.9% | 25.8 km |
 
-- **Exponential decay fits best overall.** With beta = 0.0759 per km, a job 9.1 km farther away has half the pull (ln 2 / 0.0759). That matches the overall finding of Lenormand et al. across six countries (`TODO` a person should confirm this in the paper's results).
-- **The fit barely moved between 2019 and 2024.** beta fell by about 10% (commutes got slightly longer: the observed mean rose from 19.2 to 19.9 km), but using 2019's beta on 2024's trip ends loses only 0.1 percentage points of fit. That is the property a forecasting tool needs, at least over five years.
-- **Neither curve gets long commutes right.** 6.7% of commuters travel 50 km or more in a straight line. The exponential model gives 3.0% and the power model 10.7% ([trip_lengths.csv](trip_lengths.csv)). The same split, exponential too short and power too long in the tail, is what Lenormand et al. report for France and the US (`TODO` confirm against the paper's "Commuting distance distribution" results). Between counties ([county_flows_model.csv](county_flows_model.csv)):
+Trip lengths are straight lines between tract points, so they are shorter than road distances.
 
-| Home county to work county, 2024 | Observed | Exponential model | Power model |
+- **Driving time with exponential decay fits best.** With beta = 0.0854 per minute, a job 8.1 more minutes away has half the pull (ln 2 / 0.0854). The gain over straight-line distance is small (0.6 percentage points), probably because free-flow driving time follows distance closely: across all tract pairs, it is about 11.6 minutes plus 0.82 minutes per straight-line km (fitted in model.py). Congested times may separate them more.
+- **Transit time fits worse than either.** That is expected while the model has no mode choice. Most commuting in the region is by car (`TODO` cite the ACS share), so pricing every commute at transit time misplaces many of them. Observed commuters' trips take 25.6 minutes by car on average without traffic, and the median transit trip takes 4 times as long; only 23% of commuters could make their trip by transit within an hour, and 84% within 3 hours ([commute_times.csv](commute_times.csv)).
+- **The fit barely moved between 2019 and 2024.** Using 2019's beta on 2024's trip ends loses 0.1 percentage points (73.3% instead of 73.4%, driving time). Commutes got slightly longer: the observed mean rose from 19.2 to 19.9 km. Both years are routed on the same 2026-27 roads and timetables, so this test doesn't cover changes in the networks.
+- **Long commutes are badly underestimated.** 6.7% of commuters travel 50 km or more in a straight line. The driving-time model gives 3.8%, the distance model 3.0% ([trip_lengths.csv](trip_lengths.csv)). Power decay overshoots instead (about 10%), the same split Lenormand et al. report for France and the US (`TODO` confirm against the paper's "Commuting distance distribution" results). Between counties ([county_flows_model.csv](county_flows_model.csv)), exponential decay:
+
+| Home county to work county, 2024 | Observed | Model on driving time | Model on distance |
 | --- | --- | --- | --- |
-| Pierce to King | 138,262 | 138,243 | 163,208 |
-| Snohomish to King | 175,094 | 167,925 | 186,884 |
-| King to Pierce | 51,699 | 49,205 | 73,596 |
-| King to Snohomish | 53,990 | 49,296 | 68,829 |
-| Pierce to Snohomish | 13,583 | 1,582 | 18,182 |
-| Snohomish to Pierce | 10,528 | 1,002 | 18,176 |
+| Pierce to King | 138,262 | 134,589 | 138,243 |
+| Snohomish to King | 175,094 | 174,787 | 167,925 |
+| King to Pierce | 51,699 | 46,068 | 49,205 |
+| King to Snohomish | 53,990 | 55,641 | 49,296 |
+| Pierce to Snohomish | 13,583 | 2,642 | 1,582 |
+| Snohomish to Pierce | 10,528 | 1,545 | 1,002 |
 
 Flows within the same tract are left out of all these numbers, so the King-to-King, Pierce-to-Pierce and Snohomish-to-Snohomish totals are lower than in the dataset's county_flows.csv.
 
@@ -60,30 +65,33 @@ Flows within the same tract are left out of all these numbers, so the King-to-Ki
 
     python library/analysis/puget-sound-commute-gravity-model/model.py scenario my_scenario.csv
 
-It writes `scenario_result.csv`: commuters between counties and total straight-line commute distance, before and after. New residents add commuters at their tract's 2024 rate of cross-tract commuters per resident. Because total jobs are fixed, adding residents without adding jobs moves some existing commuters to jobs farther away: the model treats jobs as filled by whoever is closest. Treat scenario results as rough until travel times are added.
+It writes `scenario_result.csv`: commuters between counties and total straight-line commute distance, before and after. It uses driving time with exponential decay unless you choose otherwise (`--cost distance_km` or `transit_min`, `--form power`). New residents add commuters at their tract's 2024 rate of cross-tract commuters per resident. Because total jobs are fixed, adding residents without adding jobs moves some existing commuters to jobs farther away: the model treats jobs as filled by whoever is closest. Treat scenario results as rough.
+
+**To rerun everything,** from the repository folder: the fetch scripts of the [LODES](../../datasets/puget-sound-commute-flows-lodes/README.md) and [population](../../datasets/puget-sound-tract-population/README.md) datasets; the [travel-time dataset](../../datasets/puget-sound-tract-travel-times/README.md)'s fetch.py and compute.py (needs r5py and Java 21); then `model.py calibrate` and `figures.py`. Without travel times, model.py fits on distance only.
 
 ## Local fit
 
 - **Zones.** Census tracts match the LODES and ACS data, and at about 4,700 residents each (4,061,920 / 863) they are small enough to separate neighbourhoods. The average tract has 17.6 km² of land, but the median is 2.7 km²: the rural and mountain tracts are large ([tract population and area](../../datasets/puget-sound-tract-population/README.md)). ZIP codes don't line up with Census data, and blocks are too small for flows that are mostly 1 or 2 workers.
 - **The framework transfers.** Lenormand et al. tested it on census commuting data from six countries, including US counties; here it is applied to tracts in one US metro area. Their doubly constrained models placed about 65% of commuters correctly on average (`TODO` a person should check this figure in the paper; our agent could only read part of the text). We get 73% at a finer scale, which is a good sign but not a like-for-like comparison: CPC depends on the zones used.
-- **TODO:** Lenormand et al. relate beta to the average size of the zones. A person should read that rule in the paper (with its units) and compare our beta of 0.076 per km.
-- **Puget Sound geography.** Water bends commutes: Lake Washington, Puget Sound and the ferry routes make straight lines misleading, for example between West Seattle and Vashon, or across the lake. This is the main reason to move to travel times next.
+- **TODO:** Lenormand et al. relate beta to the average size of the zones. A person should read that rule in the paper (with its units) and compare our distance beta of 0.076 per km.
+- **Puget Sound geography.** Water bends commutes. Driving and transit times follow the real roads, bridges and ferries, which is why they are worth having even though they improve the fit only a little. Two quirks: the routing engine doesn't drive onto ferries, so Vashon Island's two tracts use transit times (which include the ferry) in place of driving times; and one large rural tract around Wilkeson and Carbonado (53053070100) couldn't be linked to a drivable road, so its driving times are estimated from distance.
 
 ## Limitations
 
-- **Distance, not travel time or cost.** A 10 km trip on the light rail line and a 10 km trip across a congested bridge count the same. Road and transit times, ideally at peak hours, are the next step.
-- **No mode choice.** The model says how many people commute between two tracts, not by car, bus, train, bike or on foot. Mode choice needs travel times for each mode and a separate, established model (`TODO` find one; for example a logit mode-choice model).
+- **No traffic.** Driving times are free-flow. Peak congestion on I-5, I-405 and the bridges would lengthen many commutes, and not evenly.
+- **No mode choice.** The model says how many people commute between two tracts, not by car, bus, train, bike or on foot. Combining driving and transit times needs a mode-choice model fitted to local data (`TODO` find an established one; for example a logit mode-choice model checked against Census means-of-transportation data).
 - **Jobs, not trips.** LODES counts where people's jobs are, not how often they travel there. Remote and hybrid work since 2020 means many of these commutes don't happen daily. The model has no way to tell.
-- **Long commutes are badly fitted** (see above). The exponential model underestimates trips between Pierce and Snohomish by about nine times.
+- **Long commutes are badly fitted** (see above): the driving-time model underestimates trips between Pierce and Snohomish by five to seven times.
 - **Same-tract workers are left out** (2.4% of workers in 2024), and so are commuters to or from outside the three counties (about 270,000 jobs in the three counties are held by people living elsewhere in Washington).
 - **Fit is measured on the data it was fitted to,** apart from the 2019-to-2024 test. A test on a different source, such as household travel surveys, would be stronger.
+- **One point per tract.** Travel times run from one point in each tract, not from every home.
 - **Scenario rules are simple:** a fixed commuters-per-resident rate for each tract, and total jobs scaled to equal total commuters.
 
 ## Next steps
 
-1. **Travel times by car and transit.** Install Java and r5py, download OpenStreetMap roads and the transit schedules (GTFS) of King County Metro, Sound Transit, Community Transit and Pierce Transit, and compute tract-to-tract times. Then refit the model with time in place of distance, and compare.
-2. **A curve for long commutes.** Test a combined power-and-exponential decay, which is common in practice (`TODO` source it from peer-reviewed work before using it).
-3. **Mode split.** Pair the times with an established mode-choice model and check it against Census means-of-transportation data.
+1. **Mode split.** Pair the driving and transit times with an established mode-choice model, fitted to Census means-of-transportation data by tract, so the model can say how many commuters would drive or ride transit, and how that changes with better service.
+2. **Congested driving times,** if an open source exists for this region (`TODO`).
+3. **A curve for long commutes.** Test a combined power-and-exponential decay, which is common in practice (`TODO` source it from peer-reviewed work before using it).
 4. **Check by people.** Open each source, confirm the `TODO` items above, and rerun the scripts.
 
 ## Sources
@@ -97,4 +105,7 @@ It writes `scenario_result.csv`: commuters between counties and total straight-l
 | Doubly constrained models placed about 65% of commuters correctly on average, across eight case studies including US counties | Lenormand, Bassolas and Ramasco (2016), as above | TODO: figure or table (our agent read it from a partial copy) | 2026-12-08 | TODO |
 | Observed commute flows by tract, 2019 and 2024, and the totals quoted here | [puget-sound-commute-flows-lodes](../../datasets/puget-sound-commute-flows-lodes/README.md) (Census LODES 8) | raw/tract_flows_full_2019.csv and _2024.csv, via model.py | 2026-12-08 | TODO |
 | Tract population and land area | [puget-sound-tract-population](../../datasets/puget-sound-tract-population/README.md) (ACS 2020-2024, 2020 Gazetteer) | population, land_area_sq_km | 2026-12-08 | TODO |
-| Model results: beta, CPC, mean trip lengths, county flows, trip-length shares | This analysis: model.py calibrate | parameters.csv, county_flows_model.csv, trip_lengths.csv | 2026-12-08 | TODO |
+| Weekday-morning driving and transit times between tracts | [puget-sound-tract-travel-times](../../datasets/puget-sound-tract-travel-times/README.md) (r5py on OpenStreetMap and agency GTFS) | raw/travel_times.csv, via model.py | 2026-12-08 | TODO |
+| Model results: beta, CPC, mean trip lengths, county flows, trip-length shares, commuters' travel times | This analysis: model.py calibrate | parameters.csv, county_flows_model.csv, trip_lengths.csv, commute_times.csv | 2026-12-08 | TODO |
+
+Credits: © OpenStreetMap contributors (ODbL). Transit scheduling, geographic, and real-time data provided by permission of King County.

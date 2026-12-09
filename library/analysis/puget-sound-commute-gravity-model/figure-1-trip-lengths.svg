@@ -4,16 +4,14 @@
 <text x='70.0' y='52.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#6b6b6b' text-anchor='start' font-weight='normal'>Share of commuters by straight-line distance, home tract to work tract, 2024. King, Pierce and Snohomish counties.</text>
 <line x1='70' x2='730' y1='390.0' y2='390.0' stroke='#e5e5e5'/>
 <text x='62.0' y='394.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#6b6b6b' text-anchor='end' font-weight='normal'>0%</text>
-<line x1='70' x2='730' y1='332.0' y2='332.0' stroke='#e5e5e5'/>
-<text x='62.0' y='336.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#6b6b6b' text-anchor='end' font-weight='normal'>2%</text>
-<line x1='70' x2='730' y1='274.0' y2='274.0' stroke='#e5e5e5'/>
-<text x='62.0' y='278.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#6b6b6b' text-anchor='end' font-weight='normal'>4%</text>
-<line x1='70' x2='730' y1='216.0' y2='216.0' stroke='#e5e5e5'/>
-<text x='62.0' y='220.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#6b6b6b' text-anchor='end' font-weight='normal'>6%</text>
-<line x1='70' x2='730' y1='158.0' y2='158.0' stroke='#e5e5e5'/>
-<text x='62.0' y='162.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#6b6b6b' text-anchor='end' font-weight='normal'>8%</text>
-<line x1='70' x2='730' y1='100.0' y2='100.0' stroke='#e5e5e5'/>
-<text x='62.0' y='104.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#6b6b6b' text-anchor='end' font-weight='normal'>10%</text>
+<line x1='70' x2='730' y1='325.6' y2='325.6' stroke='#e5e5e5'/>
+<text x='62.0' y='329.6' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#6b6b6b' text-anchor='end' font-weight='normal'>2%</text>
+<line x1='70' x2='730' y1='261.1' y2='261.1' stroke='#e5e5e5'/>
+<text x='62.0' y='265.1' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#6b6b6b' text-anchor='end' font-weight='normal'>4%</text>
+<line x1='70' x2='730' y1='196.7' y2='196.7' stroke='#e5e5e5'/>
+<text x='62.0' y='200.7' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#6b6b6b' text-anchor='end' font-weight='normal'>6%</text>
+<line x1='70' x2='730' y1='132.2' y2='132.2' stroke='#e5e5e5'/>
+<text x='62.0' y='136.2' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#6b6b6b' text-anchor='end' font-weight='normal'>8%</text>
 <text x='70.0' y='408.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#6b6b6b' text-anchor='middle' font-weight='normal'>0</text>
 <text x='152.5' y='408.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#6b6b6b' text-anchor='middle' font-weight='normal'>10</text>
 <text x='235.0' y='408.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#6b6b6b' text-anchor='middle' font-weight='normal'>20</text>
@@ -25,14 +23,15 @@
 <text x='730.0' y='408.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#6b6b6b' text-anchor='middle' font-weight='normal'>80</text>
 <text x='400.0' y='428.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#6b6b6b' text-anchor='middle' font-weight='normal'>Kilometres, in 2 km bands</text>
 <line x1='70' x2='730' y1='390' y2='390' stroke='#6b6b6b'/>
-<polyline points='78.2,284.2 94.8,189.8 111.2,176.1 127.8,166.4 144.2,180.0 160.8,187.2 177.2,203.7 193.8,204.9 210.2,227.2 226.8,251.3 243.2,265.1 259.8,277.5 276.2,295.0 292.8,308.9 309.2,318.7 325.8,326.7 342.2,334.4 358.8,341.1 375.2,346.8 391.8,352.4 408.2,357.9 424.8,360.2 441.2,359.9 457.8,364.2 474.2,365.7 490.8,368.0 507.2,369.1 523.8,372.0 540.2,374.7 556.8,375.7 573.2,378.1 589.8,378.7 606.2,381.0 622.8,381.9 639.2,383.0 655.8,383.4 672.2,384.0 688.8,385.0 705.2,385.3 721.8,385.8' fill='none' stroke='#222222' stroke-width='2.2'/>
-<polyline points='78.2,308.5 94.8,215.8 111.2,182.0 127.8,163.0 144.2,163.0 160.8,168.0 177.2,182.2 193.8,183.8 210.2,206.5 226.8,232.4 243.2,250.3 259.8,265.8 276.2,284.4 292.8,300.9 309.2,312.4 325.8,320.7 342.2,330.5 358.8,338.1 375.2,345.7 391.8,352.9 408.2,359.6 424.8,363.3 441.2,365.3 457.8,369.6 474.2,371.5 490.8,374.1 507.2,375.8 523.8,378.2 540.2,380.9 556.8,382.1 573.2,384.3 589.8,385.1 606.2,386.5 622.8,387.4 639.2,387.8 655.8,388.0 672.2,388.7 688.8,389.1 705.2,389.2 721.8,389.4' fill='none' stroke='#0072B2' stroke-width='2.2' stroke-dasharray='6,4'/>
-<polyline points='78.2,200.8 94.8,154.8 111.2,186.5 127.8,200.7 144.2,218.3 160.8,231.9 177.2,244.6 193.8,246.9 210.2,261.0 226.8,276.1 243.2,285.7 259.8,293.1 276.2,303.0 292.8,312.3 309.2,318.7 325.8,322.8 342.2,328.6 358.8,333.4 375.2,338.8 391.8,343.6 408.2,349.1 424.8,350.3 441.2,350.9 457.8,354.2 474.2,354.9 490.8,356.9 507.2,357.5 523.8,360.9 540.2,364.5 556.8,366.3 573.2,370.2 589.8,371.7 606.2,375.4 622.8,377.3 639.2,378.6 655.8,379.1 672.2,380.9 688.8,382.5 705.2,383.2 721.8,383.8' fill='none' stroke='#E69F00' stroke-width='2.2' stroke-dasharray='2,3'/>
+<polyline points='78.2,272.5 94.8,167.6 111.2,152.3 127.8,141.6 144.2,156.7 160.8,164.6 177.2,183.0 193.8,184.3 210.2,209.1 226.8,235.8 243.2,251.2 259.8,265.0 276.2,284.5 292.8,299.9 309.2,310.7 325.8,319.6 342.2,328.3 358.8,335.7 375.2,342.0 391.8,348.2 408.2,354.3 424.8,356.8 441.2,356.6 457.8,361.3 474.2,363.0 490.8,365.5 507.2,366.8 523.8,370.0 540.2,373.0 556.8,374.1 573.2,376.8 589.8,377.5 606.2,380.0 622.8,381.0 639.2,382.2 655.8,382.6 672.2,383.3 688.8,384.4 705.2,384.7 721.8,385.3' fill='none' stroke='#222222' stroke-width='2.2'/>
+<polyline points='78.2,280.0 94.8,170.1 111.2,149.4 127.8,140.2 144.2,148.3 160.8,159.2 177.2,175.0 193.8,178.9 210.2,201.2 226.8,226.1 243.2,243.1 259.8,257.6 276.2,275.1 292.8,292.0 309.2,303.6 325.8,311.9 342.2,322.6 358.8,330.5 375.2,339.0 391.8,346.9 408.2,354.1 424.8,357.1 441.2,359.4 457.8,364.2 474.2,366.3 490.8,369.0 507.2,371.1 523.8,374.1 540.2,377.3 556.8,378.6 573.2,381.5 589.8,382.6 606.2,384.6 622.8,385.8 639.2,386.4 655.8,386.6 672.2,387.7 688.8,388.4 705.2,388.6 721.8,388.9' fill='none' stroke='#0072B2' stroke-width='2.2' stroke-dasharray='6,4'/>
+<polyline points='78.2,299.5 94.8,196.4 111.2,158.9 127.8,137.7 144.2,137.7 160.8,143.4 177.2,159.1 193.8,160.9 210.2,186.1 226.8,214.8 243.2,234.8 259.8,252.0 276.2,272.6 292.8,291.0 309.2,303.8 325.8,313.0 342.2,323.9 358.8,332.4 375.2,340.8 391.8,348.7 408.2,356.2 424.8,360.3 441.2,362.6 457.8,367.3 474.2,369.4 490.8,372.3 507.2,374.3 523.8,376.9 540.2,379.9 556.8,381.2 573.2,383.6 589.8,384.6 606.2,386.2 622.8,387.1 639.2,387.6 655.8,387.8 672.2,388.5 688.8,389.0 705.2,389.1 721.8,389.3' fill='none' stroke='#E69F00' stroke-width='2.2' stroke-dasharray='2,3'/>
 <line x1='70' x2='94' y1='72' y2='72' stroke='#222222' stroke-width='2.2'/>
 <text x='100.0' y='76.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#222222' text-anchor='start' font-weight='normal'>Observed (LODES)</text>
-<line x1='285' x2='309' y1='72' y2='72' stroke='#0072B2' stroke-width='2.2' stroke-dasharray='6,4'/>
-<text x='315.0' y='76.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#222222' text-anchor='start' font-weight='normal'>Model, exponential (beta 0.076/km)</text>
-<line x1='500' x2='524' y1='72' y2='72' stroke='#E69F00' stroke-width='2.2' stroke-dasharray='2,3'/>
-<text x='530.0' y='76.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#222222' text-anchor='start' font-weight='normal'>Model, power (beta 1.03)</text>
-<text x='70.0' y='448.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='10' fill='#6b6b6b' text-anchor='start' font-weight='normal'>Source: U.S. Census Bureau, LEHD Origin-Destination Employment Statistics (LODES 8), primary jobs, 2024. Flows within a tract left out. Model: this analysis.</text>
+<line x1='295' x2='319' y1='72' y2='72' stroke='#0072B2' stroke-width='2.2' stroke-dasharray='6,4'/>
+<text x='325.0' y='76.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#222222' text-anchor='start' font-weight='normal'>Model on car time (beta 0.085/min)</text>
+<line x1='520' x2='544' y1='72' y2='72' stroke='#E69F00' stroke-width='2.2' stroke-dasharray='2,3'/>
+<text x='550.0' y='76.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#222222' text-anchor='start' font-weight='normal'>Model on distance (beta 0.076/km)</text>
+<text x='70.0' y='440.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='10' fill='#6b6b6b' text-anchor='start' font-weight='normal'>Source: U.S. Census Bureau, LEHD Origin-Destination Employment Statistics (LODES 8), primary jobs, 2024. Flows within a tract left out.</text>
+<text x='70.0' y='455.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='10' fill='#6b6b6b' text-anchor='start' font-weight='normal'>Model: this analysis. Car times computed with r5py on OpenStreetMap data, © OpenStreetMap contributors (ODbL).</text>
 </svg>

@@ -1,0 +1,9 @@
+source,url,file,bytes,sha256,downloaded,service_start,service_end
+osm,https://download.geofabrik.de/north-america/us/washington-latest.osm.pbf,washington-latest.osm.pbf,366996656,de4ff12152d7a2162b257342a7b5ef9e2b61fed6583d790d53d0bb573710a0e3,2026-12-08,,
+king_county_metro,https://metro.kingcounty.gov/GTFS/google_transit.zip,gtfs_king_county_metro.zip,10790867,dbcea36bdf4dca4f22f6e5d55255a8e2a6ed95f296826871363d78b0e0500872,2026-12-08,2026-08-29,2027-12-31
+sound_transit,https://www.soundtransit.org/GTFS-rail/40_gtfs.zip,gtfs_sound_transit.zip,3124816,df8c5ec6a22c0672f03c90f040e5063c63aaf6368e561c804ff8fbc47f2c6c62,2026-12-08,2026-04-15,2027-03-28
+community_transit,https://www.soundtransit.org/GTFS-CT/current.zip,gtfs_community_transit.zip,3360389,a01b20642ddec74d21412a9d5f6e232a097c510a1305c3ddc9e7926070ba608f,2026-12-08,2026-11-30,2027-03-26
+pierce_transit,https://www.soundtransit.org/GTFS-PT/gtfs.zip,gtfs_pierce_transit.zip,4138066,82f358c5288f5122dd36ecb5a759402c50847895c39ec4b2e518cbe4e6b529b3,2026-12-08,2026-12-13,2027-03-27
+everett_transit,http://everett.prod.mapstrat.com/current/google_transit.zip,gtfs_everett_transit.zip,546544,60c106963e8a1ee8ad779ef5ddf64b75e6c57f3d096040017773637f2c0ef533,2026-12-08,2026-09-06,2027-03-07
+washington_state_ferries,https://business.wsdot.wa.gov/Transit/csv_files/wsf/google_transit.zip,gtfs_washington_state_ferries.zip,249785,40bd1c6f475f65366095ced33b5cb131d26663becc4cf5a2c936c53c43c73932,2026-12-08,2026-12-08,2027-01-31
+seattle_monorail,https://raw.githubusercontent.com/Seattle-Monorail-Services/gtfs/main/96_gtfs.zip,gtfs_seattle_monorail.zip,30187,f8c0c0baf5d11d088c0205b811cec787dacf5df31cf0baa51e69338493e4f1af,2026-12-08,2025-09-02,2027-05-30

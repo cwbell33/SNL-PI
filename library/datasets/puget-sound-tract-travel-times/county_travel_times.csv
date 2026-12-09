@@ -1,0 +1,10 @@
+from_county,to_county,pairs,car_median_min,transit_median_min,transit_unreachable_share
+King,King,243542,28.000,100.000,0.165
+King,Pierce,95342,51.000,144.000,0.596
+King,Snohomish,85956,44.000,127.000,0.411
+Pierce,King,95342,52.000,148.000,0.585
+Pierce,Pierce,37056,25.000,104.000,0.525
+Pierce,Snohomish,33582,78.000,169.000,0.943
+Snohomish,King,85956,44.000,127.000,0.421
+Snohomish,Pierce,33582,77.000,168.000,0.936
+Snohomish,Snohomish,30102,25.000,96.000,0.270

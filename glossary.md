@@ -30,3 +30,5 @@ Plain-word meanings of terms used in the library. On the website, the first use 
 | deterrence function | The part of a gravity model that says how fast travel falls with distance or travel time, such as halving every 9 km. |
 | CPC | Common part of commuters: the share of commuters a model places in the right pair of home and work zones. 100% is a perfect match. |
 | GTFS | General Transit Feed Specification: the standard file format transit agencies use to publish their routes, stops and timetables. |
+| r5py | Free software that computes travel times by car, transit, walking or bike from map data and transit timetables. |
+| free-flow | Travel at the speed limit or typical road speed, with no traffic congestion. |
