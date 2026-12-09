@@ -59,9 +59,11 @@ $138 million equals roughly 440 to 1,700 income-restricted homes, depending on w
 
 If the cut only brings homes a few years earlier, the savings end when they would have been built anyway. This also leaves out the 65 to 600 income-restricted homes the money could fund; counting them could erase the savings in the low case.
 
-**7. Building has slowed sharply.** Seattle permitted about 5,200 homes a year in 2023-2025, 46% below the 2015-2022 average of about 9,600. Applications for new housing added 4,205 homes in 2025. The City's evaluation finds 13 peer cities slowed too.
+**7. An affordable home costs about $392,000 to build.** That is the median for eight recent new tax-credit projects in Seattle. A market-rate home of the same size comes to about $505,000 in the City's 2024 model, though the two aren't measured the same way. The lost $20 million to $49 million would pay the full cost of only about 50 to 125 affordable homes; it supports more because tax credits and other money cover much of each project.
 
-**8. Different people benefit.** Lower rents reach all renters. MHA money funds income-restricted homes for lower-income households.
+**8. Building has slowed sharply.** Seattle permitted about 5,200 homes a year in 2023-2025, 46% below the 2015-2022 average of about 9,600. Applications for new housing added 4,205 homes in 2025. The City's evaluation finds 13 peer cities slowed too.
+
+**9. Different people benefit.** Lower rents reach all renters. MHA money funds income-restricted homes for lower-income households.
 
 ## Strongest counterargument
 
@@ -96,6 +98,7 @@ The owner, cwbell33, testified in support of the Housing Accelerator at the comm
 | About 15% to 36% of homes in today's waiting applications would get a permit within two years, at past rates by size and age; above 70% of waiting homes did in 2016-2018 | City of Seattle open data, Building Permits (SDCI), https://data.seattle.gov/d/76t5-zqzr; library/datasets/seattle-new-housing-permits-monthly-sdci | project.py output; pipeline_current.csv and pipeline_outcomes.csv | 2026-12-08 | TODO |
 | With the cut, 16% to 43% would proceed; the City loses about $20 million to $49 million for about 60 to 700 more homes | Our calculation from the rows above and below: vested.py; Baum-Snow and Han (2024); Saiz (2010); fiscal note | vested.py output | 2026-12-08 | TODO |
 | For vested projects, rent savings of about $0.8 million to $16 million a year against $21 million to $47 million of lost revenue | Our calculation: vested.py; Mense (2025); ACS 2025 B25065 and DP04; fiscal note | vested.py output | 2026-12-08 | TODO |
+| Median cost of $391,931 a unit for eight new tax-credit projects in Seattle; about $505,000 for a market-rate home of the same size (our illustration from $623 a square foot) | Washington State Housing Finance Commission cost report, December 2025: https://wshfc.org/sites/default/files/2026-04/20251219BlacklineWSHFCCostDataReportFY2024-25.pdf; BERK Consulting and Heartland (2025); library/datasets/wa-lihtc-project-costs-fy2025 | State report PDF pp. 9, 12; City evaluation p. 35 | 2026-12-08 | TODO |
 | Terms of the fee reduction: 20% or 40% of the normal fee, eligibility and foundation deadline | CB 121334, full text, new Section 23.58C.060 (Legistar attachment "Full Text: CB 121334") | Section 6, subsections A-C | TODO | TODO |
 | Vested projects: 3,117 ready-to-issue homes ($49 million) and 7,357 in earlier review ($124 million); yearly reports June 2027-2030 | CB 121334 Summary and Fiscal Note (Legistar attachment); CB 121334 full text | Fiscal note Section 3d.a; bill Section 9 | TODO | TODO |
 | MHA fee is about 3% of cost for a typical Medium-area project, 2% to 7.6% across areas and tiers | BERK Consulting and Heartland (2025). Seattle MHA Five Year Evaluation. https://seattle.gov/documents/Departments/OPCD/SeattlePlan/MHA5YearEvaluationBERK2025.pdf | pp. 34-37 | TODO | TODO |

@@ -34,3 +34,4 @@ Used by: [Net housing effect of Seattle's MHA Accelerator fee cut](../../questio
 | --- | --- | --- | --- | --- |
 | New-construction tax-credit projects in Seattle had a median cost of $391,931 a unit and $488 a residential square foot | Washington State Housing Finance Commission, Annual Affordable Housing Cost Data, December 2025: https://wshfc.org/sites/default/files/2026-04/20251219BlacklineWSHFCCostDataReportFY2024-25.pdf | "Costs by County and Construction Type - FY 2025", PDF page 9; Attachment A, PDF page 12 | 2026-12-08 | TODO |
 | Costs include land and reserves; square footage includes common areas and parking | Same report | PDF pages 6-7 | 2026-12-08 | TODO |
+| Local funds were 11.0% of the funding in the fiscal year 2025 projects, statewide | Same report | "Funding Sources in LIHTC Projects - FY 2025", PDF page 11 | 2026-12-08 | TODO |

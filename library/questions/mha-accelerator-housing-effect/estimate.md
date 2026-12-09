@@ -203,6 +203,18 @@ From the bill's fiscal note (Legistar attachment, Section 3d):
   - **The design assumption (2016):** one affordable home per **$80,000** of MHA money, assuming it's paired with tax credits and no other public funds (p. 69, footnote 39).
   - **The evaluation's own estimate:** MHA's share of funding in the projects it supported equals about **829 homes** for $259 million awarded, or about **$313,000 per home** (Exhibit 62, p. 71). The report's text says "roughly 724 units," but its table says 806 rental plus 23 ownership. Only the table matches its stated total of 1,233 homes including on-site units, so this file uses the table.
   - The evaluation adds that "it is likely that many would have been built" without MHA money, because other funding exists (p. 71).
+- **What a home costs to build, affordable against market-rate.**
+
+  | | Affordable | Market-rate |
+  | --- | --- | --- |
+  | Basis | Certified final costs, 8 new Seattle tax-credit projects, fiscal year 2025 | City's 2024 model, mid-rise, Medium area |
+  | Per square foot | $488 (median) | $623 |
+  | Per home | $391,931 (median; $341,000 to $522,000) | about $505,000 at 810 sq ft (our illustration) |
+
+  Sources: [state cost data](../../datasets/wa-lihtc-project-costs-fy2025/README.md) (Washington State Housing Finance Commission, PDF pp. 9, 12) and the City's evaluation, p. 35. The 810 square feet is the median size implied for the Seattle affordable projects.
+  - **Affordable homes don't look more expensive to build, but this isn't like-for-like.** The affordable square footage includes parking and common areas (pp. 5-6); TODO confirm what the City's model counts. The affordable costs were mostly set a few years before 2024. Land deals, fees, reserves and unit mix can differ.
+  - **For the lost revenue:** $20 million to $49 million would pay the whole cost of only about 50 to 125 affordable homes. It supports more because other money covers much of each project: statewide, local funds were 11% of the funding in these projects (p. 11).
+  - **Reading of the City's $313,000:** if the evaluation split homes in proportion to funding, as it appears to, then $313,000 is close to the average full cost of a home in those projects. TODO confirm the method.
 - **The revenue bounds in homes:**
   - The $138 million loss in the "all would have been built anyway" bound equals roughly **440 to 1,700** affordable homes not funded. The low end uses the evaluation's $313,000; the high end uses the $80,000 design assumption.
   - The $35 million gain in the opposite bound equals roughly **110 to 440** extra affordable homes funded.
@@ -300,6 +312,7 @@ Above 1, rent savings exceed the revenue lost. At 7% the figures run from 0.2 to
 
 Dated record of what changed and why, newest first.
 
+- **2026-12-08, building costs:** added to Step 5 what affordable and market-rate homes cost to build, with a new state dataset. No earlier figures changed.
 - **2026-12-08, cost-benefit:** added to Step 7 the rent savings from the extra vested homes against the MHA revenue lost (vested.py). No earlier figures changed.
 - **2026-12-08, *w* from supply elasticities:** estimated the share proceeding with the cut (vested.py). The narrower revenue figure is now a loss of $20 million to $49 million; the small possible gain relied on letting *w* run to 100%. Outer bounds unchanged.
 - **2026-12-08, weighted by today's applications:** the narrower revenue range is now −$49 million to +$9 million (past rates by size and age, applied to the applications waiting on 2026-12-08). It replaces −$37 million to +$7 million, which used one pooled rate. Outer bounds unchanged.
