@@ -262,10 +262,10 @@ def main():
     np.add.at(seg_back, eseg[edir == -1], load[edir == -1])
     with open(RAW / "segments.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["segment", "osm_way", "highway", "name", "ref", "km", "kmh", "speed_tagged",
+        w.writerow(["segment", "osm_way", "highway", "name", "ref", "oneway", "km", "kmh", "speed_tagged",
                     "trips_along_way", "trips_against_way", "trips_total"])
         for i, s in enumerate(segs):
-            w.writerow([i, s["way"], s["hw"], s["name"], s["ref"], f"{s['km']:.4f}", f"{s['kmh']:.1f}",
+            w.writerow([i, s["way"], s["hw"], s["name"], s["ref"], s["oneway"], f"{s['km']:.4f}", f"{s['kmh']:.1f}",
                         int(s["tagged"]), round(seg_fwd[i]), round(seg_back[i]), round(seg_fwd[i] + seg_back[i])])
     np.save(RAW / "segment_lines.npy", np.array(lines, dtype=object), allow_pickle=True)
     with open(RAW / "graph_times.csv", "w", newline="", encoding="utf-8") as f:

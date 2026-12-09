@@ -13,7 +13,7 @@ layers: [OpenStreetMap drivable roads, LODES 2024 commute flows routed by all-or
 data_year: 2024
 boundaries: None drawn. Roads only, for King, Pierce and Snohomish counties; roads outside the three counties are shown in light grey for context.
 projection: UTM zone 10N (EPSG:32610), kilometres
-script: [assign.py, map.py]
+script: [assign.py, map.py, compare_counts.py]
 ---
 
 ## What it shows
@@ -37,7 +37,22 @@ Every road segment in King, Pierce and Snohomish counties, coloured and sized by
 
 **Check against the earlier car times:** across 734,451 tract pairs, the fastest times on this network correlate at 0.99 with the r5py car times in the travel-time dataset, but are about 15% shorter: the median ratio is 0.85, and the median difference is 5.8 minutes ([time_check.csv](time_check.csv)). The two use different speed rules. What matters here is which route is fastest, and the near-perfect correlation suggests the two rank routes alike.
 
-**To rerun,** from the repository folder: the fetch scripts of the LODES and travel-time datasets, then `python library/maps/puget-sound-commute-road-volumes/assign.py` (needs `python -m pip install osmium`; takes about 3 minutes the first time) and `map.py`. The segment-level results stay in `raw/` (about 100 MB, not committed).
+**Check against traffic counts.** `compare_counts.py` matches the map's road segments to 1,058 WSDOT count locations on state highway main lines (2025 annual average daily traffic, both directions; [dataset](../../datasets/wsdot-traffic-counts-puget-sound/README.md)) and 1,477 SDOT counts on Seattle arterials (average weekday traffic from the 2024 snapshot, leaving out estimates and counts flagged COVID; [dataset](../../datasets/seattle-arterial-traffic-volumes-2024/README.md)). On divided roads it adds the nearest segment in each direction of travel. Results ([count_fit.csv](count_fit.csv)):
+
+| Roads | Counts matched | Rank correlation with counts | Commute trips as a share of the count (median) |
+| --- | --- | --- | --- |
+| Interstates (WSDOT) | 219 | 0.81 | 96% |
+| Other state routes (WSDOT) | 828 | 0.85 | 46% |
+| Seattle arterials (SDOT) | 1,474 | 0.53 | 23% |
+| All | 2,521 | 0.75 | 37% |
+
+![Commute trips on the map against traffic counts](figure-counts.png)
+
+- **The ranking holds on highways.** Where WSDOT counts more traffic, the map mostly puts more commute trips (rank correlation 0.81 on interstates, 0.85 on other state routes). On Seattle arterials it is much weaker (0.53), as expected with one starting point per tract and no traffic to push drivers off the freeway.
+- **The levels show the method's bias.** Commutes are only part of traffic, so commute trips should be well below the counts. On state routes and arterials they are (46% and 23%). On interstates they nearly equal the counts (96%), and on I-405 they exceed them (142%; I-5 96%, I-90 40%). That is too many: all-or-nothing assignment piles every commuter onto the fastest road, which is usually the freeway, and every commuter is counted as driving every day. Equilibrium assignment and a mode split should correct much of it.
+- **What the check doesn't cover:** commute trips and counts aren't the same thing, so no share is "right"; WSDOT's figures are 2025 averages over all days and SDOT's come from counts made between 2013 and 2024; and Seattle segments on state routes take WSDOT's counts, so the two sources overlap a little. 26% of I-90 locations get no commute trips: all 11 are between mileposts 33 and 51, east of North Bend toward Snoqualmie Pass, where no tract-to-tract commute in the three counties is routed; the 33,000 to 38,000 vehicles a day counted there are other traffic.
+
+**To rerun,** from the repository folder: the fetch scripts of the LODES and travel-time datasets, then `python library/maps/puget-sound-commute-road-volumes/assign.py` (needs `python -m pip install osmium`; takes about 3 minutes the first time) and `map.py`; for the count check, the fetch scripts of the two count datasets and then `compare_counts.py`. The segment-level results and the location-by-location comparison stay in `raw/` (about 100 MB, not committed).
 
 ## Limits
 
@@ -46,7 +61,7 @@ Every road segment in King, Pierce and Snohomish counties, coloured and sized by
 - **No traffic.** All-or-nothing assignment sends everyone between two places onto the single fastest route, so freeways get more and parallel roads less than in reality, where congestion spreads traffic out. The standard improvement is equilibrium assignment, in which no driver can save time by switching route (Wardrop 1952). It needs road capacities and a congestion function.
 - **One point per tract.** Each tract's trips start and end at one point, so local streets look empty: only 22% of segments carry 10 or more trips. Read the map for freeways and arterials, not neighbourhood streets.
 - **Same-tract commutes are left out** (40,276 workers), and so are Vashon Island's commuters (3,390), because Vashon has no road link to the mainland without the ferry.
-- **Not yet checked against traffic counts.** Comparing these volumes with WSDOT's counts on state highways would show how far the pattern holds (`TODO`).
+- **Freeways are overloaded** relative to traffic counts, and arterials match counts only loosely (see the check above).
 
 ## Sources
 
@@ -59,5 +74,8 @@ Every road segment in King, Pierce and Snohomish counties, coloured and sized by
 | All-or-nothing assignment loads each origin-destination flow onto its shortest path | Sheffi, Y. (1985), Urban Transportation Networks: Equilibrium Analysis with Mathematical Programming Methods, Prentice-Hall; free copy from the author: https://sheffi.mit.edu/sites/sheffi.mit.edu/files/sheffi_urban_trans_networks_0.pdf | TODO page | 2026-12-08 | TODO |
 | Equilibrium assignment: no driver can cut their travel time by changing route | Wardrop, J. G. (1952), "Some theoretical aspects of road traffic research", Proceedings of the Institution of Civil Engineers 1(3), 325-378, https://doi.org/10.1680/ipeds.1952.11259 | TODO page (not opened by our agent) | 2026-12-08 | TODO |
 | Segment volumes, road totals, time check | This map: assign.py | raw/segments.csv; top_roads.csv; time_check.csv | 2026-12-08 | TODO |
+| State highway traffic counts, 2025 | [wsdot-traffic-counts-puget-sound](../../datasets/wsdot-traffic-counts-puget-sound/README.md) (WSDOT) | AADT, main-line locations counted both ways | 2026-12-08 | TODO |
+| Seattle arterial traffic counts, 2024 snapshot | [seattle-arterial-traffic-volumes-2024](../../datasets/seattle-arterial-traffic-volumes-2024/README.md) (SDOT) | AWDT | 2026-12-08 | TODO |
+| Comparison with counts | This map: compare_counts.py | count_fit.csv; figure-counts.png | 2026-12-08 | TODO |
 
 Credits: road data © OpenStreetMap contributors (ODbL).
