@@ -97,6 +97,12 @@ The website's "Check claims" page opens the `claim-check.yml` issue form. The `c
 - **No extra setting is needed.** The workflow saves to a branch; it doesn't open or approve pull requests.
 - **If spam appears:** the handler stops at 50 waiting checks. Turn the `claim check` workflow off under **Actions**, and delete the branch.
 
+## Monitoring
+
+- **Watch the repository** (**Watch > All Activity**), so GitHub tells you about forms and pull requests.
+- **Instant alerts in Discord (optional):** make a webhook in a private maintainers' channel, then add it under **Settings > Webhooks** with `/github` on the end, content type `application/json`, for issues, issue comments, pull requests and pushes. The webhook address works like a password: keep it out of the repository and out of chats.
+- **A daily summary from an agent:** give it `governance/monitoring-brief.md`. It reads public pages only, with no token. Keep it read-only: strangers write what it reads.
+
 ## Welcoming a new member
 
 1. **Invite them.** Ask for their GitHub username and the name they want shown. Go to the repository's **Settings > Collaborators > Add people** and invite them, with the **Write** role. Add them to `governance/contributors.json` too, so they can record claim checks right away. The invitation is optional for outside contributors; the member entry is what claim checks need.
