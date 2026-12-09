@@ -22,7 +22,7 @@ next_date: TODO not yet on an official agenda as of 2026-12-07. The 2026-12-09 c
 - **Question:** How many more homes would Seattle's temporary MHA fee cut (CB 121334) bring, what would it do to rents, and how much affordable-housing money would it give up?
 - **Answer so far:** A rough first estimate only (see [estimate.md](estimate.md)). If the cut were permanent, a typical project's numbers point to about 0.6% to 2.3% more housing over a decade, and average rents about 0.5% to 3.6% lower. But the cut is temporary, and research on temporary incentives suggests it would mostly bring projects forward rather than add them, followed by a lull. The City's 2024 model also shows most projects falling short of the returns investors need even without the fee. So the lasting effect may be close to zero, though homes could arrive sooner.
 - **How sure we are:** Low. It's simple arithmetic using estimates from other places and times, not Seattle in 2026, and no person has checked it yet.
-- **Still open:** Whether vested projects would have been built anyway. The City's revenue effect ranges from a $138 million loss to a $35 million gain depending on that. Also open: the owner's sign-offs and source checks, hearing timestamps, and the next council date.
+- **Still open:** Whether vested projects would have been built anyway. The City's revenue effect ranges from a $138 million loss to a $35 million gain depending on that; recent permit records suggest somewhere between a $37 million loss and a $7 million gain (a rough guide, estimate.md Step 5). Also open: the owner's sign-offs and source checks, hearing timestamps, and the next council date.
 
 ## Scope
 
