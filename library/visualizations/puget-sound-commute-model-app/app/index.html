@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seattle Commute Model</title>
+<meta name="claude:search" content="An interactive map of commute car trips on every road in King, Pierce and Snohomish counties, and of morning transit riders on each line, drawn as heat maps you can pan and zoom. Click a census tract to see where its commuters work, observed and modelled, and add homes or jobs to rerun a gravity model of commuting in the browser. A regional travel-demand model viewer, like a traffic atlas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a planner's tool, dense and exact
+   IDEA a regional road atlas plate at commute time, printed in heat
+   PICTURE the road network itself, every segment inked by its commute car trips
+   COLOUR white paper (night: #0e1116), magma ink ramp for traffic, metro red for the chosen tract, blue for where its people work
+   TYPE Figtree 800 for the title and figures, Figtree for text
+   LAYOUT laptop: map fills the screen, 380px panel at right; phone: title, map, then panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#14161a,#e8eaee);--mute:light-dark(#5b6170,#9aa1ad);--line:light-dark(#e3e5ea,#262b35);--panel:light-dark(#f6f7f9,#151922);--faint:light-dark(#d9dce2,#2a303b);--dot:light-dark(#8a909c,#6c7380);--red:#e6261f;--blue:light-dark(#0a5cff,#5b9bff);--green:light-dark(#00a05a,#3cc98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr);height:100%}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:12px max(16px,2vw);border-bottom:1px solid var(--line)}
+h1{font-weight:800;font-size:clamp(20px,2.4vw,28px);line-height:1.05;letter-spacing:-.02em;margin:0;flex:1 1 300px}
+h1 small{display:block;font-weight:400;font-size:14px;letter-spacing:0;color:var(--mute);margin-top:4px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:600 14px Figtree,sans-serif;border:0;background:transparent;color:var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.map{position:relative;overflow:hidden;touch-action:none;background:var(--bg)}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#load{position:absolute;inset:auto 16px 16px 16px;font-size:14px;color:var(--mute)}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 8px;border-radius:6px;white-space:nowrap;display:none}
+.zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+.zoom button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:800 18px Figtree,sans-serif;cursor:pointer}
+aside{border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:16px max(16px,1.4vw) 32px}
+aside section{padding:14px 0;border-bottom:1px solid var(--line)}
+aside section:last-child{border-bottom:0}
+h2{font-size:17px;font-weight:800;margin:0 0 8px;line-height:1.2}
+p{margin:6px 0}
+.note{font-size:13px;color:var(--mute)}
+.ramp{height:12px;border-radius:3px;margin:8px 0 2px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px 14px;margin:10px 0}
+.figs b{display:block;font-size:22px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--mute)}
+.bar{display:flex;height:14px;border-radius:3px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%}
+.keys{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute)}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;color:var(--mute)}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.picks button,.btn{font:600 14px Figtree,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0}
+label{font-size:13px;color:var(--mute);display:block}
+input[type=number]{width:100%;font:16px Figtree,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);margin-top:4px}
+.chg{list-style:none;margin:8px 0;padding:0}
+.chg li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.chg button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.up{color:var(--red)}.down{color:var(--green)}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 62svh auto;height:auto}aside{border-left:0;border-top:1px solid var(--line);overflow:visible}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<h1>Seattle-area commute model<small>Weekday commute car trips on every road, King, Pierce and Snohomish counties, 2024</small></h1>
+<div class="seg" role="group" aria-label="Map layer">
+<button id="L-day" aria-pressed="true">Car trips, all day</button>
+<button id="L-peak" aria-pressed="false">Leaving 7–8 a.m.</button>
+<button id="L-people" aria-pressed="false">If everyone drove</button>
+<button id="L-transit" aria-pressed="false" hidden>Transit riders, a.m.</button>
+</div>
+</header>
+<div class="map" id="map">
+<canvas id="cv" aria-label="Map of commute car trips on roads; click a tract dot to select it"></canvas>
+<div id="tip"></div>
+<div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Show whole region">⤢</button></div>
+<p id="load">Loading map data…</p>
+</div>
+<aside>
+<section>
+<h2 id="lg-title">Commute car trips per weekday</h2>
+<div class="ramp" id="ramp"></div>
+<div class="ticks" id="ticks"></div>
+<p class="note" id="lg-note"></p>
+</section>
+<section id="tract">
+<h2>Pick a tract</h2>
+<p>Each grey dot is a census tract. Click one to see where the people who live there work, by the 2024 Census records and by the model.</p>
+<div class="picks" id="picks"></div>
+</section>
+<section id="whatif">
+<h2>What if?</h2>
+<p class="note">Pick a tract, add homes or jobs, and the gravity model reruns for all 863 tracts.</p>
+<div class="row">
+<div><label for="res">New residents</label><input id="res" type="number" min="0" step="500" value="2000" inputmode="numeric"></div>
+<div><label for="jobs">New jobs</label><input id="jobs" type="number" min="0" step="500" value="0" inputmode="numeric"></div>
+</div>
+<button class="btn go" id="add" disabled>Add to the selected tract</button>
+<ul class="chg" id="chg"></ul>
+<div id="out"></div>
+</section>
+<section>
+<h2>About the model</h2>
+<p class="note">Roads: observed 2024 home-to-work flows between census tracts (Census LODES), weighted by each home tract's cars per worker (ACS 2020–2024), routed both ways on the fastest route without traffic. The what-if uses a doubly constrained gravity model fitted to those flows on driving time: a job's pull halves for every 8 extra minutes of driving. It places 73% of commuters in the right tract pair. Road volumes don't change in what-ifs; the model reruns tract-to-tract commutes only. Flows of fewer than 10 workers are not shown. Free-flow driving times are from r5py; a few, for Vashon Island and one rural tract, are estimated from distance.</p>
+<p class="note">Road data © OpenStreetMap contributors (ODbL). Seattle New Liberal Policy Institute, internal draft, not yet reviewed.</p>
+</section>
+</aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = v => Math.round(v).toLocaleString('en-US');
+const LAYERS = {
+  day: {col: 0, lo: 10, hi: 150000, title: 'Commute car trips per weekday', note: 'Both directions, all day. Each commuter counts as their home tract’s cars per worker, so transit riders, walkers and people working from home aren’t on the road.'},
+  peak: {col: 1, lo: 2, hi: 25000, title: 'Car trips by people leaving home 7:00–7:59 a.m.', note: 'Morning trips only, split by each home tract’s mix of departure times (ACS). Leaving at 7:30 isn’t the same as passing a given road at 7:30.'},
+  people: {col: 2, lo: 10, hi: 250000, title: 'Commuters, as if everyone drove', note: 'Every commuter counted as a driver, both directions. Compare with the all-day layer to see what transit, walking and working from home take off the roads.'},
+  transit: {col: 0, lo: 5, hi: 20000, title: 'Morning transit commuters between stops', note: 'Each home tract’s transit riders (ACS share of its workers), routed on the quickest path through the agencies’ timetables for 6:45–8:45 a.m. service; all routes and both directions added, drawn straight from stop to stop. Where lines share a corridor, riders go to the most frequent line. Transit scheduling, geographic, and real-time data provided by permission of King County.'}};
+const BLUES = ['#c7e9b4','#7fcdbb','#41b6c4','#1d91c0','#225ea8','#253494','#081d58'];
+const RAMP = ['#fcfdbf','#feca8d','#fd9668','#f1605d','#cd4071','#9e2f7f','#721f81','#440f76','#180f3d','#000004'];
+const MODES = [['alone','Drove alone','#f1605d'],['pool','Carpool','#fd9668'],['transit','Transit','#0a5cff'],['walk','Walked','#00a05a'],['bike','Bike','#7fc97f'],['wfh','Worked from home','#9aa1ad']];
+let transit = [], tgrid = new Map(), layer = 'day', sel = null, changes = [], T = null, D = null, roads = [], faint = [], flowsBy = new Map(), base = null, scen = null, f = null, cmin = null, region = null;
+const cv = $('cv'), ctx = cv.getContext('2d'), mapEl = $('map');
+let W = 0, H = 0, dpr = 1, fit = null, zt = d3.zoomIdentity, busy = false;
+
+function dark() { const c = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number); return (c[0] + c[1] + c[2]) / 3 < 128; }
+function stops() { if (layer === 'transit') return dark() ? BLUES.slice().reverse() : BLUES; return dark() ? RAMP.slice().reverse().slice(1) : RAMP.slice(1); }
+function ramp(t) { const r = stops(); const i = Math.min(r.length - 1, Math.max(0, Math.floor(t * r.length))); return r[i]; }
+function css(v) { return getComputedStyle(document.body).getPropertyValue(v).trim(); }
+function tval(v) { const L = LAYERS[layer]; return Math.max(0, Math.min(1, Math.log(Math.max(v, 1e-9) / L.lo) / Math.log(L.hi / L.lo))); }
+function P(x, y) { return [zt.x + zt.k * (fit.ox + x * fit.s), zt.y + zt.k * (fit.oy - y * fit.s)]; }
+function inv(sx, sy) { const x = (sx - zt.x) / zt.k, y = (sy - zt.y) / zt.k; return [(x - fit.ox) / fit.s, (fit.oy - y) / fit.s]; }
+
+function legend() {
+  const L = LAYERS[layer];
+  $('lg-title').textContent = L.title; $('lg-note').textContent = L.note;
+  const r = stops();
+  $('ramp').style.background = 'linear-gradient(90deg,' + r.join(',') + ')';
+  const ticks = []; for (let v = L.lo; v <= L.hi * 1.01; v *= 10) ticks.push(v);
+  $('ticks').innerHTML = ticks.map(v => '<span>' + esc(v >= 1000 ? (v / 1000) + 'k' : v) + '</span>').join('');
+  for (const k of Object.keys(LAYERS)) $('L-' + k).setAttribute('aria-pressed', k === layer);
+}
+
+function resize() {
+  const r = mapEl.getBoundingClientRect(); dpr = window.devicePixelRatio || 1; W = r.width; H = r.height;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  if (T) { const xs = T.tracts.map(t => t.x), ys = T.tracts.map(t => t.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const s = Math.min((W - 40) / (x1 - x0), (H - 40) / (y1 - y0)); fit = {s, ox: (W - s * (x1 + x0)) / 2, oy: (H + s * (y1 + y0)) / 2}; }
+  draw(true);
+}
+
+let queued = false;
+function draw(full) { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; render(full || !busy); }); }
+function render(full) {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  if (!fit || !roads.length) return;
+  const zw = Math.min(2.2, 1 + Math.log2(zt.k) / 3), L = LAYERS[layer];
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (full || layer === 'transit') { ctx.strokeStyle = css('--faint'); ctx.lineWidth = 0.7; ctx.beginPath(); for (const p of faint) path(p); if (layer === 'transit') for (const r of roads) path(r.p); ctx.stroke(); }
+  const buckets = new Map();
+  for (const r of (layer === 'transit' ? transit : roads)) { const t = tval(r.v[L.col]); if (!full && t < 0.3) continue; const b = Math.round(t * 18); if (r.v[L.col] < L.lo * 0.999) continue; if (!buckets.has(b)) buckets.set(b, []); buckets.get(b).push(r.p); }
+  for (const b of [...buckets.keys()].sort((a, c) => a - c)) { const t = b / 18; ctx.strokeStyle = ramp(t); ctx.lineWidth = (0.5 + 3.2 * t * t) * zw; ctx.beginPath(); for (const p of buckets.get(b)) path(p); ctx.stroke(); }
+  // tracts
+  const rd = Math.min(4, 1.6 + zt.k * 0.25);
+  ctx.fillStyle = css('--dot'); ctx.globalAlpha = 0.8;
+  for (const t of T.tracts) { const [x, y] = P(t.x, t.y); if (x < -5 || y < -5 || x > W + 5 || y > H + 5) continue; ctx.beginPath(); ctx.arc(x, y, rd, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  if (sel !== null) drawSel();
+  // place labels
+  ctx.font = '600 13px Figtree, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = css('--bg'); ctx.fillStyle = css('--ink');
+  for (const p of T.places) { const [x, y] = P(p.x, p.y); ctx.strokeText(p.name, x, y - 8); ctx.fillText(p.name, x, y - 8); }
+}
+function path(p) { let [x, y] = P(p[0], p[1]); ctx.moveTo(x, y); for (let i = 2; i < p.length; i += 2) { [x, y] = P(p[i], p[i + 1]); ctx.lineTo(x, y); } }
+
+function drawSel() {
+  const m = scen || base, i = sel, t = T.tracts[i], row = flowRow(m, i), obs = flowsBy.get(i) || [];
+  const mx = Math.max(...row); ctx.fillStyle = css('--blue'); ctx.globalAlpha = 0.5;
+  for (let j = 0; j < row.length; j++) { if (row[j] < 5) continue; const [x, y] = P(T.tracts[j].x, T.tracts[j].y); ctx.beginPath(); ctx.arc(x, y, 2 + 16 * Math.sqrt(row[j] / mx), 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1; ctx.strokeStyle = css('--ink'); ctx.lineWidth = 1.2;
+  const omx = Math.max(1, ...obs.map(o => o[1]));
+  for (const [j, w] of obs) { const [x, y] = P(T.tracts[j].x, T.tracts[j].y); ctx.beginPath(); ctx.arc(x, y, 2 + 16 * Math.sqrt(w / omx), 0, 7); ctx.stroke(); }
+  const [x, y] = P(t.x, t.y); ctx.strokeStyle = '#e6261f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 8, 0, 7); ctx.stroke();
+}
+
+// ---------- gravity model ----------
+function ipf(O, Dd) {
+  const n = O.length; let A = new Float64Array(n), B = new Float64Array(n).fill(1);
+  for (let it = 0; it < 400; it++) {
+    for (let i = 0; i < n; i++) { let s = 0; const r = i * n; for (let j = 0; j < n; j++) s += f[r + j] * B[j] * Dd[j]; A[i] = s > 0 ? 1 / s : 0; }
+    const colS = new Float64Array(n);
+    for (let i = 0; i < n; i++) { const a = A[i] * O[i], r = i * n; for (let j = 0; j < n; j++) colS[j] += f[r + j] * a; }
+    for (let j = 0; j < n; j++) B[j] = colS[j] > 0 ? 1 / colS[j] : 0;
+    if (it % 10 === 9) { let err = 0, mx = 0; for (let i = 0; i < n; i++) { let s = 0; const r = i * n; for (let j = 0; j < n; j++) s += f[r + j] * B[j] * Dd[j]; const row = A[i] * O[i] * s; err = Math.max(err, Math.abs(row - O[i])); mx = Math.max(mx, O[i]); } if (err < 1e-6 * mx) break; }
+  }
+  return {A, B, O, D: Dd};
+}
+function flowRow(m, i) { const n = m.O.length, r = i * n, a = m.A[i] * m.O[i], out = new Float64Array(n); for (let j = 0; j < n; j++) out[j] = a * m.B[j] * m.D[j] * f[r + j]; return out; }
+function summary(m) {
+  const n = m.O.length, cty = T.tracts.map(t => region.cidx[t.county]), pairs = Array.from({length: 3}, () => [0, 0, 0]); let vm = 0, tot = 0;
+  for (let i = 0; i < n; i++) { const a = m.A[i] * m.O[i], r = i * n, v = T.tracts[i].vpw ?? region.vpw; if (!a) continue;
+    for (let j = 0; j < n; j++) { const x = a * m.B[j] * m.D[j] * f[r + j]; if (!x) continue; pairs[cty[i]][cty[j]] += x; vm += x * cmin[r + j] * v; tot += x; } }
+  return {pairs, vm: 2 * vm, tot};
+}
+function scenario() {
+  if (!changes.length) { scen = null; return; }
+  const O = Float64Array.from(base.O), Dd = Float64Array.from(base.D);
+  for (const c of changes) { const t = T.tracts[c.i]; const rate = t.pop > 0 && t.o > 0 ? t.o / t.pop : region.rate; O[c.i] += c.res * rate; Dd[c.i] += c.jobs; }
+  const so = O.reduce((a, b) => a + b, 0), sd = Dd.reduce((a, b) => a + b, 0); for (let j = 0; j < Dd.length; j++) Dd[j] *= so / sd;
+  scen = ipf(O, Dd);
+}
+
+// ---------- panel ----------
+function tno(t) { const a = String(+t.id.slice(5, 9)), b = t.id.slice(9); return b === '00' ? a : a + '.' + b; }
+function nearPlace(t) { let best = null, bd = 1e9; for (const p of T.places) { const d = Math.hypot(p.x - t.x, p.y - t.y); if (d < bd) { bd = d; best = p; } } return bd < 6 ? 'near ' + best.name : best.name + ' area'; }
+function showTract() {
+  const sec = $('tract');
+  if (sel === null) { sec.innerHTML = '<h2>Pick a tract</h2><p>Each grey dot is a census tract. Click one to see where the people who live there work, by the 2024 Census records and by the model.</p><div class="picks" id="picks"></div>'; picks(); $('add').disabled = true; return; }
+  const t = T.tracts[sel], m = scen || base, row = flowRow(m, sel), obs = new Map((flowsBy.get(sel) || []).map(([j, w]) => [j, w]));
+  const top = [...row.keys()].sort((a, b) => row[b] - row[a]).slice(0, 8);
+  const n = row.length; let tm = 0, tw = 0; for (let j = 0; j < n; j++) { tm += row[j] * cmin[sel * n + j]; tw += row[j]; }
+  const bar = MODES.map(([k, , c]) => t[k] ? '<i style="width:' + t[k] + '%;background:' + c + '"></i>' : '').join('');
+  sec.innerHTML = '<h2>Tract ' + esc(tno(t)) + ', ' + esc(nearPlace(t)) + '</h2><p class="note">' + esc(t.county) + ' County, census tract ' + esc(t.id) + '</p>' +
+    '<div class="figs"><div><b>' + fmt(t.pop) + '</b><span>people</span></div><div><b>' + fmt(t.o) + '</b><span>commute to other tracts</span></div><div><b>' + fmt(t.d) + '</b><span>jobs held by people from other tracts</span></div><div><b>' + (t.vpw ?? '–') + '</b><span>cars per worker</span></div><div><b>' + (t.peak ?? '–') + '%</b><span>leave home 7–8 a.m.</span></div><div><b>' + Math.round(tm / tw) + ' min</b><span>average modelled drive to work</span></div></div>' +
+    '<div class="bar" role="img" aria-label="How workers get to work">' + bar + '</div><div class="keys">' + MODES.map(([k, l, c]) => t[k] != null ? '<span><i style="background:' + c + '"></i>' + esc(l) + ' ' + t[k] + '%</span>' : '').join('') + '</div>' +
+    '<table><thead><tr><th>Top work tracts</th><th>Drive</th><th>Census</th><th>Model</th></tr></thead><tbody>' +
+    top.map(j => '<tr><td>' + esc(nearPlace(T.tracts[j])) + ' <span class="note">' + esc(tno(T.tracts[j])) + '</span></td><td>' + cmin[sel * n + j] + ' min</td><td>' + (obs.has(j) ? fmt(obs.get(j)) : '<10') + '</td><td>' + fmt(row[j]) + '</td></tr>').join('') +
+    '</tbody></table><p class="note">On the map: filled blue circles are where the model sends this tract’s commuters; outlined circles are the Census records (pairs of 10 or more workers).' + (scen ? ' Model figures include your what-if changes.' : '') + '</p>';
+  $('add').disabled = false; $('add').textContent = 'Add to tract ' + tno(t);
+}
+function picks() { const el = $('picks'); if (!el) return; el.innerHTML = T.places.map((p, k) => '<button data-k="' + k + '">' + esc(p.name) + '</button>').join(''); }
+function showWhatIf() {
+  $('chg').innerHTML = changes.map((c, k) => '<li><span>Tract ' + esc(tno(T.tracts[c.i])) + ', ' + esc(nearPlace(T.tracts[c.i])) + ': ' + (c.res ? '+' + fmt(c.res) + ' residents ' : '') + (c.jobs ? '+' + fmt(c.jobs) + ' jobs' : '') + '</span><button data-r="' + k + '" aria-label="Remove this change">×</button></li>').join('');
+  if (!scen) { $('out').innerHTML = changes.length ? '' : '<p class="note">No changes yet. The model starts from the 2024 commute pattern.</p>'; return; }
+  const a = region.baseSum, b = summary(scen), names = region.cnames;
+  const cell = (x, y) => { const d = b.pairs[x][y] - a.pairs[x][y]; return '<td class="' + (d > 0.5 ? 'up' : d < -0.5 ? 'down' : '') + '">' + (d > 0 ? '+' : '') + fmt(d) + '</td>'; };
+  const dh = (b.vm - a.vm) / 60;
+  $('out').innerHTML = '<div class="figs"><div><b>' + (b.tot - a.tot > 0 ? '+' : '') + fmt(b.tot - a.tot) + '</b><span>commuters between tracts</span></div><div><b class="' + (dh > 0 ? 'up' : 'down') + '">' + (dh > 0 ? '+' : '') + fmt(dh) + ' h</b><span>commute driving per weekday, both ways</span></div></div>' +
+    '<table><thead><tr><th>Change, home → work</th>' + names.map(n => '<th>' + esc(n) + '</th>').join('') + '</tr></thead><tbody>' + names.map((n, x) => '<tr><td>' + esc(n) + '</td>' + names.map((_, y) => cell(x, y)).join('') + '</tr>').join('') + '</tbody></table>' +
+    '<p class="note">Jobs stay fixed in total, so new residents compete for the same jobs: some existing commuters are pushed to farther jobs. Driving hours use free-flow times and each home tract’s cars per worker.</p>';
+}
+function select(i, pan) {
+  sel = i; history.replaceState(null, '', i === null ? location.pathname : '#tract-' + T.tracts[i].id);
+  showTract(); draw(true);
+  if (pan && i !== null) { const t = T.tracts[i], k = Math.max(zt.k, 4); d3.select(cv).transition().duration(matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * (fit.ox + t.x * fit.s), H / 2 - k * (fit.oy - t.y * fit.s)).scale(k)); }
+}
+
+// ---------- interaction ----------
+const zoom = d3.zoom().scaleExtent([0.8, 60]).on('start', () => { busy = true; }).on('zoom', e => { zt = e.transform; draw(false); }).on('end', () => { busy = false; draw(true); });
+d3.select(cv).call(zoom);
+$('zin').onclick = () => d3.select(cv).transition().call(zoom.scaleBy, 1.8);
+$('zout').onclick = () => d3.select(cv).transition().call(zoom.scaleBy, 1 / 1.8);
+$('zfit').onclick = () => d3.select(cv).transition().call(zoom.transform, d3.zoomIdentity);
+for (const k of Object.keys(LAYERS)) $('L-' + k).onclick = () => { layer = k; legend(); draw(true); };
+cv.addEventListener('click', e => {
+  if (!T || !base) return; const r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top; let best = null, bd = 14;
+  T.tracts.forEach((t, i) => { const [x, y] = P(t.x, t.y), d = Math.hypot(x - sx, y - sy); if (d < bd) { bd = d; best = i; } });
+  if (best !== null) select(best, false);
+});
+let grid = new Map(); const CELL = 1;
+function gkey(x, y) { return Math.floor(x / CELL) + ',' + Math.floor(y / CELL); }
+cv.addEventListener('pointermove', e => {
+  const tip = $('tip'); if (busy || !roads.length || e.pointerType === 'touch') { tip.style.display = 'none'; return; }
+  const G = layer === 'transit' ? tgrid : grid;
+  const r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top, [kx, ky] = inv(sx, sy); let best = null, bd = 6;
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const q of G.get(gkey(kx + dx * CELL, ky + dy * CELL)) || []) {
+    const p = q.p; for (let i = 0; i + 3 < p.length; i += 2) { const [x1, y1] = P(p[i], p[i + 1]), [x2, y2] = P(p[i + 2], p[i + 3]); const L2 = (x2 - x1) ** 2 + (y2 - y1) ** 2 || 1; let u = ((sx - x1) * (x2 - x1) + (sy - y1) * (y2 - y1)) / L2; u = Math.max(0, Math.min(1, u)); const d = Math.hypot(sx - x1 - u * (x2 - x1), sy - y1 - u * (y2 - y1)); if (d < bd) { bd = d; best = q; } } }
+  if (!best) { tip.style.display = 'none'; return; }
+  tip.textContent = layer === 'transit' ? (best.name ? 'Mainly ' + best.name : 'Transit') + ': ' + fmt(best.v[0]) + ' morning riders' : (best.name || 'Unnamed road') + ': ' + fmt(best.v[LAYERS[layer].col]) + (layer === 'people' ? ' commuters' : ' car trips');
+  tip.style.display = 'block'; tip.style.left = Math.min(sx + 12, W - tip.offsetWidth - 8) + 'px'; tip.style.top = (sy + 12) + 'px';
+});
+cv.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.k != null && base) { const p = T.places[+b.dataset.k]; select(T.tracts.findIndex(t => t.id === p.tract), true); }
+  if (b.dataset.r != null) { changes.splice(+b.dataset.r, 1); runScenario(); }
+});
+$('add').onclick = () => { if (sel === null) return; const res = Math.max(0, +$('res').value || 0), jobs = Math.max(0, +$('jobs').value || 0); if (!res && !jobs) return; changes.push({i: sel, res, jobs}); runScenario(); };
+function runScenario() { $('out').innerHTML = '<p class="note">Rerunning the model…</p>'; setTimeout(() => { scenario(); showWhatIf(); showTract(); draw(true); }, 30); }
+const themeObs = new MutationObserver(() => { legend(); draw(true); }); themeObs.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { legend(); draw(true); });
+const ro = new ResizeObserver(resize); ro.observe(mapEl);
+
+// ---------- load ----------
+async function getJSON(name, onBytes) {
+  const res = await fetch(name); if (!res.ok) throw new Error(name + ': ' + res.status); const rd = res.body.getReader(), parts = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; onBytes(got); }
+  return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+}
+(async () => {
+  let total = 0; const seen = {}; const prog = name => n => { seen[name] = n; total = Object.values(seen).reduce((a, b) => a + b, 0); $('load').textContent = 'Loading map data… ' + (total / 1e6).toFixed(1) + ' MB'; };
+  try {
+    const [tr, fl, tm, rd] = await Promise.all([getJSON('tracts.json', prog('t')), getJSON('flows.json', prog('f')), getJSON('times.json', prog('m')), getJSON('roads.json', prog('r'))]);
+    T = tr; const g = rd.grid_km;
+    roads = rd.busy.map(r => ({v: [r[0], r[1], r[2]], name: r[3], p: Float32Array.from(r.slice(4), q => q * g)}));
+    faint = rd.faint.map(q => Float32Array.from(q, v => v * g));
+    try { const tj = await getJSON('transit.json', prog('x')); const g2 = tj.grid_km; transit = tj.segs.map(r => ({v: [r[0]], name: r[1], p: Float32Array.from(r.slice(2), q => q * g2)})); $('L-transit').hidden = false; } catch (e) { transit = []; }
+    for (const [list, G] of [[roads, grid], [transit, tgrid]]) for (const q of list) { const p = q.p; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < p.length; i += 2) { x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); y0 = Math.min(y0, p[i + 1]); y1 = Math.max(y1, p[i + 1]); }
+      for (let x = Math.floor(x0 / CELL); x <= Math.floor(x1 / CELL); x++) for (let y = Math.floor(y0 / CELL); y <= Math.floor(y1 / CELL); y++) { const k = x + ',' + y; if (!G.has(k)) G.set(k, []); G.get(k).push(q); } }
+    for (const [i, j, w] of fl) { if (i === j) continue; if (!flowsBy.has(i)) flowsBy.set(i, []); flowsBy.get(i).push([j, w]); }
+    const n = tm.n, bytes = Uint8Array.from(atob(tm.car_minutes_b64), c => c.charCodeAt(0)); cmin = bytes; f = new Float64Array(n * n);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) f[i * n + j] = i === j ? 0 : Math.exp(-tm.beta_per_min * Math.max(bytes[i * n + j], tm.min_minutes));
+    const cn = [...new Set(T.tracts.map(t => t.county))].sort(), sp = T.tracts.reduce((a, t) => a + t.pop, 0), so = T.tracts.reduce((a, t) => a + t.o, 0);
+    const vs = T.tracts.filter(t => t.vpw != null); region = {cnames: cn, cidx: Object.fromEntries(cn.map((c, k) => [c, k])), rate: so / sp, vpw: vs.reduce((a, t) => a + t.vpw * t.pop, 0) / vs.reduce((a, t) => a + t.pop, 0)};
+    $('load').textContent = ''; legend(); resize(); picks();
+    setTimeout(() => {
+      const O = Float64Array.from(T.tracts, t => t.o), Dd = Float64Array.from(T.tracts, t => t.d), sd = Dd.reduce((a, b) => a + b, 0), s0 = O.reduce((a, b) => a + b, 0);
+      for (let j = 0; j < Dd.length; j++) Dd[j] *= s0 / sd;
+      base = ipf(O, Dd); region.baseSum = summary(base); showWhatIf();
+      const h = location.hash.match(/^#tract-(\d{11})$/); if (h) { const i = T.tracts.findIndex(t => t.id === h[1]); if (i >= 0) select(i, true); }
+    }, 30);
+  } catch (err) { $('load').textContent = 'The map data could not be loaded (' + err.message + '). Reload the page to try again.'; }
+})();
+}
+</script>
+</body>
+</html>

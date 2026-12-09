@@ -20,6 +20,9 @@ split into several pieces, so the nearest one-way segment in each direction of
 travel is taken and the two are added. Reversible lanes (I-5 express lanes) count
 as two-way segments and are used only where nearer than the main lanes.
 
+Commute trips here are vehicles: each commuter weighted by their home tract's
+vehicles per worker (assign.py). Commuters as if all drove are kept for comparison.
+
 Writes, next to this file:
 - raw/count_comparison.csv (not committed, because it repeats WSDOT's counts): every
   matched count, with its count and the commute trips;
@@ -71,7 +74,8 @@ def main():
     with open(RAW / "segments.csv", newline="", encoding="utf-8") as f:
         segs = list(csv.DictReader(f))
     lines = np.load(RAW / "segment_lines.npy", allow_pickle=True)  # our own file from assign.py
-    trips = np.array([float(s["trips_total"]) for s in segs])
+    trips = np.array([float(s["vehicles_total"]) for s in segs])  # commute vehicles (see assign.py)
+    people = np.array([float(s["trips_total"]) for s in segs])  # commuters, as if all drove
     peak = None  # morning trips by people leaving home 7:00-7:59 a.m., from assign.py
     if (RAW / "morning_by_departure.npy").exists():
         bands = (RAW / "departure_bands.txt").read_text(encoding="utf-8").strip().split("\n")
@@ -136,7 +140,7 @@ def main():
             group = "WSDOT interstate" if ref.startswith("I ") else "WSDOT other state route"
             rows.append({"source": "WSDOT", "group": group, "id": f"{r['RouteIdentifier']} MP {r['AccumulatedRouteMile']}",
                          "road": ref, "count": int(r["AADT"]), "count_kind": "AADT", "segments_matched": ways,
-                         "commute_trips": round(t), "count_am_peak_hour": "",
+                         "commute_trips": round(t), "commuters_if_all_drove": round(people[used].sum()), "count_am_peak_hour": "",
                          "commute_trips_leaving_7_to_8": round(peak[used].sum()) if peak is not None else ""})
     with open(SDOT, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -157,7 +161,7 @@ def main():
             t, ways = trips[used].sum(), len(used)
             rows.append({"source": "SDOT", "group": "SDOT arterial", "id": r["FLOWSEGID"], "road": r["STNAME_ORD"],
                          "count": int(r["AWDT"]), "count_kind": "AWDT", "segments_matched": ways,
-                         "commute_trips": round(t), "count_am_peak_hour": int(r["AMPK"] or 0) or "",
+                         "commute_trips": round(t), "commuters_if_all_drove": round(people[used].sum()), "count_am_peak_hour": int(r["AMPK"] or 0) or "",
                          "commute_trips_leaving_7_to_8": round(peak[used].sum()) if peak is not None else ""})
 
     with open(RAW / "count_comparison.csv", "w", newline="", encoding="utf-8") as f:
@@ -210,14 +214,14 @@ def main():
     lim = (100, 400_000)
     for share, style in ((1, "-"), (0.25, "--")):
         ax.plot(lim, [v * share for v in lim], color="#555555", lw=0.8, ls=style)
-    ax.text(130, 130 * 1.5, "commute trips = count", fontsize=8, color="#555555")
-    ax.text(400, 400 * 0.25 * 1.5, "commute trips = a quarter of count", fontsize=8, color="#555555")
+    ax.text(130, 130 * 1.5, "commute vehicles = count", fontsize=8, color="#555555")
+    ax.text(400, 400 * 0.25 * 1.5, "commute vehicles = a quarter of count", fontsize=8, color="#555555")
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(*lim)
     ax.set_ylim(10, 1_000_000)
     ax.set_xlabel("Traffic count, vehicles per day (WSDOT 2025 AADT; SDOT 2024 snapshot AWDT)")
-    ax.set_ylabel("Commute trips per weekday in this map (2024)")
+    ax.set_ylabel("Commute vehicle trips per weekday in this map (2024)")
     ax.set_title("Commute trips on the map against traffic counts\n"
                  "King, Pierce and Snohomish counties; locations with any commute trips", loc="left", fontsize=11)
     ax.legend(fontsize=8, loc="lower right")

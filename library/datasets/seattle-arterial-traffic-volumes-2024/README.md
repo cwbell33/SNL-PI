@@ -26,7 +26,7 @@ To refresh it, run `python library/datasets/seattle-arterial-traffic-volumes-202
 
 **Limits:** the City's service doesn't define its fields, so some meanings in dictionary.md are inferred from the values (`TODO` find SDOT's field definitions). Segments on state routes are flagged with WSDOT counts (`FLAGS`), so they aren't independent of the WSDOT dataset.
 
-Used by: [Commute trips on each road](../../maps/puget-sound-commute-road-volumes/README.md) (check against traffic counts, all day and morning peak hour).
+Used by: [Commute car trips on each road](../../maps/puget-sound-commute-road-volumes/README.md) (check against traffic counts, all day and morning peak hour).
 
 ## Sources
 

@@ -29,7 +29,7 @@ To refresh it, run `python library/datasets/puget-sound-tract-departure-times/fe
 - Departure from home only: the survey doesn't ask when people leave work.
 - 2020-2024 averages include the pandemic years, when work patterns shifted.
 
-Used by: [Commute trips on each road](../../maps/puget-sound-commute-road-volumes/README.md) (time of day).
+Used by: [Commute car trips on each road](../../maps/puget-sound-commute-road-volumes/README.md) (time of day).
 
 ## Sources
 

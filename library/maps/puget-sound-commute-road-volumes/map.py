@@ -5,9 +5,11 @@ Needs numpy, matplotlib and pyproj. Run from the repository folder, after assign
     python library/maps/puget-sound-commute-road-volumes/map.py
 
 Writes, next to this file:
-- map-region.png, map-central.png: weekday commute trips, both directions, all day;
-- map-peak-region.png, map-peak-central.png: morning commute trips by people who leave
-  home between 7:00 and 7:59 a.m., the busiest hour for leaving (ACS B08302);
+- map-region.png, map-central.png: weekday commute car trips (vehicles), both
+  directions, all day;
+- map-peak-region.png, map-peak-central.png: morning commute car trips by people who
+  leave home between 7:00 and 7:59 a.m., the busiest hour for leaving (ACS B08302);
+Car trips weight each commuter by their home tract's vehicles per worker (ACS B08301).
 - figure-departures.png: when commuters in the three counties leave home.
 Each road segment is coloured and sized by its trips; darker and thicker means more.
 Views: King, Pierce and Snohomish counties; and Seattle and the Eastside, closer up.
@@ -34,11 +36,12 @@ VIEWS = {
 }
 ROADS = "Roads: © OpenStreetMap contributors (ODbL). Projection: UTM zone 10N. Method: this map's assign.py."
 SOURCE_DAY = ("Trips: observed 2024 home-to-work flows between census tracts (U.S. Census Bureau, LODES 8, primary "
-              "jobs), each commuter routed both ways\non the fastest free-flow driving route; same-tract commutes "
-              "left out. " + ROADS)
+              "jobs), times the home tract's vehicles per worker (ACS 2020-2024, B08301),\nrouted both ways on the "
+              "fastest free-flow driving route; same-tract commutes left out. " + ROADS)
 SOURCE_PEAK = ("Trips: observed 2024 home-to-work flows between census tracts (U.S. Census Bureau, LODES 8), times each "
-               "home tract's share of workers leaving home 7:00-7:59 a.m.\n(ACS 2020-2024, table B08302), routed "
-               "home to work on the fastest free-flow driving route; same-tract commutes left out. " + ROADS)
+               "home tract's vehicles per worker (ACS B08301) and share leaving home\n7:00-7:59 a.m. (ACS B08302), "
+               "both 2020-2024, routed home to work on the fastest free-flow driving route; same-tract commutes left "
+               "out. " + ROADS)
 to_m = Transformer.from_crs("EPSG:4326", "EPSG:32610", always_xy=True)
 
 
@@ -71,7 +74,7 @@ def draw(filename, values, lines, view, title, unit, low, high, ticks, source):
     ax.set_yticks([])
     for side in ax.spines.values():
         side.set_visible(False)
-    ax.set_title(f"{title}: {place}\nif every commuter drove the fastest route with no traffic",
+    ax.set_title(f"{title}: {place}\ncar trips from each home tract's travel modes, fastest route, no traffic",
                  loc="left", fontsize=13, fontweight="bold")
     cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), ax=ax, shrink=0.45, pad=0.01)
     cb.set_label(unit)
@@ -118,19 +121,19 @@ def departures_chart():
 
 def main():
     with open(RAW / "segments.csv", newline="", encoding="utf-8") as f:
-        trips = np.array([float(r["trips_total"]) for r in csv.DictReader(f)])
+        trips = np.array([float(r["vehicles_total"]) for r in csv.DictReader(f)])
     lines = np.load(RAW / "segment_lines.npy", allow_pickle=True)  # our own file from assign.py
     day_ticks = [10, 100, 1_000, 10_000, 100_000]
     for view in VIEWS:
-        draw(f"map-{view}.png", trips, lines, view, "Commute trips on each road on a weekday, 2024",
-             "Commute trips per weekday, both directions (log scale)", 10, 200_000, day_ticks, SOURCE_DAY)
+        draw(f"map-{view}.png", trips, lines, view, "Commute car trips on each road on a weekday, 2024",
+             "Commute vehicle trips per weekday, both directions (log scale)", 10, 200_000, day_ticks, SOURCE_DAY)
     by_band = np.load(RAW / "morning_by_departure.npy")  # our own file from assign.py
     bands = (RAW / "departure_bands.txt").read_text(encoding="utf-8").strip().split("\n")
     peak = sum(by_band[bands.index(b)] for b in PEAK)
     for view in VIEWS:
         draw(f"map-peak-{view}.png", peak, lines, view,
-             "Morning commuters who leave home 7:00-7:59 a.m., on each road",
-             "Commute trips (log scale)", 1, 50_000, [1, 10, 100, 1_000, 10_000], SOURCE_PEAK)
+             "Morning commute car trips leaving home 7:00-7:59 a.m., on each road",
+             "Commute vehicle trips (log scale)", 1, 50_000, [1, 10, 100, 1_000, 10_000], SOURCE_PEAK)
     departures_chart()
 
 
