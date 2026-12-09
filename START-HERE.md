@@ -60,7 +60,7 @@ The browser version can't reach most websites by default, so open sources yourse
 2. Open Claude Code (the desktop app's **Code** tab, or a terminal) or Codex.
 3. Drop the file into the chat and type **set me up**.
 
-It says what it's going to do and asks before installing or publishing anything. You approve the GitHub sign-in on GitHub's own page.
+It takes about 20 to 40 minutes and goes one step at a time: tools, GitHub sign-in, your own copy of the library, the member list and a tour. It asks before installing or publishing anything. If you're interrupted, drop the file in again and type **continue**.
 
 ## Then ask in plain words (B and C)
 
