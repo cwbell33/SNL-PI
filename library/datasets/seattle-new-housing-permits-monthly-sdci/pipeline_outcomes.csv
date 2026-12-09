@@ -1,0 +1,117 @@
+as_of,stage,size_class,waiting_since_applied,applications,homes,applications_issued_in_24_months,homes_issued_in_24_months
+2016-12-01,earlier review,20 or more homes,1 to 3 years,17,1583,12,851
+2016-12-01,earlier review,20 or more homes,3 years or more,2,135,0,0
+2016-12-01,earlier review,20 or more homes,any age,85,9018,73,7374
+2016-12-01,earlier review,20 or more homes,under 1 year,66,7300,61,6523
+2016-12-01,earlier review,all sizes,1 to 3 years,101,1838,55,984
+2016-12-01,earlier review,all sizes,3 years or more,18,163,1,2
+2016-12-01,earlier review,all sizes,any age,787,10612,677,8740
+2016-12-01,earlier review,all sizes,under 1 year,668,8611,621,7754
+2017-12-01,earlier review,20 or more homes,1 to 3 years,20,3101,14,2217
+2017-12-01,earlier review,20 or more homes,3 years or more,5,248,1,39
+2017-12-01,earlier review,20 or more homes,any age,92,10517,69,7943
+2017-12-01,earlier review,20 or more homes,under 1 year,67,7168,54,5687
+2017-12-01,earlier review,all sizes,1 to 3 years,143,3396,91,2426
+2017-12-01,earlier review,all sizes,3 years or more,47,388,6,76
+2017-12-01,earlier review,all sizes,any age,983,12638,816,9689
+2017-12-01,earlier review,all sizes,under 1 year,793,8854,719,7187
+2018-12-01,earlier review,20 or more homes,1 to 3 years,37,4575,25,3059
+2018-12-01,earlier review,20 or more homes,3 years or more,7,867,0,0
+2018-12-01,earlier review,20 or more homes,any age,108,12158,72,8854
+2018-12-01,earlier review,20 or more homes,under 1 year,64,6716,47,5795
+2018-12-01,earlier review,all sizes,1 to 3 years,235,5087,168,3442
+2018-12-01,earlier review,all sizes,3 years or more,63,1015,6,16
+2018-12-01,earlier review,all sizes,any age,1188,15307,956,11507
+2018-12-01,earlier review,all sizes,under 1 year,890,9205,782,8049
+2018-12-01,ready to issue,all sizes,1 to 3 years,2,3,2,3
+2018-12-01,ready to issue,all sizes,any age,10,20,9,15
+2018-12-01,ready to issue,all sizes,under 1 year,8,17,7,12
+2019-12-01,earlier review,20 or more homes,1 to 3 years,39,3045,20,1701
+2019-12-01,earlier review,20 or more homes,3 years or more,10,1093,1,54
+2019-12-01,earlier review,20 or more homes,any age,113,11699,60,7002
+2019-12-01,earlier review,20 or more homes,under 1 year,64,7561,39,5247
+2019-12-01,earlier review,all sizes,1 to 3 years,298,3833,195,2255
+2019-12-01,earlier review,all sizes,3 years or more,88,1261,15,76
+2019-12-01,earlier review,all sizes,any age,1061,14566,744,9077
+2019-12-01,earlier review,all sizes,under 1 year,675,9472,534,6746
+2019-12-01,ready to issue,20 or more homes,1 to 3 years,2,94,1,42
+2019-12-01,ready to issue,20 or more homes,any age,3,154,2,102
+2019-12-01,ready to issue,20 or more homes,under 1 year,1,60,1,60
+2019-12-01,ready to issue,all sizes,1 to 3 years,18,144,15,86
+2019-12-01,ready to issue,all sizes,3 years or more,5,21,4,20
+2019-12-01,ready to issue,all sizes,any age,30,237,26,178
+2019-12-01,ready to issue,all sizes,under 1 year,7,72,7,72
+2020-12-01,earlier review,20 or more homes,1 to 3 years,46,4369,18,1964
+2020-12-01,earlier review,20 or more homes,3 years or more,19,2383,5,700
+2020-12-01,earlier review,20 or more homes,any age,177,21729,100,13263
+2020-12-01,earlier review,20 or more homes,under 1 year,112,14977,77,10599
+2020-12-01,earlier review,all sizes,1 to 3 years,310,5272,159,2501
+2020-12-01,earlier review,all sizes,3 years or more,121,2629,27,775
+2020-12-01,earlier review,all sizes,any age,1159,24751,771,15409
+2020-12-01,earlier review,all sizes,under 1 year,728,16850,585,12133
+2020-12-01,ready to issue,20 or more homes,1 to 3 years,8,462,4,177
+2020-12-01,ready to issue,20 or more homes,any age,8,462,4,177
+2020-12-01,ready to issue,all sizes,1 to 3 years,32,542,22,235
+2020-12-01,ready to issue,all sizes,3 years or more,3,15,2,14
+2020-12-01,ready to issue,all sizes,any age,40,565,27,255
+2020-12-01,ready to issue,all sizes,under 1 year,5,8,3,6
+2021-12-01,earlier review,20 or more homes,1 to 3 years,71,8008,25,2709
+2021-12-01,earlier review,20 or more homes,3 years or more,24,2142,3,173
+2021-12-01,earlier review,20 or more homes,any age,180,21087,66,8606
+2021-12-01,earlier review,20 or more homes,under 1 year,85,10937,38,5724
+2021-12-01,earlier review,all sizes,1 to 3 years,344,8904,135,3083
+2021-12-01,earlier review,all sizes,3 years or more,164,2491,32,279
+2021-12-01,earlier review,all sizes,any age,1340,24638,807,10807
+2021-12-01,earlier review,all sizes,under 1 year,832,13243,640,7445
+2021-12-01,ready to issue,20 or more homes,1 to 3 years,7,509,4,264
+2021-12-01,ready to issue,20 or more homes,3 years or more,5,293,2,119
+2021-12-01,ready to issue,20 or more homes,any age,12,802,6,383
+2021-12-01,ready to issue,all sizes,1 to 3 years,23,543,14,284
+2021-12-01,ready to issue,all sizes,3 years or more,16,331,5,130
+2021-12-01,ready to issue,all sizes,any age,43,883,21,420
+2021-12-01,ready to issue,all sizes,under 1 year,4,9,2,6
+2022-12-01,earlier review,20 or more homes,1 to 3 years,89,10503,25,2595
+2022-12-01,earlier review,20 or more homes,3 years or more,40,4042,6,866
+2022-12-01,earlier review,20 or more homes,any age,209,25270,50,4743
+2022-12-01,earlier review,20 or more homes,under 1 year,80,10725,19,1282
+2022-12-01,earlier review,all sizes,1 to 3 years,414,11695,185,3148
+2022-12-01,earlier review,all sizes,3 years or more,232,4560,30,906
+2022-12-01,earlier review,all sizes,any age,1536,29297,880,7114
+2022-12-01,earlier review,all sizes,under 1 year,890,13042,665,3060
+2022-12-01,ready to issue,20 or more homes,1 to 3 years,8,716,4,525
+2022-12-01,ready to issue,20 or more homes,3 years or more,6,331,2,122
+2022-12-01,ready to issue,20 or more homes,any age,14,1047,6,647
+2022-12-01,ready to issue,all sizes,1 to 3 years,22,755,12,549
+2022-12-01,ready to issue,all sizes,3 years or more,24,373,5,128
+2022-12-01,ready to issue,all sizes,any age,59,1150,30,699
+2022-12-01,ready to issue,all sizes,under 1 year,13,22,13,22
+2023-12-01,earlier review,20 or more homes,1 to 3 years,117,15040,27,2325
+2023-12-01,earlier review,20 or more homes,3 years or more,62,7006,6,532
+2023-12-01,earlier review,20 or more homes,any age,215,27863,54,6240
+2023-12-01,earlier review,20 or more homes,under 1 year,36,5817,21,3383
+2023-12-01,earlier review,all sizes,1 to 3 years,542,16559,247,3098
+2023-12-01,earlier review,all sizes,3 years or more,318,7710,52,638
+2023-12-01,earlier review,all sizes,any age,1376,31374,723,8180
+2023-12-01,earlier review,all sizes,under 1 year,516,7105,424,4444
+2023-12-01,ready to issue,20 or more homes,1 to 3 years,3,270,1,186
+2023-12-01,ready to issue,20 or more homes,3 years or more,11,681,3,199
+2023-12-01,ready to issue,20 or more homes,any age,15,1186,5,620
+2023-12-01,ready to issue,20 or more homes,under 1 year,1,235,1,235
+2023-12-01,ready to issue,all sizes,1 to 3 years,26,348,15,226
+2023-12-01,ready to issue,all sizes,3 years or more,43,783,9,220
+2023-12-01,ready to issue,all sizes,any age,89,1399,43,711
+2023-12-01,ready to issue,all sizes,under 1 year,20,268,19,265
+2024-12-01,earlier review,20 or more homes,1 to 3 years,82,13461,15,2776
+2024-12-01,earlier review,20 or more homes,3 years or more,93,10774,8,626
+2024-12-01,earlier review,20 or more homes,any age,211,29181,35,4716
+2024-12-01,earlier review,20 or more homes,under 1 year,36,4946,12,1314
+2024-12-01,earlier review,all sizes,1 to 3 years,355,14331,113,3073
+2024-12-01,earlier review,all sizes,3 years or more,405,11799,44,785
+2024-12-01,earlier review,all sizes,any age,1420,32537,706,6426
+2024-12-01,earlier review,all sizes,under 1 year,660,6407,549,2568
+2024-12-01,ready to issue,20 or more homes,3 years or more,13,710,2,97
+2024-12-01,ready to issue,20 or more homes,any age,13,710,2,97
+2024-12-01,ready to issue,all sizes,1 to 3 years,17,52,8,19
+2024-12-01,ready to issue,all sizes,3 years or more,55,853,16,130
+2024-12-01,ready to issue,all sizes,any age,87,926,37,168
+2024-12-01,ready to issue,all sizes,under 1 year,15,21,13,19

@@ -28,6 +28,10 @@ How many building permits for new housing Seattle accepts and issues each month,
 - **Two years stand out:** 2016 (15,850 homes) and 2020 (19,636). The reasons aren't established here; this is an open question, not a finding.
 - **Still waiting on 2026-12-07:** applications filed since 2015 for 20,853 homes had no permit yet and weren't withdrawn or canceled. That includes 1,583 homes in applications "Ready for Issuance." This is all new housing, not only projects that owe MHA, so it isn't the same as the fiscal note's vested cohort.
 
+**How often waiting applications got a permit** (`pipeline_outcomes.csv`, from `outcomes.py`): of homes in applications waiting on December 1, the share with a permit 24 months later was 75% to 82% for 2016-2018, and 20% to 27% for 2022-2024 (16% to 24% for permits with 20 or more homes). It covers all new housing, not only projects that owe MHA, and includes some applications already abandoned.
+
+**Past rates applied to today** (`pipeline_current.csv`, from `project.py`): on 2026-12-08, open applications held 20,747 homes, 13,504 of them waiting three years or more. Applying the rates of the December 2022, 2023 and 2024 groups by size and age gives about 3,100 to 7,400 homes (15% to 36%) with a permit within two years. This is a projection from past rates, not a count, and it covers all new housing, not only projects that owe MHA.
+
 **To refresh it,** run `python library/datasets/seattle-new-housing-permits-monthly-sdci/fetch.py` from the repository folder. It needs no key. Rerun it monthly to extend the series, and save each run so the pipeline snapshots build up over time.
 
 **Limits** (details in dictionary.md):
@@ -45,3 +49,5 @@ Used by: [Net housing effect of Seattle's MHA Accelerator fee cut](../../questio
 | --- | --- | --- | --- | --- |
 | Monthly new-housing permits and homes added, by application and issue month, and the pipeline of unissued applications by status | City of Seattle open data, "Building Permits," Seattle Department of Construction and Inspections: https://data.seattle.gov/d/76t5-zqzr (API: https://data.seattle.gov/resource/76t5-zqzr.json) | Fields permittypemapped, permittypedesc, housingunitsadded, applieddate, issueddate, statuscurrent | 2026-12-07 | TODO |
 | The dataset is public domain, and applieddate is "the date SDCI accepted the application as a complete submittal" | Same dataset's metadata: https://data.seattle.gov/api/views/76t5-zqzr.json | License; column description for applieddate | 2026-12-07 | TODO |
+| Share of waiting new-housing applications issued within 24 months, by year, stage, size and age | Same dataset | Fields applieddate, readytoissuedate, issueddate, expiresdate, housingunitsadded | 2026-12-08 | TODO |
+| New-housing applications waiting on 2026-12-08, by stage, size, age and status | Same dataset | Fields applieddate, readytoissuedate, expiresdate, statuscurrent, housingunitsadded; issueddate empty | 2026-12-08 | TODO |
