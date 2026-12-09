@@ -15,7 +15,9 @@ Writes into app/ next to this file:
 - times.json: driving minutes between every pair of tracts, as base64 bytes, and the
   calibrated gravity-model parameter;
 - roads.json: road segments with at least MIN_VEHICLES commute car trips a day, and
-  other main roads as a faint background, simplified and in kilometres (UTM 10N).
+  other main roads as a faint background, simplified and in kilometres (UTM 10N);
+- raw/transit.json (not committed): morning transit commuters between consecutive stops,
+  from the transit map, for the app's transit layer.
 
 Data rules followed here:
 - Tract totals of 1 to 9 workers are replaced by 5 before publishing (data policy:
@@ -78,6 +80,20 @@ def simplify(pts, tol):
         right = simplify(pts[k + 1:], tol)
         return np.vstack([left[:-1], right])
     return np.vstack([a, b])
+
+
+def route_names(feeds_dir):
+    """route key (feed:route_id) -> short name, from each feed's routes.txt."""
+    import io
+    import zipfile
+    out = {}
+    for f in read(feeds_dir / "feeds.csv"):
+        if f["source"] == "osm":
+            continue
+        with zipfile.ZipFile(feeds_dir / "raw" / f["file"]) as z:
+            for r in csv.DictReader(io.TextIOWrapper(z.open("routes.txt"), encoding="utf-8-sig")):
+                out[f"{f['source']}:{r['route_id']}"] = r.get("route_short_name") or r.get("route_long_name") or ""
+    return out
 
 
 def main():
@@ -179,6 +195,34 @@ def main():
     busy.sort(key=lambda r: r[0])
     (OUT / "roads.json").write_text(json.dumps({"grid_km": GRID_KM, "busy": busy, "faint": faint},
                                                separators=(",", ":")), encoding="utf-8")
+    # Transit layer, from the transit map's raw output. It is derived from the transit agencies' feeds,
+    # whose terms on republishing aren't confirmed, so it goes to raw/ (not committed) and is published
+    # only with the private app. The page works without it.
+    tdir = LIB / "maps" / "puget-sound-commute-transit-routes"
+    if (tdir / "raw" / "ride_loads.csv").exists():
+        stops = {r["stop_key"]: (float(r["lat"]), float(r["lon"])) for r in read(tdir / "raw" / "stops.csv")}
+        load, rnames = {}, {}
+        route_label = route_names(DS / "puget-sound-tract-travel-times")
+        for r in read(tdir / "raw" / "ride_loads.csv"):
+            k = tuple(sorted((r["from_stop"], r["to_stop"])))
+            load[k] = load.get(k, 0.0) + float(r["riders"])
+            if float(r["riders"]) >= 1:
+                rnames.setdefault(k, {})[route_label.get(r["route_key"], r["route_key"])] =                     rnames.get(k, {}).get(route_label.get(r["route_key"], r["route_key"]), 0) + float(r["riders"])
+        out = []
+        for (a, b), v in load.items():
+            if v < 1:
+                continue
+            (la1, lo1), (la2, lo2) = stops[a], stops[b]
+            px, py = to_m.transform([lo1, lo2], [la1, la2])
+            q = np.rint((np.column_stack([np.asarray(px) / 1000 - x0, np.asarray(py) / 1000 - y0])) / GRID_KM)
+            top = sorted(rnames.get((a, b), {}).items(), key=lambda kv: -kv[1])[:3]
+            out.append([round(v), ", ".join(n for n, _ in top)] + q.astype(int).ravel().tolist())
+        out.sort(key=lambda r: r[0])
+        raw = HERE / "raw"
+        raw.mkdir(exist_ok=True)
+        (raw / "transit.json").write_text(json.dumps({"grid_km": GRID_KM, "segs": out}, separators=(",", ":")),
+                                          encoding="utf-8")
+        print(f"raw/transit.json: {len(out)} stop-to-stop lines (publish with the private app only)")
     for f in sorted(OUT.glob("*.json")):
         print(f"{f.name}: {f.stat().st_size / 1e6:.2f} MB")
     print(f"{len(tracts)} tracts, {len(flows)} flows, {len(busy)} busy and {len(faint)} faint road segments; "

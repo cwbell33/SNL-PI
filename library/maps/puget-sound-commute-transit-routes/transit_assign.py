@@ -1,0 +1,287 @@
+"""Route every transit commute between census tracts over the region's bus, rail and ferry
+network, and count morning commuters on each line between stops.
+
+Needs Python 3.9+, numpy, pandas, scipy and pyproj. Run from the repository folder,
+after the fetch scripts of the LODES, travel-mode and travel-time datasets:
+
+    python library/maps/puget-sound-commute-transit-routes/transit_assign.py
+
+Demand: observed 2024 home-to-work flows between different tracts (LODES), times the
+home tract's share of workers who take public transportation (ACS 2020-2024, B08301).
+
+Network (frequency-based, built from the agencies' timetables in the travel-time
+dataset's raw/ folder, for Wednesday 13 January 2027):
+- each route pattern (route, direction, sequence of stops) with trips leaving its first
+  stop between 6:45 and 8:45 a.m.; headway = 120 minutes / those trips;
+- riding: the median scheduled time between consecutive stops;
+- boarding: waiting half the headway (capped at WAIT_CAP minutes);
+- walking: from each tract's point to stops within ACCESS_KM, from stops to the work
+  tract's point, and between stops within TRANSFER_KM, at WALK_KMH along a path
+  DETOUR times the straight line.
+Each commuter takes the quickest path (all-or-nothing). This is the shortest-path form
+of frequency-based transit assignment; the "optimal strategies" model of Spiess and
+Florian (1989) is the standard fuller version, which splits riders among routes with
+common stops.
+
+Writes into raw/ next to this file (not committed, because it is derived from the
+agencies' feeds; see the README):
+- ride_loads.csv: riders on each route pattern between consecutive stops;
+- stops.csv: stop locations;
+- graph_times.csv: quickest transit time between every pair of tracts on this network.
+And (committed): route_totals.csv, riders boarding and passenger-km by route;
+time_check.csv, this network's times against the r5py transit times; and
+demand_summary.csv, how many transit commuters were routed.
+"""
+import csv
+import datetime as dt
+import io
+import math
+import zipfile
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from pyproj import Transformer
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import dijkstra
+from scipy.spatial import cKDTree
+
+HERE = Path(__file__).parent
+RAW = HERE / "raw"
+DATA = HERE.parent.parent / "datasets"
+FEEDS = DATA / "puget-sound-tract-travel-times"
+FLOWS = DATA / "puget-sound-commute-flows-lodes" / "raw" / "tract_flows_full_2024.csv"
+TRACTS = DATA / "puget-sound-commute-flows-lodes" / "tracts.csv"
+MODES = DATA / "puget-sound-tract-commute-modes" / "raw" / "commute_modes_full.csv"
+R5 = FEEDS / "raw" / "travel_times.csv"
+DATE = dt.date(2027, 1, 13)  # a Wednesday inside every feed's service dates (feeds.csv)
+WINDOW = (6 * 60 + 45, 8 * 60 + 45)  # first-stop departures counted, minutes after midnight
+WAIT_CAP = 30.0
+WALK_KMH, DETOUR = 3.6, 1.25  # r5py's default walking speed; the detour factor is our assumption
+ACCESS_KM, TRANSFER_KM = 1.2, 0.3
+to_m = Transformer.from_crs("EPSG:4326", "EPSG:32610", always_xy=True)
+
+
+def walk_min(km):
+    return km * DETOUR / WALK_KMH * 60
+
+
+def minutes(t):
+    h, m, s = (int(x) for x in t.split(":"))
+    return h * 60 + m + s / 60
+
+
+def read(z, name):
+    with zipfile.ZipFile(z) as f:
+        if name not in f.namelist():
+            return pd.DataFrame()
+        return pd.read_csv(io.TextIOWrapper(f.open(name), encoding="utf-8-sig"), dtype=str)
+
+
+def active_services(z):
+    on = set()
+    cal = read(z, "calendar.txt")
+    day = DATE.strftime("%A").lower()
+    ymd = DATE.strftime("%Y%m%d")
+    for r in cal.itertuples():
+        if getattr(r, day) == "1" and r.start_date <= ymd <= r.end_date:
+            on.add(r.service_id)
+    for r in read(z, "calendar_dates.txt").itertuples():
+        if r.date == ymd:
+            (on.add if r.exception_type == "1" else on.discard)(r.service_id)
+    return on
+
+
+def load_feeds():
+    """Route patterns with headway and ride times; stop coordinates; route names."""
+    feeds = pd.read_csv(FEEDS / "feeds.csv")
+    stops, routes, patterns = {}, {}, []
+    for f in feeds[feeds.source != "osm"].itertuples():
+        z = FEEDS / "raw" / f.file
+        key = f.source
+        for r in read(z, "stops.txt").itertuples():
+            if pd.notna(r.stop_lat):
+                stops[f"{key}:{r.stop_id}"] = (float(r.stop_lat), float(r.stop_lon))
+        for r in read(z, "routes.txt").itertuples():
+            name = r.route_short_name if isinstance(r.route_short_name, str) else r.route_long_name
+            routes[f"{key}:{r.route_id}"] = {"agency": key, "route": str(name), "type": int(r.route_type)}
+        trips = read(z, "trips.txt")
+        trips = trips[trips.service_id.isin(active_services(z))]
+        if "direction_id" not in trips:
+            trips["direction_id"] = "0"
+        st = read(z, "stop_times.txt")[["trip_id", "arrival_time", "departure_time", "stop_id", "stop_sequence"]]
+        st = st[st.trip_id.isin(set(trips.trip_id))].dropna(subset=["departure_time"])
+        st["seq"] = st.stop_sequence.astype(int)
+        st["arr"] = st.arrival_time.fillna(st.departure_time).map(minutes)
+        st["dep"] = st.departure_time.map(minutes)
+        st = st.sort_values(["trip_id", "seq"])
+        info = trips.set_index("trip_id")[["route_id", "direction_id"]]
+        groups = defaultdict(list)  # (route, direction, stop sequence) -> [(arr, dep) arrays]
+        for trip, g in st.groupby("trip_id", sort=False):
+            if len(g) < 2 or not WINDOW[0] <= g.dep.iloc[0] < WINDOW[1]:
+                continue
+            route, direction = info.loc[trip]
+            pat = (f"{key}:{route}", direction, tuple(f"{key}:{s}" for s in g.stop_id))
+            groups[pat].append((g.arr.to_numpy(), g.dep.to_numpy()))
+        for (route, direction, seq), runs in groups.items():
+            arr = np.array([r[0] for r in runs])
+            dep = np.array([r[1] for r in runs])
+            ride = np.maximum(np.median(arr[:, 1:] - dep[:, :-1], axis=0), 0.2)
+            patterns.append({"route": route, "dir": direction, "stops": seq, "ride": ride,
+                             "headway": (WINDOW[1] - WINDOW[0]) / len(runs)})
+        print(f"{key}: {len(groups)} patterns")
+    return stops, routes, patterns
+
+
+def main():
+    RAW.mkdir(exist_ok=True)
+    stops, routes, patterns = load_feeds()
+    used = sorted({s for p in patterns for s in p["stops"] if s in stops})
+    patterns = [p for p in patterns if all(s in stops for s in p["stops"])]
+    sidx = {s: i for i, s in enumerate(used)}
+    slat = np.array([stops[s][0] for s in used])
+    slon = np.array([stops[s][1] for s in used])
+    sx, sy = to_m.transform(slon, slat)
+    sxy = np.column_stack([np.asarray(sx), np.asarray(sy)]) / 1000
+
+    tr = [r for r in csv.DictReader(open(TRACTS, newline="", encoding="utf-8")) if r["year"] == "2024"]
+    names = [r["tract"] for r in tr]
+    tx, ty = to_m.transform([float(r["lon"]) for r in tr], [float(r["lat"]) for r in tr])
+    txy = np.column_stack([np.asarray(tx), np.asarray(ty)]) / 1000
+    T, S = len(names), len(used)
+    # Node numbers: home tracts, work tracts, stops, then one node per pattern stop (on board).
+    ON, DN, SN = 0, T, 2 * T
+    nxt = SN + S
+    eu, ev, ew, kind, pat_of, pos_of = [], [], [], [], [], []
+
+    def edge(a, b, w, k, p=-1, pos=-1):
+        eu.append(a); ev.append(b); ew.append(max(w, 1e-6)); kind.append(k); pat_of.append(p); pos_of.append(pos)
+
+    stree = cKDTree(sxy)
+    for t, near in enumerate(stree.query_ball_point(txy, ACCESS_KM)):
+        for s in near:
+            w = walk_min(math.dist(txy[t], sxy[s]))
+            edge(ON + t, SN + s, w, 0)
+            edge(SN + s, DN + t, w, 1)
+    for a, b in stree.query_pairs(TRANSFER_KM):
+        w = walk_min(math.dist(sxy[a], sxy[b]))
+        edge(SN + a, SN + b, w, 2)
+        edge(SN + b, SN + a, w, 2)
+    pnode = []
+    for p_i, p in enumerate(patterns):
+        base = nxt
+        nxt += len(p["stops"])
+        pnode.append(base)
+        wait = min(p["headway"] / 2, WAIT_CAP)
+        for k, s in enumerate(p["stops"]):
+            s_node = SN + sidx[s]
+            if k < len(p["stops"]) - 1:
+                edge(s_node, base + k, wait, 3, p_i, k)
+                edge(base + k, base + k + 1, float(p["ride"][k]), 4, p_i, k)
+            if k > 0:
+                edge(base + k, s_node, 0.0, 5, p_i, k)
+    eu, ev, ew = np.array(eu), np.array(ev), np.array(ew)
+    kind, pat_of, pos_of = np.array(kind), np.array(pat_of), np.array(pos_of)
+    order = np.lexsort((ew, ev, eu))
+    first = np.ones(len(order), bool)
+    first[1:] = (eu[order][1:] != eu[order][:-1]) | (ev[order][1:] != ev[order][:-1])
+    keep = order[first]
+    eu, ev, ew, kind, pat_of, pos_of = eu[keep], ev[keep], ew[keep], kind[keep], pat_of[keep], pos_of[keep]
+    G = csr_matrix((ew, (eu, ev)), shape=(nxt, nxt))
+    keys = eu.astype(np.int64) * nxt + ev
+    print(f"{len(patterns)} patterns, {S} stops, {nxt:,} nodes, {len(eu):,} edges")
+
+    m = defaultdict(dict)
+    for r in csv.DictReader(open(MODES, newline="", encoding="utf-8")):
+        m[r["tract"]][r["variable"]] = int(r["workers"])
+    share = {t: (m[t].get("B08301_010", 0) / m[t]["B08301_001"]) if m[t].get("B08301_001") else 0.0 for t in names}
+    tidx = {t: i for i, t in enumerate(names)}
+    demand = defaultdict(dict)
+    for r in csv.DictReader(open(FLOWS, newline="", encoding="utf-8")):
+        h, w = r["home_tract"], r["work_tract"]
+        if h != w and share.get(h, 0) > 0:
+            demand[tidx[h]][tidx[w]] = int(r["workers"]) * share[h]
+
+    load = np.zeros(len(eu))
+    times = np.full((T, T), np.inf)
+    total = routed = 0.0
+    for count, o in enumerate(range(T)):
+        dist, pred = dijkstra(G, indices=ON + o, return_predecessors=True)
+        times[o] = dist[DN:DN + T]
+        dests = demand.get(o, {})
+        if not dests:
+            continue
+        cur = np.array([DN + d for d in dests])
+        w = np.array(list(dests.values()))
+        total += w.sum()
+        ok = np.isfinite(dist[cur])
+        cur, w = cur[ok], w[ok]
+        routed += w.sum()
+        steps_f, steps_t, steps_w = [], [], []
+        src = ON + o
+        while len(cur):
+            p = pred[cur]
+            steps_f.append(p); steps_t.append(cur); steps_w.append(w)
+            more = p != src
+            cur, w = p[more], w[more]
+        if steps_f:
+            f_, t_ = np.concatenate(steps_f), np.concatenate(steps_t)
+            np.add.at(load, np.searchsorted(keys, f_.astype(np.int64) * nxt + t_), np.concatenate(steps_w))
+        if count % 100 == 0:
+            print(f"  {count} of {T} tracts")
+
+    # Ride loads per pattern stop pair, and route totals.
+    rows, board, pkm = [], defaultdict(float), defaultdict(float)
+    for e in np.flatnonzero(kind == 4):
+        p = patterns[pat_of[e]]
+        k = pos_of[e]
+        a, b = sidx[p["stops"][k]], sidx[p["stops"][k + 1]]
+        km = math.dist(sxy[a], sxy[b])
+        rows.append([p["route"], p["dir"], k, used[a], used[b], round(load[e], 2), round(km, 3)])
+        pkm[p["route"]] += load[e] * km
+    for e in np.flatnonzero(kind == 3):
+        board[patterns[pat_of[e]]["route"]] += load[e]
+    with open(RAW / "ride_loads.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["route_key", "direction", "position", "from_stop", "to_stop", "riders", "km"])
+        w.writerows(rows)
+    with open(RAW / "stops.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["stop_key", "lat", "lon"])
+        w.writerows([s, f"{stops[s][0]:.6f}", f"{stops[s][1]:.6f}"] for s in used)
+    with open(HERE / "route_totals.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["agency_feed", "route", "route_type", "morning_boardings", "morning_passenger_km"])
+        for r in sorted(board, key=lambda r: -board[r]):
+            if board[r] >= 0.5:
+                info = routes.get(r, {"agency": r.split(":")[0], "route": r, "type": -1})
+                w.writerow([info["agency"], info["route"], info["type"], round(board[r]), round(pkm[r])])
+    with open(HERE / "demand_summary.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["transit_commuters_between_tracts", "routed", "share_routed", "boardings", "boardings_per_rider"])
+        b = sum(board.values())
+        w.writerow([round(total), round(routed), f"{routed / total:.3f}", round(b), f"{b / routed:.2f}"])
+    with open(RAW / "graph_times.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["from_id", "to_id", "graph_min"])
+        for o in range(T):
+            for d in range(T):
+                if o != d and np.isfinite(times[o, d]):
+                    w.writerow([names[o], names[d], f"{times[o, d]:.1f}"])
+    if R5.exists():
+        r5 = pd.read_csv(R5, dtype={"from_id": str, "to_id": str}).dropna(subset=["transit_min"])
+        g = times[r5.from_id.map(tidx).to_numpy(), r5.to_id.map(tidx).to_numpy()]
+        ok = np.isfinite(g)
+        a, b = g[ok], r5.transit_min.to_numpy()[ok]
+        with open(HERE / "time_check.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["tract_pairs", "correlation", "median_ratio_this_network_to_r5py", "median_abs_diff_min",
+                        "r5py_pairs_unreachable_here"])
+            w.writerow([len(a), f"{np.corrcoef(a, b)[0, 1]:.3f}", f"{np.median(a / b):.3f}",
+                        f"{np.median(np.abs(a - b)):.1f}", int((~ok).sum())])
+    print(f"Transit commuters {total:,.0f}; routed {routed:,.0f}; boardings {sum(board.values()):,.0f}")
+
+
+if __name__ == "__main__":
+    main()

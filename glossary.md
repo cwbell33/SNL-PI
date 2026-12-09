@@ -39,3 +39,5 @@ Plain-word meanings of terms used in the library. On the website, the first use 
 | AWDT | Average weekday daily traffic: the vehicles passing a point on an average Monday-to-Friday day. |
 | rank correlation | How well two lists agree on order (which is biggest, which is next), from -1 to 1, regardless of their actual sizes. |
 | peak hour | The busiest hour of the day for traffic or travel, usually in the morning or evening commute. |
+| transit assignment | Putting transit riders onto lines: choosing which bus, train or ferry routes each trip uses, to estimate riders on each line. |
+| headway | The time between two buses or trains on the same line; on average a rider waits about half of it. |

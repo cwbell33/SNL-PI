@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seattle Commute Model</title>
-<meta name="claude:search" content="An interactive map of commute car trips on every road in King, Pierce and Snohomish counties, drawn as a heat map you can pan and zoom. Click a census tract to see where its commuters work, observed and modelled, and add homes or jobs to rerun a gravity model of commuting in the browser. A regional travel-demand model viewer, like a traffic atlas.">
+<meta name="claude:search" content="An interactive map of commute car trips on every road in King, Pierce and Snohomish counties, and of morning transit riders on each line, drawn as heat maps you can pan and zoom. Click a census tract to see where its commuters work, observed and modelled, and add homes or jobs to rerun a gravity model of commuting in the browser. A regional travel-demand model viewer, like a traffic atlas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -75,6 +75,7 @@ input[type=number]{width:100%;font:16px Figtree,sans-serif;padding:8px 10px;bord
 <button id="L-day" aria-pressed="true">Car trips, all day</button>
 <button id="L-peak" aria-pressed="false">Leaving 7–8 a.m.</button>
 <button id="L-people" aria-pressed="false">If everyone drove</button>
+<button id="L-transit" aria-pressed="false" hidden>Transit riders, a.m.</button>
 </div>
 </header>
 <div class="map" id="map">
@@ -122,15 +123,18 @@ const fmt = v => Math.round(v).toLocaleString('en-US');
 const LAYERS = {
   day: {col: 0, lo: 10, hi: 150000, title: 'Commute car trips per weekday', note: 'Both directions, all day. Each commuter counts as their home tract’s cars per worker, so transit riders, walkers and people working from home aren’t on the road.'},
   peak: {col: 1, lo: 2, hi: 25000, title: 'Car trips by people leaving home 7:00–7:59 a.m.', note: 'Morning trips only, split by each home tract’s mix of departure times (ACS). Leaving at 7:30 isn’t the same as passing a given road at 7:30.'},
-  people: {col: 2, lo: 10, hi: 250000, title: 'Commuters, as if everyone drove', note: 'Every commuter counted as a driver, both directions. Compare with the all-day layer to see what transit, walking and working from home take off the roads.'}};
+  people: {col: 2, lo: 10, hi: 250000, title: 'Commuters, as if everyone drove', note: 'Every commuter counted as a driver, both directions. Compare with the all-day layer to see what transit, walking and working from home take off the roads.'},
+  transit: {col: 0, lo: 5, hi: 20000, title: 'Morning transit commuters between stops', note: 'Each home tract’s transit riders (ACS share of its workers), routed on the quickest path through the agencies’ timetables for 6:45–8:45 a.m. service; all routes and both directions added, drawn straight from stop to stop. Where lines share a corridor, riders go to the most frequent line. Transit scheduling, geographic, and real-time data provided by permission of King County.'}};
+const BLUES = ['#c7e9b4','#7fcdbb','#41b6c4','#1d91c0','#225ea8','#253494','#081d58'];
 const RAMP = ['#fcfdbf','#feca8d','#fd9668','#f1605d','#cd4071','#9e2f7f','#721f81','#440f76','#180f3d','#000004'];
 const MODES = [['alone','Drove alone','#f1605d'],['pool','Carpool','#fd9668'],['transit','Transit','#0a5cff'],['walk','Walked','#00a05a'],['bike','Bike','#7fc97f'],['wfh','Worked from home','#9aa1ad']];
-let layer = 'day', sel = null, changes = [], T = null, D = null, roads = [], faint = [], flowsBy = new Map(), base = null, scen = null, f = null, cmin = null, region = null;
+let transit = [], tgrid = new Map(), layer = 'day', sel = null, changes = [], T = null, D = null, roads = [], faint = [], flowsBy = new Map(), base = null, scen = null, f = null, cmin = null, region = null;
 const cv = $('cv'), ctx = cv.getContext('2d'), mapEl = $('map');
 let W = 0, H = 0, dpr = 1, fit = null, zt = d3.zoomIdentity, busy = false;
 
 function dark() { const c = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number); return (c[0] + c[1] + c[2]) / 3 < 128; }
-function ramp(t) { const r = dark() ? RAMP.slice().reverse().slice(1) : RAMP.slice(1); const i = Math.min(r.length - 1, Math.max(0, Math.floor(t * r.length))); return r[i]; }
+function stops() { if (layer === 'transit') return dark() ? BLUES.slice().reverse() : BLUES; return dark() ? RAMP.slice().reverse().slice(1) : RAMP.slice(1); }
+function ramp(t) { const r = stops(); const i = Math.min(r.length - 1, Math.max(0, Math.floor(t * r.length))); return r[i]; }
 function css(v) { return getComputedStyle(document.body).getPropertyValue(v).trim(); }
 function tval(v) { const L = LAYERS[layer]; return Math.max(0, Math.min(1, Math.log(Math.max(v, 1e-9) / L.lo) / Math.log(L.hi / L.lo))); }
 function P(x, y) { return [zt.x + zt.k * (fit.ox + x * fit.s), zt.y + zt.k * (fit.oy - y * fit.s)]; }
@@ -139,7 +143,7 @@ function inv(sx, sy) { const x = (sx - zt.x) / zt.k, y = (sy - zt.y) / zt.k; ret
 function legend() {
   const L = LAYERS[layer];
   $('lg-title').textContent = L.title; $('lg-note').textContent = L.note;
-  const r = dark() ? RAMP.slice().reverse().slice(1) : RAMP.slice(1);
+  const r = stops();
   $('ramp').style.background = 'linear-gradient(90deg,' + r.join(',') + ')';
   const ticks = []; for (let v = L.lo; v <= L.hi * 1.01; v *= 10) ticks.push(v);
   $('ticks').innerHTML = ticks.map(v => '<span>' + esc(v >= 1000 ? (v / 1000) + 'k' : v) + '</span>').join('');
@@ -161,9 +165,9 @@ function render(full) {
   if (!fit || !roads.length) return;
   const zw = Math.min(2.2, 1 + Math.log2(zt.k) / 3), L = LAYERS[layer];
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  if (full) { ctx.strokeStyle = css('--faint'); ctx.lineWidth = 0.7; ctx.beginPath(); for (const p of faint) path(p); ctx.stroke(); }
+  if (full || layer === 'transit') { ctx.strokeStyle = css('--faint'); ctx.lineWidth = 0.7; ctx.beginPath(); for (const p of faint) path(p); if (layer === 'transit') for (const r of roads) path(r.p); ctx.stroke(); }
   const buckets = new Map();
-  for (const r of roads) { const t = tval(r.v[L.col]); if (!full && t < 0.3) continue; const b = Math.round(t * 18); if (r.v[L.col] < L.lo * 0.999) continue; if (!buckets.has(b)) buckets.set(b, []); buckets.get(b).push(r.p); }
+  for (const r of (layer === 'transit' ? transit : roads)) { const t = tval(r.v[L.col]); if (!full && t < 0.3) continue; const b = Math.round(t * 18); if (r.v[L.col] < L.lo * 0.999) continue; if (!buckets.has(b)) buckets.set(b, []); buckets.get(b).push(r.p); }
   for (const b of [...buckets.keys()].sort((a, c) => a - c)) { const t = b / 18; ctx.strokeStyle = ramp(t); ctx.lineWidth = (0.5 + 3.2 * t * t) * zw; ctx.beginPath(); for (const p of buckets.get(b)) path(p); ctx.stroke(); }
   // tracts
   const rd = Math.min(4, 1.6 + zt.k * 0.25);
@@ -265,11 +269,12 @@ let grid = new Map(); const CELL = 1;
 function gkey(x, y) { return Math.floor(x / CELL) + ',' + Math.floor(y / CELL); }
 cv.addEventListener('pointermove', e => {
   const tip = $('tip'); if (busy || !roads.length || e.pointerType === 'touch') { tip.style.display = 'none'; return; }
+  const G = layer === 'transit' ? tgrid : grid;
   const r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top, [kx, ky] = inv(sx, sy); let best = null, bd = 6;
-  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const q of grid.get(gkey(kx + dx * CELL, ky + dy * CELL)) || []) {
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const q of G.get(gkey(kx + dx * CELL, ky + dy * CELL)) || []) {
     const p = q.p; for (let i = 0; i + 3 < p.length; i += 2) { const [x1, y1] = P(p[i], p[i + 1]), [x2, y2] = P(p[i + 2], p[i + 3]); const L2 = (x2 - x1) ** 2 + (y2 - y1) ** 2 || 1; let u = ((sx - x1) * (x2 - x1) + (sy - y1) * (y2 - y1)) / L2; u = Math.max(0, Math.min(1, u)); const d = Math.hypot(sx - x1 - u * (x2 - x1), sy - y1 - u * (y2 - y1)); if (d < bd) { bd = d; best = q; } } }
   if (!best) { tip.style.display = 'none'; return; }
-  tip.textContent = (best.name || 'Unnamed road') + ': ' + fmt(best.v[LAYERS[layer].col]) + (layer === 'people' ? ' commuters' : ' car trips');
+  tip.textContent = layer === 'transit' ? (best.name ? 'Mainly ' + best.name : 'Transit') + ': ' + fmt(best.v[0]) + ' morning riders' : (best.name || 'Unnamed road') + ': ' + fmt(best.v[LAYERS[layer].col]) + (layer === 'people' ? ' commuters' : ' car trips');
   tip.style.display = 'block'; tip.style.left = Math.min(sx + 12, W - tip.offsetWidth - 8) + 'px'; tip.style.top = (sy + 12) + 'px';
 });
 cv.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; });
@@ -286,7 +291,7 @@ const ro = new ResizeObserver(resize); ro.observe(mapEl);
 
 // ---------- load ----------
 async function getJSON(name, onBytes) {
-  const res = await fetch(name); const rd = res.body.getReader(), parts = []; let got = 0;
+  const res = await fetch(name); if (!res.ok) throw new Error(name + ': ' + res.status); const rd = res.body.getReader(), parts = []; let got = 0;
   for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; onBytes(got); }
   return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
 }
@@ -297,8 +302,9 @@ async function getJSON(name, onBytes) {
     T = tr; const g = rd.grid_km;
     roads = rd.busy.map(r => ({v: [r[0], r[1], r[2]], name: r[3], p: Float32Array.from(r.slice(4), q => q * g)}));
     faint = rd.faint.map(q => Float32Array.from(q, v => v * g));
-    for (const q of roads) { const p = q.p; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < p.length; i += 2) { x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); y0 = Math.min(y0, p[i + 1]); y1 = Math.max(y1, p[i + 1]); }
-      for (let x = Math.floor(x0 / CELL); x <= Math.floor(x1 / CELL); x++) for (let y = Math.floor(y0 / CELL); y <= Math.floor(y1 / CELL); y++) { const k = x + ',' + y; if (!grid.has(k)) grid.set(k, []); grid.get(k).push(q); } }
+    try { const tj = await getJSON('transit.json', prog('x')); const g2 = tj.grid_km; transit = tj.segs.map(r => ({v: [r[0]], name: r[1], p: Float32Array.from(r.slice(2), q => q * g2)})); $('L-transit').hidden = false; } catch (e) { transit = []; }
+    for (const [list, G] of [[roads, grid], [transit, tgrid]]) for (const q of list) { const p = q.p; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < p.length; i += 2) { x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); y0 = Math.min(y0, p[i + 1]); y1 = Math.max(y1, p[i + 1]); }
+      for (let x = Math.floor(x0 / CELL); x <= Math.floor(x1 / CELL); x++) for (let y = Math.floor(y0 / CELL); y <= Math.floor(y1 / CELL); y++) { const k = x + ',' + y; if (!G.has(k)) G.set(k, []); G.get(k).push(q); } }
     for (const [i, j, w] of fl) { if (i === j) continue; if (!flowsBy.has(i)) flowsBy.set(i, []); flowsBy.get(i).push([j, w]); }
     const n = tm.n, bytes = Uint8Array.from(atob(tm.car_minutes_b64), c => c.charCodeAt(0)); cmin = bytes; f = new Float64Array(n * n);
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) f[i * n + j] = i === j ? 0 : Math.exp(-tm.beta_per_min * Math.max(bytes[i * n + j], tm.min_minutes));
