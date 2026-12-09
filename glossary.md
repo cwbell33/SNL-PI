@@ -23,3 +23,19 @@ Plain-word meanings of terms used in the library. On the website, the first use 
 | SMC | Seattle Municipal Code: the City's laws. |
 | ACS | American Community Survey: the Census Bureau's yearly survey of housing and households. |
 | HUD | U.S. Department of Housing and Urban Development. |
+| census tract | A small area the Census Bureau draws to hold about 4,000 people, used to report survey and census data. The three-county Seattle metro area has 863. |
+| LODES | LEHD Origin-Destination Employment Statistics: Census Bureau data pairing where each job is with where the person holding it lives, by census block. |
+| gravity model | A model of travel between places: more people travel between two places when both are big (many homes, many jobs) and fewer when they are far apart, like gravity between two masses. |
+| doubly constrained | A gravity model adjusted so that every zone sends exactly its known number of trips and receives exactly its known number, for example every tract's commuters and every tract's jobs. |
+| deterrence function | The part of a gravity model that says how fast travel falls with distance or travel time, such as halving every 9 km. |
+| CPC | Common part of commuters: the share of commuters a model places in the right pair of home and work zones. 100% is a perfect match. |
+| GTFS | General Transit Feed Specification: the standard file format transit agencies use to publish their routes, stops and timetables. |
+| r5py | Free software that computes travel times by car, transit, walking or bike from map data and transit timetables. |
+| free-flow | Travel at the speed limit or typical road speed, with no traffic congestion. |
+| traffic assignment | Putting trips onto a road network: choosing which roads each trip uses, to estimate how many vehicles use each road. |
+| all-or-nothing assignment | The simplest traffic assignment: every trip between two places takes the single fastest route, ignoring congestion. |
+| vehicle-kilometres | Total distance driven by all vehicles: one car driving 10 km is 10 vehicle-kilometres. |
+| AADT | Annual average daily traffic: the vehicles passing a point in a year, divided by 365, all directions. |
+| AWDT | Average weekday daily traffic: the vehicles passing a point on an average Monday-to-Friday day. |
+| rank correlation | How well two lists agree on order (which is biggest, which is next), from -1 to 1, regardless of their actual sizes. |
+| peak hour | The busiest hour of the day for traffic or travel, usually in the morning or evening commute. |
