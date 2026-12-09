@@ -9,7 +9,7 @@ priority: mobility
 topic: transportation
 # level (optional): city | county | regional | state | federal
 level: regional
-layers: [OpenStreetMap drivable roads, LODES 2024 commute flows routed by all-or-nothing assignment]
+layers: [OpenStreetMap drivable roads, LODES 2024 commute flows routed by all-or-nothing assignment, ACS 2020-2024 departure times by tract]
 data_year: 2024
 boundaries: None drawn. Roads only, for King, Pierce and Snohomish counties; roads outside the three counties are shown in light grey for context.
 projection: UTM zone 10N (EPSG:32610), kilometres
@@ -52,9 +52,24 @@ Every road segment in King, Pierce and Snohomish counties, coloured and sized by
 - **The levels show the method's bias.** Commutes are only part of traffic, so commute trips should be well below the counts. On state routes and arterials they are (46% and 23%). On interstates they nearly equal the counts (96%), and on I-405 they exceed them (142%; I-5 96%, I-90 40%). That is too many: all-or-nothing assignment piles every commuter onto the fastest road, which is usually the freeway, and every commuter is counted as driving every day. Equilibrium assignment and a mode split should correct much of it.
 - **What the check doesn't cover:** commute trips and counts aren't the same thing, so no share is "right"; WSDOT's figures are 2025 averages over all days and SDOT's come from counts made between 2013 and 2024; and Seattle segments on state routes take WSDOT's counts, so the two sources overlap a little. 26% of I-90 locations get no commute trips: all 11 are between mileposts 33 and 51, east of North Bend toward Snoqualmie Pass, where no tract-to-tract commute in the three counties is routed; the 33,000 to 38,000 vehicles a day counted there are other traffic.
 
-**To rerun,** from the repository folder: the fetch scripts of the LODES and travel-time datasets, then `python library/maps/puget-sound-commute-road-volumes/assign.py` (needs `python -m pip install osmium`; takes about 3 minutes the first time) and `map.py`; for the count check, the fetch scripts of the two count datasets and then `compare_counts.py`. The segment-level results and the location-by-location comparison stay in `raw/` (about 100 MB, not committed).
+**Time of day.** The Census asks workers what time they left home for work ([departure times by tract](../../datasets/puget-sound-tract-departure-times/README.md), ACS 2020-2024). Across the three counties the busiest hour to leave is 7:00 to 7:59 a.m., with 21.7% of workers who don't work from home.
+
+![When commuters leave home for work](figure-departures.png)
+
+`assign.py` splits each home tract's morning trips by that tract's own mix of departure times, so a tract where people leave early adds more to the early bands. The maps below show the morning trips of people who leave home between 7:00 and 7:59.
+
+![Morning commuters who leave home 7:00-7:59 a.m., King, Pierce and Snohomish counties](map-peak-region.png)
+
+![Morning commuters who leave home 7:00-7:59 a.m., Seattle and the Eastside](map-peak-central.png)
+
+**Peak-hour check.** SDOT's data has a morning peak-hour volume (`AMPK`) for 1,161 of the Seattle segments; we take it to be the busiest morning hour, both directions, though SDOT doesn't define it. Against the commuters who leave home 7:00 to 7:59, the rank correlation is 0.47 and the median commute share is 33% (1,159 segments matched; [count_fit.csv](count_fit.csv)). That is weaker than the all-day check on the same streets (0.53). Two reasons are built in: leaving home at 7:30 doesn't mean being on a given street at 7:30, and SDOT's peak hour is whichever hour was busiest on that street.
+
+**To rerun,** from the repository folder: the fetch scripts of the LODES and travel-time datasets, then `python library/maps/puget-sound-commute-road-volumes/assign.py` (needs `python -m pip install osmium`; takes about 3 minutes the first time) (it reads the departure-time dataset's `raw/departure_times_full.csv` if that dataset's fetch.py has been run) and `map.py`; for the count check, the fetch scripts of the two count datasets and then `compare_counts.py`. The segment-level results and the location-by-location comparison stay in `raw/` (about 100 MB, not committed).
 
 ## Limits
+
+- **Leaving time, not road time.** Trips are placed in the hour the commuter leaves home, not the hour they pass each road; on long commutes that can be an hour later. Evening trips have no time of day, because the survey doesn't ask when people leave work.
+- **Two sources for one trip.** The departure mix comes from the ACS (workers who don't work from home, 2020-2024 average) and is applied to LODES 2024 job flows, as if every job holder commuted with their tract's mix.
 
 - **Every commuter drives.** Transit riders, walkers and cyclists are counted as drivers, so volumes are too high, most where transit is strong, such as into downtown Seattle. The next step is a mode split.
 - **Commutes only, and every weekday.** Other trips (school, shopping, errands, freight) are left out, so these numbers are not traffic volumes and are lower than traffic counts. Remote and hybrid workers are counted as if they commuted every day, so they push the other way. LODES records where jobs are, not who travels.
@@ -77,5 +92,7 @@ Every road segment in King, Pierce and Snohomish counties, coloured and sized by
 | State highway traffic counts, 2025 | [wsdot-traffic-counts-puget-sound](../../datasets/wsdot-traffic-counts-puget-sound/README.md) (WSDOT) | AADT, main-line locations counted both ways | 2026-12-08 | TODO |
 | Seattle arterial traffic counts, 2024 snapshot | [seattle-arterial-traffic-volumes-2024](../../datasets/seattle-arterial-traffic-volumes-2024/README.md) (SDOT) | AWDT | 2026-12-08 | TODO |
 | Comparison with counts | This map: compare_counts.py | count_fit.csv; figure-counts.png | 2026-12-08 | TODO |
+| Time leaving home for work, by tract | [puget-sound-tract-departure-times](../../datasets/puget-sound-tract-departure-times/README.md) (ACS 2020-2024, B08302) | raw/departure_times_full.csv; departure_times_region.csv | 2026-12-08 | TODO |
+| SDOT morning peak-hour volumes | [seattle-arterial-traffic-volumes-2024](../../datasets/seattle-arterial-traffic-volumes-2024/README.md) | AMPK | 2026-12-08 | TODO |
 
 Credits: road data © OpenStreetMap contributors (ODbL).

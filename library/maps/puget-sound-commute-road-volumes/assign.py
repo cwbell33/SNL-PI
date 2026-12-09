@@ -30,7 +30,10 @@ Writes into raw/ next to this file (not committed; about 100 MB):
   in each direction;
 - segment_lines.npy: each segment's coordinates, for map.py;
 - graph_times.csv: fastest driving time between every pair of tracts on this
-  network, to compare with the r5py car times.
+  network, to compare with the r5py car times;
+- morning_by_departure.npy and departure_bands.txt: morning (home-to-work) trips
+  on each segment, split by the time commuters leave home, using each home tract's
+  mix of departure times from the ACS (../../datasets/puget-sound-tract-departure-times).
 It also writes (committed) top_roads.csv: vehicle-kilometres of commute travel
 by road name or route number; and time_check.csv: how this network's fastest
 times compare with the r5py car times in the travel-time dataset.
@@ -55,6 +58,7 @@ DATA = HERE.parent.parent / "datasets"
 OSM = DATA / "puget-sound-tract-travel-times" / "raw" / "washington-latest.osm.pbf"
 FLOWS = DATA / "puget-sound-commute-flows-lodes" / "raw" / "tract_flows_full_2024.csv"
 TRACTS = DATA / "puget-sound-commute-flows-lodes" / "tracts.csv"
+DEPARTURES = DATA / "puget-sound-tract-departure-times" / "raw" / "departure_times_full.csv"
 # A box around King, Pierce and Snohomish counties with some margin (lon, lat).
 BBOX = (-123.0, 46.6, -120.8, 48.35)
 DEFAULT_MPH = {  # assumptions where OpenStreetMap has no maxspeed tag
@@ -226,6 +230,24 @@ def main():
     keys = eu.astype(np.int64) * n + ev  # edges are sorted by (from, to), so keys are sorted
     tract_nodes = np.array([node_of[t] for t in names])
 
+    # Morning trips by the time they leave home: each home tract's mix of departure times (ACS B08302).
+    band_names, shares = [], {}
+    if DEPARTURES.exists():
+        counts = defaultdict(dict)
+        with open(DEPARTURES, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["variable"] != "B08302_001":
+                    counts[r["tract"]][r["band"]] = int(r["workers"])
+                    if r["band"] not in band_names:
+                        band_names.append(r["band"])
+        region = np.array([sum(c.get(b, 0) for c in counts.values()) for b in band_names], float)
+        for t in names:
+            v = np.array([counts.get(t, {}).get(b, 0) for b in band_names], float)
+            shares[t] = v / v.sum() if v.sum() > 0 else region / region.sum()  # no estimate: region's mix
+    else:
+        print(f"No departure times at {DEPARTURES}; skipping time of day")
+    band_load = np.zeros((len(band_names), len(eu)))
+
     def assign(od, record_times):
         for count, (o, dests) in enumerate(sorted(od.items())):
             src = node_of[o]
@@ -248,7 +270,12 @@ def main():
                 cur, w = p[more], w[more]
             if steps_from:
                 f, t, ww = np.concatenate(steps_from), np.concatenate(steps_to), np.concatenate(steps_w)
-                np.add.at(load, np.searchsorted(keys, f.astype(np.int64) * n + t), ww)
+                idx = np.searchsorted(keys, f.astype(np.int64) * n + t)
+                np.add.at(load, idx, ww)
+                if record_times and band_names:  # morning trips: split by the home tract's departure mix
+                    used, inverse = np.unique(idx, return_inverse=True)
+                    per_edge = np.bincount(inverse, weights=ww)
+                    band_load[:, used] += shares[o][:, None] * per_edge[None, :]
             if count % 100 == 0:
                 print(f"  {count} of {len(od)} tracts routed")
 
@@ -268,6 +295,13 @@ def main():
             w.writerow([i, s["way"], s["hw"], s["name"], s["ref"], s["oneway"], f"{s['km']:.4f}", f"{s['kmh']:.1f}",
                         int(s["tagged"]), round(seg_fwd[i]), round(seg_back[i]), round(seg_fwd[i] + seg_back[i])])
     np.save(RAW / "segment_lines.npy", np.array(lines, dtype=object), allow_pickle=True)
+    if band_names:  # morning trips on each segment (both directions together), by departure band
+        seg_band = np.zeros((len(band_names), len(segs)))
+        for b in range(len(band_names)):
+            np.add.at(seg_band[b], eseg, band_load[b])
+        np.save(RAW / "morning_by_departure.npy", seg_band)
+        with open(RAW / "departure_bands.txt", "w", encoding="utf-8") as f:
+            f.write("\n".join(band_names) + "\n")
     with open(RAW / "graph_times.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["from_id", "to_id", "graph_min"])

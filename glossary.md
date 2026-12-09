@@ -38,3 +38,4 @@ Plain-word meanings of terms used in the library. On the website, the first use 
 | AADT | Annual average daily traffic: the vehicles passing a point in a year, divided by 365, all directions. |
 | AWDT | Average weekday daily traffic: the vehicles passing a point on an average Monday-to-Friday day. |
 | rank correlation | How well two lists agree on order (which is biggest, which is next), from -1 to 1, regardless of their actual sizes. |
+| peak hour | The busiest hour of the day for traffic or travel, usually in the morning or evening commute. |

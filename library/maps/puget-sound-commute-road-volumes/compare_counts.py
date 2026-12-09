@@ -24,7 +24,9 @@ Writes, next to this file:
 - raw/count_comparison.csv (not committed, because it repeats WSDOT's counts): every
   matched count, with its count and the commute trips;
 - count_fit.csv: summary by group and for each interstate (counts matched, correlation,
-  median ratio);
+  median ratio), and SDOT's morning peak-hour counts against the commuters who leave
+  home 7:00-7:59 a.m. (AMPK is taken to be the morning peak-hour volume; SDOT doesn't
+  define it);
 - figure-counts.png: commute trips against counts, on log scales.
 """
 import csv
@@ -70,6 +72,11 @@ def main():
         segs = list(csv.DictReader(f))
     lines = np.load(RAW / "segment_lines.npy", allow_pickle=True)  # our own file from assign.py
     trips = np.array([float(s["trips_total"]) for s in segs])
+    peak = None  # morning trips by people leaving home 7:00-7:59 a.m., from assign.py
+    if (RAW / "morning_by_departure.npy").exists():
+        bands = (RAW / "departure_bands.txt").read_text(encoding="utf-8").strip().split("\n")
+        by_band = np.load(RAW / "morning_by_departure.npy")
+        peak = by_band[bands.index("7:00 a.m. to 7:29 a.m.")] + by_band[bands.index("7:30 a.m. to 7:59 a.m.")]
     refs = [set(r.strip() for r in s["ref"].split(";")) if s["ref"] else set() for s in segs]
 
     # Sample every segment every STEP_M metres, so distance to a road is distance to its nearest sample.
@@ -98,8 +105,8 @@ def main():
             heading[i] = (h + 180) % 360 if ow == "-1" else h
 
     def match(x, y, radius, keep):
-        """Commute trips at a point: on a divided road, the nearest one-way segment in each direction of
-        travel, added; otherwise the nearest two-way segment. Returns (trips, segments used)."""
+        """Segments to read at a point: on a divided road, the nearest one-way segment in each direction
+        of travel (their trips are added); otherwise the nearest two-way segment."""
         cand = {}
         for k in tree.query_ball_point([x, y], radius):
             i = int(owner[k])
@@ -108,14 +115,14 @@ def main():
                 if i not in cand or d < cand[i]:
                     cand[i] = d
         if not cand:
-            return 0.0, 0
+            return []
         oneway = sorted((d, i) for i, d in cand.items() if heading[i] is not None)
         twoway = sorted((d, i) for i, d in cand.items() if heading[i] is None)
         if twoway and (not oneway or twoway[0][0] <= oneway[0][0]):
-            return trips[twoway[0][1]], 1
+            return [twoway[0][1]]
         first = oneway[0][1]
         other = next((i for _, i in oneway if abs((heading[i] - heading[first] + 180) % 360 - 180) > 90), None)
-        return trips[first] + (trips[other] if other is not None else 0), 1 + (other is not None)
+        return [first] + ([other] if other is not None else [])
 
     rows = []
     with open(WSDOT, newline="", encoding="utf-8") as f:
@@ -124,11 +131,13 @@ def main():
                 continue
             ref = osm_ref(r["StateRouteNumber"] or r["RouteIdentifier"][:3])
             x, y = to_m.transform(float(r["lon"]), float(r["lat"]))
-            t, ways = match(x, y, MATCH_M_WSDOT, lambda i: ref in refs[i])
+            used = match(x, y, MATCH_M_WSDOT, lambda i: ref in refs[i])
+            t, ways = trips[used].sum(), len(used)
             group = "WSDOT interstate" if ref.startswith("I ") else "WSDOT other state route"
             rows.append({"source": "WSDOT", "group": group, "id": f"{r['RouteIdentifier']} MP {r['AccumulatedRouteMile']}",
                          "road": ref, "count": int(r["AADT"]), "count_kind": "AADT", "segments_matched": ways,
-                         "commute_trips": round(t)})
+                         "commute_trips": round(t), "count_am_peak_hour": "",
+                         "commute_trips_leaving_7_to_8": round(peak[used].sum()) if peak is not None else ""})
     with open(SDOT, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["DATAQUALIT"] == "Estimate" or r["FLAGS"] == "COVID" or r["DIR_FLOW"] not in ("", "TOTAL"):
@@ -144,10 +153,12 @@ def main():
             k = min(int(np.searchsorted(cum, half)), len(x) - 1)
             mx, my = (np.interp(half, cum, x), np.interp(half, cum, y))
             b = bearing(x, y)
-            t, ways = match(mx, my, MATCH_M_SDOT, lambda i: angle_gap(seg_bearing[i], b) <= MAX_ANGLE)
+            used = match(mx, my, MATCH_M_SDOT, lambda i: angle_gap(seg_bearing[i], b) <= MAX_ANGLE)
+            t, ways = trips[used].sum(), len(used)
             rows.append({"source": "SDOT", "group": "SDOT arterial", "id": r["FLOWSEGID"], "road": r["STNAME_ORD"],
                          "count": int(r["AWDT"]), "count_kind": "AWDT", "segments_matched": ways,
-                         "commute_trips": round(t)})
+                         "commute_trips": round(t), "count_am_peak_hour": int(r["AMPK"] or 0) or "",
+                         "commute_trips_leaving_7_to_8": round(peak[used].sum()) if peak is not None else ""})
 
     with open(RAW / "count_comparison.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
@@ -168,6 +179,17 @@ def main():
         pos = t > 0
         summary.append({"group": g, "counts": len(sel), "matched": len(m),
                         "spearman_rank_correlation": f"{spearmanr(c, t).statistic:.3f}",
+                        "log_correlation_where_trips_over_0": f"{np.corrcoef(np.log(c[pos]), np.log(t[pos]))[0, 1]:.3f}",
+                        "median_trips_to_count_ratio": f"{np.median(t / c):.3f}",
+                        "share_with_no_commute_trips": f"{(~pos).mean():.3f}"})
+    if peak is not None:  # SDOT's morning peak-hour counts against commuters leaving home 7:00-7:59
+        m = [r for r in rows if r["source"] == "SDOT" and r["count_am_peak_hour"] and r["segments_matched"] > 0]
+        c = np.array([r["count_am_peak_hour"] for r in m], float)
+        t = np.array([r["commute_trips_leaving_7_to_8"] for r in m], float)
+        pos = t > 0
+        summary.append({"group": "SDOT arterial, morning peak hour vs. leaving home 7:00-7:59",
+                        "counts": len([r for r in rows if r["source"] == "SDOT" and r["count_am_peak_hour"]]),
+                        "matched": len(m), "spearman_rank_correlation": f"{spearmanr(c, t).statistic:.3f}",
                         "log_correlation_where_trips_over_0": f"{np.corrcoef(np.log(c[pos]), np.log(t[pos]))[0, 1]:.3f}",
                         "median_trips_to_count_ratio": f"{np.median(t / c):.3f}",
                         "share_with_no_commute_trips": f"{(~pos).mean():.3f}"})
