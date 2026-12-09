@@ -389,11 +389,12 @@ class Checks(unittest.TestCase):
 
     def test_setup_prompt_points_to_a_real_skill(self):
         repo = Path(__file__).resolve().parent.parent
-        start = (repo / "START-HERE.md").read_text(encoding="utf-8")
+        join = (repo / "JOIN.md").read_text(encoding="utf-8")
+        self.assertIn("JOIN.md", (repo / "START-HERE.md").read_text(encoding="utf-8"))
         self.assertIn("START-HERE.md", (repo / "README.md").read_text(encoding="utf-8"))
         for top in (".claude", ".agents"):
             path = f"{top}/skills/member-setup/SKILL.md"
-            self.assertIn(path, start)
+            self.assertIn(path, join)
             skill = (repo / path).read_text(encoding="utf-8")
             self.assertIn("name: member-setup", skill)
             self.assertIn("snl.py join", skill)
@@ -1234,7 +1235,7 @@ class Checks(unittest.TestCase):
     def test_every_command_in_the_skills_and_guides_exists(self):
         repo = Path(__file__).resolve().parent.parent
         files = sorted(repo.glob(".claude/skills/*/SKILL.md")) + [repo / n for n in
-                 ("AGENTS.md", "README.md", "START-HERE.md", "CONTRIBUTING.md")]
+                 ("AGENTS.md", "README.md", "START-HERE.md", "JOIN.md", "CONTRIBUTING.md")]
         helps, seen = {}, 0
         for path in files:
             text = path.read_text(encoding="utf-8")

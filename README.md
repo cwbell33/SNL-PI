@@ -22,7 +22,7 @@ New here? Start with **[START-HERE.md](START-HERE.md)**: your AI assistant sets 
 
 ## Easiest setup: let your AI assistant do it
 
-Follow **[START-HERE.md](START-HERE.md)**: one page with what you need, a prompt to paste into Claude Code or another coding assistant, and what to ask it afterwards. It's also the page to send someone you're inviting, member or reviewer.
+Follow **[START-HERE.md](START-HERE.md)**: one page with what you need, a prompt to paste into Claude Code or another coding assistant, and what to ask it afterwards. It's also the page to send someone you're inviting, member or reviewer. To hand someone a file for their assistant instead, send [JOIN.md](JOIN.md).
 
 ## Setup by hand (once)
 
