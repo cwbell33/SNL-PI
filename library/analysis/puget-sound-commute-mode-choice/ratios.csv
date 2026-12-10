@@ -1,0 +1,11 @@
+version,measure,value
+trip parts and rail,"a minute waiting or walking, in minutes of riding",0.66
+trip parts and rail,"a boarding, in minutes of riding",6.8
+trip parts and rail,"a minute of driving, in minutes of transit riding (sign flipped: driving time raises transit use)",1.02
+trip parts and rail,"a minute riding rail, in minutes of riding a bus",0.77
+route characteristics,"a minute waiting or walking, in minutes of riding",0.51
+route characteristics,"a boarding, in minutes of riding",2.9
+route characteristics,"a minute of driving, in minutes of transit riding (sign flipped: driving time raises transit use)",0.76
+route characteristics,"a minute riding rail, in minutes of riding a bus",0.62
+route characteristics,"an expected minute late, in minutes of riding",-0.5
+route characteristics,"a minute on a crowded stretch, in minutes of riding an uncrowded one",0.34

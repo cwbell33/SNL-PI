@@ -1,9 +1,32 @@
-model,parameter,value
-time only,constant,0.41490
-time only,minutes_transit_minus_car,-0.05267
-time only,ln_job_density_work_tract,0.00000
-time only,ln_population_density_home_tract,0.00000
-time and densities,constant,-5.86211
-time and densities,minutes_transit_minus_car,-0.02946
-time and densities,ln_job_density_work_tract,0.22220
-time and densities,ln_population_density_home_tract,0.41719
+version,parameter,value
+time only,constant,0.85102
+time only,minutes_transit_minus_car,-0.06420
+time and densities,constant,-5.88171
+time and densities,minutes_transit_minus_car,-0.03683
+time and densities,ln_job_density_work,0.25388
+time and densities,ln_population_density_home,0.42163
+trip parts,constant,-7.01043
+trip parts,ride_min,-0.04065
+trip parts,wait_and_walk_min,-0.02528
+trip parts,boardings,-0.24057
+trip parts,car_min,0.04123
+trip parts,ln_job_density_work,0.28786
+trip parts,ln_population_density_home,0.54486
+trip parts and rail,constant,-7.02225
+trip parts and rail,ride_min,-0.03948
+trip parts and rail,wait_and_walk_min,-0.02588
+trip parts and rail,boardings,-0.26965
+trip parts and rail,car_min,0.04015
+trip parts and rail,rail_min,0.00905
+trip parts and rail,ln_job_density_work,0.29101
+trip parts and rail,ln_population_density_home,0.54232
+route characteristics,constant,-6.10225
+route characteristics,ride_min,-0.05581
+route characteristics,wait_and_walk_min,-0.02819
+route characteristics,boardings,-0.16099
+route characteristics,car_min,0.04244
+route characteristics,rail_min,0.02143
+route characteristics,late_min,0.02723
+route characteristics,crowded_min,0.03682
+route characteristics,ln_job_density_work,0.22061
+route characteristics,ln_population_density_home,0.50410

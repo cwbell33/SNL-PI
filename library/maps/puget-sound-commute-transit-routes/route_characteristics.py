@@ -23,7 +23,8 @@ on stretches between stops where all commuters exceed the combined capacity of e
 serving that stretch (trips in the window times CAPACITY_PER_TRIP for each trip's mode). Those capacities are our assumptions, and the model
 counts only morning commuters between tracts, so modelled crowding is a floor.
 
-Writes route_characteristics.csv next to this file.
+Writes route_characteristics.csv next to this file, and raw/crowded_stretches.csv (the over-full
+stretches, for transit_assign.py --skims).
 """
 import csv
 import math
@@ -88,6 +89,12 @@ def main():
         for rows in positions.values():
             for a, b, riders, dist in rows:
                 stretch_riders[(a, b)] += riders
+    with open(HERE / "raw" / "crowded_stretches.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["from_stop", "to_stop", "commuters", "capacity"])
+        for k, v in stretch_riders.items():
+            if v > stretch_cap[k]:
+                w.writerow([k[0], k[1], round(v, 1), round(stretch_cap[k])])
     out = []
     for key, pats in by_route.items():
         info = routes.get(key, {"agency": key.split(":")[0], "route": key, "type": 3})

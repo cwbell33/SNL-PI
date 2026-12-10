@@ -31,7 +31,8 @@ agencies' feeds; see the README):
 And (committed): route_totals.csv, riders boarding and passenger-km by route;
 (with --demand and --tag, the demand comes from a file and these outputs get the tag);
 time_check.csv, this network's times against the r5py transit times; and
-demand_summary.csv, how many transit commuters were routed.
+demand_summary.csv, how many transit commuters were routed. With --skims, also
+raw/transit_skims.csv (see SKIM_FIELDS).
 """
 import csv
 import datetime as dt
@@ -135,11 +136,71 @@ def load_feeds():
     return stops, routes, patterns
 
 
+SKIM_FIELDS = ["ride_min", "wait_min", "walk_min", "boardings", "rail_min", "late_min", "crowded_min"]
+RAIL_TYPES = {0, 1, 2, 12}
+METRO_RELIABILITY = (HERE.parent.parent / "datasets" / "king-county-metro-route-ridership" /
+                     "metro_route_reliability.csv")
+
+
+def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes):
+    """Per edge: minutes riding, waiting, walking; boardings; rail minutes; expected minutes late
+    (riding minutes x Metro's weekday share of trips late, Metro routes only); crowded minutes."""
+    late = {}
+    if METRO_RELIABILITY.exists():
+        for r in csv.DictReader(open(METRO_RELIABILITY, newline="", encoding="utf-8")):
+            if r["weekday_pct_late"]:
+                late[r["route"]] = float(r["weekday_pct_late"]) / 100
+    crowded = set()
+    cpath = RAW / "crowded_stretches.csv"
+    if cpath.exists():
+        crowded = {(r["from_stop"], r["to_stop"]) for r in csv.DictReader(open(cpath, newline="", encoding="utf-8"))}
+    n = len(kind)
+    a = np.zeros((len(SKIM_FIELDS), n))
+    ride = kind == 4
+    a[0, ride] = ew[ride]
+    a[1, kind == 3] = ew[kind == 3]
+    walk = (kind == 0) | (kind == 1) | (kind == 2)
+    a[2, walk] = ew[walk]
+    a[3, kind == 3] = 1
+    for e in np.flatnonzero(ride):
+        p = patterns[pat_of[e]]
+        info = routes.get(p["route"], {"agency": "", "route": "", "type": 3})
+        if info["type"] in RAIL_TYPES:
+            a[4, e] = ew[e]
+        if info["agency"] == "king_county_metro" and info["route"] in late:
+            a[5, e] = ew[e] * late[info["route"]]
+        k = pos_of[e]
+        if (p["stops"][k], p["stops"][k + 1]) in crowded:
+            a[6, e] = ew[e]
+    return a
+
+
+def skim_origin(o, dist, pred, ON, DN, T, nxt, keys, attrs):
+    """Walk back from every reachable work tract at once, adding up each trip's parts."""
+    dests = np.flatnonzero(np.isfinite(dist[DN:DN + T]))
+    dests = dests[dests != o]
+    sums = np.zeros((attrs.shape[0], T))
+    cur, who = DN + dests, dests.copy()
+    src = ON + o
+    while len(cur):
+        p = pred[cur]
+        e = np.searchsorted(keys, p.astype(np.int64) * nxt + cur)
+        for k in range(attrs.shape[0]):
+            np.add.at(sums[k], who, attrs[k, e])
+        more = p != src
+        cur, who = p[more], who[more]
+    return [(int(d), float(dist[DN + d]), sums[:, d]) for d in dests]
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--demand", help="CSV of home_tract, work_tract, transit_riders (for example from the mode-choice "
                     "model) in place of the home-tract transit shares")
+    ap.add_argument("--skims", action="store_true", help="also write raw/transit_skims.csv: the quickest trip "
+                    "between every pair of tracts broken into riding, waiting, walking, boardings, rail, late and "
+                    "crowded minutes (needs route_characteristics.py's raw/crowded_stretches.csv and the Metro "
+                    "reliability table for the last two)")
     ap.add_argument("--tag", default="", help="suffix for output files, for example _mode_choice")
     args = ap.parse_args()
     tag = args.tag
@@ -217,10 +278,15 @@ def main():
 
     load = np.zeros(len(eu))
     times = np.full((T, T), np.inf)
+    if args.skims:
+        attrs = skim_attributes(kind, ew, pat_of, pos_of, patterns, routes)
+        skim_rows = []
     total = routed = 0.0
     for count, o in enumerate(range(T)):
         dist, pred = dijkstra(G, indices=ON + o, return_predecessors=True)
         times[o] = dist[DN:DN + T]
+        if args.skims:
+            skim_rows.append(skim_origin(o, dist, pred, ON, DN, T, nxt, keys, attrs))
         dests = demand.get(o, {})
         if not dests:
             continue
@@ -242,6 +308,16 @@ def main():
             np.add.at(load, np.searchsorted(keys, f_.astype(np.int64) * nxt + t_), np.concatenate(steps_w))
         if count % 100 == 0:
             print(f"  {count} of {T} tracts")
+
+    if args.skims:
+        names_ = names
+        with open(RAW / "transit_skims.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["from_id", "to_id", "total_min"] + SKIM_FIELDS)
+            for o, block in enumerate(skim_rows):
+                for d, total_, vals in block:
+                    w.writerow([names_[o], names_[d], f"{total_:.1f}"] + [f"{v:.2f}" for v in vals])
+        print("Wrote raw/transit_skims.csv")
 
     # Ride loads per pattern stop pair, and route totals.
     rows, board, pkm = [], defaultdict(float), defaultdict(float)
