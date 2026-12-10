@@ -1,0 +1,7 @@
+road_type,direction_km,capacity_vehicle_km_per_hour,background_vehicle_km,vehicle_km_free_flow_routes,share_of_capacity_used_free_flow_routes,km_over_80pct_free_flow_routes,km_over_capacity_free_flow_routes,vehicle_km_equilibrium,share_of_capacity_used_equilibrium,km_over_80pct_equilibrium,km_over_capacity_equilibrium
+Freeways,2259,11304164,0,3868652,0.342,245,188,3657801,0.324,262,172
+Freeway ramps,795,1432760,0,401288,0.280,65,54,351190,0.245,65,49
+Primary arterials,3075,3738305,0,763792,0.204,160,106,832761,0.223,200,122
+Secondary arterials,6896,5700336,0,545875,0.096,115,78,635190,0.111,161,77
+Collectors,13269,8169840,0,332468,0.041,69,32,376578,0.046,75,25
+Local streets,64639,27324324,0,134861,0.005,82,34,142130,0.005,76,33

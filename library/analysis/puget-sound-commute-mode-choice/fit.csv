@@ -1,0 +1,7 @@
+version,parameters,log_likelihood,rho_squared_vs_one_share,tract_share_correlation,weighted_rmse_points,held_out_correlation,held_out_weighted_rmse_points,held_out_tracts
+time only,2,-313542.1,0.106,0.781,6.23,0.731,6.69,218
+time and densities,4,-309814.3,0.116,0.827,5.45,0.837,5.31,218
+trip parts,7,-310065.4,0.116,0.828,5.54,0.831,5.34,218
+trip parts and rail,8,-309998.0,0.116,0.830,5.52,0.833,5.33,218
+time difference and trip parts,6,-310065.6,0.116,0.828,5.54,0.831,5.34,218
+route characteristics,10,-309526.3,0.117,0.834,5.46,0.833,5.36,218

@@ -1,0 +1,4 @@
+purpose,window,weighted_share,ci95_low,ci95_high,unweighted_trips,unweighted_trips_in_window
+commute (home-based work),06:45-08:44,0.3454,0.2289,0.4612,78,31
+other,06:45-08:44,0.1550,0.0803,0.2466,221,36
+all,06:45-08:44,0.2012,0.1314,0.2830,299,67

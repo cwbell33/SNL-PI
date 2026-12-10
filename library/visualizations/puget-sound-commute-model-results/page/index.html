@@ -1,0 +1,156 @@
+<meta name='dash-one-writer'>
+<meta name='dash-form' content='freeform'>
+<link rel='stylesheet' href='style.css'>
+<article class='cm' data-read lang='en'>
+<header id='top'>
+<h1 class='cm-title'>Puget Sound commute model</h1>
+<p class='cm-lede'>One model of the weekday commute in King, Pierce and Snohomish counties: where people commute, which roads they drive and where those roads jam in the morning peak, which transit lines they ride, and when they choose transit over the car. It puts <b data-draw='h-cpc' data-source='headline' data-field='cpc_pct' data-row='0'>—</b>% of the region's <b data-draw='h-commuters' data-source='headline' data-field='commuters' data-row='0'>—</b> commuters between tracts in the right home and work tract, and finds the worst morning bottleneck on <b data-draw='h-worst-road' data-source='bottlenecks' data-field='road' data-row='0'>—</b> <span data-draw='h-worst-dir' data-source='bottlenecks' data-field='direction' data-row='0'>—</span> (<span data-draw='h-worst-where' data-source='bottlenecks' data-field='where' data-row='0'>—</span>).</p>
+<p class='cm-note'>Built for the Seattle New Liberal Policy Institute from public data (Census LODES and ACS, OpenStreetMap, agency timetables, WSDOT and SDOT counts, King County Metro ridership, NHTS 2022). Status: internal, not yet reviewed by a member. Capacities and several other inputs are planning-level assumptions, so read results as relative.</p>
+<nav class='cm-nav' aria-label='Sections'><a href='#pipeline'>How it fits together</a><a href='#gravity'>Where people commute</a><a href='#roads'>Roads and counts</a><a href='#congestion'>Peak-hour congestion</a><a href='#bottlenecks'>Bottlenecks</a><a href='#transit'>Transit lines</a><a href='#modechoice'>Car or transit</a><a href='#limits'>Limits and next steps</a></nav>
+<div class='cm-tiles'>
+<div class='cm-tile' id='tile-gravity'><div class='cm-label'>Gravity model fit, 2024</div><div class='cm-big'><span data-draw='h-cpc' data-source='headline' data-field='cpc_pct' data-row='0'>—</span>%</div><p>of commuters placed in the right tract pair, on driving time (<span data-draw='h-base' data-source='headline' data-field='base_pct' data-row='0'>—</span>% with no travel cost)</p></div>
+<div class='cm-tile' id='tile-trip'><div class='cm-label'>Average car commute, 7-8 a.m.</div><div class='cm-big'><span data-draw='h-trip-bg' data-source='headline' data-field='trip_bg' data-row='0'>—</span> min</div><p>with congestion and background traffic (<span data-draw='h-trip-free' data-source='headline' data-field='trip_free' data-row='0'>—</span> min on empty roads)</p></div>
+<div class='cm-tile' id='tile-bottleneck'><div class='cm-label'>Worst bottleneck, 7-8 a.m.</div><div class='cm-big'><span data-draw='h-worst-delay' data-source='bottlenecks' data-field='delay_vehicle_hours' data-row='0'>—</span></div><p>vehicle-hours lost in the hour on that one stretch</p></div>
+<div class='cm-tile' id='tile-transit'><div class='cm-label'>Transit share, modelled</div><div class='cm-big'><span data-draw='h-mc-base' data-source='headline' data-field='mc_base_pct' data-row='0'>—</span>%</div><p>of car and transit commutes between tracts; <span data-draw='h-mc-wait' data-source='headline' data-field='mc_wait_pct' data-row='0'>—</span>% if every wait were halved</p></div>
+</div>
+</header>
+
+<section id='pipeline'>
+<h2>How the pieces fit together</h2>
+<ol class='cm-steps'>
+<li><b>Who commutes where.</b> Census LODES gives 2024 home-to-work flows between the region's 863 census tracts. A doubly constrained gravity model reproduces them from only the workers in each tract, the jobs in each tract and the travel time between them.</li>
+<li><b>Travel times.</b> r5py routes every tract pair on OpenStreetMap roads (free-flow driving) and on seven agencies' timetables (median transit time, 7-9 a.m. on a weekday).</li>
+<li><b>Roads.</b> Each tract's commuters are turned into cars with its travel modes (ACS), timed by when they leave home (ACS), and routed onto the road network. The 7-8 a.m. hour is routed with congestion (user equilibrium), on top of background traffic measured from WSDOT and SDOT counts, and stretches over capacity are ranked as bottlenecks.</li>
+<li><b>Transit.</b> Transit commuters are routed on the timetables (frequency-based, with waits and transfers) and checked against King County Metro's route ridership; route frequency, speed, lateness and crowding are measured per line.</li>
+<li><b>Car or transit.</b> A binary logit mode-choice model, calibrated to each home tract's transit share, says how the choice depends on riding, waiting and walking, transfers, driving time and density. Its riders feed back into the transit routing.</li>
+</ol>
+<p class='cm-note'>Code and data for each step are in the institute library: analysis/puget-sound-commute-gravity-model, maps/puget-sound-commute-road-volumes, maps/puget-sound-commute-transit-routes, analysis/puget-sound-commute-mode-choice, and the datasets they link to.</p>
+</section>
+
+<section id='gravity'>
+<h2>Where people commute: the gravity model</h2>
+<p>Each tract's commuters are spread over every workplace tract in proportion to its jobs, discounted by the cost of getting there, then balanced so every tract sends and receives exactly its observed number (Wilson 1967; fitted by the common part of commuters, Lenormand et al. 2016). Driving time with exponential decay fits best: a job's pull halves for every <b data-draw='h-half' data-source='headline' data-field='half_min' data-row='0'>—</b> extra minutes of driving.</p>
+<div class='cm-two'>
+<div>
+<h3 id='h-gravity-table'>Fit by travel cost, 2024</h3>
+<div class='cm-tw'><table class='cm-t' id='gravity-table' data-source='g_params' data-row-key='model'><thead><tr><th data-field='model'>Cost and decay</th><th class='n' data-field='beta'>beta</th><th class='n' data-field='cpc_pct'>Right tract pair, %</th><th class='n' data-field='km_model'>Mean trip, model (km)</th><th class='n' data-field='km_observed'>Observed (km)</th></tr></thead><tbody data-draw='t-gravity'></tbody></table></div>
+<p class='cm-note'>Trip lengths are straight lines between tract points. beta is per minute, per km, or the power.</p>
+</div>
+<div>
+<h3 id='h-county-table'>Commuters between counties, observed and modelled</h3>
+<div class='cm-tw'><table class='cm-t' id='county-table' data-source='g_county' data-row-key='pair'><thead><tr><th data-field='pair'>Home to work county</th><th class='n' data-field='observed'>Observed</th><th class='n' data-field='model'>Model</th></tr></thead><tbody data-draw='t-county'></tbody></table></div>
+<p class='cm-note'>Long commutes between Pierce and Snohomish are badly underestimated: exponential decay is too steep for the longest trips.</p>
+</div>
+</div>
+<figure class='cm-fig' id='fig-trip-lengths'><img src='/_blob/95750d6dc3eaf6a995228bed4d6d5231' alt='Distribution of commute trip lengths, observed and modelled' loading='lazy'><figcaption>How far commuters travel, observed and modelled (figures.py).</figcaption></figure>
+</section>
+
+<section id='roads'>
+<h2>Roads: commute car trips and the traffic counts</h2>
+<p>Commuters are counted as cars with each home tract's vehicles per worker (carpoolers as a fraction of a car) and routed on the fastest path. I-5 carries the most, and Lake Washington funnels Eastside commutes onto SR 520 and I-90. Against WSDOT and SDOT traffic counts, the ranking holds well on highways and less well on Seattle arterials, where one loading point per tract and missing non-commute traffic matter most.</p>
+<figure class='cm-fig' id='fig-roads'><img src='/_blob/148afadea4dac73e88a7ffcd362c467b' alt='Map of daily commute car trips on each road, King, Pierce and Snohomish counties' loading='lazy'><figcaption>Commute car trips per weekday on each road segment (all-or-nothing routing; assign.py, map.py). Roads: OpenStreetMap contributors (ODbL).</figcaption></figure>
+<h3 id='h-counts-table'>Fit to traffic counts</h3>
+<div class='cm-tw'><table class='cm-t' id='counts-table' data-source='counts' data-row-key='group'><thead><tr><th data-field='group'>Counts</th><th class='n' data-field='matched'>Matched</th><th class='n' data-field='rank_corr'>Rank correlation</th><th class='n' data-field='commute_share_pct'>Commute trips, % of count (median)</th></tr></thead><tbody data-draw='t-counts'></tbody></table></div>
+<p class='cm-note'>WSDOT: 2025 annual average daily traffic on state highway main lines. SDOT: average weekday traffic on Seattle arterials. Commutes are only part of traffic, so no share is right; freeways get too much because the fastest route takes everyone.</p>
+</section>
+
+<section id='congestion'>
+<h2>Peak-hour congestion, with background traffic</h2>
+<p>The <b data-draw='h-peakcars' data-source='headline' data-field='peak_cars' data-row='0'>—</b> commute cars that leave home 7:00-7:59 a.m. are routed with congestion: travel time rises with traffic on each road (Bureau of Public Roads curve) and drivers move to faster routes until none can save time (Wardrop's user equilibrium, Frank-Wolfe). Capacity is lanes from OpenStreetMap times an assumed figure per lane, from 1,900 cars an hour on a freeway lane to 600 on a collector.</p>
+<p><b>Background traffic.</b> Errands, school runs, deliveries and through traffic share the roads. At every traffic count, background = counted 7-8 a.m. traffic minus modelled commuters, per lane; each road type gets the median, loaded before commuters are routed. WSDOT counts are daily, so they are turned into a peak hour with Seattle's own share: the morning peak hour carries <b data-draw='h-peakshare' data-source='headline' data-field='peak_share_pct' data-row='0'>—</b>% of a weekday's traffic on Seattle arterials. Seattle's values hold in the suburbs: WSDOT counts on suburban state-route arterials, not used to set them, show <b data-draw='h-subp' data-source='headline' data-field='sub_primary' data-row='0'>—</b> vehicles per lane on primary roads and <b data-draw='h-subs' data-source='headline' data-field='sub_secondary' data-row='0'>—</b> on secondary roads.</p>
+<div class='cm-two'>
+<div>
+<h3 id='h-background-table'>Background traffic, vehicles per lane, 7-8 a.m.</h3>
+<div class='cm-tw'><table class='cm-t' id='background-table' data-source='background' data-row-key='highway'><thead><tr><th data-field='highway'>Road type</th><th class='n' data-field='background_vehicles_per_lane_hour'>Per lane</th><th data-field='source'>From</th><th class='n' data-field='counts_used'>Counts</th><th class='n' data-field='middle_half_low'>Middle half, low</th><th class='n' data-field='middle_half_high'>high</th></tr></thead><tbody data-draw='t-background'></tbody></table></div>
+<p class='cm-note'>Ramps take their main road's value; local streets none. Negative gaps are where the model alone already exceeds the count, mostly on I-405 and parts of I-5.</p>
+</div>
+<div>
+<h3 id='h-capacity-table'>Capacity used at equilibrium</h3>
+<div class='cm-tw'><table class='cm-t' id='capacity-table' data-source='capacity' data-row-key='road_type'><thead><tr><th data-field='road_type'>Road type</th><th class='n' data-field='used_commute_pct'>Used, commuters only %</th><th class='n' data-field='used_bg_pct'>with background %</th><th class='n' data-field='km_over_commute'>km over capacity, commuters only</th><th class='n' data-field='km_over_bg'>with background</th></tr></thead><tbody data-draw='t-capacity'></tbody></table></div>
+</div>
+</div>
+<p>Background traffic adds <b data-draw='h-bgvkm' data-source='headline' data-field='bg_vkm_m' data-row='0'>—</b> million vehicle-km in the hour and fills the arterials most. The average car commute in the hour is <b data-draw='h-trip-bg' data-source='headline' data-field='trip_bg' data-row='0'>—</b> minutes with background traffic, <b data-draw='h-trip-commute' data-source='headline' data-field='trip_commute' data-row='0'>—</b> with commuters only and <b data-draw='h-trip-free' data-source='headline' data-field='trip_free' data-row='0'>—</b> on empty roads.</p>
+</section>
+
+<section id='bottlenecks'>
+<h2>Bottlenecks: where the morning jams are</h2>
+<p>A bottleneck is a continuous stretch of one road, in one direction, where 7-8 a.m. traffic at equilibrium exceeds capacity, ranked by the vehicle-hours lost on it. There are <b data-draw='h-bn-count' data-source='headline' data-field='bn_count' data-row='0'>—</b> such stretches, losing <b data-draw='h-bn-delay' data-source='headline' data-field='bn_delay' data-row='0'>—</b> vehicle-hours in the hour; the worst 20 lose <b data-draw='h-bn-top20' data-source='headline' data-field='bn_top20' data-row='0'>—</b>. Almost every top bottleneck runs toward Seattle or Bellevue.</p>
+<h3 id='h-bottleneck-table'>The 10 worst bottlenecks</h3>
+<div class='cm-tw'><table class='cm-t' id='bottleneck-table' data-source='bottlenecks' data-row-key='rank'><thead><tr><th class='n' data-field='rank'>Rank</th><th data-field='road'>Road</th><th data-field='direction'>Direction</th><th data-field='where'>Roughly</th><th class='n' data-field='km'>km</th><th class='n' data-field='delay_vehicle_hours'>Delay, vehicle-hours</th><th class='n' data-field='peak_volume'>Peak traffic an hour</th><th class='n' data-field='of_which_background'>of it background</th><th class='n' data-field='capacity_per_hour'>Capacity</th><th class='n' data-field='volume_capacity_ratio'>Ratio</th></tr></thead><tbody data-draw='t-bottlenecks'></tbody></table></div>
+<figure class='cm-fig' id='fig-bottlenecks'><img src='/_blob/cb166410fb4ad8f62236c83641b0551d' alt='Map of the 20 worst morning bottlenecks, numbered by delay' loading='lazy'><figcaption>The 20 worst morning bottlenecks (bottlenecks.py). Thicker lines lose more time.</figcaption></figure>
+<h3 id='h-arterial-table'>Arterial and collector bottlenecks</h3>
+<p>Freeways hold most of the delay, but arterials and collectors have <b data-draw='h-art-count' data-source='headline' data-field='art_count' data-row='0'>—</b> bottleneck stretches losing <b data-draw='h-art-delay' data-source='headline' data-field='art_delay' data-row='0'>—</b> vehicle-hours together. The worst are suburban state highways and the roads that feed the freeways.</p>
+<div class='cm-tw'><table class='cm-t' id='arterial-table' data-source='bottlenecks_arterial' data-row-key='arterial_rank'><thead><tr><th class='n' data-field='arterial_rank'>Arterial rank</th><th class='n' data-field='rank'>Overall</th><th data-field='road'>Road</th><th data-field='direction'>Direction</th><th data-field='where'>Roughly</th><th class='n' data-field='km'>km</th><th class='n' data-field='delay_vehicle_hours'>Delay, vehicle-hours</th><th class='n' data-field='peak_volume'>Peak traffic an hour</th><th class='n' data-field='of_which_background'>of it background</th><th class='n' data-field='capacity_per_hour'>Capacity</th><th class='n' data-field='volume_capacity_ratio'>Ratio</th><th data-field='possible_loading_artifact'>Possible loading artifact</th></tr></thead><tbody data-draw='t-arterial'></tbody></table></div>
+<p class='cm-note'>A stretch under 1 km that starts or ends within 400 m of where a tract's trips enter the network may be jammed only because the model loads the whole tract there. The flag is broad. Arterials are where the model is weakest: per-lane capacity stands in for traffic signals, and background traffic is one average per lane for each road type.</p>
+<figure class='cm-fig' id='fig-arterial'><img src='/_blob/a17ef011fbb21b527d34d584a54a90e1' alt='Map of the 20 worst arterial and collector bottlenecks' loading='lazy'><figcaption>The 20 worst arterial and collector bottlenecks; hollow labels mark possible loading artifacts.</figcaption></figure>
+</section>
+
+<section id='transit'>
+<h2>Transit lines: who rides what</h2>
+<p>Transit commuters are routed on the agencies' timetables: walk to a stop, wait half the headway (capped at 30 minutes), ride, transfer and walk on. Each pair takes its quickest path. Routed from the mode-choice model's riders, route boardings line up with King County Metro's fall 2024 weekday ridership by rank, though the model counts only morning commutes between tracts: a route's modelled boardings are a median of <b data-source='ridership_fit' data-field='median_ratio' data-where='group=All matched' data-draw='h-rid-ratio'>—</b> times its weekday rides.</p>
+<figure class='cm-fig' id='fig-transit'><img src='/_blob/11321cb6050241b57d3c6da1739fbb81' alt='Map of morning transit commuters on each line' loading='lazy'><figcaption>Morning transit commuters on each line (transit_assign.py, map.py).</figcaption></figure>
+<div class='cm-two'>
+<div>
+<h3 id='h-ridership-table'>Model boardings against Metro ridership</h3>
+<div class='cm-tw'><table class='cm-t' id='ridership-table' data-source='ridership_fit' data-row-key='group'><thead><tr><th data-field='group'>Routes</th><th class='n' data-field='routes'>Routes</th><th class='n' data-field='spearman_rank_correlation'>Rank correlation</th><th class='n' data-field='median_ratio'>Model / Metro (median)</th><th class='n' data-field='metro_rides'>Metro weekday rides</th><th class='n' data-field='model_boardings'>Model morning boardings</th></tr></thead><tbody data-draw='t-ridership'></tbody></table></div>
+</div>
+<figure class='cm-fig' id='fig-ridership'><img src='/_blob/827bbbf7abf31ade94c06fd4e2e5eb52' alt='Scatter of modelled boardings against Metro ridership by route' loading='lazy'><figcaption>Modelled morning commute boardings against Metro's average weekday rides, by route.</figcaption></figure>
+</div>
+<h3 id='h-routes-table'>Route characteristics, busiest lines in the model</h3>
+<p>For each line in the 6:45-8:45 a.m. window: peak frequency, scheduled speed, Metro's share of weekday trips late, and how much of its riding is on stretches over an assumed capacity. Riders who aren't commuting between tracts are added to Metro routes: each route's weekday rides beyond the modelled commutes, timed with NHTS 2022, which finds only <b data-draw='h-nhts-other' data-source='headline' data-field='nhts_other_pct' data-row='0'>—</b>% of weekday non-commute transit trips start in the window, against <b data-draw='h-nhts-commute' data-source='headline' data-field='nhts_commute_pct' data-row='0'>—</b>% of commute trips.</p>
+<div class='cm-tw'><table class='cm-t' id='routes-table' data-source='routes' data-row-key='agency_feed,route'><thead><tr><th data-field='agency_feed'>Agency</th><th data-field='route'>Route</th><th data-field='mode'>Mode</th><th class='n' data-field='peak_trips_per_hour'>Peak trips an hour</th><th class='n' data-field='scheduled_speed_kmh'>Scheduled km/h</th><th class='n' data-field='metro_weekday_pct_late'>Metro: % of trips late</th><th class='n' data-field='model_morning_boardings'>Model morning boardings</th><th class='n' data-field='metro_scale_factor'>Load with other riders (x)</th><th class='n' data-field='share_of_passenger_km_over_capacity_with_other_metro_riders'>Share of riding over capacity</th></tr></thead><tbody data-draw='t-routes'></tbody></table></div>
+<div class='cm-tw'><table class='cm-t' id='nhts-table' data-source='nhts_pct' data-row-key='purpose'><thead><tr><th data-field='purpose'>NHTS 2022, weekday transit trips</th><th class='n' data-field='share_pct'>Starting 6:45-8:44, %</th><th class='n' data-field='low_pct'>95% interval, low</th><th class='n' data-field='high_pct'>high</th><th class='n' data-field='trips'>Survey trips</th></tr></thead><tbody data-draw='t-nhts'></tbody></table></div>
+<p class='cm-note'>NHTS shares are national; the public file has too few Seattle transit trips. Capacities per trip (60 on a bus, 600 on a light rail train) are assumptions. Lateness is Metro's only; other agencies don't publish it by route.</p>
+</section>
+
+<section id='modechoice'>
+<h2>Car or transit: the mode-choice model</h2>
+<p>For a commute between two tracts, the chance of taking transit rather than driving is a binary logit (McFadden 1974; Ben-Akiva and Lerman 1985). Census mode data exist only by home tract, so each tract's predicted share is the average over its observed commutes, fitted to the transit share of its car and transit commuters. Six versions differ in how they describe the transit trip; the highlighted one is used for predictions. Standard errors come from 500 refits on tracts drawn with replacement, since the information comes from tract shares, not individual commuters.</p>
+<h3 id='h-mcfit-table'>Fit by version</h3>
+<div class='cm-tw'><table class='cm-t' id='mcfit-table' data-source='mc_fit' data-row-key='version'><thead><tr><th data-field='version'>Version</th><th class='n' data-field='parameters'>Parameters</th><th class='n' data-field='tract_share_correlation'>Correlation with tract shares</th><th class='n' data-field='weighted_rmse_points'>Error, points</th><th class='n' data-field='held_out_weighted_rmse_points'>Error on held-out tracts</th><th class='n' data-field='rho_squared_vs_one_share'>rho-squared</th></tr></thead><tbody data-draw='t-mcfit'></tbody></table></div>
+<h3 id='h-regression-table'>The regression: coefficients (standard errors)</h3>
+<div class='cm-tw'><table class='cm-t' id='regression-table' data-source='regression' data-row-key='term'><thead><tr><th data-field='term'>Term (log-odds of transit)</th><th class='n' data-field='v1'>Time only</th><th class='n' data-field='v2'>Time and densities</th><th class='n' data-field='v3'>Trip parts</th><th class='n' data-field='v4'>Trip parts and rail</th><th class='n' data-field='v5'>Time difference and trip parts (used)</th><th class='n' data-field='v6'>Route characteristics</th></tr></thead><tbody data-draw='t-regression'></tbody></table></div>
+<p class='cm-note'>† the 95% interval includes zero.</p>
+<ul>
+<li><b>Riding and driving weigh the same.</b> Fitted apart, a minute of driving is worth about one minute of riding, so the version used takes their difference.</li>
+<li><b>Detail doesn't improve the fit.</b> Splitting the transit trip into parts predicts held-out tracts no better than one total time once densities are in.</li>
+<li><b>Rail is left out of the version used:</b> its extra pull beyond speed and frequency can't be told apart from zero, possibly because the timetables (2027) postdate the commute data (2020-2024).</li>
+<li><b>Lateness and crowding come out backwards:</b> busy routes are both late and crowded, and adding Metro's observed riders doesn't change that. They stay out of predictions.</li>
+<li><b>Waiting and walking count for less than riding,</b> the opposite of most studies; the modelled waits (half the headway) are the likely cause.</li>
+</ul>
+<div class='cm-two'>
+<div>
+<h3 id='h-sens-table'>What would raise transit's share</h3>
+<p>Transit's share of car and transit commutes between tracts is <b data-draw='h-mc-base' data-source='headline' data-field='mc_base_pct' data-row='0'>—</b>% as modelled. Halving every wait raises it to <b data-draw='h-mc-wait' data-source='headline' data-field='mc_wait_pct' data-row='0'>—</b>%, riding 10% faster to <b data-draw='h-mc-ride' data-source='headline' data-field='mc_ride_pct' data-row='0'>—</b>%, every drive 10% slower to <b data-draw='h-mc-drive' data-source='headline' data-field='mc_drive_pct' data-row='0'>—</b>%.</p>
+<div class='cm-tw'><table class='cm-t' id='sens-table' data-source='sens' data-row-key='case'><thead><tr><th data-field='case'>Change</th><th class='n' data-field='share_pct'>Transit share, %</th><th class='n' data-field='change_pts'>Change, points</th></tr></thead><tbody data-draw='t-sens'></tbody></table></div>
+</div>
+<figure class='cm-fig' id='fig-modefit'><img src='/_blob/ec7b39720e3bd5ce9661c59b012bc39f' alt='Scatter of observed against predicted transit share by home tract' loading='lazy'><figcaption>Transit share by home tract, observed (ACS 2020-2024) and predicted; dot size is car and transit commuters.</figcaption></figure>
+</div>
+</section>
+
+<section id='limits'>
+<h2>Limits and next steps</h2>
+<ul>
+<li><b>One point per tract.</b> Each tract's trips start and end at one point (work tracts at up to four), so local streets look empty and short arterial stretches next to those points can jam falsely.</li>
+<li><b>Assumed capacities.</b> Per-lane capacities and transit vehicle capacities are planning-level assumptions, not yet sourced.</li>
+<li><b>Background traffic is an average.</b> One figure per lane for each road type, from Seattle arterial counts and WSDOT freeway counts; it doesn't reroute around jams.</li>
+<li><b>Mode data by home tract only.</b> Census Transportation Planning Products (tract-to-tract modes) are on hold; they would let the mode choice be fitted trip by trip.</li>
+<li><b>Mismatched years.</b> 2024 commutes, 2020-2024 Census modes (including pandemic years), 2027 timetables.</li>
+<li><b>Next:</b> model other trip purposes in place of the count average (NCHRP Report 716); fall 2024 timetables; feed congested driving times back into the gravity and mode-choice models; source the capacities.</li>
+</ul>
+</section>
+
+<details id='about'>
+<summary>About the data and methods</summary>
+<ul>
+<li>Commute flows: U.S. Census Bureau, LEHD Origin-Destination Employment Statistics (LODES 8), 2019 and 2024, primary jobs.</li>
+<li>Travel modes and departure times by home tract: American Community Survey 2020-2024 5-year, tables B08301 and B08302.</li>
+<li>Roads: OpenStreetMap contributors (ODbL). Transit timetables: King County Metro, Sound Transit, Community Transit, Pierce Transit, Everett Transit, Washington State Ferries, Seattle Monorail (GTFS).</li>
+<li>Traffic counts: WSDOT annual average daily traffic (2025) and SDOT arterial traffic volumes (2024 snapshot).</li>
+<li>Ridership and reliability: King County Metro, 2025 System Evaluation.</li>
+<li>Time of day of transit trips: FHWA, 2022 National Household Travel Survey, public-use trip file.</li>
+<li>Methods: Wilson (1967) and Lenormand, Bassolas and Ramasco (2016) for the gravity model; Sheffi (1985) for user equilibrium; McFadden (1974) and Ben-Akiva and Lerman (1985) for mode choice.</li>
+</ul>
+</details>
+</article>
+<script src='app.js'></script>

@@ -41,3 +41,9 @@ Plain-word meanings of terms used in the library. On the website, the first use 
 | peak hour | The busiest hour of the day for traffic or travel, usually in the morning or evening commute. |
 | transit assignment | Putting transit riders onto lines: choosing which bus, train or ferry routes each trip uses, to estimate riders on each line. |
 | headway | The time between two buses or trains on the same line; on average a rider waits about half of it. |
+| user equilibrium | A pattern of traffic in which no driver could get to work faster by switching route, given everyone else's choices (Wardrop's first principle). |
+| road capacity | The most vehicles a road can carry in an hour in one direction before traffic breaks down; roughly lanes times a per-lane figure. |
+| mode choice | Which way a person travels (car, bus, train, walking, cycling); a mode-choice model estimates the chance of each from times, costs and places. |
+| logit model | A standard formula for the chance of choosing one option over another, which rises smoothly from 0 to 1 as that option becomes more attractive. |
+| headway adherence | How closely buses keep their scheduled spacing; Metro uses it instead of on-time arrival to judge frequent RapidRide lines. |
+| trip delivery | The share of scheduled transit trips that actually ran. |

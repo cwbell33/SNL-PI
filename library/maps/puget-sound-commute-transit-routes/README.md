@@ -13,7 +13,7 @@ layers: [Transit commuters between consecutive stops, from LODES 2024 flows and 
 data_year: 2024
 boundaries: None drawn. Transit lines and main roads only, for King, Pierce and Snohomish counties.
 projection: UTM zone 10N (EPSG:32610), kilometres
-script: [transit_assign.py, map.py, compare_ridership.py]
+script: [transit_assign.py, map.py, compare_ridership.py, route_characteristics.py]
 ---
 
 ## What it shows
@@ -57,6 +57,16 @@ How many morning commuters ride each stretch of the region's bus, rail and ferry
 - **Different years, different networks:** 23 Metro routes in the fall 2024 table (20,167 rides) have no model riders, and 24 routes in the 2027 timetables (14,837 model boardings) aren't in Metro's table. Some were renumbered or restructured between 2024 and 2027; others, such as Sound Transit Express routes that Metro operates (500s) and the First Hill Streetcar, are not in Metro's table at all. Routing on fall 2024 timetables would make a cleaner test (`TODO`: archived feeds are available from feed archives such as the Mobility Database).
 - **Other agencies not checked yet:** Sound Transit, Community Transit and Pierce Transit report route ridership in PDF reports (`TODO`).
 
+**Route characteristics.** `route_characteristics.py` describes each of the 248 routes running in the 6:45-8:45 a.m. window ([route_characteristics.csv](route_characteristics.csv)), as inputs for route and mode choice:
+
+- **From the timetables:** peak trips per hour in the busier direction and the matching headway; scheduled speed (straight-line distance between consecutive stops over scheduled running time, so it understates winding routes); and mode, with flags for rail, bus, bus rapid transit (RapidRide, Swift) and ferry. There are 208 regular bus routes, 11 bus rapid transit lines, 3 light rail lines, 2 Sounder lines, 2 streetcars, the monorail and 21 ferry and water taxi routes. Median scheduled speeds: Sounder 56 km/h, light rail 46, regular buses 22 (express buses on freeways raise it), bus rapid transit 22, ferries 14, streetcars 9.
+- **From Metro's 2025 System Evaluation (Metro routes only):** weekday percent of trips late (headway adherence for RapidRide) and trip delivery, from the [Metro dataset](../../datasets/king-county-metro-route-ridership/README.md). Sound Transit, Community Transit and Pierce Transit don't publish these by route in anything we have (`TODO`).
+- **From the model, crowding:** for each stretch between two stops, all modelled morning commuters against the combined capacity of every trip serving it in the window, using **assumed** capacities per trip (`CAPACITY_PER_TRIP`: 60 on a regular bus, 90 on bus rapid transit, 600 on a light rail train, 900 on Sounder; `TODO` source them), and for each route the share of its passenger-km on over-full stretches. 55 routes have some. They are mostly peak express buses (Pierce Transit 590 and 594, Metro 270, Sound Transit Express 545 and 542, Community Transit's 500 series). Those often run articulated or double-deck buses, so a 60-person capacity overstates their crowding, while the model counts only commuters between tracts, which understates it. Metro itself found no chronically crowded routes in its 2025 evaluation.
+
+- **Crowding with riders beyond commuters (Metro routes):** each Metro route's average weekday rides, less twice its modelled morning commute boardings, are its riders who aren't commuting between tracts (errands, school, commutes the model leaves out); [NHTS 2022](../../datasets/nhts-2022-transit-time-of-day/README.md) says 15.5% of such weekday transit trips start between 6:45 and 8:44 a.m. (95% interval 8% to 25%; national). Adding those riders, spread along each route like its commuters, raises Metro routes' morning loads by a median of 21% (`metro_scale_factor`, middle half 1.00 to 1.62, 83 routes with at least 50 modelled boardings), and the routes with some passenger-km over capacity from 55 to 67 (`share_of_passenger_km_over_capacity_with_other_metro_riders`). Other agencies' routes keep commuters only, for want of route ridership.
+
+**Used in mode choice.** `transit_assign.py --skims` breaks the quickest transit trip between every pair of tracts into minutes riding, waiting and walking, boardings, minutes on rail, expected minutes late (Metro routes, from the table above) and minutes on crowded stretches (`route_characteristics.py` writes those stretches, with Metro's other riders added, to raw/crowded_stretches.csv). The [mode-choice model](../../analysis/puget-sound-commute-mode-choice/README.md) fits on these. The trip tables stay in raw/ (built from the agencies' feeds).
+
 **To rerun,** from the repository folder: the fetch scripts of the LODES, travel-mode and travel-time datasets, then `python library/maps/puget-sound-commute-transit-routes/transit_assign.py` (about 15 seconds) and `map.py` (it also needs the road map's `assign.py` output for the grey roads); for the ridership check, the Metro ridership dataset's fetch.py and then `compare_ridership.py`. The stop-by-stop loads stay in `raw/`.
 
 ## Limits
@@ -80,6 +90,9 @@ How many morning commuters ride each stretch of the region's bus, rail and ferry
 | Transit routes, stops and timetables | Agency GTFS feeds in [puget-sound-tract-travel-times](../../datasets/puget-sound-tract-travel-times/README.md) | feeds.csv | 2026-12-08 | TODO |
 | r5py transit times used in the check | [puget-sound-tract-travel-times](../../datasets/puget-sound-tract-travel-times/README.md) | raw/travel_times.csv transit_min | 2026-12-08 | TODO |
 | Optimal strategies: a frequency-based transit assignment that shares riders among lines with common stops | Spiess, H. and Florian, M. (1989), "Optimal strategies: A new assignment model for transit networks", Transportation Research Part B 23(2), 83-102, https://doi.org/10.1016/0191-2615(89)90034-9 (DOI not yet checked) | TODO page (not opened by our agent) | 2026-12-08 | TODO |
+| Metro percent of trips late and trip delivery by route | [king-county-metro-route-ridership](../../datasets/king-county-metro-route-ridership/README.md) | metro_route_reliability.csv | 2026-12-09 | TODO |
+| Route frequency, speed, mode and modelled crowding | This map: route_characteristics.py | route_characteristics.csv | 2026-12-09 | TODO |
+| Share of weekday non-commute transit trips starting 6:45-8:44 a.m. (15.5%) | [nhts-2022-transit-time-of-day](../../datasets/nhts-2022-transit-time-of-day/README.md) (FHWA, NHTS 2022) | transit_window_share.csv | 2026-12-09 | TODO |
 | King County Metro average weekday rides by route, fall 2024 | [king-county-metro-route-ridership](../../datasets/king-county-metro-route-ridership/README.md) (Metro 2025 System Evaluation, Table 18) | rides_fall_2024 | 2026-12-08 | TODO |
 | Comparison with Metro's ridership | This map: compare_ridership.py | ridership_fit.csv; ridership_comparison.csv; figure-ridership.png | 2026-12-08 | TODO |
 | Riders, boardings and passenger-km by route; demand routed; time check | This map: transit_assign.py | route_totals.csv; demand_summary.csv; time_check.csv | 2026-12-08 | TODO |

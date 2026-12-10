@@ -126,7 +126,8 @@ def read_ways():
             oneway = "yes"
         ways.append({"id": obj.id, "hw": hw, "name": tags.get("name", ""), "ref": tags.get("ref", ""),
                      "kmh": parse_speed(tags.get("maxspeed", ""), hw), "tagged": bool(tags.get("maxspeed")),
-                     "oneway": oneway, "pts": pts})
+                     "oneway": oneway, "lanes": tags.get("lanes", ""), "lanes_fwd": tags.get("lanes:forward", ""),
+                     "lanes_back": tags.get("lanes:backward", ""), "pts": pts})
     return ways
 
 
@@ -154,6 +155,7 @@ def build_graph(ways):
                 km = sum(haversine_km(a[1], a[2], b[1], b[2]) for a, b in zip(piece, piece[1:]))
                 segs.append({"way": w["id"], "hw": w["hw"], "name": w["name"], "ref": w["ref"],
                              "kmh": w["kmh"], "tagged": w["tagged"], "oneway": w["oneway"], "km": km,
+                             "lanes": w["lanes"], "lanes_fwd": w["lanes_fwd"], "lanes_back": w["lanes_back"],
                              "u": nid(*piece[0]), "v": nid(*piece[-1])})
                 lines.append(np.array([(lat, lon) for _, lat, lon in piece], dtype=np.float32))
                 start = k

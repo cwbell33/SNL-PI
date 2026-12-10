@@ -25,12 +25,16 @@ vehicles per worker (assign.py). Commuters as if all drove are kept for comparis
 
 Writes, next to this file:
 - raw/count_comparison.csv (not committed, because it repeats WSDOT's counts): every
-  matched count, with its count and the commute trips;
+  matched count, with its count, the commute trips and the matched segments;
 - count_fit.csv: summary by group and for each interstate (counts matched, correlation,
   median ratio), and SDOT's morning peak-hour counts against the commuters who leave
   home 7:00-7:59 a.m. (AMPK is taken to be the morning peak-hour volume; SDOT doesn't
   define it);
-- figure-counts.png: commute trips against counts, on log scales.
+- figure-counts.png: commute trips against counts, on log scales;
+- congestion_count_fit.csv (after equilibrium.py): peak-hour volumes with free-flow
+  routing and at equilibrium (commuters only, and with background traffic), each against
+  the counts. The background comes from these counts (background.py), so the fit with it
+  is not an independent test.
 """
 import csv
 import math
@@ -82,6 +86,11 @@ def main():
         by_band = np.load(RAW / "morning_by_departure.npy")
         peak = by_band[bands.index("7:00 a.m. to 7:29 a.m.")] + by_band[bands.index("7:30 a.m. to 7:59 a.m.")]
     refs = [set(r.strip() for r in s["ref"].split(";")) if s["ref"] else set() for s in segs]
+    ue = None  # peak-hour volumes from equilibrium.py: free-flow routes and with congestion
+    if (RAW / "ue_segments.csv").exists():
+        u = list(csv.DictReader(open(RAW / "ue_segments.csv", newline="", encoding="utf-8")))
+        ue = (np.array([float(r["peak_aon"]) for r in u]), np.array([float(r["peak_ue"]) for r in u]),
+              np.array([float(r.get("peak_background") or 0) for r in u]))
 
     # Sample every segment every STEP_M metres, so distance to a road is distance to its nearest sample.
     pts, owner, seg_bearing = [], [], np.zeros(len(segs))
@@ -128,6 +137,12 @@ def main():
         other = next((i for _, i in oneway if abs((heading[i] - heading[first] + 180) % 360 - 180) > 90), None)
         return [first] + ([other] if other is not None else [])
 
+    def peak_cols(used):
+        if ue is None:
+            return {}
+        return {"peak_free_flow_routes": round(ue[0][used].sum()), "peak_equilibrium": round(ue[1][used].sum()),
+                "peak_equilibrium_with_background": round((ue[1] + ue[2])[used].sum())}
+
     rows = []
     with open(WSDOT, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -141,7 +156,8 @@ def main():
             rows.append({"source": "WSDOT", "group": group, "id": f"{r['RouteIdentifier']} MP {r['AccumulatedRouteMile']}",
                          "road": ref, "count": int(r["AADT"]), "count_kind": "AADT", "segments_matched": ways,
                          "commute_trips": round(t), "commuters_if_all_drove": round(people[used].sum()), "count_am_peak_hour": "",
-                         "commute_trips_leaving_7_to_8": round(peak[used].sum()) if peak is not None else ""})
+                         "commute_trips_leaving_7_to_8": round(peak[used].sum()) if peak is not None else "",
+                         **peak_cols(used), "segments": ";".join(str(i) for i in used)})
     with open(SDOT, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["DATAQUALIT"] == "Estimate" or r["FLAGS"] == "COVID" or r["DIR_FLOW"] not in ("", "TOTAL"):
@@ -162,7 +178,8 @@ def main():
             rows.append({"source": "SDOT", "group": "SDOT arterial", "id": r["FLOWSEGID"], "road": r["STNAME_ORD"],
                          "count": int(r["AWDT"]), "count_kind": "AWDT", "segments_matched": ways,
                          "commute_trips": round(t), "commuters_if_all_drove": round(people[used].sum()), "count_am_peak_hour": int(r["AMPK"] or 0) or "",
-                         "commute_trips_leaving_7_to_8": round(peak[used].sum()) if peak is not None else ""})
+                         "commute_trips_leaving_7_to_8": round(peak[used].sum()) if peak is not None else "",
+                         **peak_cols(used), "segments": ";".join(str(i) for i in used)})
 
     with open(RAW / "count_comparison.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
@@ -197,6 +214,29 @@ def main():
                         "log_correlation_where_trips_over_0": f"{np.corrcoef(np.log(c[pos]), np.log(t[pos]))[0, 1]:.3f}",
                         "median_trips_to_count_ratio": f"{np.median(t / c):.3f}",
                         "share_with_no_commute_trips": f"{(~pos).mean():.3f}"})
+    if ue is not None:  # free-flow routing against equilibrium, same peak-hour demand
+        cg = []
+        tests = [("WSDOT interstate", "count", lambda r: r["group"] == "WSDOT interstate"),
+                 ("WSDOT other state route", "count", lambda r: r["group"] == "WSDOT other state route"),
+                 ("SDOT arterial, all-day count", "count", lambda r: r["source"] == "SDOT"),
+                 ("SDOT arterial, morning peak-hour count", "count_am_peak_hour",
+                  lambda r: r["source"] == "SDOT" and r["count_am_peak_hour"])]
+        for name, col, keep in tests:
+            m = [r for r in rows if keep(r) and r["segments_matched"] > 0]
+            c = np.array([r[col] for r in m], float)
+            row = {"counts": name, "matched": len(m)}
+            for key, label in (("peak_free_flow_routes", "free_flow"), ("peak_equilibrium", "equilibrium"),
+                               ("peak_equilibrium_with_background", "equilibrium_with_background")):
+                t = np.array([r[key] for r in m], float)
+                row[f"rank_correlation_{label}"] = f"{spearmanr(c, t).statistic:.3f}"
+                row[f"median_ratio_{label}"] = f"{np.median(t / c):.4f}"
+            cg.append(row)
+        with open(HERE / "congestion_count_fit.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(cg[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(cg)
+        for r in cg:
+            print(r)
     with open(HERE / "count_fit.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(summary[0]), lineterminator="\n")
         w.writeheader()

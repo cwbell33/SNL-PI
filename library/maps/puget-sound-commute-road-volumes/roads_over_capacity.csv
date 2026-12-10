@@ -1,0 +1,41 @@
+road,direction_km_over_capacity_equilibrium,direction_km_over_capacity_free_flow_routes,max_volume_capacity_ratio_equilibrium,max_volume_capacity_ratio_free_flow_routes
+I 5,81.2,90.1,1.82,6.40
+I 405,47.7,50.4,1.67,2.74
+SR 167,31.6,32.9,2.64,2.64
+SR 9,23.2,28.5,2.35,3.27
+SR 99,16.1,0.9,2.61,2.68
+SR 169,14.6,22.6,1.96,2.78
+SR 202,13.1,4.9,1.92,1.86
+SR 161,12.5,13.1,2.41,2.99
+Canyon Road East,10.1,7.6,1.37,1.50
+SR 7,8.9,6.5,1.58,1.64
+SR 522,8.8,5.3,1.49,1.68
+SR 900,8.3,4.9,1.37,1.78
+SR 516,8.1,16.5,1.41,1.99
+SR 164,7.9,19.6,1.33,1.64
+SR 162,7.9,0.0,1.31,0.95
+SR 181,7.4,2.5,1.58,1.66
+SR 520,7.0,18.4,2.87,4.08
+Northeast Novelty Hill Road,6.3,6.7,1.77,2.06
+SR 92,5.7,10.6,1.09,1.70
+Coal Creek Parkway Southeast,5.6,1.3,1.89,1.62
+SR 99;SR 509,5.1,0.0,1.17,0.66
+Issaquah Hobart Road Southeast,5.0,4.6,1.38,1.11
+East Portland Avenue,4.7,4.7,1.32,1.52
+SR 509,4.6,0.0,1.19,0.97
+SR 515,4.6,0.2,1.44,1.15
+West Valley Highway South,4.4,0.0,1.24,0.54
+Avondale Road Northeast,4.4,4.5,2.23,2.83
+East Lake Sammamish Parkway Northeast,4.1,0.0,1.00,0.54
+Northeast Union Hill Road,4.1,1.0,1.41,1.01
+SR 161;SR 512,4.0,4.0,1.23,2.01
+148th Avenue Southeast,4.0,1.9,1.30,1.33
+SR 527,3.7,4.2,1.63,2.21
+Southeast Issaquah Fall City Road,3.7,3.9,1.83,1.95
+20th Street Southeast,3.5,3.5,1.77,1.59
+Northeast 124th Street,3.4,4.0,1.61,2.60
+Sahalee Way Northeast,3.4,3.6,1.70,2.69
+148th Avenue Northeast,3.4,0.0,1.23,0.90
+SR 167 - HOT Lanes,3.3,3.3,1.38,5.42
+Willows Road Northeast,3.2,0.0,1.27,0.61
+Pioneer Way East,3.1,3.1,1.25,1.16

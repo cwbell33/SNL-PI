@@ -13,7 +13,7 @@ layers: [OpenStreetMap drivable roads, LODES 2024 commute flows routed by all-or
 data_year: 2024
 boundaries: None drawn. Roads only, for King, Pierce and Snohomish counties; roads outside the three counties are shown in light grey for context.
 projection: UTM zone 10N (EPSG:32610), kilometres
-script: [assign.py, map.py, compare_counts.py]
+script: [assign.py, equilibrium.py, bottlenecks.py, map.py, compare_counts.py]
 ---
 
 ## What it shows
@@ -69,7 +69,89 @@ Vehicles per worker count a carpooler as a fraction of a car (half for a 2-perso
 
 **Peak-hour check.** SDOT's data has a morning peak-hour volume (`AMPK`) for 1,161 of the Seattle segments; we take it to be the busiest morning hour, both directions, though SDOT doesn't define it. Against the commute car trips leaving home 7:00 to 7:59, the rank correlation is 0.47 and the median share is 14% (1,159 segments matched; [count_fit.csv](count_fit.csv)). That is weaker than the all-day check on the same streets (0.53). Two reasons are built in: leaving home at 7:30 doesn't mean being on a given street at 7:30, and SDOT's peak hour is whichever hour was busiest on that street.
 
-**To rerun,** from the repository folder: the fetch scripts of the LODES, travel-time, travel-mode and departure-time datasets, then `python library/maps/puget-sound-commute-road-volumes/assign.py` (needs `python -m pip install osmium`; takes about 3 minutes the first time) and `map.py`; for the count check, the fetch scripts of the two count datasets and then `compare_counts.py`. Without the travel-mode data, assign.py counts every commuter as a car; without the departure times, it skips time of day. The segment-level results and the location-by-location comparison stay in `raw/` (about 100 MB, not committed); segments.csv there keeps both car trips and commuters as if all drove.
+**Congestion in the morning peak hour.** `equilibrium.py` routes the same 7:00-7:59 a.m. commute car trips (222,123 cars) with congestion. Each road direction gets an hourly capacity: its lanes from OpenStreetMap (tagged on all freeways and most main roads; one lane each way assumed elsewhere, and freeway main lines taken as at least two lanes each way, because one-lane tags on short pieces otherwise became false bottlenecks) times a per-lane figure for its road type, from 1,900 cars an hour on a freeway lane to 600 on a collector. **The per-lane capacities are our planning-level assumptions** (`CAPACITY_PER_LANE` in equilibrium.py; `TODO` source them). Travel time rises with traffic by the Bureau of Public Roads curve, t = t0 × (1 + 0.15 × (volume/capacity)^4), and drivers are moved to faster routes until none could save time by switching: Wardrop's user equilibrium, solved with the Frank-Wolfe algorithm (Sheffi 1985). The run stopped after 17 rounds with a relative gap of 0.49% ([congestion_iterations.csv](congestion_iterations.csv)).
+
+Two choices keep each tract's single loading point from creating false jams: residential and unclassified streets are left uncongested, as connectors are in regional models (in a first run they carried 86% of all delay); and each work tract's arrivals are spread over up to four points placed where its jobs are (job-weighted clusters of its census blocks, from LODES), so one street doesn't take a whole job centre's traffic.
+
+**Background traffic.** Commuters between tracts are only part of the morning traffic; errands, school runs, deliveries and through traffic use the same roads. `background.py` measures what the traffic counts show beyond the modelled commuters and loads it onto every road before the commuters are routed, so it takes up capacity ([background_by_road_type.csv](background_by_road_type.csv)). At each count, background = counted 7-8 a.m. traffic minus modelled commuters (a commute-only run, `equilibrium.py --no-background --out _commute_only`), per lane; each road type gets the median. A difference, not a ratio, so a road the model leaves nearly empty still gets its background.
+
+| Road type | Background, vehicles per lane in the hour | From | Middle half of counts |
+| --- | --- | --- | --- |
+| Primary arterials | 183 | 227 SDOT morning peak-hour counts | 86 to 269 |
+| Secondary arterials | 159 | 453 SDOT counts | 62 to 261 |
+| Collectors | 112 | 425 SDOT counts | 49 to 184 |
+| Freeways | 103 | 379 WSDOT counts | -240 to 418 |
+| Trunk highways | 103 | 91 WSDOT counts | -19 to 184 |
+| Ramps and other links | as their main road type | (assumption) | |
+| Local streets | none | not congested here | |
+
+- **WSDOT counts are daily,** so they are turned into a peak hour with Seattle's own share: the 7-8 a.m. hour carries 7.1% of a weekday's traffic on Seattle arterials (median AMPK / AWDT over 1,161 counts; middle half 6.5% to 8.0%). WSDOT's are averages over all days, so this slightly understates weekday freeway traffic.
+- **Seattle's values hold in the suburbs.** WSDOT counts on state routes that are arterials, mostly outside Seattle, weren't used to set them: they show 151 vehicles per lane on primary roads (against 183 from Seattle) and 169 on secondary roads (against 159) ([background_check.csv](background_check.csv)).
+- **Freeways get little,** because on 40% of freeway counts the model's commuters alone already exceed the count: the model overloads I-405 and parts of I-5.
+
+Peak-hour traffic against road capacity ([capacity_by_road_type.csv](capacity_by_road_type.csv); commuters only in [capacity_by_road_type_commute_only.csv](capacity_by_road_type_commute_only.csv)), at equilibrium:
+
+| Road type | Share of capacity used, commuters only | with background | Road-direction km over capacity, commuters only | with background |
+| --- | --- | --- | --- | --- |
+| Freeways | 32.4% | 38.2% | 172 | 192 |
+| Freeway ramps | 24.5% | 31.8% | 49 | 51 |
+| Primary arterials | 22.3% | 44.4% | 122 | 184 |
+| Secondary arterials | 11.1% | 33.7% | 77 | 152 |
+| Collectors | 4.6% | 23.4% | 25 | 64 |
+
+![How full each road is with 7-8 a.m. commuters, at equilibrium](map-crowding-central.png)
+
+![Morning commute car trips with congestion, King, Pierce and Snohomish counties](map-congested-region.png)
+
+- **Background traffic fills the arterials.** Primary arterials go from 22% to 44% of capacity used, and twice as many kilometres of secondary arterial are over capacity.
+- **Congestion moves commuters onto arterials, less so with background.** The freeway share of commuters' vehicle-km falls from 71% with free-flow routes to 67% at equilibrium either way ([congestion_summary.csv](congestion_summary.csv)).
+- **Trips take longer:** the average peak-hour commute by car is 25.4 minutes at equilibrium with background traffic, 24.7 without it and 21.3 with no congestion (94,071 commuter vehicle-hours). Background traffic adds 4.4 million vehicle-km in the hour and loses 1,324 vehicle-hours of its own to congestion; all traffic together loses 14,620 vehicle-hours, against 10,775 with commuters only.
+- **The counts:** with commuters only, rank correlations at equilibrium are 0.83 on interstates, 0.88 on other state routes, 0.60 on Seattle arterials (all-day counts) and 0.55 against SDOT's morning peak-hour counts ([congestion_count_fit.csv](congestion_count_fit.csv)). Adding background raises the Seattle figures to 0.71 and 0.67, but that is partly circular, since the background comes from those counts; on other state routes, the nearest to an independent test, it stays at 0.88.
+- **The maps above still show commuters only.**
+
+**Bottlenecks.** Averages hide where congestion actually is, so `bottlenecks.py` finds each continuous stretch of one road, in one direction, where the 7-8 a.m. traffic at equilibrium (commuters and background) exceeds capacity, and ranks the stretches by the delay they cause (vehicle-hours lost on the stretch by all traffic; [bottlenecks.csv](bottlenecks.csv)). There are 1,020 such stretches (662 with commuters only); together they hold 12,437 of the 14,620 vehicle-hours of delay, and the worst 20 hold 8,317. The places named are the nearest of a list of city centres to each end, only to say roughly where a stretch is.
+
+| Rank | Road | Direction | Roughly from-to | km | Delay, vehicle-hours | Peak traffic an hour (of it background) / capacity |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | I-5 | northbound | Federal Way to Seattle | 34.7 | 2,106 | 12,417 (412) / 7,600 (1.63) |
+| 2 | I-5 | southbound | Shoreline to Seattle | 19.2 | 1,657 | 10,325 (309) / 5,700 (1.81) |
+| 3 | I-405 | southbound | Bothell to Bellevue | 18.0 | 1,082 | 12,079 (412) / 7,600 (1.59) |
+| 4 | I-405 | northbound | Renton to Bellevue | 17.1 | 941 | 9,542 (309) / 5,700 (1.67) |
+| 5 | SR 167 | northbound | Auburn to Renton | 18.8 | 633 | 5,726 (206) / 3,800 (1.51) |
+| 6 | I-5 (ramp) | eastbound | Tacoma to Federal Way | 11.6 | 425 | 2,545 (103) / 1,400 (1.82) |
+| 7 | SR 167 | northbound | Puyallup to Auburn | 11.6 | 387 | 7,803 (309) / 5,700 (1.37) |
+| 8 | SR 99 | southbound | Seattle | 5.4 | 126 | 6,205 (309) / 5,100 (1.22) |
+| 9 | SR 161 | northbound | Puyallup | 5.6 | 116 | 2,443 (365) / 1,600 (1.53) |
+| 10 | I-405 | southbound | Bellevue to Renton | 7.4 | 114 | 5,201 (206) / 3,800 (1.37) |
+
+![The 20 worst morning bottlenecks](map-bottlenecks.png)
+
+- **The same freeway corridors dominate,** now longer: I-5 northbound is one jam from Federal Way to Seattle (two stretches with commuters only), and SR 167 northbound reaches Renton. The five worst stretches lose 940 to 2,110 vehicle-hours each in the hour.
+- **The pattern is still commuting toward the job centres:** almost every top bottleneck runs toward Seattle or Bellevue.
+- **Read the numbers as relative.** Background traffic is an average per lane for each road type, and capacities are assumptions, so the ranking is more reliable than the delay figures.
+
+**Arterial and collector bottlenecks.** Freeways hold 63% of bottleneck delay (7,852 vehicle-hours over 43 stretches). Arterials and collectors now have 879 bottleneck stretches (526 with commuters only), losing 3,054 vehicle-hours together, twice as much as before; ramps lose 1,530. [bottlenecks_arterial.csv](bottlenecks_arterial.csv) ranks arterials and collectors on their own:
+
+| Arterial rank (overall) | Road | Direction | Roughly | km | Delay, vehicle-hours | Peak traffic an hour (of it background) / capacity | Possible loading artifact |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 (9) | SR 161 | northbound | Puyallup | 5.6 | 116 | 2,443 (365) / 1,600 (1.53) | |
+| 2 (16) | Canyon Road East | northbound | Puyallup | 6.9 | 69 | 3,282 (548) / 2,400 (1.37) | |
+| 3 (17) | SR 99 | northbound | Kent to Tukwila | 3.1 | 68 | 2,530 (365) / 1,600 (1.58) | |
+| 4 (19) | SR 204 | southbound | Everett | 2.7 | 58 | 1,244 (183) / 800 (1.56) | |
+| 5 (33) | SR 164 | westbound | Auburn | 5.3 | 33 | 930 (159) / 700 (1.33) | |
+| 6 (35) | SR 99 | northbound | Tukwila | 0.9 | 31 | 2,698 (365) / 1,600 (1.69) | yes |
+| 7 (36) | SR 161 | northbound | Puyallup | 3.6 | 31 | 1,092 (183) / 800 (1.36) | |
+| 8 (37) | SR 9 | southbound | Mill Creek to Bothell | 3.0 | 31 | 2,007 (365) / 1,600 (1.25) | |
+| 9 (38) | Sahalee Way NE | northbound | Sammamish to Redmond | 1.5 | 31 | 1,189 (159) / 700 (1.70) | |
+| 10 (41) | Coal Creek Parkway SE | northbound | Bellevue | 2.0 | 28 | 2,092 (365) / 1,600 (1.31) | |
+
+![The 20 worst arterial and collector bottlenecks](map-bottlenecks-arterial.png)
+
+- **The worst arterial bottlenecks are still suburban state highways and the roads feeding the freeways:** SR 161 and Canyon Road in Puyallup, SR 99 and SR 181 between Kent and Tukwila, SR 204 and SR 9 in Snohomish County, SR 164 near Auburn. With background traffic the top ones lose two to three times as much time, and more of them now reach the overall top 20 (SR 161, Canyon Road, SR 99, SR 204).
+- **Possible loading artifacts are flagged.** A stretch under 1 km that starts or ends within 400 m of a point where a tract's trips enter the network may be jammed only because the model puts that whole tract's trips there. The flag is broad: in denser areas most short stretches are near a loading point, so 687 of the 1,020 stretches (2,111 vehicle-hours) are flagged.
+- **Arterials are where this model is weakest:** the per-lane capacity stands in for traffic signals, and the background is one average per lane for each road type, so a busy arterial gets no more than a quiet one of the same type and width.
+
+**To rerun,** from the repository folder: the fetch scripts of the LODES, travel-time, travel-mode and departure-time datasets, then `python library/maps/puget-sound-commute-road-volumes/assign.py` (needs `python -m pip install osmium`; takes about 3 minutes the first time) and `map.py`; for congestion, `equilibrium.py --no-background --out _commute_only` after assign.py (about 20 minutes), compare_counts.py, `background.py`, then `equilibrium.py` (with background; `--scale` multiplies commute demand), then `bottlenecks.py`, map.py and compare_counts.py again; for the count check, the fetch scripts of the two count datasets and then `compare_counts.py`. Without the travel-mode data, assign.py counts every commuter as a car; without the departure times, it skips time of day. The segment-level results and the location-by-location comparison stay in `raw/` (about 100 MB, not committed); segments.csv there keeps both car trips and commuters as if all drove.
 
 ## Limits
 
@@ -78,14 +160,15 @@ Vehicles per worker count a carpooler as a fraction of a car (half for a 2-perso
 - **Leaving time, not road time.** Trips are placed in the hour the commuter leaves home, not the hour they pass each road; on long commutes that can be an hour later. Evening trips have no time of day, because the survey doesn't ask when people leave work.
 - **Several sources for one trip.** Modes and departure times come from the ACS (2020-2024 averages, by home tract) and are applied to LODES 2024 job flows, as if every job holder commuted like their tract's average worker. Departure times cover workers who don't work from home, of all modes.
 - **Commutes only.** Other trips (school, shopping, errands, freight) are left out, so these numbers are not traffic volumes and are lower than traffic counts.
-- **No traffic.** All-or-nothing assignment sends everyone between two places onto the single fastest route, so freeways get more and parallel roads less than in reality, where congestion spreads traffic out. The standard improvement is equilibrium assignment, in which no driver can save time by switching route (Wardrop 1952). It needs road capacities and a congestion function.
+- **No traffic in the all-day maps.** All-or-nothing assignment sends everyone between two places onto the single fastest route, so freeways get more and parallel roads less than in reality. Only the morning peak hour is routed with congestion (equilibrium assignment, in which no driver can save time by switching route; Wardrop 1952).
+- **Background traffic is an average.** Other traffic at 7-8 a.m. is one figure per lane for each road type, from Seattle arterial counts and WSDOT freeway counts, and it doesn't reroute around congestion; suburban county roads have no counts here. The run also treats an hour's departures as if they were all on the road at once, and its capacities are assumptions.
 - **One point per tract.** Each tract's trips start and end at one point, so local streets look empty: only 22% of segments carry 10 or more commuters. Read the map for freeways and arterials, not neighbourhood streets.
 - **Same-tract commutes are left out** (40,276 workers), and so are Vashon Island's commuters (3,390), because Vashon has no road link to the mainland without the ferry.
 
 ## Next steps
 
 1. **Mode choice by trip.** Replace the home-tract mode shares with a mode-choice model that compares each trip's driving and transit times, fitted to tract-to-tract mode data. **Tract-to-tract travel modes (CTPP), on hold.** Census Transportation Planning Products 2017-2021 (AASHTO) has home-tract-to-work-tract commute flows with travel mode (Part 3 flow tables; tract to tract is among its flow geographies). Its privacy protection swaps values between nearby areas, rounds results and publishes a tract pair only if at least 3 survey respondents made that trip, so it suits patterns over many pairs. Two ways to get it: the CTPP data portal's API, which needs a free API key from registering at ctppdata.transportation.org, or the nationwide Part 3 bulk file, about 18 GB, from https://downloads.transportation.org/CensusData/. `TODO` before using it: the exact flow table and its mode categories, and AASHTO's terms of use. Paused on 2026-12-08; the tract mode shares (step 1) are in use meanwhile.
-2. **Congestion.** Equilibrium assignment with road capacities, checked against the WSDOT and SDOT counts.
+2. **Congestion, further.** Done for the morning peak hour. Background traffic from counts is in (one average per lane by road type). Next: source the per-lane capacities, model other trip purposes (NCHRP Report 716) in place of the count average, load home tracts at several points too (work tracts already are), and feed the congested driving times back into the gravity and mode-choice models.
 
 ## Sources
 
@@ -103,6 +186,11 @@ Vehicles per worker count a carpooler as a fraction of a car (half for a 2-perso
 | Seattle arterial traffic counts, 2024 snapshot | [seattle-arterial-traffic-volumes-2024](../../datasets/seattle-arterial-traffic-volumes-2024/README.md) (SDOT) | AWDT | 2026-12-08 | TODO |
 | Comparison with counts | This map: compare_counts.py | count_fit.csv; figure-counts.png | 2026-12-08 | TODO |
 | Time leaving home for work, by tract | [puget-sound-tract-departure-times](../../datasets/puget-sound-tract-departure-times/README.md) (ACS 2020-2024, B08302) | raw/departure_times_full.csv; departure_times_region.csv | 2026-12-08 | TODO |
+| Travel time grows with volume over capacity as t = t0 × (1 + 0.15 (v/c)^4) | U.S. Bureau of Public Roads (1964), Traffic Assignment Manual, U.S. Department of Commerce | TODO page (not opened by our agent) | 2026-12-09 | TODO |
+| Frank-Wolfe algorithm for user equilibrium | Sheffi (1985), as above | TODO page | 2026-12-09 | TODO |
+| Bottlenecks: stretches over capacity, ranked by delay, overall and on arterials | This map: bottlenecks.py | bottlenecks.csv; bottlenecks_arterial.csv; map-bottlenecks.png; map-bottlenecks-arterial.png | 2026-12-09 | TODO |
+| Background traffic per lane by road type; morning peak-hour share of weekday traffic (7.1%); suburban check | This map: background.py, from the SDOT and WSDOT count datasets | background_by_road_type.csv; background_check.csv | 2026-12-09 | TODO |
+| Peak-hour volumes with congestion, capacity use, roads over capacity, count fit | This map: equilibrium.py; compare_counts.py | congestion_summary.csv; capacity_by_road_type.csv; roads_over_capacity.csv; congestion_count_fit.csv | 2026-12-09 | TODO |
 | SDOT morning peak-hour volumes | [seattle-arterial-traffic-volumes-2024](../../datasets/seattle-arterial-traffic-volumes-2024/README.md) | AMPK | 2026-12-08 | TODO |
 
 Credits: road data © OpenStreetMap contributors (ODbL).
