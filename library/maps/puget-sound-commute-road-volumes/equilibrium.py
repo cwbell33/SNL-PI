@@ -6,7 +6,8 @@ scripts of the LODES, travel-mode and departure-time datasets:
 
     python library/maps/puget-sound-commute-road-volumes/equilibrium.py [--scale 1.0]
 
-Demand: commute car trips leaving home 7:00-7:59 a.m., as on the peak-hour maps: observed
+Demand: commute car trips leaving home 7:00-7:59 a.m., as on the peak-hour maps (each work
+tract's arrivals spread over up to WORK_POINTS job-weighted points): observed
 2024 flows between tracts (LODES) times the home tract's vehicles per worker (ACS B08301)
 and share leaving home 7:00-7:59 (ACS B08302). --scale multiplies it, for example to see
 what other traffic would add if it followed the same pattern.
@@ -30,6 +31,7 @@ road type) and roads_over_capacity.csv (named roads with the most kilometres ove
 """
 import argparse
 import csv
+import gzip
 import math
 import pickle
 import re
@@ -40,6 +42,7 @@ import numpy as np
 from pyproj import Transformer
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
+from scipy.cluster.vq import kmeans2
 from scipy.spatial import cKDTree
 
 HERE = Path(__file__).parent
@@ -49,6 +52,11 @@ FLOWS = DATA / "puget-sound-commute-flows-lodes" / "raw" / "tract_flows_full_202
 TRACTS = DATA / "puget-sound-commute-flows-lodes" / "tracts.csv"
 MODES = DATA / "puget-sound-tract-commute-modes" / "raw" / "commute_modes_full.csv"
 DEPARTURES = DATA / "puget-sound-tract-departure-times" / "raw" / "departure_times_full.csv"
+OD_BLOCKS = DATA / "puget-sound-commute-flows-lodes" / "raw" / "wa_od_main_JT01_2024.csv.gz"
+XWALK = DATA / "puget-sound-commute-flows-lodes" / "raw" / "wa_xwalk.csv.gz"
+# Arrivals at each work tract are spread over up to this many points, placed where its jobs are
+# (job-weighted clusters of its census blocks), so one street doesn't take a whole job centre's traffic.
+WORK_POINTS = 4
 MAX_SNAP_M = 4000  # as in assign.py: leaves out Vashon Island
 VEHICLES_PER_WORKER = {"B08301_003": 1, "B08301_005": 1 / 2, "B08301_006": 1 / 3, "B08301_007": 1 / 4,
                        "B08301_008": 1 / 5.5, "B08301_009": 1 / 7, "B08301_016": 1, "B08301_017": 1}
@@ -59,6 +67,7 @@ CAPACITY_PER_LANE = {"motorway": 1900, "trunk": 1700, "motorway_link": 1400, "tr
                      "tertiary": 600, "tertiary_link": 600, "unclassified": 500, "residential": 400,
                      "living_street": 300}
 DEFAULT_LANES = {"motorway": 2, "trunk": 2}  # per direction; everything else 1
+MIN_FREEWAY_LANES = 2
 # Local streets work as the links between each tract's single loading point and the main roads, so
 # they are not congested here, as connectors aren't in regional models; otherwise one street would
 # carry a whole tract's commute and dominate the delay.
@@ -83,7 +92,49 @@ def direction_lanes(s, d):
         n = lanes(s["lanes_fwd"] if d == 1 else s["lanes_back"])
         if n is None and total:
             n = max(1, total // 2)
-    return n or DEFAULT_LANES.get(s["hw"], 1)
+    n = n or DEFAULT_LANES.get(s["hw"], 1)
+    # Freeway main lines are at least two lanes each way here: one-lane tags on short pieces (lane drops,
+    # mis-tags) otherwise become false bottlenecks.
+    return max(n, MIN_FREEWAY_LANES) if s["hw"] in ("motorway", "trunk") else n
+
+
+def spread_work_points(names, tree, main_part, node_of):
+    """For each tract: [(network node, share of its arrivals)], from job-weighted clusters of its blocks."""
+    block = {}
+    with gzip.open(XWALK, "rt", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            block[r["tabblk2020"]] = (r["trct"], float(r["blklatdd"]), float(r["blklondd"]))
+    jobs = defaultdict(float)
+    tracts = set(names)
+    with gzip.open(OD_BLOCKS, "rt", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if block[r["h_geocode"]][0] in tracts and block[r["w_geocode"]][0] in tracts:
+                jobs[r["w_geocode"]] += int(r["S000"])
+    by_tract = defaultdict(list)
+    for b, n in jobs.items():
+        t, lat, lon = block[b]
+        by_tract[t].append((lat, lon, n))
+    out = {}
+    for t in names:
+        pts = by_tract.get(t)
+        if not pts or len(pts) < 2:
+            out[t] = [(node_of[t], 1.0)]
+            continue
+        lat, lon, w = (np.array(c) for c in zip(*pts))
+        x, y = to_m.transform(lon, lat)
+        xy = np.column_stack([x, y])
+        k = min(WORK_POINTS, len(pts))
+        reps = np.repeat(xy, np.maximum(1, np.round(w / w.sum() * 200).astype(int)), axis=0)  # weight by jobs
+        centres, _ = kmeans2(reps, k, minit="++", seed=1)
+        lab = np.argmin(((xy[:, None, :] - centres[None, :, :]) ** 2).sum(-1), axis=1)
+        share = defaultdict(float)
+        for c in range(k):
+            m = lab == c
+            if m.any():
+                cx, cy = np.average(xy[m], axis=0, weights=w[m])
+                share[int(main_part[tree.query([cx, cy])[1]])] += w[m].sum() / w.sum()
+        out[t] = list(share.items())
+    return out
 
 
 def read(path):
@@ -147,11 +198,14 @@ def main():
         vpw = veh_num.get(t, 0) / tot if tot else region_vpw
         pk = sum(dep[t].get(v, 0) for v in PEAK_VARS) / dtot if dtot else region_peak
         rate[t] = vpw * pk * args.scale
+    work_points = spread_work_points(names, tree, main_part, node_of)
     demand = defaultdict(dict)
     for r in read(FLOWS):
         h, w = r["home_tract"], r["work_tract"]
         if h != w and h not in left_out and w not in left_out:
-            demand[node_of[h]][node_of[w]] = demand[node_of[h]].get(node_of[w], 0) + int(r["workers"]) * rate[h]
+            for node, share in work_points[w]:
+                o = demand[node_of[h]]
+                o[node] = o.get(node, 0) + int(r["workers"]) * rate[h] * share
     total = sum(sum(d.values()) for d in demand.values())
     print(f"{len(eu):,} road directions; peak-hour commute car trips {total:,.0f}")
 
