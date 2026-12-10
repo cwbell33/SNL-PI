@@ -39,7 +39,7 @@ code: [mode_choice.py, bootstrap.py]
 | Route characteristics | trip parts and rail plus expected minutes late and minutes on crowded stretches |
 
 - **Times:** free-flow driving and median 7-9 a.m. transit times between tract points ([travel times](../../datasets/puget-sound-tract-travel-times/README.md)); for the trip-part versions, the transit map's frequency-based network (`transit_assign.py --skims`): waiting is half the headway, capped at 30 minutes, so it stands for frequency, and riding minutes for scheduled speed.
-- **Route characteristics** ([route_characteristics.csv](../../maps/puget-sound-commute-transit-routes/route_characteristics.csv)): expected minutes late are riding minutes on each King County Metro route times the weekday share of its trips Metro reports as late ([Metro reliability](../../datasets/king-county-metro-route-ridership/README.md)); other agencies count as never late, for want of data. Crowded minutes are minutes on stretches where the transit map's modelled commuters exceed **assumed** capacities.
+- **Route characteristics** ([route_characteristics.csv](../../maps/puget-sound-commute-transit-routes/route_characteristics.csv)): expected minutes late are riding minutes on each King County Metro route times the weekday share of its trips Metro reports as late ([Metro reliability](../../datasets/king-county-metro-route-ridership/README.md)); other agencies count as never late, for want of data. Crowded minutes are minutes on stretches where the transit map's modelled commuters, plus Metro's riders who aren't commuting between tracts in the morning window (from Metro's route ridership and [NHTS 2022](../../datasets/nhts-2022-transit-time-of-day/README.md) timing), exceed **assumed** capacities.
 - **Densities:** job density (jobs per km² of land, [LODES](../../datasets/puget-sound-commute-flows-lodes/README.md) and [tract areas](../../datasets/puget-sound-tract-population/README.md)) stands in for the cost and difficulty of parking at work; population density for how many households have cars. We have data on neither.
 
 **Fitting.** Census mode data exist only by home tract, so each tract's predicted share is the average of P over the tract's observed 2024 commutes to other tracts, weighted by commuters (LODES), and the parameters are chosen to best match the transit share of each tract's car and transit commuters ([travel modes by tract](../../datasets/puget-sound-tract-commute-modes/README.md), ACS 2020-2024): a grouped binomial likelihood, the standard way to calibrate a logit to zonal shares. All versions are fitted on the same 713 tracts; 147 tracts are left out because one of the networks finds no transit trip to any of their work tracts (they are mostly far from a stop, where riders would drive to park-and-ride; they hold 3,874 transit and 257,670 car commuters).
@@ -51,25 +51,25 @@ code: [mode_choice.py, bootstrap.py]
 | Parameters | 2 | 4 | 7 | 8 | 6 | 10 |
 | Correlation with observed tract shares | 0.78 | 0.83 | 0.83 | 0.83 | 0.83 | 0.83 |
 | Weighted error in tract shares | 6.2 points | 5.5 | 5.5 | 5.5 | 5.5 | 5.5 |
-| Same, on a third of tracts left out of fitting | 6.7 | 5.3 | 5.3 | 5.3 | 5.3 | 5.3 |
+| Same, on a third of tracts left out of fitting | 6.7 | 5.3 | 5.3 | 5.3 | 5.3 | 5.4 |
 | Likelihood improvement over one regional share (rho-squared) | 0.106 | 0.116 | 0.116 | 0.116 | 0.116 | 0.117 |
 
 **The regression** ([standard_errors.csv](standard_errors.csv)): coefficients on the log-odds of choosing transit, with standard errors in brackets and 95% intervals from 500 refits on tracts drawn with replacement (`bootstrap.py`). Resampling tracts, not commuters, because the information comes from 713 tract shares; textbook standard errors that count every commuter would be far too small.
 
 | Term (unit) | Time only | Time and densities | Trip parts | Trip parts and rail | Time difference and trip parts (used) | Route characteristics |
 | --- | --- | --- | --- | --- | --- | --- |
-| Constant | 0.851 (0.196) | -5.882 (0.924) | -7.010 (0.926) | -7.022 (0.946) | -7.000 (0.925) | -6.102 (1.122) |
+| Constant | 0.851 (0.196) | -5.882 (0.924) | -7.010 (0.926) | -7.022 (0.946) | -7.000 (0.925) | -5.975 (1.103) |
 | Transit minus driving (min) | -0.0642 (0.0046) | -0.0368 (0.0040) | | | | |
 | Riding minus driving (min) | | | | | -0.0409 (0.0057) | |
-| Riding (min) | | | -0.0407 (0.0067) | -0.0395 (0.0076) | | -0.0558 (0.0108) |
-| Waiting and walking (min) | | | -0.0253 (0.0047) | -0.0259 (0.0048) | -0.0252 (0.0044) | -0.0282 (0.0049) |
-| Boardings | | | -0.241 (0.104) | -0.270 (0.108) | -0.237 (0.097) | -0.161 (0.107) † |
-| Driving (min) | | | 0.0412 (0.0101) | 0.0402 (0.0138) † | | 0.0424 (0.0131) † |
-| On rail (min, on top of riding) | | | | 0.0091 (0.0062) † | | 0.0214 (0.0077) |
-| Expected late (min) | | | | | | 0.0272 (0.0246) † |
-| On crowded stretches (min) | | | | | | 0.0368 (0.0101) |
-| ln(job density at work) | | 0.254 (0.067) | 0.288 (0.065) | 0.291 (0.065) | 0.288 (0.065) | 0.221 (0.084) |
-| ln(population density at home) | | 0.422 (0.059) | 0.545 (0.063) | 0.542 (0.063) | 0.544 (0.062) | 0.504 (0.061) |
+| Riding (min) | | | -0.0407 (0.0067) | -0.0395 (0.0076) | | -0.0563 (0.0108) |
+| Waiting and walking (min) | | | -0.0253 (0.0047) | -0.0259 (0.0048) | -0.0252 (0.0044) | -0.0277 (0.0049) |
+| Boardings | | | -0.241 (0.104) | -0.270 (0.108) | -0.237 (0.097) | -0.169 (0.105) † |
+| Driving (min) | | | 0.0412 (0.0101) | 0.0402 (0.0138) † | | 0.0421 (0.0135) † |
+| On rail (min, on top of riding) | | | | 0.0091 (0.0062) † | | 0.0218 (0.0077) |
+| Expected late (min) | | | | | | 0.0173 (0.0229) † |
+| On crowded stretches (min) | | | | | | 0.0366 (0.0097) |
+| ln(job density at work) | | 0.254 (0.067) | 0.288 (0.065) | 0.291 (0.065) | 0.288 (0.065) | 0.217 (0.082) |
+| ln(population density at home) | | 0.422 (0.059) | 0.545 (0.063) | 0.542 (0.063) | 0.544 (0.062) | 0.495 (0.062) |
 
 † the 95% interval includes zero. The intervals are percentiles of the refits and can be lopsided: for driving minutes in trip parts and rail, -0.006 to 0.050.
 
@@ -78,7 +78,7 @@ code: [mode_choice.py, bootstrap.py]
 - **What the trip-part versions say, in minutes of riding** ([ratios.csv](ratios.csv), with 95% intervals in [ratio_intervals.csv](ratio_intervals.csv); time difference and trip parts):
   - a boarding costs about **6 minutes** of riding (95% interval 2 to 12): clearly a penalty, but its size is poorly pinned down;
   - a minute waiting or walking counts as only **0.6 minutes** of riding (0.41 to 0.86), so the model rules out the roughly two-to-one weight studies often find. Studies usually find waiting and walking weigh **more** than riding, often about twice as much (`TODO` source and compare). Our waits are modelled from headways, not observed, and tracts with frequent service differ in many other ways, so we don't trust this number.
-- **Lateness and crowding come out backwards** (route characteristics version): more expected lateness and more crowded minutes go with **more** transit use. For lateness the interval includes zero (no detectable effect); for crowding it doesn't. That is reverse causation, not a finding that riders like late, full buses: the busiest routes run in the densest, most congested corridors, so they are both late and crowded, and the crowding is computed from the model's own riders. These two terms are left out of predictions until we have lateness for other agencies and crowding from observed loads.
+- **Lateness and crowding come out backwards** (route characteristics version): more expected lateness and more crowded minutes go with **more** transit use. For lateness the interval includes zero (no detectable effect); for crowding it doesn't. That is reverse causation, not a finding that riders like late, full buses: the busiest routes run in the densest, most congested corridors, so they are both late and crowded, and crowding grows with ridership. Adding Metro's observed riders who aren't commuting between tracts to the crowding doesn't change this (0.037 with them, 0.037 without): crowded routes are the popular ones, whoever's riders are counted. Separating the two would take something that changes crowding without changing demand, such as a service change. These two terms stay out of predictions.
 - **The highest-transit tracts are underpredicted.** The 24 tracts where 41% to 73% of car and transit commuters take transit are predicted at 8% to 42%, with a median of 31% ([tract_fit.csv](tract_fit.csv)): the model pulls extremes toward the middle, and misses whatever makes those neighbourhoods different (for example fewer cars per household).
 - **Rail is left out of the version used.** With rail and driving tied as above, a minute on rail counts as about 0.8 minutes on a bus, but the 95% interval (0.3 to 1.05) reaches 1, so the extra pull of rail beyond its speed and frequency can't be told apart from none. Dropping it costs 67 log-likelihood points and leaves the held-out error at 5.3 points. Rail trips still get their advantage through shorter riding and waiting minutes. The estimate may be pulled toward zero because the transit trips come from 2027 timetables while the commute shares are from 2020-2024, mostly before the 2 Line and the light rail extensions beyond Northgate and Angle Lake opened (`TODO` source the opening dates); timetables from fall 2024 (on hold) would test it fairly. The rail estimates stay in the trip parts and rail and route characteristics columns.
 - **Sensitivity** ([sensitivity.csv](sensitivity.csv), time difference and trip parts): the model's regional transit share of car and transit commutes between tracts is 7.77%. Halving every wait (doubling frequency, walking unchanged) raises it to 8.98%; riding 10% faster, to 8.44%; every drive 10% slower, to 8.16%. Since the model undervalues waiting compared with the literature, the frequency effect is more likely understated than overstated. The model's regional share is above the Census figure (7.0%) because the Census share covers every commute, including those within a tract or leaving the region.

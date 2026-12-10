@@ -26,13 +26,13 @@ time difference and trip parts,wait_and_walk_min,-0.02516,0.00442,-0.03375,-0.01
 time difference and trip parts,boardings,-0.23727,0.09744,-0.44115,-0.07169,0.998
 time difference and trip parts,ln_job_density_work,0.28771,0.06495,0.17669,0.42333,1.000
 time difference and trip parts,ln_population_density_home,0.54391,0.06240,0.42262,0.66267,1.000
-route characteristics,constant,-6.10225,1.12230,-8.43739,-4.11955,1.000
-route characteristics,ride_min,-0.05581,0.01079,-0.07611,-0.03305,1.000
-route characteristics,wait_and_walk_min,-0.02819,0.00490,-0.03643,-0.01810,1.000
-route characteristics,boardings,-0.16099,0.10705,-0.39784,0.01980,0.950
-route characteristics,car_min,0.04244,0.01313,-0.00098,0.05382,0.974
-route characteristics,rail_min,0.02143,0.00768,0.00765,0.03835,0.994
-route characteristics,late_min,0.02723,0.02456,-0.02017,0.07766,0.896
-route characteristics,crowded_min,0.03682,0.01006,0.01688,0.05784,1.000
-route characteristics,ln_job_density_work,0.22061,0.08427,0.07584,0.39644,0.998
-route characteristics,ln_population_density_home,0.50410,0.06147,0.38944,0.61869,1.000
+route characteristics,constant,-5.97458,1.10281,-8.25983,-4.01983,1.000
+route characteristics,ride_min,-0.05633,0.01084,-0.07733,-0.03415,1.000
+route characteristics,wait_and_walk_min,-0.02769,0.00487,-0.03591,-0.01757,1.000
+route characteristics,boardings,-0.16935,0.10482,-0.40607,0.00081,0.972
+route characteristics,car_min,0.04211,0.01350,-0.00381,0.05260,0.964
+route characteristics,rail_min,0.02178,0.00774,0.00818,0.03813,0.996
+route characteristics,late_min,0.01732,0.02290,-0.02517,0.06495,0.792
+route characteristics,crowded_min,0.03663,0.00965,0.01838,0.05671,1.000
+route characteristics,ln_job_density_work,0.21652,0.08203,0.07394,0.38812,0.994
+route characteristics,ln_population_density_home,0.49508,0.06228,0.38015,0.61000,1.000

@@ -1,0 +1,49 @@
+purpose,start_hour,weighted_share,unweighted_trips
+commute (home-based work),00:00-00:59,0.0000,<10
+commute (home-based work),01:00-01:59,0.0000,<10
+commute (home-based work),02:00-02:59,0.0000,<10
+commute (home-based work),03:00-03:59,0.0000,<10
+commute (home-based work),04:00-04:59,0.0000,<10
+commute (home-based work),05:00-05:59,0.0065,<10
+commute (home-based work),06:00-06:59,0.0306,<10
+commute (home-based work),07:00-07:59,0.1737,15
+commute (home-based work),08:00-08:59,0.1434,12
+commute (home-based work),09:00-09:59,0.0404,<10
+commute (home-based work),10:00-10:59,0.0000,<10
+commute (home-based work),11:00-11:59,0.0284,<10
+commute (home-based work),12:00-12:59,0.0389,<10
+commute (home-based work),13:00-13:59,0.0000,<10
+commute (home-based work),14:00-14:59,0.0151,<10
+commute (home-based work),15:00-15:59,0.1852,<10
+commute (home-based work),16:00-16:59,0.1388,11
+commute (home-based work),17:00-17:59,0.0585,<10
+commute (home-based work),18:00-18:59,0.0387,<10
+commute (home-based work),19:00-19:59,0.0099,<10
+commute (home-based work),20:00-20:59,0.0350,<10
+commute (home-based work),21:00-21:59,0.0356,<10
+commute (home-based work),22:00-22:59,0.0214,<10
+commute (home-based work),23:00-23:59,0.0000,<10
+other,00:00-00:59,0.0000,<10
+other,01:00-01:59,0.0162,<10
+other,02:00-02:59,0.0000,<10
+other,03:00-03:59,0.0000,<10
+other,04:00-04:59,0.0000,<10
+other,05:00-05:59,0.0014,<10
+other,06:00-06:59,0.0131,<10
+other,07:00-07:59,0.0955,20
+other,08:00-08:59,0.0804,18
+other,09:00-09:59,0.0394,15
+other,10:00-10:59,0.1479,20
+other,11:00-11:59,0.0376,<10
+other,12:00-12:59,0.1157,17
+other,13:00-13:59,0.0852,<10
+other,14:00-14:59,0.0476,14
+other,15:00-15:59,0.1162,27
+other,16:00-16:59,0.0537,15
+other,17:00-17:59,0.0700,20
+other,18:00-18:59,0.0179,<10
+other,19:00-19:59,0.0167,<10
+other,20:00-20:59,0.0018,<10
+other,21:00-21:59,0.0314,<10
+other,22:00-22:59,0.0111,<10
+other,23:00-23:59,0.0012,<10

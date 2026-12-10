@@ -5,9 +5,9 @@ trip parts and rail,"a minute of driving, in minutes of transit riding (sign fli
 trip parts and rail,"a minute riding rail, in minutes of riding a bus",0.77
 time difference and trip parts,"a minute waiting or walking, in minutes of riding",0.62
 time difference and trip parts,"a boarding, in minutes of riding",5.8
-route characteristics,"a minute waiting or walking, in minutes of riding",0.46
-route characteristics,"a boarding, in minutes of riding",3.2
+route characteristics,"a minute waiting or walking, in minutes of riding",0.49
+route characteristics,"a boarding, in minutes of riding",3.0
 route characteristics,"a minute of driving, in minutes of transit riding (sign flipped: driving time raises transit use)",0.75
-route characteristics,"a minute riding rail, in minutes of riding a bus",0.62
-route characteristics,"an expected minute late, in minutes of riding",0.3
-route characteristics,"a minute on a crowded stretch, in minutes of riding an uncrowded one",0.41
+route characteristics,"a minute riding rail, in minutes of riding a bus",0.61
+route characteristics,"an expected minute late, in minutes of riding",-0.3
+route characteristics,"a minute on a crowded stretch, in minutes of riding an uncrowded one",0.35
