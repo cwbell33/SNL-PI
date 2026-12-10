@@ -1,0 +1,5 @@
+counts,matched,rank_correlation_free_flow,median_ratio_free_flow,rank_correlation_equilibrium,median_ratio_equilibrium
+WSDOT interstate,219,0.809,0.0674,0.821,0.0646
+WSDOT other state route,828,0.840,0.0323,0.872,0.0416
+"SDOT arterial, all-day count",1474,0.509,0.0109,0.554,0.0209
+"SDOT arterial, morning peak-hour count",1159,0.468,0.1425,0.512,0.2932

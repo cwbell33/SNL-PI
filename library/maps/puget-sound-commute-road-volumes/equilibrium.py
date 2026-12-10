@@ -1,0 +1,305 @@
+"""Morning peak-hour commute traffic with congestion: user-equilibrium assignment.
+
+Needs Python 3.9+, numpy, scipy and pyproj. Run from the repository folder, after
+assign.py here (it reuses assign.py's road network in raw/graph.pickle) and the fetch
+scripts of the LODES, travel-mode and departure-time datasets:
+
+    python library/maps/puget-sound-commute-road-volumes/equilibrium.py [--scale 1.0]
+
+Demand: commute car trips leaving home 7:00-7:59 a.m., as on the peak-hour maps: observed
+2024 flows between tracts (LODES) times the home tract's vehicles per worker (ACS B08301)
+and share leaving home 7:00-7:59 (ACS B08302). --scale multiplies it, for example to see
+what other traffic would add if it followed the same pattern.
+
+Method (Wardrop's user equilibrium, solved with the Frank-Wolfe algorithm; Sheffi 1985):
+- each road direction has a free-flow time (assign.py's speeds) and an hourly capacity
+  (local streets in UNCONGESTED excepted, which keep free-flow times):
+  lanes in that direction (OpenStreetMap `lanes`, or DEFAULT_LANES) times CAPACITY_PER_LANE;
+- travel time grows with traffic by the Bureau of Public Roads (BPR) curve,
+  t = t0 * (1 + 0.15 * (volume / capacity) ** 4);
+- drivers are moved to faster routes until no one can save time by switching; the run
+  stops when the relative gap is below GAP or after MAX_ITER rounds.
+Lane defaults and capacities per lane are our planning-level assumptions (see the README).
+
+Writes, into raw/ (not committed): ue_segments.csv, peak-hour volumes on each segment
+with free-flow routing (all-or-nothing) and at equilibrium, and the highest volume-to-
+capacity ratio of its directions; ue_directions.csv, the same for each road direction with
+lanes, capacity and free-flow and congested times. And (committed): congestion_summary.csv,
+congestion_iterations.csv, capacity_by_road_type.csv (peak traffic against capacity by
+road type) and roads_over_capacity.csv (named roads with the most kilometres over capacity).
+"""
+import argparse
+import csv
+import math
+import pickle
+import re
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+from pyproj import Transformer
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import connected_components, dijkstra
+from scipy.spatial import cKDTree
+
+HERE = Path(__file__).parent
+RAW = HERE / "raw"
+DATA = HERE.parent.parent / "datasets"
+FLOWS = DATA / "puget-sound-commute-flows-lodes" / "raw" / "tract_flows_full_2024.csv"
+TRACTS = DATA / "puget-sound-commute-flows-lodes" / "tracts.csv"
+MODES = DATA / "puget-sound-tract-commute-modes" / "raw" / "commute_modes_full.csv"
+DEPARTURES = DATA / "puget-sound-tract-departure-times" / "raw" / "departure_times_full.csv"
+MAX_SNAP_M = 4000  # as in assign.py: leaves out Vashon Island
+VEHICLES_PER_WORKER = {"B08301_003": 1, "B08301_005": 1 / 2, "B08301_006": 1 / 3, "B08301_007": 1 / 4,
+                       "B08301_008": 1 / 5.5, "B08301_009": 1 / 7, "B08301_016": 1, "B08301_017": 1}
+PEAK_VARS = ("B08302_007", "B08302_008")  # leaving home 7:00-7:29 and 7:30-7:59
+# Assumptions: vehicles per lane per hour, and lanes per direction where OpenStreetMap has none.
+CAPACITY_PER_LANE = {"motorway": 1900, "trunk": 1700, "motorway_link": 1400, "trunk_link": 1200,
+                     "primary": 800, "primary_link": 800, "secondary": 700, "secondary_link": 700,
+                     "tertiary": 600, "tertiary_link": 600, "unclassified": 500, "residential": 400,
+                     "living_street": 300}
+DEFAULT_LANES = {"motorway": 2, "trunk": 2}  # per direction; everything else 1
+# Local streets work as the links between each tract's single loading point and the main roads, so
+# they are not congested here, as connectors aren't in regional models; otherwise one street would
+# carry a whole tract's commute and dominate the delay.
+UNCONGESTED = {"residential", "unclassified", "living_street"}
+ALPHA, BETA = 0.15, 4.0  # BPR curve
+GAP, MAX_ITER = 0.005, 40
+FREEWAYS = {"motorway", "motorway_link", "trunk", "trunk_link"}
+to_m = Transformer.from_crs("EPSG:4326", "EPSG:32610", always_xy=True)
+
+
+def lanes(text):
+    m = re.match(r"\s*(\d+)", text or "")
+    return int(m.group(1)) if m else None
+
+
+def direction_lanes(s, d):
+    """Lanes in one direction (d = +1 along the way, -1 against)."""
+    total = lanes(s["lanes"])
+    if s["oneway"] in ("yes", "true", "1", "-1"):
+        n = total
+    else:
+        n = lanes(s["lanes_fwd"] if d == 1 else s["lanes_back"])
+        if n is None and total:
+            n = max(1, total // 2)
+    return n or DEFAULT_LANES.get(s["hw"], 1)
+
+
+def read(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--scale", type=float, default=1.0, help="multiply demand (default 1)")
+    ap.add_argument("--max-iter", type=int, default=MAX_ITER, help=f"most rounds (default {MAX_ITER})")
+    ap.add_argument("--out", default="", help="suffix for output files, for test runs")
+    args = ap.parse_args()
+    with open(RAW / "graph.pickle", "rb") as f:  # our own file, written by assign.py
+        segs, lines_, coords = pickle.load(f)
+    n = len(coords)
+
+    eu, ev, t0, cap, eseg, edir = [], [], [], [], [], []
+    for i, s in enumerate(segs):
+        minutes = max(s["km"] / s["kmh"] * 60, 1e-4)
+        dirs = (1,) if s["oneway"] in ("yes", "true", "1") else (-1,) if s["oneway"] == "-1" else (1, -1)
+        for d in dirs:
+            a, b = (s["u"], s["v"]) if d == 1 else (s["v"], s["u"])
+            if a != b:
+                eu.append(a); ev.append(b); t0.append(minutes); eseg.append(i); edir.append(d)
+                cap.append(direction_lanes(s, d) * CAPACITY_PER_LANE[s["hw"]])
+    eu, ev, t0, cap, eseg, edir = map(np.array, (eu, ev, t0, cap, eseg, edir))
+    order = np.lexsort((t0, ev, eu))
+    first = np.ones(len(order), bool)
+    first[1:] = (eu[order][1:] != eu[order][:-1]) | (ev[order][1:] != ev[order][:-1])
+    keep = order[first]
+    eu, ev, t0, cap, eseg, edir = eu[keep], ev[keep], t0[keep], cap[keep].astype(float), eseg[keep], edir[keep]
+    G = csr_matrix((t0, (eu, ev)), shape=(n, n))
+    assert np.array_equal(G.indices, ev) and np.allclose(G.data, t0), "edge order must match the matrix"
+    keys = eu.astype(np.int64) * n + ev
+
+    # Tracts snapped to the largest strongly connected part of the network, as in assign.py.
+    _, label = connected_components(G, directed=True, connection="strong")
+    main_part = np.flatnonzero(label == np.bincount(label).argmax())
+    nx_, ny_ = to_m.transform(coords[main_part, 1], coords[main_part, 0])
+    tree = cKDTree(np.column_stack([nx_, ny_]))
+    tr = {r["tract"]: r for r in read(TRACTS) if r["year"] == "2024"}
+    names = sorted(tr)
+    tx, ty = to_m.transform([float(tr[t]["lon"]) for t in names], [float(tr[t]["lat"]) for t in names])
+    snap_m, snap_i = tree.query(np.column_stack([tx, ty]))
+    node_of = {t: int(main_part[k]) for t, k in zip(names, snap_i)}
+    left_out = {t for t, m in zip(names, snap_m) if m > MAX_SNAP_M}
+
+    modes, dep = defaultdict(dict), defaultdict(dict)
+    for r in read(MODES):
+        modes[r["tract"]][r["variable"]] = int(r["workers"])
+    for r in read(DEPARTURES):
+        dep[r["tract"]][r["variable"]] = int(r["workers"])
+    veh_num = {t: sum(modes[t].get(v, 0) * k for v, k in VEHICLES_PER_WORKER.items()) for t in modes}
+    region_vpw = sum(veh_num.values()) / sum(modes[t].get("B08301_001", 0) for t in modes)
+    region_peak = sum(sum(dep[t].get(v, 0) for v in PEAK_VARS) for t in dep) / sum(dep[t].get("B08302_001", 0)
+                                                                                     for t in dep)
+    rate = {}
+    for t in names:
+        tot, dtot = modes[t].get("B08301_001", 0), dep[t].get("B08302_001", 0)
+        vpw = veh_num.get(t, 0) / tot if tot else region_vpw
+        pk = sum(dep[t].get(v, 0) for v in PEAK_VARS) / dtot if dtot else region_peak
+        rate[t] = vpw * pk * args.scale
+    demand = defaultdict(dict)
+    for r in read(FLOWS):
+        h, w = r["home_tract"], r["work_tract"]
+        if h != w and h not in left_out and w not in left_out:
+            demand[node_of[h]][node_of[w]] = demand[node_of[h]].get(node_of[w], 0) + int(r["workers"]) * rate[h]
+    total = sum(sum(d.values()) for d in demand.values())
+    print(f"{len(eu):,} road directions; peak-hour commute car trips {total:,.0f}")
+
+    def aon(cost):
+        """All-or-nothing: every trip on its fastest route at these times. Returns edge volumes."""
+        G.data = cost
+        load = np.zeros(len(eu))
+        for src, dests in demand.items():
+            dist, pred = dijkstra(G, indices=src, return_predecessors=True)
+            cur = np.array(list(dests.keys()))
+            w = np.array(list(dests.values()))
+            ok = np.isfinite(dist[cur]) & (cur != src)
+            cur, w = cur[ok], w[ok]
+            sf, st, sw = [], [], []
+            while len(cur):
+                p = pred[cur]
+                sf.append(p); st.append(cur); sw.append(w)
+                more = p != src
+                cur, w = p[more], w[more]
+            if sf:
+                f_, t_ = np.concatenate(sf), np.concatenate(st)
+                np.add.at(load, np.searchsorted(keys, f_.astype(np.int64) * n + t_), np.concatenate(sw))
+        return load
+
+    congests = np.array([segs[i]["hw"] not in UNCONGESTED for i in eseg])
+
+    def time(x):
+        return t0 * (1 + ALPHA * np.where(congests, x / cap, 0.0) ** BETA)
+
+    x = aon(t0.copy())
+    x_aon = x.copy()
+    hist = []
+    for it in range(1, args.max_iter + 1):
+        t = time(x)
+        y = aon(t.copy())
+        gap = float((x @ t - y @ t) / (x @ t))
+        hist.append({"iteration": it, "relative_gap": f"{gap:.5f}", "vehicle_hours": f"{x @ t / 60:.0f}"})
+        print(f"  round {it}: relative gap {gap:.4f}, vehicle-hours {x @ t / 60:,.0f}")
+        if gap < GAP:
+            break
+        d = y - x
+        lo, hi = 0.0, 1.0  # line search on the Beckmann objective: find where its slope is zero
+        for _ in range(25):
+            mid = (lo + hi) / 2
+            if d @ time(x + mid * d) > 0:
+                hi = mid
+            else:
+                lo = mid
+        x = x + (lo + hi) / 2 * d
+    t = time(x)
+
+    def per_segment(v):
+        out = np.zeros(len(segs))
+        np.add.at(out, eseg, v)
+        return out
+
+    vc = x / cap
+    suffix = ("" if args.scale == 1 else f"_scale{args.scale:g}") + args.out
+    km = np.array([segs[i]["km"] for i in eseg])
+    seg_aon, seg_ue = per_segment(x_aon), per_segment(x)
+    seg_vc = np.zeros(len(segs))
+    np.maximum.at(seg_vc, eseg, vc)
+    seg_vc_aon = np.zeros(len(segs))
+    np.maximum.at(seg_vc_aon, eseg, x_aon / cap)
+    with open(RAW / f"ue_directions{suffix}.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["segment", "direction", "highway", "ref", "name", "km", "lanes", "capacity_per_hour",
+                    "free_flow_min", "equilibrium_min", "volume_free_flow_routes", "volume_equilibrium"])
+        for e in range(len(eu)):
+            s = segs[eseg[e]]
+            w.writerow([eseg[e], edir[e], s["hw"], s["ref"], s["name"], f"{s['km']:.4f}", int(cap[e] /
+                        CAPACITY_PER_LANE[s["hw"]]), int(cap[e]), f"{t0[e]:.3f}", f"{t[e]:.3f}",
+                        round(x_aon[e], 1), round(x[e], 1)])
+    groups = {"Freeways": {"motorway", "trunk"}, "Freeway ramps": {"motorway_link", "trunk_link"},
+              "Primary arterials": {"primary", "primary_link"}, "Secondary arterials": {"secondary", "secondary_link"},
+              "Collectors": {"tertiary", "tertiary_link"},
+              "Local streets": {"unclassified", "residential", "living_street"}}
+    hw = np.array([segs[i]["hw"] for i in eseg])
+    rows = []
+    for name, kinds in groups.items():
+        m = np.isin(hw, list(kinds))
+        row = {"road_type": name, "direction_km": round(km[m].sum()),
+               "capacity_vehicle_km_per_hour": round((cap * km)[m].sum())}
+        for label, v in (("free_flow_routes", x_aon), ("equilibrium", x)):
+            r_ = v[m] / cap[m]
+            row[f"vehicle_km_{label}"] = round((v * km)[m].sum())
+            row[f"share_of_capacity_used_{label}"] = f"{(v * km)[m].sum() / (cap * km)[m].sum():.3f}"
+            row[f"km_over_80pct_{label}"] = round(km[m][r_ > 0.8].sum())
+            row[f"km_over_capacity_{label}"] = round(km[m][r_ > 1].sum())
+        rows.append(row)
+    with open(HERE / f"capacity_by_road_type{suffix}.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    worst = defaultdict(lambda: [0.0, 0.0, 0.0, 0.0])  # road -> km over capacity (ue, aon), max ratio (ue, aon)
+    for e in range(len(eu)):
+        s = segs[eseg[e]]
+        label = s["ref"] or s["name"]
+        if not label:
+            continue
+        acc = worst[label]
+        if vc[e] > 1:
+            acc[0] += km[e]
+        if x_aon[e] / cap[e] > 1:
+            acc[1] += km[e]
+        acc[2] = max(acc[2], vc[e])
+        acc[3] = max(acc[3], x_aon[e] / cap[e])
+    with open(HERE / f"roads_over_capacity{suffix}.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["road", "direction_km_over_capacity_equilibrium", "direction_km_over_capacity_free_flow_routes",
+                    "max_volume_capacity_ratio_equilibrium", "max_volume_capacity_ratio_free_flow_routes"])
+        for label, (a1, a2, m1, m2) in sorted(worst.items(), key=lambda kv: -kv[1][0])[:40]:
+            if a1 > 0 or a2 > 0:
+                w.writerow([label, f"{a1:.1f}", f"{a2:.1f}", f"{m1:.2f}", f"{m2:.2f}"])
+    with open(RAW / f"ue_segments{suffix}.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["segment", "highway", "ref", "name", "peak_aon", "peak_ue", "max_volume_capacity_ratio",
+                    "max_volume_capacity_ratio_free_flow_routes"])
+        for i, s in enumerate(segs):
+            w.writerow([i, s["hw"], s["ref"], s["name"], round(seg_aon[i], 1), round(seg_ue[i], 1), f"{seg_vc[i]:.3f}",
+                        f"{seg_vc_aon[i]:.3f}"])
+    km = np.array([segs[i]["km"] for i in eseg])
+    fw = np.array([segs[i]["hw"] in FREEWAYS for i in eseg])
+    summary = {
+        "demand_scale": args.scale, "peak_hour_car_trips": round(total), "rounds": len(hist),
+        "final_relative_gap": hist[-1]["relative_gap"],
+        "vehicle_km_free_flow_routes": round(x_aon @ km), "vehicle_km_equilibrium": round(x @ km),
+        "freeway_share_of_vehicle_km_free_flow": f"{(x_aon * km)[fw].sum() / (x_aon @ km):.3f}",
+        "freeway_share_of_vehicle_km_equilibrium": f"{(x * km)[fw].sum() / (x @ km):.3f}",
+        "vehicle_hours_if_no_congestion_free_flow_routes": round(x_aon @ t0 / 60),
+        "vehicle_hours_equilibrium": round(x @ t / 60),
+        "average_trip_minutes_equilibrium": f"{x @ t / total:.1f}",
+        "average_trip_minutes_no_congestion": f"{x_aon @ t0 / total:.1f}",
+        "road_directions_over_capacity_equilibrium": int((vc > 1).sum()),
+        "freeway_km_over_capacity_equilibrium": round(km[(vc > 1) & fw].sum()),
+        "max_volume_capacity_ratio_free_flow_routes": f"{(x_aon / cap).max():.2f}",
+        "max_volume_capacity_ratio_equilibrium": f"{vc.max():.2f}"}
+    with open(HERE / f"congestion_summary{suffix}.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["measure", "value"])
+        w.writerows(summary.items())
+    with open(HERE / f"congestion_iterations{suffix}.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(hist[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(hist)
+    for k, v in summary.items():
+        print(f"{k}: {v}")
+
+
+if __name__ == "__main__":
+    main()

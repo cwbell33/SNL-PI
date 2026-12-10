@@ -10,7 +10,10 @@ Writes, next to this file:
 - map-peak-region.png, map-peak-central.png: morning commute car trips by people who
   leave home between 7:00 and 7:59 a.m., the busiest hour for leaving (ACS B08302);
 Car trips weight each commuter by their home tract's vehicles per worker (ACS B08301).
-- figure-departures.png: when commuters in the three counties leave home.
+- figure-departures.png: when commuters in the three counties leave home;
+- after equilibrium.py: map-congested-region.png, map-congested-central.png (the same
+  7:00-7:59 trips routed with congestion) and map-crowding-central.png (that traffic as a
+  share of each road's estimated hourly capacity).
 Each road segment is coloured and sized by its trips; darker and thicker means more.
 Views: King, Pierce and Snohomish counties; and Seattle and the Eastside, closer up.
 Projection: UTM zone 10N (EPSG:32610), in kilometres.
@@ -23,7 +26,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.collections import LineCollection
-from matplotlib.colors import LogNorm
+from matplotlib.colors import LogNorm, Normalize
 from pyproj import Transformer
 
 HERE = Path(__file__).parent
@@ -42,10 +45,16 @@ SOURCE_PEAK = ("Trips: observed 2024 home-to-work flows between census tracts (U
                "home tract's vehicles per worker (ACS B08301) and share leaving home\n7:00-7:59 a.m. (ACS B08302), "
                "both 2020-2024, routed home to work on the fastest free-flow driving route; same-tract commutes left "
                "out. " + ROADS)
+SOURCE_CONGESTED = SOURCE_PEAK.replace("routed home to work on the fastest free-flow driving route",
+                                       "routed home to work at user equilibrium with BPR congestion (equilibrium.py)")
 to_m = Transformer.from_crs("EPSG:4326", "EPSG:32610", always_xy=True)
 
 
-def draw(filename, values, lines, view, title, unit, low, high, ticks, source):
+NO_TRAFFIC = "car trips from each home tract's travel modes, fastest route, no traffic"
+
+
+def draw(filename, values, lines, view, title, unit, low, high, ticks, source, subtitle=NO_TRAFFIC, linear=False,
+         cmap_name="magma_r", ticklabels=None):
     place, (w, s, e, n), size, bar = VIEWS[view]
     x0, y0 = to_m.transform(w, s)
     x1, y1 = to_m.transform(e, n)
@@ -59,12 +68,15 @@ def draw(filename, values, lines, view, title, unit, low, high, ticks, source):
         segs.append(np.column_stack([np.asarray(x) / 1000, np.asarray(y) / 1000]))
         vals.append(values[i])
     vals = np.array(vals)
-    cmap = plt.get_cmap("magma_r")
-    norm = LogNorm(low, high)
+    cmap = plt.get_cmap(cmap_name)
+    norm = Normalize(low, high) if linear else LogNorm(low, high)
     colors = cmap(norm(np.clip(vals, low, high)))
     colors[vals < low] = (0.85, 0.85, 0.85, 1.0)
-    decades = np.log10(high / low)
-    widths = 0.15 + 2.2 * np.clip(np.log10(np.maximum(vals, 1e-9) / low), 0, decades) / decades
+    if linear:
+        widths = 0.15 + 2.2 * np.clip((vals - low) / (high - low), 0, 1)
+    else:
+        decades = np.log10(high / low)
+        widths = 0.15 + 2.2 * np.clip(np.log10(np.maximum(vals, 1e-9) / low), 0, decades) / decades
     fig, ax = plt.subplots(figsize=size, dpi=200)
     ax.add_collection(LineCollection(segs, colors=colors, linewidths=widths, capstyle="round"))
     ax.set_xlim(x0 / 1000, x1 / 1000)
@@ -74,12 +86,12 @@ def draw(filename, values, lines, view, title, unit, low, high, ticks, source):
     ax.set_yticks([])
     for side in ax.spines.values():
         side.set_visible(False)
-    ax.set_title(f"{title}: {place}\ncar trips from each home tract's travel modes, fastest route, no traffic",
+    ax.set_title(f"{title}: {place}\n{subtitle}",
                  loc="left", fontsize=13, fontweight="bold")
     cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), ax=ax, shrink=0.45, pad=0.01)
     cb.set_label(unit)
     cb.set_ticks(ticks)
-    cb.set_ticklabels([f"{t:,}" for t in ticks])
+    cb.set_ticklabels(ticklabels or [f"{t:,}" for t in ticks])
     bx, by = x0 / 1000 + (x1 - x0) / 1000 * 0.04, y0 / 1000 + (y1 - y0) / 1000 * 0.04
     ax.plot([bx, bx + bar], [by, by], color="black", lw=2)
     ax.text(bx + bar / 2, by + (y1 - y0) / 1000 * 0.012, f"{bar} km", ha="center", fontsize=9)
@@ -135,6 +147,25 @@ def main():
              "Morning commute car trips leaving home 7:00-7:59 a.m., on each road",
              "Commute vehicle trips (log scale)", 1, 50_000, [1, 10, 100, 1_000, 10_000], SOURCE_PEAK)
     departures_chart()
+    if (RAW / "ue_segments.csv").exists():  # from equilibrium.py
+        with open(RAW / "ue_segments.csv", newline="", encoding="utf-8") as f:
+            u = list(csv.DictReader(f))
+        ue = np.array([float(r["peak_ue"]) for r in u])
+        # Local streets are left uncongested in equilibrium.py (they connect tracts to main roads), so they
+        # are left off the crowding map.
+        vc = np.array([0.0 if r["highway"] in ("residential", "unclassified", "living_street")
+                       else float(r["max_volume_capacity_ratio"]) for r in u])
+        for view in VIEWS:
+            draw(f"map-congested-{view}.png", ue, lines, view,
+                 "Morning commute car trips leaving home 7:00-7:59 a.m., with congestion",
+                 "Commute vehicle trips (log scale)", 1, 50_000, [1, 10, 100, 1_000, 10_000], SOURCE_CONGESTED,
+                 subtitle="user equilibrium: each driver on the fastest route given everyone else's traffic")
+        draw("map-crowding-central.png", vc, lines, "central",
+             "How full each road is with 7-8 a.m. commuters, at equilibrium",
+             "Commute traffic as a share of the road's hourly capacity", 0.2, 1.4, [0.2, 0.6, 1.0, 1.4],
+             SOURCE_CONGESTED, subtitle="commute car trips leaving home 7:00-7:59 a.m. only; capacities are our "
+             "estimates from lanes and road type", linear=True, cmap_name="YlOrRd",
+             ticklabels=["20%", "60%", "100%", "140%"])
 
 
 if __name__ == "__main__":

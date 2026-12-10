@@ -41,3 +41,5 @@ Plain-word meanings of terms used in the library. On the website, the first use 
 | peak hour | The busiest hour of the day for traffic or travel, usually in the morning or evening commute. |
 | transit assignment | Putting transit riders onto lines: choosing which bus, train or ferry routes each trip uses, to estimate riders on each line. |
 | headway | The time between two buses or trains on the same line; on average a rider waits about half of it. |
+| user equilibrium | A pattern of traffic in which no driver could get to work faster by switching route, given everyone else's choices (Wardrop's first principle). |
+| road capacity | The most vehicles a road can carry in an hour in one direction before traffic breaks down; roughly lanes times a per-lane figure. |

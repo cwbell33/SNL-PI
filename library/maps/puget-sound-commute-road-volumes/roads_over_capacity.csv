@@ -1,0 +1,41 @@
+road,direction_km_over_capacity_equilibrium,direction_km_over_capacity_free_flow_routes,max_volume_capacity_ratio_equilibrium,max_volume_capacity_ratio_free_flow_routes
+I 5,75.6,84.9,1.77,6.35
+I 405,46.3,47.4,1.69,2.69
+SR 167,29.6,26.0,3.59,5.10
+SR 9,23.2,24.1,2.40,3.00
+SR 161,12.1,10.1,2.45,2.74
+SR 99,11.9,0.1,2.25,1.51
+SR 169,11.9,19.5,1.98,2.57
+SR 522,11.5,8.5,1.47,1.60
+SR 202,8.1,3.4,1.92,1.58
+SR 516,6.7,14.0,1.27,1.82
+SR 900,6.5,4.9,1.31,1.63
+Northeast Novelty Hill Road,6.3,6.3,1.66,1.83
+SR 164,5.6,16.4,1.21,1.42
+Issaquah Hobart Road Southeast,5.0,0.0,1.34,0.82
+East Portland Avenue,4.7,4.0,1.70,1.96
+SR 181,4.5,1.3,1.42,2.65
+Avondale Road Northeast,4.3,4.3,2.27,2.58
+Canyon Road East,3.7,3.5,1.25,1.20
+Airport Road,3.4,3.4,1.36,1.32
+Sahalee Way Northeast,3.4,3.4,1.60,2.46
+SR 167 - HOT Lanes,3.3,3.3,1.38,4.98
+Willows Road Northeast,3.2,0.0,1.05,0.37
+SR 161;SR 512,3.1,4.0,1.15,1.93
+SR 515,3.1,0.0,1.31,0.94
+SR 520,3.0,13.7,2.88,3.96
+Coal Creek Parkway Southeast,2.8,0.3,1.81,1.38
+SR 204,2.7,3.0,1.88,2.87
+Northeast 124th Street,2.6,3.6,1.35,2.28
+West Valley Highway South,2.5,0.0,1.19,0.15
+SR 509,2.4,0.0,1.03,0.76
+SR 99;SR 509,2.3,0.0,1.06,0.40
+SR 527,2.2,2.9,1.50,1.96
+20th Street Southeast,2.2,3.0,1.73,1.33
+SR 7,2.2,0.7,1.34,1.33
+Southeast 192nd Street,2.2,3.0,1.15,1.61
+South Prairie Road East,2.1,2.1,1.16,1.35
+148th Avenue Southeast,2.1,1.6,1.24,1.23
+SR 96,2.0,2.0,1.41,1.65
+Southeast Petrovitsky Road,1.7,0.0,1.11,0.78
+SR 162,1.7,0.0,1.05,0.71
