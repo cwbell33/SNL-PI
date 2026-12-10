@@ -18,8 +18,8 @@ number or name) and all at or above MIN_RATIO of capacity. Local streets are lef
   (approximate; only to say roughly where it is).
 
 Each stretch is flagged as a possible loading artifact when it is shorter than LOADING_KM and
-starts or ends within LOADING_M of a point where tract trips enter the network (home tract
-points and the job-weighted work points equilibrium.py uses).
+starts or ends within LOADING_M of a point where tract trips enter the network (the home and
+work points equilibrium.py uses).
 
 Writes next to this file: bottlenecks.csv and map-bottlenecks.png (the 20 worst, numbered);
 bottlenecks_arterial.csv and map-bottlenecks-arterial.png (arterials and collectors only).
@@ -189,9 +189,10 @@ def loading_points(segs, coords):
     tx, ty = to_m.transform([float(tr[t]["lon"]) for t in names], [float(tr[t]["lat"]) for t in names])
     _, snap = tree.query(np.column_stack([tx, ty]))
     node_of = {t: int(main_part[k]) for t, k in zip(names, snap)}
-    nodes = set(node_of.values())
-    for pts in eq.spread_work_points(names, tree, main_part, node_of).values():
-        nodes.update(node for node, _ in pts)
+    nodes = set()
+    for side in eq.spread_points(names, tree, main_part, node_of):
+        for pts in side.values():
+            nodes.update(node for node, _ in pts)
     xy = np.array(to_m.transform(coords[list(nodes), 1], coords[list(nodes), 0])).T
     return cKDTree(xy)
 
