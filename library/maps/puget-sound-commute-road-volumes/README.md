@@ -112,6 +112,27 @@ Peak-hour commute cars against road capacity ([capacity_by_road_type.csv](capaci
 - **The pattern is commuting toward the job centres:** almost every top bottleneck runs toward Seattle or Bellevue.
 - **Read the numbers as relative.** Only commuters are on the road and capacities are assumptions, so the ranking is more reliable than the delay figures.
 
+**Arterial and collector bottlenecks.** Freeways hold 73% of bottleneck delay (6,794 vehicle-hours), so they fill the top of the overall list; arterials and collectors have far more bottleneck stretches (526) but each is short and loses little time (1,557 vehicle-hours together). [bottlenecks_arterial.csv](bottlenecks_arterial.csv) ranks them on their own:
+
+| Arterial rank (overall) | Road | Direction | Roughly | km | Delay, vehicle-hours | Peak cars an hour / capacity | Possible loading artifact |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 (19) | SR 161 | northbound | Puyallup | 4.0 | 50 | 2,268 / 1,600 (1.42) | |
+| 2 (21) | SR 204 | southbound | Everett | 2.7 | 42 | 1,174 / 800 (1.47) | |
+| 3 (34) | SR 161 | northbound | Puyallup | 3.6 | 26 | 1,028 / 800 (1.28) | |
+| 4 (35) | SR 9 | southbound | Everett to Mill Creek | 3.9 | 24 | 1,112 / 800 (1.39) | |
+| 5 (40) | Sahalee Way NE | northbound | Sammamish to Redmond | 1.5 | 23 | 1,118 / 700 (1.60) | |
+| 6 (43) | Avondale Road NE | southbound | Redmond | 0.4 | 22 | 1,573 / 700 (2.25) | yes |
+| 7 (44) | 24th Avenue South | northbound | Kent to Tukwila | 0.2 | 22 | 1,464 / 600 (2.44) | yes |
+| 8 (48) | SR 164 | westbound | Auburn | 5.3 | 20 | 842 / 700 (1.20) | |
+| 9 (50) | SR 9 | southbound | Mill Creek to Bothell | 3.0 | 20 | 1,828 / 1,600 (1.14) | |
+| 10 (51) | Republican Street | westbound | Seattle | 0.1 | 19 | 1,423 / 600 (2.37) | yes |
+
+![The 20 worst arterial and collector bottlenecks](map-bottlenecks-arterial.png)
+
+- **The worst arterial bottlenecks are suburban state highways:** 11 of the top 20 are numbered state routes (SR 161 in Puyallup, SR 204 and SR 9 in Snohomish County, SR 164 near Auburn), two-lane roads carrying commutes between suburbs and toward the freeways.
+- **Possible loading artifacts are flagged.** A stretch under 1 km that starts or ends within 400 m of a point where a tract's trips enter the network may be jammed only because the model puts that whole tract's trips there; short, very full stretches like Republican Street in Seattle or 24th Avenue South are likely such cases. The flag is broad: in denser areas most short stretches are near a loading point, so 366 of the 526 arterial stretches (804 vehicle-hours) are flagged. Of the overall top 20, only one is (an unnamed ramp near Puyallup).
+- **Arterials are where this model is weakest:** the per-lane capacity stands in for traffic signals, and the traffic missing from the model (school trips, errands, buses, deliveries) makes up more of arterial traffic than of freeway traffic.
+
 **To rerun,** from the repository folder: the fetch scripts of the LODES, travel-time, travel-mode and departure-time datasets, then `python library/maps/puget-sound-commute-road-volumes/assign.py` (needs `python -m pip install osmium`; takes about 3 minutes the first time) and `map.py`; for congestion, `equilibrium.py` after assign.py (about 15 minutes; `--scale` multiplies demand), then `bottlenecks.py`, map.py and compare_counts.py again; for the count check, the fetch scripts of the two count datasets and then `compare_counts.py`. Without the travel-mode data, assign.py counts every commuter as a car; without the departure times, it skips time of day. The segment-level results and the location-by-location comparison stay in `raw/` (about 100 MB, not committed); segments.csv there keeps both car trips and commuters as if all drove.
 
 ## Limits
@@ -149,7 +170,7 @@ Peak-hour commute cars against road capacity ([capacity_by_road_type.csv](capaci
 | Time leaving home for work, by tract | [puget-sound-tract-departure-times](../../datasets/puget-sound-tract-departure-times/README.md) (ACS 2020-2024, B08302) | raw/departure_times_full.csv; departure_times_region.csv | 2026-12-08 | TODO |
 | Travel time grows with volume over capacity as t = t0 × (1 + 0.15 (v/c)^4) | U.S. Bureau of Public Roads (1964), Traffic Assignment Manual, U.S. Department of Commerce | TODO page (not opened by our agent) | 2026-12-09 | TODO |
 | Frank-Wolfe algorithm for user equilibrium | Sheffi (1985), as above | TODO page | 2026-12-09 | TODO |
-| Bottlenecks: stretches over capacity, ranked by delay | This map: bottlenecks.py | bottlenecks.csv; map-bottlenecks.png | 2026-12-09 | TODO |
+| Bottlenecks: stretches over capacity, ranked by delay, overall and on arterials | This map: bottlenecks.py | bottlenecks.csv; bottlenecks_arterial.csv; map-bottlenecks.png; map-bottlenecks-arterial.png | 2026-12-09 | TODO |
 | Peak-hour volumes with congestion, capacity use, roads over capacity, count fit | This map: equilibrium.py; compare_counts.py | congestion_summary.csv; capacity_by_road_type.csv; roads_over_capacity.csv; congestion_count_fit.csv | 2026-12-09 | TODO |
 | SDOT morning peak-hour volumes | [seattle-arterial-traffic-volumes-2024](../../datasets/seattle-arterial-traffic-volumes-2024/README.md) | AMPK | 2026-12-08 | TODO |
 
