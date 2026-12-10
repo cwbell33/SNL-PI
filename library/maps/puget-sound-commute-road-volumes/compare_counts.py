@@ -25,14 +25,16 @@ vehicles per worker (assign.py). Commuters as if all drove are kept for comparis
 
 Writes, next to this file:
 - raw/count_comparison.csv (not committed, because it repeats WSDOT's counts): every
-  matched count, with its count and the commute trips;
+  matched count, with its count, the commute trips and the matched segments;
 - count_fit.csv: summary by group and for each interstate (counts matched, correlation,
   median ratio), and SDOT's morning peak-hour counts against the commuters who leave
   home 7:00-7:59 a.m. (AMPK is taken to be the morning peak-hour volume; SDOT doesn't
   define it);
 - figure-counts.png: commute trips against counts, on log scales;
 - congestion_count_fit.csv (after equilibrium.py): peak-hour volumes with free-flow
-  routing and at equilibrium, each against the counts.
+  routing and at equilibrium (commuters only, and with background traffic), each against
+  the counts. The background comes from these counts (background.py), so the fit with it
+  is not an independent test.
 """
 import csv
 import math
@@ -87,7 +89,8 @@ def main():
     ue = None  # peak-hour volumes from equilibrium.py: free-flow routes and with congestion
     if (RAW / "ue_segments.csv").exists():
         u = list(csv.DictReader(open(RAW / "ue_segments.csv", newline="", encoding="utf-8")))
-        ue = (np.array([float(r["peak_aon"]) for r in u]), np.array([float(r["peak_ue"]) for r in u]))
+        ue = (np.array([float(r["peak_aon"]) for r in u]), np.array([float(r["peak_ue"]) for r in u]),
+              np.array([float(r.get("peak_background") or 0) for r in u]))
 
     # Sample every segment every STEP_M metres, so distance to a road is distance to its nearest sample.
     pts, owner, seg_bearing = [], [], np.zeros(len(segs))
@@ -137,7 +140,8 @@ def main():
     def peak_cols(used):
         if ue is None:
             return {}
-        return {"peak_free_flow_routes": round(ue[0][used].sum()), "peak_equilibrium": round(ue[1][used].sum())}
+        return {"peak_free_flow_routes": round(ue[0][used].sum()), "peak_equilibrium": round(ue[1][used].sum()),
+                "peak_equilibrium_with_background": round((ue[1] + ue[2])[used].sum())}
 
     rows = []
     with open(WSDOT, newline="", encoding="utf-8") as f:
@@ -153,7 +157,7 @@ def main():
                          "road": ref, "count": int(r["AADT"]), "count_kind": "AADT", "segments_matched": ways,
                          "commute_trips": round(t), "commuters_if_all_drove": round(people[used].sum()), "count_am_peak_hour": "",
                          "commute_trips_leaving_7_to_8": round(peak[used].sum()) if peak is not None else "",
-                         **peak_cols(used)})
+                         **peak_cols(used), "segments": ";".join(str(i) for i in used)})
     with open(SDOT, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["DATAQUALIT"] == "Estimate" or r["FLAGS"] == "COVID" or r["DIR_FLOW"] not in ("", "TOTAL"):
@@ -175,7 +179,7 @@ def main():
                          "count": int(r["AWDT"]), "count_kind": "AWDT", "segments_matched": ways,
                          "commute_trips": round(t), "commuters_if_all_drove": round(people[used].sum()), "count_am_peak_hour": int(r["AMPK"] or 0) or "",
                          "commute_trips_leaving_7_to_8": round(peak[used].sum()) if peak is not None else "",
-                         **peak_cols(used)})
+                         **peak_cols(used), "segments": ";".join(str(i) for i in used)})
 
     with open(RAW / "count_comparison.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
@@ -221,7 +225,8 @@ def main():
             m = [r for r in rows if keep(r) and r["segments_matched"] > 0]
             c = np.array([r[col] for r in m], float)
             row = {"counts": name, "matched": len(m)}
-            for key, label in (("peak_free_flow_routes", "free_flow"), ("peak_equilibrium", "equilibrium")):
+            for key, label in (("peak_free_flow_routes", "free_flow"), ("peak_equilibrium", "equilibrium"),
+                               ("peak_equilibrium_with_background", "equilibrium_with_background")):
                 t = np.array([r[key] for r in m], float)
                 row[f"rank_correlation_{label}"] = f"{spearmanr(c, t).statistic:.3f}"
                 row[f"median_ratio_{label}"] = f"{np.median(t / c):.4f}"

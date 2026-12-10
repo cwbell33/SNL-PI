@@ -1,5 +1,6 @@
 """Find the morning peak-hour bottlenecks: continuous stretches of road where the 7-8 a.m.
-commute car traffic at equilibrium exceeds the road's capacity, ranked by the delay they cause.
+car traffic at equilibrium (commuters plus background traffic, see background.py) exceeds the
+road's capacity, ranked by the delay they cause.
 
 Needs numpy, matplotlib and pyproj. Run from the repository folder, after assign.py and
 equilibrium.py here:
@@ -9,7 +10,8 @@ equilibrium.py here:
 A bottleneck is a chain of road directions, joined end to start, on the same road (route
 number or name) and all at or above MIN_RATIO of capacity. Local streets are left out
 (equilibrium.py doesn't congest them). For each one:
-- delay: vehicle-hours lost on the stretch, (congested time - free-flow time) x volume;
+- delay: vehicle-hours lost on the stretch, (congested time - free-flow time) x volume,
+  commuters and background traffic together;
 - peak volume and capacity where the ratio is highest (on pieces at least MIN_KM_FOR_PEAK long), and
   how many cars an hour exceed capacity there;
 - direction of travel, and the nearest of a list of city centres to where it starts and ends
@@ -64,13 +66,14 @@ def main():
     hot = []
     for r in rows:
         s = segs[int(r["segment"])]
-        v, c = float(r["volume_equilibrium"]), float(r["capacity_per_hour"])
+        bgv = float(r.get("background_volume") or 0)
+        v, c = float(r["volume_equilibrium"]) + bgv, float(r["capacity_per_hour"])
         if s["hw"] in UNCONGESTED or c <= 0 or v / c < MIN_RATIO:
             continue
         d = int(r["direction"])
         a, b = (s["u"], s["v"]) if d == 1 else (s["v"], s["u"])
         hot.append({"seg": int(r["segment"]), "dir": d, "a": a, "b": b, "road": s["ref"] or s["name"] or "(unnamed)",
-                    "hw": s["hw"], "km": float(r["km"]), "v": v, "c": c,
+                    "hw": s["hw"], "km": float(r["km"]), "v": v, "c": c, "bg": bgv,
                     "delay": (float(r["equilibrium_min"]) - float(r["free_flow_min"])) * v / 60})
     # Join pieces of the same road that meet end to start (union-find).
     parent = list(range(len(hot)))
@@ -109,7 +112,8 @@ def main():
                     "direction": COMPASS[int(((bearing + 45) % 360) // 90)],
                     "where": start if start == end else f"{start} to {end}", "km": round(sum(m["km"] for m in members), 2),
                     "delay_vehicle_hours": round(delay, 1),
-                    "peak_volume": round(worst["v"]), "capacity_per_hour": round(worst["c"]),
+                    "peak_volume": round(worst["v"]), "of_which_background": round(worst["bg"]),
+                    "capacity_per_hour": round(worst["c"]),
                     "volume_capacity_ratio": round(worst["v"] / worst["c"], 2),
                     "cars_over_capacity": round(worst["v"] - worst["c"]),
                     "start_lat": round(la1, 5), "start_lon": round(lo1, 5), "end_lat": round(la2, 5),
@@ -123,6 +127,7 @@ def main():
     for k, r in enumerate(out, 1):
         r["rank"] = k
     fields = ["rank", "road", "road_type", "direction", "where", "km", "delay_vehicle_hours", "peak_volume",
+              "of_which_background",
               "capacity_per_hour", "volume_capacity_ratio", "cars_over_capacity",
               "start_lat", "start_lon", "end_lat", "end_lon", "possible_loading_artifact"]
     with open(HERE / "bottlenecks.csv", "w", newline="", encoding="utf-8") as f:
@@ -130,8 +135,8 @@ def main():
         w.writeheader()
         w.writerows(out)
     total = sum(r["delay_vehicle_hours"] for r in out)
-    all_delay = sum((float(r["equilibrium_min"]) - float(r["free_flow_min"])) * float(r["volume_equilibrium"]) / 60
-                    for r in rows)
+    all_delay = sum((float(r["equilibrium_min"]) - float(r["free_flow_min"])) *
+                    (float(r["volume_equilibrium"]) + float(r.get("background_volume") or 0)) / 60 for r in rows)
     print(f"{len(out)} bottlenecks; their delay {total:,.0f} vehicle-hours of {all_delay:,.0f} in all; "
           f"top {TOP} {sum(r['delay_vehicle_hours'] for r in out[:TOP]):,.0f}")
     for r in out[:TOP]:
@@ -153,7 +158,7 @@ def main():
               f" = {r['volume_capacity_ratio']}  {'LOADING?' if r['possible_loading_artifact'] else ''}")
     draw(out[:TOP], "rank", segs, lines, "map-bottlenecks.png",
          "The 20 worst morning commute bottlenecks, 7-8 a.m., at equilibrium",
-         "stretches where commute car traffic exceeds capacity, numbered by delay; thicker = more delay")
+         "stretches where car traffic exceeds capacity, numbered by delay; thicker = more delay")
     draw(arterial[:TOP], "arterial_rank", segs, lines, "map-bottlenecks-arterial.png",
          "The 20 worst arterial and collector bottlenecks, 7-8 a.m., at equilibrium",
          "freeways and ramps left out; numbered by delay; hollow labels: next to a tract's loading point, may be an artifact")
@@ -228,7 +233,7 @@ def draw(items, rank_key, segs, lines, filename, title, subtitle):
     bx, by = x0 / 1000 + 4, y0 / 1000 + 4
     ax.plot([bx, bx + 10], [by, by], color="black", lw=2)
     ax.text(bx + 5, by + 1.2, "10 km", ha="center", fontsize=9)
-    fig.text(0.02, 0.01, "Commute car trips leaving home 7:00-7:59 a.m. (LODES 2024 x ACS 2020-2024 B08301, B08302), "
+    fig.text(0.02, 0.01, "Commute car trips leaving home 7:00-7:59 a.m. (LODES 2024 x ACS 2020-2024 B08301, B08302) plus background traffic from SDOT and WSDOT counts, "
              "routed at user equilibrium (equilibrium.py);\ncapacities estimated from OpenStreetMap lanes and road type. "
              "Roads: \u00a9 OpenStreetMap contributors (ODbL). Projection: UTM zone 10N. Method: bottlenecks.py.",
              fontsize=7, color="#555555", va="bottom")

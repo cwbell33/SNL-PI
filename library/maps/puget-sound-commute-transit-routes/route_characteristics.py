@@ -23,8 +23,12 @@ on stretches between stops where all commuters exceed the combined capacity of e
 serving that stretch (trips in the window times CAPACITY_PER_TRIP for each trip's mode). Those capacities are our assumptions, and the model
 counts only morning commuters between tracts, so modelled crowding is a floor.
 
-Writes route_characteristics.csv next to this file, and raw/crowded_stretches.csv (the over-full
-stretches, for transit_assign.py --skims).
+Crowding is also computed with Metro routes' loads scaled to Metro's average weekday rides
+(see factor in main()), for riders beyond commuters between tracts.
+
+Writes route_characteristics.csv next to this file, and raw/crowded_stretches.csv (the
+stretches over capacity once Metro loads are scaled to its ridership, for transit_assign.py
+--skims).
 """
 import csv
 import math
@@ -37,6 +41,7 @@ import transit_assign as ta  # same folder
 
 HERE = Path(__file__).parent
 METRO = HERE.parent.parent / "datasets" / "king-county-metro-route-ridership"
+MIN_BOARDINGS_TO_SCALE = 50
 # Assumed passengers per vehicle trip before a trip counts as crowded (seated plus comfortable standing).
 CAPACITY_PER_TRIP = {"bus": 60, "brt": 90, "streetcar": 120, "light rail": 600, "monorail": 250,
                      "commuter rail": 900, "ferry": 1000}
@@ -77,9 +82,22 @@ def main():
     by_route = defaultdict(list)
     for p in patterns:
         by_route[p["route"]].append(p)
+    # Riders beyond commuters, from Metro's counts: each Metro route's modelled loads are scaled by
+    # its average weekday rides over twice its modelled morning commute boardings (a commute is two
+    # rides), assuming riders who aren't commuting between tracts are spread over the day like
+    # commuters. Routes with fewer than MIN_BOARDINGS_TO_SCALE modelled boardings, and other
+    # agencies' routes, keep their commuters only.
+    factor = {}
+    for key in by_route:
+        info = routes.get(key, {})
+        b = boardings.get((info.get("agency"), info.get("route")), 0)
+        r = rides.get(info.get("route")) if info.get("agency") == "king_county_metro" else None
+        if r and b >= MIN_BOARDINGS_TO_SCALE:
+            factor[key] = float(r) / (2 * b)
     # Crowding by stretch: all commuters on a pair of stops (every route and pattern serving it) against
     # the combined capacity of all trips serving it, so lines sharing a corridor share its riders.
     stretch_riders, stretch_cap = defaultdict(float), defaultdict(float)
+    stretch_all = defaultdict(float)  # with riders beyond commuters on Metro routes
     for p in patterns:
         info = routes.get(p["route"], {"agency": "", "route": p["route"], "type": 3})
         n = (ta.WINDOW[1] - ta.WINDOW[0]) / p["headway"]
@@ -89,12 +107,13 @@ def main():
         for rows in positions.values():
             for a, b, riders, dist in rows:
                 stretch_riders[(a, b)] += riders
+                stretch_all[(a, b)] += riders * factor.get(key, 1.0)
     with open(HERE / "raw" / "crowded_stretches.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["from_stop", "to_stop", "commuters", "capacity"])
-        for k, v in stretch_riders.items():
+        w.writerow(["from_stop", "to_stop", "riders_scaled_to_metro_ridership", "commuters", "capacity"])
+        for k, v in stretch_all.items():
             if v > stretch_cap[k]:
-                w.writerow([k[0], k[1], round(v, 1), round(stretch_cap[k])])
+                w.writerow([k[0], k[1], round(v, 1), round(stretch_riders[k], 1), round(stretch_cap[k])])
     out = []
     for key, pats in by_route.items():
         info = routes.get(key, {"agency": key.split(":")[0], "route": key, "type": 3})
@@ -112,7 +131,7 @@ def main():
         tph = max(trips_dir.values()) / WINDOW_H
         # Modelled crowding: commuters per trip on each stretch, against the assumed capacity.
         cap = CAPACITY_PER_TRIP[mode]
-        max_per_trip, pkm, pkm_over = 0.0, 0.0, 0.0
+        max_per_trip, pkm, pkm_over, pkm_over_all = 0.0, 0.0, 0.0, 0.0
         for p in pats:
             n = (ta.WINDOW[1] - ta.WINDOW[0]) / p["headway"]
             for pos, rows in loads.get((key, p["dir"]), {}).items():
@@ -123,6 +142,8 @@ def main():
                         pkm += riders * dist
                         if stretch_riders[(a, b)] > stretch_cap[(a, b)]:
                             pkm_over += riders * dist
+                        if stretch_all[(a, b)] > stretch_cap[(a, b)]:
+                            pkm_over_all += riders * dist
         name = info["route"]
         m = rel.get(name, {}) if info["agency"] == "king_county_metro" else {}
         out.append({
@@ -137,7 +158,10 @@ def main():
             "model_morning_boardings": round(boardings.get((info["agency"], name), 0)),
             "model_commuters_per_trip_at_busiest_point": round(max_per_trip, 1),
             "assumed_capacity_per_trip": cap,
-            "model_share_of_passenger_km_over_capacity": f"{pkm_over / pkm:.3f}" if pkm else ""})
+            "model_share_of_passenger_km_over_capacity": f"{pkm_over / pkm:.3f}" if pkm else "",
+            "metro_scale_factor": f"{factor[key]:.2f}" if key in factor else "",
+            "share_of_passenger_km_over_capacity_scaled_to_metro_ridership":
+                f"{pkm_over_all / pkm:.3f}" if pkm else ""})
     out.sort(key=lambda r: -r["model_morning_boardings"])
     with open(HERE / "route_characteristics.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]), lineterminator="\n")

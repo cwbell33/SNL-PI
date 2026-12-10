@@ -22,6 +22,13 @@ Method (Wardrop's user equilibrium, solved with the Frank-Wolfe algorithm; Sheff
   stops when the relative gap is below GAP or after MAX_ITER rounds.
 Lane defaults and capacities per lane are our planning-level assumptions (see the README).
 
+Background traffic: trips other than commutes between tracts in the region (errands, school,
+deliveries, through traffic) are not routed but loaded onto every road before commuters, as
+vehicles per lane per hour by road type from background_by_road_type.csv (background.py, from
+traffic counts). They take up capacity, so commuters see slower roads, and their own delay is
+counted. --no-background leaves them out (use it, with --out _commute_only, before
+background.py).
+
 Writes, into raw/ (not committed): ue_segments.csv, peak-hour volumes on each segment
 with free-flow routing (all-or-nothing) and at equilibrium, and the highest volume-to-
 capacity ratio of its directions; ue_directions.csv, the same for each road direction with
@@ -74,6 +81,7 @@ MIN_FREEWAY_LANES = 2
 UNCONGESTED = {"residential", "unclassified", "living_street"}
 ALPHA, BETA = 0.15, 4.0  # BPR curve
 GAP, MAX_ITER = 0.005, 40
+BACKGROUND = HERE / "background_by_road_type.csv"
 FREEWAYS = {"motorway", "motorway_link", "trunk", "trunk_link"}
 to_m = Transformer.from_crs("EPSG:4326", "EPSG:32610", always_xy=True)
 
@@ -146,6 +154,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--scale", type=float, default=1.0, help="multiply demand (default 1)")
     ap.add_argument("--max-iter", type=int, default=MAX_ITER, help=f"most rounds (default {MAX_ITER})")
+    ap.add_argument("--no-background", action="store_true", help="leave out background traffic")
     ap.add_argument("--out", default="", help="suffix for output files, for test runs")
     args = ap.parse_args()
     with open(RAW / "graph.pickle", "rb") as f:  # our own file, written by assign.py
@@ -231,9 +240,15 @@ def main():
         return load
 
     congests = np.array([segs[i]["hw"] not in UNCONGESTED for i in eseg])
+    lanes_e = np.array([cap[e] / CAPACITY_PER_LANE[segs[eseg[e]]["hw"]] for e in range(len(eseg))])
+    bg = np.zeros(len(eseg))  # background vehicles per hour on each road direction
+    if BACKGROUND.exists() and not args.no_background:
+        per_lane = {r["highway"]: float(r["background_vehicles_per_lane_hour"]) for r in read(BACKGROUND)}
+        bg = np.array([per_lane.get(segs[i]["hw"], 0.0) for i in eseg]) * lanes_e * congests
+        print(f"Background traffic: {bg @ np.array([segs[i]['km'] for i in eseg]):,.0f} vehicle-km in the hour")
 
     def time(x):
-        return t0 * (1 + ALPHA * np.where(congests, x / cap, 0.0) ** BETA)
+        return t0 * (1 + ALPHA * np.where(congests, (x + bg) / cap, 0.0) ** BETA)
 
     x = aon(t0.copy())
     x_aon = x.copy()
@@ -262,23 +277,26 @@ def main():
         np.add.at(out, eseg, v)
         return out
 
-    vc = x / cap
+    vc = (x + bg) / cap
+    vc_aon = (x_aon + bg) / cap
     suffix = ("" if args.scale == 1 else f"_scale{args.scale:g}") + args.out
     km = np.array([segs[i]["km"] for i in eseg])
     seg_aon, seg_ue = per_segment(x_aon), per_segment(x)
     seg_vc = np.zeros(len(segs))
     np.maximum.at(seg_vc, eseg, vc)
     seg_vc_aon = np.zeros(len(segs))
-    np.maximum.at(seg_vc_aon, eseg, x_aon / cap)
+    np.maximum.at(seg_vc_aon, eseg, vc_aon)
+    seg_bg = per_segment(bg)
     with open(RAW / f"ue_directions{suffix}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["segment", "direction", "highway", "ref", "name", "km", "lanes", "capacity_per_hour",
-                    "free_flow_min", "equilibrium_min", "volume_free_flow_routes", "volume_equilibrium"])
+                    "free_flow_min", "equilibrium_min", "volume_free_flow_routes", "volume_equilibrium",
+                    "background_volume"])
         for e in range(len(eu)):
             s = segs[eseg[e]]
             w.writerow([eseg[e], edir[e], s["hw"], s["ref"], s["name"], f"{s['km']:.4f}", int(cap[e] /
                         CAPACITY_PER_LANE[s["hw"]]), int(cap[e]), f"{t0[e]:.3f}", f"{t[e]:.3f}",
-                        round(x_aon[e], 1), round(x[e], 1)])
+                        round(x_aon[e], 1), round(x[e], 1), round(bg[e], 1)])
     groups = {"Freeways": {"motorway", "trunk"}, "Freeway ramps": {"motorway_link", "trunk_link"},
               "Primary arterials": {"primary", "primary_link"}, "Secondary arterials": {"secondary", "secondary_link"},
               "Collectors": {"tertiary", "tertiary_link"},
@@ -289,7 +307,8 @@ def main():
         m = np.isin(hw, list(kinds))
         row = {"road_type": name, "direction_km": round(km[m].sum()),
                "capacity_vehicle_km_per_hour": round((cap * km)[m].sum())}
-        for label, v in (("free_flow_routes", x_aon), ("equilibrium", x)):
+        row["background_vehicle_km"] = round((bg * km)[m].sum())
+        for label, v in (("free_flow_routes", x_aon + bg), ("equilibrium", x + bg)):
             r_ = v[m] / cap[m]
             row[f"vehicle_km_{label}"] = round((v * km)[m].sum())
             row[f"share_of_capacity_used_{label}"] = f"{(v * km)[m].sum() / (cap * km)[m].sum():.3f}"
@@ -309,10 +328,10 @@ def main():
         acc = worst[label]
         if vc[e] > 1:
             acc[0] += km[e]
-        if x_aon[e] / cap[e] > 1:
+        if vc_aon[e] > 1:
             acc[1] += km[e]
         acc[2] = max(acc[2], vc[e])
-        acc[3] = max(acc[3], x_aon[e] / cap[e])
+        acc[3] = max(acc[3], vc_aon[e])
     with open(HERE / f"roads_over_capacity{suffix}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["road", "direction_km_over_capacity_equilibrium", "direction_km_over_capacity_free_flow_routes",
@@ -323,10 +342,10 @@ def main():
     with open(RAW / f"ue_segments{suffix}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["segment", "highway", "ref", "name", "peak_aon", "peak_ue", "max_volume_capacity_ratio",
-                    "max_volume_capacity_ratio_free_flow_routes"])
+                    "max_volume_capacity_ratio_free_flow_routes", "peak_background"])
         for i, s in enumerate(segs):
             w.writerow([i, s["hw"], s["ref"], s["name"], round(seg_aon[i], 1), round(seg_ue[i], 1), f"{seg_vc[i]:.3f}",
-                        f"{seg_vc_aon[i]:.3f}"])
+                        f"{seg_vc_aon[i]:.3f}", round(seg_bg[i], 1)])
     km = np.array([segs[i]["km"] for i in eseg])
     fw = np.array([segs[i]["hw"] in FREEWAYS for i in eseg])
     summary = {
@@ -337,11 +356,14 @@ def main():
         "freeway_share_of_vehicle_km_equilibrium": f"{(x * km)[fw].sum() / (x @ km):.3f}",
         "vehicle_hours_if_no_congestion_free_flow_routes": round(x_aon @ t0 / 60),
         "vehicle_hours_equilibrium": round(x @ t / 60),
+        "background_vehicle_km": round(bg @ km),
+        "background_vehicle_hours_equilibrium": round(bg @ t / 60),
+        "background_vehicle_hours_if_no_congestion": round(bg @ t0 / 60),
         "average_trip_minutes_equilibrium": f"{x @ t / total:.1f}",
         "average_trip_minutes_no_congestion": f"{x_aon @ t0 / total:.1f}",
         "road_directions_over_capacity_equilibrium": int((vc > 1).sum()),
         "freeway_km_over_capacity_equilibrium": round(km[(vc > 1) & fw].sum()),
-        "max_volume_capacity_ratio_free_flow_routes": f"{(x_aon / cap).max():.2f}",
+        "max_volume_capacity_ratio_free_flow_routes": f"{vc_aon.max():.2f}",
         "max_volume_capacity_ratio_equilibrium": f"{vc.max():.2f}"}
     with open(HERE / f"congestion_summary{suffix}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
