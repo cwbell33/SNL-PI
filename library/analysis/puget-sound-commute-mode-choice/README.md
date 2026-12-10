@@ -13,7 +13,7 @@ level: regional
 kind: applied
 framework: Binary logit mode choice (random utility), calibrated to zonal mode shares
 framework_source: McFadden, D. (1974), "Conditional logit analysis of qualitative choice behavior", in P. Zarembka (ed.), Frontiers in Econometrics, Academic Press; Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis: Theory and Application to Travel Demand, MIT Press
-code: [mode_choice.py]
+code: [mode_choice.py, bootstrap.py]
 ---
 
 ## Bottom line
@@ -53,18 +53,36 @@ code: [mode_choice.py]
 | Same, on a third of tracts left out of fitting | 6.7 | 5.3 | 5.3 | 5.3 | 5.3 |
 | Likelihood improvement over one regional share (rho-squared) | 0.106 | 0.116 | 0.116 | 0.116 | 0.117 |
 
+**The regression** ([standard_errors.csv](standard_errors.csv)): coefficients on the log-odds of choosing transit, with standard errors in brackets and 95% intervals from 500 refits on tracts drawn with replacement (`bootstrap.py`). Resampling tracts, not commuters, because the information comes from 713 tract shares; textbook standard errors that count every commuter would be far too small.
+
+| Term (unit) | Time only | Time and densities | Trip parts | Trip parts and rail (used) | Route characteristics |
+| --- | --- | --- | --- | --- | --- |
+| Constant | 0.851 (0.196) | -5.882 (0.924) | -7.010 (0.926) | -7.022 (0.946) | -6.102 (1.122) |
+| Transit minus driving (min) | -0.0642 (0.0046) | -0.0368 (0.0040) | | | |
+| Riding (min) | | | -0.0407 (0.0067) | -0.0395 (0.0076) | -0.0558 (0.0108) |
+| Waiting and walking (min) | | | -0.0253 (0.0047) | -0.0259 (0.0048) | -0.0282 (0.0049) |
+| Boardings | | | -0.241 (0.104) | -0.270 (0.108) | -0.161 (0.107) † |
+| Driving (min) | | | 0.0412 (0.0101) | 0.0402 (0.0138) † | 0.0424 (0.0131) † |
+| On rail (min, on top of riding) | | | | 0.0091 (0.0062) † | 0.0214 (0.0077) |
+| Expected late (min) | | | | | 0.0272 (0.0246) † |
+| On crowded stretches (min) | | | | | 0.0368 (0.0101) |
+| ln(job density at work) | | 0.254 (0.067) | 0.288 (0.065) | 0.291 (0.065) | 0.221 (0.084) |
+| ln(population density at home) | | 0.422 (0.059) | 0.545 (0.063) | 0.542 (0.063) | 0.504 (0.061) |
+
+† the 95% interval includes zero. The intervals are percentiles of the refits and can be lopsided: for driving minutes in the version used, -0.006 to 0.050.
+
 - **The route characteristics add almost nothing to the fit.** Once densities are in, describing the transit trip in more detail doesn't predict tract shares any better on tracts the model hasn't seen. With only 713 tract shares to learn from, the model can't tell these features apart well.
-- **What the trip-part versions say, in minutes of riding** ([ratios.csv](ratios.csv), trip parts and rail):
-  - a boarding costs about **7 minutes** of riding, within the range transfer penalties usually take;
-  - a minute on rail counts as about **0.8 minutes** on a bus: riders prefer rail, as studies of a "rail factor" often find;
-  - a minute of driving adds about as much to transit's appeal as a minute of riding takes away (1.0);
-  - a minute waiting or walking counts as only **0.7 minutes** of riding. Studies usually find waiting and walking weigh **more** than riding, often about twice as much (`TODO` source and compare). Our waits are modelled from headways, not observed, and tracts with frequent service differ in many other ways, so we don't trust this number.
-- **Lateness and crowding come out backwards** (route characteristics version): more expected lateness and more crowded minutes go with **more** transit use. That is reverse causation, not a finding that riders like late, full buses: the busiest routes run in the densest, most congested corridors, so they are both late and crowded, and the crowding is computed from the model's own riders. These two terms are left out of predictions until we have lateness for other agencies and crowding from observed loads.
+- **What the trip-part versions say, in minutes of riding** ([ratios.csv](ratios.csv), with 95% intervals in [ratio_intervals.csv](ratio_intervals.csv); trip parts and rail):
+  - a boarding costs about **7 minutes** of riding (95% interval 2 to 21): clearly a penalty, but its size is poorly pinned down;
+  - a minute on rail counts as about **0.8 minutes** on a bus (0.1 to 1.0): riders may prefer rail, as studies of a "rail factor" often find, but the interval reaches 1, so we can't rule out no preference;
+  - a minute of driving adds about as much to transit's appeal as a minute of riding takes away (1.0; -0.3 to 1.3);
+  - a minute waiting or walking counts as only **0.7 minutes** of riding (0.4 to 1.2), so the model rules out the roughly two-to-one weight studies often find. Studies usually find waiting and walking weigh **more** than riding, often about twice as much (`TODO` source and compare). Our waits are modelled from headways, not observed, and tracts with frequent service differ in many other ways, so we don't trust this number.
+- **Lateness and crowding come out backwards** (route characteristics version): more expected lateness and more crowded minutes go with **more** transit use. For lateness the interval includes zero (no detectable effect); for crowding it doesn't. That is reverse causation, not a finding that riders like late, full buses: the busiest routes run in the densest, most congested corridors, so they are both late and crowded, and the crowding is computed from the model's own riders. These two terms are left out of predictions until we have lateness for other agencies and crowding from observed loads.
 - **The highest-transit tracts are underpredicted.** The 24 tracts where 41% to 73% of car and transit commuters take transit are predicted at 8% to 42%, with a median of 31% ([tract_fit.csv](tract_fit.csv)): the model pulls extremes toward the middle, and misses whatever makes those neighbourhoods different (for example fewer cars per household).
 - **Sensitivity** ([sensitivity.csv](sensitivity.csv), trip parts and rail): the model's regional transit share of car and transit commutes between tracts is 7.76%. Halving every wait (doubling frequency, walking unchanged) raises it to 9.02%; riding 10% faster, to 8.38%; every drive 10% slower, to 8.15%. Since the model undervalues waiting compared with the literature, the frequency effect is more likely understated than overstated. The model's regional share is above the Census figure (7.0%) because the Census share covers every commute, including those within a tract or leaving the region.
 - **Ridership check.** Routing the model's transit trips pair by pair on the transit network (`transit_assign.py --demand ... --tag _mode_choice`) gives Metro route boardings with a rank correlation of 0.78 against Metro's fall 2024 ridership, up from 0.77 with the earlier time-and-densities model and 0.76 with home-tract shares ([ridership_fit_mode_choice.csv](../../maps/puget-sound-commute-transit-routes/ridership_fit_mode_choice.csv)). Every one of the model's transit riders now finds a route, because riders are only predicted where the network has a trip.
 
-**To rerun,** from the repository folder: the datasets' fetch scripts and the travel-time dataset's compute.py; in the transit map's folder `route_characteristics.py`, then `transit_assign.py --skims`; then `python library/analysis/puget-sound-commute-mode-choice/mode_choice.py` (about 2 minutes). For the ridership check, then `transit_assign.py --demand library/analysis/puget-sound-commute-mode-choice/raw/od_transit_riders.csv --tag _mode_choice` and `compare_ridership.py _mode_choice` in the transit map's folder.
+**To rerun,** from the repository folder: the datasets' fetch scripts and the travel-time dataset's compute.py; in the transit map's folder `route_characteristics.py`, then `transit_assign.py --skims`; then `python library/analysis/puget-sound-commute-mode-choice/mode_choice.py` (about 2 minutes), then `bootstrap.py` in the same folder (about 15 minutes for 500 draws). For the ridership check, then `transit_assign.py --demand library/analysis/puget-sound-commute-mode-choice/raw/od_transit_riders.csv --tag _mode_choice` and `compare_ridership.py _mode_choice` in the transit map's folder.
 
 ## Local fit
 
@@ -81,7 +99,7 @@ code: [mode_choice.py]
 - **One point per tract** for times, so walking to transit is only as accurate as that point.
 - **No park-and-ride.** Transit trips start and end on foot (up to 1.2 km), so tracts far from a stop are left out of fitting.
 - **Lateness for Metro only,** and crowding from assumed capacities and modelled riders.
-- **Standard errors not reported:** the Census shares are estimates with their own error, so the likelihood would overstate precision.
+- **Standard errors come from resampling tracts.** They capture how much the results depend on which tracts are in the sample, not the error in each tract's Census share, the times or the assumed capacities, so the true uncertainty is larger.
 
 ## Sources
 
@@ -96,4 +114,4 @@ code: [mode_choice.py]
 | Population and land area by tract | [puget-sound-tract-population](../../datasets/puget-sound-tract-population/README.md) | population, land_area_sq_km | 2026-12-09 | TODO |
 | Driving and transit times between tracts | [puget-sound-tract-travel-times](../../datasets/puget-sound-tract-travel-times/README.md) | raw/travel_times.csv | 2026-12-09 | TODO |
 | Transit trip parts, lateness and crowding between tracts | The transit map: transit_assign.py --skims; route_characteristics.py; [Metro reliability](../../datasets/king-county-metro-route-ridership/README.md) | raw/transit_skims.csv; raw/crowded_stretches.csv; metro_route_reliability.csv | 2026-12-09 | TODO |
-| Model parameters, fit, sensitivity, ridership check | This analysis: mode_choice.py; the transit map's transit_assign.py and compare_ridership.py | parameters.csv; fit.csv; ratios.csv; sensitivity.csv; ridership_fit_mode_choice.csv | 2026-12-09 | TODO |
+| Model parameters, fit, sensitivity, ridership check | This analysis: mode_choice.py; the transit map's transit_assign.py and compare_ridership.py | parameters.csv; fit.csv; ratios.csv; sensitivity.csv; ridership_fit_mode_choice.csv; standard_errors.csv and ratio_intervals.csv (bootstrap.py) | 2026-12-09 | TODO |
