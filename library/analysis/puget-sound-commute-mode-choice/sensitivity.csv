@@ -1,5 +1,5 @@
 case,transit_share
 as modelled,0.0776
 riding 10% faster on every transit trip,0.0838
-"waits halved (frequency doubled), walking unchanged",0.0902
-every drive 10% slower,0.0815
+"waits halved (frequency doubled), walking unchanged",0.0901
+every drive 10% slower,0.0814

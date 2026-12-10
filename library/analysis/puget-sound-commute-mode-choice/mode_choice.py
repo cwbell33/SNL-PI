@@ -20,8 +20,10 @@ each version below, and P_ij = 0 where transit can't make the trip. Versions:
 - route characteristics: trip parts plus minutes on rail, expected minutes late (riding
   minutes times King County Metro's weekday share of trips late, Metro routes only) and
   minutes on crowded stretches (from route_characteristics.py);
-- trip parts and rail: trip parts plus minutes on rail, without lateness and crowding. This is
-  the version used for predictions (BEST).
+- trip parts and rail: trip parts plus minutes on rail, without lateness and crowding;
+- time difference and trip parts: the same, but with one weight on riding minus driving
+  minutes, so a minute in the car and a minute on board count alike. This is the version used
+  for predictions (BEST).
 
 All versions are fitted and scored on the same tracts: those where both r5py and the transit
 map's network find a transit trip to at least one of their work tracts.
@@ -69,13 +71,15 @@ VERSIONS = {
                    "ln_population_density_home"],
     "trip parts and rail": ["ride_min", "wait_and_walk_min", "boardings", "car_min", "rail_min",
                             "ln_job_density_work", "ln_population_density_home"],
+    "time difference and trip parts": ["ride_minus_car_min", "wait_and_walk_min", "boardings", "rail_min",
+                                       "ln_job_density_work", "ln_population_density_home"],
     "route characteristics": ["ride_min", "wait_and_walk_min", "boardings", "car_min", "rail_min", "late_min",
                               "crowded_min", "ln_job_density_work", "ln_population_density_home"],
 }
-USES_SKIMS = {"trip parts", "trip parts and rail", "route characteristics"}
+USES_SKIMS = {"trip parts", "trip parts and rail", "time difference and trip parts", "route characteristics"}
 # Used for predictions: the full route-characteristics version gets lateness and crowding backwards
 # (see the README), so they are left out.
-BEST = "trip parts and rail"
+BEST = "time difference and trip parts"
 
 
 def read(path):
@@ -119,6 +123,7 @@ def load():
             rows[f].append(float(s[f]) if ok_s else 0.0)
         rows["wait_and_walk_min"].append(float(s["wait_min"]) + float(s["walk_min"]) if ok_s else 0.0)
     d = {k: np.array(v) for k, v in rows.items()}
+    d["ride_minus_car_min"] = np.where(d["ok_skim"], d["ride_min"] - d["car_min"], 0.0)
     d["ln_job_density_work"] = np.log(np.maximum(jobs / land, 1.0))[d["dj"]]
     d["ln_population_density_home"] = np.log(np.maximum(people / land, 1.0))[d["oi"]]
     d["names"] = names
@@ -221,7 +226,7 @@ def main():
 
     if "route characteristics" in results:
         ratios = []
-        for version in ("trip parts and rail", "route characteristics"):
+        for version in ("trip parts and rail", "time difference and trip parts", "route characteristics"):
             coef = dict(zip(["constant"] + VERSIONS[version], results[version][0]))
             for x in ratio_rows(coef):
                 ratios.append({"version": version, **x})
@@ -239,16 +244,15 @@ def main():
         return (d["w"] * p).sum() / d["w"].sum()
     sens = [{"case": "as modelled", "transit_share": f"{share(X):.4f}"}]
     if best == BEST:
-        cases = {"riding 10% faster on every transit trip": {"ride_min": 0.9, "rail_min": 0.9},
-                 "waits halved (frequency doubled), walking unchanged": None,
-                 "every drive 10% slower": {"car_min": 1.1}}
-        for name, change in cases.items():
+        on = d["ok_skim"]
+        cases = {"riding 10% faster on every transit trip": [("ride_minus_car_min", -0.1 * d["ride_min"] * on),
+                                                             ("rail_min", -0.1 * d["rail_min"])],
+                 "waits halved (frequency doubled), walking unchanged": [("wait_and_walk_min", -0.5 * read_waits(d))],
+                 "every drive 10% slower": [("ride_minus_car_min", -0.1 * d["car_min"] * on)]}
+        for name, changes in cases.items():
             Xv = X.copy()
-            if change is None:
-                Xv[:, col["wait_and_walk_min"]] -= 0.5 * read_waits(d)
-            else:
-                for f, factor in change.items():
-                    Xv[:, col[f]] = Xv[:, col[f]] * factor
+            for f, delta in changes:
+                Xv[:, col[f]] += delta
             sens.append({"case": name, "transit_share": f"{share(Xv):.4f}"})
     write(HERE / "sensitivity.csv", sens)
     for x in sens:
@@ -257,12 +261,13 @@ def main():
 
 
 def ratio_rows(coef):
-    r = coef["ride_min"]
+    r = coef["ride_min"] if "ride_min" in coef else coef["ride_minus_car_min"]
     rows = [
         {"measure": "a minute waiting or walking, in minutes of riding", "value": f"{coef['wait_and_walk_min'] / r:.2f}"},
-        {"measure": "a boarding, in minutes of riding", "value": f"{coef['boardings'] / r:.1f}"},
-        {"measure": "a minute of driving, in minutes of transit riding (sign flipped: driving time raises transit use)",
-         "value": f"{-coef['car_min'] / r:.2f}"}]
+        {"measure": "a boarding, in minutes of riding", "value": f"{coef['boardings'] / r:.1f}"}]
+    if "car_min" in coef:
+        rows.append({"measure": "a minute of driving, in minutes of transit riding (sign flipped: driving time "
+                                "raises transit use)", "value": f"{-coef['car_min'] / r:.2f}"})
     if "rail_min" in coef:
         rows.append({"measure": "a minute riding rail, in minutes of riding a bus",
                      "value": f"{(r + coef['rail_min']) / r:.2f}"})

@@ -20,6 +20,13 @@ trip parts and rail,car_min,0.04015
 trip parts and rail,rail_min,0.00905
 trip parts and rail,ln_job_density_work,0.29101
 trip parts and rail,ln_population_density_home,0.54232
+time difference and trip parts,constant,-7.00744
+time difference and trip parts,ride_minus_car_min,-0.03975
+time difference and trip parts,wait_and_walk_min,-0.02573
+time difference and trip parts,boardings,-0.26592
+time difference and trip parts,rail_min,0.00907
+time difference and trip parts,ln_job_density_work,0.29069
+time difference and trip parts,ln_population_density_home,0.54114
 route characteristics,constant,-6.10225
 route characteristics,ride_min,-0.05581
 route characteristics,wait_and_walk_min,-0.02819

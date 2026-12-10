@@ -82,15 +82,17 @@ def main():
                          "bootstrap_se": f"{se[k]:.5f}", "ci95_low": f"{lo[k]:.5f}", "ci95_high": f"{hi[k]:.5f}",
                          "share_of_draws_with_same_sign": f"{np.mean(np.sign(boot[:, k]) == np.sign(est[k])):.3f}"})
             print(f"  {name:<28} {est[k]:>9.5f}  se {se[k]:.5f}  95% {lo[k]:>9.5f} to {hi[k]:>9.5f}")
-        if "ride_min" in feats:
+        ride = "ride_min" if "ride_min" in feats else "ride_minus_car_min" if "ride_minus_car_min" in feats else None
+        if ride:
             col = {f: k + 1 for k, f in enumerate(feats)}
-            r = boot[:, col["ride_min"]]
-            er = est[col["ride_min"]]
+            r = boot[:, col[ride]]
+            er = est[col[ride]]
             ratios = {"a minute waiting or walking, in minutes of riding": (boot[:, col["wait_and_walk_min"]] / r,
                                                                              est[col["wait_and_walk_min"]] / er),
-                      "a boarding, in minutes of riding": (boot[:, col["boardings"]] / r, est[col["boardings"]] / er),
-                      "a minute of driving, in minutes of transit riding (sign flipped)":
-                          (-boot[:, col["car_min"]] / r, -est[col["car_min"]] / er)}
+                      "a boarding, in minutes of riding": (boot[:, col["boardings"]] / r, est[col["boardings"]] / er)}
+            if "car_min" in col:
+                ratios["a minute of driving, in minutes of transit riding (sign flipped)"] = (
+                    -boot[:, col["car_min"]] / r, -est[col["car_min"]] / er)
             if "rail_min" in col:
                 ratios["a minute riding rail, in minutes of riding a bus"] = (
                     (r + boot[:, col["rail_min"]]) / r, (er + est[col["rail_min"]]) / er)
