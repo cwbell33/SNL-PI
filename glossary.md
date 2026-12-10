@@ -43,3 +43,5 @@ Plain-word meanings of terms used in the library. On the website, the first use 
 | headway | The time between two buses or trains on the same line; on average a rider waits about half of it. |
 | user equilibrium | A pattern of traffic in which no driver could get to work faster by switching route, given everyone else's choices (Wardrop's first principle). |
 | road capacity | The most vehicles a road can carry in an hour in one direction before traffic breaks down; roughly lanes times a per-lane figure. |
+| mode choice | Which way a person travels (car, bus, train, walking, cycling); a mode-choice model estimates the chance of each from times, costs and places. |
+| logit model | A standard formula for the chance of choosing one option over another, which rises smoothly from 0 to 1 as that option becomes more attractive. |

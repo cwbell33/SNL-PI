@@ -29,6 +29,7 @@ agencies' feeds; see the README):
 - stops.csv: stop locations;
 - graph_times.csv: quickest transit time between every pair of tracts on this network.
 And (committed): route_totals.csv, riders boarding and passenger-km by route;
+(with --demand and --tag, the demand comes from a file and these outputs get the tag);
 time_check.csv, this network's times against the r5py transit times; and
 demand_summary.csv, how many transit commuters were routed.
 """
@@ -135,6 +136,13 @@ def load_feeds():
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--demand", help="CSV of home_tract, work_tract, transit_riders (for example from the mode-choice "
+                    "model) in place of the home-tract transit shares")
+    ap.add_argument("--tag", default="", help="suffix for output files, for example _mode_choice")
+    args = ap.parse_args()
+    tag = args.tag
     RAW.mkdir(exist_ok=True)
     stops, routes, patterns = load_feeds()
     used = sorted({s for p in patterns for s in p["stops"] if s in stops})
@@ -198,7 +206,11 @@ def main():
     share = {t: (m[t].get("B08301_010", 0) / m[t]["B08301_001"]) if m[t].get("B08301_001") else 0.0 for t in names}
     tidx = {t: i for i, t in enumerate(names)}
     demand = defaultdict(dict)
-    for r in csv.DictReader(open(FLOWS, newline="", encoding="utf-8")):
+    if args.demand:
+        for r in csv.DictReader(open(args.demand, newline="", encoding="utf-8")):
+            if r["home_tract"] in tidx and r["work_tract"] in tidx:
+                demand[tidx[r["home_tract"]]][tidx[r["work_tract"]]] = float(r["transit_riders"])
+    for r in ([] if args.demand else csv.DictReader(open(FLOWS, newline="", encoding="utf-8"))):
         h, w = r["home_tract"], r["work_tract"]
         if h != w and share.get(h, 0) > 0:
             demand[tidx[h]][tidx[w]] = int(r["workers"]) * share[h]
@@ -242,7 +254,7 @@ def main():
         pkm[p["route"]] += load[e] * km
     for e in np.flatnonzero(kind == 3):
         board[patterns[pat_of[e]]["route"]] += load[e]
-    with open(RAW / "ride_loads.csv", "w", newline="", encoding="utf-8") as f:
+    with open(RAW / f"ride_loads{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["route_key", "direction", "position", "from_stop", "to_stop", "riders", "km"])
         w.writerows(rows)
@@ -250,14 +262,14 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["stop_key", "lat", "lon"])
         w.writerows([s, f"{stops[s][0]:.6f}", f"{stops[s][1]:.6f}"] for s in used)
-    with open(HERE / "route_totals.csv", "w", newline="", encoding="utf-8") as f:
+    with open(HERE / f"route_totals{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["agency_feed", "route", "route_type", "morning_boardings", "morning_passenger_km"])
         for r in sorted(board, key=lambda r: -board[r]):
             if board[r] >= 0.5:
                 info = routes.get(r, {"agency": r.split(":")[0], "route": r, "type": -1})
                 w.writerow([info["agency"], info["route"], info["type"], round(board[r]), round(pkm[r])])
-    with open(HERE / "demand_summary.csv", "w", newline="", encoding="utf-8") as f:
+    with open(HERE / f"demand_summary{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["transit_commuters_between_tracts", "routed", "share_routed", "boardings", "boardings_per_rider"])
         b = sum(board.values())

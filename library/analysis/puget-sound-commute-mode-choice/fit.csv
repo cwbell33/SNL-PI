@@ -1,0 +1,4 @@
+model,log_likelihood,log_likelihood_constant_only,rho_squared,tract_share_correlation,weighted_rmse_share_points
+time only,-339033.3,-380928.7,0.110,0.789,5.87
+time and densities,-335204.3,-380928.7,0.120,0.836,5.15
+"time and densities, fitted on two-thirds, scored on held-out third (256 tracts)",-100367.6,,,0.849,5.01

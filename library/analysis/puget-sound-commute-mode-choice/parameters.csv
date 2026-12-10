@@ -1,0 +1,9 @@
+model,parameter,value
+time only,constant,0.41490
+time only,minutes_transit_minus_car,-0.05267
+time only,ln_job_density_work_tract,0.00000
+time only,ln_population_density_home_tract,0.00000
+time and densities,constant,-5.86211
+time and densities,minutes_transit_minus_car,-0.02946
+time and densities,ln_job_density_work_tract,0.22220
+time and densities,ln_population_density_home_tract,0.41719

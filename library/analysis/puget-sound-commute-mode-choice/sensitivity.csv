@@ -1,0 +1,4 @@
+case,transit_share_of_car_and_transit_commutes
+as modelled,0.0797
+every transit trip 10% faster,0.0922
+every drive 10% slower,0.0829

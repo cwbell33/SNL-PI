@@ -38,8 +38,10 @@ def group(route):
 
 
 def main():
+    import sys
+    tag = sys.argv[1] if len(sys.argv) > 1 else ""  # for example _mode_choice
     metro = {r["route"]: int(r["rides_fall_2024"]) for r in csv.DictReader(open(METRO, encoding="utf-8"))}
-    model = {r["route"]: int(r["morning_boardings"]) for r in csv.DictReader(open(HERE / "route_totals.csv"))
+    model = {r["route"]: int(r["morning_boardings"]) for r in csv.DictReader(open(HERE / f"route_totals{tag}.csv"))
              if r["agency_feed"] == "king_county_metro"}
     rows = []
     for route in sorted(set(metro) | set(model), key=lambda r: (r.endswith("Line"), r.zfill(4))):
@@ -47,7 +49,7 @@ def main():
                      "model_morning_commute_boardings": model.get(route, ""),
                      "ratio": f"{model[route] / metro[route]:.3f}" if route in metro and route in model and metro[route]
                      else ""})
-    with open(HERE / "ridership_comparison.csv", "w", newline="", encoding="utf-8") as f:
+    with open(HERE / f"ridership_comparison{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
@@ -72,7 +74,7 @@ def main():
                 and r["route"] not in metro), "spearman_rank_correlation": "", "median_ratio": "", "ratio_25th": "",
                 "ratio_75th": "", "metro_rides": 0, "model_boardings": sum(model[r["route"]] for r in rows
                                                                            if r["route"] in model and r["route"] not in metro)})
-    with open(HERE / "ridership_fit.csv", "w", newline="", encoding="utf-8") as f:
+    with open(HERE / f"ridership_fit{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(fit[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(fit)
@@ -105,7 +107,7 @@ def main():
     ax.grid(True, which="major", color="#e5e5e5")
     fig.text(0.01, 0.005, "Sources: King County Metro, 2025 System Evaluation, Table 18; model: transit_assign.py "
              "(LODES 2024, ACS 2020-2024, agency timetables for January 2027).", fontsize=7, color="#555555")
-    fig.savefig(HERE / "figure-ridership.png", bbox_inches="tight", facecolor="white")
+    fig.savefig(HERE / f"figure-ridership{tag}.png", bbox_inches="tight", facecolor="white")
     print("Wrote ridership_comparison.csv, ridership_fit.csv and figure-ridership.png")
 
 
