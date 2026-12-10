@@ -21,9 +21,10 @@ each version below, and P_ij = 0 where transit can't make the trip. Versions:
   minutes times King County Metro's weekday share of trips late, Metro routes only) and
   minutes on crowded stretches (from route_characteristics.py);
 - trip parts and rail: trip parts plus minutes on rail, without lateness and crowding;
-- time difference and trip parts: the same, but with one weight on riding minus driving
-  minutes, so a minute in the car and a minute on board count alike. This is the version used
-  for predictions (BEST).
+- time difference and trip parts: trip parts, but with one weight on riding minus driving
+  minutes, so a minute in the car and a minute on board count alike, and without rail
+  minutes, whose effect could not be told apart from zero. This is the version used for
+  predictions (BEST).
 
 All versions are fitted and scored on the same tracts: those where both r5py and the transit
 map's network find a transit trip to at least one of their work tracts.
@@ -71,7 +72,7 @@ VERSIONS = {
                    "ln_population_density_home"],
     "trip parts and rail": ["ride_min", "wait_and_walk_min", "boardings", "car_min", "rail_min",
                             "ln_job_density_work", "ln_population_density_home"],
-    "time difference and trip parts": ["ride_minus_car_min", "wait_and_walk_min", "boardings", "rail_min",
+    "time difference and trip parts": ["ride_minus_car_min", "wait_and_walk_min", "boardings",
                                        "ln_job_density_work", "ln_population_density_home"],
     "route characteristics": ["ride_min", "wait_and_walk_min", "boardings", "car_min", "rail_min", "late_min",
                               "crowded_min", "ln_job_density_work", "ln_population_density_home"],
@@ -245,8 +246,7 @@ def main():
     sens = [{"case": "as modelled", "transit_share": f"{share(X):.4f}"}]
     if best == BEST:
         on = d["ok_skim"]
-        cases = {"riding 10% faster on every transit trip": [("ride_minus_car_min", -0.1 * d["ride_min"] * on),
-                                                             ("rail_min", -0.1 * d["rail_min"])],
+        cases = {"riding 10% faster on every transit trip": [("ride_minus_car_min", -0.1 * d["ride_min"] * on)],
                  "waits halved (frequency doubled), walking unchanged": [("wait_and_walk_min", -0.5 * read_waits(d))],
                  "every drive 10% slower": [("ride_minus_car_min", -0.1 * d["car_min"] * on)]}
         for name, changes in cases.items():

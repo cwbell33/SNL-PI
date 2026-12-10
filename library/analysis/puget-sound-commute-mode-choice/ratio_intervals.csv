@@ -6,9 +6,8 @@ trip parts and rail,"a minute waiting or walking, in minutes of riding",0.66,0.4
 trip parts and rail,"a boarding, in minutes of riding",6.83,2.09,20.80
 trip parts and rail,"a minute of driving, in minutes of transit riding (sign flipped)",1.02,-0.31,1.34
 trip parts and rail,"a minute riding rail, in minutes of riding a bus",0.77,0.10,1.04
-time difference and trip parts,"a minute waiting or walking, in minutes of riding",0.65,0.44,1.05
-time difference and trip parts,"a boarding, in minutes of riding",6.69,2.22,15.46
-time difference and trip parts,"a minute riding rail, in minutes of riding a bus",0.77,0.34,1.05
+time difference and trip parts,"a minute waiting or walking, in minutes of riding",0.62,0.41,0.86
+time difference and trip parts,"a boarding, in minutes of riding",5.80,1.71,12.29
 route characteristics,"a minute waiting or walking, in minutes of riding",0.51,0.31,0.80
 route characteristics,"a boarding, in minutes of riding",2.88,-0.29,10.00
 route characteristics,"a minute of driving, in minutes of transit riding (sign flipped)",0.76,-0.02,1.04
