@@ -29,10 +29,24 @@ each version below, and P_ij = 0 where transit can't make the trip. Versions:
   scenarios responsive to congestion;
 - time difference with congestion and lateness: the same, with each trip's mean lateness (expected
   minutes late on arrival on Metro legs, transit_assign.py's mean_late_min) added to riding at
-  LATE_MULTIPLIER minutes a minute. This is the version used for predictions (BEST).
+  LATE_MULTIPLIER minutes a minute;
+- park-and-ride: the same, with a second way to reach transit, driving to a park-and-ride lot
+  (transit_assign.py's raw/pnr_skims.csv). Each commuter chooses among driving, transit reached on
+  foot and transit reached by car (a multinomial logit; Ben-Akiva and Lerman 1985): the two transit
+  options share every weight, the drive to the lot counts as riding minutes, and a park-and-ride
+  constant, fitted, carries everything else about it (parking, needing a car). P_ij is the chance
+  of either transit option;
+- park-and-ride, all tracts: the park-and-ride version fitted on every tract where transit can
+  make at least one trip on foot or by car;
+- park-and-ride, nested: the same, with the two ways of reaching transit in a nest (nested logit;
+  Ben-Akiva and Lerman 1985) whose parameter is set at its limit, 0, where the fit is best
+  (nest_profile.csv): each commuter reaches transit whichever way is better. This is the version
+  used for predictions (BEST);
+- park-and-ride, drive minutes weighted separately: park-and-ride, all tracts, with an extra weight
+  on minutes driving to the lot, to test counting them as riding.
 
-All versions are fitted and scored on the same tracts: those where both r5py and the transit
-map's network find a transit trip to at least one of their work tracts.
+All versions but the last two are fitted and scored on the same tracts: those where both r5py and the
+transit map's network find a transit trip on foot to at least one of their work tracts.
 
 Fitting. Census commute-mode data are by home tract only, so each tract's predicted share is
 the average of P_ij over its observed 2024 commutes to other tracts (LODES), and the
@@ -67,6 +81,7 @@ POP = DATA / "puget-sound-tract-population" / "tract_population.csv"
 MODES = DATA / "puget-sound-tract-commute-modes" / "raw" / "commute_modes_full.csv"
 TIMES = DATA / "puget-sound-tract-travel-times" / "raw" / "travel_times.csv"
 SKIMS = LIB / "maps" / "puget-sound-commute-transit-routes" / "raw" / "transit_skims.csv"
+PNR_SKIMS = LIB / "maps" / "puget-sound-commute-transit-routes" / "raw" / "pnr_skims.csv"  # driving to transit
 # 7-8 a.m. driving times with congestion, from the road model (equilibrium.py --skims)
 CAR_SKIMS = LIB / "maps" / "puget-sound-commute-road-volumes" / "raw" / "car_skims.npz"
 CAR = ("B08301_002", "B08301_016", "B08301_017")  # car, truck or van; taxi or ride-hailing; motorcycle
@@ -88,15 +103,35 @@ VERSIONS = {
     "route characteristics": ["ride_min", "wait_and_walk_min", "boardings", "car_min", "rail_min", "late_min",
                               "crowded_min", "ln_job_density_work", "ln_population_density_home"],
 }
+_LATE = VERSIONS["time difference with congestion and lateness"]
+VERSIONS["park-and-ride"] = _LATE + ["park_and_ride_constant"]
+VERSIONS["park-and-ride, drive minutes weighted separately"] = _LATE + ["park_and_ride_constant", "drive_access_min"]
+VERSIONS["park-and-ride, all tracts"] = _LATE + ["park_and_ride_constant"]
+VERSIONS["park-and-ride, nested"] = _LATE + ["park_and_ride_constant"]
+# Versions with transit reached by car too; their design is two utilities per pair (on foot, by car).
+PNR_VERSIONS = {"park-and-ride", "park-and-ride, drive minutes weighted separately", "park-and-ride, all tracts",
+                "park-and-ride, nested"}
+# Fitted on every tract with any transit trip, on foot or by car, rather than the common tracts.
+ALL_TRACTS = {"park-and-ride, all tracts", "park-and-ride, drive minutes weighted separately", "park-and-ride, nested"}
+# Nest parameter of the two ways to reach transit (see access()); other versions are plain logits (1). The
+# likelihood rises all the way to 0 (nest_profile.csv), so the nested version uses that limit: each
+# commuter reaches transit whichever way is better.
+NEST = {"park-and-ride, nested": 0.0}
+NEST_PROFILE = [1.0, 0.8, 0.6, 0.4, 0.2, 0.1, 0.05, 0.0]
+# Not resampled in bootstrap.py: fitted on the common tracts, the park-and-ride constant runs to its
+# lower bound (park-and-ride switched off), so its interval would mean nothing.
+NO_BOOTSTRAP = {"park-and-ride"}
+# Trip features that differ between transit on foot and transit by car (d["pnr_" + name] for the latter).
+PNR_TRIP = {"ride_minus_congested_car_plus_late_min", "wait_and_walk_min", "boardings"}
 USES_SKIMS = {"trip parts", "trip parts and rail", "time difference and trip parts", "route characteristics",
-              "time difference with congestion", "time difference with congestion and lateness"}
+              "time difference with congestion", "time difference with congestion and lateness"} | PNR_VERSIONS
 # Mean lateness (expected minutes late on arrival) counts as this many minutes of riding: the value British
 # rail forecasting uses (PDFH), as reviewed by Wardman and Batley (2014). Transferred, not fitted: fitted
 # lateness terms here come out backwards (busy routes are both late and popular).
 LATE_MULTIPLIER = 3.0
 # Used for predictions: the full route-characteristics version gets lateness and crowding backwards
 # (see the README), so they are left out; driving includes the road model's congestion delay.
-BEST = "time difference with congestion and lateness"
+BEST = "park-and-ride, nested"
 
 
 def read(path):
@@ -112,10 +147,13 @@ def load():
         modes[r["tract"]][r["variable"]] = int(r["workers"])
     times = {(r["from_id"], r["to_id"]): (float(r["car_min"]) if r["car_min"] else None,
                                           float(r["transit_min"]) if r["transit_min"] else None) for r in read(TIMES)}
-    skims = {}
+    skims, pnr = {}, {}
     if SKIMS.exists():
         for r in read(SKIMS):
             skims[(r["from_id"], r["to_id"])] = r
+    if PNR_SKIMS.exists():
+        for r in read(PNR_SKIMS):
+            pnr[(r["from_id"], r["to_id"])] = r
     names = sorted(tr)
     idx = {t: k for k, t in enumerate(names)}
     land = np.array([max(float(pop[t]["land_area_sq_km"]), 0.05) if t in pop else 1.0 for t in names])
@@ -139,11 +177,21 @@ def load():
         for f in ("ride_min", "boardings", "rail_min", "late_min", "crowded_min", "mean_late_min"):
             rows[f].append(float(s.get(f) or 0) if ok_s else 0.0)
         rows["wait_and_walk_min"].append(float(s["wait_min"]) + float(s["walk_min"]) if ok_s else 0.0)
+        q = pnr.get((h, j))
+        ok_p = q is not None and float(q["boardings"]) >= 1 and c is not None
+        rows["ok_pnr"].append(ok_p)
+        for f in ("ride_min", "boardings", "mean_late_min", "drive_min"):
+            rows["pnr_" + f].append(float(q.get(f) or 0) if ok_p else 0.0)
+        rows["pnr_wait_and_walk_min"].append(float(q["wait_min"]) + float(q["walk_min"]) if ok_p else 0.0)
     d = {k: np.array(v) for k, v in rows.items()}
     d["ride_minus_car_min"] = np.where(d["ok_skim"], d["ride_min"] - d["car_min"], 0.0)
     d["car_delay_min"] = car_delay(names, d["oi"], d["dj"])
     d["ride_minus_congested_car_min"] = np.where(d["ok_skim"], d["ride_min"] - d["car_min"] - d["car_delay_min"], 0.0)
     d["ride_minus_congested_car_plus_late_min"] = d["ride_minus_congested_car_min"] + LATE_MULTIPLIER * d["mean_late_min"]
+    # Transit reached by car: the drive to the lot counts as riding.
+    d["pnr_ride_minus_congested_car_plus_late_min"] = np.where(
+        d["ok_pnr"], d["pnr_ride_min"] + d["pnr_drive_min"] - d["car_min"] - d["car_delay_min"]
+        + LATE_MULTIPLIER * d["pnr_mean_late_min"], 0.0)
     d["ln_job_density_work"] = np.log(np.maximum(jobs / land, 1.0))[d["dj"]]
     d["ln_population_density_home"] = np.log(np.maximum(people / land, 1.0))[d["oi"]]
     d["names"] = names
@@ -151,6 +199,7 @@ def load():
     d["transit_n"] = np.array([modes[t].get(TRANSIT, 0) for t in names], float)
     d["workers"] = np.array([modes[t].get("B08301_001", 0) for t in names], float)
     d["has_skims"] = bool(skims)
+    d["has_pnr"] = bool(pnr)
     return d
 
 
@@ -169,40 +218,97 @@ def car_delay(names, oi, dj, path=CAR_SKIMS):
 
 
 def design(d, version):
-    X = np.column_stack([np.ones(len(d["w"]))] + [d[f] for f in VERSIONS[version]])
+    """Features of each pair's transit option (constant first) and where transit can make the trip. For
+    park-and-ride versions, X is 2 x pairs x features and ok 2 x pairs: transit on foot, then by car."""
+    one = np.ones(len(d["w"]))
+    if version in PNR_VERSIONS:
+        zero = np.zeros(len(d["w"]))
+        foot = {"park_and_ride_constant": zero, "drive_access_min": zero}
+        car = {"park_and_ride_constant": one, "drive_access_min": d["pnr_drive_min"]}
+        Xw = np.column_stack([one] + [foot[f] if f in foot else d[f] for f in VERSIONS[version]])
+        Xp = np.column_stack([one] + [car[f] if f in car else d["pnr_" + f] if f in PNR_TRIP else d[f]
+                                      for f in VERSIONS[version]])
+        return np.stack([Xw, Xp]), np.stack([d["ok_skim"], d["ok_pnr"]])
+    X = np.column_stack([one] + [d[f] for f in VERSIONS[version]])
     ok = d["ok_skim"] if version in USES_SKIMS else d["ok_r5"]
     return X, ok
 
 
-def pair_prob(theta, X, ok):
-    v = X @ theta
-    return np.where(ok, 1 / (1 + np.exp(-np.clip(v, -30, 30))), 0.0)
+def access(theta, X, ok, lam=1.0):
+    """For park-and-ride designs: transit's utility against driving, whether transit is possible, and
+    the shares of transit riders reaching it on foot and by car. The two ways of reaching transit form a
+    nest with parameter lam (Ben-Akiva and Lerman 1985): utility lam * ln(sum exp(V_a / lam)). lam 1 is
+    a plain multinomial logit over the three options; lam 0, its limit, is the better of the two."""
+    v = np.clip(X @ theta, -30, 30)
+    avail = ok.any(axis=0)
+    m = np.where(avail, np.where(ok, v, -np.inf).max(axis=0), 0.0)
+    if lam == 0:
+        best = ok & (v == m) & (np.cumsum(ok & (v == m), axis=0) == 1)  # the better one; on foot on a tie
+        return m, avail, best.astype(float)
+    e = ok * np.exp((v - m) / lam)
+    s = np.maximum(e.sum(axis=0), 1e-300)
+    return m + lam * np.log(s), avail, e / s
 
 
-def tract_share(theta, X, ok, d):
-    p = pair_prob(theta, X, ok)
+def utility(theta, X, ok, lam=1.0):
+    """Each pair's utility of transit against driving, and whether transit is possible. With two ways to
+    reach transit it is the nested log-sum over the possible ones (access), so the chance of either
+    transit option is 1 / (1 + exp(-utility))."""
+    if X.ndim == 2:
+        return np.clip(X @ theta, -30, 30), ok
+    v, avail, _ = access(theta, X, ok, lam)
+    return v, avail
+
+
+def option_shares(theta, X, ok, lam=1.0):
+    """For park-and-ride designs: the chance of transit on foot and by car, each, per pair."""
+    v, avail, w = access(theta, X, ok, lam)
+    return w * np.where(avail, 1 / (1 + np.exp(-v)), 0.0)
+
+
+def pair_prob(theta, X, ok, lam=1.0):
+    v, avail = utility(theta, X, ok, lam)
+    return np.where(avail, 1 / (1 + np.exp(-v)), 0.0)
+
+
+def fit_tracts(d):
+    """Tracts fitted: the common set (a transit trip on foot on both networks) and, for ALL_TRACTS
+    versions, every tract with a transit trip on foot or by car. Both need car and transit commuters."""
+    n = len(d["names"])
+    weight = d["car_n"] + d["transit_n"]
+    den = np.bincount(d["oi"], weights=d["w"], minlength=n)
+    common = np.bincount(d["oi"], weights=d["w"] * d["ok_r5"], minlength=n) > 0
+    if d["has_skims"]:
+        common &= np.bincount(d["oi"], weights=d["w"] * d["ok_skim"], minlength=n) > 0
+    any_ = np.bincount(d["oi"], weights=d["w"] * (d["ok_skim"] | d["ok_pnr"]), minlength=n) > 0
+    base = (den > 0) & (weight > 0)
+    return common & base, any_ & base
+
+
+def tract_share(theta, X, ok, d, lam=1.0):
+    p = pair_prob(theta, X, ok, lam)
     n = len(d["names"])
     num = np.bincount(d["oi"], weights=d["w"] * p, minlength=n)
     den = np.bincount(d["oi"], weights=d["w"], minlength=n)
     return np.divide(num, den, out=np.zeros(n), where=den > 0), den > 0
 
 
-def negll(theta, X, ok, d, mask):
-    p, has = tract_share(theta, X, ok, d)
+def negll(theta, X, ok, d, mask, lam=1.0):
+    p, has = tract_share(theta, X, ok, d, lam)
     m = mask & has & (d["car_n"] + d["transit_n"] > 0)
     p = np.clip(p[m], 1e-9, 1 - 1e-9)
     return -float((d["transit_n"][m] * np.log(p) + d["car_n"][m] * np.log(1 - p)).sum())
 
 
-def fit(X, ok, d, mask):
-    scale = np.maximum(np.abs(X).max(axis=0), 1e-9)  # fit on scaled features for a well-behaved search
+def fit(X, ok, d, mask, lam=1.0):
+    scale = np.maximum(np.abs(X).reshape(-1, X.shape[-1]).max(axis=0), 1e-9)  # scaled, for a well-behaved search
     Xs = X / scale
-    t0 = np.zeros(X.shape[1])
+    t0 = np.zeros(X.shape[-1])
     t0[0] = -2.5
-    res = minimize(lambda t: negll(t, Xs, ok, d, mask), t0, method="BFGS", options={"maxiter": 2000, "gtol": 1e-6})
-    res = minimize(lambda t: negll(t, Xs, ok, d, mask), res.x, method="Nelder-Mead",
+    res = minimize(lambda t: negll(t, Xs, ok, d, mask, lam), t0, method="BFGS", options={"maxiter": 2000, "gtol": 1e-6})
+    res = minimize(lambda t: negll(t, Xs, ok, d, mask, lam), res.x, method="Nelder-Mead",
                    options={"maxiter": 20000, "xatol": 1e-8, "fatol": 1e-8})
-    res = minimize(lambda t: negll(t, Xs, ok, d, mask), res.x, method="BFGS")
+    res = minimize(lambda t: negll(t, Xs, ok, d, mask, lam), res.x, method="BFGS")
     return res.x / scale, res.fun
 
 
@@ -223,25 +329,29 @@ def main():
     ll0 = -float((d["transit_n"] * math.log(p0) + d["car_n"] * math.log(1 - p0)).sum())
     test = np.random.default_rng(SEED).random(n) < 1 / 3
     den = np.bincount(d["oi"], weights=d["w"], minlength=n)
-    common = np.bincount(d["oi"], weights=d["w"] * d["ok_r5"], minlength=n) > 0
-    if d["has_skims"]:
-        common &= np.bincount(d["oi"], weights=d["w"] * d["ok_skim"], minlength=n) > 0
-    left = (den > 0) & (weight > 0) & ~common
-    print(f"Left out: {left.sum()} tracts with no transit trip on one of the networks "
-          f"({d['transit_n'][left].sum():,.0f} transit and {d['car_n'][left].sum():,.0f} car commuters)")
-    p0 = d["transit_n"][common].sum() / weight[common].sum()
-    ll0 = -float((d["transit_n"][common] * math.log(p0) + d["car_n"][common] * math.log(1 - p0)).sum())
+    common, all_tracts = fit_tracts(d)
+    for label, kept in (("on foot on both networks", common), ("on foot or by car", all_tracts)):
+        left = (den > 0) & (weight > 0) & ~kept
+        print(f"Left out, needing a transit trip {label}: {left.sum()} tracts ({d['transit_n'][left].sum():,.0f} "
+              f"transit and {d['car_n'][left].sum():,.0f} car commuters)")
+
+    def null_ll(mask):
+        q = d["transit_n"][mask].sum() / weight[mask].sum()
+        return -float((d["transit_n"][mask] * math.log(q) + d["car_n"][mask] * math.log(1 - q)).sum())
     params, fits, results = [], [], {}
     for version, feats in VERSIONS.items():
-        if version in USES_SKIMS and not d["has_skims"]:
-            print(f"Skipping {version}: no transit skims at {SKIMS}")
+        if version in USES_SKIMS and not d["has_skims"] or version in PNR_VERSIONS and not d["has_pnr"]:
+            print(f"Skipping {version}: no transit skims at {SKIMS} or {PNR_SKIMS}")
             continue
+        sample = all_tracts if version in ALL_TRACTS else common
+        ll0 = null_ll(sample)
         X, ok = design(d, version)
-        th, nll = fit(X, ok, d, common)
-        pred, has = tract_share(th, X, ok, d)
-        m = has & (weight > 0) & common
-        th_tr, _ = fit(X, ok, d, common & ~test)
-        pt, _ = tract_share(th_tr, X, ok, d)
+        lam = NEST.get(version, 1.0)
+        th, nll = fit(X, ok, d, sample, lam)
+        pred, has = tract_share(th, X, ok, d, lam)
+        m = has & (weight > 0) & sample
+        th_tr, _ = fit(X, ok, d, sample & ~test, lam)
+        pt, _ = tract_share(th_tr, X, ok, d, lam)
         mt = test & m
         fits.append({"version": version, "parameters": len(th), "log_likelihood": round(-nll, 1),
                      "rho_squared_vs_one_share": f"{1 - nll / ll0:.3f}",
@@ -250,10 +360,11 @@ def main():
                      "held_out_correlation": f"{np.corrcoef(obs[mt], pt[mt])[0, 1]:.3f}",
                      "held_out_weighted_rmse_points":
                          f"{100 * np.sqrt(np.average((obs[mt] - pt[mt]) ** 2, weights=weight[mt])):.2f}",
-                     "held_out_tracts": int(mt.sum())})
+                     "held_out_tracts": int(mt.sum()), "tracts": int(m.sum()),
+                     "log_likelihood_on_common_tracts": round(-negll(th, X, ok, d, common, lam), 1)})
         for name, val in zip(["constant"] + feats, th):
             params.append({"version": version, "parameter": name, "value": f"{val:.5f}"})
-        results[version] = (th, X, ok, pred, m)
+        results[version] = (th, X, ok, pred, m, lam)
         print(fits[-1])
     write(HERE / "parameters.csv", params)
     write(HERE / "fit.csv", fits)
@@ -261,7 +372,11 @@ def main():
     if "route characteristics" in results:
         ratios = []
         for version in ("trip parts and rail", "time difference and trip parts", "time difference with congestion",
-                        "time difference with congestion and lateness", "route characteristics"):
+                        "time difference with congestion and lateness", "route characteristics", "park-and-ride",
+                        "park-and-ride, drive minutes weighted separately", "park-and-ride, all tracts",
+                        "park-and-ride, nested"):
+            if version not in results:
+                continue
             coef = dict(zip(["constant"] + VERSIONS[version], results[version][0]))
             for x in ratio_rows(coef):
                 ratios.append({"version": version, **x})
@@ -269,31 +384,55 @@ def main():
         for x in ratios:
             print(x)
 
+    if BEST in results:  # how the fit changes with the nest parameter, refitting the other weights at each
+        X, ok = design(d, BEST)
+        prof, th = [], None
+        for lam in NEST_PROFILE:
+            th, nll = fit(X, ok, d, all_tracts, lam)
+            sh = option_shares(th, X, ok, lam)
+            prof.append({"nest_parameter": lam, "log_likelihood": round(-nll, 1),
+                         "on_common_tracts": round(-negll(th, X, ok, d, common, lam), 1),
+                         "on_other_tracts": round(-negll(th, X, ok, d, all_tracts & ~common, lam), 1),
+                         "share_of_transit_by_car": f"{(d['w'] * sh[1]).sum() / (d['w'] * sh.sum(axis=0)).sum():.3f}",
+                         **{f: f"{v:.5f}" for f, v in zip(["constant"] + VERSIONS[BEST], th)}})
+            print(prof[-1])
+        write(HERE / "nest_profile.csv", prof)
+
     best = BEST if BEST in results else "time and densities"
-    th, X, ok, pred, m = results[best]
+    th, X, ok, pred, m, lam = results[best]
     feats = ["constant"] + VERSIONS[best]
     col = {f: k for k, f in enumerate(feats)}
 
-    def share(Xv):
-        p = pair_prob(th, Xv, ok)
+    def share(Xv, okv=ok):
+        p = pair_prob(th, Xv, okv, lam)
         return (d["w"] * p).sum() / d["w"].sum()
     sens = [{"case": "as modelled", "transit_share": f"{share(X):.4f}"}]
     if best == BEST:
-        on = d["ok_skim"]
+        on, onp = d["ok_skim"], d["ok_pnr"]
         tf = VERSIONS[best][0]
-        cases = {"riding 10% faster on every transit trip": [(tf, -0.1 * d["ride_min"] * on)],
-                 "waits halved (frequency doubled), walking unchanged": [("wait_and_walk_min", -0.5 * read_waits(d))],
-                 "every drive 10% slower": [(tf, -0.1 * (d["car_min"] + d["car_delay_min"]) * on)],
-                 "every Metro route's share of trips late halved": [(tf, -0.5 * LATE_MULTIPLIER * d["mean_late_min"])]}
+        drive = d["car_min"] + d["car_delay_min"]
+        wait_w, wait_p = read_waits(d)
+        # (feature, change for transit on foot, change for transit by car)
+        cases = {"riding 10% faster on every transit trip": [(tf, -0.1 * d["ride_min"] * on, -0.1 * d["pnr_ride_min"] * onp)],
+                 "waits halved (frequency doubled), walking unchanged": [("wait_and_walk_min", -0.5 * wait_w, -0.5 * wait_p)],
+                 "every drive 10% slower (to work and to the lot)": [(tf, -0.1 * drive * on, -0.1 * (drive - d["pnr_drive_min"]) * onp)],
+                 "every Metro route's share of trips late halved": [(tf, -0.5 * LATE_MULTIPLIER * d["mean_late_min"],
+                                                                     -0.5 * LATE_MULTIPLIER * d["pnr_mean_late_min"])]}
         for name, changes in cases.items():
             Xv = X.copy()
-            for f, delta in changes:
-                Xv[:, col[f]] += delta
+            for f, dw, dp in changes:
+                Xv[0, :, col[f]] += dw
+                Xv[1, :, col[f]] += dp
             sens.append({"case": name, "transit_share": f"{share(Xv):.4f}"})
+        sens.append({"case": "no park-and-ride (transit on foot only)",
+                     "transit_share": f"{share(X, np.stack([ok[0], np.zeros_like(ok[1])])):.4f}"})
+        sh = option_shares(th, X, ok, lam)
+        sens.append({"case": "as modelled: share reaching transit by car",
+                     "transit_share": f"{(d['w'] * sh[1]).sum() / d['w'].sum():.4f}"})
     write(HERE / "sensitivity.csv", sens)
     for x in sens:
         print(x)
-    write_rest(d, th, X, ok, pred, m, best, weight, obs, n)
+    write_rest(d, th, X, ok, pred, m, best, weight, obs, n, lam)
 
 
 def ratio_rows(coef):
@@ -302,6 +441,12 @@ def ratio_rows(coef):
     rows = [
         {"measure": "a minute waiting or walking, in minutes of riding", "value": f"{coef['wait_and_walk_min'] / r:.2f}"},
         {"measure": "a boarding, in minutes of riding", "value": f"{coef['boardings'] / r:.1f}"}]
+    if "park_and_ride_constant" in coef:
+        rows.append({"measure": "driving to a park-and-ride rather than walking to transit, beyond its minutes, in "
+                                "minutes of riding", "value": f"{coef['park_and_ride_constant'] / r:.1f}"})
+    if "drive_access_min" in coef:
+        rows.append({"measure": "a minute driving to a park-and-ride, in minutes of riding",
+                     "value": f"{(r + coef['drive_access_min']) / r:.2f}"})
     if "car_min" in coef:
         rows.append({"measure": "a minute of driving, in minutes of transit riding (sign flipped: driving time "
                                 "raises transit use)", "value": f"{-coef['car_min'] / r:.2f}"})
@@ -316,18 +461,13 @@ def ratio_rows(coef):
     return rows
 
 
-def write_rest(d, th, X, ok, pred, m, best, weight, obs, n):
+def write_rest(d, th, X, ok, pred, m, best, weight, obs, n, lam=1.0):
     write(HERE / "tract_fit.csv", [{"tract": d["names"][i], "car_and_transit_commuters_acs": int(weight[i]),
                                     "observed_transit_share": f"{obs[i]:.4f}",
                                     "predicted_transit_share": f"{pred[i]:.4f}"} for i in range(n) if m[i]])
     motor = np.divide(weight, d["workers"], out=np.zeros(n), where=d["workers"] > 0)
-    riders = d["w"] * motor[d["oi"]] * pair_prob(th, X, ok)
-    with open(RAW / "od_transit_riders.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(["home_tract", "work_tract", "transit_riders"])
-        for k in np.flatnonzero(riders > 0.001):
-            w.writerow([d["names"][d["oi"][k]], d["names"][d["dj"][k]], f"{riders[k]:.4f}"])
-    print(f"Transit commuters between tracts, {best}: {riders.sum():,.0f}")
+    write_od(RAW / "od_transit_riders.csv", d, d["w"] * motor[d["oi"]], th, X, ok, lam)
+    print(f"Transit commuters between tracts, {best}: {(d['w'] * motor[d['oi']] * pair_prob(th, X, ok, lam)).sum():,.0f}")
 
     fig, ax = plt.subplots(figsize=(7, 6.5), dpi=150)
     ax.scatter(100 * obs[m], 100 * pred[m], s=np.clip(weight[m] / 60, 4, 60), alpha=0.5, color="#0072B2", linewidths=0)
@@ -345,12 +485,30 @@ def write_rest(d, th, X, ok, pred, m, best, weight, obs, n):
     fig.savefig(HERE / "figure-fit.png", bbox_inches="tight", facecolor="white")
 
 
+def write_od(path, d, people, th, X, ok, lam=1.0):
+    """Transit commuters for each tract pair, for transit_assign.py --demand: transit_riders reach transit on
+    foot, pnr_riders by car."""
+    if X.ndim == 3:
+        sh = option_shares(th, X, ok, lam)
+        walk, car = people * sh[0], people * sh[1]
+    else:
+        walk, car = people * pair_prob(th, X, ok, lam), np.zeros(len(people))
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["home_tract", "work_tract", "transit_riders", "pnr_riders"])
+        for k in np.flatnonzero(walk + car > 0.001):
+            w.writerow([d["names"][d["oi"][k]], d["names"][d["dj"][k]], f"{walk[k]:.4f}", f"{car[k]:.4f}"])
+
+
 def read_waits(d):
-    """Waiting minutes per pair, aligned with the pair arrays (for the frequency case)."""
-    skims = {(r["from_id"], r["to_id"]): float(r["wait_min"]) for r in read(SKIMS)}
+    """Waiting minutes per pair, on foot and by car, aligned with the pair arrays (for the frequency case)."""
     names = d["names"]
-    return np.array([skims.get((names[i], names[j]), 0.0) if ok else 0.0
-                     for i, j, ok in zip(d["oi"], d["dj"], d["ok_skim"])])
+    out = []
+    for path, okk in ((SKIMS, d["ok_skim"]), (PNR_SKIMS, d["ok_pnr"])):
+        skims = {(r["from_id"], r["to_id"]): float(r["wait_min"]) for r in read(path)} if path.exists() else {}
+        out.append(np.array([skims.get((names[i], names[j]), 0.0) if ok else 0.0
+                             for i, j, ok in zip(d["oi"], d["dj"], okk)]))
+    return out
 
 
 if __name__ == "__main__":

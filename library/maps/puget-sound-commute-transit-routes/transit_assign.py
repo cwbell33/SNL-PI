@@ -34,6 +34,17 @@ time_check.csv, this network's times against the r5py transit times; and
 demand_summary.csv, how many transit commuters were routed. With --skims, also
 raw/transit_skims<tag>.csv (see SKIM_FIELDS). --speed-up FILE makes chosen stretches of a route faster
 (a scenario, such as scenarios/route48_bus_lanes.csv).
+
+Driving to transit (park-and-ride): if the road map's raw/lot_skims.npz exists (equilibrium.py
+--skims, after the park-and-ride dataset's fetch.py), each of PSRC's park-and-ride lots joins the
+network, with a walk to stops within LOT_WALK_KM. A trip by car to transit drives from the home
+tract to a lot (7-8 a.m. congested minutes from lot_skims.npz) and takes the quickest transit trip
+from there, with at least one boarding. Each pair of tracts uses its quickest such trip among the
+lots whose drive is at most DRIVE_SHARE_MAX of the congested drive to work (car_skims.npz), so no
+one drives most of the way and parks beside work. With --skims, these trips go to
+raw/pnr_skims<tag>.csv (SKIM_FIELDS, with drive_min, and the lot used). With --demand, a pnr_riders
+column is routed through them, and the riders parking at each lot go to pnr_lot_use<tag>.csv,
+next to PSRC's 2025 counts of cars parked there.
 """
 import csv
 import datetime as dt
@@ -63,6 +74,12 @@ WINDOW = (6 * 60 + 45, 8 * 60 + 45)  # first-stop departures counted, minutes af
 WAIT_CAP = 30.0
 WALK_KMH, DETOUR = 3.6, 1.25  # r5py's default walking speed; the detour factor is our assumption
 ACCESS_KM, TRANSFER_KM = 1.2, 0.3
+LOT_WALK_KM = 0.4  # assumption (TODO source): longest walk from a park-and-ride lot to a stop
+LOTS = DATA / "psrc-park-and-ride-lots" / "raw" / "park_and_ride_lots.csv"
+LOT_SKIMS = HERE.parent / "puget-sound-commute-road-volumes" / "raw" / "lot_skims.npz"
+CAR_SKIMS = HERE.parent / "puget-sound-commute-road-volumes" / "raw" / "car_skims.npz"
+DRIVE_SHARE_MAX = 0.5  # assumption (TODO source): the drive to the lot is at most this share of the drive to work
+LOT_YEAR = "2025"
 to_m = Transformer.from_crs("EPSG:4326", "EPSG:32610", always_xy=True)
 
 
@@ -137,7 +154,8 @@ def load_feeds():
     return stops, routes, patterns
 
 
-SKIM_FIELDS = ["ride_min", "wait_min", "walk_min", "boardings", "rail_min", "late_min", "crowded_min", "mean_late_min"]
+SKIM_FIELDS = ["ride_min", "wait_min", "walk_min", "boardings", "rail_min", "late_min", "crowded_min", "mean_late_min",
+               "drive_min"]
 # Assumption (TODO source): a Metro trip counted late (more than 5 minutes behind schedule) is on average this
 # many minutes late. Expected lateness of a leg = the route's share of trips late x this.
 LATE_WHEN_LATE_MIN = 8.0
@@ -167,7 +185,7 @@ def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes, late_change=None
     ride = kind == 4
     a[0, ride] = ew[ride]
     a[1, kind == 3] = ew[kind == 3]
-    walk = (kind == 0) | (kind == 1) | (kind == 2)
+    walk = (kind == 0) | (kind == 1) | (kind == 2) | (kind == 7)  # 7: lot to stop
     a[2, walk] = ew[walk]
     a[3, kind == 3] = 1
     for e in np.flatnonzero(kind == 3):
@@ -188,13 +206,13 @@ def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes, late_change=None
     return a
 
 
-def skim_origin(o, dist, pred, ON, DN, T, nxt, keys, attrs):
-    """Walk back from every reachable work tract at once, adding up each trip's parts."""
+def skim_origin(src, o, dist, pred, DN, T, nxt, keys, attrs):
+    """Walk back from every reachable work tract at once (from start node src, home tract o), adding up
+    each trip's parts."""
     dests = np.flatnonzero(np.isfinite(dist[DN:DN + T]))
     dests = dests[dests != o]
     sums = np.zeros((attrs.shape[0], T))
     cur, who = DN + dests, dests.copy()
-    src = ON + o
     while len(cur):
         p = pred[cur]
         e = np.searchsorted(keys, p.astype(np.int64) * nxt + cur)
@@ -229,11 +247,54 @@ def speed_up(path, stops, routes, patterns):
     return late_change
 
 
+def load_lots(names):
+    """Park-and-ride lots with driving minutes from each home tract (congested), or None."""
+    if not (LOT_SKIMS.exists() and LOTS.exists()):
+        print("No park-and-ride lot skims: driving to transit left out")
+        return None
+    z, c = np.load(LOT_SKIMS), np.load(CAR_SKIMS)
+    assert z["tracts"].tolist() == names and c["tracts"].tolist() == names, "skims are for different tracts"
+    info = {r["prasset_id"]: r for r in csv.DictReader(open(LOTS, newline="", encoding="utf-8"))
+            if r["data_year"] == LOT_YEAR}
+    ids = z["lots"].tolist()
+    return {"ids": ids, "info": [info[i] for i in ids], "drive": z["congested_min"], "car": c["congested_min"]}
+
+
+def lot_trips(lots, G, LN, DN, T, nxt, keys, attrs):
+    """From every lot, the quickest transit trip to every work tract (needing a boarding): total minutes,
+    the trip's parts (rows of attrs), and the shortest-path distances and predecessors, for routing."""
+    L = len(lots["ids"])
+    tot = np.full((L, T), np.inf)
+    parts = np.zeros((L, attrs.shape[0], T))
+    dists, preds = [], []
+    for l in range(L):
+        dist, pred = dijkstra(G, indices=LN + l, return_predecessors=True)
+        dists.append(dist); preds.append(pred)
+        for d, t, vals in skim_origin(LN + l, -1, dist, pred, DN, T, nxt, keys, attrs):
+            if vals[3] >= 1:  # boardings
+                tot[l, d], parts[l, :, d] = t, vals
+    return tot, parts, dists, preds
+
+
+def choose_lots(lots, tot, o):
+    """For home tract o: the lot used to reach each work tract (-1 if none) and the trip's total minutes,
+    the quickest among lots whose drive is at most DRIVE_SHARE_MAX of the drive to work."""
+    drive = lots["drive"][o]
+    allowed = np.isfinite(drive)[:, None] & (drive[:, None] <= DRIVE_SHARE_MAX * np.nan_to_num(lots["car"][o], nan=-1)[None, :])
+    total = np.where(allowed, np.nan_to_num(drive, nan=0)[:, None] + tot, np.inf)
+    best = total.argmin(axis=0)
+    t = total[best, np.arange(total.shape[1])]
+    best = np.where(np.isfinite(t), best, -1)
+    best[o] = -1
+    return best, t
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--demand", help="CSV of home_tract, work_tract, transit_riders (for example from the mode-choice "
-                    "model) in place of the home-tract transit shares")
+    ap.add_argument("--demand", help="CSV of home_tract, work_tract, transit_riders and optionally pnr_riders (for "
+                    "example from the mode-choice model) in place of the home-tract transit shares; transit_riders walk "
+                    "to transit, pnr_riders drive to a park-and-ride")
     ap.add_argument("--skims", action="store_true", help="also write raw/transit_skims.csv: the quickest trip "
                     "between every pair of tracts broken into riding, waiting, walking, boardings, rail, late and "
                     "crowded minutes (needs route_characteristics.py's raw/crowded_stretches.csv and the Metro "
@@ -291,6 +352,20 @@ def main():
                 edge(base + k, base + k + 1, float(p["ride"][k]), 4, p_i, k)
             if k > 0:
                 edge(base + k, s_node, 0.0, 5, p_i, k)
+    lots = load_lots(names)
+    LN = None
+    if lots:  # one node per lot, with walks to nearby stops (driving to it is added per trip, not in the graph)
+        L = len(lots["ids"])
+        LN = nxt
+        nxt += L
+        lxy = np.column_stack(to_m.transform([float(r["lon"]) for r in lots["info"]],
+                                             [float(r["lat"]) for r in lots["info"]])) / 1000
+        linked = 0
+        for l, near in enumerate(stree.query_ball_point(lxy, LOT_WALK_KM)):
+            linked += bool(near)
+            for s in near:
+                edge(LN + l, SN + s, walk_min(math.dist(lxy[l], sxy[s])), 7)
+        print(f"Park-and-ride: {L} lots, {linked} with a stop within {LOT_WALK_KM} km")
     eu, ev, ew = np.array(eu), np.array(ev), np.array(ew)
     kind, pat_of, pos_of = np.array(kind), np.array(pat_of), np.array(pos_of)
     order = np.lexsort((ew, ev, eu))
@@ -307,11 +382,13 @@ def main():
         m[r["tract"]][r["variable"]] = int(r["workers"])
     share = {t: (m[t].get("B08301_010", 0) / m[t]["B08301_001"]) if m[t].get("B08301_001") else 0.0 for t in names}
     tidx = {t: i for i, t in enumerate(names)}
-    demand = defaultdict(dict)
+    demand, demand_p = defaultdict(dict), defaultdict(dict)
     if args.demand:
         for r in csv.DictReader(open(args.demand, newline="", encoding="utf-8")):
             if r["home_tract"] in tidx and r["work_tract"] in tidx:
                 demand[tidx[r["home_tract"]]][tidx[r["work_tract"]]] = float(r["transit_riders"])
+                if LN is not None and float(r.get("pnr_riders") or 0) > 0:
+                    demand_p[tidx[r["home_tract"]]][tidx[r["work_tract"]]] = float(r["pnr_riders"])
     for r in ([] if args.demand else csv.DictReader(open(FLOWS, newline="", encoding="utf-8"))):
         h, w = r["home_tract"], r["work_tract"]
         if h != w and share.get(h, 0) > 0:
@@ -319,26 +396,19 @@ def main():
 
     load = np.zeros(len(eu))
     times = np.full((T, T), np.inf)
-    if args.skims:
+    if args.skims or LN is not None:
         attrs = skim_attributes(kind, ew, pat_of, pos_of, patterns, routes, late_change)
         skim_rows = []
-    total = routed = 0.0
-    for count, o in enumerate(range(T)):
-        dist, pred = dijkstra(G, indices=ON + o, return_predecessors=True)
-        times[o] = dist[DN:DN + T]
-        if args.skims:
-            skim_rows.append(skim_origin(o, dist, pred, ON, DN, T, nxt, keys, attrs))
-        dests = demand.get(o, {})
-        if not dests:
-            continue
+    total = routed = total_p = routed_p = 0.0
+
+    def route(src, dests, dist, pred):
+        """Load riders from start node src onto their quickest paths; returns (riders, routed)."""
         cur = np.array([DN + d for d in dests])
         w = np.array(list(dests.values()))
-        total += w.sum()
         ok = np.isfinite(dist[cur])
-        cur, w = cur[ok], w[ok]
-        routed += w.sum()
+        all_, cur, w = w.sum(), cur[ok], w[ok]
+        got = w.sum()
         steps_f, steps_t, steps_w = [], [], []
-        src = ON + o
         while len(cur):
             p = pred[cur]
             steps_f.append(p); steps_t.append(cur); steps_w.append(w)
@@ -347,8 +417,45 @@ def main():
         if steps_f:
             f_, t_ = np.concatenate(steps_f), np.concatenate(steps_t)
             np.add.at(load, np.searchsorted(keys, f_.astype(np.int64) * nxt + t_), np.concatenate(steps_w))
+        return all_, got
+
+    for count, o in enumerate(range(T)):
+        dist, pred = dijkstra(G, indices=ON + o, return_predecessors=True)
+        times[o] = dist[DN:DN + T]
+        if args.skims:
+            skim_rows.append(skim_origin(ON + o, o, dist, pred, DN, T, nxt, keys, attrs))
+        if demand.get(o):
+            a, b = route(ON + o, demand[o], dist, pred)
+            total += a; routed += b
         if count % 100 == 0:
             print(f"  {count} of {T} tracts")
+
+    if LN is not None:  # driving to transit
+        tot, parts, dists, preds = lot_trips(lots, G, LN, DN, T, nxt, keys, attrs)
+        by_lot = defaultdict(dict)
+        use = np.zeros(len(lots["ids"]))
+        if args.skims:
+            fp = open(RAW / f"pnr_skims{tag}.csv", "w", newline="", encoding="utf-8")
+            wp = csv.writer(fp, lineterminator="\n")
+            wp.writerow(["from_id", "to_id", "total_min"] + SKIM_FIELDS + ["lot_id"])
+        for o in range(T):
+            best, t = choose_lots(lots, tot, o)
+            if args.skims:
+                for d in np.flatnonzero(best >= 0):
+                    vals = parts[best[d], :, d].copy()
+                    vals[8] = lots["drive"][o, best[d]]
+                    wp.writerow([names[o], names[d], f"{t[d]:.1f}"] + [f"{v:.2f}" for v in vals] + [lots["ids"][best[d]]])
+            for d, riders in demand_p.get(o, {}).items():
+                total_p += riders
+                if best[d] >= 0:
+                    routed_p += riders
+                    by_lot[best[d]][d] = by_lot[best[d]].get(d, 0.0) + riders
+                    use[best[d]] += riders
+        if args.skims:
+            fp.close()
+            print(f"Wrote raw/pnr_skims{tag}.csv")
+        for l, dests in by_lot.items():
+            route(LN + l, dests, dists[l], preds[l])
 
     if args.skims:
         names_ = names
@@ -388,9 +495,18 @@ def main():
                 w.writerow([info["agency"], info["route"], info["type"], round(board[r]), round(pkm[r])])
     with open(HERE / f"demand_summary{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["transit_commuters_between_tracts", "routed", "share_routed", "boardings", "boardings_per_rider"])
+        w.writerow(["transit_commuters_between_tracts", "routed", "share_routed", "boardings", "boardings_per_rider",
+                    "of_which_park_and_ride", "park_and_ride_routed"])
         b = sum(board.values())
-        w.writerow([round(total), round(routed), f"{routed / total:.3f}", round(b), f"{b / routed:.2f}"])
+        tt, rr = total + total_p, routed + routed_p
+        w.writerow([round(tt), round(rr), f"{rr / tt:.3f}", round(b), f"{b / rr:.2f}", round(total_p), round(routed_p)])
+    if demand_p:
+        with open(HERE / f"pnr_lot_use{tag}.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["prasset_id", "lot_name", "city", "modelled_park_and_ride_commuters"])
+            for l in np.argsort(-use):
+                r = lots["info"][l]
+                w.writerow([r["prasset_id"], r["lot_name"], r["city"], round(use[l], 1)])
     with open(RAW / "graph_times.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["from_id", "to_id", "graph_min"])
@@ -409,7 +525,8 @@ def main():
                         "r5py_pairs_unreachable_here"])
             w.writerow([len(a), f"{np.corrcoef(a, b)[0, 1]:.3f}", f"{np.median(a / b):.3f}",
                         f"{np.median(np.abs(a - b)):.1f}", int((~ok).sum())])
-    print(f"Transit commuters {total:,.0f}; routed {routed:,.0f}; boardings {sum(board.values()):,.0f}")
+    print(f"Transit commuters {total + total_p:,.0f} ({total_p:,.0f} driving to transit); routed "
+          f"{routed + routed_p:,.0f}; boardings {sum(board.values()):,.0f}")
 
 
 if __name__ == "__main__":

@@ -84,7 +84,11 @@ class ModeShift:
             sys.exit(f"No mode-choice parameters for {version}: run mode_choice.py")
         X, ok = mc.design(d, version)
         self.theta = theta
-        self.v0 = X @ np.array([theta[f] for f in ["constant"] + mc.VERSIONS[version]])
+        # Transit's utility against driving (with park-and-ride, the nested log-sum over walking and driving to it). A
+        # change in the drive to work or in densities moves both ways to transit alike, so it shifts the log-sum
+        # by the same amount (also at the nest's limit, the better of the two); the drive to the lot is kept at base times.
+        self.v0, ok = mc.utility(np.array([theta[f] for f in ["constant"] + mc.VERSIONS[version]]), X, ok,
+                                 mc.NEST.get(version, 1.0))
         self.p0 = np.where(ok, sigmoid(self.v0), 0.0)
         self.ok = ok
         pos = {t: k for k, t in enumerate(zones)}

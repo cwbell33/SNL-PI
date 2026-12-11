@@ -36,6 +36,9 @@ capacity ratio of its directions; ue_directions.csv, the same for each road dire
 lanes, capacity and free-flow and congested times. And (committed): congestion_summary.csv,
 congestion_iterations.csv, capacity_by_road_type.csv (peak traffic against capacity by
 road type) and roads_over_capacity.csv (named roads with the most kilometres over capacity).
+With --skims, also raw/car_skims<suffix>.npz (tract to tract) and, if the park-and-ride dataset
+has been fetched, raw/lot_skims<suffix>.npz: driving minutes from each home tract to each
+park-and-ride lot (for driving to transit, in the transit map's transit_assign.py).
 """
 import argparse
 import csv
@@ -62,6 +65,8 @@ MODES = DATA / "puget-sound-tract-commute-modes" / "raw" / "commute_modes_full.c
 DEPARTURES = DATA / "puget-sound-tract-departure-times" / "raw" / "departure_times_full.csv"
 OD_BLOCKS = DATA / "puget-sound-commute-flows-lodes" / "raw" / "wa_od_main_JT01_2024.csv.gz"
 XWALK = DATA / "puget-sound-commute-flows-lodes" / "raw" / "wa_xwalk.csv.gz"
+LOTS = DATA / "psrc-park-and-ride-lots" / "raw" / "park_and_ride_lots.csv"
+LOT_YEAR = "2025"  # PSRC count year used for the lots (the latest)
 # Arrivals at each work tract are spread over up to this many points, placed where its jobs are
 # (job-weighted clusters of its census blocks), so one street doesn't take a whole job centre's traffic.
 WORK_POINTS = 4
@@ -205,6 +210,8 @@ def main():
                     "congested, to raw/car_skims<suffix>.npz")
     ap.add_argument("--skims-only", action="store_true", help="don't route: read the congested times of an "
                     "earlier run from raw/ue_directions<suffix>.csv and write its skims")
+    ap.add_argument("--lots-only", action="store_true", help="with --skims-only: write only the park-and-ride "
+                    "lot skims")
     args = ap.parse_args()
     args.skims = args.skims or args.skims_only
     with open(RAW / "graph.pickle", "rb") as f:  # our own file, written by assign.py
@@ -299,8 +306,10 @@ def main():
         assert len(r_) == len(eu) and all(int(a["segment"]) == eseg[e] and int(a["direction"]) == edir[e]
                                           for e, a in enumerate(r_)), "that run's road directions don't match"
         # times were written to 3 decimals; congested is never below free-flow, so the max restores tiny ones
-        write_skims(G, t0, np.maximum(t0, [float(a["equilibrium_min"]) for a in r_]), names, left_out, home_points,
-                    work_points, suffix)
+        t_eq = np.maximum(t0, [float(a["equilibrium_min"]) for a in r_])
+        if not args.lots_only:
+            write_skims(G, t0, t_eq, names, left_out, home_points, work_points, suffix)
+        write_lot_skims(G, t0, t_eq, names, left_out, home_points, tree, main_part, suffix)
         return
 
     x = aon(t0.copy())
@@ -429,6 +438,7 @@ def main():
         print(f"{k}: {v}")
     if args.skims:
         write_skims(G, t0, t, names, left_out, home_points, work_points, suffix)
+        write_lot_skims(G, t0, t, names, left_out, home_points, tree, main_part, suffix)
 
 
 def write_skims(G, t0, t, names, left_out, home_points, work_points, suffix):
@@ -468,6 +478,40 @@ def write_skims(G, t0, t, names, left_out, home_points, work_points, suffix):
         print(f"Skims, {label}: done")
     np.savez_compressed(RAW / f"car_skims{suffix}.npz", tracts=np.array(names), **out)
     print(f"Wrote raw/car_skims{suffix}.npz")
+
+
+def write_lot_skims(G, t0, t, names, left_out, home_points, tree, main_part, suffix):
+    """Driving minutes, free-flow and congested, from each home tract (the average over its home
+    points, weighted by their workers) to each park-and-ride lot in PSRC's LOT_YEAR count (snapped to
+    the nearest node of the network). Skipped if the park-and-ride dataset hasn't been fetched."""
+    if not LOTS.exists():
+        print(f"No park-and-ride lots at {LOTS}: lot skims skipped")
+        return
+    lots = [r for r in read(LOTS) if r["data_year"] == LOT_YEAR and r["lat"] and int(r["capacity"] or 0) > 0]
+    lx, ly = to_m.transform([float(r["lon"]) for r in lots], [float(r["lat"]) for r in lots])
+    snap_m, snap_i = tree.query(np.column_stack([lx, ly]))
+    keep = snap_m <= MAX_SNAP_M
+    lots = [r for r, k in zip(lots, keep) if k]
+    nodes = main_part[snap_i[keep]]
+    out = {}
+    for label, cost in (("free_flow_min", t0), ("congested_min", t)):
+        G.data = cost.copy()
+        M = np.full((len(names), len(lots)), np.nan)
+        for i, h in enumerate(names):
+            if h in left_out:
+                continue
+            pts = home_points[h]
+            dist = np.atleast_2d(dijkstra(G, indices=[p for p, _ in pts]))[:, nodes]
+            share = np.array([s for _, s in pts])
+            ok = np.isfinite(dist)
+            M[i] = np.where(ok.any(axis=0), (np.where(ok, dist, 0) * share[:, None]).sum(axis=0) /
+                            np.maximum((ok * share[:, None]).sum(axis=0), 1e-12), np.nan)
+        out[label] = M
+        print(f"Lot skims, {label}: done")
+    np.savez_compressed(RAW / f"lot_skims{suffix}.npz", tracts=np.array(names),
+                        lots=np.array([r["prasset_id"] for r in lots]), **out)
+    print(f"Wrote raw/lot_skims{suffix}.npz: {len(names)} tracts to {len(lots)} park-and-ride lots "
+          f"({(~keep).sum()} lots too far from the network left out)")
 
 
 if __name__ == "__main__":

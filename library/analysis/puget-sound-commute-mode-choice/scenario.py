@@ -19,7 +19,6 @@ Writes scenario<tag>.csv next to this file (regional totals, and the home tracts
 most) and raw/od_transit_riders<tag>.csv (not committed), the scenario's transit riders for
 transit_assign.py --demand.
 """
-import csv
 import sys
 from pathlib import Path
 
@@ -36,20 +35,22 @@ TOP = 15
 
 def main():
     tag = sys.argv[1] if len(sys.argv) > 1 else sys.exit("Give the scenario's tag, for example _route48")
-    skims = mc.RAW.parent.parent.parent / "maps" / "puget-sound-commute-transit-routes" / "raw" / f"transit_skims{tag}.csv"
-    if not skims.exists():
-        sys.exit(f"No scenario skims at {skims}: run transit_assign.py --skims --tag {tag} first")
+    skims = mc.SKIMS.with_name(f"transit_skims{tag}.csv")
+    pnr = mc.PNR_SKIMS.with_name(f"pnr_skims{tag}.csv")
+    if not skims.exists() or (mc.BEST in mc.PNR_VERSIONS and not pnr.exists()):
+        sys.exit(f"No scenario skims at {skims} (and {pnr}): run transit_assign.py --skims --tag {tag} first")
     theta = {p["parameter"]: float(p["value"]) for p in mc.read(HERE / "parameters.csv") if p["version"] == mc.BEST}
     th = np.array([theta[f] for f in ["constant"] + mc.VERSIONS[mc.BEST]])
     d0 = mc.load()
-    base_skims = mc.SKIMS
-    mc.SKIMS = skims
+    base = mc.SKIMS, mc.PNR_SKIMS
+    mc.SKIMS, mc.PNR_SKIMS = skims, pnr
     d1 = mc.load()
-    mc.SKIMS = base_skims
+    mc.SKIMS, mc.PNR_SKIMS = base
     assert np.array_equal(d0["oi"], d1["oi"]) and np.array_equal(d0["dj"], d1["dj"])
     X0, ok0 = mc.design(d0, mc.BEST)
     X1, ok1 = mc.design(d1, mc.BEST)
-    p0, p1 = mc.pair_prob(th, X0, ok0), mc.pair_prob(th, X1, ok1)
+    lam = mc.NEST.get(mc.BEST, 1.0)
+    p0, p1 = mc.pair_prob(th, X0, ok0, lam), mc.pair_prob(th, X1, ok1, lam)
     names, n = d0["names"], len(d0["names"])
     weight = d0["car_n"] + d0["transit_n"]
     motor = np.divide(weight, d0["workers"], out=np.zeros(n), where=d0["workers"] > 0)
@@ -60,7 +61,13 @@ def main():
     car_ratio = np.where(p0 < 1, (1 - p1) / np.maximum(1 - p0, 1e-9), 1.0)
     dcar = d0["w"] * rates * (car_ratio - 1)
     changed = np.abs(p1 - p0) > 1e-9
-    faster = (X1[:, 1] < X0[:, 1] - 1e-9)  # the time difference column: riding minus driving
+    # The time difference column (riding minus driving), for transit on foot or, where it isn't possible, by car.
+    if X0.ndim == 3:
+        t0 = np.where(ok0[0], X0[0, :, 1], np.where(ok0[1], X0[1, :, 1], 0.0))
+        t1 = np.where(ok1[0], X1[0, :, 1], np.where(ok1[1], X1[1, :, 1], 0.0))
+    else:
+        t0, t1 = X0[:, 1], X1[:, 1]
+    faster = t1 < t0 - 1e-9
 
     rows = [
         {"measure": "commute pairs whose quickest transit trip got faster", "base": "", "scenario": int(faster.sum()),
@@ -68,7 +75,7 @@ def main():
         {"measure": "commuters on those pairs (car and transit, ACS shares)", "base": "",
          "scenario": round(people[faster].sum()), "change": ""},
         {"measure": "average riding minutes saved on those pairs, weighted by commuters", "base": "",
-         "scenario": f"{np.average((X0[:, 1] - X1[:, 1])[faster], weights=people[faster]):.2f}" if faster.any() else "",
+         "scenario": f"{np.average((t0 - t1)[faster], weights=people[faster]):.2f}" if faster.any() else "",
          "change": ""},
         {"measure": "transit commuters between tracts", "base": round(r0.sum()), "scenario": round(r1.sum()),
          "change": f"{r1.sum() - r0.sum():+.0f}"},
@@ -85,11 +92,7 @@ def main():
     mc.write(HERE / f"scenario{tag}.csv", rows)
     for r in rows:
         print(r)
-    with open(mc.RAW / f"od_transit_riders{tag}.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(["home_tract", "work_tract", "transit_riders"])
-        for k in np.flatnonzero(r1 > 0.001):
-            w.writerow([names[d0["oi"][k]], names[d0["dj"][k]], f"{r1[k]:.4f}"])
+    mc.write_od(mc.RAW / f"od_transit_riders{tag}.csv", d1, people, th, X1, ok1, lam)
     print(f"Wrote scenario{tag}.csv and raw/od_transit_riders{tag}.csv; pairs changed: {int(changed.sum()):,}")
 
 
