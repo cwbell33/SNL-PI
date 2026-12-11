@@ -164,6 +164,28 @@ def spread_work_points(names, tree, main_part, node_of):
     return spread_points(names, tree, main_part, node_of)[0]
 
 
+def car_trip_rates(names, scale=1.0):
+    """Peak-hour car trips per commuter, by home tract: vehicles per worker (ACS B08301, carpools
+    divided by their size) times the share leaving home 7:00-7:59 (ACS B08302); the region's figures
+    where a tract has no data."""
+    modes, dep = defaultdict(dict), defaultdict(dict)
+    for r in read(MODES):
+        modes[r["tract"]][r["variable"]] = int(r["workers"])
+    for r in read(DEPARTURES):
+        dep[r["tract"]][r["variable"]] = int(r["workers"])
+    veh_num = {t: sum(modes[t].get(v, 0) * k for v, k in VEHICLES_PER_WORKER.items()) for t in modes}
+    region_vpw = sum(veh_num.values()) / sum(modes[t].get("B08301_001", 0) for t in modes)
+    region_peak = sum(sum(dep[t].get(v, 0) for v in PEAK_VARS) for t in dep) / sum(dep[t].get("B08302_001", 0)
+                                                                                     for t in dep)
+    rate = {}
+    for t in names:
+        tot, dtot = modes[t].get("B08301_001", 0), dep[t].get("B08302_001", 0)
+        vpw = veh_num.get(t, 0) / tot if tot else region_vpw
+        pk = sum(dep[t].get(v, 0) for v in PEAK_VARS) / dtot if dtot else region_peak
+        rate[t] = vpw * pk * scale
+    return rate
+
+
 def read(path):
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
@@ -177,7 +199,14 @@ def main():
     ap.add_argument("--single-home-point", action="store_true", help="load each home tract at one point, "
                     "as before HOME_POINTS (for comparison)")
     ap.add_argument("--out", default="", help="suffix for output files, for test runs")
+    ap.add_argument("--demand", help="CSV of home_tract, work_tract, car_trips (peak-hour vehicles) to route "
+                    "instead of the observed commute (feedback.py writes these)")
+    ap.add_argument("--skims", action="store_true", help="also write tract-to-tract driving times, free-flow and "
+                    "congested, to raw/car_skims<suffix>.npz")
+    ap.add_argument("--skims-only", action="store_true", help="don't route: read the congested times of an "
+                    "earlier run from raw/ue_directions<suffix>.csv and write its skims")
     args = ap.parse_args()
+    args.skims = args.skims or args.skims_only
     with open(RAW / "graph.pickle", "rb") as f:  # our own file, written by assign.py
         segs, lines_, coords = pickle.load(f)
     n = len(coords)
@@ -213,29 +242,17 @@ def main():
     node_of = {t: int(main_part[k]) for t, k in zip(names, snap_i)}
     left_out = {t for t, m in zip(names, snap_m) if m > MAX_SNAP_M}
 
-    modes, dep = defaultdict(dict), defaultdict(dict)
-    for r in read(MODES):
-        modes[r["tract"]][r["variable"]] = int(r["workers"])
-    for r in read(DEPARTURES):
-        dep[r["tract"]][r["variable"]] = int(r["workers"])
-    veh_num = {t: sum(modes[t].get(v, 0) * k for v, k in VEHICLES_PER_WORKER.items()) for t in modes}
-    region_vpw = sum(veh_num.values()) / sum(modes[t].get("B08301_001", 0) for t in modes)
-    region_peak = sum(sum(dep[t].get(v, 0) for v in PEAK_VARS) for t in dep) / sum(dep[t].get("B08302_001", 0)
-                                                                                     for t in dep)
-    rate = {}
-    for t in names:
-        tot, dtot = modes[t].get("B08301_001", 0), dep[t].get("B08302_001", 0)
-        vpw = veh_num.get(t, 0) / tot if tot else region_vpw
-        pk = sum(dep[t].get(v, 0) for v in PEAK_VARS) / dtot if dtot else region_peak
-        rate[t] = vpw * pk * args.scale
+    rate = car_trip_rates(names, args.scale)
     work_points, home_points = spread_points(names, tree, main_part, node_of)
     if args.single_home_point:
         home_points = {t: [(node_of[t], 1.0)] for t in names}
     demand = defaultdict(dict)
-    for r in read(FLOWS):
-        h, w = r["home_tract"], r["work_tract"]
-        if h != w and h not in left_out and w not in left_out:
-            trips = int(r["workers"]) * rate[h]
+    if args.demand:  # car trips already worked out (feedback.py), not observed workers
+        od = ((r["home_tract"], r["work_tract"], float(r["car_trips"])) for r in read(args.demand))
+    else:
+        od = ((r["home_tract"], r["work_tract"], int(r["workers"]) * rate[r["home_tract"]]) for r in read(FLOWS))
+    for h, w, trips in od:
+        if h != w and h not in left_out and w not in left_out and trips > 0:
             for hnode, hshare in home_points[h]:
                 o = demand[hnode]
                 for node, share in work_points[w]:
@@ -276,6 +293,16 @@ def main():
     def time(x):
         return t0 * (1 + ALPHA * np.where(congests, (x + bg) / cap, 0.0) ** BETA)
 
+    suffix = ("" if args.scale == 1 else f"_scale{args.scale:g}") + args.out
+    if args.skims_only:
+        r_ = read(RAW / f"ue_directions{suffix}.csv")
+        assert len(r_) == len(eu) and all(int(a["segment"]) == eseg[e] and int(a["direction"]) == edir[e]
+                                          for e, a in enumerate(r_)), "that run's road directions don't match"
+        # times were written to 3 decimals; congested is never below free-flow, so the max restores tiny ones
+        write_skims(G, t0, np.maximum(t0, [float(a["equilibrium_min"]) for a in r_]), names, left_out, home_points,
+                    work_points, suffix)
+        return
+
     x = aon(t0.copy())
     x_aon = x.copy()
     hist = []
@@ -305,7 +332,6 @@ def main():
 
     vc = (x + bg) / cap
     vc_aon = (x_aon + bg) / cap
-    suffix = ("" if args.scale == 1 else f"_scale{args.scale:g}") + args.out
     km = np.array([segs[i]["km"] for i in eseg])
     seg_aon, seg_ue = per_segment(x_aon), per_segment(x)
     seg_vc = np.zeros(len(segs))
@@ -401,6 +427,47 @@ def main():
         w.writerows(hist)
     for k, v in summary.items():
         print(f"{k}: {v}")
+    if args.skims:
+        write_skims(G, t0, t, names, left_out, home_points, work_points, suffix)
+
+
+def write_skims(G, t0, t, names, left_out, home_points, work_points, suffix):
+    """Driving minutes between every pair of tracts on this network, with free-flow and with congested
+    times: the average over the tract's home points (weighted by their workers) and work points (by
+    their jobs) of the fastest route's time. Tracts left out of routing get no times (NaN)."""
+    T = len(names)
+    col = {}
+    for j, w in enumerate(names):
+        if w not in left_out:
+            for node, share in work_points[w]:
+                col.setdefault(node, []).append((j, share))
+    nodes = np.array(sorted(col))
+    W = np.zeros((len(nodes), T))
+    for k, node in enumerate(nodes):
+        for j, share in col[node]:
+            W[k, j] += share
+    out = {}
+    for label, cost in (("free_flow_min", t0), ("congested_min", t)):
+        G.data = cost.copy()
+        M = np.full((T, T), np.nan)
+        for i, h in enumerate(names):
+            if h in left_out:
+                continue
+            pts = home_points[h]
+            dist = dijkstra(G, indices=[p for p, _ in pts])
+            dist = np.atleast_2d(dist)[:, nodes]
+            row = np.zeros(T)
+            for k, (_, share) in enumerate(pts):
+                d = dist[k]
+                ok = np.isfinite(d)
+                row += share * np.where(W.sum(axis=0) > 0, (np.where(ok, d, 0)[:, None] * W).sum(axis=0) /
+                                        np.maximum((ok[:, None] * W).sum(axis=0), 1e-12), np.nan)
+            M[i] = row
+        np.fill_diagonal(M, np.nan)
+        out[label] = M
+        print(f"Skims, {label}: done")
+    np.savez_compressed(RAW / f"car_skims{suffix}.npz", tracts=np.array(names), **out)
+    print(f"Wrote raw/car_skims{suffix}.npz")
 
 
 if __name__ == "__main__":

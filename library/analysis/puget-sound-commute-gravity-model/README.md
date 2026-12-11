@@ -20,8 +20,8 @@ code: [model.py, figures.py]
 
 - **Question:** How many commuters travel between any two parts of the Seattle metro area, and how would that change if homes or jobs were added somewhere? This is a foundation for later questions, not an answer to one.
 - **Answer so far:** The model works. Knowing only how many workers live in each census tract, how many jobs each tract has, and the weekday-morning driving time between them, it puts 73% of the region's 1.64 million cross-tract commuters in the right home-and-work tract pair (2024). Without any travel cost, the same setup gets 54%. A job's pull halves for every 8 extra minutes of driving. Driving time fits slightly better than straight-line distance (72.8%) and clearly better than transit time (69.5%). The fit held from 2019 to 2024.
-- **How sure we are:** Medium for short and middle-length commutes; low for long ones. It gives about 2,600 Pierce-to-Snohomish commuters where the data show about 13,600. Car times assume no traffic.
-- **Still open:** Which mode people use (car, bus, train), congested driving times, a decay curve that fits long commutes, and checks by a person.
+- **How sure we are:** Medium for short and middle-length commutes; low for long ones. It gives about 2,600 Pierce-to-Snohomish commuters where the data show about 13,600. Adding morning congestion to the driving times doesn't improve the fit.
+- **Still open:** A decay curve that fits long commutes, and checks by a person.
 
 ![How far commuters travel: observed and modelled](figure-1-trip-lengths.svg)
 
@@ -37,15 +37,18 @@ The cost is one of three: straight-line distance, driving time, or transit time.
 | --- | --- | --- | --- | --- |
 | none (baseline) | none | 0 | 54.5% | 34.4 km |
 | Driving time | exponential | 0.0854 per minute | **73.4%** | 18.4 km |
+| Driving time with 7-8 a.m. congestion | exponential | 0.0725 per minute | 73.4% | 18.3 km |
 | Straight-line distance | exponential | 0.0759 per km | 72.8% | 18.0 km |
 | Driving time | power | 1.561 | 70.0% | 22.3 km |
+| Driving time with congestion | power | 1.487 | 70.1% | 22.2 km |
 | Straight-line distance | power | 1.028 | 70.1% | 22.2 km |
 | Transit time | exponential | 0.0287 per minute | 69.5% | 23.0 km |
 | Transit time | power | 2.076 | 66.9% | 25.8 km |
 
 Trip lengths are straight lines between tract points, so they are shorter than road distances.
 
-- **Driving time with exponential decay fits best.** With beta = 0.0854 per minute, a job 8.1 more minutes away has half the pull (ln 2 / 0.0854). The gain over straight-line distance is small (0.6 percentage points), probably because free-flow driving time follows distance closely: across all tract pairs, it is about 11.6 minutes plus 0.82 minutes per straight-line km (fitted in model.py). Congested times may separate them more.
+- **Driving time with exponential decay fits best.** With beta = 0.0854 per minute, a job 8.1 more minutes away has half the pull (ln 2 / 0.0854). The gain over straight-line distance is small (0.6 percentage points), probably because free-flow driving time follows distance closely: across all tract pairs, it is about 11.6 minutes plus 0.82 minutes per straight-line km (fitted in model.py). They didn't, see the next point.
+- **Congestion doesn't improve the fit.** Driving times with 7-8 a.m. congestion (free-flow time plus the delay the [road map's congestion model](../../maps/puget-sound-commute-road-volumes/README.md) finds between each pair of tracts: 3.7 minutes on the average commute, 12.5 or more on the worst tenth of pairs) give the same CPC in 2024 (73.38% against 73.38%) and 0.1 points more in 2019 (74.52% against 74.40%). Beta falls to 0.0725 per minute, because every drive is longer; a job's pull now halves every 9.6 minutes. Long commutes come out slightly worse (3.6% of commuters at 50 km or more, against 3.8%). Congested times are kept for scenarios, where congestion should change where people commute ([feedback.py](../../maps/puget-sound-commute-road-volumes/README.md)), since they fit as well.
 - **Transit time fits worse than either.** That is expected while the model has no mode choice. Most commuting in the region is by car: 66% of workers drive or carpool and 5% take transit, while 24% work from home ([travel modes by tract](../../datasets/puget-sound-tract-commute-modes/README.md), ACS 2020-2024), so pricing every commute at transit time misplaces many of them. Observed commuters' trips take 25.6 minutes by car on average without traffic, and the median transit trip takes 4 times as long; only 23% of commuters could make their trip by transit within an hour, and 84% within 3 hours ([commute_times.csv](commute_times.csv)).
 - **The fit barely moved between 2019 and 2024.** Using 2019's beta on 2024's trip ends loses 0.1 percentage points (73.3% instead of 73.4%, driving time). Commutes got slightly longer: the observed mean rose from 19.2 to 19.9 km. Both years are routed on the same 2026-27 roads and timetables, so this test doesn't cover changes in the networks.
 - **Long commutes are badly underestimated.** 6.7% of commuters travel 50 km or more in a straight line. The driving-time model gives 3.8%, the distance model 3.0% ([trip_lengths.csv](trip_lengths.csv)). Power decay overshoots instead (about 10%), the same split Lenormand et al. report for France and the US (`TODO` confirm against the paper's "Commuting distance distribution" results). Between counties ([county_flows_model.csv](county_flows_model.csv)), exponential decay:
@@ -65,9 +68,9 @@ Flows within the same tract are left out of all these numbers, so the King-to-Ki
 
     python library/analysis/puget-sound-commute-gravity-model/model.py scenario my_scenario.csv
 
-It writes `scenario_result.csv`: commuters between counties and total straight-line commute distance, before and after. It uses driving time with exponential decay unless you choose otherwise (`--cost distance_km` or `transit_min`, `--form power`). New residents add commuters at their tract's 2024 rate of cross-tract commuters per resident. Because total jobs are fixed, adding residents without adding jobs moves some existing commuters to jobs farther away: the model treats jobs as filled by whoever is closest. Treat scenario results as rough.
+It writes `scenario_result.csv`: commuters between counties and total straight-line commute distance, before and after. It uses driving time with exponential decay unless you choose otherwise (`--cost distance_km`, `car_congested_min` or `transit_min`, `--form power`). To let congestion respond to the scenario and feed back into where people commute and whether they drive, use the road map's `feedback.py` with the same file. New residents add commuters at their tract's 2024 rate of cross-tract commuters per resident. Because total jobs are fixed, adding residents without adding jobs moves some existing commuters to jobs farther away: the model treats jobs as filled by whoever is closest. Treat scenario results as rough.
 
-**To rerun everything,** from the repository folder: the fetch scripts of the [LODES](../../datasets/puget-sound-commute-flows-lodes/README.md) and [population](../../datasets/puget-sound-tract-population/README.md) datasets; the [travel-time dataset](../../datasets/puget-sound-tract-travel-times/README.md)'s fetch.py and compute.py (needs r5py and Java 21); then `model.py calibrate` and `figures.py`. Without travel times, model.py fits on distance only.
+**To rerun everything,** from the repository folder: the fetch scripts of the [LODES](../../datasets/puget-sound-commute-flows-lodes/README.md) and [population](../../datasets/puget-sound-tract-population/README.md) datasets; the [travel-time dataset](../../datasets/puget-sound-tract-travel-times/README.md)'s fetch.py and compute.py (needs r5py and Java 21); then `model.py calibrate` and `figures.py`. For the congested times, first run the [road map](../../maps/puget-sound-commute-road-volumes/README.md)'s scripts through `equilibrium.py`, then `equilibrium.py --skims-only`. Without travel times, model.py fits on distance only.
 
 ## Local fit
 
@@ -78,7 +81,7 @@ It writes `scenario_result.csv`: commuters between counties and total straight-l
 
 ## Limitations
 
-- **No traffic.** Driving times are free-flow. Peak congestion on I-5, I-405 and the bridges would lengthen many commutes, and not evenly.
+- **Congestion from our own road model.** The congested times come from the road map's planning-level model (assumed capacities, average background traffic), at 7-8 a.m. only, and are added to r5py's free-flow times as a delay.
 - **No mode choice.** The model says how many people commute between two tracts, not by car, bus, train, bike or on foot. Combining driving and transit times needs a mode-choice model fitted to local data (`TODO` find an established one; for example a logit mode-choice model checked against Census means-of-transportation data).
 - **Jobs, not trips.** LODES counts where people's jobs are, not how often they travel there. Remote and hybrid work since 2020 means many of these commutes don't happen daily. The model has no way to tell.
 - **Long commutes are badly fitted** (see above): the driving-time model underestimates trips between Pierce and Snohomish by five to seven times.
@@ -92,7 +95,7 @@ It writes `scenario_result.csv`: commuters between counties and total straight-l
 1. **Mode split.** Pair the driving and transit times with an established mode-choice model, so the model can say how many commuters would drive or ride transit, and how that changes with better service. Done so far: each home tract's observed travel modes (ACS B08301) turn commuters into car trips on the [road map](../../maps/puget-sound-commute-road-volumes/README.md). Next, fit the mode-choice model to tract-to-tract mode data:
 
    **Tract-to-tract travel modes (CTPP), on hold.** Census Transportation Planning Products 2017-2021 (AASHTO) has home-tract-to-work-tract commute flows with travel mode (Part 3 flow tables; tract to tract is among its flow geographies). Its privacy protection swaps values between nearby areas, rounds results and publishes a tract pair only if at least 3 survey respondents made that trip, so it suits patterns over many pairs. Two ways to get it: the CTPP data portal's API, which needs a free API key from registering at ctppdata.transportation.org, or the nationwide Part 3 bulk file, about 18 GB, from https://downloads.transportation.org/CensusData/. `TODO` before using it: the exact flow table and its mode categories, and AASHTO's terms of use. Paused on 2026-12-08; the tract mode shares (step 1) are in use meanwhile.
-2. **Congested driving times,** if an open source exists for this region (`TODO`).
+2. **Congested driving times.** Done with our road model's times (see above); an independent source of measured peak times would be a better test.
 3. **A curve for long commutes.** Test a combined power-and-exponential decay, which is common in practice (`TODO` source it from peer-reviewed work before using it).
 4. **Check by people.** Open each source, confirm the `TODO` items above, and rerun the scripts.
 
@@ -109,6 +112,7 @@ It writes `scenario_result.csv`: commuters between counties and total straight-l
 | Tract population and land area | [puget-sound-tract-population](../../datasets/puget-sound-tract-population/README.md) (ACS 2020-2024, 2020 Gazetteer) | population, land_area_sq_km | 2026-12-08 | TODO |
 | Weekday-morning driving and transit times between tracts | [puget-sound-tract-travel-times](../../datasets/puget-sound-tract-travel-times/README.md) (r5py on OpenStreetMap and agency GTFS) | raw/travel_times.csv, via model.py | 2026-12-08 | TODO |
 | Share of workers who drive, carpool, take transit or work from home, 2020-2024 | [puget-sound-tract-commute-modes](../../datasets/puget-sound-tract-commute-modes/README.md) (ACS B08301) | commute_modes_region.csv | 2026-12-08 | TODO |
+| Driving delay at 7-8 a.m. between each pair of tracts | [Commute car trips on each road](../../maps/puget-sound-commute-road-volumes/README.md) (equilibrium.py --skims-only) | raw/car_skims.npz, congested_min minus free_flow_min, via model.py load_delay | 2026-12-10 | TODO |
 | Model results: beta, CPC, mean trip lengths, county flows, trip-length shares, commuters' travel times | This analysis: model.py calibrate | parameters.csv, county_flows_model.csv, trip_lengths.csv, commute_times.csv | 2026-12-08 | TODO |
 
 Credits: © OpenStreetMap contributors (ODbL). Transit scheduling, geographic, and real-time data provided by permission of King County.

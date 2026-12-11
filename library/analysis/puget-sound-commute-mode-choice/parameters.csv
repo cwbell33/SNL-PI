@@ -26,6 +26,12 @@ time difference and trip parts,wait_and_walk_min,-0.02516
 time difference and trip parts,boardings,-0.23727
 time difference and trip parts,ln_job_density_work,0.28771
 time difference and trip parts,ln_population_density_home,0.54391
+time difference with congestion,constant,-7.24177
+time difference with congestion,ride_minus_congested_car_min,-0.04144
+time difference with congestion,wait_and_walk_min,-0.02677
+time difference with congestion,boardings,-0.28992
+time difference with congestion,ln_job_density_work,0.31187
+time difference with congestion,ln_population_density_home,0.55198
 route characteristics,constant,-5.97458
 route characteristics,ride_min,-0.05633
 route characteristics,wait_and_walk_min,-0.02769

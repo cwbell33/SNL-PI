@@ -24,7 +24,9 @@ each version below, and P_ij = 0 where transit can't make the trip. Versions:
 - time difference and trip parts: trip parts, but with one weight on riding minus driving
   minutes, so a minute in the car and a minute on board count alike, and without rail
   minutes, whose effect could not be told apart from zero. This is the version used for
-  predictions (BEST).
+  predictions (BEST);
+- time difference with congestion: the same, with the road model's 7-8 a.m. delay added to
+  each drive (equilibrium.py --skims); it fits slightly worse, so it isn't used.
 
 All versions are fitted and scored on the same tracts: those where both r5py and the transit
 map's network find a transit trip to at least one of their work tracts.
@@ -62,6 +64,8 @@ POP = DATA / "puget-sound-tract-population" / "tract_population.csv"
 MODES = DATA / "puget-sound-tract-commute-modes" / "raw" / "commute_modes_full.csv"
 TIMES = DATA / "puget-sound-tract-travel-times" / "raw" / "travel_times.csv"
 SKIMS = LIB / "maps" / "puget-sound-commute-transit-routes" / "raw" / "transit_skims.csv"
+# 7-8 a.m. driving times with congestion, from the road model (equilibrium.py --skims)
+CAR_SKIMS = LIB / "maps" / "puget-sound-commute-road-volumes" / "raw" / "car_skims.npz"
 CAR = ("B08301_002", "B08301_016", "B08301_017")  # car, truck or van; taxi or ride-hailing; motorcycle
 TRANSIT = "B08301_010"
 SEED = 2026
@@ -74,10 +78,13 @@ VERSIONS = {
                             "ln_job_density_work", "ln_population_density_home"],
     "time difference and trip parts": ["ride_minus_car_min", "wait_and_walk_min", "boardings",
                                        "ln_job_density_work", "ln_population_density_home"],
+    "time difference with congestion": ["ride_minus_congested_car_min", "wait_and_walk_min", "boardings",
+                                        "ln_job_density_work", "ln_population_density_home"],
     "route characteristics": ["ride_min", "wait_and_walk_min", "boardings", "car_min", "rail_min", "late_min",
                               "crowded_min", "ln_job_density_work", "ln_population_density_home"],
 }
-USES_SKIMS = {"trip parts", "trip parts and rail", "time difference and trip parts", "route characteristics"}
+USES_SKIMS = {"trip parts", "trip parts and rail", "time difference and trip parts", "route characteristics",
+              "time difference with congestion"}
 # Used for predictions: the full route-characteristics version gets lateness and crowding backwards
 # (see the README), so they are left out.
 BEST = "time difference and trip parts"
@@ -125,6 +132,8 @@ def load():
         rows["wait_and_walk_min"].append(float(s["wait_min"]) + float(s["walk_min"]) if ok_s else 0.0)
     d = {k: np.array(v) for k, v in rows.items()}
     d["ride_minus_car_min"] = np.where(d["ok_skim"], d["ride_min"] - d["car_min"], 0.0)
+    d["car_delay_min"] = car_delay(names, d["oi"], d["dj"])
+    d["ride_minus_congested_car_min"] = np.where(d["ok_skim"], d["ride_min"] - d["car_min"] - d["car_delay_min"], 0.0)
     d["ln_job_density_work"] = np.log(np.maximum(jobs / land, 1.0))[d["dj"]]
     d["ln_population_density_home"] = np.log(np.maximum(people / land, 1.0))[d["oi"]]
     d["names"] = names
@@ -133,6 +142,20 @@ def load():
     d["workers"] = np.array([modes[t].get("B08301_001", 0) for t in names], float)
     d["has_skims"] = bool(skims)
     return d
+
+
+def car_delay(names, oi, dj, path=CAR_SKIMS):
+    """Minutes 7-8 a.m. congestion adds to each commute's drive: the road model's congested minus
+    free-flow time on its own network, added to r5py's free-flow time (as in the gravity model's
+    load_delay). Zero where the road model has no time, or if its skims haven't been computed."""
+    if not Path(path).exists():
+        return np.zeros(len(oi))
+    z = np.load(path)
+    pos = {t: k for k, t in enumerate(z["tracts"].tolist())}
+    k = np.array([pos.get(t, -1) for t in names])
+    delay = np.nan_to_num(np.maximum(z["congested_min"] - z["free_flow_min"], 0.0))
+    a, b = k[oi], k[dj]
+    return np.where((a >= 0) & (b >= 0), delay[a, b], 0.0)
 
 
 def design(d, version):

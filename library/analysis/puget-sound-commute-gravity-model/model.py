@@ -63,6 +63,8 @@ LIBRARY = HERE.parent.parent
 FLOWS = LIBRARY / "datasets" / "puget-sound-commute-flows-lodes"
 POP = LIBRARY / "datasets" / "puget-sound-tract-population"
 TIMES = LIBRARY / "datasets" / "puget-sound-tract-travel-times" / "raw" / "travel_times.csv"
+# Driving times with morning congestion, from the road model (equilibrium.py --skims): see load_delay.
+CAR_SKIMS = LIBRARY / "maps" / "puget-sound-commute-road-volumes" / "raw" / "car_skims.npz"
 YEARS = (2019, 2024)
 BASE_YEAR = 2024
 FORMS = ("exponential", "power")
@@ -95,7 +97,7 @@ def distances(lat, lon):
     return 2 * EARTH_RADIUS_KM * np.arcsin(np.sqrt(np.clip(a, 0, 1)))
 
 
-def load_costs(zones, d):
+def load_costs(zones, d, skims=CAR_SKIMS):
     """Cost matrices: straight-line km always; car and transit minutes when computed."""
     costs = {"distance_km": d}
     if not TIMES.exists():
@@ -135,7 +137,28 @@ def load_costs(zones, d):
         m = np.where(np.isnan(m), MAX_MIN, m)
         m[off] = np.maximum(m[off], MIN_MIN)
         costs[name] = m
+    delay = load_delay(zones, skims)
+    if delay is not None:
+        costs["car_congested_min"] = costs["car_min"] + delay
     return costs
+
+
+def load_delay(zones, path=CAR_SKIMS):
+    """Minutes that 7-8 a.m. congestion adds to the drive between each pair of tracts: the road model's
+    congested minus its free-flow time on its own network (equilibrium.py --skims). Added to R5's
+    free-flow time, so the two networks' different free-flow speeds don't enter. Pairs the road model
+    doesn't route (Vashon Island) get no delay. None if the skims haven't been computed."""
+    if path is None or not Path(path).exists():
+        return None
+    z = np.load(path)
+    pos = {t: k for k, t in enumerate(z["tracts"].tolist())}
+    idx = np.array([pos.get(t, -1) for t in zones])
+    ok = idx >= 0
+    delay = np.zeros((len(zones), len(zones)))
+    sub = (z["congested_min"] - z["free_flow_min"])[np.ix_(idx[ok], idx[ok])]
+    delay[np.ix_(ok, ok)] = np.nan_to_num(np.maximum(sub, 0.0))
+    np.fill_diagonal(delay, 0.0)
+    return delay
 
 
 def load_flows(year, index):
@@ -345,7 +368,7 @@ if __name__ == "__main__":
     sub.add_parser("calibrate")
     sc = sub.add_parser("scenario")
     sc.add_argument("csv")
-    sc.add_argument("--cost", default="car_min", choices=["distance_km", "car_min", "transit_min"])
+    sc.add_argument("--cost", default="car_min", choices=["distance_km", "car_min", "car_congested_min", "transit_min"])
     sc.add_argument("--form", default="exponential", choices=FORMS)
     args = ap.parse_args()
     calibrate() if args.cmd == "calibrate" else scenario(args.csv, args.cost, args.form)
