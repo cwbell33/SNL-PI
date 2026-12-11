@@ -90,7 +90,8 @@ class ModeShift:
         pos = {t: k for k, t in enumerate(zones)}
         conv = np.array([pos[t] for t in d["names"]])
         self.i, self.j = conv[d["oi"]], conv[d["dj"]]
-        self.time_coef = theta.get("ride_minus_congested_car_min", theta.get("ride_minus_car_min"))
+        self.time_coef = next(theta[f] for f in ("ride_minus_congested_car_plus_late_min", "ride_minus_congested_car_min",
+                                                 "ride_minus_car_min") if f in theta)
         self.workers = d["w"]
 
     def car_ratio(self, n, d_delay, d_ln_pop, d_ln_jobs):

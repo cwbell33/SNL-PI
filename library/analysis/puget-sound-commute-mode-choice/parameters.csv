@@ -32,6 +32,12 @@ time difference with congestion,wait_and_walk_min,-0.02677
 time difference with congestion,boardings,-0.28992
 time difference with congestion,ln_job_density_work,0.31187
 time difference with congestion,ln_population_density_home,0.55198
+time difference with congestion and lateness,constant,-8.14238
+time difference with congestion and lateness,ride_minus_congested_car_plus_late_min,-0.03388
+time difference with congestion and lateness,wait_and_walk_min,-0.02814
+time difference with congestion and lateness,boardings,-0.23014
+time difference with congestion and lateness,ln_job_density_work,0.40004
+time difference with congestion and lateness,ln_population_density_home,0.56161
 route characteristics,constant,-5.97458
 route characteristics,ride_min,-0.05633
 route characteristics,wait_and_walk_min,-0.02769

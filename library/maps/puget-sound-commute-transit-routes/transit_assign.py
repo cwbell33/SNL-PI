@@ -137,15 +137,22 @@ def load_feeds():
     return stops, routes, patterns
 
 
-SKIM_FIELDS = ["ride_min", "wait_min", "walk_min", "boardings", "rail_min", "late_min", "crowded_min"]
+SKIM_FIELDS = ["ride_min", "wait_min", "walk_min", "boardings", "rail_min", "late_min", "crowded_min", "mean_late_min"]
+# Assumption (TODO source): a Metro trip counted late (more than 5 minutes behind schedule) is on average this
+# many minutes late. Expected lateness of a leg = the route's share of trips late x this.
+LATE_WHEN_LATE_MIN = 8.0
 RAIL_TYPES = {0, 1, 2, 12}
 METRO_RELIABILITY = (HERE.parent.parent / "datasets" / "king-county-metro-route-ridership" /
                      "metro_route_reliability.csv")
 
 
-def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes):
+def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes, late_change=None):
     """Per edge: minutes riding, waiting, walking; boardings; rail minutes; expected minutes late
-    (riding minutes x Metro's weekday share of trips late, Metro routes only); crowded minutes."""
+    (riding minutes x Metro's weekday share of trips late, Metro routes only); crowded minutes; and
+    mean lateness, the expected minutes late on arrival of each Metro leg (added at boarding: the
+    route's share of weekday trips late x LATE_WHEN_LATE_MIN; RapidRide's share is of trips off their
+    headway). late_change scales a route's share late (scenarios)."""
+    late_change = late_change or {}
     late = {}
     if METRO_RELIABILITY.exists():
         for r in csv.DictReader(open(METRO_RELIABILITY, newline="", encoding="utf-8")):
@@ -163,6 +170,11 @@ def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes):
     walk = (kind == 0) | (kind == 1) | (kind == 2)
     a[2, walk] = ew[walk]
     a[3, kind == 3] = 1
+    for e in np.flatnonzero(kind == 3):
+        info = routes.get(patterns[pat_of[e]]["route"], {"agency": "", "route": ""})
+        if info["agency"] == "king_county_metro" and info["route"] in late:
+            share = late[info["route"]] * (1 + late_change.get(info["route"], 0.0))
+            a[7, e] = share * LATE_WHEN_LATE_MIN
     for e in np.flatnonzero(ride):
         p = patterns[pat_of[e]]
         info = routes.get(p["route"], {"agency": "", "route": "", "type": 3})
@@ -196,6 +208,8 @@ def skim_origin(o, dist, pred, ON, DN, T, nxt, keys, attrs):
 def speed_up(path, stops, routes, patterns):
     """Scenario: faster scheduled riding on stretches of a route (for example a new bus lane)."""
     rules = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
+    # Optional: relative change in a route's share of trips late (same on every row of the route).
+    late_change = {r["route"]: float(r["late_share_change"]) for r in rules if r.get("late_share_change")}
     for p in patterns:
         info = routes[p["route"]]
         lat = [stops[s][0] for s in p["stops"]]
@@ -210,6 +224,9 @@ def speed_up(path, stops, routes, patterns):
         if p["ride"].sum() < before:
             print(f"Speed-up: {info['route']} direction {p['dir']}, {len(p['stops'])} stops: {before:.1f} -> "
                   f"{p['ride'].sum():.1f} scheduled minutes riding end to end")
+    for route, c in late_change.items():
+        print(f"Speed-up: route {route}'s share of trips late changed by {c:+.0%}")
+    return late_change
 
 
 def main():
@@ -222,15 +239,14 @@ def main():
                     "crowded minutes (needs route_characteristics.py's raw/crowded_stretches.csv and the Metro "
                     "reliability table for the last two)")
     ap.add_argument("--tag", default="", help="suffix for output files, for example _mode_choice")
-    ap.add_argument("--speed-up", help="CSV of agency, route, stretch, lat_min, lat_max, ride_time_change: scheduled "
+    ap.add_argument("--speed-up", help="CSV of agency, route, stretch, lat_min, lat_max, ride_time_change (and optionally late_share_change): scheduled "
                     "riding time between consecutive stops of that route that both lie between the two latitudes is "
                     "multiplied by 1 + ride_time_change (for example -0.28), in every direction")
     args = ap.parse_args()
     tag = args.tag
     RAW.mkdir(exist_ok=True)
     stops, routes, patterns = load_feeds()
-    if args.speed_up:
-        speed_up(args.speed_up, stops, routes, patterns)
+    late_change = speed_up(args.speed_up, stops, routes, patterns) if args.speed_up else {}
     used = sorted({s for p in patterns for s in p["stops"] if s in stops})
     patterns = [p for p in patterns if all(s in stops for s in p["stops"])]
     sidx = {s: i for i, s in enumerate(used)}
@@ -304,7 +320,7 @@ def main():
     load = np.zeros(len(eu))
     times = np.full((T, T), np.inf)
     if args.skims:
-        attrs = skim_attributes(kind, ew, pat_of, pos_of, patterns, routes)
+        attrs = skim_attributes(kind, ew, pat_of, pos_of, patterns, routes, late_change)
         skim_rows = []
     total = routed = 0.0
     for count, o in enumerate(range(T)):

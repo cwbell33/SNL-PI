@@ -25,8 +25,11 @@ each version below, and P_ij = 0 where transit can't make the trip. Versions:
   minutes, so a minute in the car and a minute on board count alike, and without rail
   minutes, whose effect could not be told apart from zero;
 - time difference with congestion: the same, with the road model's 7-8 a.m. delay added to
-  each drive (equilibrium.py --skims). It fits very slightly worse, but is the version used for
-  predictions (BEST), so scenarios respond to congestion.
+  each drive (equilibrium.py --skims). It fits very slightly worse than free-flow times, but keeps
+  scenarios responsive to congestion;
+- time difference with congestion and lateness: the same, with each trip's mean lateness (expected
+  minutes late on arrival on Metro legs, transit_assign.py's mean_late_min) added to riding at
+  LATE_MULTIPLIER minutes a minute. This is the version used for predictions (BEST).
 
 All versions are fitted and scored on the same tracts: those where both r5py and the transit
 map's network find a transit trip to at least one of their work tracts.
@@ -80,14 +83,20 @@ VERSIONS = {
                                        "ln_job_density_work", "ln_population_density_home"],
     "time difference with congestion": ["ride_minus_congested_car_min", "wait_and_walk_min", "boardings",
                                         "ln_job_density_work", "ln_population_density_home"],
+    "time difference with congestion and lateness": ["ride_minus_congested_car_plus_late_min", "wait_and_walk_min",
+                                                     "boardings", "ln_job_density_work", "ln_population_density_home"],
     "route characteristics": ["ride_min", "wait_and_walk_min", "boardings", "car_min", "rail_min", "late_min",
                               "crowded_min", "ln_job_density_work", "ln_population_density_home"],
 }
 USES_SKIMS = {"trip parts", "trip parts and rail", "time difference and trip parts", "route characteristics",
-              "time difference with congestion"}
+              "time difference with congestion", "time difference with congestion and lateness"}
+# Mean lateness (expected minutes late on arrival) counts as this many minutes of riding: the value British
+# rail forecasting uses (PDFH), as reviewed by Wardman and Batley (2014). Transferred, not fitted: fitted
+# lateness terms here come out backwards (busy routes are both late and popular).
+LATE_MULTIPLIER = 3.0
 # Used for predictions: the full route-characteristics version gets lateness and crowding backwards
 # (see the README), so they are left out; driving includes the road model's congestion delay.
-BEST = "time difference with congestion"
+BEST = "time difference with congestion and lateness"
 
 
 def read(path):
@@ -127,13 +136,14 @@ def load():
         rows["ok_r5"].append(t is not None and c is not None)
         ok_s = s is not None and float(s["boardings"]) >= 1 and c is not None
         rows["ok_skim"].append(ok_s)
-        for f in ("ride_min", "boardings", "rail_min", "late_min", "crowded_min"):
-            rows[f].append(float(s[f]) if ok_s else 0.0)
+        for f in ("ride_min", "boardings", "rail_min", "late_min", "crowded_min", "mean_late_min"):
+            rows[f].append(float(s.get(f) or 0) if ok_s else 0.0)
         rows["wait_and_walk_min"].append(float(s["wait_min"]) + float(s["walk_min"]) if ok_s else 0.0)
     d = {k: np.array(v) for k, v in rows.items()}
     d["ride_minus_car_min"] = np.where(d["ok_skim"], d["ride_min"] - d["car_min"], 0.0)
     d["car_delay_min"] = car_delay(names, d["oi"], d["dj"])
     d["ride_minus_congested_car_min"] = np.where(d["ok_skim"], d["ride_min"] - d["car_min"] - d["car_delay_min"], 0.0)
+    d["ride_minus_congested_car_plus_late_min"] = d["ride_minus_congested_car_min"] + LATE_MULTIPLIER * d["mean_late_min"]
     d["ln_job_density_work"] = np.log(np.maximum(jobs / land, 1.0))[d["dj"]]
     d["ln_population_density_home"] = np.log(np.maximum(people / land, 1.0))[d["oi"]]
     d["names"] = names
@@ -251,7 +261,7 @@ def main():
     if "route characteristics" in results:
         ratios = []
         for version in ("trip parts and rail", "time difference and trip parts", "time difference with congestion",
-                        "route characteristics"):
+                        "time difference with congestion and lateness", "route characteristics"):
             coef = dict(zip(["constant"] + VERSIONS[version], results[version][0]))
             for x in ratio_rows(coef):
                 ratios.append({"version": version, **x})
@@ -270,10 +280,11 @@ def main():
     sens = [{"case": "as modelled", "transit_share": f"{share(X):.4f}"}]
     if best == BEST:
         on = d["ok_skim"]
-        tf = "ride_minus_congested_car_min"
+        tf = VERSIONS[best][0]
         cases = {"riding 10% faster on every transit trip": [(tf, -0.1 * d["ride_min"] * on)],
                  "waits halved (frequency doubled), walking unchanged": [("wait_and_walk_min", -0.5 * read_waits(d))],
-                 "every drive 10% slower": [(tf, -0.1 * (d["car_min"] + d["car_delay_min"]) * on)]}
+                 "every drive 10% slower": [(tf, -0.1 * (d["car_min"] + d["car_delay_min"]) * on)],
+                 "every Metro route's share of trips late halved": [(tf, -0.5 * LATE_MULTIPLIER * d["mean_late_min"])]}
         for name, changes in cases.items():
             Xv = X.copy()
             for f, delta in changes:
@@ -286,7 +297,8 @@ def main():
 
 
 def ratio_rows(coef):
-    r = next(coef[f] for f in ("ride_min", "ride_minus_car_min", "ride_minus_congested_car_min") if f in coef)
+    r = next(coef[f] for f in ("ride_min", "ride_minus_car_min", "ride_minus_congested_car_min",
+                               "ride_minus_congested_car_plus_late_min") if f in coef)
     rows = [
         {"measure": "a minute waiting or walking, in minutes of riding", "value": f"{coef['wait_and_walk_min'] / r:.2f}"},
         {"measure": "a boarding, in minutes of riding", "value": f"{coef['boardings'] / r:.1f}"}]
