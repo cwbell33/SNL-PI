@@ -26,6 +26,12 @@ time difference and trip parts,wait_and_walk_min,-0.02516,0.00442,-0.03375,-0.01
 time difference and trip parts,boardings,-0.23727,0.09744,-0.44115,-0.07169,0.998
 time difference and trip parts,ln_job_density_work,0.28771,0.06495,0.17669,0.42333,1.000
 time difference and trip parts,ln_population_density_home,0.54391,0.06240,0.42262,0.66267,1.000
+time difference with congestion,constant,-7.24177,0.97902,-9.30039,-5.61907,1.000
+time difference with congestion,ride_minus_congested_car_min,-0.04144,0.00577,-0.05099,-0.02859,1.000
+time difference with congestion,wait_and_walk_min,-0.02677,0.00442,-0.03523,-0.01834,1.000
+time difference with congestion,boardings,-0.28992,0.09890,-0.50780,-0.12608,1.000
+time difference with congestion,ln_job_density_work,0.31187,0.06755,0.19240,0.45045,1.000
+time difference with congestion,ln_population_density_home,0.55198,0.06423,0.43007,0.67498,1.000
 route characteristics,constant,-5.97458,1.10281,-8.25983,-4.01983,1.000
 route characteristics,ride_min,-0.05633,0.01084,-0.07733,-0.03415,1.000
 route characteristics,wait_and_walk_min,-0.02769,0.00487,-0.03591,-0.01757,1.000

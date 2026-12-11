@@ -82,7 +82,7 @@ def main():
                          "bootstrap_se": f"{se[k]:.5f}", "ci95_low": f"{lo[k]:.5f}", "ci95_high": f"{hi[k]:.5f}",
                          "share_of_draws_with_same_sign": f"{np.mean(np.sign(boot[:, k]) == np.sign(est[k])):.3f}"})
             print(f"  {name:<28} {est[k]:>9.5f}  se {se[k]:.5f}  95% {lo[k]:>9.5f} to {hi[k]:>9.5f}")
-        ride = "ride_min" if "ride_min" in feats else "ride_minus_car_min" if "ride_minus_car_min" in feats else None
+        ride = next((f for f in ("ride_min", "ride_minus_car_min", "ride_minus_congested_car_min") if f in feats), None)
         if ride:
             col = {f: k + 1 for k, f in enumerate(feats)}
             r = boot[:, col[ride]]
