@@ -32,7 +32,8 @@ And (committed): route_totals.csv, riders boarding and passenger-km by route;
 (with --demand and --tag, the demand comes from a file and these outputs get the tag);
 time_check.csv, this network's times against the r5py transit times; and
 demand_summary.csv, how many transit commuters were routed. With --skims, also
-raw/transit_skims.csv (see SKIM_FIELDS).
+raw/transit_skims<tag>.csv (see SKIM_FIELDS). --speed-up FILE makes chosen stretches of a route faster
+(a scenario, such as scenarios/route48_bus_lanes.csv).
 """
 import csv
 import datetime as dt
@@ -192,6 +193,25 @@ def skim_origin(o, dist, pred, ON, DN, T, nxt, keys, attrs):
     return [(int(d), float(dist[DN + d]), sums[:, d]) for d in dests]
 
 
+def speed_up(path, stops, routes, patterns):
+    """Scenario: faster scheduled riding on stretches of a route (for example a new bus lane)."""
+    rules = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
+    for p in patterns:
+        info = routes[p["route"]]
+        lat = [stops[s][0] for s in p["stops"]]
+        before = float(p["ride"].sum())
+        for r in rules:
+            if info["agency"] != r["agency"] or info["route"] != r["route"]:
+                continue
+            lo, hi, f = float(r["lat_min"]), float(r["lat_max"]), 1 + float(r["ride_time_change"])
+            for k in range(len(p["stops"]) - 1):
+                if lo <= lat[k] <= hi and lo <= lat[k + 1] <= hi:
+                    p["ride"][k] *= f
+        if p["ride"].sum() < before:
+            print(f"Speed-up: {info['route']} direction {p['dir']}, {len(p['stops'])} stops: {before:.1f} -> "
+                  f"{p['ride'].sum():.1f} scheduled minutes riding end to end")
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -202,10 +222,15 @@ def main():
                     "crowded minutes (needs route_characteristics.py's raw/crowded_stretches.csv and the Metro "
                     "reliability table for the last two)")
     ap.add_argument("--tag", default="", help="suffix for output files, for example _mode_choice")
+    ap.add_argument("--speed-up", help="CSV of agency, route, stretch, lat_min, lat_max, ride_time_change: scheduled "
+                    "riding time between consecutive stops of that route that both lie between the two latitudes is "
+                    "multiplied by 1 + ride_time_change (for example -0.28), in every direction")
     args = ap.parse_args()
     tag = args.tag
     RAW.mkdir(exist_ok=True)
     stops, routes, patterns = load_feeds()
+    if args.speed_up:
+        speed_up(args.speed_up, stops, routes, patterns)
     used = sorted({s for p in patterns for s in p["stops"] if s in stops})
     patterns = [p for p in patterns if all(s in stops for s in p["stops"])]
     sidx = {s: i for i, s in enumerate(used)}
@@ -311,13 +336,13 @@ def main():
 
     if args.skims:
         names_ = names
-        with open(RAW / "transit_skims.csv", "w", newline="", encoding="utf-8") as f:
+        with open(RAW / f"transit_skims{tag}.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f, lineterminator="\n")
             w.writerow(["from_id", "to_id", "total_min"] + SKIM_FIELDS)
             for o, block in enumerate(skim_rows):
                 for d, total_, vals in block:
                     w.writerow([names_[o], names_[d], f"{total_:.1f}"] + [f"{v:.2f}" for v in vals])
-        print("Wrote raw/transit_skims.csv")
+        print(f"Wrote raw/transit_skims{tag}.csv")
 
     # Ride loads per pattern stop pair, and route totals.
     rows, board, pkm = [], defaultdict(float), defaultdict(float)
@@ -357,7 +382,7 @@ def main():
             for d in range(T):
                 if o != d and np.isfinite(times[o, d]):
                     w.writerow([names[o], names[d], f"{times[o, d]:.1f}"])
-    if R5.exists():
+    if R5.exists() and not args.speed_up:  # the check is of the base network
         r5 = pd.read_csv(R5, dtype={"from_id": str, "to_id": str}).dropna(subset=["transit_min"])
         g = times[r5.from_id.map(tidx).to_numpy(), r5.to_id.map(tidx).to_numpy()]
         ok = np.isfinite(g)
