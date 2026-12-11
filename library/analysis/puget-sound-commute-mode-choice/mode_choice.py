@@ -23,10 +23,10 @@ each version below, and P_ij = 0 where transit can't make the trip. Versions:
 - trip parts and rail: trip parts plus minutes on rail, without lateness and crowding;
 - time difference and trip parts: trip parts, but with one weight on riding minus driving
   minutes, so a minute in the car and a minute on board count alike, and without rail
-  minutes, whose effect could not be told apart from zero. This is the version used for
-  predictions (BEST);
+  minutes, whose effect could not be told apart from zero;
 - time difference with congestion: the same, with the road model's 7-8 a.m. delay added to
-  each drive (equilibrium.py --skims); it fits slightly worse, so it isn't used.
+  each drive (equilibrium.py --skims). It fits very slightly worse, but is the version used for
+  predictions (BEST), so scenarios respond to congestion.
 
 All versions are fitted and scored on the same tracts: those where both r5py and the transit
 map's network find a transit trip to at least one of their work tracts.
@@ -86,8 +86,8 @@ VERSIONS = {
 USES_SKIMS = {"trip parts", "trip parts and rail", "time difference and trip parts", "route characteristics",
               "time difference with congestion"}
 # Used for predictions: the full route-characteristics version gets lateness and crowding backwards
-# (see the README), so they are left out.
-BEST = "time difference and trip parts"
+# (see the README), so they are left out; driving includes the road model's congestion delay.
+BEST = "time difference with congestion"
 
 
 def read(path):
@@ -250,7 +250,8 @@ def main():
 
     if "route characteristics" in results:
         ratios = []
-        for version in ("trip parts and rail", "time difference and trip parts", "route characteristics"):
+        for version in ("trip parts and rail", "time difference and trip parts", "time difference with congestion",
+                        "route characteristics"):
             coef = dict(zip(["constant"] + VERSIONS[version], results[version][0]))
             for x in ratio_rows(coef):
                 ratios.append({"version": version, **x})
@@ -269,9 +270,10 @@ def main():
     sens = [{"case": "as modelled", "transit_share": f"{share(X):.4f}"}]
     if best == BEST:
         on = d["ok_skim"]
-        cases = {"riding 10% faster on every transit trip": [("ride_minus_car_min", -0.1 * d["ride_min"] * on)],
+        tf = "ride_minus_congested_car_min"
+        cases = {"riding 10% faster on every transit trip": [(tf, -0.1 * d["ride_min"] * on)],
                  "waits halved (frequency doubled), walking unchanged": [("wait_and_walk_min", -0.5 * read_waits(d))],
-                 "every drive 10% slower": [("ride_minus_car_min", -0.1 * d["car_min"] * on)]}
+                 "every drive 10% slower": [(tf, -0.1 * (d["car_min"] + d["car_delay_min"]) * on)]}
         for name, changes in cases.items():
             Xv = X.copy()
             for f, delta in changes:
@@ -284,7 +286,7 @@ def main():
 
 
 def ratio_rows(coef):
-    r = coef["ride_min"] if "ride_min" in coef else coef["ride_minus_car_min"]
+    r = next(coef[f] for f in ("ride_min", "ride_minus_car_min", "ride_minus_congested_car_min") if f in coef)
     rows = [
         {"measure": "a minute waiting or walking, in minutes of riding", "value": f"{coef['wait_and_walk_min'] / r:.2f}"},
         {"measure": "a boarding, in minutes of riding", "value": f"{coef['boardings'] / r:.1f}"}]
@@ -327,7 +329,7 @@ def write_rest(d, th, X, ok, pred, m, best, weight, obs, n):
                  "dot size: car and transit commuters in the tract", loc="left", fontsize=10)
     ax.grid(True, color="#e5e5e5")
     fig.text(0.01, 0.005, f"Model: mode_choice.py, version '{best}'; flows LODES 2024; times r5py and the transit map's "
-             "network.", fontsize=6.5, color="#555555")
+             "network; congestion delay from the road map.", fontsize=6.5, color="#555555")
     fig.savefig(HERE / "figure-fit.png", bbox_inches="tight", facecolor="white")
 
 
