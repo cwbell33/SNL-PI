@@ -4,6 +4,7 @@
   "_reviews": "data | claims: which reviews a member may do. Data reviewers check numbers, files and scripts; claims reviewers check what the text says against its sources.",
   "_public": "This file is public. Entries hold only a GitHub username, the name a member chose to show, a level, topics and reviews.",
   "contributors": [
-    {"handle": "cwbell33", "name": "Christopher Bell", "level": "maintainer", "topics": [], "reviews": ["data", "claims"]}
+    {"handle": "cwbell33", "name": "Christopher Bell", "level": "maintainer", "topics": [], "reviews": ["data", "claims"]},
+    {"handle": "gdonnelly16", "name": "gdonnelly16", "level": "member", "topics": [], "reviews": []}
   ]
 }
