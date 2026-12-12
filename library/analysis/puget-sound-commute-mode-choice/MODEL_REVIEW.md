@@ -96,3 +96,18 @@ The same regression without the off-peak term ([ctpp_parameters_alld_review.csv]
 6. **One path per pair.** Each pair gets one transit trip (the quickest on the model's cost); real riders choose among several, which understates the value of a dense network and is why a boarding count seems to act as a bonus.
 7. **Morning commute only in the base model.** The off-peak terms stand in for the rest of the day; non-commute trips are not modelled and enter the ranking only through national survey shares.
 8. **Many standard errors are modest compared with the model's real uncertainty.** They reflect sampling, not the choices above (which variables, which paths, which period).
+
+## 7. Why a boarding looks like a bonus: what we have tested
+
+[boarding_diagnostics.py](boarding_diagnostics.py) refits the CTPP pair model on the same pairs with different features ([boarding_diagnostics.csv](boarding_diagnostics.csv)). Log-likelihoods are compared on the same 31,101 pairs; "bonus" means a boarding raises the chance of transit.
+
+| Test | Boardings | Log-likelihood | Reading |
+| --- | --- | --- | --- |
+| The CTPP refit's features (A) | Bonus, 9 minutes of riding | -265,210 | Starting point |
+| Our waiting replaced by the waiting r5py's total time implies (F) | Bonus, 6 minutes | -265,328 | Not an artefact of how we model waiting; modelled and r5py waits agree for every boarding count (10 vs 12 minutes at one boarding, 42 vs 40 at four or more) |
+| Rail minutes and an any-rail indicator added (H) | Bonus, 8 minutes | -264,343 | Not explained by trips that use Link or Sounder |
+| Squares of the times added (C) | Bonus, 4 minutes | -260,538 | A much better fit (+4,700) and half the bonus: the time effect is not linear |
+| Logs of riding and driving time (D) | Small penalty (-0.034, about 3 minutes on a 70-minute ride) | -264,028 | Fits 1,183 better than A with fewer terms; boardings adds only 8 log-likelihood units and is not needed |
+| r5py's single time difference instead of our parts (B) | Small penalty, 2 minutes | -267,015 | Fits worse than our parts (by 1,800) but shows the bonus appears when time is split into parts with linear weights |
+
+**Reading.** With time entering linearly, a minute costs the same on a 30-minute and a 150-minute trip, so long trips (which have more boardings) are over-penalised, and a boarding bonus makes up for it. With time in logs the bonus disappears and the weights look ordinary (waiting about 2.8 and walking about 1.9 times riding at a 70-minute ride, a boarding about 3 minutes), but these come from trying several forms on the same data, so they need checking on pairs held out before they are used. The log form also changes how a time saving is turned into hours (it depends on the trip's length), which the benefit calculation does not yet do.
