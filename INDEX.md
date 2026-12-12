@@ -56,9 +56,11 @@ Nothing yet.
 | --- | --- | --- | --- | --- | --- |
 | [What would large data centers do to Seattle's power costs and economy?](library/questions/seattle-data-center-rules/) | question | Library | City | Technology | Owner hasn't checked, Sources not opened, Has TODOs |
 
-## Economy & markets (0)
+## Economy & markets (1)
 
-Nothing yet.
+| Title | Type | Stage | Level | Topic | Review |
+| --- | --- | --- | --- | --- | --- |
+| [Median household income and median worker earnings, Seattle metro area and United States, 2020-2024 (ACS 5-year)](library/datasets/acs-median-income-seattle-metro-and-us/) | dataset | Library | Regional & transit agencies | Economy & markets | Owner hasn't checked, Sources not opened |
 
 ## Government & institutions (0)
 

@@ -77,3 +77,11 @@ park-and-ride,park_and_ride_constant,-29.95526
 "park-and-ride, nested",ln_job_density_work,0.41558
 "park-and-ride, nested",ln_population_density_home,0.47049
 "park-and-ride, nested",park_and_ride_constant,-1.41516
+"park-and-ride, nested, waiting and walking apart",constant,-7.80178
+"park-and-ride, nested, waiting and walking apart",ride_minus_congested_car_plus_late_min,-0.03865
+"park-and-ride, nested, waiting and walking apart",wait_min,-0.03495
+"park-and-ride, nested, waiting and walking apart",walk_min,-0.05935
+"park-and-ride, nested, waiting and walking apart",boardings,-0.08001
+"park-and-ride, nested, waiting and walking apart",ln_job_density_work,0.46219
+"park-and-ride, nested, waiting and walking apart",ln_population_density_home,0.49084
+"park-and-ride, nested, waiting and walking apart",park_and_ride_constant,-1.54040

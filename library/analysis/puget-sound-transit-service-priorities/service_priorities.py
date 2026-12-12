@@ -22,8 +22,9 @@ How a route's numbers are built (see the README for the assumptions):
   boardings, which assumes riders at other times and for other purposes save the same time each;
 - cost: the added platform hours (CHANGE times the route's weekday platform hours, Metro fall 2024) times
   Metro's operating cost per vehicle revenue hour (NTD 2024, directly operated bus);
-- benefit-cost ratio: the commuter hours saved at USDOT's value of personal travel time (2023 dollars) over that cost; a
-  second, higher version values all the saving at USDOT's waiting rate (the saving is mostly waits).
+- benefit-cost ratio: the commuter hours saved (in minutes of riding, waiting at the regression's weight) at USDOT's value
+  of personal travel time scaled to Seattle median household income, over that cost; the national value and an
+  earnings-scaled value are given as checks.
 """
 import argparse
 import csv
@@ -48,7 +49,7 @@ MIN_BOARDINGS = 50  # modelled morning commute boardings a route needs to be ran
 MAX_SHARE_OF_RIDES = 0.5  # a route is not ranked if its modelled morning boardings exceed this share of Metro's weekday rides
 COST_YEAR = "2024"
 VALUE = ROOT / "library" / "datasets" / "usdot-value-of-travel-time" / "value_of_travel_time.csv"
-RATIOS = MODE / "ratios.csv"
+INCOME = ROOT / "library" / "datasets" / "acs-median-income-seattle-metro-and-us" / "income.csv"
 
 
 def cost_per_hour():
@@ -58,17 +59,17 @@ def cost_per_hour():
 
 
 def values_of_time():
-    """USDOT's value of an hour of personal travel (commuting included) and of waiting and transfer time, 2023 dollars."""
+    """USDOT's national value of an hour of personal travel (commuting included, 2023 dollars), and that value scaled to
+    the Seattle metro area by the ratio of median household income, which is how USDOT derives it (income elasticity 1.0),
+    and by the ratio of median worker earnings as a cross-check."""
     v = {(r["category"][:7], r["subcategory"]): float(r["dollars_per_person_hour_2023"])
          for r in csv.DictReader(open(VALUE, newline="", encoding="utf-8"))}
-    return v[("General", "Personal")], v[("Walking", "")]
-
-
-def model_wait_weight():
-    """Minutes of riding a minute of waiting or walking counts for in the mode-choice model used."""
-    for r in csv.DictReader(open(RATIOS, newline="", encoding="utf-8")):
-        if r["version"] == "park-and-ride, nested" and r["measure"].startswith("a minute waiting or walking"):
-            return float(r["value"])
+    national = v[("General", "Personal")]
+    inc = {(r["geography"].split()[0].rstrip(","), r["variable"]): float(r["dollars_2024"])
+           for r in csv.DictReader(open(INCOME, newline="", encoding="utf-8"))}
+    by_income = national * inc[("Seattle-Tacoma-Bellevue", "B19013_001")] / inc[("United", "B19013_001")]
+    by_earnings = national * inc[("Seattle-Tacoma-Bellevue", "B20002_001")] / inc[("United", "B20002_001")]
+    return national, by_income, by_earnings
 
 
 def run_route(route, change):
@@ -93,6 +94,7 @@ def run_route(route, change):
         rows = {r["measure"]: r for r in csv.DictReader(open(MODE / f"scenario{tag}.csv", newline="", encoding="utf-8"))}
         out = {"route": route, "trips_change": change, "added_revenue_hours_morning_window": hours,
                "commuter_hours_saved": float(rows["user benefit, hours of riding time saved per morning commute (log-sum)"]["change"]),
+               "loss_dropped_hours": float(rows["hours of loss dropped where the network's quickest path adds a boarding (not counted)"]["change"]),
                "commuter_clock_hours_saved": float(rows["clock hours saved per morning commute by those who ride in the base (scheduled minutes)"]["change"]),
                "transit_commuters_change": float(rows["transit commuters between tracts"]["change"]),
                "peak_hour_car_trips_change": float(rows["peak-hour (7-8 a.m.) car trips, change"]["change"])}
@@ -123,7 +125,7 @@ def main():
     cand = candidates()
     runs_path = HERE / "runs.csv"
     runs = pd.read_csv(runs_path, dtype={"route": str}) if runs_path.exists() else pd.DataFrame(
-        columns=["route", "trips_change", "added_revenue_hours_morning_window", "commuter_hours_saved", "commuter_clock_hours_saved",
+        columns=["route", "trips_change", "added_revenue_hours_morning_window", "commuter_hours_saved", "loss_dropped_hours", "commuter_clock_hours_saved",
                  "transit_commuters_change",
                  "peak_hour_car_trips_change"])
     if not args.rank_only:
@@ -145,11 +147,15 @@ def rank(runs, cand, change):
     # Main measure: the morning commute's time saved per revenue hour added in the same two-hour window.
     d["hours_saved_per_added_hour"] = d.commuter_hours_saved / d.added_revenue_hours_morning_window
     d["hours_saved_per_1000_dollars"] = d.commuter_hours_saved / (d.added_cost_morning_window / 1000)
-    # Dollars. Low: every hour the model counts (a minute of waiting at its fitted weight) at USDOT's personal rate.
-    # High: all the saving is waiting, valued at USDOT's waiting rate instead of the model's weight.
-    personal, waiting = values_of_time()
-    d["benefit_cost_ratio"] = d.commuter_hours_saved * personal / d.added_cost_morning_window
-    d["benefit_cost_ratio_usdot_wait_value"] = d.commuter_hours_saved * waiting / model_wait_weight() / d.added_cost_morning_window
+    # Dollars. The hours are minutes of riding: the model counts a minute of waiting at its fitted weight, so waiting
+    # is valued from the regression, not by a rule. Riding time is valued at USDOT's personal rate scaled to Seattle
+    # incomes (the headline), at the national rate and at the earnings-scaled rate (checks).
+    national, by_income, by_earnings = values_of_time()
+    d["benefit_cost_ratio"] = d.commuter_hours_saved * by_income / d.added_cost_morning_window
+    d["benefit_cost_ratio_us_value"] = d.commuter_hours_saved * national / d.added_cost_morning_window
+    d["benefit_cost_ratio_earnings_scaled"] = d.commuter_hours_saved * by_earnings / d.added_cost_morning_window
+    print(f"Value of an hour of riding time: ${by_income:.2f} scaled by household income, ${by_earnings:.2f} by earnings, "
+          f"${national:.2f} national (2023 dollars)")
     d["dollars_per_hour_saved"] = d.added_cost_morning_window / d.commuter_hours_saved
     d["clock_hours_saved_per_added_hour"] = d.commuter_clock_hours_saved / d.added_revenue_hours_morning_window
     d["new_commuters_per_added_hour"] = d.transit_commuters_change / d.added_revenue_hours_morning_window
@@ -169,7 +175,7 @@ def rank(runs, cand, change):
     d["rank"] = d["rank"].astype(int).astype(str).replace("0", "not ranked")
     cols = ["rank", "route", "morning_boardings", "rides_fall_2024", "modelled_boardings_share_of_rides", "platform_hours_fall_2024",
             "added_revenue_hours_morning_window", "added_cost_morning_window", "commuter_hours_saved",
-            "hours_saved_per_added_hour", "hours_saved_per_1000_dollars", "dollars_per_hour_saved", "benefit_cost_ratio", "benefit_cost_ratio_usdot_wait_value", "clock_hours_saved_per_added_hour",
+            "loss_dropped_hours", "hours_saved_per_added_hour", "hours_saved_per_1000_dollars", "dollars_per_hour_saved", "benefit_cost_ratio", "benefit_cost_ratio_us_value", "benefit_cost_ratio_earnings_scaled", "clock_hours_saved_per_added_hour",
             "transit_commuters_change", "new_commuters_per_added_hour", "peak_hour_car_trips_change",
             "car_trips_removed_per_added_hour", "minutes_saved_per_morning_boarding", "all_rider_hours_saved_per_weekday",
             "all_rider_hours_saved_per_added_hour"]

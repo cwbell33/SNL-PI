@@ -40,12 +40,15 @@ each version below, and P_ij = 0 where transit can't make the trip. Versions:
   make at least one trip on foot or by car;
 - park-and-ride, nested: the same, with the two ways of reaching transit in a nest (nested logit;
   Ben-Akiva and Lerman 1985) whose parameter is set at its limit, 0, where the fit is best
-  (nest_profile.csv): each commuter reaches transit whichever way is better. This is the version
-  used for predictions (BEST);
+  (nest_profile.csv): each commuter reaches transit whichever way is better;
+- park-and-ride, nested, waiting and walking apart: the same, with waiting and walking given their own
+  weights instead of one for both. Adding service changes waiting only, so this is the version that
+  values it. It is the version used for predictions (BEST);
 - park-and-ride, drive minutes weighted separately: park-and-ride, all tracts, with an extra weight
   on minutes driving to the lot, to test counting them as riding.
 
-All versions but the last two are fitted and scored on the same tracts: those where both r5py and the
+The park-and-ride versions after the first are fitted and scored on the tracts where transit can make
+at least one trip on foot or by car; every other version on the tracts where both r5py and the
 transit map's network find a transit trip on foot to at least one of their work tracts.
 
 Fitting. Census commute-mode data are by home tract only, so each tract's predicted share is
@@ -108,21 +111,26 @@ VERSIONS["park-and-ride"] = _LATE + ["park_and_ride_constant"]
 VERSIONS["park-and-ride, drive minutes weighted separately"] = _LATE + ["park_and_ride_constant", "drive_access_min"]
 VERSIONS["park-and-ride, all tracts"] = _LATE + ["park_and_ride_constant"]
 VERSIONS["park-and-ride, nested"] = _LATE + ["park_and_ride_constant"]
+# The nested version with waiting and walking given their own weights (frequency changes waiting only).
+VERSIONS["park-and-ride, nested, waiting and walking apart"] = [
+    "ride_minus_congested_car_plus_late_min", "wait_min", "walk_min", "boardings", "ln_job_density_work",
+    "ln_population_density_home", "park_and_ride_constant"]
 # Versions with transit reached by car too; their design is two utilities per pair (on foot, by car).
 PNR_VERSIONS = {"park-and-ride", "park-and-ride, drive minutes weighted separately", "park-and-ride, all tracts",
-                "park-and-ride, nested"}
+                "park-and-ride, nested", "park-and-ride, nested, waiting and walking apart"}
 # Fitted on every tract with any transit trip, on foot or by car, rather than the common tracts.
-ALL_TRACTS = {"park-and-ride, all tracts", "park-and-ride, drive minutes weighted separately", "park-and-ride, nested"}
+ALL_TRACTS = {"park-and-ride, all tracts", "park-and-ride, drive minutes weighted separately", "park-and-ride, nested",
+              "park-and-ride, nested, waiting and walking apart"}
 # Nest parameter of the two ways to reach transit (see access()); other versions are plain logits (1). The
 # likelihood rises all the way to 0 (nest_profile.csv), so the nested version uses that limit: each
 # commuter reaches transit whichever way is better.
-NEST = {"park-and-ride, nested": 0.0}
+NEST = {"park-and-ride, nested": 0.0, "park-and-ride, nested, waiting and walking apart": 0.0}
 NEST_PROFILE = [1.0, 0.8, 0.6, 0.4, 0.2, 0.1, 0.05, 0.0]
 # Not resampled in bootstrap.py: fitted on the common tracts, the park-and-ride constant runs to its
 # lower bound (park-and-ride switched off), so its interval would mean nothing.
 NO_BOOTSTRAP = {"park-and-ride"}
 # Trip features that differ between transit on foot and transit by car (d["pnr_" + name] for the latter).
-PNR_TRIP = {"ride_minus_congested_car_plus_late_min", "wait_and_walk_min", "boardings"}
+PNR_TRIP = {"ride_minus_congested_car_plus_late_min", "wait_and_walk_min", "boardings", "wait_min", "walk_min"}
 USES_SKIMS = {"trip parts", "trip parts and rail", "time difference and trip parts", "route characteristics",
               "time difference with congestion", "time difference with congestion and lateness"} | PNR_VERSIONS
 # Mean lateness (expected minutes late on arrival) counts as this many minutes of riding: the value British
@@ -131,7 +139,7 @@ USES_SKIMS = {"trip parts", "trip parts and rail", "time difference and trip par
 LATE_MULTIPLIER = 3.0
 # Used for predictions: the full route-characteristics version gets lateness and crowding backwards
 # (see the README), so they are left out; driving includes the road model's congestion delay.
-BEST = "park-and-ride, nested"
+BEST = "park-and-ride, nested, waiting and walking apart"
 
 
 def read(path):
@@ -177,12 +185,16 @@ def load():
         for f in ("ride_min", "boardings", "rail_min", "late_min", "crowded_min", "mean_late_min"):
             rows[f].append(float(s.get(f) or 0) if ok_s else 0.0)
         rows["wait_and_walk_min"].append(float(s["wait_min"]) + float(s["walk_min"]) if ok_s else 0.0)
+        for f in ("wait_min", "walk_min"):
+            rows[f].append(float(s[f]) if ok_s else 0.0)
         q = pnr.get((h, j))
         ok_p = q is not None and float(q["boardings"]) >= 1 and c is not None
         rows["ok_pnr"].append(ok_p)
         for f in ("ride_min", "boardings", "mean_late_min", "drive_min"):
             rows["pnr_" + f].append(float(q.get(f) or 0) if ok_p else 0.0)
         rows["pnr_wait_and_walk_min"].append(float(q["wait_min"]) + float(q["walk_min"]) if ok_p else 0.0)
+        for f in ("wait_min", "walk_min"):
+            rows["pnr_" + f].append(float(q[f]) if ok_p else 0.0)
     d = {k: np.array(v) for k, v in rows.items()}
     d["ride_minus_car_min"] = np.where(d["ok_skim"], d["ride_min"] - d["car_min"], 0.0)
     d["car_delay_min"] = car_delay(names, d["oi"], d["dj"])
@@ -374,7 +386,7 @@ def main():
         for version in ("trip parts and rail", "time difference and trip parts", "time difference with congestion",
                         "time difference with congestion and lateness", "route characteristics", "park-and-ride",
                         "park-and-ride, drive minutes weighted separately", "park-and-ride, all tracts",
-                        "park-and-ride, nested"):
+                        "park-and-ride, nested", "park-and-ride, nested, waiting and walking apart"):
             if version not in results:
                 continue
             coef = dict(zip(["constant"] + VERSIONS[version], results[version][0]))
@@ -414,7 +426,8 @@ def main():
         wait_w, wait_p = read_waits(d)
         # (feature, change for transit on foot, change for transit by car)
         cases = {"riding 10% faster on every transit trip": [(tf, -0.1 * d["ride_min"] * on, -0.1 * d["pnr_ride_min"] * onp)],
-                 "waits halved (frequency doubled), walking unchanged": [("wait_and_walk_min", -0.5 * wait_w, -0.5 * wait_p)],
+                 "waits halved (frequency doubled), walking unchanged": [
+                     ("wait_min" if "wait_min" in col else "wait_and_walk_min", -0.5 * wait_w, -0.5 * wait_p)],
                  "every drive 10% slower (to work and to the lot)": [(tf, -0.1 * drive * on, -0.1 * (drive - d["pnr_drive_min"]) * onp)],
                  "every Metro route's share of trips late halved": [(tf, -0.5 * LATE_MULTIPLIER * d["mean_late_min"],
                                                                      -0.5 * LATE_MULTIPLIER * d["pnr_mean_late_min"])]}
@@ -438,9 +451,13 @@ def main():
 def ratio_rows(coef):
     r = next(coef[f] for f in ("ride_min", "ride_minus_car_min", "ride_minus_congested_car_min",
                                "ride_minus_congested_car_plus_late_min") if f in coef)
-    rows = [
-        {"measure": "a minute waiting or walking, in minutes of riding", "value": f"{coef['wait_and_walk_min'] / r:.2f}"},
-        {"measure": "a boarding, in minutes of riding", "value": f"{coef['boardings'] / r:.1f}"}]
+    rows = [{"measure": "a boarding, in minutes of riding", "value": f"{coef['boardings'] / r:.1f}"}]
+    if "wait_and_walk_min" in coef:
+        rows.insert(0, {"measure": "a minute waiting or walking, in minutes of riding",
+                        "value": f"{coef['wait_and_walk_min'] / r:.2f}"})
+    if "wait_min" in coef:
+        rows[:0] = [{"measure": "a minute waiting, in minutes of riding", "value": f"{coef['wait_min'] / r:.2f}"},
+                    {"measure": "a minute walking, in minutes of riding", "value": f"{coef['walk_min'] / r:.2f}"}]
     if "park_and_ride_constant" in coef:
         rows.append({"measure": "driving to a park-and-ride rather than walking to transit, beyond its minutes, in "
                                 "minutes of riding", "value": f"{coef['park_and_ride_constant'] / r:.1f}"})

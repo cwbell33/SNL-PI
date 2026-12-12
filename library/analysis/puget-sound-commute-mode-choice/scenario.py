@@ -80,8 +80,13 @@ def main():
     # Only pairs with a transit trip both before and after count. Where a trip first appears (usually because a bus
     # now beats walking the whole way) the log-sum would book the whole value of the option, though those commuters
     # could already get there; those pairs are counted separately.
+    # Pairs are also never worse off: more service leaves the old path available, and a pair's log-sum can only fall
+    # because the network picks paths by clock time, ignoring the weight on a boarding (a quicker trip with a transfer
+    # replaces the old path). So a pair's gain is floored at zero, and the losses dropped are reported.
     both = a0 & a1
-    benefit_h = float((people * np.where(both, np.logaddexp(0, v1) - np.logaddexp(0, v0), 0.0)).sum() / -th[1] / 60)
+    gain = people * np.where(both, np.logaddexp(0, v1) - np.logaddexp(0, v0), 0.0) / -th[1] / 60
+    benefit_h = float(np.maximum(gain, 0.0).sum())
+    dropped_h = float(np.minimum(gain, 0.0).sum())
     newly = a1 & ~a0
     # The time difference column (riding minus driving), for transit on foot or, where it isn't possible, by car.
     if X0.ndim == 3:
@@ -108,6 +113,8 @@ def main():
          "scenario": "", "change": f"{clock_h:+.2f}"},
         {"measure": "user benefit, hours of riding time saved per morning commute (log-sum)", "base": "", "scenario": "",
          "change": f"{benefit_h:+.2f}"},
+        {"measure": "hours of loss dropped where the network's quickest path adds a boarding (not counted)", "base": "",
+         "scenario": "", "change": f"{dropped_h:+.2f}"},
         {"measure": "commuters on pairs where a transit trip first appears (not counted in the benefit)", "base": "",
          "scenario": round(people[newly].sum()), "change": int(newly.sum())},
     ]

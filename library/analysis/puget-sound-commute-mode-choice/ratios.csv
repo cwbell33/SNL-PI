@@ -28,3 +28,7 @@ park-and-ride,"driving to a park-and-ride rather than walking to transit, beyond
 "park-and-ride, nested","a minute waiting or walking, in minutes of riding",1.28
 "park-and-ride, nested","a boarding, in minutes of riding",-1.4
 "park-and-ride, nested","driving to a park-and-ride rather than walking to transit, beyond its minutes, in minutes of riding",35.6
+"park-and-ride, nested, waiting and walking apart","a minute waiting, in minutes of riding",0.90
+"park-and-ride, nested, waiting and walking apart","a minute walking, in minutes of riding",1.54
+"park-and-ride, nested, waiting and walking apart","a boarding, in minutes of riding",2.1
+"park-and-ride, nested, waiting and walking apart","driving to a park-and-ride rather than walking to transit, beyond its minutes, in minutes of riding",39.9

@@ -2,23 +2,25 @@ measure,base,scenario,change
 commute pairs whose quickest transit trip got faster,,1923,
 "commuters on those pairs (car and transit, ACS shares)",,5141,
 "average riding minutes saved on those pairs, weighted by commuters",,2.07,
-transit commuters between tracts,79604,79648,+44
-transit share of car and transit commuters between tracts,0.06817,0.06821,+0.00004
-"peak-hour (7-8 a.m.) car trips, change",,,-10.5
-clock hours saved per morning commute by those who ride in the base (scheduled minutes),,,+17.09
-"user benefit, hours of riding time saved per morning commute (log-sum)",,,+24.45
+transit commuters between tracts,79532,79576,+44
+transit share of car and transit commuters between tracts,0.06811,0.06815,+0.00004
+"peak-hour (7-8 a.m.) car trips, change",,,-10.8
+clock hours saved per morning commute by those who ride in the base (scheduled minutes),,,+16.53
+"user benefit, hours of riding time saved per morning commute (log-sum)",,,+25.97
+hours of loss dropped where the network's quickest path adds a boarding (not counted),,,-0.56
 commuters on pairs where a transit trip first appears (not counted in the benefit),,0,0
-transit commuters from home tract 53033006200,135,140,+5.2
-transit commuters from home tract 53033008700,295,299,+4.4
-transit commuters from home tract 53033004402,192,196,+4.1
-transit commuters from home tract 53033007902,278,281,+3.6
-transit commuters from home tract 53033008900,307,310,+3.4
-transit commuters from home tract 53033006400,151,154,+3.2
-transit commuters from home tract 53033007700,394,397,+2.5
-transit commuters from home tract 53033008800,293,295,+2.5
-transit commuters from home tract 53033009500,329,331,+2.2
-transit commuters from home tract 53033007600,254,255,+1.4
-transit commuters from home tract 53033009000,269,270,+1.1
-transit commuters from home tract 53033007901,245,246,+0.6
-transit commuters from home tract 53033007800,143,144,+0.6
-transit commuters from home tract 53033004302,153,154,+0.6
+transit commuters from home tract 53033006200,134,139,+5.7
+transit commuters from home tract 53033004402,196,200,+4.2
+transit commuters from home tract 53033008700,304,308,+4.2
+transit commuters from home tract 53033007902,279,282,+3.5
+transit commuters from home tract 53033006400,154,157,+3.3
+transit commuters from home tract 53033008900,307,310,+2.9
+transit commuters from home tract 53033007700,397,399,+2.4
+transit commuters from home tract 53033008800,299,301,+2.4
+transit commuters from home tract 53033009500,326,328,+2.2
+transit commuters from home tract 53033007600,258,259,+1.4
+transit commuters from home tract 53033009000,270,271,+1.2
+transit commuters from home tract 53033007901,244,245,+0.6
+transit commuters from home tract 53033004500,98,98,+0.6
+transit commuters from home tract 53033004302,149,150,+0.6
+transit commuters from home tract 53033010102,157,157,+0.6
