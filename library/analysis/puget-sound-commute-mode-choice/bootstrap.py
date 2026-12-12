@@ -22,7 +22,7 @@ from scipy.optimize import minimize
 sys.path.insert(0, str(Path(__file__).parent))
 import mode_choice as mc  # noqa: E402
 
-DRAWS = int(sys.argv[1]) if len(sys.argv) > 1 else 500
+DRAWS = next((int(a) for a in sys.argv[1:] if a.isdigit()), 500)
 SEED = 2027
 
 
@@ -62,6 +62,7 @@ class Model:
 
 
 def main():
+    only = [a for a in sys.argv[1:] if not a.isdigit()]  # version names to redo; the rest of the two output files is kept
     d = mc.load()
     n = len(d["names"])
     weight = d["car_n"] + d["transit_n"]
@@ -76,7 +77,7 @@ def main():
         draws[key] = [np.bincount(rng.choice(tracts, len(tracts)), minlength=n).astype(float) for _ in range(DRAWS)]
     rows, ratio_rows = [], []
     for version, feats in mc.VERSIONS.items():
-        if version not in published or version in mc.NO_BOOTSTRAP:
+        if version not in published or version in mc.NO_BOOTSTRAP or (only and version not in only):
             continue
         key = "all" if version in mc.ALL_TRACTS else "common"
         m = Model(d, version)
@@ -98,9 +99,15 @@ def main():
             col = {f: k + 1 for k, f in enumerate(feats)}
             r = boot[:, col[ride]]
             er = est[col[ride]]
-            ratios = {"a minute waiting or walking, in minutes of riding": (boot[:, col["wait_and_walk_min"]] / r,
-                                                                             est[col["wait_and_walk_min"]] / er),
-                      "a boarding, in minutes of riding": (boot[:, col["boardings"]] / r, est[col["boardings"]] / er)}
+            ratios = {"a boarding, in minutes of riding": (boot[:, col["boardings"]] / r, est[col["boardings"]] / er)}
+            if "wait_and_walk_min" in col:
+                ratios = {"a minute waiting or walking, in minutes of riding": (boot[:, col["wait_and_walk_min"]] / r,
+                                                                                 est[col["wait_and_walk_min"]] / er),
+                          **ratios}
+            if "wait_min" in col:
+                ratios = {"a minute waiting, in minutes of riding": (boot[:, col["wait_min"]] / r, est[col["wait_min"]] / er),
+                          "a minute walking, in minutes of riding": (boot[:, col["walk_min"]] / r, est[col["walk_min"]] / er),
+                          **ratios}
             if "car_min" in col:
                 ratios["a minute of driving, in minutes of transit riding (sign flipped)"] = (
                     -boot[:, col["car_min"]] / r, -est[col["car_min"]] / er)
@@ -117,6 +124,13 @@ def main():
                 lo_, hi_ = np.percentile(b, [2.5, 97.5])
                 ratio_rows.append({"version": version, "measure": name, "estimate": f"{e:.2f}",
                                    "ci95_low": f"{lo_:.2f}", "ci95_high": f"{hi_:.2f}"})
+    if only:  # keep the rows of the versions not redone
+        for name, new in (("standard_errors.csv", rows), ("ratio_intervals.csv", ratio_rows)):
+            keep = [r for r in mc.read(mc.HERE / name) if r["version"] not in only]
+            if name == "standard_errors.csv":
+                rows = keep + new
+            else:
+                ratio_rows = keep + new
     mc.write(mc.HERE / "standard_errors.csv", rows)
     mc.write(mc.HERE / "ratio_intervals.csv", ratio_rows)
     print(f"Wrote standard_errors.csv and ratio_intervals.csv ({DRAWS} draws of {int(samples['common'].sum())} "

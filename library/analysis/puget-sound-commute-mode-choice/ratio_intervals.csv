@@ -26,3 +26,7 @@ route characteristics,"a minute riding rail, in minutes of riding a bus",0.61,0.
 "park-and-ride, nested","a minute waiting or walking, in minutes of riding",1.28,0.99,2.00
 "park-and-ride, nested","a boarding, in minutes of riding",-1.43,-5.18,4.24
 "park-and-ride, nested","driving to a park-and-ride rather than walking to transit, beyond its minutes, in minutes of riding",35.56,26.58,50.31
+"park-and-ride, nested, waiting and walking apart","a minute waiting, in minutes of riding",0.90,0.59,1.63
+"park-and-ride, nested, waiting and walking apart","a minute walking, in minutes of riding",1.54,1.15,2.18
+"park-and-ride, nested, waiting and walking apart","a boarding, in minutes of riding",2.07,-3.48,9.14
+"park-and-ride, nested, waiting and walking apart","driving to a park-and-ride rather than walking to transit, beyond its minutes, in minutes of riding",39.86,28.85,53.55

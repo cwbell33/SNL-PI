@@ -70,3 +70,11 @@ route characteristics,ln_population_density_home,0.49508,0.06228,0.38015,0.61000
 "park-and-ride, nested",ln_job_density_work,0.41558,0.06679,0.29275,0.54595,1.000
 "park-and-ride, nested",ln_population_density_home,0.47049,0.06074,0.34980,0.58569,1.000
 "park-and-ride, nested",park_and_ride_constant,-1.41516,0.11277,-1.63186,-1.18311,1.000
+"park-and-ride, nested, waiting and walking apart",constant,-7.80178,0.94734,-9.49965,-5.95590,1.000
+"park-and-ride, nested, waiting and walking apart",ride_minus_congested_car_plus_late_min,-0.03865,0.00602,-0.04997,-0.02615,1.000
+"park-and-ride, nested, waiting and walking apart",wait_min,-0.03495,0.00910,-0.05657,-0.02293,1.000
+"park-and-ride, nested, waiting and walking apart",walk_min,-0.05935,0.00810,-0.07598,-0.04551,1.000
+"park-and-ride, nested, waiting and walking apart",boardings,-0.08001,0.11382,-0.30123,0.16473,0.714
+"park-and-ride, nested, waiting and walking apart",ln_job_density_work,0.46219,0.06849,0.32468,0.59344,1.000
+"park-and-ride, nested, waiting and walking apart",ln_population_density_home,0.49084,0.06120,0.36380,0.60787,1.000
+"park-and-ride, nested, waiting and walking apart",park_and_ride_constant,-1.54040,0.12956,-1.76767,-1.25245,1.000
