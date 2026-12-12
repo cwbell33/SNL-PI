@@ -5,6 +5,9 @@ commute pairs whose quickest transit trip got faster,,1923,
 transit commuters between tracts,79604,79648,+44
 transit share of car and transit commuters between tracts,0.06817,0.06821,+0.00004
 "peak-hour (7-8 a.m.) car trips, change",,,-10.5
+clock hours saved per morning commute by those who ride in the base (scheduled minutes),,,+17.09
+"user benefit, hours of riding time saved per morning commute (log-sum)",,,+24.45
+commuters on pairs where a transit trip first appears (not counted in the benefit),,0,0
 transit commuters from home tract 53033006200,135,140,+5.2
 transit commuters from home tract 53033008700,295,299,+4.4
 transit commuters from home tract 53033004402,192,196,+4.1

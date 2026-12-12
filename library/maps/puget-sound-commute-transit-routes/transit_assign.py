@@ -33,7 +33,8 @@ And (committed): route_totals.csv, riders boarding and passenger-km by route;
 time_check.csv, this network's times against the r5py transit times; and
 demand_summary.csv, how many transit commuters were routed. With --skims, also
 raw/transit_skims<tag>.csv (see SKIM_FIELDS). --speed-up FILE makes chosen stretches of a route faster
-(a scenario, such as scenarios/route48_bus_lanes.csv).
+(a scenario, such as scenarios/route48_bus_lanes.csv); --more-service FILE adds a share of trips to routes (agency, route,
+trips_change), so shorter waits, and prints the revenue hours added in the morning window.
 
 Driving to transit (park-and-ride): if the road map's raw/lot_skims.npz exists (equilibrium.py
 --skims, after the park-and-ride dataset's fetch.py), each of PSRC's park-and-ride lots joins the
@@ -247,6 +248,25 @@ def speed_up(path, stops, routes, patterns):
     return late_change
 
 
+def more_service(path, routes, patterns):
+    """Scenario: more trips on a route, so shorter headways (waits). File: agency, route, trips_change (0.25 is
+    a quarter more trips on every pattern of the route, in both directions)."""
+    rules = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
+    hours = {}
+    for p in patterns:
+        info = routes[p["route"]]
+        for r in rules:
+            if info["agency"] == r["agency"] and info["route"] == r["route"]:
+                change = float(r["trips_change"])
+                trips = (WINDOW[1] - WINDOW[0]) / p["headway"]  # trips starting in the window, before the change
+                # Added revenue hours: the added trips times the scheduled time between a pattern's first and last stop.
+                hours[r["route"]] = hours.get(r["route"], 0.0) + change * trips * float(p["ride"].sum()) / 60
+                p["headway"] /= 1 + change
+    for r in rules:
+        print(f"More service: {r['agency']} route {r['route']}, trips {float(r['trips_change']):+.0%}; "
+              f"added revenue hours in the morning window {hours.get(r['route'], 0.0):.2f}")
+
+
 def load_lots(names):
     """Park-and-ride lots with driving minutes from each home tract (congested), or None."""
     if not (LOT_SKIMS.exists() and LOTS.exists()):
@@ -303,11 +323,15 @@ def main():
     ap.add_argument("--speed-up", help="CSV of agency, route, stretch, lat_min, lat_max, ride_time_change (and optionally late_share_change): scheduled "
                     "riding time between consecutive stops of that route that both lie between the two latitudes is "
                     "multiplied by 1 + ride_time_change (for example -0.28), in every direction")
+    ap.add_argument("--more-service", help="CSV of agency, route, trips_change: the trips a route runs in the morning "
+                    "window (and so its headway) change by that fraction, for example 0.25 for a quarter more trips")
     args = ap.parse_args()
     tag = args.tag
     RAW.mkdir(exist_ok=True)
     stops, routes, patterns = load_feeds()
     late_change = speed_up(args.speed_up, stops, routes, patterns) if args.speed_up else {}
+    if args.more_service:
+        more_service(args.more_service, routes, patterns)
     used = sorted({s for p in patterns for s in p["stops"] if s in stops})
     patterns = [p for p in patterns if all(s in stops for s in p["stops"])]
     sidx = {s: i for i, s in enumerate(used)}
@@ -482,10 +506,12 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["route_key", "direction", "position", "from_stop", "to_stop", "riders", "km"])
         w.writerows(rows)
-    with open(RAW / "stops.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(["stop_key", "lat", "lon"])
-        w.writerows([s, f"{stops[s][0]:.6f}", f"{stops[s][1]:.6f}"] for s in used)
+    scenario = bool(args.speed_up or args.more_service)  # a scenario leaves the base network's shared files alone
+    if not scenario:
+        with open(RAW / "stops.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["stop_key", "lat", "lon"])
+            w.writerows([s, f"{stops[s][0]:.6f}", f"{stops[s][1]:.6f}"] for s in used)
     with open(HERE / f"route_totals{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["agency_feed", "route", "route_type", "morning_boardings", "morning_passenger_km"])
@@ -507,14 +533,15 @@ def main():
             for l in np.argsort(-use):
                 r = lots["info"][l]
                 w.writerow([r["prasset_id"], r["lot_name"], r["city"], round(use[l], 1)])
-    with open(RAW / "graph_times.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(["from_id", "to_id", "graph_min"])
-        for o in range(T):
-            for d in range(T):
-                if o != d and np.isfinite(times[o, d]):
-                    w.writerow([names[o], names[d], f"{times[o, d]:.1f}"])
-    if R5.exists() and not args.speed_up:  # the check is of the base network
+    if not scenario:
+        with open(RAW / "graph_times.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["from_id", "to_id", "graph_min"])
+            for o in range(T):
+                for d in range(T):
+                    if o != d and np.isfinite(times[o, d]):
+                        w.writerow([names[o], names[d], f"{times[o, d]:.1f}"])
+    if R5.exists() and not args.speed_up and not args.more_service:  # the check is of the base network
         r5 = pd.read_csv(R5, dtype={"from_id": str, "to_id": str}).dropna(subset=["transit_min"])
         g = times[r5.from_id.map(tidx).to_numpy(), r5.to_id.map(tidx).to_numpy()]
         ok = np.isfinite(g)

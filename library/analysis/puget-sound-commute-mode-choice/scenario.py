@@ -61,6 +61,28 @@ def main():
     car_ratio = np.where(p0 < 1, (1 - p1) / np.maximum(1 - p0, 1e-9), 1.0)
     dcar = d0["w"] * rates * (car_ratio - 1)
     changed = np.abs(p1 - p0) > 1e-9
+    # User benefit: the change in the logit's log-sum, ln(1 + e^V) for car against transit, in minutes of riding
+    # (divided by the weight on a minute of riding minus driving). It counts the time saved by those who already
+    # ride, and half the gain of those who switch (the rule of half, exactly, for a logit).
+    v0, a0 = mc.utility(th, X0, ok0, lam)
+    v1, a1 = mc.utility(th, X1, ok1, lam)
+    # Clock time saved by those who ride in the base: the scheduled minutes of a transit trip (riding, waiting, walking
+    # and any drive to the lot), before and after, on the way each pair reaches transit in the base (weights held fixed,
+    # so a change of access doesn't pass for a time saving).
+    _, _, w0 = mc.access(th, X0, ok0, lam) if X0.ndim == 3 else (None, None, None)
+
+    def transit_clock_min(d):
+        t = np.stack([d["ride_min"] + d["wait_and_walk_min"],
+                      d["pnr_ride_min"] + d["pnr_drive_min"] + d["pnr_wait_and_walk_min"]])
+        return (w0 * t).sum(axis=0)
+    clock_h = float((people * p0 * np.where(a0 & a1, transit_clock_min(d0) - transit_clock_min(d1), 0.0)).sum() / 60) \
+        if X0.ndim == 3 else float("nan")
+    # Only pairs with a transit trip both before and after count. Where a trip first appears (usually because a bus
+    # now beats walking the whole way) the log-sum would book the whole value of the option, though those commuters
+    # could already get there; those pairs are counted separately.
+    both = a0 & a1
+    benefit_h = float((people * np.where(both, np.logaddexp(0, v1) - np.logaddexp(0, v0), 0.0)).sum() / -th[1] / 60)
+    newly = a1 & ~a0
     # The time difference column (riding minus driving), for transit on foot or, where it isn't possible, by car.
     if X0.ndim == 3:
         t0 = np.where(ok0[0], X0[0, :, 1], np.where(ok0[1], X0[1, :, 1], 0.0))
@@ -82,6 +104,12 @@ def main():
         {"measure": "transit share of car and transit commuters between tracts", "base": f"{r0.sum() / people.sum():.5f}",
          "scenario": f"{r1.sum() / people.sum():.5f}", "change": f"{(r1.sum() - r0.sum()) / people.sum():+.5f}"},
         {"measure": "peak-hour (7-8 a.m.) car trips, change", "base": "", "scenario": "", "change": f"{dcar.sum():+.1f}"},
+        {"measure": "clock hours saved per morning commute by those who ride in the base (scheduled minutes)", "base": "",
+         "scenario": "", "change": f"{clock_h:+.2f}"},
+        {"measure": "user benefit, hours of riding time saved per morning commute (log-sum)", "base": "", "scenario": "",
+         "change": f"{benefit_h:+.2f}"},
+        {"measure": "commuters on pairs where a transit trip first appears (not counted in the benefit)", "base": "",
+         "scenario": round(people[newly].sum()), "change": int(newly.sum())},
     ]
     gain = np.bincount(d0["oi"], weights=r1 - r0, minlength=n)
     for i in np.argsort(-gain)[:TOP]:
