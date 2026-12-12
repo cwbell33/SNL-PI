@@ -56,6 +56,7 @@ The observed 0.6 to 1.2 is for Metro routes in 2023 and 2024; the model numbers 
 - **The check cannot tell the waiting weights apart.** All three give a median within or just above the observed range. It does not support the doubled weight (2.6) over 0.9, or the reverse.
 - **Different people and times.** Observed rides are all day and all riders; modelled boardings are morning commuters.
 - **Model weights other than waiting are held at the ACS fit** and not refitted for each waiting weight.
+- **Paths are chosen on the clock** in this check (the network's default), not on the model's cost as in the [route ranking](../puget-sound-transit-service-priorities/README.md) now; at the highest weight that overstates how much riders switch routes. Not rerun with the consistent paths.
 - **Observed regression is across routes of different sizes**, with bootstrap intervals that treat routes as independent.
 
 ## Disclosure

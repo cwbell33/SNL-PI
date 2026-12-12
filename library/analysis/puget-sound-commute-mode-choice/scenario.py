@@ -39,6 +39,9 @@ def main():
     # other parameters are not refitted). Outputs get a _w<W> suffix, and the base riders are written too.
     wait = next((float(a.split("=")[1]) for a in sys.argv[2:] if a.startswith("--wait=")), None)
     suffix = "" if wait is None else f"_w{wait:g}"
+    # Optional --base=TAG: the base trips are those of an earlier run with that tag (for example one that chose paths with
+    # --path-weights, so the scenario's paths are chosen the same way) instead of the default network's.
+    base_tag = next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--base=")), "")
     skims = mc.SKIMS.with_name(f"transit_skims{tag}.csv")
     pnr = mc.PNR_SKIMS.with_name(f"pnr_skims{tag}.csv")
     if not skims.exists() or (mc.BEST in mc.PNR_VERSIONS and not pnr.exists()):
@@ -47,8 +50,10 @@ def main():
     th = np.array([theta[f] for f in ["constant"] + mc.VERSIONS[mc.BEST]])
     if wait is not None:
         th[1 + mc.VERSIONS[mc.BEST].index("wait_min")] = wait * th[1]
-    d0 = mc.load()
     base = mc.SKIMS, mc.PNR_SKIMS
+    if base_tag:
+        mc.SKIMS, mc.PNR_SKIMS = base[0].with_name(f"transit_skims{base_tag}.csv"), base[1].with_name(f"pnr_skims{base_tag}.csv")
+    d0 = mc.load()
     mc.SKIMS, mc.PNR_SKIMS = skims, pnr
     d1 = mc.load()
     mc.SKIMS, mc.PNR_SKIMS = base
