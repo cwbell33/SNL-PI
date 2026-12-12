@@ -249,6 +249,9 @@ def main():
     draws = next((int(a) for a in args if a.isdigit()), 0)
     tag = next((a.split("=", 1)[1] for a in args if a.startswith("--skims=")), "")  # e.g. --skims=_p2
     fits = ALL_DAY if "--allday" in args else FITS_SPLIT if "--split" in args else FITS
+    only = next((a.split("=", 1)[1] for a in args if a.startswith("--only=")), None)
+    if only:  # a few variants, for a fuller bootstrap; outputs get a _review suffix
+        fits = {k: v for k, v in fits.items() if k in only.split("|")}
     if tag:
         mc.SKIMS = mc.SKIMS.with_name(f"transit_skims{tag}.csv")
         mc.PNR_SKIMS = mc.PNR_SKIMS.with_name(f"pnr_skims{tag}.csv")
@@ -301,6 +304,7 @@ def main():
             if boots:
                 v = np.array([t[j] for t, _ in boots])
                 row["bootstrap_low"], row["bootstrap_high"] = (round(float(x), 6) for x in np.percentile(v, [2.5, 97.5]))
+                row["bootstrap_se"] = round(float(v.std(ddof=1)), 6)
             if cond and nme in cond:
                 row["conditional_estimate"] = round(cond[nme], 6)
             params.append(row)
@@ -309,16 +313,18 @@ def main():
             if boots:
                 v = np.array([r_[k_] for _, r_ in boots])
                 row["bootstrap_low"], row["bootstrap_high"] = (round(float(x), 3) for x in np.percentile(v, [2.5, 97.5]))
+                row["bootstrap_se"] = round(float(v.std(ddof=1)), 3)
             if cond:
                 row["conditional_estimate"] = round(ratios(np.array([cond[n_] for n_ in names]), names)[k_], 3)
             rat.append(row)
-    keys = ["version", "term", "estimate", "bootstrap_low", "bootstrap_high", "conditional_estimate"]
+    keys = ["version", "term", "estimate", "bootstrap_se", "bootstrap_low", "bootstrap_high", "conditional_estimate"]
     for rows in (params, rat):
         for r in rows:
             for k_ in keys:
                 r.setdefault(k_, "")
-    write(HERE / f"ctpp_parameters{tag}.csv", params + rat)
-    write(HERE / f"ctpp_fit{tag}.csv", fit_rows)
+    out = tag + ("_review" if only else "")
+    write(HERE / f"ctpp_parameters{out}.csv", params + rat)
+    write(HERE / f"ctpp_fit{out}.csv", fit_rows)
 
 
 if __name__ == "__main__":

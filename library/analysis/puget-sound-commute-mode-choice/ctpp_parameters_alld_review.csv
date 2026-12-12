@@ -1,0 +1,23 @@
+version,term,estimate,bootstrap_low,bootstrap_high,bootstrap_se,conditional_estimate
+waiting and walking apart,ride_minus_congested_car_plus_late_min,-0.042609,-0.04936,-0.035384,0.003681,-0.034001
+waiting and walking apart,wait_min,-0.063719,-0.073137,-0.052311,0.005266,-0.056969
+waiting and walking apart,walk_min,-0.027951,-0.036518,-0.019434,0.004532,-0.023155
+waiting and walking apart,boardings,0.320757,0.214318,0.427792,0.058589,0.331309
+waiting and walking apart,ln_job_density_work,0.557749,0.528457,0.583894,0.015135,0.374894
+waiting and walking apart,park_and_ride_constant,-0.150837,-0.277752,-0.051048,0.059636,-0.045796
+with the average of the four,ride_minus_congested_car_plus_late_min,-0.037931,-0.04525,-0.031668,0.003438,
+with the average of the four,wait_min,-0.028391,-0.045896,-0.015589,0.007469,
+with the average of the four,walk_min,-0.027314,-0.036509,-0.019149,0.004406,
+with the average of the four,boardings,0.504764,0.394354,0.64819,0.06205,
+with the average of the four,ln_job_density_work,0.547572,0.518569,0.572851,0.013998,
+with the average of the four,wait_offpeak_mean_min,-0.039749,-0.050025,-0.028083,0.005594,
+with the average of the four,park_and_ride_constant,-0.157674,-0.278357,-0.02279,0.063294,
+waiting and walking apart,wait_min in minutes of riding,1.495,1.233,1.788,0.135,1.676
+waiting and walking apart,walk_min in minutes of riding,0.656,0.464,0.87,0.107,0.681
+waiting and walking apart,boardings in minutes of riding,-7.528,-9.647,-5.63,1.078,-9.744
+waiting and walking apart,park_and_ride_constant in minutes of riding,3.54,1.126,6.537,1.404,1.347
+with the average of the four,wait_min in minutes of riding,0.748,0.421,1.117,0.182,
+with the average of the four,walk_min in minutes of riding,0.72,0.502,0.962,0.121,
+with the average of the four,boardings in minutes of riding,-13.308,-16.81,-10.485,1.707,
+with the average of the four,wait_offpeak_mean_min in minutes of riding,1.048,0.667,1.449,0.195,
+with the average of the four,park_and_ride_constant in minutes of riding,4.157,0.553,7.561,1.657,
