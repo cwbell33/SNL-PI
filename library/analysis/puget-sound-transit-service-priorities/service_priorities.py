@@ -21,7 +21,9 @@ How a route's numbers are built (see the README for the assumptions):
 - all-rider hours saved: that times the route's average weekday rides (Metro, fall 2024) over its modelled morning
   boardings, which assumes riders at other times and for other purposes save the same time each;
 - cost: the added platform hours (CHANGE times the route's weekday platform hours, Metro fall 2024) times
-  Metro's operating cost per vehicle revenue hour (NTD 2024, directly operated bus).
+  Metro's operating cost per vehicle revenue hour (NTD 2024, directly operated bus);
+- benefit-cost ratio: the commuter hours saved at USDOT's value of personal travel time (2023 dollars) over that cost; a
+  second, higher version values all the saving at USDOT's waiting rate (the saving is mostly waits).
 """
 import argparse
 import csv
@@ -45,12 +47,28 @@ CHANGE = 0.25  # share of trips added to a route, all day
 MIN_BOARDINGS = 50  # modelled morning commute boardings a route needs to be ranked
 MAX_SHARE_OF_RIDES = 0.5  # a route is not ranked if its modelled morning boardings exceed this share of Metro's weekday rides
 COST_YEAR = "2024"
+VALUE = ROOT / "library" / "datasets" / "usdot-value-of-travel-time" / "value_of_travel_time.csv"
+RATIOS = MODE / "ratios.csv"
 
 
 def cost_per_hour():
     c = pd.read_csv(COST, dtype={"year": str})
     r = c[(c.year == COST_YEAR) & (c["mode"] == "MB") & (c.type_of_service == "DO")]
     return float(r.cost_per_hour.iloc[0])
+
+
+def values_of_time():
+    """USDOT's value of an hour of personal travel (commuting included) and of waiting and transfer time, 2023 dollars."""
+    v = {(r["category"][:7], r["subcategory"]): float(r["dollars_per_person_hour_2023"])
+         for r in csv.DictReader(open(VALUE, newline="", encoding="utf-8"))}
+    return v[("General", "Personal")], v[("Walking", "")]
+
+
+def model_wait_weight():
+    """Minutes of riding a minute of waiting or walking counts for in the mode-choice model used."""
+    for r in csv.DictReader(open(RATIOS, newline="", encoding="utf-8")):
+        if r["version"] == "park-and-ride, nested" and r["measure"].startswith("a minute waiting or walking"):
+            return float(r["value"])
 
 
 def run_route(route, change):
@@ -127,6 +145,11 @@ def rank(runs, cand, change):
     # Main measure: the morning commute's time saved per revenue hour added in the same two-hour window.
     d["hours_saved_per_added_hour"] = d.commuter_hours_saved / d.added_revenue_hours_morning_window
     d["hours_saved_per_1000_dollars"] = d.commuter_hours_saved / (d.added_cost_morning_window / 1000)
+    # Dollars. Low: every hour the model counts (a minute of waiting at its fitted weight) at USDOT's personal rate.
+    # High: all the saving is waiting, valued at USDOT's waiting rate instead of the model's weight.
+    personal, waiting = values_of_time()
+    d["benefit_cost_ratio"] = d.commuter_hours_saved * personal / d.added_cost_morning_window
+    d["benefit_cost_ratio_usdot_wait_value"] = d.commuter_hours_saved * waiting / model_wait_weight() / d.added_cost_morning_window
     d["dollars_per_hour_saved"] = d.added_cost_morning_window / d.commuter_hours_saved
     d["clock_hours_saved_per_added_hour"] = d.commuter_clock_hours_saved / d.added_revenue_hours_morning_window
     d["new_commuters_per_added_hour"] = d.transit_commuters_change / d.added_revenue_hours_morning_window
@@ -146,13 +169,13 @@ def rank(runs, cand, change):
     d["rank"] = d["rank"].astype(int).astype(str).replace("0", "not ranked")
     cols = ["rank", "route", "morning_boardings", "rides_fall_2024", "modelled_boardings_share_of_rides", "platform_hours_fall_2024",
             "added_revenue_hours_morning_window", "added_cost_morning_window", "commuter_hours_saved",
-            "hours_saved_per_added_hour", "hours_saved_per_1000_dollars", "dollars_per_hour_saved", "clock_hours_saved_per_added_hour",
+            "hours_saved_per_added_hour", "hours_saved_per_1000_dollars", "dollars_per_hour_saved", "benefit_cost_ratio", "benefit_cost_ratio_usdot_wait_value", "clock_hours_saved_per_added_hour",
             "transit_commuters_change", "new_commuters_per_added_hour", "peak_hour_car_trips_change",
             "car_trips_removed_per_added_hour", "minutes_saved_per_morning_boarding", "all_rider_hours_saved_per_weekday",
             "all_rider_hours_saved_per_added_hour"]
     out = d[cols].copy()
     for c in cols[6:]:
-        out[c] = out[c].round(3 if "per_added" in c or "per_1000" in c or "per_morning" in c or "share" in c else 1 if "dollars" not in c else 0)
+        out[c] = out[c].round(3 if "per_added" in c or "per_1000" in c or "per_morning" in c or "share" in c or "ratio" in c else 1 if "dollars" not in c else 0)
     out["modelled_boardings_share_of_rides"] = out.modelled_boardings_share_of_rides.round(3)
     out = out.rename(columns={"commuter_hours_saved": "commuter_hours_saved_morning"})
     out.to_csv(HERE / "service_priorities.csv", index=False, lineterminator="\n")

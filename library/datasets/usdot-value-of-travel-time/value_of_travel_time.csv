@@ -1,0 +1,9 @@
+category,subcategory,dollars_per_person_hour_2023,note
+General travel time,Personal,19.40,local personal travel; commuting is valued at the personal rate
+General travel time,Business,33.50,does not include commuting
+General travel time,All purposes,21.10,weighted average of personal (88.2%) and business (11.8%)
+"Walking, cycling, waiting, standing and transfer time",,38.80,apply only when actions affect those elements of travel time
+Commercial vehicle operators,Truck drivers,35.70,value of the operator's time only; not passengers or freight
+Commercial vehicle operators,Bus drivers,42.60,value of the operator's time only; not passengers or freight
+Commercial vehicle operators,Transit rail operators,59.60,value of the operator's time only; not passengers or freight
+Commercial vehicle operators,Locomotive engineers,52.90,value of the operator's time only; not passengers or freight
