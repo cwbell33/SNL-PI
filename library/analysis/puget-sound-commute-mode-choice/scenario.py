@@ -38,7 +38,17 @@ def main():
     # Optional --wait=W: a minute of waiting weighs W minutes of riding instead of the fitted weight (a sensitivity; the
     # other parameters are not refitted). Outputs get a _w<W> suffix, and the base riders are written too.
     wait = next((float(a.split("=")[1]) for a in sys.argv[2:] if a.startswith("--wait=")), None)
+    # Optional --w:NAME=W (repeatable): the weight on feature NAME, in minutes of riding (for example --w:wait_midday_min=0.4
+    # adds the midday waiting along the trip, which the fitted version doesn't have). --wait=W is --w:wait_min=W.
+    extra = {a[4:].split("=")[0]: float(a.split("=")[1]) for a in sys.argv[2:] if a.startswith("--w:")}
+    if wait is not None:
+        extra["wait_min"] = wait
     suffix = "" if wait is None else f"_w{wait:g}"
+    if extra and wait is None:
+        suffix = "_w" + "_".join(f"{k.replace('wait_', '').replace('_min', '')}{v:g}" for k, v in sorted(extra.items()))
+    out_suffix = next((a.split("=", 1)[1] for a in sys.argv[2:] if a.startswith("--out=")), None)
+    if out_suffix is not None:  # name the outputs yourself, for example --out=_mid
+        suffix = out_suffix
     # Optional --base=TAG: the base trips are those of an earlier run with that tag (for example one that chose paths with
     # --path-weights, so the scenario's paths are chosen the same way) instead of the default network's.
     base_tag = next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--base=")), "")
@@ -48,8 +58,16 @@ def main():
         sys.exit(f"No scenario skims at {skims} (and {pnr}): run transit_assign.py --skims --tag {tag} first")
     theta = {p["parameter"]: float(p["value"]) for p in mc.read(HERE / "parameters.csv") if p["version"] == mc.BEST}
     th = np.array([theta[f] for f in ["constant"] + mc.VERSIONS[mc.BEST]])
-    if wait is not None:
-        th[1 + mc.VERSIONS[mc.BEST].index("wait_min")] = wait * th[1]
+    version = mc.BEST
+    if extra:
+        version = "scenario with set weights"
+        new = [f for f in extra if f not in mc.VERSIONS[mc.BEST]]
+        mc.VERSIONS[version] = mc.VERSIONS[mc.BEST] + new
+        mc.PNR_VERSIONS.add(version)
+        mc.NEST[version] = mc.NEST[mc.BEST]
+        th = np.append(th, np.zeros(len(new)))
+        for f, w in extra.items():
+            th[1 + mc.VERSIONS[version].index(f)] = w * th[1]
     base = mc.SKIMS, mc.PNR_SKIMS
     if base_tag:
         mc.SKIMS, mc.PNR_SKIMS = base[0].with_name(f"transit_skims{base_tag}.csv"), base[1].with_name(f"pnr_skims{base_tag}.csv")
@@ -58,17 +76,17 @@ def main():
     d1 = mc.load()
     mc.SKIMS, mc.PNR_SKIMS = base
     assert np.array_equal(d0["oi"], d1["oi"]) and np.array_equal(d0["dj"], d1["dj"])
-    X0, ok0 = mc.design(d0, mc.BEST)
-    X1, ok1 = mc.design(d1, mc.BEST)
-    lam = mc.NEST.get(mc.BEST, 1.0)
+    X0, ok0 = mc.design(d0, version)
+    X1, ok1 = mc.design(d1, version)
+    lam = mc.NEST.get(version, 1.0)
     names, n = d0["names"], len(d0["names"])
     weight = d0["car_n"] + d0["transit_n"]
     motor = np.divide(weight, d0["workers"], out=np.zeros(n), where=d0["workers"] > 0)
     people = d0["w"] * motor[d0["oi"]]
-    if wait is not None:
+    if extra:
         # Keep the base transit commuters where the fitted weights put them, by moving the constant, so the
         # comparison is of responses and not of a different mode share.
-        th_fit = np.array([theta[f] for f in ["constant"] + mc.VERSIONS[mc.BEST]])
+        th_fit = np.append(np.array([theta[f] for f in ["constant"] + mc.VERSIONS[mc.BEST]]), np.zeros(len(th) - 1 - len(mc.VERSIONS[mc.BEST])))
         target = (people * mc.pair_prob(th_fit, X0, ok0, lam)).sum()
         lo, hi = -20.0, 20.0
         for _ in range(60):
@@ -79,7 +97,7 @@ def main():
             else:
                 lo = mid
         th[0] = th_fit[0] + (lo + hi) / 2
-        print(f"Waiting weighs {wait:g} minutes of riding; constant moved by {(lo + hi) / 2:+.3f} to keep {target:,.0f} base transit commuters")
+        print(f"Weights set (minutes of riding per minute) {extra}; constant moved by {(lo + hi) / 2:+.3f} to keep {target:,.0f} base transit commuters")
     p0, p1 = mc.pair_prob(th, X0, ok0, lam), mc.pair_prob(th, X1, ok1, lam)
     r0, r1 = people * p0, people * p1
     rate = eq.car_trip_rates(names)
@@ -154,7 +172,7 @@ def main():
     for r in rows:
         print(r)
     mc.write_od(mc.RAW / f"od_transit_riders{tag}{suffix}.csv", d1, people, th, X1, ok1, lam)
-    if wait is not None:
+    if extra:
         mc.write_od(mc.RAW / f"od_transit_riders_base{suffix}.csv", d0, people, th, X0, ok0, lam)
     print(f"Wrote scenario{tag}{suffix}.csv and raw/od_transit_riders{tag}{suffix}.csv; pairs changed: {int(changed.sum()):,}")
 

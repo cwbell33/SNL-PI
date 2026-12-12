@@ -63,6 +63,20 @@ FITS = {  # name: (features, baselines: none, home, or home and work)
 # Waiting at the first boarding and at transfers apart (needs skims with wait_first_min and wait_transfer_min).
 SPLIT = ["ride_minus_congested_car_plus_late_min", "wait_first_min", "wait_transfer_min", "walk_min", "boardings",
          "ln_job_density_work", "park_and_ride_constant"]
+# Waiting at other times of the day on the same trip (midday, evening, night), alongside the morning's: does
+# consistent service through the day raise transit use?
+ALL_DAY = {
+    "waiting and walking apart": (SEPARATE, "home"),
+    "with midday waiting": (SEPARATE + ["wait_midday_min"], "home"),
+    "with PM peak waiting": (SEPARATE + ["wait_pm_min"], "home"),
+    "with evening waiting": (SEPARATE + ["wait_evening_min"], "home"),
+    "with night waiting": (SEPARATE + ["wait_night_min"], "home"),
+    "with midday, PM peak, evening and night waiting": (
+        SEPARATE + ["wait_midday_min", "wait_pm_min", "wait_evening_min", "wait_night_min"], "home"),
+    "with the average of the four": (SEPARATE + ["wait_offpeak_mean_min"], "home"),
+    "with the average of the four, no transfer term": (NO_BOARDINGS + ["wait_offpeak_mean_min"], "home"),
+    "with the average of the four, home and work tract baselines": (NO_JOB + ["wait_offpeak_mean_min"], "home and work"),
+}
 FITS_SPLIT = {
     "first and transfer waiting, walking and boardings apart": (SPLIT, "home"),
     "first and transfer waiting and walking apart, no boardings term": (
@@ -216,6 +230,7 @@ def ratios(theta, names):
     ride = theta[names.index("ride_minus_congested_car_plus_late_min")]
     out = {}
     for f in ("wait_min", "wait_first_min", "wait_transfer_min", "walk_min", "wait_and_walk_min", "boardings", "transfer",
+              "wait_midday_min", "wait_pm_min", "wait_evening_min", "wait_night_min", "wait_offpeak_mean_min",
               "park_and_ride_constant"):
         if f in names:
             out[f] = theta[names.index(f)] / ride
@@ -233,7 +248,7 @@ def main():
     args = sys.argv[1:]
     draws = next((int(a) for a in args if a.isdigit()), 0)
     tag = next((a.split("=", 1)[1] for a in args if a.startswith("--skims=")), "")  # e.g. --skims=_p2
-    fits = FITS_SPLIT if "--split" in args else FITS
+    fits = ALL_DAY if "--allday" in args else FITS_SPLIT if "--split" in args else FITS
     if tag:
         mc.SKIMS = mc.SKIMS.with_name(f"transit_skims{tag}.csv")
         mc.PNR_SKIMS = mc.PNR_SKIMS.with_name(f"pnr_skims{tag}.csv")

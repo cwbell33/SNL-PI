@@ -73,6 +73,13 @@ R5 = FEEDS / "raw" / "travel_times.csv"
 DATE = dt.date(2027, 1, 13)  # a Wednesday inside every feed's service dates (feeds.csv)
 WINDOW = (6 * 60 + 45, 8 * 60 + 45)  # first-stop departures counted, minutes after midnight
 WAIT_CAP = 30.0
+# Other times of day, in minutes after midnight of the service day (GTFS times run past 24:00 for late trips): the trips
+# at each stop in these periods give the off-peak and night frequencies. Night is 22:00 to 05:00 (late trips of this
+# service day, plus the early ones before 05:00).
+# Bands for the route table (route_headways.csv) that PERIODS does not cover; counted after PERIODS in each stop's list.
+EXTRA_BANDS = {"early": (5 * 60, 6 * 60 + 45), "peak": WINDOW, "midday_full": (8 * 60 + 45, 15 * 60)}
+PERIODS = {"midday": (9 * 60, 15 * 60), "pm": (15 * 60, 18 * 60 + 30), "evening": (18 * 60 + 30, 22 * 60),
+           "night": (22 * 60, 29 * 60)}
 WALK_KMH, DETOUR = 3.6, 1.25  # r5py's default walking speed; the detour factor is our assumption
 ACCESS_KM, TRANSFER_KM = 1.2, 0.3
 LOT_WALK_KM = 0.4  # assumption (TODO source): longest walk from a park-and-ride lot to a stop
@@ -118,6 +125,8 @@ def load_feeds():
     """Route patterns with headway and ride times; stop coordinates; route names."""
     feeds = pd.read_csv(FEEDS / "feeds.csv")
     stops, routes, patterns = {}, {}, []
+    service = defaultdict(lambda: [0.0] * (len(PERIODS) + len(EXTRA_BANDS)))  # (route, direction, stop) -> departures in each period
+    route_hours = defaultdict(float)  # route -> scheduled revenue hours over the whole weekday (first departure to last arrival)
     for f in feeds[feeds.source != "osm"].itertuples():
         z = FEEDS / "raw" / f.file
         key = f.source
@@ -138,6 +147,17 @@ def load_feeds():
         st["dep"] = st.departure_time.map(minutes)
         st = st.sort_values(["trip_id", "seq"])
         info = trips.set_index("trip_id")[["route_id", "direction_id"]]
+        # Departures by route, direction and stop in each period of the whole service day.
+        m = st.dep.to_numpy()
+        for j, (lo, hi) in enumerate(list(PERIODS.values()) + list(EXTRA_BANDS.values())):
+            inside = ((m >= lo) & (m < hi)) | ((m < 5 * 60) if lo == 22 * 60 else False)
+            cnt = (st[inside].assign(route=lambda x: x.trip_id.map(info.route_id), dr=lambda x: x.trip_id.map(info.direction_id))
+                   .groupby(["route", "dr", "stop_id"]).size())
+            for (route_id, dr, stop_id), n in cnt.items():
+                service[(f"{key}:{route_id}", dr, f"{key}:{stop_id}")][j] += n
+        span = st.groupby("trip_id").agg(d0=("dep", "min"), a1=("arr", "max"))
+        for route_id, h in ((span.a1 - span.d0) / 60).groupby(span.index.map(info.route_id)).sum().items():
+            route_hours[f"{key}:{route_id}"] += float(h)
         groups = defaultdict(list)  # (route, direction, stop sequence) -> [(arr, dep) arrays]
         for trip, g in st.groupby("trip_id", sort=False):
             if len(g) < 2 or not WINDOW[0] <= g.dep.iloc[0] < WINDOW[1]:
@@ -152,11 +172,13 @@ def load_feeds():
             patterns.append({"route": route, "dir": direction, "stops": seq, "ride": ride,
                              "headway": (WINDOW[1] - WINDOW[0]) / len(runs)})
         print(f"{key}: {len(groups)} patterns")
-    return stops, routes, patterns
+    return stops, routes, patterns, dict(service), dict(route_hours)
 
 
 SKIM_FIELDS = ["ride_min", "wait_min", "walk_min", "boardings", "rail_min", "late_min", "crowded_min", "mean_late_min",
-               "drive_min", "wait_first_min", "wait_transfer_min"]  # the last two split wait_min: first boarding, later ones
+               "drive_min", "wait_first_min", "wait_transfer_min", "wait_midday_min", "wait_pm_min",
+               "wait_evening_min", "wait_night_min"]  # wait_first/transfer split wait_min (first boarding, later ones); the last four are
+# the waiting the same trip would have at midday, in the PM peak, in the evening and at night: half the headway at each boarding (WAIT_CAP where there is no service)
 # Assumption (TODO source): a Metro trip counted late (more than 5 minutes behind schedule) is on average this
 # many minutes late. Expected lateness of a leg = the route's share of trips late x this.
 LATE_WHEN_LATE_MIN = 8.0
@@ -165,7 +187,7 @@ METRO_RELIABILITY = (HERE.parent.parent / "datasets" / "king-county-metro-route-
                      "metro_route_reliability.csv")
 
 
-def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes, late_change=None):
+def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes, late_change=None, service=None):
     """Per edge: minutes riding, waiting, walking; boardings; rail minutes; expected minutes late
     (riding minutes x Metro's weekday share of trips late, Metro routes only); crowded minutes; and
     mean lateness, the expected minutes late on arrival of each Metro leg (added at boarding: the
@@ -189,7 +211,13 @@ def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes, late_change=None
     walk = (kind == 0) | (kind == 1) | (kind == 2) | (kind == 7)  # 7: lot to stop
     a[2, walk] = ew[walk]
     a[3, kind == 3] = 1
+    service = service or {}
     for e in np.flatnonzero(kind == 3):
+        p = patterns[pat_of[e]]
+        counts = service.get((p["route"], p["dir"], p["stops"][pos_of[e]]), [0.0] * (len(PERIODS) + len(EXTRA_BANDS)))
+        for j, (lo, hi) in enumerate(PERIODS.values()):
+            n = counts[j]
+            a[11 + j, e] = min((hi - lo) / n / 2, WAIT_CAP) if n > 0 else WAIT_CAP
         info = routes.get(patterns[pat_of[e]]["route"], {"agency": "", "route": ""})
         if info["agency"] == "king_county_metro" and info["route"] in late:
             share = late[info["route"]] * (1 + late_change.get(info["route"], 0.0))
@@ -253,7 +281,7 @@ def speed_up(path, stops, routes, patterns):
     return late_change
 
 
-def more_service(path, routes, patterns):
+def more_service(path, routes, patterns, service=None, route_hours=None):
     """Scenario: more trips on a route, so shorter headways (waits). File: agency, route, trips_change (0.25 is
     a quarter more trips on every pattern of the route, in both directions)."""
     rules = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
@@ -267,9 +295,45 @@ def more_service(path, routes, patterns):
                 # Added revenue hours: the added trips times the scheduled time between a pattern's first and last stop.
                 hours[r["route"]] = hours.get(r["route"], 0.0) + change * trips * float(p["ride"].sum()) / 60
                 p["headway"] /= 1 + change
+    for r in rules:  # every period of the day gets the same share of trips
+        for k in service or {}:
+            info = routes.get(k[0])
+            if info and info["agency"] == r["agency"] and info["route"] == r["route"]:
+                service[k] = [n * (1 + float(r["trips_change"])) for n in service[k]]
     for r in rules:
+        day = sum(h for k, h in (route_hours or {}).items()
+                  if routes.get(k, {}).get("agency") == r["agency"] and routes[k]["route"] == r["route"]) * float(r["trips_change"])
         print(f"More service: {r['agency']} route {r['route']}, trips {float(r['trips_change']):+.0%}; "
-              f"added revenue hours in the morning window {hours.get(r['route'], 0.0):.2f}")
+              f"added revenue hours in the morning window {hours.get(r['route'], 0.0):.2f}; "
+              f"over the whole weekday {day:.2f}")
+
+
+def write_route_headways(path, routes, service):
+    """Per route, the typical headway in minutes in each part of the weekday (blank: no service): for each direction the
+    median over the route's stops of the departures in the band, and the band's length over that, averaged over directions."""
+    bands = dict(PERIODS, **EXTRA_BANDS)
+    names = list(bands)
+    by = defaultdict(lambda: defaultdict(list))  # (route, direction) -> band index -> counts per stop
+    for (route, direction, stop), counts in service.items():
+        for j in range(len(names)):
+            by[(route, direction)][j].append(counts[j])
+    rows = defaultdict(lambda: defaultdict(list))
+    for (route, direction), per in by.items():
+        for j, name in enumerate(names):
+            lo, hi = bands[name]
+            n = float(np.median(per[j]))
+            rows[route][name].append((hi - lo) / n if n > 0 else float("inf"))
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["agency_feed", "route"] + [f"headway_{n}_min" for n in ("early", "peak", "midday_full", "pm", "evening", "night")])
+        for route in sorted(rows, key=lambda r: (routes[r]["agency"], routes[r]["route"]) if r in routes else ("", r)):
+            if route not in routes:
+                continue
+            out = []
+            for n in ("early", "peak", "midday_full", "pm", "evening", "night"):
+                v = rows[route][n]
+                out.append("" if all(np.isinf(x) for x in v) else f"{np.mean([x for x in v if np.isfinite(x)]):.1f}")
+            w.writerow([routes[route]["agency"], routes[route]["route"]] + out)
 
 
 def load_lots(names):
@@ -334,15 +398,18 @@ def main():
                     "waiting counts WAIT minutes of riding, a minute walking WALK, and each boarding adds BOARDING "
                     "minutes (so a transfer costs its wait times WAIT plus BOARDING). The default 1,1,0 is the quickest "
                     "path on the clock. Trips are still reported in clock minutes.")
+    ap.add_argument("--offpeak-weight", type=float, default=0.0, help="also count, at each boarding, the waiting the trip would "
+                    "have at midday, in the PM peak, in the evening and at night (the mean of the four, half the headway "
+                    "each) at this many minutes of riding per minute, so paths avoid routes that stop running")
     args = ap.parse_args()
     tag = args.tag
     w_wait, w_walk, w_board = (float(x) for x in args.path_weights.split(","))
-    default_paths = (w_wait, w_walk, w_board) == (1.0, 1.0, 0.0)
+    default_paths = (w_wait, w_walk, w_board) == (1.0, 1.0, 0.0) and not args.offpeak_weight
     RAW.mkdir(exist_ok=True)
-    stops, routes, patterns = load_feeds()
+    stops, routes, patterns, service, route_hours = load_feeds()
     late_change = speed_up(args.speed_up, stops, routes, patterns) if args.speed_up else {}
     if args.more_service:
-        more_service(args.more_service, routes, patterns)
+        more_service(args.more_service, routes, patterns, service, route_hours)
     used = sorted({s for p in patterns for s in p["stops"] if s in stops})
     patterns = [p for p in patterns if all(s in stops for s in p["stops"])]
     sidx = {s: i for i, s in enumerate(used)}
@@ -412,6 +479,12 @@ def main():
     cost = ew.copy()
     cost[kind == 3] = ew[kind == 3] * w_wait + w_board
     cost[np.isin(kind, (0, 1, 2, 7))] *= w_walk
+    attrs = None
+    if args.skims or LN is not None or args.offpeak_weight:
+        attrs = skim_attributes(kind, ew, pat_of, pos_of, patterns, routes, late_change, service)
+        skim_rows = []
+    if args.offpeak_weight:  # the waiting at other times of day along the way, averaged over the four periods
+        cost[kind == 3] += args.offpeak_weight * attrs[11:15, kind == 3].mean(axis=0)
     G = csr_matrix((cost, (eu, ev)), shape=(nxt, nxt))
     keys = eu.astype(np.int64) * nxt + ev
     print(f"{len(patterns)} patterns, {S} stops, {nxt:,} nodes, {len(eu):,} edges")
@@ -435,9 +508,6 @@ def main():
 
     load = np.zeros(len(eu))
     times = np.full((T, T), np.inf)
-    if args.skims or LN is not None:
-        attrs = skim_attributes(kind, ew, pat_of, pos_of, patterns, routes, late_change)
-        skim_rows = []
     total = routed = total_p = routed_p = 0.0
 
     def route(src, dests, dist, pred):
@@ -523,6 +593,8 @@ def main():
         w.writerow(["route_key", "direction", "position", "from_stop", "to_stop", "riders", "km"])
         w.writerows(rows)
     scenario = bool(args.speed_up or args.more_service or not default_paths)  # a scenario leaves the base network's shared files alone
+    if not scenario:
+        write_route_headways(HERE / "route_headways.csv", routes, service)
     if not scenario:
         with open(RAW / "stops.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f, lineterminator="\n")

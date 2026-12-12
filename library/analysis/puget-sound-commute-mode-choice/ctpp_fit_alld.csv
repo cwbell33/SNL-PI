@@ -1,0 +1,10 @@
+version,pairs,home_tracts,transit_workers,car_and_transit_workers,log_likelihood,log_likelihood_weights_at_zero
+waiting and walking apart,36684,806,135567,1028340,-279566.2,-341381.0
+with midday waiting,36684,806,135567,1028340,-279119.8,-341381.0
+with PM peak waiting,36684,806,135567,1028340,-279122.5,-341381.0
+with evening waiting,36684,806,135567,1028340,-278827.3,-341381.0
+with night waiting,36684,806,135567,1028340,-278752.2,-341381.0
+"with midday, PM peak, evening and night waiting",36684,806,135567,1028340,-278494.0,-341381.0
+with the average of the four,36684,806,135567,1028340,-278636.3,-341381.0
+"with the average of the four, no transfer term",36684,806,135567,1028340,-279852.7,-341381.0
+"with the average of the four, home and work tract baselines",31531,806,135567,921013,-255587.1,-256180.1
