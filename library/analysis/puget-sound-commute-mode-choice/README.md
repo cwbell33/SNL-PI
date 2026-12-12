@@ -13,17 +13,28 @@ level: regional
 kind: applied
 framework: Logit mode choice (random utility), binary and nested, calibrated to zonal mode shares
 framework_source: McFadden, D. (1974), "Conditional logit analysis of qualitative choice behavior", in P. Zarembka (ed.), Frontiers in Econometrics, Academic Press; Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis: Theory and Application to Travel Demand, MIT Press
-code: [mode_choice.py, bootstrap.py]
+code: [mode_choice.py, bootstrap.py, ctpp_fit.py]
 ---
 
 ## Bottom line
 
 > **Provisional (2026-12-11).** The write-up below describes the nested park-and-ride version with waiting and walking combined. [parameters.csv](parameters.csv) and [fit.csv](fit.csv) now also hold a version with waiting and walking apart, which is the one `mode_choice.py` uses for predictions: waiting 0.90 (95% interval 0.59 to 1.63) and walking 1.54 (1.15 to 2.18) times riding, a boarding worth +2.1 minutes (-3.5 to 9.1) ([ratio_intervals.csv](ratio_intervals.csv)). The waiting, walking and transfer weights swing between versions (a boarding: +6.8, +5.0, -1.4, +2.1 minutes) and are identified only from tract shares, so they are not trustworthy; the plan is to refit them on tract-to-tract mode data. A rewrite of this page is pending.
 
+> **Refit on tract-to-tract data (2026-12-12), provisional.** `ctpp_fit.py` fits the same utility to workers by mode for each pair of home and work tract (CTPP 2017-2021, [dataset](../../datasets/ctpp-tract-to-tract-commute-modes/README.md)), so the weights come from differences between work tracts for the same home tract: 36,684 pairs, 806 home tracts, 135,567 transit riders. Results are in [ctpp_parameters.csv](ctpp_parameters.csv) and [ctpp_fit.csv](ctpp_fit.csv), in minutes of riding, 95% intervals from resampling home tracts (100 draws):
+>
+> | Weight | Home-tract baselines | Work-tract baselines too |
+> | --- | --- | --- |
+> | Waiting | 1.50 (1.24 to 1.76) | 1.77 (0.99 to 3.12) |
+> | Walking | 0.66 (0.46 to 0.85) | 0.74 (0.07 to 1.35) |
+> | Boarding | -7.5, a bonus (-9.7 to -5.6) | -9.5 (-17.5 to -4.9) |
+> | Transfer dummy (2 or more boardings) | -6.0, a bonus (-9.0 to -2.6) | +6.4 (-8.9 to 30.0) |
+>
+> What this does and does not show: waiting weighs more than riding, as expected. Walking comes out below riding and transfers come out as a bonus, which does not match the usual findings, and with work-tract baselines as well the intervals are wide and the signs unstable (the weights add only about 575 log-likelihood units there). A conditional estimate that never fits the home-tract constants gives the same signs (waiting 1.68, walking 0.68, boarding -9.7), so this is not an artefact of fitting them. The likely cause is the network, not the people: it charges half the headway of waiting at every boarding, including timed transfers, and picks the quickest path on the clock with no transfer penalty, so the boardings term corrects for that and for how trips to downtown are served. Not tested yet: waiting split into first-boarding and transfer waiting, and paths chosen with a transfer penalty. Until then the transfer weight is not usable, and the ACS-based weights above remain the ones in use, with the same caveat. Network times are for 2025-2026 service and the CTPP flows are for 2017-2021.
+
 - **Question:** For a commute between two census tracts, how likely is someone to take transit rather than drive, and which features of the transit trip matter?
 - **Answer so far:** Transit use falls with longer transit trips and lower density, and rises with longer drives; a minute riding and a minute driving weigh the same. Splitting the transit trip into riding, waiting and walking, transfers and rail, or adding lateness and crowding, does **not** predict tract shares better than one total transit time does (held-out error 5.3 to 5.4 points in every version with densities). Adding **park-and-ride** does: letting commuters drive to one of PSRC's 160 lots, and reach transit whichever way is better for them, improves the fit even on tracts where transit can be reached on foot. In the version we use, about 14% of transit commuters between tracts drive to transit (13,800, against 18,500 cars PSRC counted at the lots in 2025), and frequency matters most: halving every wait would raise transit's share of car and transit commutes between tracts from 8.0% to 10.4%; riding 10% faster, to 8.7%; every drive 10% slower, or halving every Metro route's share of late trips, to 8.5%.
 - **How sure we are:** Low to medium. It is fitted to shares by home tract only, has no costs (fares, parking, tolls), uses density as a stand-in for parking and car ownership, and no person has checked it. Lateness and crowding came out with the wrong sign, most likely because busy routes are both late and crowded; in the version used, the transfer penalty can't be told apart from zero.
-- **Still open:** Tract-to-tract mode data (CTPP, on hold) to fit trip by trip; costs; lot capacity and lot choice for park-and-ride; crowding from observed loads.
+- **Still open:** Waiting at transfers and transfer penalties in the network (the CTPP fit above cannot yet tell them apart); costs; lot capacity and lot choice for park-and-ride; crowding from observed loads.
 
 ![Transit share by home tract, observed and predicted](figure-fit.png)
 
