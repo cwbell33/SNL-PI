@@ -1,0 +1,7 @@
+version,pairs,home_tracts,transit_workers,car_and_transit_workers,log_likelihood,log_likelihood_weights_at_zero
+"first and transfer waiting, walking and boardings apart",36807,806,136005,1032596,-280697.9,-342726.6
+"first and transfer waiting and walking apart, no boardings term",36807,806,136005,1032596,-281148.5,-342726.6
+waiting and walking apart,36807,806,136005,1032596,-280699.1,-342726.6
+"waiting and walking apart, no transfer term",36807,806,136005,1032596,-281656.0,-342726.6
+"first and transfer waiting, walking and boardings apart, home and work tract baselines",31625,806,136005,924059,-256638.5,-257359.8
+"first and transfer waiting and walking apart, no boardings term, home and work tract baselines",31625,806,136005,924059,-256868.9,-257359.8

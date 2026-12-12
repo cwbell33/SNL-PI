@@ -156,7 +156,7 @@ def load_feeds():
 
 
 SKIM_FIELDS = ["ride_min", "wait_min", "walk_min", "boardings", "rail_min", "late_min", "crowded_min", "mean_late_min",
-               "drive_min"]
+               "drive_min", "wait_first_min", "wait_transfer_min"]  # the last two split wait_min: first boarding, later ones
 # Assumption (TODO source): a Metro trip counted late (more than 5 minutes behind schedule) is on average this
 # many minutes late. Expected lateness of a leg = the route's share of trips late x this.
 LATE_WHEN_LATE_MIN = 8.0
@@ -209,19 +209,24 @@ def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes, late_change=None
 
 def skim_origin(src, o, dist, pred, DN, T, nxt, keys, attrs):
     """Walk back from every reachable work tract at once (from start node src, home tract o), adding up
-    each trip's parts."""
+    each trip's parts. Returns each trip's clock minutes (riding, waiting and walking), not the path cost
+    used to choose it, and splits waiting into the first boarding's and the later ones' (transfers)."""
     dests = np.flatnonzero(np.isfinite(dist[DN:DN + T]))
     dests = dests[dests != o]
     sums = np.zeros((attrs.shape[0], T))
+    first_wait = np.zeros(T)
     cur, who = DN + dests, dests.copy()
     while len(cur):
         p = pred[cur]
         e = np.searchsorted(keys, p.astype(np.int64) * nxt + cur)
         for k in range(attrs.shape[0]):
             np.add.at(sums[k], who, attrs[k, e])
+        board = attrs[3, e] == 1
+        first_wait[who[board]] = attrs[1, e[board]]  # walking back from the end, the last boarding seen is the first
         more = p != src
         cur, who = p[more], who[more]
-    return [(int(d), float(dist[DN + d]), sums[:, d]) for d in dests]
+    sums[9], sums[10] = first_wait, sums[1] - first_wait
+    return [(int(d), float(sums[0, d] + sums[1, d] + sums[2, d]), sums[:, d]) for d in dests]
 
 
 def speed_up(path, stops, routes, patterns):
@@ -290,9 +295,9 @@ def lot_trips(lots, G, LN, DN, T, nxt, keys, attrs):
     for l in range(L):
         dist, pred = dijkstra(G, indices=LN + l, return_predecessors=True)
         dists.append(dist); preds.append(pred)
-        for d, t, vals in skim_origin(LN + l, -1, dist, pred, DN, T, nxt, keys, attrs):
+        for d, _, vals in skim_origin(LN + l, -1, dist, pred, DN, T, nxt, keys, attrs):
             if vals[3] >= 1:  # boardings
-                tot[l, d], parts[l, :, d] = t, vals
+                tot[l, d], parts[l, :, d] = dist[DN + d], vals  # the path cost, which picks the lot
     return tot, parts, dists, preds
 
 
@@ -325,8 +330,14 @@ def main():
                     "multiplied by 1 + ride_time_change (for example -0.28), in every direction")
     ap.add_argument("--more-service", help="CSV of agency, route, trips_change: the trips a route runs in the morning "
                     "window (and so its headway) change by that fraction, for example 0.25 for a quarter more trips")
+    ap.add_argument("--path-weights", default="1,1,0", help="WAIT,WALK,BOARDING: how paths are chosen. A minute "
+                    "waiting counts WAIT minutes of riding, a minute walking WALK, and each boarding adds BOARDING "
+                    "minutes (so a transfer costs its wait times WAIT plus BOARDING). The default 1,1,0 is the quickest "
+                    "path on the clock. Trips are still reported in clock minutes.")
     args = ap.parse_args()
     tag = args.tag
+    w_wait, w_walk, w_board = (float(x) for x in args.path_weights.split(","))
+    default_paths = (w_wait, w_walk, w_board) == (1.0, 1.0, 0.0)
     RAW.mkdir(exist_ok=True)
     stops, routes, patterns = load_feeds()
     late_change = speed_up(args.speed_up, stops, routes, patterns) if args.speed_up else {}
@@ -397,7 +408,11 @@ def main():
     first[1:] = (eu[order][1:] != eu[order][:-1]) | (ev[order][1:] != ev[order][:-1])
     keep = order[first]
     eu, ev, ew, kind, pat_of, pos_of = eu[keep], ev[keep], ew[keep], kind[keep], pat_of[keep], pos_of[keep]
-    G = csr_matrix((ew, (eu, ev)), shape=(nxt, nxt))
+    # Path cost: riding counts as it is; waiting, walking and each boarding as set by --path-weights.
+    cost = ew.copy()
+    cost[kind == 3] = ew[kind == 3] * w_wait + w_board
+    cost[np.isin(kind, (0, 1, 2, 7))] *= w_walk
+    G = csr_matrix((cost, (eu, ev)), shape=(nxt, nxt))
     keys = eu.astype(np.int64) * nxt + ev
     print(f"{len(patterns)} patterns, {S} stops, {nxt:,} nodes, {len(eu):,} edges")
 
@@ -468,7 +483,8 @@ def main():
                 for d in np.flatnonzero(best >= 0):
                     vals = parts[best[d], :, d].copy()
                     vals[8] = lots["drive"][o, best[d]]
-                    wp.writerow([names[o], names[d], f"{t[d]:.1f}"] + [f"{v:.2f}" for v in vals] + [lots["ids"][best[d]]])
+                    clock = vals[8] + vals[0] + vals[1] + vals[2]
+                    wp.writerow([names[o], names[d], f"{clock:.1f}"] + [f"{v:.2f}" for v in vals] + [lots["ids"][best[d]]])
             for d, riders in demand_p.get(o, {}).items():
                 total_p += riders
                 if best[d] >= 0:
@@ -506,7 +522,7 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["route_key", "direction", "position", "from_stop", "to_stop", "riders", "km"])
         w.writerows(rows)
-    scenario = bool(args.speed_up or args.more_service)  # a scenario leaves the base network's shared files alone
+    scenario = bool(args.speed_up or args.more_service or not default_paths)  # a scenario leaves the base network's shared files alone
     if not scenario:
         with open(RAW / "stops.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f, lineterminator="\n")
@@ -541,7 +557,7 @@ def main():
                 for d in range(T):
                     if o != d and np.isfinite(times[o, d]):
                         w.writerow([names[o], names[d], f"{times[o, d]:.1f}"])
-    if R5.exists() and not args.speed_up and not args.more_service:  # the check is of the base network
+    if R5.exists() and not scenario:  # the check is of the base network
         r5 = pd.read_csv(R5, dtype={"from_id": str, "to_id": str}).dropna(subset=["transit_min"])
         g = times[r5.from_id.map(tidx).to_numpy(), r5.to_id.map(tidx).to_numpy()]
         ok = np.isfinite(g)

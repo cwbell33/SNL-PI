@@ -60,6 +60,20 @@ FITS = {  # name: (features, baselines: none, home, or home and work)
     "waiting and walking apart, transfer dummy, home and work tract baselines": (
         [f if f != "boardings" else "transfer" for f in NO_JOB], "home and work"),
 }
+# Waiting at the first boarding and at transfers apart (needs skims with wait_first_min and wait_transfer_min).
+SPLIT = ["ride_minus_congested_car_plus_late_min", "wait_first_min", "wait_transfer_min", "walk_min", "boardings",
+         "ln_job_density_work", "park_and_ride_constant"]
+FITS_SPLIT = {
+    "first and transfer waiting, walking and boardings apart": (SPLIT, "home"),
+    "first and transfer waiting and walking apart, no boardings term": (
+        [f for f in SPLIT if f != "boardings"], "home"),
+    "waiting and walking apart": (SEPARATE, "home"),
+    "waiting and walking apart, no transfer term": (NO_BOARDINGS, "home"),
+    "first and transfer waiting, walking and boardings apart, home and work tract baselines": (
+        [f for f in SPLIT if f != "ln_job_density_work"], "home and work"),
+    "first and transfer waiting and walking apart, no boardings term, home and work tract baselines": (
+        [f for f in SPLIT if f not in ("boardings", "ln_job_density_work")], "home and work"),
+}
 MIN_RIDERS = 1
 
 
@@ -201,7 +215,8 @@ def prepare(d, ks, y, tot, features, name, baselines):
 def ratios(theta, names):
     ride = theta[names.index("ride_minus_congested_car_plus_late_min")]
     out = {}
-    for f in ("wait_min", "walk_min", "wait_and_walk_min", "boardings", "transfer", "park_and_ride_constant"):
+    for f in ("wait_min", "wait_first_min", "wait_transfer_min", "walk_min", "wait_and_walk_min", "boardings", "transfer",
+              "park_and_ride_constant"):
         if f in names:
             out[f] = theta[names.index(f)] / ride
     return out
@@ -215,7 +230,13 @@ def write(path, rows):
 
 
 def main():
-    draws = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+    args = sys.argv[1:]
+    draws = next((int(a) for a in args if a.isdigit()), 0)
+    tag = next((a.split("=", 1)[1] for a in args if a.startswith("--skims=")), "")  # e.g. --skims=_p2
+    fits = FITS_SPLIT if "--split" in args else FITS
+    if tag:
+        mc.SKIMS = mc.SKIMS.with_name(f"transit_skims{tag}.csv")
+        mc.PNR_SKIMS = mc.PNR_SKIMS.with_name(f"pnr_skims{tag}.csv")
     d = mc.load()
     d["transfer"] = (d["boardings"] >= 2).astype(float)          # two or more boardings
     d["pnr_transfer"] = (d["pnr_boardings"] >= 2).astype(float)
@@ -223,9 +244,9 @@ def main():
     ks0, y0, tot0 = read_pairs(d)
     print(f"CTPP pairs matched to the model's: {len(ks0)}; transit workers {int(y0.sum())}, "
           f"car and transit workers {int(tot0.sum())}")
-    params, fits, rat = [], [], []
+    params, fit_rows, rat = [], [], []
     rng = np.random.default_rng(mc.SEED)
-    for name, (features, baselines) in FITS.items():
+    for name, (features, baselines) in fits.items():
         pr, names, ks = prepare(d, ks0, y0, tot0, features, "ctpp " + name, baselines)
         theta, nll = pr.fit()
         # fit with the weights only (no baselines): the log-likelihood of the weights-at-zero model
@@ -238,14 +259,14 @@ def main():
         for k_, v_ in rr.items():
             print(f"  ratio to riding {k_:35s} {v_: .3f}")
         cond = None
-        if baselines == "home" and name == "waiting and walking apart":
+        if baselines == "home" and name in ("waiting and walking apart", "first and transfer waiting, walking and boardings apart"):
             ct, cn = pr.conditional_fit(theta)
             cond = dict(zip(names, ct))
             print("  conditional (no baselines to estimate):")
             for nme, t in zip(names, ct):
                 print(f"  {nme:45s} {t: .5f}")
             print("  ratios:", {k_: round(v_, 3) for k_, v_ in ratios(ct, names).items()})
-        fits.append({"version": name, "pairs": len(pr.y), "home_tracts": pr.groups,
+        fit_rows.append({"version": name, "pairs": len(pr.y), "home_tracts": pr.groups,
                      "transit_workers": int(pr.y.sum()), "car_and_transit_workers": int(pr.n.sum()),
                      "log_likelihood": round(-nll, 1), "log_likelihood_weights_at_zero": round(-zero_nll, 1)})
         boots = []
@@ -265,7 +286,7 @@ def main():
             if boots:
                 v = np.array([t[j] for t, _ in boots])
                 row["bootstrap_low"], row["bootstrap_high"] = (round(float(x), 6) for x in np.percentile(v, [2.5, 97.5]))
-            if cond:
+            if cond and nme in cond:
                 row["conditional_estimate"] = round(cond[nme], 6)
             params.append(row)
         for k_, v_ in rr.items():
@@ -281,8 +302,8 @@ def main():
         for r in rows:
             for k_ in keys:
                 r.setdefault(k_, "")
-    write(HERE / "ctpp_parameters.csv", params + rat)
-    write(HERE / "ctpp_fit.csv", fits)
+    write(HERE / f"ctpp_parameters{tag}.csv", params + rat)
+    write(HERE / f"ctpp_fit{tag}.csv", fit_rows)
 
 
 if __name__ == "__main__":
