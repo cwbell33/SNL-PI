@@ -152,6 +152,7 @@ def candidates():
     return j[j.morning_boardings >= MIN_BOARDINGS].sort_values("morning_boardings", ascending=False)
 
 
+HEADLINE = 1.5  # the waiting weight the ranking is sorted by: the CTPP refit on clock-quickest paths (95% interval 1.24 to 1.76)
 WAITS = [0.9, 1.5, 2.6]  # minutes of riding per minute of waiting: the ACS fit, and the CTPP fits on two kinds of paths
 RUN_COLS = ["route", "trips_change", "waiting_weight", "added_revenue_hours_morning_window", "commuter_hours_saved",
             "loss_dropped_hours", "commuter_clock_hours_saved", "transit_commuters_change", "peak_hour_car_trips_change"]
@@ -228,7 +229,8 @@ def rank(runs, cand, change, waits):
     bcr = d[["benefit_cost_ratio_w%g" % w for w in ws]]
     d["pays_back"] = np.select([bcr.min(axis=1) >= 1, bcr.max(axis=1) >= 1],
                                ["at every waiting weight", "only if waiting weighs more"], "at none")
-    d = d.sort_values(["ranked", "benefit_cost_ratio" + lo], ascending=[False, False])
+    head = f"_w{HEADLINE:g}" if any(np.isclose(w, HEADLINE) for w in ws) else lo
+    d = d.sort_values(["ranked", "benefit_cost_ratio" + head], ascending=[False, False])
     cols = ["route", "morning_boardings", "rides_fall_2024", "modelled_boardings_share_of_rides", "platform_hours_fall_2024",
             "added_revenue_hours_morning_window", "added_cost_morning_window", "ranked", "pays_back"]
     for w in ws:
