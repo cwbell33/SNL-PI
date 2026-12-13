@@ -177,8 +177,9 @@ def load_feeds():
 
 SKIM_FIELDS = ["ride_min", "wait_min", "walk_min", "boardings", "rail_min", "late_min", "crowded_min", "mean_late_min",
                "drive_min", "wait_first_min", "wait_transfer_min", "wait_midday_min", "wait_pm_min",
-               "wait_evening_min", "wait_night_min"]  # wait_first/transfer split wait_min (first boarding, later ones); the last four are
-# the waiting the same trip would have at midday, in the PM peak, in the evening and at night: half the headway at each boarding (WAIT_CAP where there is no service)
+               "wait_evening_min", "wait_night_min", "wait_offpeak_weakest_min"]  # wait_first/transfer split wait_min (first boarding, later ones); the last four are
+# the waiting the same trip would have at midday, in the PM peak, in the evening and at night (wait_offpeak_weakest_min: the
+# mean of those four at the boarding where it is longest, the trip's weakest link): half the headway at each boarding (WAIT_CAP where there is no service)
 # Assumption (TODO source): a Metro trip counted late (more than 5 minutes behind schedule) is on average this
 # many minutes late. Expected lateness of a leg = the route's share of trips late x this.
 LATE_WHEN_LATE_MIN = 8.0
@@ -218,6 +219,7 @@ def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes, late_change=None
         for j, (lo, hi) in enumerate(PERIODS.values()):
             n = counts[j]
             a[11 + j, e] = min((hi - lo) / n / 2, WAIT_CAP) if n > 0 else WAIT_CAP
+        a[15, e] = a[11:15, e].mean()
         info = routes.get(patterns[pat_of[e]]["route"], {"agency": "", "route": ""})
         if info["agency"] == "king_county_metro" and info["route"] in late:
             share = late[info["route"]] * (1 + late_change.get(info["route"], 0.0))
@@ -243,6 +245,7 @@ def skim_origin(src, o, dist, pred, DN, T, nxt, keys, attrs):
     dests = dests[dests != o]
     sums = np.zeros((attrs.shape[0], T))
     first_wait = np.zeros(T)
+    weakest = np.zeros(T)
     cur, who = DN + dests, dests.copy()
     while len(cur):
         p = pred[cur]
@@ -251,9 +254,10 @@ def skim_origin(src, o, dist, pred, DN, T, nxt, keys, attrs):
             np.add.at(sums[k], who, attrs[k, e])
         board = attrs[3, e] == 1
         first_wait[who[board]] = attrs[1, e[board]]  # walking back from the end, the last boarding seen is the first
+        np.maximum.at(weakest, who[board], attrs[15, e[board]])
         more = p != src
         cur, who = p[more], who[more]
-    sums[9], sums[10] = first_wait, sums[1] - first_wait
+    sums[9], sums[10], sums[15] = first_wait, sums[1] - first_wait, weakest
     return [(int(d), float(sums[0, d] + sums[1, d] + sums[2, d]), sums[:, d]) for d in dests]
 
 

@@ -1,113 +1,121 @@
-# Review of the commute mode-choice model as it stands (2026-12-12)
+# Review of the commute mode-choice model as it stands (2026-12-12, after the log-time rebuild)
 
-A plain-words inventory: what is in the model, the coefficient on each term with its standard error and p-value, which numbers are assumed and not estimated, and where every input comes from. Everything here is provisional and no person has checked it. The detailed write-ups are in [README.md](README.md) (mode choice), the [transit map](../../maps/puget-sound-commute-transit-routes/README.md) and the [route ranking](../puget-sound-transit-service-priorities/README.md).
+A plain-words inventory: what is in the model, the coefficient on each term with its standard error and p-value, what is assumed and not estimated, where every input comes from, and what is still weak. Everything here is provisional and no person has checked it. Detailed write-ups: [README.md](README.md) (mode choice), the [transit map](../../maps/puget-sound-commute-transit-routes/README.md), the [route ranking](../puget-sound-transit-service-priorities/README.md) (**still on the earlier linear model**, see section 9).
 
-## 1. What the model does
+## 1. What changed in the rebuild
 
-For a commute from home tract *i* to work tract *j*, it gives the chance that the worker takes transit rather than drives (a logit; McFadden 1974, Ben-Akiva and Lerman 1985). Transit can be reached on foot or by driving to a park-and-ride lot; the two ways form a nest whose parameter is set to 0, so each commuter reaches transit whichever way is better. Each tract's predicted transit share is the average over its commutes, weighted by how many people make each one (LODES), and the weights are chosen to match each tract's observed share.
+- **Time enters in logs, not minutes.** A minute of riding costs the same on a 30-minute and a 150-minute trip in the earlier model, which over-penalised long trips and made a boarding look like a *bonus* (tests: [boarding_diagnostics.py](boarding_diagnostics.py), section 7).
+- **Off-peak service is measured at the trip's weakest leg,** not summed over legs. Summing half-headways over every boarding made the off-peak term grow with the number of boardings, which also produced the bonus.
+- **Two stages instead of two disagreeing fits.** Stage 1 takes the weights that vary between work tracts from the CTPP pair data; stage 2 fits the terms that only vary between home tracts (constant, population density, driving to a lot) to the ACS tract shares, holding stage 1 fixed. Walking, waiting and boardings now have one estimate each, not an ACS one and a CTPP one.
+- **Result:** a boarding is a small penalty (as expected), though still not distinguishable from zero.
 
-There are **two sets of estimates**, and the route ranking uses a mix of them:
+## 2. How the model works
 
-| Layer | Data it is fitted to | What it supplies |
+For a commute from home tract *i* to work tract *j*, it gives the chance that the worker takes transit rather than drives (a logit; McFadden 1974, Ben-Akiva and Lerman 1985). Transit is reached on foot or by driving to a park-and-ride lot; the two ways form a nest with parameter 0, so each commuter reaches transit whichever way is better. A tract's predicted transit share is the average over its commutes (LODES), and the weights are chosen to match observed shares. For each way of reaching transit the utility against driving is
+
+constant + b₁·ln(riding minutes) + b₂·ln(driving minutes) + b₃·waiting minutes (morning) + b₄·off-peak waiting at the weakest leg + b₅·walking minutes + b₆·boardings + b₇·ln(job density at work) + b₈·ln(population density at home) + b₉·[driving to a lot]
+
+Riding minutes include 3 times the expected minutes late and, for a park-and-ride trip, the drive to the lot. Driving minutes are free-flow plus the road model's congestion delay. The off-peak term is the longest, over the trip's boardings, of the mean waiting (half the headway, at most 30 minutes; no service counts as 30) the boarding would have at midday, in the PM peak, in the evening and at night.
+
+## 3. Coefficients
+
+Stage 1 is fitted to 36,684 pairs of home and work tract (806 home tracts, 135,567 transit riders; CTPP 2017-2021) with each home tract its own baseline. Stage 2 is fitted to the transit shares of 859 tracts (ACS 2020-2024). **Standard errors are from 300 resamples that redraw CTPP home tracts for stage 1 and ACS tracts for stage 2, so they carry both stages** ([log_model_parameters.csv](log_model_parameters.csv)). p-values are normal approximations (z = coefficient / SE).
+
+| Term | Stage | Coefficient | Standard error | z | p-value | Source of the feature |
+| --- | --- | --- | --- | --- | --- | --- |
+| Constant | 2 | -10.554 | 0.631 | -16.73 | <0.001 | |
+| ln(riding minutes) | 1 | -0.972 | 0.098 | -9.89 | <0.001 | Our transit network (agency timetables); lateness from Metro |
+| ln(driving minutes) | 1 | +1.428 | 0.116 | 12.30 | <0.001 | r5py on OpenStreetMap, plus the road model's congestion delay |
+| Waiting, morning (minutes) | 1 | -0.0364 | 0.0065 | -5.61 | <0.001 | Our network: half the headway at each boarding, 6:45 to 8:45 |
+| Off-peak waiting at the weakest leg (minutes) | 1 | -0.0360 | 0.0066 | -5.49 | <0.001 | Our network: timetables at midday, PM peak, evening, night |
+| Walking (minutes) | 1 | -0.0372 | 0.0043 | -8.65 | <0.001 | Our network (3.6 km/h, 1.25 times the straight line) |
+| Boardings (count) | 1 | -0.0761 | 0.0566 | -1.34 | **0.18** | Our network |
+| ln(job density at work tract) | 1 | +0.517 | 0.014 | 35.92 | <0.001 | LODES 2024 jobs per land area |
+| ln(population density at home tract) | 2 | +0.619 | 0.064 | 9.65 | <0.001 | ACS and Census Gazetteer |
+| Driving to a park-and-ride lot | 2 | -1.506 | 0.113 | -13.27 | <0.001 | PSRC lots; drive from the road model |
+
+Because time is in logs, the cost of a minute depends on trip length: a minute of riding costs b₁ divided by the trip's riding minutes. In minutes of riding, for the median transit commuter (35 riding minutes) and for a 70-minute trip, with 95% intervals from the same resamples ([log_model_ratios.csv](log_model_ratios.csv)):
+
+| One unit of | At 35 minutes of riding | At 70 minutes of riding |
 | --- | --- | --- |
-| **A. ACS fit** (the base model) | One transit share per home tract (859 tracts) | The constant, the density terms, the park-and-ride constant, and the weights on riding, walking and boardings |
-| **B. CTPP refit** | Workers by mode for each pair of home and work tract (36,684 pairs, 806 home tracts) | The weights on waiting in the morning and at other times of day, which replace A's waiting weight in the ranking |
+| Morning waiting, minute | 1.32 (0.86 to 1.77) | 2.62 (1.72 to 3.52) |
+| Off-peak waiting at the weakest leg, minute | 1.30 (0.78 to 2.00) | 2.59 (1.55 to 3.98) |
+| Walking, minute | 1.35 (1.07 to 1.77) | 2.68 (2.13 to 3.52) |
+| A boarding | 2.8 (-1.0 to 8.1) | 5.5 (-2.0 to 16.2) |
+| Driving to a lot, beyond its minutes | 55 (44 to 70) | 109 (88 to 139) |
 
-The ranking therefore uses: riding 1; walking 1.54 and a boarding 2.07 minutes of riding (from A); morning waiting 0.75 and the mean of the other four times of day 1.05 (from B); the constant moved so the base number of transit commuters stays fixed.
+## 4. How well it fits and what it was checked against
 
-## 2. Layer A: the ACS-fitted model
+| Measure | Log-time, two stages | Earlier ACS fit (linear) |
+| --- | --- | --- |
+| Correlation of predicted and observed tract shares | 0.813 | 0.833 |
+| Weighted error, percentage points | 5.47 | 5.16 |
+| Same, refitted on two-thirds of tracts, scored on the other 256: correlation / error | 0.820 / 5.32 | 0.835 / 5.05 |
+| Modelled transit commuters between tracts (share) | 80,294 (6.9%) | 79,532 (6.8%) |
+| Modelled boardings by Metro route against Metro's weekday rides, rank correlation (RapidRide only) | 0.79, 95 routes (0.31) | 0.81, 99 routes (0.21) |
+| Modelled park-and-ride cars against PSRC's 2025 count, total and correlation by lot | 12,992 of 18,497; 0.72 | 12,890 of 18,497; 0.69 |
+| Lots the model leaves empty / lots over capacity | 88 / 12 | 72 / 15 |
 
-Binomial likelihood over tracts of each tract's transit commuters against car commuters, nested logit with the nest parameter at 0. 859 tracts; log-likelihood -329,873; 8 estimated terms. **Standard errors are from resampling tracts (500 draws)**, not from a textbook formula, because tracts are not independent draws. **p-values are normal approximations from those standard errors** (z = coefficient / SE).
+The two-stage model fits tract shares a little worse than the earlier fit because the pair-level weights are not free to chase the tract shares. Ridership by route and lot use are about the same.
 
-| Term | Coefficient | Standard error | z | p-value | Meaning |
-| --- | --- | --- | --- | --- | --- |
-| Constant | -7.802 | 0.947 | -8.24 | <0.001 | Baseline against driving, with every other term at zero |
-| Riding minus driving, plus lateness (minutes) | -0.0387 | 0.0060 | -6.42 | <0.001 | Per minute by which the transit ride (plus 3 times its expected lateness) exceeds the congested drive |
-| Waiting (minutes) | -0.0350 | 0.0091 | -3.84 | <0.001 | Half the headway at each boarding, at most 30 minutes |
-| Walking (minutes) | -0.0594 | 0.0081 | -7.33 | <0.001 | To the first stop, between stops, and from the last stop |
-| Boardings (count) | -0.0800 | 0.1138 | -0.70 | 0.48 | Each time a rider boards; **not distinguishable from zero** |
-| ln(job density at the work tract) | 0.462 | 0.068 | 6.75 | <0.001 | Stand-in for parking cost and workplace access (no parking data) |
-| ln(population density at the home tract) | 0.491 | 0.061 | 8.02 | <0.001 | Stand-in for car ownership and walkability (no car-ownership term) |
-| Driving to a lot, instead of walking to transit | -1.540 | 0.130 | -11.89 | <0.001 | Everything else about park-and-ride (parking, needing a car) |
+## 5. Which form was chosen, and what it cost
 
-In minutes of riding (coefficient / riding coefficient), 95% intervals from the same resamples ([ratio_intervals.csv](ratio_intervals.csv)): a minute waiting **0.90 (0.59 to 1.63)**; a minute walking **1.54 (1.15 to 2.18)**; a boarding **+2.07 (-3.48 to 9.14)**; the park-and-ride constant **39.9 (28.9 to 53.6)** minutes.
+On home tracts held out (five folds; scored on how well the model spreads each held-out tract's transit riders over its work tracts, per rider, higher is better; [log_model_cv.csv](log_model_cv.csv)):
 
-**How well it fits** ([fit.csv](fit.csv)): the correlation between observed and predicted tract shares is 0.83, with an error of 5.2 percentage points (weighted); refitted on two-thirds of the tracts and scored on the other 256 the correlation is 0.835 and the error 5.05 points. Pseudo R-squared against a single share for all tracts: 0.13. Against other checks: the modelled boardings by Metro route correlate 0.81 with Metro's weekday rides (99 routes; 0.21 for the RapidRide lines); modelled park-and-ride use is 12,890 cars against PSRC's count of 18,497 (correlation 0.69; 72 lots empty in the model). Modelled transit share across the region: 8.0%.
+| Form | Held-out log-likelihood per rider | Boarding |
+| --- | --- | --- |
+| Linear time, off-peak waiting summed over legs (the earlier CTPP refit) | -3.0076 | bonus |
+| Linear time, off-peak at the weakest leg | -3.0128 | bonus |
+| Logs, off-peak waiting summed over legs | **-3.0055** | bonus |
+| **Logs, off-peak at the weakest leg (the model)** | -3.0099 | penalty |
+| Same, no boardings term | -3.0089 | |
+| Logs, no off-peak term | -3.0104 | penalty |
 
-## 3. Layer B: the CTPP refit (waiting weights)
+All forms predict about equally well. The best (logs, summed over legs) beats the chosen form by 0.0044 per rider, about 600 log-likelihood units. **I chose the chosen form because the boarding comes out with the expected sign and a sensible size, not because it predicts best, after trying a dozen forms on the same data.** Two more things to know: the off-peak term improves held-out prediction over having none by only 0.0005 per rider (about 70 units), so the evidence that consistent service all day raises transit use is weaker out of sample than the in-sample z-score of -5.5 suggests; and with a baseline for each work tract too (not rerun in this form), the earlier linear version's off-peak weight fell to 0.43 with an interval including zero.
 
-Binomial likelihood over pairs of home and work tract, each home tract with its own baseline (so the home tract's density, income and car ownership drop out and weights come from differences between work tracts). 36,684 pairs, 806 home tracts, 135,567 transit riders; log-likelihood -278,636. **Standard errors are from resampling home tracts (300 draws);** p-values are normal approximations as above. The coefficients are in logit units per minute.
-
-| Term | Coefficient | Standard error | z | p-value | In minutes of riding (SE) |
-| --- | --- | --- | --- | --- | --- |
-| Riding minus driving, plus lateness | -0.0379 | 0.0034 | -11.03 | <0.001 | 1 |
-| Waiting, morning (6:45 to 8:45) | -0.0284 | 0.0075 | -3.80 | <0.001 | **0.75 (0.18)** |
-| Mean waiting at midday, PM peak, evening and night | -0.0398 | 0.0056 | -7.11 | <0.001 | **1.05 (0.20)** |
-| Walking | -0.0273 | 0.0044 | -6.20 | <0.001 | 0.72 (0.12) |
-| Boardings | **+0.505** | 0.0621 | 8.13 | <0.001 | **-13.3 (1.7): a bonus, the wrong sign** |
-| ln(job density at the work tract) | 0.548 | 0.014 | 39.12 | <0.001 | not a time |
-| Driving to a lot, instead of walking to transit | -0.158 | 0.063 | -2.49 | 0.013 | 4.2 (1.7) |
-
-The same regression without the off-peak term ([ctpp_parameters_alld_review.csv](ctpp_parameters_alld_review.csv)) gives morning waiting 1.50 (SE 0.14), walking 0.66 (0.11) and boardings -7.5 (1.1); the off-peak term is why the morning weight falls to 0.75. Each of midday, PM peak, evening and night alone has a weight between 0.57 and 0.75 with intervals above zero ([ctpp_parameters_alld.csv](ctpp_parameters_alld.csv)); entered together, only evening (0.42) and night (0.44) stay clearly above zero.
-
-**Cautions on these p-values.** They are tiny because there are 36,684 pairs, but the pairs share home and work tracts, so the standard errors understate the uncertainty about anything that varies between work tracts. With a baseline for each work tract too, the weight on off-peak waiting falls to 0.43 with an interval of -0.04 to 1.33, and the morning waiting weight to a wide 1.58 (0.58 to 3.16). The estimates also move with how the transit network builds each trip: counting waiting and walking double when choosing paths gave a waiting weight of 2.6 instead of 1.5.
-
-## 4. Assumed, not estimated
+## 6. Assumed, not estimated
 
 | Item | Value | Basis |
 | --- | --- | --- |
-| Nest parameter (two ways to reach transit) | 0 | The likelihood rises to this limit ([nest_profile.csv](nest_profile.csv)) |
-| Weight on expected lateness | 3 minutes of riding per minute late | Value the British rail forecasting handbook uses, per Wardman and Batley (2014); not opened by us. Fitted terms came out backwards |
+| Nest parameter (two ways to reach transit) | 0 | The likelihood rises to this limit |
+| Weight on expected lateness | 3 minutes of riding per minute late | British rail forecasting handbook, per Wardman and Batley (2014); not opened by us |
 | Minutes late when a Metro trip is late | 8 | Our assumption (TODO source) |
-| Walking | 3.6 km/h, along 1.25 times the straight line; to stops within 1.2 km of a tract point, between stops within 0.3 km | r5py's speed; the rest our assumption |
-| Longest wait | 30 minutes | Our assumption |
+| Walking | 3.6 km/h along 1.25 times the straight line; to stops within 1.2 km of a tract point, between stops within 0.3 km | r5py's speed; the rest our assumption |
+| Longest wait | 30 minutes (also what no service counts as in the off-peak term) | Our assumption |
 | Wait at a boarding | Half the headway | Standard for random arrivals |
-| Park-and-ride | Lots within 0.4 km walk of a stop; the drive to the lot at most half the drive to work | Our assumptions (TODO sources) |
-| Transit availability | A trip exists only if the network finds one (the 1.2 km walking limit leaves 7% of transit commuters without a trip) | |
-| Value of an hour | $27.68: USDOT's $19.40 personal rate scaled by Seattle/US median household income | USDOT guidance, ACS; income elasticity 1 per USDOT |
+| Park-and-ride | Lots within 0.4 km walk of a stop; the drive at most half the drive to work | Our assumptions (TODO sources) |
+| Transit availability | A trip exists only if the network finds one; the 1.2 km walking limit leaves 7% of transit commuters without a trip | |
+| Path choice | The quickest path on the clock in the fit; scenarios choose paths on the model's own cost | |
+| Value of an hour | $27.68: USDOT's $19.40 personal rate scaled by Seattle/US median household income | USDOT guidance, ACS |
 | Operating cost per revenue hour | $256.20 | FTA National Transit Database, 2024, directly operated Metro bus |
 
-## 5. Where each input comes from
+## 7. Why a boarding looked like a bonus
+
+[boarding_diagnostics.py](boarding_diagnostics.py) and [log_time_fit.py](log_time_fit.py) test explanations on the same pairs. Not the cause: my waiting estimates (modelled and r5py's implied waits agree for every boarding count) and rail trips (adding rail minutes left the bonus at about 8 minutes). Part of the cause: time in minutes (squares of the times halve the bonus; logs of riding and driving time remove it in a narrow recipe). But in the full model with off-peak waiting the bonus came back (+0.24, about 9 minutes) until the off-peak term was measured at the weakest leg instead of summed over legs, because a sum over legs rises with the number of boardings by construction. Together, logs and the weakest-leg measure give a boarding penalty of -0.076 per boarding (not significant). This is a single set of tests on one data set: the form needs checking on new data (for example a later CTPP release, or the PSRC household travel survey).
+
+## 8. Where each input comes from
 
 | Input | Source | Period | Notes |
 | --- | --- | --- | --- |
-| Share of home-tract workers using transit, and car, taxi, motorcycle | Census ACS 5-year, table B08301 ([dataset](../../datasets/puget-sound-tract-commute-modes/README.md)) | 2020-2024 | The ACS fit's outcome; 863 tracts |
-| Workers by mode between tract pairs | Census CTPP special tabulation, table B302103 ([dataset](../../datasets/ctpp-tract-to-tract-commute-modes/README.md)) | 2017-2021 | The CTPP fit's outcome; rounded, small flows withheld; pair file not committed (terms unconfirmed) |
-| Commutes between tracts (weights for averaging) | Census LODES ([dataset](../../datasets/puget-sound-commute-flows-lodes/README.md)) | 2024 | 288,926 pairs; remote workers count at their employer |
-| Jobs located in the work tract (job density) | Same LODES dataset (`jobs_held_by_any_wa_resident`), divided by land area | 2024 | Land area from the Census Gazetteer |
-| Population and land area (population density) | [dataset](../../datasets/puget-sound-tract-population/README.md) (ACS and Gazetteer) | 2020-2024 | |
+| Share of home-tract workers using transit, and car, taxi, motorcycle | Census ACS 5-year, table B08301 ([dataset](../../datasets/puget-sound-tract-commute-modes/README.md)) | 2020-2024 | Stage 2's outcome; 863 tracts |
+| Workers by mode between tract pairs | Census CTPP, table B302103 ([dataset](../../datasets/ctpp-tract-to-tract-commute-modes/README.md)) | 2017-2021 | Stage 1's outcome; rounded, small flows withheld; pair file not committed (terms unconfirmed) |
+| Commutes between tracts (weights for averaging); jobs per tract | Census LODES ([dataset](../../datasets/puget-sound-commute-flows-lodes/README.md)) | 2024 | 288,926 pairs; remote workers count at their employer; job density is jobs located in the work tract per land area |
+| Population and land area | [dataset](../../datasets/puget-sound-tract-population/README.md) (ACS and Gazetteer) | 2020-2024 | |
 | Driving time at 7:00 a.m. | r5py on OpenStreetMap ([dataset](../../datasets/puget-sound-tract-travel-times/README.md)) | OSM downloaded 2026-12-08 | Free-flow; license TODO |
-| Congestion delay on the drive | Our road model ([map](../../maps/puget-sound-commute-road-volumes/README.md)): equilibrium assignment of the 7:00 to 7:59 commute trips, with background traffic taken from counts | 2024 to 2025 data | Lanes from OSM; leaving times from ACS B08302 ([dataset](../../datasets/puget-sound-tract-departure-times/README.md)); counts from [WSDOT](../../datasets/wsdot-traffic-counts-puget-sound/README.md) and [SDOT](../../datasets/seattle-arterial-traffic-volumes-2024/README.md) |
-| Transit riding, waiting, walking and boardings; waiting at other times of day | Our transit network, built from agency timetables (King County Metro, Sound Transit, Community Transit, Pierce Transit, Everett Transit, Washington State Ferries, Seattle Monorail) ([map](../../maps/puget-sound-commute-transit-routes/README.md)) | Wednesday 13 January 2027 service; feeds downloaded 2026-12-08 | Morning window 6:45 to 8:45; other bands midday 9:00 to 15:00, PM 15:00 to 18:30, evening 18:30 to 22:00, night 22:00 to 5:00 |
-| Expected lateness of Metro trips | King County Metro 2025 System Evaluation, Table 15 ([dataset](../../datasets/king-county-metro-route-ridership/README.md)) | Fall 2024 | Weekday share of trips late, by route; Metro routes only |
-| Park-and-ride lots, capacity, cars parked | PSRC park-and-ride database ([dataset](../../datasets/psrc-park-and-ride-lots/README.md)) | 2025 | Drive from home to a lot from the road model; license TODO |
+| Congestion delay | Our road model ([map](../../maps/puget-sound-commute-road-volumes/README.md)): equilibrium assignment of the 7:00 to 7:59 commute trips with background traffic from counts | 2024 to 2025 data | Lanes from OSM; leaving times from ACS B08302 ([dataset](../../datasets/puget-sound-tract-departure-times/README.md)); counts from [WSDOT](../../datasets/wsdot-traffic-counts-puget-sound/README.md) and [SDOT](../../datasets/seattle-arterial-traffic-volumes-2024/README.md) |
+| Transit riding, waiting, walking, boardings; waiting at other times of day | Our transit network from agency timetables (King County Metro, Sound Transit, Community Transit, Pierce Transit, Everett Transit, Washington State Ferries, Seattle Monorail) ([map](../../maps/puget-sound-commute-transit-routes/README.md)) | Wednesday 13 January 2027 service; downloaded 2026-12-08 | Morning window 6:45 to 8:45; midday 9:00 to 15:00, PM 15:00 to 18:30, evening 18:30 to 22:00, night 22:00 to 5:00 |
+| Expected lateness of Metro trips | King County Metro 2025 System Evaluation, Table 15 ([dataset](../../datasets/king-county-metro-route-ridership/README.md)) | Fall 2024 | Weekday share late by route; Metro routes only |
+| Park-and-ride lots, capacity, cars parked | PSRC park-and-ride database ([dataset](../../datasets/psrc-park-and-ride-lots/README.md)) | 2025 | License TODO |
 | Metro weekday rides and platform hours by route | King County Metro 2025 System Evaluation, Table 18 | Fall 2023 and 2024 | Used to check the model and in the ranking |
-| When non-commute transit trips start; share that are commutes | National Household Travel Survey, 2022 ([dataset](../../datasets/nhts-2022-transit-time-of-day/README.md)) | 2022 | National and small (299 transit trips); used only in the route ranking |
-| Value of time | USDOT Benefit-Cost Analysis Guidance, 2025 update, Table A-2 ([dataset](../../datasets/usdot-value-of-travel-time/README.md)); ACS median household income ([dataset](../../datasets/acs-median-income-seattle-metro-and-us/README.md)) | 2023 dollars; ACS 2020-2024 | |
-| Operating cost | FTA National Transit Database ([dataset](../../datasets/ntd-king-county-metro-cost-per-hour/README.md)) | 2024 | |
+| When non-commute transit trips start; share that are commutes | NHTS 2022 ([dataset](../../datasets/nhts-2022-transit-time-of-day/README.md)) | 2022 | National, 299 transit trips; route ranking only |
+| Value of time; operating cost | USDOT BCA Guidance 2025, Table A-2 ([dataset](../../datasets/usdot-value-of-travel-time/README.md)); ACS median household income ([dataset](../../datasets/acs-median-income-seattle-metro-and-us/README.md)); FTA National Transit Database ([dataset](../../datasets/ntd-king-county-metro-cost-per-hour/README.md)) | 2023 dollars; 2024 | |
 
-## 6. What is missing or weak
+## 9. What is still missing or weak
 
-1. **No money.** No fares, parking prices, tolls or fuel. Density stands in for parking and car ownership, so the model cannot say what a fare change or parking charge would do, and a bus-lane or service benefit is only a time saving.
-2. **No household characteristics.** No income, car ownership or zero-vehicle households by tract (ACS has them; not used). People without a car are the riders who have no choice, and their service benefits are not valued.
-3. **The two layers disagree.** Walking is 1.54 minutes of riding in the ACS fit and 0.72 in the CTPP fit; a boarding is a small, insignificant penalty (+2.1 minutes) in the ACS fit and a significant bonus (-13 minutes) in the CTPP fit. The ranking takes walking and boarding from the ACS fit and waiting from the CTPP fit. The transfer weight is not trustworthy either way.
-4. **Waiting weights depend on how trips are built** (0.75 and 1.05 here; 2.6 on trips built with doubled weights), and off-peak service matters mainly between destinations, not within them (above).
-5. **Different periods.** ACS shares are 2020-2024, CTPP flows 2017-2021 (which include pandemic years), LODES 2024, and the transit network is for service in January 2027.
-6. **One path per pair.** Each pair gets one transit trip (the quickest on the model's cost); real riders choose among several, which understates the value of a dense network and is why a boarding count seems to act as a bonus.
-7. **Morning commute only in the base model.** The off-peak terms stand in for the rest of the day; non-commute trips are not modelled and enter the ranking only through national survey shares.
-8. **Many standard errors are modest compared with the model's real uncertainty.** They reflect sampling, not the choices above (which variables, which paths, which period).
-
-## 7. Why a boarding looks like a bonus: what we have tested
-
-[boarding_diagnostics.py](boarding_diagnostics.py) refits the CTPP pair model on the same pairs with different features ([boarding_diagnostics.csv](boarding_diagnostics.csv)). Log-likelihoods are compared on the same 31,101 pairs; "bonus" means a boarding raises the chance of transit.
-
-| Test | Boardings | Log-likelihood | Reading |
-| --- | --- | --- | --- |
-| The CTPP refit's features (A) | Bonus, 9 minutes of riding | -265,210 | Starting point |
-| Our waiting replaced by the waiting r5py's total time implies (F) | Bonus, 6 minutes | -265,328 | Not an artefact of how we model waiting; modelled and r5py waits agree for every boarding count (10 vs 12 minutes at one boarding, 42 vs 40 at four or more) |
-| Rail minutes and an any-rail indicator added (H) | Bonus, 8 minutes | -264,343 | Not explained by trips that use Link or Sounder |
-| Squares of the times added (C) | Bonus, 4 minutes | -260,538 | A much better fit (+4,700) and half the bonus: the time effect is not linear |
-| Logs of riding and driving time (D) | Small penalty (-0.034, about 3 minutes on a 70-minute ride) | -264,028 | Fits 1,183 better than A with fewer terms; boardings adds only 8 log-likelihood units and is not needed |
-| r5py's single time difference instead of our parts (B) | Small penalty, 2 minutes | -267,015 | Fits worse than our parts (by 1,800) but shows the bonus appears when time is split into parts with linear weights |
-
-**Reading.** With time entering linearly, a minute costs the same on a 30-minute and a 150-minute trip, so long trips (which have more boardings) are over-penalised, and a boarding bonus makes up for it. With time in logs the bonus disappears and the weights look ordinary (waiting about 2.8 and walking about 1.9 times riding at a 70-minute ride, a boarding about 3 minutes), but these come from trying several forms on the same data, so they need checking on pairs held out before they are used. The log form also changes how a time saving is turned into hours (it depends on the trip's length), which the benefit calculation does not yet do.
+1. **No money.** No fares, parking prices, tolls or fuel. Density stands in for parking and car ownership, so the model cannot value a fare or parking change, and a service benefit is only a time saving.
+2. **No household characteristics.** Income, car ownership and zero-vehicle households by tract (in the ACS) are unused; people without a car are the riders for whom service matters most.
+3. **One path per pair.** Real riders choose among several; dense networks are undervalued. The weakest-leg measure is a partial fix.
+4. **Different periods.** ACS 2020-2024, CTPP 2017-2021 (pandemic years inside), LODES 2024, transit service for January 2027. The pair weights rest on a commute mix from before 2022.
+5. **The estimates depend on the choices above** (which form, which off-peak measure, clock-quickest paths in the fit); the standard errors reflect sampling only. The held-out comparison in section 5 shows the forms predict almost equally.
+6. **The route ranking and other scenario outputs are still on the earlier linear model** (`scenario.py`, `service_priorities.py`). The new model has its own scenario script, [scenario_log.py](scenario_log.py), which turns utility changes into minutes of riding at each pair's own trip length. The ranking has not been ported because the cases to evaluate are being redefined (specific service and infrastructure changes, not a quarter more trips everywhere).
+7. **Earlier versions** (kept for the record in README.md and the CSVs): the ACS-only fit with waiting 0.90, walking 1.54, boarding +2.1 minutes of riding (all linear); the CTPP linear refits with a boarding bonus of 7 to 13 minutes.

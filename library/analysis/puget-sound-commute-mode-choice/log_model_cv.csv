@@ -1,0 +1,7 @@
+form,pairs,transit_riders,held_out_conditional_log_likelihood,per_rider
+"linear time, off-peak waiting summed over legs (the CTPP refit)",36684,135567,-407736.4,-3.0076
+"linear time, off-peak waiting at the weakest leg",36684,135567,-408440.9,-3.0128
+"logs of riding and driving time, off-peak waiting summed over legs",36684,135567,-407440.6,-3.0055
+"logs of riding and driving time, off-peak waiting at the weakest leg",36684,135567,-408039.8,-3.0099
+"logs, weakest leg, no boardings",36684,135567,-407913.2,-3.0089
+"logs, no off-peak waiting",36684,135567,-408117.1,-3.0104

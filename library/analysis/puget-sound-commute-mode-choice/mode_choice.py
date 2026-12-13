@@ -132,7 +132,7 @@ NO_BOOTSTRAP = {"park-and-ride"}
 # Trip features that differ between transit on foot and transit by car (d["pnr_" + name] for the latter).
 PNR_TRIP = {"ride_minus_congested_car_plus_late_min", "wait_and_walk_min", "boardings", "wait_min", "walk_min",
             "wait_first_min", "wait_transfer_min", "wait_midday_min", "wait_pm_min", "wait_evening_min",
-            "wait_night_min", "wait_offpeak_mean_min"}
+            "wait_night_min", "wait_offpeak_mean_min", "wait_offpeak_weakest_min"}
 USES_SKIMS = {"trip parts", "trip parts and rail", "time difference and trip parts", "route characteristics",
               "time difference with congestion", "time difference with congestion and lateness"} | PNR_VERSIONS
 # Mean lateness (expected minutes late on arrival) counts as this many minutes of riding: the value British
@@ -188,7 +188,7 @@ def load():
             rows[f].append(float(s.get(f) or 0) if ok_s else 0.0)
         rows["wait_and_walk_min"].append(float(s["wait_min"]) + float(s["walk_min"]) if ok_s else 0.0)
         for f in ("wait_min", "walk_min", "wait_first_min", "wait_transfer_min", "wait_midday_min", "wait_pm_min",
-                  "wait_evening_min", "wait_night_min"):
+                  "wait_evening_min", "wait_night_min", "wait_offpeak_weakest_min"):
             rows[f].append(float(s.get(f) or 0) if ok_s else 0.0)
         q = pnr.get((h, j))
         ok_p = q is not None and float(q["boardings"]) >= 1 and c is not None
@@ -197,7 +197,7 @@ def load():
             rows["pnr_" + f].append(float(q.get(f) or 0) if ok_p else 0.0)
         rows["pnr_wait_and_walk_min"].append(float(q["wait_min"]) + float(q["walk_min"]) if ok_p else 0.0)
         for f in ("wait_min", "walk_min", "wait_first_min", "wait_transfer_min", "wait_midday_min", "wait_pm_min",
-                  "wait_evening_min", "wait_night_min"):
+                  "wait_evening_min", "wait_night_min", "wait_offpeak_weakest_min"):
             rows["pnr_" + f].append(float(q.get(f) or 0) if ok_p else 0.0)
     d = {k: np.array(v) for k, v in rows.items()}
     for pre in ("", "pnr_"):  # the waiting at the other times of day, averaged
