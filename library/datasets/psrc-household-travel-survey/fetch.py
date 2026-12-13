@@ -8,7 +8,7 @@ Run from the repository folder:
 Source: the public ArcGIS feature services behind PSRC's survey portal, https://household-travel-survey-psregcncl.hub.arcgis.com/ (no login). Only the fields
 this repository uses are kept; the survey's race, ethnicity, gender, sexuality, disability and age fields, exact coordinates (not in the public tables
 anyway), zip codes and timestamps are not downloaded. The downloads go to raw/ (not committed: the terms are not stated, see README). Writes
-transit_trips_by_hour.csv, transit_trips_by_period.csv and trips_by_year_and_mode.csv, which are small counts and weighted shares.
+transit_trips_by_hour.csv, transit_trips_by_period.csv, car_trips_by_hour.csv and trips_by_year_and_mode.csv, which are small counts and weighted shares.
 """
 import csv
 import json
@@ -141,7 +141,22 @@ def summarise():
             for name, a, b in periods:
                 n, wt = per.get((grp, name), [0, 0.0])
                 w.writerow([grp, name, f"{wt / ptot[grp]:.4f}" if ptot[grp] else "", n if n >= 10 else "<10"])
-    print("wrote trips_by_year_and_mode.csv, transit_trips_by_hour.csv and transit_trips_by_period.csv")
+    # how busy the roads are through the weekday: car person-trips (drive alone or with others) by the hour they depart, Monday to Friday, weighted
+    wk = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday"}
+    car = {"Drive SOV", "Drive HOV2", "Drive HOV3+"}
+    cw, cn = defaultdict(float), defaultdict(int)
+    for t in trips:
+        if t["mode_class"] in car and t["travel_dow"] in wk and t["depart_time_hour"] != "" and t["trip_weight"]:
+            h = int(float(t["depart_time_hour"]))
+            cw[h] += float(t["trip_weight"])
+            cn[h] += 1
+    tot_c = sum(cw.values())
+    with open(HERE / "car_trips_by_hour.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["start_hour", "weighted_share", "ratio_to_7_to_8_am", "unweighted_trips"])
+        for h in range(24):
+            w.writerow([f"{h:02d}:00-{h:02d}:59", f"{cw[h] / tot_c:.4f}", f"{cw[h] / cw[7]:.3f}", cn[h] if cn[h] >= 10 else "<10"])
+    print("wrote trips_by_year_and_mode.csv, transit_trips_by_hour.csv, transit_trips_by_period.csv and car_trips_by_hour.csv")
 
 
 if __name__ == "__main__":

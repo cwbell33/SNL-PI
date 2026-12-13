@@ -48,7 +48,13 @@ EXT_NONCOMMUTE = ROOT / "library" / "analysis" / "puget-sound-noncommute-mode-ch
 EXT_COMMUTE = ROOT / "library" / "analysis" / "puget-sound-commute-mode-choice" / "commute_externality.csv"
 COMMUTE_PARAMS = ROOT / "library" / "analysis" / "puget-sound-commute-mode-choice" / "log_model_parameters.csv"
 DEPARTURES = ROOT / "library" / "datasets" / "puget-sound-tract-departure-times" / "departure_times_region.csv"
+PROFILE = ROOT / "library" / "datasets" / "psrc-household-travel-survey" / "car_trips_by_hour.csv"
 BPR_EXPONENT = 4.0  # the road model's delay curve: marginal external delay is this many times the average delay; 1 is the linear case (the low end)
+# a commuter leaving at a given hour: ACS departure-time variable (half hour) -> the weekday hour whose road congestion applies, and the share of it that falls in each band
+HALF_HOURS = {"B08302_003": (5, 0.0, 1.0), "B08302_004": (5, 0.0, 1.0), "B08302_005": (6, 0.0, 1.0), "B08302_006": (6, 0.0, 1.0), "B08302_007": (7, 0.0, 1.0),
+              "B08302_008": (7, 0.0, 1.0), "B08302_009": (8, 0.0, 1.0), "B08302_010": (8, 0.0, 1.0)}
+BAND_PARTS = {"early": {"B08302_003": 1.0, "B08302_004": 1.0, "B08302_005": 1.0, "B08302_006": 0.5},
+              "peak": {"B08302_006": 0.5, "B08302_007": 1.0, "B08302_008": 1.0, "B08302_009": 1.0, "B08302_010": 0.5}}
 COMMUTE_BANDS = ("early", "peak")  # the commute model's response is to waiting on the morning trip to work
 TARGETS = [15.0, 30.0]
 MAX_HEADWAY_NOW = 60.0  # only routes that already run at least hourly through the band (mean of directions)
@@ -92,19 +98,27 @@ def commute_response():
     pc = pd.read_csv(COMMUTE_PARAMS).set_index("term")
     b, se = -float(pc.loc["wait_min", "coefficient"]), float(pc.loc["wait_min", "bootstrap_se"])
     semi = {"_per_minute": b * f, "_low": max(b - 1.96 * se, 0.0) * f, "_high": (b + 1.96 * se) * f}
-    dep = pd.read_csv(DEPARTURES).set_index("variable")
-    hour = float(dep.loc["B08302_007", "share_of_total"] + dep.loc["B08302_008", "share_of_total"])  # leaving 7:00-7:59
-    band = hour + float(dep.loc["B08302_009", "share_of_total"]) + 0.5 * float(dep.loc["B08302_006", "share_of_total"]) + 0.5 * float(dep.loc["B08302_010", "share_of_total"])
-    k_peak_band = float(cx["delay_saved_min_per_new_transit_commuter"]) * (hour / band) / hour  # leaving in 6:45-8:44, of whom hour/band leave in 7-8
-    return semi, k_peak_band
+    dep = pd.read_csv(DEPARTURES).set_index("variable").share_of_total.astype(float)
+    ratio = pd.read_csv(PROFILE).ratio_to_7_to_8_am.astype(float).to_numpy()
+    g = {"": np.minimum(ratio, 1.0) ** BPR_EXPONENT, "_high": ratio ** BPR_EXPONENT}  # how the 7-8 a.m. external delay carries to each hour (see fit_noncommute.py)
+    k7 = float(cx["delay_saved_min_per_new_transit_commuter_leaving_7_to_8"])  # per new transit commuter who leaves between 7:00 and 7:59
+    # a morning commuter in each band leaves at the hours of the ACS half-hours in it; the delay each takes off the others is the 7-8 figure scaled to that hour
+    k = {}
+    for band, parts in BAND_PARTS.items():
+        weights = {v: dep[v] * share for v, share in parts.items()}
+        total = sum(weights.values())
+        for suffix, scale in g.items():
+            k[(band, suffix)] = k7 * sum(weights[v] * scale[HALF_HOURS[v][0]] for v in weights) / total
+    return semi, k
 
 
 def main():
     stops, routes, patterns, service, route_hours = ta.load_feeds()
     wr = pd.read_csv(WAIT_RESPONSE).set_index("period")
     nonwork = nonwork_shares()
-    semi_c, k_c = commute_response()
-    k_nc = pd.read_csv(EXT_NONCOMMUTE).set_index("period").delay_saved_min_per_new_transit_trip.to_dict()
+    semi_c, k_c = commute_response()  # k_c[(band, suffix)]: minutes of delay a new commuter in the band takes off the other drivers (model; "_high" for hours busier than 7-8)
+    ext_nc = pd.read_csv(EXT_NONCOMMUTE).set_index("period")
+    k_nc, k_nch = ext_nc.delay_saved_min_per_new_transit_trip.to_dict(), ext_nc.delay_saved_min_high.to_dict()
     if TIMING == "nhts":
         _, commute_share = sp.band_shares()
         s_commute, s_other = shares("commute (home-based work)"), shares("other")
@@ -170,7 +184,10 @@ def main():
                 new_trips = new["_per_minute"]
                 total_hours = clock_hours + 0.5 * new_trips * dwait / 60  # the riders' time: those already there, and half for the new ones
                 # drivers' time: each new rider takes vehicles off the road, which speeds the other vehicles on its route in the peak hour
-                driver_hours = (nw["_per_minute"] * k_nc[b] + (cw["_per_minute"] * k_c if b == "peak" else 0.0)) / 60
+                kc = k_c.get((b, ""), 0.0)
+                kch = k_c.get((b, "_high"), 0.0)
+                driver_hours = (nw["_per_minute"] * k_nc[b] + cw["_per_minute"] * kc) / 60
+                driver_hours_high = (nw["_per_minute"] * k_nch[b] + cw["_per_minute"] * kch) / 60
                 c = added * hours_per_trip * cost
                 rows.append({"route": info["route"], "band": b, "target_headway_min": target, "headway_now_min": round(h_now, 1),
                              "wait_saved_min": round(dwait, 2), "weekday_rides": round(rides[info["route"]]), "boardings_in_band": round(boardings, 1),
@@ -181,10 +198,11 @@ def main():
                              "new_trips": round(new_trips, 2), "new_trips_low": round(new["_low"], 2), "new_trips_high": round(new["_high"], 2),
                              "new_commute_trips": round(cw["_per_minute"], 2), "new_noncommute_trips": round(nw["_per_minute"], 2),
                              "rider_hours": round(total_hours, 2), "driver_hours": round(driver_hours, 3),
-                             "driver_hours_low": round(driver_hours / BPR_EXPONENT, 3),
+                             "driver_hours_low": round(driver_hours / BPR_EXPONENT, 3), "driver_hours_high": round(driver_hours_high, 3),
                              "ratio_clock_with_new_riders": round(total_hours * value / c, 3) if c else np.nan,
                              "ratio_all_users": round((total_hours + driver_hours) * value / c, 3) if c else np.nan,
                              "ratio_all_users_low": round((total_hours + driver_hours / BPR_EXPONENT) * value / c, 3) if c else np.nan,
+                             "ratio_all_users_high": round((total_hours + driver_hours_high) * value / c, 3) if c else np.nan,
                              "cost_per_new_trip": round(c / new_trips) if new_trips > 0.01 else np.nan})
     d = pd.DataFrame(rows).sort_values(["target_headway_min", "ratio_clock"], ascending=[True, False])
     d.to_csv(HERE / f"off_peak_existing_riders{SUFFIX}.csv", index=False, lineterminator="\n")
@@ -197,10 +215,11 @@ def main():
                     "routes_with_ratio_clock_at_least_1": int((g.ratio_clock >= 1).sum()),
                     "new_trips": round(g.new_trips.sum(), 1), "new_trips_low": round(g.new_trips_low.sum(), 1), "new_trips_high": round(g.new_trips_high.sum(), 1),
                     "cost_per_new_trip": round(g.cost_dollars.sum() / g.new_trips.sum()) if g.new_trips.sum() > 0.01 else np.nan,
-                    "rider_hours": round(g.rider_hours.sum(), 1), "driver_hours": round(g.driver_hours.sum(), 2), "driver_hours_low": round(g.driver_hours_low.sum(), 2),
+                    "rider_hours": round(g.rider_hours.sum(), 1), "driver_hours": round(g.driver_hours.sum(), 2), "driver_hours_low": round(g.driver_hours_low.sum(), 2), "driver_hours_high": round(g.driver_hours_high.sum(), 2),
                     "ratio_clock_with_new_riders": round(g.rider_hours.sum() * value / g.cost_dollars.sum(), 3),
                     "ratio_all_users": round((g.rider_hours.sum() + g.driver_hours.sum()) * value / g.cost_dollars.sum(), 3),
-                    "ratio_all_users_low": round((g.rider_hours.sum() + g.driver_hours_low.sum()) * value / g.cost_dollars.sum(), 3)})
+                    "ratio_all_users_low": round((g.rider_hours.sum() + g.driver_hours_low.sum()) * value / g.cost_dollars.sum(), 3),
+                    "ratio_all_users_high": round((g.rider_hours.sum() + g.driver_hours_high.sum()) * value / g.cost_dollars.sum(), 3)})
     s = pd.DataFrame(out)
     s.to_csv(HERE / f"off_peak_existing_riders_summary{SUFFIX}.csv", index=False, lineterminator="\n")
     pd.set_option("display.width", 220)

@@ -142,30 +142,44 @@ def auc(score, y):
 
 
 EXTERNAL = HERE.parents[1] / "maps" / "puget-sound-commute-road-volumes" / "raw" / "external_delay.npz"
+PROFILE = HERE.parents[1] / "datasets" / "psrc-household-travel-survey" / "car_trips_by_hour.csv"
 VEHICLES_PER_PERSON_TRIP = {"Drive SOV": 1.0, "Drive HOV2": 0.5, "Drive HOV3+": 1 / 3}  # HOV3+ taken as three people: an assumption
+BPR_EXPONENT = 4.0  # the road model's delay curve (equilibrium.py)
+
+
+def hour_scaling():
+    """How the road model's 7-8 a.m. external delay carries over to each hour of the weekday. Traffic through the day, from the survey's weekday car trips
+    by departure hour, relative to the 7-8 a.m. hour: s. If every road's traffic scaled by s, the delay curve (volume over capacity to the 4th power) would
+    scale the external delay by s^4. The model case caps s at 1 (no hour is worse than the 7-8 a.m. hour the road model was run for); the high case does not."""
+    s = pd.read_csv(PROFILE).ratio_to_7_to_8_am.astype(float).to_numpy()
+    return np.minimum(s, 1.0) ** BPR_EXPONENT, s ** BPR_EXPONENT
+
+
+def oriented_external(M, o, d, hours):
+    """The pair's external delay at 7-8 a.m. in the direction of the morning traffic (5:00-8:59 a.m.), the pair reversed in the afternoon (3:00-6:59 p.m.), and the two
+    directions averaged at other times, when traffic runs both ways."""
+    od, do = M[o, d], M[d, o]
+    return np.nan_to_num(np.where(np.isin(hours, [5, 6, 7, 8]), od, np.where(np.isin(hours, [15, 16, 17, 18]), do, (od + do) / 2)))
 
 
 def externality(t, p):
-    """Minutes of delay a new transit trip takes off the other vehicles on the road, by part of the day, from the road model's marginal external
-    delay of each tract pair (maps/puget-sound-commute-road-volumes, equilibrium.py --skims-only --external, 7-8 a.m.): for a trip that departs in
-    the model's peak hour (7:00-7:59 a.m.; the afternoon peak hour 17:00-17:59 is taken as its mirror, the pair reversed) the pair's external
-    delay, for every other trip nothing. A switch from car to transit removes a vehicle with the chance that a car person-trip is a vehicle trip
-    (drive alone 1, with one other 1/2, with two or more 1/3). New riders are the trips with the most to gain: each trip counts p(1-p) of the
-    model's chance p of transit. Writes noncommute_externality.csv."""
+    """Minutes of delay a new transit trip takes off the other vehicles on the road, by part of the day: the road model's marginal external delay of each tract
+    pair at 7-8 a.m. (maps/puget-sound-commute-road-volumes, equilibrium.py --skims-only --external), carried to the trip's own departure hour as hour_scaling()
+    says and oriented as oriented_external() says. A switch from car to transit removes a vehicle with the chance that a car person-trip is a vehicle trip (drive
+    alone 1, with one other 1/2, with two or more 1/3). New riders are the trips with the most to gain: each trip counts p(1-p) of the model's chance p of transit.
+    Columns: the model case (no hour worse than 7-8 a.m.), the low case (a linear delay curve: a quarter of it) and the high case (hours busier than 7-8 a.m.
+    counted as such). Writes noncommute_externality.csv."""
     if not EXTERNAL.exists():
         print("no external delay file: externality skipped")
         return
     z = np.load(EXTERNAL, allow_pickle=True)
     pos = {c: k for k, c in enumerate(z["tracts"].tolist())}
-    M = z["external_min"]
     o = t.origin_tract_2020.map(pos).to_numpy()
     d = t.dest_tract_2020.map(pos).to_numpy()
-    ext = np.zeros(len(t))
-    am = ((t.period == "peak") & (t.depart_time_hour == 7)).to_numpy()
-    pm = ((t.period == "pm") & (t.depart_time_hour == 17)).to_numpy()
-    ext[am] = M[o[am], d[am]]
-    ext[pm] = M[d[pm], o[pm]]
-    ext = np.nan_to_num(ext, nan=0.0)
+    hours = t.depart_time_hour.astype(int).to_numpy()
+    g_model, g_high = hour_scaling()
+    base = oriented_external(z["external_min"], o, d, hours)
+    ext, ext_high = base * g_model[hours], base * g_high[hours]
     car = t[t.transit == 0].mode_class.map(VEHICLES_PER_PERSON_TRIP)
     veh = float(car.mean())
     w = p * (1 - p)
@@ -173,11 +187,11 @@ def externality(t, p):
     for per_name in ["early", "peak", "midday", "pm", "evening", "night"]:
         s = (t.period == per_name).to_numpy()
         k = float((w[s] * ext[s]).sum() / w[s].sum()) * veh
-        inhour = am if per_name == "peak" else pm if per_name == "pm" else np.zeros(len(t), bool)
+        kh = float((w[s] * ext_high[s]).sum() / w[s].sum()) * veh
         rows.append({"period": per_name, "vehicles_per_person_trip": round(veh, 3),
-                     "share_of_new_riders_in_the_peak_hour": round(float(w[s & inhour].sum() / w[s].sum()), 3),
-                     "mean_external_delay_min_when_in_peak_hour": round(float((w[s & inhour] * ext[s & inhour]).sum() / max(w[s & inhour].sum(), 1e-12)), 2),
-                     "delay_saved_min_per_new_transit_trip": round(k, 3)})
+                     "mean_external_delay_min_per_vehicle": round(float((w[s] * ext[s]).sum() / w[s].sum()), 2),
+                     "delay_saved_min_per_new_transit_trip": round(k, 3), "delay_saved_min_low": round(k / BPR_EXPONENT, 3),
+                     "delay_saved_min_high": round(kh, 3)})
     pd.DataFrame(rows).to_csv(HERE / "noncommute_externality.csv", index=False, lineterminator="\n")
     print(pd.DataFrame(rows).to_string(index=False))
 

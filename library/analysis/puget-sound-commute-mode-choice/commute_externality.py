@@ -54,10 +54,14 @@ def main():
     car_w = np.where(good, people * (1 - p) * rates, 0.0)
     mean_ext_car = float((car_w * np.nan_to_num(ext)).sum() / car_w.sum())
     f_semi = float(w.sum() / np.where(good, people * p, 0.0).sum())
+    dep = {r["variable"]: float(r["share_of_total"]) for r in csv.DictReader(open(ROOT / "library" / "datasets" / "puget-sound-tract-departure-times" /
+                                                                                  "departure_times_region.csv", newline="", encoding="utf-8"))}
+    hour_share = dep["B08302_007"] + dep["B08302_008"]  # the region's workers leaving 7:00-7:59 a.m.: the rate above already includes this share
     out = [{"measure": "peak_hour_vehicles_removed_per_new_transit_commuter", "value": round(veh, 4)},
            {"measure": "delay_saved_min_per_new_transit_commuter", "value": round(k, 3)},
            {"measure": "external_delay_min_per_peak_hour_vehicle_new_riders", "value": round(k / veh, 2)},
            {"measure": "external_delay_min_per_peak_hour_car_trip_all_car_commuters", "value": round(mean_ext_car, 2)},
+           {"measure": "delay_saved_min_per_new_transit_commuter_leaving_7_to_8", "value": round(k / hour_share, 3)},
            {"measure": "mean_one_minus_p_on_transit_commuters", "value": round(f_semi, 4)},
            {"measure": "pairs_used", "value": int(good.sum())}]
     with open(HERE / "commute_externality.csv", "w", newline="", encoding="utf-8") as f:
