@@ -137,7 +137,7 @@ def main():
     steps.append({"step": "transit trip found on the period's network", "trips": int(t.transit_ok.sum()),
                   "transit_trips": int(((t.transit_ok == 1) & (t.transit == 1)).sum())})
     print(steps[-1], flush=True)
-    keepcols = ["trip_id", "survey_year", "household_id", "person_id", "trip_weight", "transit", "purpose", "dest_purpose_cat", "origin_purpose_cat",
+    keepcols = ["trip_id", "survey_year", "household_id", "person_id", "trip_weight", "transit", "mode_class", "purpose", "dest_purpose_cat", "origin_purpose_cat",
                 "origin_tract_2020", "dest_tract_2020", "period", "travel_dow", "depart_time_hour", "depart_time_minute", "distance_miles",
                 "hh_vehicles", "hh_adults", "hh_size", "income_group", "zero_vehicle", "car_min", "car_delay_min", "transit_ok"] + cols + \
                ["ln_job_density_dest", "ln_dist_downtown_dest", "ln_jobs_in_tract_dest", "ln_pop_density_orig"]

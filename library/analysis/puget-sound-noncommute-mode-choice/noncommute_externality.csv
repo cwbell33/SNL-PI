@@ -1,0 +1,7 @@
+period,vehicles_per_person_trip,share_of_new_riders_in_the_peak_hour,mean_external_delay_min_when_in_peak_hour,delay_saved_min_per_new_transit_trip
+early,0.705,0.0,0.0,0.0
+peak,0.705,0.477,4.06,1.365
+midday,0.705,0.0,0.0,0.0
+pm,0.705,0.324,3.07,0.703
+evening,0.705,0.0,0.0,0.0
+night,0.705,0.0,0.0,0.0

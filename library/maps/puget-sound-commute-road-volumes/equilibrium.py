@@ -212,6 +212,9 @@ def main():
                     "earlier run from raw/ue_directions<suffix>.csv and write its skims")
     ap.add_argument("--lots-only", action="store_true", help="with --skims-only: write only the park-and-ride "
                     "lot skims")
+    ap.add_argument("--external", action="store_true", help="with --skims-only: write raw/external_delay<suffix>.npz, "
+                    "for each tract pair the minutes of delay one more vehicle on its fastest route adds for all the "
+                    "other vehicles (commuters and background) at that run's equilibrium")
     args = ap.parse_args()
     args.skims = args.skims or args.skims_only
     with open(RAW / "graph.pickle", "rb") as f:  # our own file, written by assign.py
@@ -307,6 +310,13 @@ def main():
                                           for e, a in enumerate(r_)), "that run's road directions don't match"
         # times were written to 3 decimals; congested is never below free-flow, so the max restores tiny ones
         t_eq = np.maximum(t0, [float(a["equilibrium_min"]) for a in r_])
+        if args.external:
+            vol = np.array([float(a["volume_equilibrium"]) + float(a["background_volume"]) for a in r_])
+            # a vehicle added on a road direction slows every vehicle there: marginal external delay = volume x dt/dvolume
+            # (BPR: t = t0 (1 + alpha (v/cap)^beta), so dt/dv = t0 alpha beta (v/cap)^(beta-1) / cap), in minutes per vehicle
+            ext = np.where(congests, vol * t0 * ALPHA * BETA * (vol / cap) ** (BETA - 1) / cap, 0.0)
+            write_external(G, t_eq, ext, keys, n, names, left_out, home_points, work_points, suffix)
+            return
         if not args.lots_only:
             write_skims(G, t0, t_eq, names, left_out, home_points, work_points, suffix)
         write_lot_skims(G, t0, t_eq, names, left_out, home_points, tree, main_part, suffix)
@@ -478,6 +488,51 @@ def write_skims(G, t0, t, names, left_out, home_points, work_points, suffix):
         print(f"Skims, {label}: done")
     np.savez_compressed(RAW / f"car_skims{suffix}.npz", tracts=np.array(names), **out)
     print(f"Wrote raw/car_skims{suffix}.npz")
+
+
+def write_external(G, t, ext, keys, n, names, left_out, home_points, work_points, suffix):
+    """For each pair of tracts, the external delay (minutes, summed over all other vehicles) of one more vehicle on the
+    fastest congested route: the route's roads' marginal external delays added up, averaged over the home tract's
+    points (by their workers) and the work tract's points (by their jobs) as write_skims does."""
+    T = len(names)
+    col = {}
+    for j, w in enumerate(names):
+        if w not in left_out:
+            for node, share in work_points[w]:
+                col.setdefault(node, []).append((j, share))
+    nodes = np.array(sorted(col))
+    W = np.zeros((len(nodes), T))
+    for k, node in enumerate(nodes):
+        for j, share in col[node]:
+            W[k, j] += share
+    G.data = t.copy()
+    M = np.full((T, T), np.nan)
+    for i, h in enumerate(names):
+        if h in left_out:
+            continue
+        pts = home_points[h]
+        row = np.zeros(T)
+        for src, share in pts:
+            dist, pred = dijkstra(G, indices=src, return_predecessors=True)
+            cum = np.zeros(len(nodes))
+            cur = nodes.copy()
+            pos = np.arange(len(nodes))
+            alive = np.isfinite(dist[cur]) & (cur != src)
+            cur, pos = cur[alive], pos[alive]
+            while len(cur):  # walk every work point back to the home point, adding each road direction's external delay
+                p = pred[cur]
+                cum[pos] += ext[np.searchsorted(keys, p.astype(np.int64) * n + cur)]
+                more = p != src
+                cur, pos = p[more], pos[more]
+            ok = np.isfinite(dist[nodes])
+            row += share * np.where(W.sum(axis=0) > 0, (np.where(ok, cum, 0)[:, None] * W).sum(axis=0) /
+                                    np.maximum((ok[:, None] * W).sum(axis=0), 1e-12), np.nan)
+        M[i] = row
+        if (i + 1) % 100 == 0:
+            print(f"External delay: {i + 1} of {T} home tracts", flush=True)
+    np.fill_diagonal(M, np.nan)
+    np.savez_compressed(RAW / f"external_delay{suffix}.npz", tracts=np.array(names), external_min=M)
+    print(f"Wrote raw/external_delay{suffix}.npz")
 
 
 def write_lot_skims(G, t0, t, names, left_out, home_points, tree, main_part, suffix):

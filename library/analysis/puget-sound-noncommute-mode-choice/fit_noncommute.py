@@ -141,6 +141,47 @@ def auc(score, y):
     return float((r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
 
 
+EXTERNAL = HERE.parents[1] / "maps" / "puget-sound-commute-road-volumes" / "raw" / "external_delay.npz"
+VEHICLES_PER_PERSON_TRIP = {"Drive SOV": 1.0, "Drive HOV2": 0.5, "Drive HOV3+": 1 / 3}  # HOV3+ taken as three people: an assumption
+
+
+def externality(t, p):
+    """Minutes of delay a new transit trip takes off the other vehicles on the road, by part of the day, from the road model's marginal external
+    delay of each tract pair (maps/puget-sound-commute-road-volumes, equilibrium.py --skims-only --external, 7-8 a.m.): for a trip that departs in
+    the model's peak hour (7:00-7:59 a.m.; the afternoon peak hour 17:00-17:59 is taken as its mirror, the pair reversed) the pair's external
+    delay, for every other trip nothing. A switch from car to transit removes a vehicle with the chance that a car person-trip is a vehicle trip
+    (drive alone 1, with one other 1/2, with two or more 1/3). New riders are the trips with the most to gain: each trip counts p(1-p) of the
+    model's chance p of transit. Writes noncommute_externality.csv."""
+    if not EXTERNAL.exists():
+        print("no external delay file: externality skipped")
+        return
+    z = np.load(EXTERNAL, allow_pickle=True)
+    pos = {c: k for k, c in enumerate(z["tracts"].tolist())}
+    M = z["external_min"]
+    o = t.origin_tract_2020.map(pos).to_numpy()
+    d = t.dest_tract_2020.map(pos).to_numpy()
+    ext = np.zeros(len(t))
+    am = ((t.period == "peak") & (t.depart_time_hour == 7)).to_numpy()
+    pm = ((t.period == "pm") & (t.depart_time_hour == 17)).to_numpy()
+    ext[am] = M[o[am], d[am]]
+    ext[pm] = M[d[pm], o[pm]]
+    ext = np.nan_to_num(ext, nan=0.0)
+    car = t[t.transit == 0].mode_class.map(VEHICLES_PER_PERSON_TRIP)
+    veh = float(car.mean())
+    w = p * (1 - p)
+    rows = []
+    for per_name in ["early", "peak", "midday", "pm", "evening", "night"]:
+        s = (t.period == per_name).to_numpy()
+        k = float((w[s] * ext[s]).sum() / w[s].sum()) * veh
+        inhour = am if per_name == "peak" else pm if per_name == "pm" else np.zeros(len(t), bool)
+        rows.append({"period": per_name, "vehicles_per_person_trip": round(veh, 3),
+                     "share_of_new_riders_in_the_peak_hour": round(float(w[s & inhour].sum() / w[s].sum()), 3),
+                     "mean_external_delay_min_when_in_peak_hour": round(float((w[s & inhour] * ext[s & inhour]).sum() / max(w[s & inhour].sum(), 1e-12)), 2),
+                     "delay_saved_min_per_new_transit_trip": round(k, 3)})
+    pd.DataFrame(rows).to_csv(HERE / "noncommute_externality.csv", index=False, lineterminator="\n")
+    print(pd.DataFrame(rows).to_string(index=False))
+
+
 def main():
     t = prepare()
     print(f"{len(t):,} trips with a transit option, {int(t.transit.sum()):,} on transit")
@@ -206,6 +247,7 @@ def main():
                    "semi_elasticity_high": round(-(b - 1.96 * se) * f, 5)})
     pd.DataFrame(wr).to_csv(HERE / "noncommute_wait_response.csv", index=False, lineterminator="\n")
     print(pd.DataFrame(wr).to_string(index=False))
+    externality(t, p4)
     # held-out waves
     tr = t.survey_year.isin([2017, 2019]).to_numpy()
     cols_v = [c for c in main_cols if c not in WAVE]

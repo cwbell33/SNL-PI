@@ -1,0 +1,7 @@
+measure,value
+peak_hour_vehicles_removed_per_new_transit_commuter,0.1261
+delay_saved_min_per_new_transit_commuter,2.404
+external_delay_min_per_peak_hour_vehicle_new_riders,19.05
+external_delay_min_per_peak_hour_car_trip_all_car_commuters,15.5
+mean_one_minus_p_on_transit_commuters,0.7024
+pairs_used,250512
