@@ -2,14 +2,16 @@
 
 Run from the repository folder (needs the transit map's feeds and the Metro, NHTS, NTD, USDOT and ACS income datasets):
 
-    python library/analysis/puget-sound-transit-service-priorities/off_peak_existing_riders.py
+    python library/analysis/puget-sound-transit-service-priorities/off_peak_existing_riders.py [--timing=nhts]
 
 For every King County Metro route that runs in a part of the weekday (early 5:00-6:45, morning peak 6:45-8:45, midday 8:45-15:00, PM 15:00-18:30,
 evening 18:30-22:00, night 22:00-5:00) with a gap between trips (headway) longer than a target but no more than 60 minutes (so the route runs through that part of the day), it adds the trips that bring the headway down to
 the target (15 or 30 minutes) in that part of the day, in each direction. Riders already on the route (not new ones: no demand response) wait
 less. Per boarding the wait is half the headway, at most 30 minutes (as in transit_assign.py); a route's boardings are its average weekday rides
-in fall 2024 (Metro's System Evaluation, all purposes), spread over the parts of the day it runs by NHTS 2022's national timing of weekday transit trips,
-commutes and other trips separately, then combined by the survey's share of commutes (as service_priorities.py did for riders who are not commuting).
+in fall 2024 (Metro's System Evaluation, all purposes), spread over the parts of the day it runs (renormalised over the parts it serves) by the timing of
+weekday transit trips in the PSRC household travel survey, 2017-2025, weighted ([transit_trips_by_period.csv](../../datasets/psrc-household-travel-survey/));
+--timing=nhts uses NHTS 2022's national timing instead, commutes and other trips separately and combined by the survey's share of commutes, as the first
+version did (outputs with _nhts_timing in their names).
 Cost is the added trips times the route's scheduled revenue hours per trip (the timetable's first departure to last arrival, summed over the
 weekday, divided by the trips) at the NTD cost per revenue hour. Benefit is clock hours of waiting saved at the Seattle-scaled value of time ($27.68
 an hour), and, as a second figure, the same hours counted at PERCEIVED times that (the mode-choice model's weight on morning waiting in minutes of
@@ -31,6 +33,9 @@ sys.path.insert(0, str(HERE))
 import service_priorities as sp  # noqa: E402
 import transit_assign as ta  # noqa: E402
 
+TIMING = "nhts" if "--timing=nhts" in sys.argv else "psrc"
+SUFFIX = "_nhts_timing" if TIMING == "nhts" else ""
+PSRC_PERIODS = ROOT / "library" / "datasets" / "psrc-household-travel-survey" / "transit_trips_by_period.csv"
 TARGETS = [15.0, 30.0]
 MAX_HEADWAY_NOW = 60.0  # only routes that already run at least hourly through the band (mean of directions)
 PERCEIVED = 1.64  # minutes of riding per minute of waiting, the model's morning weight at a 35-minute ride (an assumption for the off-peak)
@@ -52,10 +57,18 @@ def shares(purpose):
             "evening": 0.5 * h[18] + h[19] + h[20] + h[21], "night": sum(h[x] for x in (22, 23, 0, 1, 2, 3, 4))}
 
 
+def psrc_shares():
+    d = pd.read_csv(PSRC_PERIODS)
+    return d[d.purpose == "all"].set_index("period").weighted_share.astype(float).to_dict()
+
+
 def main():
     stops, routes, patterns, service, route_hours = ta.load_feeds()
-    _, commute_share = sp.band_shares()
-    s_commute, s_other = shares("commute (home-based work)"), shares("other")
+    if TIMING == "nhts":
+        _, commute_share = sp.band_shares()
+        s_commute, s_other = shares("commute (home-based work)"), shares("other")
+    else:
+        commute_share, s_all = float("nan"), psrc_shares()
     cost, value = sp.cost_per_hour(), sp.values_of_time()[1]
     rides = pd.read_csv(sp.METRO, dtype={"route": str}).set_index("route").rides_fall_2024
     # per route and direction: the typical (median over stops) departures in each band, and the busiest stop's departures in the day
@@ -75,13 +88,20 @@ def main():
         hours_per_trip = route_hours.get(rid, 0.0) / trips_day if trips_day else 0.0
         n = {b: {d: float(np.median(cnt[(rid, d)][b])) for d in dirs} for b in BANDS}
         live = [b for b in BANDS if any(n[b][d] > 0 for d in dirs)]
-        tc, to = sum(s_commute[b] for b in live), sum(s_other[b] for b in live)
-        if tc <= 0 or to <= 0:
-            continue
+        if TIMING == "nhts":
+            tc, to = sum(s_commute[b] for b in live), sum(s_other[b] for b in live)
+            if tc <= 0 or to <= 0:
+                continue
+            share = {b: commute_share * s_commute[b] / tc + (1 - commute_share) * s_other[b] / to for b in live}
+        else:
+            ta_ = sum(s_all[b] for b in live)
+            if ta_ <= 0:
+                continue
+            share = {b: s_all[b] / ta_ for b in live}
         for b in live:
             lo, hi = BANDS[b]
             length = hi - lo
-            boardings = rides[info["route"]] * (commute_share * s_commute[b] / tc + (1 - commute_share) * s_other[b] / to)
+            boardings = rides[info["route"]] * share[b]
             for target in TARGETS:
                 saved, added, ndir = 0.0, 0.0, 0
                 for d in dirs:
@@ -106,7 +126,7 @@ def main():
                              "ratio_clock": round(clock_hours * value / c, 3) if c else np.nan,
                              "ratio_perceived": round(clock_hours * PERCEIVED * value / c, 3) if c else np.nan})
     d = pd.DataFrame(rows).sort_values(["target_headway_min", "ratio_clock"], ascending=[True, False])
-    d.to_csv(HERE / "off_peak_existing_riders.csv", index=False, lineterminator="\n")
+    d.to_csv(HERE / f"off_peak_existing_riders{SUFFIX}.csv", index=False, lineterminator="\n")
     out = []
     for (t, b), g in d.groupby(["target_headway_min", "band"]):
         out.append({"target_headway_min": t, "band": b, "routes": len(g), "added_revenue_hours": round(g.added_revenue_hours.sum(), 1),
@@ -115,9 +135,9 @@ def main():
                     "ratio_perceived": round(g.clock_hours_saved.sum() * PERCEIVED * value / g.cost_dollars.sum(), 3),
                     "routes_with_ratio_clock_at_least_1": int((g.ratio_clock >= 1).sum())})
     s = pd.DataFrame(out)
-    s.to_csv(HERE / "off_peak_existing_riders_summary.csv", index=False, lineterminator="\n")
+    s.to_csv(HERE / f"off_peak_existing_riders_summary{SUFFIX}.csv", index=False, lineterminator="\n")
     pd.set_option("display.width", 220)
-    print(f"value of time ${value:.2f}/h, cost ${cost:.2f}/revenue hour, commute share of rides {commute_share:.2f}, routes {d.route.nunique()}")
+    print(f"value of time ${value:.2f}/h, cost ${cost:.2f}/revenue hour, timing {TIMING}, routes {d.route.nunique()}")
     print(s.to_string(index=False))
     for t in TARGETS:
         print(f"\nbest route-bands at {t:g} minutes")

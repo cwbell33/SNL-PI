@@ -130,13 +130,14 @@ def summarise():
         m = m + 1440 if m < 300 else m  # trips after midnight belong to the night of the previous day
         name = next(n for n, a, b in periods if a <= m < b)
         wt = float(t["trip_weight"]) if t["trip_weight"] else 0.0
-        per[(grp, name)][0] += 1
-        per[(grp, name)][1] += wt
-        ptot[grp] += wt
+        for g in (grp, "all"):
+            per[(g, name)][0] += 1
+            per[(g, name)][1] += wt
+            ptot[g] += wt
     with open(HERE / "transit_trips_by_period.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["purpose", "period", "weighted_share", "unweighted_trips"])
-        for grp in ("work", "other"):
+        for grp in ("work", "other", "all"):
             for name, a, b in periods:
                 n, wt = per.get((grp, name), [0, 0.0])
                 w.writerow([grp, name, f"{wt / ptot[grp]:.4f}" if ptot[grp] else "", n if n >= 10 else "<10"])

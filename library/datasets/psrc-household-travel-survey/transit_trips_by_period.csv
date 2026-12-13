@@ -11,3 +11,9 @@ other,midday,0.4414,3162
 other,pm,0.3141,2743
 other,evening,0.0895,1371
 other,night,0.0142,300
+all,early,0.0737,846
+all,peak,0.1579,2939
+all,midday,0.3382,4594
+all,pm,0.3355,5239
+all,evening,0.0763,1810
+all,night,0.0183,400

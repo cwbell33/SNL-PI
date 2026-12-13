@@ -33,7 +33,7 @@ It is here to answer what the commute-only data cannot: when transit riders actu
 - **Boardings are not counted.** A trip on transit is one record whatever the transfers; I did not check how PSRC records them (the table has linked-trip fields that were not downloaded).
 - Weights are PSRC's; I have not checked how they were built.
 
-Used by: nothing yet (the next use is local timing in [the existing-riders estimate](../../analysis/puget-sound-transit-service-priorities/README.md) and a non-commute mode-choice model).
+Used by: [the existing-riders off-peak estimate](../../analysis/puget-sound-transit-service-priorities/README.md) (timing of transit trips by part of the day). Next: a non-commute mode-choice model.
 
 To rerun: `python library/datasets/psrc-household-travel-survey/fetch.py` from the repository folder (about 20 minutes, 126 MB into `raw/`; `--summarise` rebuilds the three summary tables from `raw/` alone). Tested 2026-12-13.
 
