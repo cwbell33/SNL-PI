@@ -459,15 +459,21 @@ def main():
                     "in place of the travel-time dataset's: for example archived feeds from an earlier year")
     ap.add_argument("--keep-stops", help="CSV of agency, route, stop_name: on those routes only the listed stops exist (a station "
                     "that had not opened yet; Link in an earlier period). Combine with --more-service rows of change -1 to drop whole routes")
+    ap.add_argument("--window", help="START,END as H:MM,H:MM (24-hour clock; after 24:00 for the night): build the network from the trips that "
+                    "start their route in this part of the day, in place of the morning window 6:45 to 8:45, so waits and paths are those of that time "
+                    "(headway = window length over trips). A scenario: the base files are left alone, so give a --tag.")
     ap.add_argument("--offpeak-weight", type=float, default=0.0, help="also count, at each boarding, the waiting the trip would "
                     "have at midday, in the PM peak, in the evening and at night (the mean of the four, half the headway "
                     "each) at this many minutes of riding per minute, so paths avoid routes that stop running")
     args = ap.parse_args()
-    global DATE, FEEDS
+    global DATE, FEEDS, WINDOW
     if args.date:
         DATE = dt.date.fromisoformat(args.date)
     if args.feeds_dir:
         FEEDS = Path(args.feeds_dir)
+    if args.window:
+        a, b = (x.split(":") for x in args.window.split(","))
+        WINDOW = (int(a[0]) * 60 + int(a[1]), int(b[0]) * 60 + int(b[1]))
     tag = args.tag
     w_wait, w_walk, w_board = (float(x) for x in args.path_weights.split(","))
     default_paths = (w_wait, w_walk, w_board) == (1.0, 1.0, 0.0) and not args.offpeak_weight
@@ -661,7 +667,7 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["route_key", "direction", "position", "from_stop", "to_stop", "riders", "km"])
         w.writerows(rows)
-    scenario = bool(args.speed_up or args.more_service or args.keep_stops or not default_paths or args.date or args.feeds_dir)  # a scenario leaves the base network's shared files alone
+    scenario = bool(args.speed_up or args.more_service or args.keep_stops or not default_paths or args.date or args.feeds_dir or args.window)  # a scenario leaves the base network's shared files alone
     if not scenario:
         write_route_headways(HERE / "route_headways.csv", routes, service)
     if not scenario:
