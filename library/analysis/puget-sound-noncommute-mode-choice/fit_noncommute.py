@@ -188,6 +188,24 @@ def main():
         ss = dict(zip(m["terms"], m["se"]))
         keys = [k for k in ("ln_ride", "ln_car", "wait_min", "wait_peak", "wait_other", "walk_min", "boardings", "zero_vehicle") if k in bb]
         print(m["name"], {k: f"{bb[k]:.3f} ({ss[k]:.3f})" for k in keys})
+    # how much a minute of waiting shortens costs in transit trips, by part of the day (model 4: peaks and other times have their own weight):
+    # for a logit, d ln(trips) / d wait = b x (1 - p) on average over the transit trips, i.e. f = sum p(1-p) / sum p, with p the predicted chance of transit
+    Z4 = np.column_stack([np.ones(len(t)), t[cols4].to_numpy(float)])
+    p4 = 1 / (1 + np.exp(-(Z4 @ m4["coef"])))
+    b4 = dict(zip(m4["terms"], m4["coef"]))
+    s4 = dict(zip(m4["terms"], m4["se"]))
+    wr = []
+    for per_name in ["early", "peak", "midday", "pm", "evening", "night"]:
+        sel = (t.period == per_name).to_numpy()
+        f = float((p4[sel] * (1 - p4[sel])).sum() / p4[sel].sum())
+        key = "wait_peak" if per_name in ("peak", "pm") else "wait_other"
+        b, se = float(b4[key]), float(s4[key])
+        wr.append({"period": per_name, "trips": int(sel.sum()), "transit_trips": int(t.transit[sel].sum()), "predicted_transit_share": round(float(p4[sel].mean()), 4),
+                   "mean_one_minus_p_on_transit": round(f, 4), "wait_coefficient": round(b, 5), "wait_se": round(se, 5),
+                   "semi_elasticity_per_minute": round(-b * f, 5), "semi_elasticity_low": round(max(-(b + 1.96 * se) * f, 0.0), 5),
+                   "semi_elasticity_high": round(-(b - 1.96 * se) * f, 5)})
+    pd.DataFrame(wr).to_csv(HERE / "noncommute_wait_response.csv", index=False, lineterminator="\n")
+    print(pd.DataFrame(wr).to_string(index=False))
     # held-out waves
     tr = t.survey_year.isin([2017, 2019]).to_numpy()
     cols_v = [c for c in main_cols if c not in WAVE]

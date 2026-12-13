@@ -15,7 +15,9 @@ version did (outputs with _nhts_timing in their names).
 Cost is the added trips times the route's scheduled revenue hours per trip (the timetable's first departure to last arrival, summed over the
 weekday, divided by the trips) at the NTD cost per revenue hour. Benefit is clock hours of waiting saved at the Seattle-scaled value of time ($27.68
 an hour), and, as a second figure, the same hours counted at PERCEIVED times that (the mode-choice model's weight on morning waiting in minutes of
-riding per minute, about 1.6; its off-peak weight is not estimated well, so this is an assumption). Writes off_peak_existing_riders.csv (one row
+riding per minute, about 1.6; its off-peak weight is not estimated well, so this is an assumption). New riders: the non-commute model's response of transit trips to waiting (noncommute_wait_response.csv) is applied to the boardings
+that are not on work trips (the survey's share in each part of the day), as a logit semi-elasticity per minute of waiting saved, with its 95% range from the
+waiting coefficient's standard error; each new rider gains half the minutes saved (rule of half) and counts in "with new riders"; work trips get none. Writes off_peak_existing_riders.csv (one row
 per route, part of the day and target) and off_peak_existing_riders_summary.csv (by part of the day and target).
 """
 import sys
@@ -36,6 +38,7 @@ import transit_assign as ta  # noqa: E402
 TIMING = "nhts" if "--timing=nhts" in sys.argv else "psrc"
 SUFFIX = "_nhts_timing" if TIMING == "nhts" else ""
 PSRC_PERIODS = ROOT / "library" / "datasets" / "psrc-household-travel-survey" / "transit_trips_by_period.csv"
+WAIT_RESPONSE = ROOT / "library" / "analysis" / "puget-sound-noncommute-mode-choice" / "noncommute_wait_response.csv"
 TARGETS = [15.0, 30.0]
 MAX_HEADWAY_NOW = 60.0  # only routes that already run at least hourly through the band (mean of directions)
 PERCEIVED = 1.64  # minutes of riding per minute of waiting, the model's morning weight at a 35-minute ride (an assumption for the off-peak)
@@ -62,8 +65,18 @@ def psrc_shares():
     return d[d.purpose == "all"].set_index("period").weighted_share.astype(float).to_dict()
 
 
+def nonwork_shares():
+    """Share of transit trips in each part of the day that are not work trips (neither end the workplace), from the survey's unweighted counts."""
+    d = pd.read_csv(PSRC_PERIODS, dtype={"unweighted_trips": str})
+    d["n"] = d.unweighted_trips.str.replace("<10", "5").astype(float)
+    n = d.pivot(index="period", columns="purpose", values="n")
+    return (n["other"] / (n["work"] + n["other"])).to_dict()
+
+
 def main():
     stops, routes, patterns, service, route_hours = ta.load_feeds()
+    wr = pd.read_csv(WAIT_RESPONSE).set_index("period")
+    nonwork = nonwork_shares()
     if TIMING == "nhts":
         _, commute_share = sp.band_shares()
         s_commute, s_other = shares("commute (home-based work)"), shares("other")
@@ -117,14 +130,24 @@ def main():
                 h_now = np.mean([length / n[b][d] for d in dirs if n[b][d] > 0])
                 if h_now > MAX_HEADWAY_NOW:
                     continue  # the route runs in only part of this band: a case about longer hours, not frequency
+                dwait = saved / ndir  # minutes of waiting saved per boarding
                 clock_hours = boardings * saved / ndir / 60
+                # new riders: the non-commute model's response of transit trips to a shorter wait (semi-elasticity per minute, a logit), applied to the
+                # boardings that are not on work trips; each gains half the minutes saved (rule of half). Work trips get no new riders here.
+                base_nw = boardings * nonwork[b]
+                new = {k: base_nw * (np.exp(wr.loc[b, f"semi_elasticity{k}"] * dwait) - 1) for k in ("_low", "_per_minute", "_high")}
+                new_trips = new["_per_minute"]
+                total_hours = clock_hours + 0.5 * new_trips * dwait / 60
                 c = added * hours_per_trip * cost
                 rows.append({"route": info["route"], "band": b, "target_headway_min": target, "headway_now_min": round(h_now, 1),
-                             "weekday_rides": round(rides[info["route"]]), "boardings_in_band": round(boardings, 1),
+                             "wait_saved_min": round(dwait, 2), "weekday_rides": round(rides[info["route"]]), "boardings_in_band": round(boardings, 1),
                              "added_trips": round(added, 2), "added_revenue_hours": round(added * hours_per_trip, 2),
                              "cost_dollars": round(c), "clock_hours_saved": round(clock_hours, 2),
                              "ratio_clock": round(clock_hours * value / c, 3) if c else np.nan,
-                             "ratio_perceived": round(clock_hours * PERCEIVED * value / c, 3) if c else np.nan})
+                             "ratio_perceived": round(clock_hours * PERCEIVED * value / c, 3) if c else np.nan,
+                             "new_trips": round(new_trips, 2), "new_trips_low": round(new["_low"], 2), "new_trips_high": round(new["_high"], 2),
+                             "ratio_clock_with_new_riders": round(total_hours * value / c, 3) if c else np.nan,
+                             "cost_per_new_trip": round(c / new_trips) if new_trips > 0.01 else np.nan})
     d = pd.DataFrame(rows).sort_values(["target_headway_min", "ratio_clock"], ascending=[True, False])
     d.to_csv(HERE / f"off_peak_existing_riders{SUFFIX}.csv", index=False, lineterminator="\n")
     out = []
@@ -133,7 +156,10 @@ def main():
                     "cost_dollars": int(g.cost_dollars.sum()), "clock_hours_saved": round(g.clock_hours_saved.sum(), 1),
                     "ratio_clock": round(g.clock_hours_saved.sum() * value / g.cost_dollars.sum(), 3),
                     "ratio_perceived": round(g.clock_hours_saved.sum() * PERCEIVED * value / g.cost_dollars.sum(), 3),
-                    "routes_with_ratio_clock_at_least_1": int((g.ratio_clock >= 1).sum())})
+                    "routes_with_ratio_clock_at_least_1": int((g.ratio_clock >= 1).sum()),
+                    "new_trips": round(g.new_trips.sum(), 1), "new_trips_low": round(g.new_trips_low.sum(), 1), "new_trips_high": round(g.new_trips_high.sum(), 1),
+                    "cost_per_new_trip": round(g.cost_dollars.sum() / g.new_trips.sum()) if g.new_trips.sum() > 0.01 else np.nan,
+                    "ratio_clock_with_new_riders": round((g.clock_hours_saved.sum() + (g.new_trips * 0).sum() + (0.5 * g.new_trips * g.wait_saved_min / 60).sum()) * value / g.cost_dollars.sum(), 3)})
     s = pd.DataFrame(out)
     s.to_csv(HERE / f"off_peak_existing_riders_summary{SUFFIX}.csv", index=False, lineterminator="\n")
     pd.set_option("display.width", 220)
