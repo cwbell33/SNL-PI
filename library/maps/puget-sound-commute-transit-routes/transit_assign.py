@@ -402,10 +402,19 @@ def main():
                     "waiting counts WAIT minutes of riding, a minute walking WALK, and each boarding adds BOARDING "
                     "minutes (so a transfer costs its wait times WAIT plus BOARDING). The default 1,1,0 is the quickest "
                     "path on the clock. Trips are still reported in clock minutes.")
+    ap.add_argument("--date", help="service date to build the network for, YYYY-MM-DD (default the Wednesday in the current feeds, "
+                    "13 January 2027); use with --feeds-dir to build an older period's network")
+    ap.add_argument("--feeds-dir", help="folder with feeds.csv (columns source, file, and service dates) and the GTFS zips under raw/, "
+                    "in place of the travel-time dataset's: for example archived feeds from an earlier year")
     ap.add_argument("--offpeak-weight", type=float, default=0.0, help="also count, at each boarding, the waiting the trip would "
                     "have at midday, in the PM peak, in the evening and at night (the mean of the four, half the headway "
                     "each) at this many minutes of riding per minute, so paths avoid routes that stop running")
     args = ap.parse_args()
+    global DATE, FEEDS
+    if args.date:
+        DATE = dt.date.fromisoformat(args.date)
+    if args.feeds_dir:
+        FEEDS = Path(args.feeds_dir)
     tag = args.tag
     w_wait, w_walk, w_board = (float(x) for x in args.path_weights.split(","))
     default_paths = (w_wait, w_walk, w_board) == (1.0, 1.0, 0.0) and not args.offpeak_weight
