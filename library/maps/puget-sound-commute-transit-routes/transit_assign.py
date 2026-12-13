@@ -73,6 +73,7 @@ R5 = FEEDS / "raw" / "travel_times.csv"
 DATE = dt.date(2027, 1, 13)  # a Wednesday inside every feed's service dates (feeds.csv)
 WINDOW = (6 * 60 + 45, 8 * 60 + 45)  # first-stop departures counted, minutes after midnight
 WAIT_CAP = 30.0
+STOP_NAMES = {}  # stop key -> stop_name, filled by load_feeds (for --keep-stops)
 # Other times of day, in minutes after midnight of the service day (GTFS times run past 24:00 for late trips): the trips
 # at each stop in these periods give the off-peak and night frequencies. Night is 22:00 to 05:00 (late trips of this
 # service day, plus the early ones before 05:00).
@@ -134,6 +135,7 @@ def load_feeds():
         for r in read(z, "stops.txt").itertuples():
             if pd.notna(r.stop_lat):
                 stops[f"{key}:{r.stop_id}"] = (float(r.stop_lat), float(r.stop_lon))
+                STOP_NAMES[f"{key}:{r.stop_id}"] = str(r.stop_name)
         for r in read(z, "routes.txt").itertuples():
             name = r.route_short_name if isinstance(r.route_short_name, str) else r.route_long_name
             routes[f"{key}:{r.route_id}"] = {"agency": key, "route": str(name), "type": int(r.route_type)}
@@ -299,6 +301,9 @@ def more_service(path, routes, patterns, service=None, route_hours=None):
         for r in rules:
             if info["agency"] == r["agency"] and info["route"] == r["route"]:
                 change = float(r["trips_change"])
+                if change <= -0.999:  # the route did not exist: drop its patterns
+                    p["removed"] = True
+                    continue
                 trips = (WINDOW[1] - WINDOW[0]) / p["headway"]  # trips starting in the window, before the change
                 # Added revenue hours: the added trips times the scheduled time between a pattern's first and last stop.
                 hours[r["route"]] = hours.get(r["route"], 0.0) + change * trips * float(p["ride"].sum()) / 60
@@ -314,6 +319,31 @@ def more_service(path, routes, patterns, service=None, route_hours=None):
         print(f"More service: {r['agency']} route {r['route']}, trips {float(r['trips_change']):+.0%}; "
               f"added revenue hours in the morning window {hours.get(r['route'], 0.0):.2f}; "
               f"over the whole weekday {day:.2f}")
+
+
+def keep_stops(path, routes, patterns):
+    """Scenario: on the listed routes, only the listed stops (by stop name) exist: a station that had not opened yet. File: agency,
+    route,stop_name. A pattern is cut down to those stops (the ride time between two kept stops is the sum of the times between);
+    one left with fewer than two stops is dropped."""
+    keep = defaultdict(set)
+    for r in csv.DictReader(open(path, newline="", encoding="utf-8")):
+        keep[(r["agency"], r["route"])].add(r["stop_name"])
+    cut = 0
+    for p in patterns:
+        info = routes[p["route"]]
+        names = keep.get((info["agency"], info["route"]))
+        if names is None:
+            continue
+        idx = [k for k, st in enumerate(p["stops"]) if STOP_NAMES.get(st) in names]
+        if len(idx) < 2:
+            p["removed"] = True
+            continue
+        if len(idx) < len(p["stops"]):
+            ride = [float(p["ride"][a:b].sum()) for a, b in zip(idx[:-1], idx[1:])]
+            p["stops"] = tuple(p["stops"][k] for k in idx)
+            p["ride"] = np.array(ride)
+            cut += 1
+    print(f"Keep-stops: {cut} patterns cut down to the listed stops")
 
 
 def write_route_headways(path, routes, service):
@@ -410,6 +440,8 @@ def main():
                     "13 January 2027); use with --feeds-dir to build an older period's network")
     ap.add_argument("--feeds-dir", help="folder with feeds.csv (columns source, file, and service dates) and the GTFS zips under raw/, "
                     "in place of the travel-time dataset's: for example archived feeds from an earlier year")
+    ap.add_argument("--keep-stops", help="CSV of agency, route, stop_name: on those routes only the listed stops exist (a station "
+                    "that had not opened yet; Link in an earlier period). Combine with --more-service rows of change -1 to drop whole routes")
     ap.add_argument("--offpeak-weight", type=float, default=0.0, help="also count, at each boarding, the waiting the trip would "
                     "have at midday, in the PM peak, in the evening and at night (the mean of the four, half the headway "
                     "each) at this many minutes of riding per minute, so paths avoid routes that stop running")
@@ -427,6 +459,9 @@ def main():
     late_change = speed_up(args.speed_up, stops, routes, patterns) if args.speed_up else {}
     if args.more_service:
         more_service(args.more_service, routes, patterns, service, route_hours)
+    if args.keep_stops:
+        keep_stops(args.keep_stops, routes, patterns)
+    patterns = [p for p in patterns if not p.get("removed")]
     used = sorted({s for p in patterns for s in p["stops"] if s in stops})
     patterns = [p for p in patterns if all(s in stops for s in p["stops"])]
     sidx = {s: i for i, s in enumerate(used)}
@@ -609,7 +644,7 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["route_key", "direction", "position", "from_stop", "to_stop", "riders", "km"])
         w.writerows(rows)
-    scenario = bool(args.speed_up or args.more_service or not default_paths or args.date or args.feeds_dir)  # a scenario leaves the base network's shared files alone
+    scenario = bool(args.speed_up or args.more_service or args.keep_stops or not default_paths or args.date or args.feeds_dir)  # a scenario leaves the base network's shared files alone
     if not scenario:
         write_route_headways(HERE / "route_headways.csv", routes, service)
     if not scenario:

@@ -1,0 +1,14 @@
+model,term,coefficient,log_likelihood,pairs,bootstrap_se,ci95_low,ci95_high
+shift only,shift,0.02235,-128853.6,4882,,,
+"service changes, common shift",shift,-0.00138,-128771.2,4882,0.01982,-0.04558,0.03227
+"service changes, common shift",ln_ride,-0.16175,-128771.2,4882,0.10556,-0.39459,0.00885
+"service changes, common shift",wait_min,-0.00408,-128771.2,4882,0.00714,-0.01728,0.00897
+"service changes, common shift",wait_offpeak_weakest_min,-0.01226,-128771.2,4882,0.00372,-0.01992,-0.00618
+"service changes, common shift",walk_min,-0.0138,-128771.2,4882,0.00574,-0.02526,-0.00359
+"service changes, common shift",boardings,-0.06958,-128771.2,4882,0.05131,-0.17544,0.03369
+"service changes, shift for each destination",shift,-0.10666,-126059.8,4882,0.49161,-1.35575,0.72076
+"service changes, shift for each destination",ln_ride,-0.17884,-126059.8,4882,0.11453,-0.43801,-0.01205
+"service changes, shift for each destination",wait_min,-0.00204,-126059.8,4882,0.00792,-0.01688,0.01222
+"service changes, shift for each destination",wait_offpeak_weakest_min,-0.01039,-126059.8,4882,0.00394,-0.01827,-0.00279
+"service changes, shift for each destination",walk_min,-0.01274,-126059.8,4882,0.00626,-0.02541,-0.00056
+"service changes, shift for each destination",boardings,-0.06585,-126059.8,4882,0.0558,-0.17668,0.05246
