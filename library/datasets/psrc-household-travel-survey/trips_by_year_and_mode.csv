@@ -1,0 +1,54 @@
+survey_year,mode_class,trips
+2017,Bike,1183
+2017,Drive HOV2,10289
+2017,Drive HOV3+,6108
+2017,Drive SOV,16667
+2017,Missing Response,395
+2017,Other,526
+2017,Ride Hail,607
+2017,School Bus,354
+2017,Transit,5043
+2017,Walk,10489
+2019,Bike,1836
+2019,Drive HOV2,13869
+2019,Drive HOV3+,10767
+2019,Drive SOV,20000
+2019,Micromobility,21
+2019,Missing Response,213
+2019,Other,852
+2019,Ride Hail,1138
+2019,School Bus,344
+2019,Transit,6172
+2019,Walk,17643
+2021,Bike,135
+2021,Drive HOV2,2271
+2021,Drive HOV3+,1044
+2021,Drive SOV,4272
+2021,Micromobility,<10
+2021,Other,83
+2021,Ride Hail,27
+2021,School Bus,33
+2021,Transit,330
+2021,Walk,1816
+2023,Bike,1257
+2023,Drive HOV2,10722
+2023,Drive HOV3+,6867
+2023,Drive SOV,20287
+2023,Micromobility,111
+2023,Missing Response,481
+2023,Other,438
+2023,Ride Hail,312
+2023,School Bus,320
+2023,Transit,2504
+2023,Walk,12445
+2025,Bike,550
+2025,Drive HOV2,8991
+2025,Drive HOV3+,5860
+2025,Drive SOV,14497
+2025,Micromobility,160
+2025,Missing Response,533
+2025,Other,313
+2025,Ride Hail,183
+2025,School Bus,635
+2025,Transit,1779
+2025,Walk,5479

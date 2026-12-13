@@ -1,0 +1,13 @@
+purpose,period,weighted_share,unweighted_trips
+work,early,0.1579,643
+work,peak,0.2351,2084
+work,midday,0.1549,1432
+work,pm,0.3736,2496
+work,evening,0.0530,439
+work,night,0.0256,100
+other,early,0.0262,203
+other,peak,0.1145,855
+other,midday,0.4414,3162
+other,pm,0.3141,2743
+other,evening,0.0895,1371
+other,night,0.0142,300
