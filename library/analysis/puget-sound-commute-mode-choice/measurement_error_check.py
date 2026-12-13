@@ -12,7 +12,9 @@ the model beside the time term, which then estimates the weight as if the time w
 - riding time (ln of riding minutes of our network, with lateness): second measure ln of r5py's timetable-based transit time;
 - driving time (ln of free-flow plus congestion delay): second measure ln of the road model's own congested minutes, a separate
   routing of the same trips (r5py's free-flow time is the base of ours, so it would not do).
-Waiting, walking and boardings have no independent second measure and are left as they are. The sample is transit on foot only
+Waiting has a second measure if r5_wait_measure.py has run: the extra time r5py's timetable adds to a typical departure over its best one (the
+median less the 5th percentile, and the 25th less the 5th, of its transit times over 7:00 to 9:00). Walking, boardings and off-peak
+waiting have no independent second measure and are left as they are. The sample is transit on foot only
 (the instruments for driving to a lot are not the same objects), pairs where both second measures exist. Standard errors are
 from resampling home tracts (each draw redoes both steps). Writes measurement_error_check.csv.
 """
@@ -46,6 +48,25 @@ def demean(x, groups, iters=100):
     return x
 
 
+def r5_wait_instruments(d):
+    """Extra minutes r5py's timetable adds to a typical (median, and 25th percentile) departure over its best (5th), per pair, or None."""
+    path = HERE / "raw" / "transit_percentiles.csv"
+    if not path.exists():
+        return None
+    import pandas as pd
+    t = pd.read_csv(path, dtype={"from_id": str, "to_id": str})
+    cols = [c for c in t.columns if c.startswith("travel_time_p")]
+    p5, p25, p50 = (t[f"travel_time_p{q}"] for q in (5, 25, 50))
+    key = dict(zip(zip(t.from_id, t.to_id), zip((p50 - p5).to_numpy(), (p25 - p5).to_numpy())))
+    names = d["names"]
+    a = np.full((len(d["oi"]), 2), np.nan)
+    for k, (i, j) in enumerate(zip(d["oi"], d["dj"])):
+        v = key.get((names[i], names[j]))
+        if v is not None:
+            a[k] = v
+    return a
+
+
 def load_instruments(d):
     z = np.load(mc.CAR_SKIMS)
     pos = {t: k for k, t in enumerate(z["tracts"].tolist())}
@@ -72,12 +93,14 @@ def design_arrays(d, ks, extra=None):
     return Xp
 
 
-def control_function(Xp, ln_r5, ln_road, org, dst):
-    """Add first-stage residuals for the riding and driving terms; returns the extended design and first-stage partial R-squared."""
+def control_function(Xp, Zraw, org, dst, endo=(0, 1)):
+    """Add first-stage residuals for the endogenous terms (columns `endo` of Xp: riding, driving, and waiting if its instruments
+    exist), each regressed on all the instruments after removing home- and work-tract means; returns the extended design and
+    the first-stage partial R-squared of each."""
     groups = [org, dst]
-    Z = np.column_stack([demean(ln_r5, groups), demean(ln_road, groups)])
+    Z = np.column_stack([demean(Zraw[:, k], groups) for k in range(Zraw.shape[1])])
     resid, r2 = [], []
-    for col in (0, 1):  # ln_ride_min, ln_car_min
+    for col in endo:
         x = demean(Xp[:, col], groups)
         coef, *_ = np.linalg.lstsq(Z, x, rcond=None)
         e = x - Z @ coef
@@ -89,8 +112,11 @@ def control_function(Xp, ln_r5, ln_road, org, dst):
 def main():
     d, ks0, y0, tot0 = L.load()
     ln_r5, ln_road = load_instruments(d)
+    wi = r5_wait_instruments(d)
+    Zall = np.column_stack([ln_r5, ln_road] + ([wi[:, 0], wi[:, 1]] if wi is not None else []))
+    endo = (0, 1, 2) if wi is not None else (0, 1)
     X, ok = lm.design(d, FEATS)
-    keep = ok[0][ks0] & (tot0 > 0) & np.isfinite(ln_r5[ks0]) & np.isfinite(ln_road[ks0])
+    keep = ok[0][ks0] & (tot0 > 0) & np.isfinite(Zall[ks0]).all(axis=1)
     ks, y, tot = ks0[keep], y0[keep], tot0[keep]
     nt = len(d["names"])
     while True:  # home and work tracts with riders
@@ -104,14 +130,14 @@ def main():
     org = np.unique(d["oi"][ks], return_inverse=True)[1]
     dst = np.unique(d["dj"][ks], return_inverse=True)[1]
     Xp = design_arrays(d, ks)
-    r5, rd = ln_r5[ks], ln_road[ks]
+    Z = Zall[ks]
     print(f"{len(ks)} pairs, {int(org.max()) + 1} home tracts, {int(dst.max()) + 1} work tracts, {int(y.sum())} transit riders", flush=True)
     th_h, ll_h = fit(Xp, y, tot, org, dst, "home")
     th_w, ll_w = fit(Xp, y, tot, org, dst, "home and work")
-    Xcf, r2 = control_function(Xp, r5, rd, org, dst)
+    Xcf, r2 = control_function(Xp, Z, org, dst, endo)
     th_cf, ll_cf = fit(Xcf, y, tot, org, dst, "home and work")
-    print("first-stage partial R-squared (riding, driving):", np.round(r2, 3))
-    names = FEATS + ["first-stage residual, riding", "first-stage residual, driving"]
+    print("first-stage partial R-squared (riding, driving[, waiting]):", np.round(r2, 3))
+    names = FEATS + [f"first-stage residual, {FEATS[e]}" for e in endo]
     rows = [{"term": n, "home_baselines": round(th_h[i], 4) if i < len(th_h) else "",
              "home_and_work_baselines": round(th_w[i], 4) if i < len(th_w) else "",
              "home_and_work_with_instruments": round(th_cf[i], 4)} for i, n in enumerate(names)]
@@ -127,7 +153,7 @@ def main():
         idx = np.concatenate([by_home[h] for h in pick])
         new_org = np.concatenate([np.full(len(by_home[h]), i) for i, h in enumerate(pick)])
         try:
-            Xb, _ = control_function(Xp[idx], r5[idx], rd[idx], new_org, dst[idx])
+            Xb, _ = control_function(Xp[idx], Z[idx], new_org, dst[idx], endo)
             tw, _ = fit(Xp[idx], y[idx], tot[idx], new_org, dst[idx], "home and work")
             tc, _ = fit(Xb, y[idx], tot[idx], new_org, dst[idx], "home and work")
         except Exception as e:
@@ -145,13 +171,16 @@ def main():
             r["with_instruments_se"] = round(float(bc[:, i].std(ddof=1)), 4)
     cols = ["term", "home_baselines", "home_and_work_baselines", "home_and_work_se", "home_and_work_with_instruments",
             "with_instruments_se"]
+    if wi is None:
+        print("(no r5py wait measure: riding and driving only)")
     with open(HERE / "measurement_error_check.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
         w.writerow({"term": "log-likelihood", "home_baselines": round(ll_h, 1), "home_and_work_baselines": round(ll_w, 1),
                     "home_and_work_with_instruments": round(ll_cf, 1)})
-        w.writerow({"term": "first-stage partial R-squared, riding / driving", "home_and_work_with_instruments": f"{r2[0]:.3f} / {r2[1]:.3f}"})
+        w.writerow({"term": "first-stage partial R-squared, riding / driving / waiting",
+                    "home_and_work_with_instruments": " / ".join(f"{x:.3f}" for x in r2)})
     for r in rows:
         print(r)
 
