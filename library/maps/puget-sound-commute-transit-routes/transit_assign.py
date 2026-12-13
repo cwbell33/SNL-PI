@@ -292,28 +292,45 @@ def speed_up(path, stops, routes, patterns):
 
 
 def more_service(path, routes, patterns, service=None, route_hours=None):
-    """Scenario: more trips on a route, so shorter headways (waits). File: agency, route, trips_change (0.25 is
-    a quarter more trips on every pattern of the route, in both directions)."""
+    """Scenario: more trips on a route, so shorter headways (waits). File: agency, route, then either
+    - trips_change (0.25 is a quarter more trips on every pattern of the route, in both directions, at every time of day), or
+    - added_trips (leave trips_change blank): that many extra trips in each direction, in the morning window only, spread over
+      the direction's patterns in proportion to their trips there. Only the morning wait changes; service at other times of day
+      is left as it is."""
     rules = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
-    hours = {}
+    hours, added = {}, {}
+    span = WINDOW[1] - WINDOW[0]
     for p in patterns:
         info = routes[p["route"]]
         for r in rules:
             if info["agency"] == r["agency"] and info["route"] == r["route"]:
-                change = float(r["trips_change"])
+                if (r.get("added_trips") or "").strip():
+                    # trips starting in the window on all of this route's patterns in this direction, before the change
+                    total = sum(span / q["headway"] for q in patterns
+                                if q["route"] == p["route"] and q["dir"] == p["dir"])
+                    change = float(r["added_trips"]) / total if total > 0 else 0.0
+                    added[r["route"]] = added.get(r["route"], 0.0) + change * span / p["headway"]
+                else:
+                    change = float(r["trips_change"])
                 if change <= -0.999:  # the route did not exist: drop its patterns
                     p["removed"] = True
                     continue
-                trips = (WINDOW[1] - WINDOW[0]) / p["headway"]  # trips starting in the window, before the change
+                trips = span / p["headway"]  # trips starting in the window, before the change
                 # Added revenue hours: the added trips times the scheduled time between a pattern's first and last stop.
                 hours[r["route"]] = hours.get(r["route"], 0.0) + change * trips * float(p["ride"].sum()) / 60
                 p["headway"] /= 1 + change
     for r in rules:  # every period of the day gets the same share of trips
+        if (r.get("added_trips") or "").strip():
+            continue
         for k in service or {}:
             info = routes.get(k[0])
             if info and info["agency"] == r["agency"] and info["route"] == r["route"]:
                 service[k] = [n * (1 + float(r["trips_change"])) for n in service[k]]
     for r in rules:
+        if (r.get("added_trips") or "").strip():
+            print(f"More service: {r['agency']} route {r['route']}, {r['added_trips']} extra trip(s) per direction in the morning "
+                  f"window ({added.get(r['route'], 0.0):.2f} trips over all patterns); added revenue hours {hours.get(r['route'], 0.0):.2f}")
+            continue
         day = sum(h for k, h in (route_hours or {}).items()
                   if routes.get(k, {}).get("agency") == r["agency"] and routes[k]["route"] == r["route"]) * float(r["trips_change"])
         print(f"More service: {r['agency']} route {r['route']}, trips {float(r['trips_change']):+.0%}; "

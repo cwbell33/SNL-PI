@@ -31,7 +31,8 @@ import ctpp_fit as cf  # noqa: E402
 import log_model as lm  # noqa: E402
 import mode_choice as mc  # noqa: E402
 
-PAIR = ["ln_ride_min", "ln_car_min", "wait_min", "wait_offpeak_weakest_min", "walk_min", "boardings", "ln_job_density_work"]
+DESTINATION = ["ln_job_density_work", "ln_dist_downtown_work", "ln_jobs_in_tract_work"]
+PAIR = ["ln_ride_min", "ln_car_min", "wait_min", "wait_offpeak_weakest_min", "walk_min", "boardings"] + DESTINATION
 STAGE2 = ["constant", "ln_population_density_home", "park_and_ride_constant"]
 SEED = 2028
 

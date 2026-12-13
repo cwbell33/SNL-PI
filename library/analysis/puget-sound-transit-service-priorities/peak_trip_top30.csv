@@ -1,0 +1,4 @@
+case,added_revenue_hours,cost_dollars,commuter_hours_saved_weekday,benefit_dollars,ratio,new_transit_commuters,peak_car_trips_change
+"new model, trip kept where the pair's route did not change (floor)",53.75,13771,959.75,26563,1.93,712,-178.4
+"new model, all route changes counted",53.75,13771,1100.46,30457,2.21,719,-155.4
+"morning waiting weight at the panel's value (-0.004), floor",53.75,13771,128.85,3567,0.26,87,-21.7

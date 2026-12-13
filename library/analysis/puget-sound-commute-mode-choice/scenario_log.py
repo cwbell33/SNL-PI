@@ -11,7 +11,8 @@ transit_assign.py with --skims and a tag, for example:
 Options: --base=TAG (the base trips; default the files with no tag), --out=SUFFIX (name the outputs), --params=FILE (coefficients
 to use, default log_model_parameters.csv; log_model_within_parameters.csv is the within-destination version), --write-base (also write the
 base riders), and
---c:NAME=VALUE (repeatable) to set a coefficient by hand (a sensitivity), for example --c:wait_min=-0.02; the constant is then
+--same-path-only (count only a shorter wait on the trip the pair already had; a floor, since the network's path switches are
+noise), --c:NAME=VALUE (repeatable) to set a coefficient by hand (a sensitivity), for example --c:wait_min=-0.02; the constant is then
 moved so the base number of transit commuters stays where the fitted model puts it.
 
 For every observed 2024 commute between tracts (LODES), the chance of transit is worked out with the base trips and the
@@ -64,6 +65,21 @@ def main():
     else:
         d1 = d0
     assert np.array_equal(d0["oi"], d1["oi"]) and np.array_equal(d0["dj"], d1["dj"])
+    if "--same-path-only" in args and d1 is not d0:
+        # Count only a shorter wait on the trip the pair already had: where the quickest way (on foot, or by car to a lot) changed in
+        # riding, walking, boardings or lateness, keep the base's trip. The network chooses paths on a linear cost, the model values
+        # riding in logs, so a switch can look like a gain or a loss that is only the mismatch; this leaves it out.
+        for pre in ("", "pnr_"):
+            moved = np.zeros(len(d0["oi"]), bool)
+            for f in ("ride_min", "walk_min", "boardings", "mean_late_min"):
+                moved |= ~np.isclose(d0[pre + f], d1[pre + f], atol=1e-6)
+            moved |= d0["ok_pnr" if pre else "ok_skim"] != d1["ok_pnr" if pre else "ok_skim"]
+            print(f"--same-path-only: {int(moved.sum()):,} of {len(moved):,} pairs change {'the park-and-ride' if pre else 'the walk-access'} trip; kept as in the base")
+            for k in list(d1):
+                if (k.startswith("pnr_") == bool(pre)) and isinstance(d1[k], np.ndarray) and d1[k].shape == moved.shape \
+                        and k in d0 and not k.startswith(("oi", "dj")) and k not in ("w", "car_min", "car_delay_min") \
+                        and (k.endswith("_min") or k in ("boardings", "ok_pnr", "ok_skim", "pnr_boardings")):
+                    d1[k] = np.where(moved, d0[k], d1[k])
     X0, ok0 = lm.design(d0, features)
     X1, ok1 = lm.design(d1, features)
     lam = 0.0

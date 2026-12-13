@@ -12,7 +12,8 @@ park-and-ride lot), is
     + b_off * mean of the waiting minutes at midday, in the PM peak, in the evening and at night
     + b_walk * walking minutes
     + b_board * boardings
-    + b_job * ln(job density at work) + b_pop * ln(population density at home)
+    + b_job * ln(job density at work) + b_dist * ln(km from the work tract to downtown Seattle) + b_size * ln(jobs in the work tract)
+    + b_pop * ln(population density at home)
     + b_pnr * (1 if reached by driving to a lot)
 
 so the weight on a minute of riding on a trip is b_ride / riding minutes, which falls as the trip gets longer.
@@ -22,7 +23,8 @@ import numpy as np
 import mode_choice as mc
 
 FEATURES = ["ln_ride_min", "ln_car_min", "wait_min", "wait_offpeak_mean_min", "walk_min", "boardings",
-            "ln_job_density_work", "ln_population_density_home", "park_and_ride_constant"]
+            "ln_job_density_work", "ln_dist_downtown_work", "ln_jobs_in_tract_work", "ln_population_density_home",
+            "park_and_ride_constant"]
 LATE = mc.LATE_MULTIPLIER
 
 
@@ -45,6 +47,8 @@ def design(d, features=FEATURES):
         "ln_ride_min": (np.log(np.maximum(foot_ride, 1.0)), np.log(np.maximum(car_ride, 1.0))),
         "ln_car_min": (np.log(np.maximum(drive, 1.0)),) * 2,
         "ln_job_density_work": (d["ln_job_density_work"],) * 2,
+        "ln_dist_downtown_work": (d["ln_dist_downtown_work"],) * 2,
+        "ln_jobs_in_tract_work": (d["ln_jobs_in_tract_work"],) * 2,
         "ln_population_density_home": (d["ln_population_density_home"],) * 2,
         "park_and_ride_constant": (zero, one),
     }

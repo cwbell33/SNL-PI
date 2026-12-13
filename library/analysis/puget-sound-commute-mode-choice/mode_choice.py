@@ -139,6 +139,7 @@ USES_SKIMS = {"trip parts", "trip parts and rail", "time difference and trip par
 # rail forecasting uses (PDFH), as reviewed by Wardman and Batley (2014). Transferred, not fitted: fitted
 # lateness terms here come out backwards (busy routes are both late and popular).
 LATE_MULTIPLIER = 3.0
+DOWNTOWN = (47.6113, -122.3376)  # Westlake station: latitude, longitude
 # Used for predictions: the full route-characteristics version gets lateness and crowding backwards
 # (see the README), so they are left out; driving includes the road model's congestion delay.
 BEST = "park-and-ride, nested, waiting and walking apart"
@@ -213,6 +214,13 @@ def load():
         + LATE_MULTIPLIER * d["pnr_mean_late_min"], 0.0)
     d["ln_job_density_work"] = np.log(np.maximum(jobs / land, 1.0))[d["dj"]]
     d["ln_population_density_home"] = np.log(np.maximum(people / land, 1.0))[d["oi"]]
+    # Two more things about the work tract that the density does not say: how far it is from downtown Seattle (Westlake station)
+    # and how many jobs it holds (destination_controls_check.py shows they move the weights).
+    lat = np.array([float(tr[t]["lat"]) for t in names])
+    lon = np.array([float(tr[t]["lon"]) for t in names])
+    km = 111.0 * np.hypot(lat - DOWNTOWN[0], (lon - DOWNTOWN[1]) * np.cos(np.radians(DOWNTOWN[0])))
+    d["ln_dist_downtown_work"] = np.log(np.maximum(km, 0.2))[d["dj"]]
+    d["ln_jobs_in_tract_work"] = np.log(np.maximum(jobs, 1.0))[d["dj"]]
     d["names"] = names
     d["car_n"] = np.array([sum(modes[t].get(v, 0) for v in CAR) for t in names], float)
     d["transit_n"] = np.array([modes[t].get(TRANSIT, 0) for t in names], float)

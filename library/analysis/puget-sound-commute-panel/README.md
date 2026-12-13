@@ -29,13 +29,15 @@ code: [build_period_networks.py, panel_fit.py]
 
 **Model** ([panel_fit.py](panel_fit.py)). A conditional logit with a baseline for each pair: the split of a pair's transit commuters between the two periods depends on the change in its transit trip (log riding minutes, morning waiting, off-peak waiting at the weakest leg, walking, boardings), a shift common to all pairs (the pandemic and everything else), and the change in the pair's car and transit workers. A second version lets the shift differ by destination, so a downtown tract is compared with itself. Standard errors resample origin groups (150 draws).
 
-| Weight (per unit) | Cross-section model | Panel, common shift | Panel, shift for each destination |
+| Weight (per unit) | Cross-section model (job density only) | Panel, common shift | Panel, shift for each destination |
 | --- | --- | --- | --- |
 | ln(riding minutes) | -1.135 | -0.162 (SE 0.106) | -0.179 (SE 0.115) |
 | Morning waiting (minute) | -0.0489 | -0.004 (SE 0.007) | -0.002 (SE 0.008) |
 | Off-peak waiting, weakest leg (minute) | -0.0386 | **-0.0123 (SE 0.0037)** | **-0.0104 (SE 0.0039)** |
 | Walking (minute) | -0.0482 | **-0.0138 (SE 0.0057)** | **-0.0127 (SE 0.0063)** |
 | Boardings | -0.017 | -0.070 (SE 0.051) | -0.066 (SE 0.056) |
+
+*Update, same day:* adding distance to downtown and jobs in the work tract to the cross-section model moved its weights toward the panel's (riding -0.80, morning waiting -0.038, walking -0.025, off-peak -0.005) and cut its all-day-frequency response from +57% to +25%; the panel's is +12% on the same base ([MODEL_REVIEW.md](../puget-sound-commute-mode-choice/MODEL_REVIEW.md)). The tables here compare with the model before that refit.
 
 Change in the region's transit share (7.97%) from changing every trip ([panel_responses.csv](panel_responses.csv); the constant is moved to keep the base share):
 
