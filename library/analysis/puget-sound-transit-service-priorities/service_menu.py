@@ -1,0 +1,67 @@
+"""A menu of bus service additions for each time of day, from the highest to the lowest benefit per dollar.
+
+Run from the repository folder, after off_peak_existing_riders.py:
+
+    python library/analysis/puget-sound-transit-service-priorities/service_menu.py
+
+Each option is one step on one Metro route in one part of the weekday (early 5:00-6:45, morning peak, midday, PM peak, evening, night) for the routes
+that already run at least hourly through it: bring the gap between trips down to 30 minutes, or down to 15 (from the route's own headway if it is already
+30 minutes or better, otherwise as a second step from 30 to 15, priced as the extra over the 30-minute step). Benefit is the clock time saved for the
+riders already on the route plus half the minutes saved for the new riders it draws (the non-commute model's response; work trips get none), valued at
+$27.68 an hour; cost is the added revenue hours at the NTD cost per hour; ratio_perceived counts the time at 1.64 times (the commute model's morning
+waiting weight, an assumption for other times of day). Within a part of the day the options are ranked by benefit per dollar, with running totals
+(a rough guide to what a budget buys: options are not independent where a route's steps depend on each other, which the steps respect, nor across
+routes that share stops). Writes service_menu.csv.
+"""
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).parent
+VALUE = 27.68
+PERCEIVED = 1.64
+ORDER = {"early": 0, "peak": 1, "midday": 2, "pm": 3, "evening": 4, "night": 5}
+
+
+def main():
+    d = pd.read_csv(HERE / "off_peak_existing_riders.csv", dtype={"route": str})
+    d["total_hours"] = d.clock_hours_saved + 0.5 * d.new_trips * d.wait_saved_min / 60
+    a = d[d.target_headway_min == 30].set_index(["route", "band"])
+    b = d[d.target_headway_min == 15].set_index(["route", "band"])
+    cols = ["cost_dollars", "added_revenue_hours", "clock_hours_saved", "total_hours", "new_trips", "new_trips_low", "new_trips_high"]
+    rows = []
+    for k, r in b.iterrows():
+        prev = a.loc[k] if k in a.index else None
+        inc = {c: r[c] for c in cols}
+        step, now = "to 15 minutes", r.headway_now_min
+        if prev is not None:
+            inc = {c: r[c] - prev[c] for c in cols}
+            step, now = "from 30 to 15 minutes", 30.0
+        rows.append({"route": k[0], "band": k[1], "step": step, "headway_now_min": now, "weekday_rides": r.weekday_rides, **inc})
+    for k, r in a.iterrows():
+        rows.append({"route": k[0], "band": k[1], "step": "to 30 minutes", "headway_now_min": r.headway_now_min, "weekday_rides": r.weekday_rides,
+                     **{c: r[c] for c in cols}})
+    m = pd.DataFrame(rows)
+    m = m[m.cost_dollars > 1].copy()
+    m["ratio_clock_with_new_riders"] = m.total_hours * VALUE / m.cost_dollars
+    m["ratio_perceived"] = m.total_hours * PERCEIVED * VALUE / m.cost_dollars
+    m["cost_per_new_trip"] = np.where(m.new_trips > 0.01, m.cost_dollars / m.new_trips, np.nan)
+    m = m.assign(o=m.band.map(ORDER)).sort_values(["o", "ratio_clock_with_new_riders"], ascending=[True, False]).drop(columns="o")
+    m["rank_in_band"] = m.groupby("band").cumcount() + 1
+    m["cumulative_cost_dollars"] = m.groupby("band").cost_dollars.cumsum()
+    m["cumulative_hours_saved"] = m.groupby("band").total_hours.cumsum()
+    m["cumulative_new_trips"] = m.groupby("band").new_trips.cumsum()
+    out = m[["band", "rank_in_band", "route", "step", "headway_now_min", "weekday_rides", "added_revenue_hours", "cost_dollars", "clock_hours_saved",
+             "new_trips", "new_trips_low", "new_trips_high", "total_hours", "ratio_clock_with_new_riders", "ratio_perceived", "cost_per_new_trip",
+             "cumulative_cost_dollars", "cumulative_hours_saved", "cumulative_new_trips"]].round(3)
+    out.to_csv(HERE / "service_menu.csv", index=False, lineterminator="\n")
+    print(len(out), "options;", out.groupby("band").size().reindex(list(ORDER)).to_dict())
+    for band in ORDER:
+        g = out[out.band == band]
+        print(f"{band}: {len(g)} options, {(g.ratio_clock_with_new_riders >= 1).sum()} at 1 or more, {(g.ratio_clock_with_new_riders >= 0.5).sum()} at 0.5 or more; "
+              f"lowest {g.ratio_clock_with_new_riders.min():.3f}; median {g.ratio_clock_with_new_riders.median():.3f}")
+
+
+if __name__ == "__main__":
+    main()
