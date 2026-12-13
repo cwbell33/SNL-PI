@@ -1,13 +1,13 @@
 measure,value
 lots in the model,160
 lots with a 2025 PSRC count,160
-"modelled park-and-ride commuters, those lots",12992
+"modelled park-and-ride commuters, those lots",14105
 "cars parked, PSRC 2025, those lots",18497
-modelled / parked,0.70
-"Pearson correlation, by lot",0.721
-"Spearman rank correlation, by lot",0.590
-lots the model leaves empty (under 5 commuters),88
+modelled / parked,0.76
+"Pearson correlation, by lot",0.719
+"Spearman rank correlation, by lot",0.583
+lots the model leaves empty (under 5 commuters),91
 of which PSRC counted 100 or more cars,9
-lots in both top 20,11
-lots where modelled commuters exceed spaces,12
-modelled commuters above spaces at those lots,3421
+lots in both top 20,12
+lots where modelled commuters exceed spaces,13
+modelled commuters above spaces at those lots,4404

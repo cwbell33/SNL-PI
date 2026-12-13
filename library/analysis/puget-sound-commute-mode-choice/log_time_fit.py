@@ -60,6 +60,26 @@ def problem(d, ks, y, tot, X, ok, baselines="home"):
     return cf.Problem(X[:, ks, 1:], ok[:, ks], y, tot, org, dst, baselines)
 
 
+def problem_with_offset(d, ks, y, tot, X1, ok, offset):
+    """Stage 1 with the park-and-ride constant held at `offset` (the stage-2 value) instead of estimated: the constant column of the
+    car option becomes a last feature whose coefficient is fixed at 1."""
+    n = len(X1[0])
+    col = np.stack([np.zeros(n), np.full(n, offset)])[:, :, None]
+    return problem(d, ks, y, tot, np.concatenate([X1[:, :, :-1], col], axis=2), ok)
+
+
+def fit_offset(pr, start=None, wt=None, polish=True):
+    sc = pr.scale
+    f = lambda t: pr.nll(np.append(t, sc[-1]), wt)[0]
+    g = lambda t: pr.nll(np.append(t, sc[-1]), wt)[1][:-1]
+    t0 = np.zeros(len(sc) - 1) if start is None else start * sc[:-1]
+    res = minimize(f, t0, jac=g, method="BFGS", options={"maxiter": 500, "gtol": 1e-7})
+    if polish:
+        res = minimize(f, res.x, method="Nelder-Mead", options={"maxiter": 3000, "xatol": 1e-7, "fatol": 1e-7})
+        res = minimize(f, res.x, jac=g, method="BFGS", options={"maxiter": 500, "gtol": 1e-7})
+    return res.x / sc[:-1], res.fun
+
+
 def conditional_ll(theta, X, ok, y, n, org):
     """Log-likelihood of each home tract's transit riders over its work tracts, given the weights: a multinomial logit
     with the pair's car and transit workers as offset (the home-tract baselines drop out)."""
@@ -169,6 +189,18 @@ def final(d, ks0, y0, tot0, draws):
     print("stage 1:", dict(zip(names1, np.round(th1, 4))), "log-likelihood", round(-nll1, 1), flush=True)
     common, all_tracts = mc.fit_tracts(d)
     th2, nll2 = stage2(d, X, ok, th1[:len(PAIR)], all_tracts)
+    # The two stages must agree on the park-and-ride constant: hold stage 1 at stage 2's value and refit both until it settles.
+    for it in range(8):
+        c_old = th2[-1]
+        pr = problem_with_offset(d, ks, y, tot, X1, ok, c_old)
+        t1, nll1 = fit_offset(pr, start=th1[:len(PAIR)])
+        th1 = np.append(t1, c_old)
+        th2, nll2 = stage2(d, X, ok, t1, all_tracts, start=th2[[0, 1 + len(PAIR), 2 + len(PAIR)]])
+        print(f"  iteration {it + 1}: park-and-ride constant {c_old:.4f} -> {th2[-1]:.4f}", flush=True)
+        if abs(th2[-1] - c_old) < 0.003:
+            break
+    pnr_const = th2[-1]
+    pr = problem_with_offset(d, ks, y, tot, X1, ok, pnr_const)
     names = ["constant"] + PAIR + ["ln_population_density_home", "park_and_ride_constant"]
     print("stage 2:", dict(zip(names, np.round(th2, 4))), "log-likelihood", round(-nll2, 1), flush=True)
     # fit statistics
@@ -198,7 +230,7 @@ def final(d, ks0, y0, tot0, draws):
     for b in range(draws):
         c = np.bincount(rng.integers(0, g, g), minlength=g).astype(float)
         try:
-            t1b, _ = pr.fit(start=th1, wt=c[pr.org], polish=False)
+            t1b, _ = fit_offset(pr, start=th1[:len(PAIR)], wt=c[pr.org], polish=False)
             tw = np.bincount(rng.choice(tracts, len(tracts)), minlength=n).astype(float)
             t2b, _ = stage2(d, X, ok, t1b[:len(PAIR)], all_tracts, tw, start=th2[[0, 1 + len(PAIR), 2 + len(PAIR)]])
         except Exception as e:  # a failed draw is skipped
