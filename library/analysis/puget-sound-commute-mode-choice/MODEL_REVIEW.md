@@ -92,6 +92,20 @@ A baseline for each home tract removes everything about where people live, but n
 
 The second version fits the tract shares as well as the first, so the tract data cannot say which is right. The truth is probably between them: the within-destination version has less variation to work with and more measurement error, which shrinks weights toward zero. For decisions, this means: **time and frequency effects are uncertain by a factor of two to four, whichever kind of change; and the claim that consistent evening and night service raises transit use is not supported by within-destination variation** (it may still be true, since evening and night service is concentrated where the destinations are, but the data cannot show it separately from the destination).
 
+**How much do the destination controls already capture? (2026-12-12)** The model controls for the work tract with ln(job density), a stand-in for parking cost and downtown-ness. [destination_controls_check.py](destination_controls_check.py) refits stage 1 with different destination controls ([destination_controls_check.csv](destination_controls_check.csv)); the weights are per minute or per log unit, and the last column is a baseline for every work tract (a different sample of 31,531 pairs, so its log-likelihood is not comparable):
+
+| Weight | No destination control | Job density (the model) | Plus distance to downtown and jobs in the tract | Baseline for each work tract |
+| --- | --- | --- | --- | --- |
+| ln(riding minutes) | -1.40 | -0.97 | -0.71 | -0.33 |
+| ln(driving minutes) | +2.41 | +1.43 | +0.97 | +0.37 |
+| Morning waiting | -0.073 | -0.036 | -0.035 | -0.022 |
+| Off-peak waiting, weakest leg | -0.051 | -0.036 | **-0.007** | -0.003 |
+| Walking | -0.084 | -0.037 | -0.020 | -0.011 |
+| Boardings | -0.147 | -0.076 | -0.017 | +0.032 |
+| Log-likelihood | -300,371 | -277,964 | **-271,970** | |
+
+Job density is a real control: it roughly halves the waiting and walking weights. But it is not enough: adding two more destination measures (distance from downtown Seattle and the number of jobs in the tract) improves the fit by 6,000 log-likelihood units with two terms and moves every weight further toward the work-tract-baseline values. **The off-peak effect all but disappears (-0.036 to -0.007) once distance to downtown is controlled: much of the "consistent service" effect in the cross-section was downtown-ness.** Morning waiting is steadier (-0.036 to -0.035, and -0.022 with full baselines). What job density and distance still miss is what makes a destination different beyond its density and distance: parking price, employers' transit passes, and how central it is in the transit network.
+
 **Two attempts to narrow the range (2026-12-12).**
 
 *Correcting the within-destination weights for measurement error* ([measurement_error_check.py](measurement_error_check.py), [measurement_error_check.csv](measurement_error_check.csv)). With a baseline for each work tract, what is left is small variation in time, and error in how we measure it pulls its weight toward zero. Riding, driving and waiting each have an independent second measure, used as instruments in a control function: for riding time r5py's timetable-based transit time; for driving time the road model's own congested minutes (a separate routing; r5py's free-flow time is the base of ours); for waiting the extra time r5py's timetable adds to a typical departure over its best one (its median less its 5th-percentile transit time over 7:00 to 9:00, [r5_wait_measure.py](r5_wait_measure.py)). r5py's detailed itineraries, which give each trip's waiting and walking directly, were tried first and were too slow (about five seconds a pair, and out of memory with a short window). On transit on foot only (26,888 pairs, 687 home tracts; standard errors from 100 resamples of home tracts):
