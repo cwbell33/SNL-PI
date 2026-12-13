@@ -1,0 +1,5 @@
+change,all_trips,early,peak,pm,evening,night,midday,zero_vehicle=0,zero_vehicle=1
+waiting halved (all times of day),10.3,11.6,9.5,9.5,11.2,22.8,9.8,15.4,3.9
+riding 10% faster,4.4,4.2,4.4,4.4,4.3,4.1,4.3,6.5,1.6
+walking halved,24.4,25.0,24.1,24.7,24.4,26.5,24.0,37.2,8.2
+driving 10% slower,8.0,7.6,8.1,8.1,7.9,7.5,7.9,12.0,2.9

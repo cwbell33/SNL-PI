@@ -1,0 +1,12 @@
+model,trips,transit_trips,log_likelihood,null_log_likelihood,mcfadden_r2
+"0 no trip times: household, part of day, purpose, wave only",48851,4811,-10835.2,-15717.2,0.3106
+1 commute-model terms,48851,4811,-12816.2,-15717.2,0.1846
+2 plus household,48851,4811,-10001.2,-15717.2,0.3637
+"3 main: plus part of day, purpose, wave",48851,4811,-9455.1,-15717.2,0.3984
+"4 waiting split: peak and PM peak, other times",48851,4811,-9445.6,-15717.2,0.399
+"4b waiting at other times than peak and PM peak, as a difference from the peak's",48851,4811,-9445.6,-15717.2,0.399
+5 destination tract effects,48851,4811,-8641.5,-15717.2,0.4502
+"3w main model, weighted (trips with a weight)",47194,4727,-2483719.1,-4180844.3,0.4059
+"by purpose: shopping, errands, meals",21400,1864,-3412.4,-6329.8,0.4609
+by purpose: social and recreation,10321,1175,-2343.9,-3658.6,0.3594
+"by purpose: school, escort, other, business",17130,1772,-3995.6,-5697.2,0.2987
