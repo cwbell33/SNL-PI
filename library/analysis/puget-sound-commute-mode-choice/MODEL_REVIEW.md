@@ -6,7 +6,7 @@ A plain-words inventory: what is in the model, the coefficient on each term with
 
 - **What it is:** a logit for the chance a commuter takes transit rather than drives, from each home tract to each work tract, with time in logs, fitted in two stages (CTPP pairs set the weights that vary between work tracts; ACS tract shares set the constant, home density and the park-and-ride constant).
 - **What holds up:** it reproduces tract transit shares (correlation 0.81), Metro's route ridership order (0.79) and park-and-ride use (76% of PSRC's cars, correlation 0.72), and it gives the same Route 48 bus-lane result as the earlier model (+48 commuters, -11 peak car trips, +26 hours of riding a weekday).
-- **What does not:** the size of its responses to time and frequency. Differences *between* destinations (downtown against a suburb) drive most of what the pair data show. A version that can only use differences between pairs sharing a work tract fits the tract shares just as well but responds 2 to 4 times less, and has no off-peak effect at all (section 6). **Treat the responses as a range, not a number.**
+- **What does not:** the size of its responses to time and frequency. Differences *between* destinations (downtown against a suburb) drive most of what the pair data show. A version that can only use differences between pairs sharing a work tract fits the tract shares just as well but responds 2 to 4 times less, and has no off-peak effect at all (section 6). **Treat the responses as a range, not a number** (section 6 has two attempts to narrow it: time effects of riding and driving look to be between about a third and all of the main values once measurement error is allowed for; waiting, walking and off-peak effects stay unresolved).
 - **A first review found and fixed one inconsistency:** the two stages had estimated different park-and-ride constants (-0.69 and -1.51). Making them agree (-1.74) changed the pair weights by 7 to 34%, and the boarding weight by three quarters (section 3). Numbers I gave earlier for this model are superseded by these.
 
 ## 2. How the model works
@@ -91,6 +91,24 @@ A baseline for each home tract removes everything about where people live, but n
 | Tract-share correlation / error | 0.805 / 5.58 | 0.806 / 5.50 |
 
 The second version fits the tract shares as well as the first, so the tract data cannot say which is right. The truth is probably between them: the within-destination version has less variation to work with and more measurement error, which shrinks weights toward zero. For decisions, this means: **time and frequency effects are uncertain by a factor of two to four, whichever kind of change; and the claim that consistent evening and night service raises transit use is not supported by within-destination variation** (it may still be true, since evening and night service is concentrated where the destinations are, but the data cannot show it separately from the destination).
+
+**Two attempts to narrow the range (2026-12-12).**
+
+*Correcting the within-destination weights for measurement error* ([measurement_error_check.py](measurement_error_check.py), [measurement_error_check.csv](measurement_error_check.csv)). With a baseline for each work tract, what is left is small variation in time, and error in how we measure it pulls its weight toward zero. Riding time and driving time each have an independent second measure (r5py's timetable-based transit time; the road model's own congested minutes), used as instruments in a control function. On transit on foot only (26,888 pairs, 687 home tracts; standard errors from 100 resamples of home tracts):
+
+| Weight | Home-tract baselines | Home and work baselines | Same, corrected for measurement error |
+| --- | --- | --- | --- |
+| ln(riding minutes) | -1.48 | -0.39 (SE 0.11) | **-0.83 (SE 0.36)** |
+| ln(driving minutes) | +2.74 | +0.40 (SE 0.14) | **+0.83 (SE 0.34)** |
+| Morning waiting | -0.064 | -0.015 (SE 0.008) | -0.013 (SE 0.008), not corrected |
+| Off-peak waiting, weakest leg | -0.035 | +0.005 (SE 0.008) | +0.006 (SE 0.008), not corrected |
+| Walking | -0.074 | -0.008 (SE 0.005) | -0.005 (SE 0.007), not corrected |
+
+The corrected riding and driving weights are about double the uncorrected within-destination weights and about 56% and 30% of the home-tract ones, with wide intervals (they include both). The instruments are strong (first-stage partial R-squared 0.82 and 0.98) but the correction coefficients are not individually significant (0.51 and -0.46, SE 0.39 and 0.45), so measurement error is plausible, not established. Waiting, walking and boardings have no independent second measure, so their within-destination weights stay near zero, possibly for the same reason.
+
+*Metro's route-level response* ([service_response_log.py](../puget-sound-metro-service-response/service_response_log.py), [model_elasticity_log.csv](../puget-sound-metro-service-response/model_elasticity_log.csv)). A quarter more trips at all times of day on 20 busy Metro routes, boardings on the route after against before: median elasticity 1.11 (middle half 0.95 to 1.79) with the main weights and 0.95 (0.65 to 1.72) with the within-destination ones, against Metro's own 0.6 to 1.2 (a mix of frequency and other service changes). **This does not discriminate:** most of a route's gain is riders switching from other routes, which depends on times and not on the mode-choice weights, and the versions differ on what matters, new transit riders (2,026 and 784 across the 20 routes: 21% and 9% of the added boardings), which route data cannot see.
+
+**Where that leaves the range.** Time effects of riding and driving, once measurement error is allowed for, are probably between about a third and all of the main values. Effects of waiting, walking and off-peak service remain anywhere from near zero to the main values, and no check here narrows them. A bus lane or a travel-time change is therefore better pinned down than a frequency or walking change. Next step that would help: independent measures of waiting and walking from r5py's detailed itineraries (the actual waits and walks of its trips) as instruments.
 
 ## 7. Which form was chosen, and what it cost
 

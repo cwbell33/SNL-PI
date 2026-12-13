@@ -8,7 +8,9 @@ transit_assign.py with --skims and a tag, for example:
     python library/maps/puget-sound-commute-transit-routes/transit_assign.py --speed-up library/maps/puget-sound-commute-transit-routes/scenarios/route48_bus_lanes.csv --skims --tag _route48
     python library/analysis/puget-sound-commute-mode-choice/scenario_log.py _route48 --base=_alld
 
-Options: --base=TAG (the base trips; default the files with no tag), --out=SUFFIX (name the outputs), and
+Options: --base=TAG (the base trips; default the files with no tag), --out=SUFFIX (name the outputs), --params=FILE (coefficients
+to use, default log_model_parameters.csv; log_model_within_parameters.csv is the within-destination version), --write-base (also write the
+base riders), and
 --c:NAME=VALUE (repeatable) to set a coefficient by hand (a sensitivity), for example --c:wait_min=-0.02; the constant is then
 moved so the base number of transit commuters stays where the fitted model puts it.
 
@@ -38,8 +40,8 @@ import equilibrium as eq  # noqa: E402
 TOP = 15
 
 
-def read_theta():
-    rows = list(csv.DictReader(open(HERE / "log_model_parameters.csv", newline="", encoding="utf-8")))
+def read_theta(path="log_model_parameters.csv"):
+    rows = list(csv.DictReader(open(HERE / path, newline="", encoding="utf-8")))
     return [r["term"] for r in rows], np.array([float(r["coefficient"]) for r in rows])
 
 
@@ -49,7 +51,8 @@ def main():
     suffix = next((a.split("=", 1)[1] for a in args if a.startswith("--out=")), "")
     base_tag = next((a.split("=", 1)[1] for a in args if a.startswith("--base=")), "")
     override = {a[4:].split("=")[0]: float(a.split("=")[1]) for a in args if a.startswith("--c:")}
-    names_t, th = read_theta()
+    params = next((a.split("=", 1)[1] for a in args if a.startswith("--params=")), "log_model_parameters.csv")
+    names_t, th = read_theta(params)
     features = names_t[1:]
     mc.SKIMS = mc.SKIMS.with_name(f"transit_skims{base_tag}.csv")
     mc.PNR_SKIMS = mc.PNR_SKIMS.with_name(f"pnr_skims{base_tag}.csv")
@@ -138,7 +141,7 @@ def main():
         print(r)
     if tag:
         mc.write_od(mc.RAW / f"od_transit_riders{tag}{suffix}.csv", d1, people, th, X1, ok1, lam)
-    if not tag or override:
+    if not tag or override or "--write-base" in args:
         mc.write_od(mc.RAW / f"od_transit_riders_base{suffix or '_log'}.csv", d0, people, th, X0, ok0, lam)
     print(f"Wrote {out.name}")
 
