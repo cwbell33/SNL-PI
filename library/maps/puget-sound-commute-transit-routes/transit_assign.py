@@ -605,7 +605,7 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["route_key", "direction", "position", "from_stop", "to_stop", "riders", "km"])
         w.writerows(rows)
-    scenario = bool(args.speed_up or args.more_service or not default_paths)  # a scenario leaves the base network's shared files alone
+    scenario = bool(args.speed_up or args.more_service or not default_paths or args.date or args.feeds_dir)  # a scenario leaves the base network's shared files alone
     if not scenario:
         write_route_headways(HERE / "route_headways.csv", routes, service)
     if not scenario:
