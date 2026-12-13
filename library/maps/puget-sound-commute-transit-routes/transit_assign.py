@@ -107,11 +107,12 @@ def read(z, name):
         return pd.read_csv(io.TextIOWrapper(f.open(name), encoding="utf-8-sig"), dtype=str)
 
 
-def active_services(z):
+def active_services(z, date=None):
+    date = date or DATE
     on = set()
     cal = read(z, "calendar.txt")
-    day = DATE.strftime("%A").lower()
-    ymd = DATE.strftime("%Y%m%d")
+    day = date.strftime("%A").lower()
+    ymd = date.strftime("%Y%m%d")
     for r in cal.itertuples():
         if getattr(r, day) == "1" and r.start_date <= ymd <= r.end_date:
             on.add(r.service_id)
@@ -137,7 +138,10 @@ def load_feeds():
             name = r.route_short_name if isinstance(r.route_short_name, str) else r.route_long_name
             routes[f"{key}:{r.route_id}"] = {"agency": key, "route": str(name), "type": int(r.route_type)}
         trips = read(z, "trips.txt")
-        trips = trips[trips.service_id.isin(active_services(z))]
+        # An archive may start later for some agencies: a service_date column in feeds.csv sets that feed's own Wednesday.
+        sd = getattr(f, "service_date", None)
+        feed_date = dt.date.fromisoformat(sd) if isinstance(sd, str) and sd else None
+        trips = trips[trips.service_id.isin(active_services(z, feed_date))]
         if "direction_id" not in trips:
             trips["direction_id"] = "0"
         st = read(z, "stop_times.txt")[["trip_id", "arrival_time", "departure_time", "stop_id", "stop_sequence"]]
