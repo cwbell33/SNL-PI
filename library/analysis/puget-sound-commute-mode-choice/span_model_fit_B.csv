@@ -1,0 +1,2 @@
+log_likelihood,tract_share_correlation,weighted_rmse_points,held_out_correlation,held_out_weighted_rmse_points,tracts,held_out_tracts,pair_model_log_likelihood,pairs
+-331844.2,0.819,5.36,0.826,5.22,859,256,-272237.6,36684

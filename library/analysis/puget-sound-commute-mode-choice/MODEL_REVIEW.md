@@ -194,3 +194,44 @@ All forms predict about equally well. The best (logs, summed over legs) beats th
 7. **The boarding weight is not estimated** (p = 0.80) and flips sign in the within-destination version. Transfers are not valued reliably.
 8. **The route ranking is still on the earlier linear model** (but a one-trip-per-route case for the 30 busiest bus routes has been run on the new model: [peak_trip_by_route.csv](../puget-sound-transit-service-priorities/peak_trip_by_route.csv)) (`scenario.py`, `service_priorities.py`). The new model has its own scenario script, [scenario_log.py](scenario_log.py), which turns utility changes into minutes of riding at each pair's own trip length. The ranking has not been ported because the cases to evaluate are being redefined (specific service and infrastructure changes, not a quarter more trips everywhere).
 9. **Earlier versions** (kept for the record in README.md and the CSVs): the ACS-only fit with waiting 0.90, walking 1.54, boarding +2.1 minutes of riding (all linear); the CTPP linear refits with a boarding bonus of 7 to 13 minutes; and this model's first fit before the park-and-ride consistency fix.
+
+## 11. How often the bus comes and how late it runs, measured apart (2026-12-15)
+
+The model's off-peak term divides each part of the day by the trips in it, so at night it mixes how often a bus comes with how late it runs: it correlates 0.84 with how early the last bus home leaves. Its near-zero coefficient was therefore not a clean test of off-peak frequency. [span_fit.py](span_fit.py) measures the two apart, on the same trips, and refits. The versions and the four stress tests were each fixed before they were fitted; the starting-point check was added after the stress tests disagreed with the first fit.
+
+- **Off-peak frequency:** minutes to the next departure while the route is running (actual gaps at the boarding stop; midday, PM peak and evening; the trip's weakest leg).
+- **Span:** hours short of midnight that the last bus home leaves (0 to 6).
+
+**Result: suggestive for frequency, nothing usable on span. The model is not changed.**
+
+| | Current model (A) | Frequency in place of the old term (B) | B plus span (C) |
+| --- | --- | --- | --- |
+| Morning wait, per minute | -0.036 | -0.028 | -0.031 |
+| Off-peak wait, per minute | -0.008 (old term) | -0.023 | -0.026 |
+| Last bus one hour earlier | | | +0.048 (wrong sign) |
+| Pair log-likelihood, best of 8 starting points | -272,271 | -272,234 | -272,164 |
+| Held-out home tracts, log-likelihood per rider (higher is better) | -3.0058 | -3.0055 | -3.0072 |
+
+Coefficients are the best-fitting of eight starting points for stage 1, park-and-ride constant held at each version's two-stage value ([span_model_starts.csv](span_model_starts.csv)). Held-out scores are from [span_model_cv.csv](span_model_cv.csv).
+
+**Stress tests of B's off-peak coefficient** ([span_model_stress.csv](span_model_stress.csv); 95% intervals from 200 resamples of home tracts). Each is run twice, because how the park-and-ride constant is handled moves the answer by itself.
+
+| Test | Park-and-ride constant held | Park-and-ride constant estimated with the pairs |
+| --- | --- | --- |
+| All pairs | -0.023 (-0.047 to -0.003), p = 0.06 | -0.016 (-0.035 to +0.002), p = 0.12 |
+| Only trips with midday service (no peak-only routes) | -0.024 (-0.053 to +0.012), p = 0.14 | -0.022 (-0.044 to -0.002), p = 0.06 |
+| Only King County homes | -0.039 (-0.063 to +0.002), p = 0.02 | -0.021 (-0.046 to +0.000), p = 0.09 |
+| Only homes outside King County | -0.008 (-0.030 to +0.018), p = 0.50 | +0.000 (-0.024 to +0.024), p = 1.00 |
+| A baseline for each work tract too | +0.005 (-0.017 to +0.022), p = 0.59 | +0.014 (-0.008 to +0.032), p = 0.16 |
+
+p-values are from the coefficient over its bootstrap standard error and intervals are percentiles of the resamples, so the two can disagree at the margin. The morning wait, in the same ten fits, is negative every time (-0.018 to -0.032).
+
+**Reading it.**
+
+1. Measured properly, a minute of off-peak waiting goes with about 2% lower odds of commuting by transit, against about 0.5% to 1% for the old term. That is in the expected direction and survives dropping peak-only commuter routes.
+2. It is not robust. It is absent outside King County and disappears when commuters to the same workplace are compared with each other (the caveat in section 6). It does not improve prediction for held-out tracts. These data cannot separate "frequent service brings riders" from "places with riders get frequent service".
+3. Span cannot be estimated this way. An earlier last bus goes with *more* transit commuting, stably across starting points, most likely because express routes built for 9-to-5 commuters stop early. This says nothing about what running the last bus later would do.
+4. **The fit has local optima.** B's two-stage fit as first run stopped at an off-peak coefficient of -0.030 (p = 0.009, [span_model_parameters_B.csv](span_model_parameters_B.csv)); a better-fitting solution gives -0.023 (p = 0.06). The current model gives the same stage-1 answer from all eight starting points (off-peak -0.008 to -0.009 at this park-and-ride constant). Any new version should be fitted from several starting points before a p-value is read off it. The `span_model_parameters_*.csv` files are single-start fits, kept as the record of the first run.
+
+Counting every variant of a route in the morning wait (version E) was also tried: it does not predict better (-3.0075 per rider).
+
