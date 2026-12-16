@@ -4,9 +4,10 @@ Run from the repository folder, after off_peak_existing_riders.py:
 
     python library/analysis/puget-sound-transit-service-priorities/service_menu.py
 
-Each option is one step on one Metro route in one part of the weekday (early 5:00-6:45, morning peak, midday, PM peak, evening, night) for the routes
-that already run at least hourly through it: bring the gap between trips down to 30 minutes, or down to 15 (from the route's own headway if it is already
-30 minutes or better, otherwise as a second step from 30 to 15, priced as the extra over the 30-minute step). Benefit is the clock time saved for the
+Each option is one step on one Metro route in one part of the weekday (early 5:00-6:45, morning peak, midday, PM peak, evening, night): fill the gaps
+between buses that are longer than 30 minutes, or longer than 15 (on its own where no gap is over 30, otherwise as a second step priced as the extra over
+the 30-minute step). gap_at_busiest_stop is "no" or "partly" where some or all of those gaps are only on a branch or part of the route, so the benefit is overstated and the
+option needs a look at the schedule before anyone relies on it; what_to_add says which gaps the plan fills; for a second step it is the whole 15-minute plan, including the first step's trips. Benefit is the clock time saved for the
 riders already on the route, plus half the minutes saved for the new riders it draws (the non-commute model's response; the commute model's for work trips in the
 early and peak bands), plus the drivers' time: new riders take cars off the road, which speeds the other vehicles on those roads in the peak hour (the road model's
 marginal external delay for each tract pair; off_peak_existing_riders.py), all valued at $27.68 an hour; cost is the added revenue hours at the NTD cost per hour.
@@ -35,13 +36,15 @@ def main():
     for k, r in b.iterrows():
         prev = a.loc[k] if k in a.index else None
         inc = {c: r[c] for c in cols}
-        step, now = "to 15 minutes", r.headway_now_min
+        step, now, what, gap = "to 15 minutes", r.headway_now_min, r.what_to_add, r.gap_at_busiest_stop
         if prev is not None:
             inc = {c: r[c] - prev[c] for c in cols}
             step, now = "from 30 to 15 minutes", 30.0
-        rows.append({"route": k[0], "band": k[1], "step": step, "headway_now_min": now, "weekday_rides": r.weekday_rides, **inc})
+            if prev.gap_at_busiest_stop != "yes":  # the second step can't be bought without the first
+                gap = prev.gap_at_busiest_stop
+        rows.append({"route": k[0], "band": k[1], "step": step, "headway_now_min": now, "what_to_add": what, "gap_at_busiest_stop": gap, "weekday_rides": r.weekday_rides, **inc})
     for k, r in a.iterrows():
-        rows.append({"route": k[0], "band": k[1], "step": "to 30 minutes", "headway_now_min": r.headway_now_min, "weekday_rides": r.weekday_rides,
+        rows.append({"route": k[0], "band": k[1], "step": "to 30 minutes", "headway_now_min": r.headway_now_min, "what_to_add": r.what_to_add, "gap_at_busiest_stop": r.gap_at_busiest_stop, "weekday_rides": r.weekday_rides,
                      **{c: r[c] for c in cols}})
     m = pd.DataFrame(rows)
     m = m[m.cost_dollars > 1].copy()
@@ -61,7 +64,7 @@ def main():
     out = m[["band", "rank_in_band", "route", "step", "headway_now_min", "weekday_rides", "added_revenue_hours", "cost_dollars", "clock_hours_saved",
              "new_trips", "new_trips_low", "new_trips_high", "rider_hours", "driver_hours", "total_hours", "ratio_riders", "driver_hours_low", "driver_hours_high", "ratio_all_users", "ratio_all_users_low", "ratio_all_users_high",
              "ratio_perceived", "cost_per_new_trip",
-             "cumulative_cost_dollars", "cumulative_hours_saved", "cumulative_new_trips"]].round(3)
+             "cumulative_cost_dollars", "cumulative_hours_saved", "cumulative_new_trips", "gap_at_busiest_stop", "what_to_add"]].round(3)
     out.to_csv(HERE / "service_menu.csv", index=False, lineterminator="\n")
     print(len(out), "options;", out.groupby("band").size().reindex(list(ORDER)).to_dict())
     for band in ORDER:

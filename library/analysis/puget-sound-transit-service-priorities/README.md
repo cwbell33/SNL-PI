@@ -119,39 +119,65 @@ Not part of the ranking above (which is on the older linear model). The 30 bus r
 
 By route ([peak_trip_by_route.py](peak_trip_by_route.py), [peak_trip_by_route.csv](peak_trip_by_route.csv); each route run alone, so the 30 add to 997 hours against 960 run together): at the new model's weights 25 of the 30 routes return at least $1 per $1 and the best are Swift Orange (4.4), Metro 40 (4.0), 545 (3.7), 160 and the D Line (3.0), Pierce 578 (3.0), the E Line (2.9) and Pierce 1 (2.8). The best ten cost $5,511 and save 617 hours (ratio 3.1). Ratios do not follow the number of riders: the gain from one more trip is largest where trips are already far apart (a headway of 30 minutes gains more than one of 10), so the high-frequency B Line (4,592 boardings) returns 1.2. With the panel's morning waiting weight no route reaches 1 (the best is Pierce 578 at 0.81).
 
-## More service at one time of day, for the riders a route already has (2026-12-13, provisional)
+## More service at one time of day, for the riders a route already has (2026-12-13, corrected 2026-12-15, provisional)
 
-[off_peak_existing_riders.py](off_peak_existing_riders.py) asks, for each Metro route that already runs at least hourly through a part of the weekday, what it would cost to bring the gap between trips down to 15 or 30 minutes there, and how much waiting that saves the people already riding (all purposes, not only commuters; [by route](off_peak_existing_riders.csv), [by part of the day](off_peak_existing_riders_summary.csv)). Riders are the route's fall 2024 weekday rides spread over the parts of the day it runs by the timing of transit trips in the [PSRC household travel survey](../../datasets/psrc-household-travel-survey/README.md) (2017-2025, weighted; 15,828 transit trips); a wait is half the headway (at most 30 minutes); cost is the added trips times the route's scheduled revenue hours per trip at $256.20 an hour; waiting is valued at $27.68 an hour as clock time, and, as a second figure, at 1.64 times that (the mode-choice model's morning waiting weight, an assumption for other times of day). The tables below count only the riders a route already has, so they are floors; the new riders each case would draw are added after them (2026-12-13).
+> **Correction (2026-12-15):** this section and the menu below first took a route's gap between buses to be the length of the part of the day divided by the trips in it. That counted the time before the first bus as waiting and averaged over branches and one-way service, so routes that already ran every 15 or 30 minutes looked like hourly ones: of the 53 options then shown as returning $1 or more, a timetable check found about 37 already at or near the proposed frequency. Both now use the actual departure times. All figures below are from the corrected run.
 
-Benefit to cost on clock time, with the survey's local timing and with the national survey's (NHTS 2022, the first version; [its results](off_peak_existing_riders_summary_nhts_timing.csv)):
+[off_peak_existing_riders.py](off_peak_existing_riders.py) reads each King County Metro route's actual departures in each part of the weekday, finds the gaps between buses longer than 15 or 30 minutes (with 2 minutes' grace, and up to 65 minutes: anything longer is a break in service), and asks what it would cost to fill them with whole trips and how much waiting that saves the people already riding (all purposes, not only commuters; [by route](off_peak_existing_riders.csv), [by part of the day](off_peak_existing_riders_summary.csv)). Time before the day's first bus and after its last is left alone. Riders are the route's fall 2024 weekday rides spread over its service by when transit trips happen in the [PSRC household travel survey](../../datasets/psrc-household-travel-survey/README.md) (2017-2025, weighted; by part of the day, and by hour within each part), and a rider's wait is the time to the next bus; cost is the added trips times the route's scheduled revenue hours per trip at $256.20 an hour; waiting is valued at $27.68 an hour as clock time, and, as a second figure, at 1.64 times that (the mode-choice model's morning waiting weight, an assumption for other times of day). The tables below count only the riders a route already has; the new riders each case would draw are added after them.
 
-| Part of the day | 15-minute target, local timing | 15-minute, national timing | 30-minute target, local timing | 30-minute, national timing |
+Benefit to cost on clock time, all route-and-time cases with a gap to fill, with the survey's local timing and with the national survey's (NHTS 2022; [its results](off_peak_existing_riders_summary_nhts_timing.csv)). In brackets, routes at 1 or more on local timing:
+
+| Part of the day | Gaps over 15 minutes filled, local timing | National timing | Gaps over 30 minutes filled, local timing | National timing |
 | --- | --- | --- | --- | --- |
-| Early (5:00-6:45) | **0.50** (8 routes at 1 or more) | 0.11 | **1.07** (22 routes) | 0.23 |
-| Morning peak | 0.39 | 0.48 | 0.61 | 0.78 |
-| Midday | 0.31 | 0.37 | 0.42 | 0.51 |
-| PM peak | 0.49 | 0.42 | 0.78 | 0.70 |
-| Evening | 0.17 | 0.16 | 0.26 | 0.24 |
-| Night | 0.08 | 0.12 | 0.16 | 0.23 |
+| Early (5:00-6:45) | 0.41 (5 routes) | 0.08 | 0.54 (2 routes) | 0.11 |
+| Morning peak | 0.47 (4) | 0.54 | 0.64 (5) | 0.70 |
+| Midday | 0.33 (1) | 0.40 | 0.38 (2) | 0.44 |
+| PM peak | **0.54** (9) | 0.48 | **0.79** (10) | 0.70 |
+| Evening | 0.21 (0) | 0.19 | 0.28 (1) | 0.26 |
+| Night | 0.08 (0) | 0.14 | 0.15 (0) | 0.29 |
 
-**New riders and drivers** (updated 2026-12-13). A shorter wait draws more transit trips, which take vehicles off the road, which speeds the vehicles left on it. Three pieces, each from a model fitted in this repository:
+The early morning is the part most sensitive to the timing source: the national survey puts far fewer transit trips before 6:45 than the local one.
+
+**New riders and drivers.** A shorter wait draws more transit trips, which take vehicles off the road, which speeds the vehicles left on it. Three pieces, each from a model fitted in this repository:
 - *Trips that are not commutes* (the survey's non-work share of transit trips in each part of the day): the [non-commute model](../puget-sound-noncommute-mode-choice/README.md)'s logit response, about 1.8% more trips per minute of waiting saved outside the peaks (95% range 1.1% to 2.5%) and 0.7% in the morning and afternoon peaks (0 to 1.6%) ([noncommute_wait_response.csv](../puget-sound-noncommute-mode-choice/noncommute_wait_response.csv)).
 - *Work trips in the early and peak bands* (the morning trip to work): the [commute model](../puget-sound-commute-mode-choice/MODEL_REVIEW.md)'s morning waiting weight, about 2.6% more commuters per minute saved (1.9% to 3.2%). No response is counted for work trips at other times of day or for a new commuter's trip home, so this is conservative.
 - *Drivers' time*: each new rider takes vehicles off the road (0.71 vehicles per car person-trip for other trips from the survey; the commute model's vehicles per worker for work trips), and each vehicle taken off speeds every other vehicle on its route by the road model's marginal external delay for that pair of tracts ([commute_externality.csv](../puget-sound-commute-mode-choice/commute_externality.csv), [noncommute_externality.csv](../puget-sound-noncommute-mode-choice/noncommute_externality.csv)): about 19 minutes per vehicle at the 7-8 a.m. peak, commuters and background traffic together. That is 4 times the average delay (about 4 minutes a trip) because the road model's delay curve has an exponent of 4. **Congestion is not only at 7-8 a.m.:** the survey's weekday car trips by departure hour ([car_trips_by_hour.csv](../../datasets/psrc-household-travel-survey/car_trips_by_hour.csv)) are as heavy at midday as in the 7-8 a.m. hour and 1.3 to 1.5 times heavier from 2 to 6 p.m. (SDOT's counts agree the afternoon peak hour is heavier, about 1.2 times). So the 7-8 a.m. external delay is carried to every hour of the weekday in proportion to that hour's traffic to the 4th power (what the delay curve implies if every road's traffic scales together), with the traffic of any hour above the 7-8 a.m. hour held at the 7-8 a.m. level (the model case; the high case lets busier hours count, the low case takes a quarter of the model, as for a linear curve). Directions: the morning pair direction from 5 to 9 a.m., reversed from 3 to 7 p.m., averaged otherwise. Each new rider also gains half the minutes saved (rule of half).
 
 The table adds up all users: riders already there, new riders and drivers. Benefit to cost with the new riders (Riders), then with drivers (All users: low case to model case):
 
-| Part of the day | 15 minutes: new trips (range) | Cost per new trip | Riders | All users | 30 minutes: new trips (range) | Cost per new trip | Riders | All users |
+| Part of the day | Over 15 minutes: new trips (range) | Cost per new trip | Riders | All users | Over 30 minutes: new trips (range) | Cost per new trip | Riders | All users |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Early | 2,520 (1,634-3,481) | $34 | 0.57 | 0.57 | 756 (498-1,028) | $17 | 1.16 | 1.16-1.17 |
-| Morning peak | 1,301 (782-1,881) | $51 | 0.43 | 0.45-0.52 | 223 (133-324) | $31 | 0.70 | 0.73-0.83 |
-| Midday | 1,527 (889-2,200) | $114 | 0.33 | 0.33-0.33 | 96 (57-138) | $85 | 0.44 | 0.44-0.45 |
-| PM peak | 417 (0-917) | $242 | 0.49 | 0.49 | 59 (0-129) | $151 | 0.79 | 0.79-0.80 |
-| Evening | 731 (426-1,052) | $185 | 0.18 | 0.18 | 70 (42-101) | $128 | 0.27 | 0.27 |
-| Night | 456 (258-674) | $392 | 0.09 | 0.09 | 183 (105-266) | $209 | 0.17 | 0.17 |
+| Early | 1,205 (789-1,647) | $42 | 0.46 | 0.46 | 228 (148-314) | $31 | 0.61 | 0.61-0.62 |
+| Morning peak | 1,332 (803-1,919) | $43 | 0.52 | 0.54-0.62 | 234 (140-339) | $30 | 0.72 | 0.75-0.86 |
+| Midday | 1,555 (900-2,253) | $106 | 0.35 | 0.35-0.36 | 212 (121-313) | $88 | 0.42 | 0.42-0.43 |
+| PM peak | 405 (0-892) | $218 | 0.55 | 0.55 | 90 (0-200) | $149 | 0.80 | 0.80-0.81 |
+| Evening | 797 (461-1,155) | $154 | 0.22 | 0.22 | 149 (85-218) | $108 | 0.31 | 0.31 |
+| Night | 379 (216-556) | $401 | 0.09 | 0.09 | 139 (79-205) | $213 | 0.17 | 0.17 |
 
-Drivers' time is a small part of the whole even with the whole day counted: 289 hours a weekday (range 72 to 446) against 8,120 hours for riders if every option were funded, but 19% of the morning peak band's riders' hours (200 of 1,032 at 15 minutes) and a few percent at midday. It lifts the morning peak ratio by 0.02 to 0.08 at 15 minutes. The commute model's response adds many early and morning-peak commuters, which is why the early-morning cost per new trip is $34 (from $206 with other trips only). A 15-minute standard on every Metro route that already runs hourly or better draws about 6,952 new transit trips a weekday for $740,397, about $107 each. Why drivers stay small: a new rider takes under one vehicle off the road, and the delay saved per vehicle is a few minutes outside the morning peak; the benefit is on the roads between one and two times capacity. Limits: the road model's capacities and delay curve are planning-level assumptions and the externality scales with them; the road model was run for 7-8 a.m. only and other hours are scaled from it, with the same spatial pattern; the return trip of a new commuter and PM commuters' response (the commute model finds no off-peak waiting effect) are not counted, which understates the afternoon, the busiest time on the road; the same delay is used for every route (it depends on the riders' tract pairs, not on the route); no value is put on reliability, emissions or fare revenue.
+Drivers' time is a small part of the whole: 286 hours a weekday (range 71 to 444) against 7,188 hours for riders if every option were funded, but 19% of the riders' hours in the morning peak (205 of 1,057 at 15 minutes), where it lifts the ratio by 0.02 to 0.10. Funding every option would draw about 5,673 new transit trips a weekday for $635,052, about $112 each. Why drivers stay small: a new rider takes under one vehicle off the road, and the delay saved per vehicle is a few minutes outside the morning peak; the benefit is on the roads between one and two times capacity.
 
-## A menu of additions for each time of day (updated 2026-12-13, provisional)
+Limits:
+- **Riders are assumed to turn up without checking the schedule,** so their wait is the time to the next bus. That is reasonable for a bus every 15 minutes and generous for one every hour, where most people time their trip. The options that rank highest are often small routes with 40- to 60-minute gaps, so their ratios are the ones this flatters most.
+- **A route's riders are spread over its service by regional timing, at one typical stop.** We don't have Metro's boardings by stop or hour. Where a long gap is only on a branch or part of a route, the benefit is overstated; those options are flagged (below).
+- **Added trips are costed at the route's average revenue hours per trip.** No driver shifts, spare buses, layover or deadheading are scheduled, and the re-spacing of the other buses in a gap is assumed to be free.
+- The road model's capacities and delay curve are planning-level assumptions and the drivers' time scales with them; it was run for 7-8 a.m. only and other hours are scaled from it. The return trip of a new commuter and PM commuters' response are not counted. No value is put on reliability, emissions, fare revenue or access.
+- **The same kind of averaging is still in other parts of this work and has not been checked:** waits by time of day in the transit network's skims (trips in the period divided into its length), the "one extra morning trip" figures above and the older all-day ranking.
 
-[service_menu.py](service_menu.py) turns the estimate above into a ranked menu, [service_menu.csv](service_menu.csv): 520 options on Metro routes that already run at least hourly through a part of the day, each one step (bring the gap between trips to 30 minutes, or from 30 to 15 priced as the extra over the first step), ranked within each of the six parts of the day by benefit to all users per dollar (riders already there, new riders and drivers), with running totals of cost, hours saved and new trips. Benefit is valued at $27.68 an hour; cost is the added revenue hours at $256.20. 53 options return at least $1 per $1 (early 30, morning peak 9, PM peak 9, midday 4, evening 1, night 0): together $22,689 a weekday for 1,178 hours saved (51 of them drivers') and 1,209 new transit trips. 186 return at least $0.50, for $141,455, 4,168 hours and 3,599 new trips; funding every option would cost $740,397 for 8,409 hours (289 drivers') and 6,952 new trips (about $0.31 per $1). Median ratios by part of the day: early 0.55, morning peak 0.49, PM peak 0.47, midday 0.34, evening 0.21, night 0.09. Metro routes only; weekday; the new riders' and drivers' responses are the least certain inputs (see above).
+## A menu of additions for each time of day (corrected 2026-12-15, provisional)
+
+[service_menu.py](service_menu.py) turns the estimate above into a ranked menu, [service_menu.csv](service_menu.csv): 669 options on Metro routes, each one step (fill the gaps over 30 minutes in one part of the day, or then the gaps over 15, priced as the extra over the first step), ranked within each of the six parts of the day by benefit to all users per dollar. `what_to_add` says how many trips, toward where, between which buses. `gap_at_busiest_stop` is `no` or `partly` where the gap is on a branch or part of the route only (100 options); those need a look at the schedule first and are left out of the figures in the next paragraph.
+
+Of the 569 unflagged options, **34 return at least $1 per $1** (morning peak 14, PM peak 11, midday 5, early 4, evening 0, night 0): together $19,188 a weekday for 854 hours saved (55 of them drivers') and 623 new transit trips. 138 return at least $0.50, for $108,635, 3,034 hours and 2,123 new trips. Median ratios by part of the day: morning peak 0.55, PM peak 0.44, early 0.34, midday 0.34, evening 0.21, night 0.08.
+
+The best unflagged option in each part of the day:
+
+| Part of the day | Route | What to add | Cost per weekday | Benefit per dollar (low to high) |
+| --- | --- | --- | --- | --- |
+| Early | E Line | One trip each way before about 6:10, where buses are 20 to 26 minutes apart | $459 | 1.37 (1.36-1.37) |
+| Morning peak | 56 | One trip toward downtown between the 7:12 and the 8:08 | $134 | 4.33 (3.79-4.60) |
+| Midday | 43 | One trip between the 9:34 and the 10:30 | $126 | 2.03 (1.99-2.06) |
+| PM peak | 184 | Three trips in 40-minute gaps between about 2:50 and 4:30 p.m. | $217 | 1.92 (1.91-1.97) |
+| Evening | 56 | One trip toward Alki between the 6:21 and the 7:00 p.m. | $134 | 0.78 (0.77-0.78) |
+| Night | 245 | One trip each way between about 10 and 11:15 p.m., where buses are an hour apart | $417 | 0.37 (0.37-0.37) |
+
+The low and high columns vary the drivers' time only. They do not cover the limits listed above.

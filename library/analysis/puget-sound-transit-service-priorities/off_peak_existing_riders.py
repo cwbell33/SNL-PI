@@ -1,29 +1,37 @@
 """Time saved for the riders a route already has, from more service at one time of day, against the cost.
 
-Run from the repository folder (needs the transit map's feeds and the Metro, NHTS, NTD, USDOT and ACS income datasets):
+Run from the repository folder (needs the transit map's feeds and the Metro, PSRC survey, NHTS, NTD, USDOT and ACS income datasets):
 
     python library/analysis/puget-sound-transit-service-priorities/off_peak_existing_riders.py [--timing=nhts]
 
-For every King County Metro route that runs in a part of the weekday (early 5:00-6:45, morning peak 6:45-8:45, midday 8:45-15:00, PM 15:00-18:30,
-evening 18:30-22:00, night 22:00-5:00) with a gap between trips (headway) longer than a target but no more than 60 minutes (so the route runs through that part of the day), it adds the trips that bring the headway down to
-the target (15 or 30 minutes) in that part of the day, in each direction. Riders already on the route (not new ones: no demand response) wait
-less. Per boarding the wait is half the headway, at most 30 minutes (as in transit_assign.py); a route's boardings are its average weekday rides
-in fall 2024 (Metro's System Evaluation, all purposes), spread over the parts of the day it runs (renormalised over the parts it serves) by the timing of
-weekday transit trips in the PSRC household travel survey, 2017-2025, weighted ([transit_trips_by_period.csv](../../datasets/psrc-household-travel-survey/));
---timing=nhts uses NHTS 2022's national timing instead, commutes and other trips separately and combined by the survey's share of commutes, as the first
-version did (outputs with _nhts_timing in their names).
+For every King County Metro route, direction and part of the weekday (early 5:00-6:45, morning peak 6:45-8:45, midday 8:45-15:00, PM 15:00-18:30,
+evening 18:30-22:00, night 22:00-5:00), it reads the actual departure times at a typical stop (the one with the median number of departures in that
+part of the day) and looks at the gaps between consecutive buses. A gap belongs to the part of the day its midpoint is in. Gaps longer than the target
+(15 or 30 minutes) plus TOLERANCE_MIN, and no longer than MAX_GAP_MIN, are filled: each run of consecutive long gaps gets the fewest whole trips that
+bring it to the target plus the tolerance or better, with the buses in the run re-spaced evenly between its first and last departure. Time before the
+day's first bus, after its last, and in breaks longer than MAX_GAP_MIN is not waiting time and is not filled (longer service hours are a different
+question). Until 2026-12-15 the headway was the length of the part of the day divided by the trips in it, which counted the time before the first bus
+as a long wait and overstated the gaps, most of all in the early morning.
+
+A route's boardings are its average weekday rides in fall 2024 (Metro's System Evaluation, all purposes), spread over its minutes of service in
+proportion to when weekday transit trips happen: the PSRC household travel survey's share of trips in each part of the day (2017-2025, weighted), with
+the survey's share by hour giving the shape inside each part. --timing=nhts uses NHTS 2022's national timing by hour instead (outputs with _nhts_timing
+in their names). A rider's wait is the time to the next departure (someone who turns up without regard to the timetable); riders already on the route
+wait less once a gap is filled.
 Cost is the added trips times the route's scheduled revenue hours per trip (the timetable's first departure to last arrival, summed over the
 weekday, divided by the trips) at the NTD cost per revenue hour. Benefit is clock hours of waiting saved at the Seattle-scaled value of time ($27.68
 an hour), and, as a second figure, the same hours counted at PERCEIVED times that (the mode-choice model's weight on morning waiting in minutes of
 riding per minute, about 1.6; its off-peak weight is not estimated well, so this is an assumption). New riders: the non-commute model's response of transit trips to waiting (noncommute_wait_response.csv) is applied to the boardings
-that are not on work trips (the survey's share in each part of the day), as a logit semi-elasticity per minute of waiting saved, with its 95% range from the
-waiting coefficient's standard error; the commute model's morning waiting weight is applied the same way to work trips in the early and peak bands (the morning trip to work;
-no response is counted for work trips at other times, or for a new commuter's trip home). Each new rider gains half the minutes saved (rule of half).
+that are not on work trips (the survey's share in each part of the day), as a logit semi-elasticity per minute of waiting saved (for the riders in the
+gaps that are filled), with its 95% range from the waiting coefficient's standard error; the commute model's morning waiting weight is applied the same way to
+work trips in the early and peak bands (the morning trip to work; no response is counted for work trips at other times, or for a new commuter's trip home).
+Each new rider gains half the minutes saved (rule of half).
 Drivers: new riders take vehicles off the road (the survey's vehicles per car person-trip for other trips; the commute model's peak-hour vehicles per worker for work trips),
-which speeds every other vehicle on the same roads in the peak hour by the road model's marginal external delay for each tract pair (equilibrium.py --skims-only --external:
-the model's delay curve makes it 4 times the average delay; driver_hours_low takes a quarter of it, as for a linear curve). Counted for the 7-8 a.m. peak hour in the
-peak band, and for the afternoon peak hour (17-18) as its mirror for other trips. Writes off_peak_existing_riders.csv (one row
-per route, part of the day and target) and off_peak_existing_riders_summary.csv (by part of the day and target).
+which speeds every other vehicle on the same roads by the road model's marginal external delay for each tract pair (equilibrium.py --skims-only --external:
+the model's delay curve makes it 4 times the average delay; driver_hours_low takes a quarter of it, as for a linear curve), carried from 7-8 a.m. to the other
+hours by the survey's car trips by hour. Writes off_peak_existing_riders.csv (one row per route, part of the day and target, with the gaps filled in
+what_to_add, and in gap_at_busiest_stop whether those gaps are also there at the route's busiest stop: where they are not, they are on a branch or part of the
+route, and the benefit is overstated because all of the route's riders are assumed to face them) and off_peak_existing_riders_summary.csv (by part of the day and target).
 """
 import sys
 from collections import defaultdict
@@ -43,6 +51,7 @@ import transit_assign as ta  # noqa: E402
 TIMING = "nhts" if "--timing=nhts" in sys.argv else "psrc"
 SUFFIX = "_nhts_timing" if TIMING == "nhts" else ""
 PSRC_PERIODS = ROOT / "library" / "datasets" / "psrc-household-travel-survey" / "transit_trips_by_period.csv"
+PSRC_HOURS = ROOT / "library" / "datasets" / "psrc-household-travel-survey" / "transit_trips_by_hour.csv"
 WAIT_RESPONSE = ROOT / "library" / "analysis" / "puget-sound-noncommute-mode-choice" / "noncommute_wait_response.csv"
 EXT_NONCOMMUTE = ROOT / "library" / "analysis" / "puget-sound-noncommute-mode-choice" / "noncommute_externality.csv"
 EXT_COMMUTE = ROOT / "library" / "analysis" / "puget-sound-commute-mode-choice" / "commute_externality.csv"
@@ -57,29 +66,40 @@ BAND_PARTS = {"early": {"B08302_003": 1.0, "B08302_004": 1.0, "B08302_005": 1.0,
               "peak": {"B08302_006": 0.5, "B08302_007": 1.0, "B08302_008": 1.0, "B08302_009": 1.0, "B08302_010": 0.5}}
 COMMUTE_BANDS = ("early", "peak")  # the commute model's response is to waiting on the morning trip to work
 TARGETS = [15.0, 30.0]
-MAX_HEADWAY_NOW = 60.0  # only routes that already run at least hourly through the band (mean of directions)
+TOLERANCE_MIN = 2.0  # a gap this little over the target already counts as meeting it (schedules run 31 or 32 minutes apart)
+MAX_GAP_MIN = 65.0  # a longer gap is a break in service: a case about longer hours, not frequency
+LEAD_IN_MIN = 15.0  # riders of the first bus of the day, or after a break: counted over this many minutes before it, and unaffected
+METRO_FEED = ta.FEEDS / "raw" / "gtfs_king_county_metro.zip"
 PERCEIVED = 1.64  # minutes of riding per minute of waiting, the model's morning weight at a 35-minute ride (an assumption for the off-peak)
 BANDS = {"early": ta.EXTRA_BANDS["early"], "peak": ta.EXTRA_BANDS["peak"], "midday": ta.EXTRA_BANDS["midday_full"],
          "pm": ta.PERIODS["pm"], "evening": ta.PERIODS["evening"], "night": ta.PERIODS["night"]}
-# position of each band in transit_assign's departures list: PERIODS (midday, pm, evening, night), then EXTRA_BANDS (early, peak, midday_full)
-POS = {"early": 4, "peak": 5, "midday": 6, "pm": 1, "evening": 2, "night": 3}
+DAY_START, DAY_MIN = 300, 1440
 
 
-def shares(purpose):
-    """Share of weekday transit trips of this purpose that start in each part of the day (NHTS 2022, national)."""
-    d = pd.read_csv(sp.NHTS, dtype=str)
-    d = d[d.purpose == purpose]
-    h = {int(r.start_hour[:2]): float(r.weighted_share) for r in d.itertuples()}
-    tot = sum(h.values())
-    h = {k: v / tot for k, v in h.items()}
-    return {"early": h[5] + 0.75 * h[6], "peak": 0.25 * h[6] + h[7] + 0.75 * h[8],
-            "midday": 0.25 * h[8] + sum(h[x] for x in range(9, 15)), "pm": h[15] + h[16] + h[17] + 0.5 * h[18],
-            "evening": 0.5 * h[18] + h[19] + h[20] + h[21], "night": sum(h[x] for x in (22, 23, 0, 1, 2, 3, 4))}
-
-
-def psrc_shares():
-    d = pd.read_csv(PSRC_PERIODS)
-    return d[d.purpose == "all"].set_index("period").weighted_share.astype(float).to_dict()
+def demand_by_minute():
+    """How weekday transit trips are spread over the minutes of the day: an array over clock minutes 0-1439 that sums to 1."""
+    hour_of = lambda x: int(str(x)[:2])
+    if TIMING == "nhts":
+        _, commute_share = sp.band_shares()
+        d = pd.read_csv(sp.NHTS, dtype=str)
+        d = d[d.purpose.isin(["commute (home-based work)", "other"])].assign(h=lambda x: x.start_hour.map(hour_of), s=lambda x: x.weighted_share.astype(float))
+        t = d.pivot(index="h", columns="purpose", values="s").reindex(range(24)).fillna(0)
+        t = t / t.sum()
+        hourly = (commute_share * t["commute (home-based work)"] + (1 - commute_share) * t["other"]).to_numpy()
+        q = np.repeat(hourly / 60, 60)
+        return q / q.sum()
+    per = pd.read_csv(PSRC_PERIODS)
+    per = per.pivot(index="period", columns="purpose", values="weighted_share").astype(float)
+    # the share of transit trips that are work trips, as the period table's three columns imply it
+    x, y = per["work"] - per["other"], per["all"] - per["other"]
+    work = float((x * y).sum() / (x * x).sum())
+    d = pd.read_csv(PSRC_HOURS, dtype=str).assign(h=lambda f: f.start_hour.map(hour_of), s=lambda f: f.weighted_share.astype(float))
+    t = d.pivot(index="h", columns="purpose", values="s").reindex(range(24)).fillna(0)
+    q = np.repeat((work * t["work"] + (1 - work) * t["other"]).to_numpy() / 60, 60)
+    for b, (lo, hi) in BANDS.items():  # the period shares exactly, the hourly shares for the shape inside each
+        m = np.arange(lo, hi) % DAY_MIN
+        q[m] *= per.loc[b, "all"] / q[m].sum()
+    return q / q.sum()
 
 
 def nonwork_shares():
@@ -112,86 +132,176 @@ def commute_response():
     return semi, k
 
 
+def timetable():
+    """Metro's weekday departures: {(route_id, direction): {stop_id: sorted minutes}}, and each route and direction's usual headsign."""
+    trips = ta.read(METRO_FEED, "trips.txt")
+    trips = trips[trips.service_id.isin(ta.active_services(METRO_FEED))]
+    st = ta.read(METRO_FEED, "stop_times.txt")[["trip_id", "departure_time", "stop_id"]].dropna()
+    st = st.merge(trips[["trip_id", "route_id", "direction_id"]], on="trip_id")
+    st["dep"] = st.departure_time.map(ta.minutes)
+    st = st.drop_duplicates(["trip_id", "stop_id"])
+    deps = defaultdict(dict)
+    for (route_id, d, stop), g in st.groupby(["route_id", "direction_id", "stop_id"]):
+        deps[(f"king_county_metro:{route_id}", d)][stop] = np.unique(g.dep.to_numpy())
+    signs = {}
+    for (route_id, d), g in trips.groupby(["route_id", "direction_id"]):
+        mode = g.trip_headsign.dropna().mode()
+        signs[(f"king_county_metro:{route_id}", d)] = mode.iloc[0] if len(mode) else f"direction {d}"
+    return deps, signs
+
+
+def typical_stop(stops, lo, hi):
+    """Departures at the stop with the median number of departures in the band; None if most stops have none."""
+    def inside(t):
+        return int((((t >= lo) & (t < hi)) | ((t < DAY_START) if lo == 22 * 60 else False)).sum())
+    counted = sorted((inside(t), s) for s, t in stops.items())
+    med = float(np.median([n for n, _ in counted]))
+    if med <= 0:
+        return None
+    n, s = min((c for c in counted if c[0] > 0), key=lambda c: (abs(c[0] - med), c[1]))
+    return stops[s]
+
+
+def band_of(minute):
+    m = minute + DAY_MIN if minute < DAY_START else minute
+    for b, (lo, hi) in BANDS.items():
+        if lo <= m < hi:
+            return b
+    return "night"
+
+
+def rider_minutes(deps, lo, hi, q):
+    """Over riders turning up from lo to hi: their weight (share of the day's trips) and weight times the minutes to the next departure."""
+    t = np.arange(lo, hi, 0.25) + 0.125
+    w = q[t.astype(int) % DAY_MIN] * 0.25
+    nxt = deps[np.minimum(np.searchsorted(deps, t), len(deps) - 1)]
+    return float(w.sum()), float((w * np.maximum(nxt - t, 0)).sum())
+
+
+def fill(run, target):
+    """The departures after filling a run of long gaps (run: its departure times, both ends included)."""
+    gaps = int(np.ceil((run[-1] - run[0]) / (target + TOLERANCE_MIN) - 1e-9))
+    return np.linspace(run[0], run[-1], gaps + 1)
+
+
+def long_at_busiest_stop(stops, run, target):
+    """Whether a run of long gaps is also there at the route's busiest stop then. Where it is not, the gap is on a branch or part of the route only."""
+    lo, hi = run[0], run[-1]
+    busiest = max(stops.values(), key=lambda t: int(((t >= lo - LEAD_IN_MIN) & (t <= hi + LEAD_IN_MIN)).sum()))
+    gaps = [b - a for a, b in zip(busiest[:-1], busiest[1:]) if lo <= (a + b) / 2 <= hi]
+    return bool(gaps) and max(gaps) > target + TOLERANCE_MIN
+
+
+def clock(minute):
+    m = int(round(minute)) % DAY_MIN
+    return f"{m // 60}:{m % 60:02d}"
+
+
+def band_service(times, b, q):
+    """The gaps of one stop's day that belong to band b, and the weight of the riders in them (lead-ins included)."""
+    gaps, weight = [], 0.0
+    for i, t in enumerate(times):
+        if (i == 0 or t - times[i - 1] > MAX_GAP_MIN) and band_of(t) == b:
+            weight += rider_minutes(np.array([t]), t - LEAD_IN_MIN, t, q)[0]
+        if i and t - times[i - 1] <= MAX_GAP_MIN and band_of((t + times[i - 1]) / 2) == b:
+            gaps.append(i)
+            weight += rider_minutes(np.array([t]), times[i - 1], t, q)[0]
+    return gaps, weight
+
+
 def main():
-    stops, routes, patterns, service, route_hours = ta.load_feeds()
+    _, routes, _, _, route_hours = ta.load_feeds()
+    deps, signs = timetable()
+    q = demand_by_minute()
     wr = pd.read_csv(WAIT_RESPONSE).set_index("period")
     nonwork = nonwork_shares()
     semi_c, k_c = commute_response()  # k_c[(band, suffix)]: minutes of delay a new commuter in the band takes off the other drivers (model; "_high" for hours busier than 7-8)
     ext_nc = pd.read_csv(EXT_NONCOMMUTE).set_index("period")
     k_nc, k_nch = ext_nc.delay_saved_min_per_new_transit_trip.to_dict(), ext_nc.delay_saved_min_high.to_dict()
-    if TIMING == "nhts":
-        _, commute_share = sp.band_shares()
-        s_commute, s_other = shares("commute (home-based work)"), shares("other")
-    else:
-        commute_share, s_all = float("nan"), psrc_shares()
     cost, value = sp.cost_per_hour(), sp.values_of_time()[1]
     rides = pd.read_csv(sp.METRO, dtype={"route": str}).set_index("route").rides_fall_2024
-    # per route and direction: the typical (median over stops) departures in each band, and the busiest stop's departures in the day
-    cnt = defaultdict(lambda: defaultdict(list))
-    for (route, direction, stop), v in service.items():
-        cnt[(route, direction)]["all"].append(sum(v[POS[b]] for b in BANDS))
-        for b in BANDS:
-            cnt[(route, direction)][b].append(v[POS[b]])
     rows = []
     for rid, info in routes.items():
         if info["agency"] != "king_county_metro" or info["route"] not in rides.index or not np.isfinite(rides[info["route"]]):
             continue
-        dirs = [d for (r, d) in cnt if r == rid]
+        dirs = sorted(d for (r, d) in deps if r == rid)
         if not dirs:
             continue
-        trips_day = sum(max(cnt[(rid, d)]["all"]) for d in dirs)
+        trips_day = sum(max(len(t) for t in deps[(rid, d)].values()) for d in dirs)
         hours_per_trip = route_hours.get(rid, 0.0) / trips_day if trips_day else 0.0
-        n = {b: {d: float(np.median(cnt[(rid, d)][b])) for d in dirs} for b in BANDS}
-        live = [b for b in BANDS if any(n[b][d] > 0 for d in dirs)]
-        if TIMING == "nhts":
-            tc, to = sum(s_commute[b] for b in live), sum(s_other[b] for b in live)
-            if tc <= 0 or to <= 0:
+        service = {}  # (band, direction) -> (departures at the typical stop, the band's gaps, riders' weight)
+        for b, (lo, hi) in BANDS.items():
+            for d in dirs:
+                times = typical_stop(deps[(rid, d)], lo, hi)
+                if times is None:
+                    continue
+                gaps, weight = band_service(times, b, q)
+                service[(b, d)] = (times, gaps, weight)
+        total_weight = sum(v[2] for v in service.values())
+        if total_weight <= 0:
+            continue
+        per_weight = rides[info["route"]] / total_weight  # boardings per unit of rider weight
+        for b in BANDS:
+            boardings = per_weight * sum(v[2] for k, v in service.items() if k[0] == b)
+            if boardings <= 0:
                 continue
-            share = {b: commute_share * s_commute[b] / tc + (1 - commute_share) * s_other[b] / to for b in live}
-        else:
-            ta_ = sum(s_all[b] for b in live)
-            if ta_ <= 0:
-                continue
-            share = {b: s_all[b] / ta_ for b in live}
-        for b in live:
-            lo, hi = BANDS[b]
-            length = hi - lo
-            boardings = rides[info["route"]] * share[b]
+            base_share = {"nw": nonwork[b], "cw": (1 - nonwork[b]) if b in COMMUTE_BANDS else 0.0}
             for target in TARGETS:
-                saved, added, ndir = 0.0, 0.0, 0
+                clock_min, added, old_len, old_gaps, what, whole = 0.0, 0, 0.0, 0, [], []
+                nw = {k: 0.0 for k in ("_low", "_per_minute", "_high")}
+                cw = dict(nw)
+                new_min = 0.0  # new trips x minutes saved
                 for d in dirs:
-                    if n[b][d] <= 0:
+                    if (b, d) not in service:
                         continue
-                    h = length / n[b][d]
-                    h2 = min(h, target)
-                    added += max(length / h2 - n[b][d], 0.0)
-                    saved += min(h / 2, ta.WAIT_CAP) - min(h2 / 2, ta.WAIT_CAP)
-                    ndir += 1
-                if added < 0.05:
-                    continue  # already at or better than the target
-                h_now = np.mean([length / n[b][d] for d in dirs if n[b][d] > 0])
-                if h_now > MAX_HEADWAY_NOW:
-                    continue  # the route runs in only part of this band: a case about longer hours, not frequency
-                dwait = saved / ndir  # minutes of waiting saved per boarding
-                clock_hours = boardings * saved / ndir / 60
-                # new riders: the non-commute model's response of transit trips to a shorter wait (semi-elasticity per minute, a logit), applied to the
-                # boardings that are not on work trips; each gains half the minutes saved (rule of half). Work trips get no new riders here.
-                base_nw = boardings * nonwork[b]
-                base_w = boardings * (1 - nonwork[b]) if b in COMMUTE_BANDS else 0.0  # the work trips, where the commute model speaks
-                nw = {k: base_nw * (np.exp(wr.loc[b, f"semi_elasticity{k}"] * dwait) - 1) for k in ("_low", "_per_minute", "_high")}
-                cw = {k: base_w * (np.exp(semi_c[k] * dwait) - 1) for k in ("_low", "_per_minute", "_high")}
+                    times, gaps, _ = service[(b, d)]
+                    runs = []
+                    for i in gaps:
+                        if times[i] - times[i - 1] <= target + TOLERANCE_MIN:
+                            continue
+                        if runs and runs[-1][-1] == i - 1:
+                            runs[-1].append(i)
+                        else:
+                            runs.append([i])
+                    for run in runs:
+                        old = times[run[0] - 1:run[-1] + 1]
+                        new_deps = fill(old, target)
+                        whole.append(long_at_busiest_stop(deps[(rid, d)], old, target))
+                        w, before = rider_minutes(old, old[0], old[-1], q)
+                        _, after = rider_minutes(new_deps, old[0], old[-1], q)
+                        riders = per_weight * w
+                        dwait = (before - after) / w if w > 0 else 0.0
+                        clock_min += per_weight * (before - after)
+                        for k in nw:
+                            a_nw = riders * base_share["nw"] * (np.exp(wr.loc[b, f"semi_elasticity{k}"] * dwait) - 1)
+                            a_cw = riders * base_share["cw"] * (np.exp(semi_c[k] * dwait) - 1)
+                            nw[k] += a_nw
+                            cw[k] += a_cw
+                            if k == "_per_minute":
+                                new_min += (a_nw + a_cw) * dwait
+                        k_added = len(new_deps) - len(old)
+                        added += k_added
+                        old_len += old[-1] - old[0]
+                        old_gaps += len(old) - 1
+                        what.append(f"+{k_added} toward {signs[(rid, d)]}, {clock(old[0])}-{clock(old[-1])}: every {(old[-1] - old[0]) / (len(old) - 1):.0f} min now, "
+                                    f"{(new_deps[1] - new_deps[0]):.0f} after")
+                if added < 1:
+                    continue  # no gap in this part of the day is longer than the target
+                clock_hours = clock_min / 60
                 new = {k: nw[k] + cw[k] for k in nw}
                 new_trips = new["_per_minute"]
-                total_hours = clock_hours + 0.5 * new_trips * dwait / 60  # the riders' time: those already there, and half for the new ones
-                # drivers' time: each new rider takes vehicles off the road, which speeds the other vehicles on its route in the peak hour
+                total_hours = clock_hours + 0.5 * new_min / 60  # the riders' time: those already there, and half for the new ones
+                # drivers' time: each new rider takes vehicles off the road, which speeds the other vehicles on its route
                 kc = k_c.get((b, ""), 0.0)
                 kch = k_c.get((b, "_high"), 0.0)
                 driver_hours = (nw["_per_minute"] * k_nc[b] + cw["_per_minute"] * kc) / 60
                 driver_hours_high = (nw["_per_minute"] * k_nch[b] + cw["_per_minute"] * kch) / 60
                 c = added * hours_per_trip * cost
-                rows.append({"route": info["route"], "band": b, "target_headway_min": target, "headway_now_min": round(h_now, 1),
-                             "wait_saved_min": round(dwait, 2), "weekday_rides": round(rides[info["route"]]), "boardings_in_band": round(boardings, 1),
-                             "added_trips": round(added, 2), "added_revenue_hours": round(added * hours_per_trip, 2),
+                rows.append({"route": info["route"], "band": b, "target_headway_min": target, "headway_now_min": round(old_len / old_gaps, 1),
+                             "what_to_add": "; ".join(what),
+                             "gap_at_busiest_stop": "yes" if all(whole) else "partly" if any(whole) else "no",
+                             "wait_saved_min": round(clock_min / boardings, 2), "weekday_rides": round(rides[info["route"]]), "boardings_in_band": round(boardings, 1),
+                             "added_trips": added, "added_revenue_hours": round(added * hours_per_trip, 2),
                              "cost_dollars": round(c), "clock_hours_saved": round(clock_hours, 2),
                              "ratio_clock": round(clock_hours * value / c, 3) if c else np.nan,
                              "ratio_perceived": round(clock_hours * PERCEIVED * value / c, 3) if c else np.nan,
