@@ -187,7 +187,7 @@ All forms predict about equally well. The best (logs, summed over legs) beats th
 
 1. **Destination effects** (section 6): adding distance to downtown and jobs in the tract narrowed the range (doubling frequency all day +25% against +57%), but the remaining responses to time and frequency are uncertain by about a factor of two, and whether off-peak service matters is not settled.
 2. **No money.** No fares, parking prices, tolls or fuel. Density stands in for parking and car ownership, so the model cannot value a fare or parking change, and a service benefit is only a time saving.
-3. **No household characteristics.** Income, car ownership and zero-vehicle households by tract (in the ACS) are unused; people without a car are the riders for whom service matters most.
+3. **No household characteristics in the published model.** Income mix and household size have been tested and pass (section 12) but are not adopted yet. Car ownership is left out on purpose, because it depends partly on transit service and walkability.
 4. **One path per pair.** Real riders choose among several; dense networks are undervalued. The weakest-leg measure is a partial fix.
 5. **Different periods.** ACS 2020-2024, CTPP 2017-2021 (pandemic years inside), LODES 2024, transit service for January 2027. The pair weights rest on a commute mix from before 2022.
 6. **The form was chosen partly on the sign of the boarding weight** (section 7), after trying many forms on the same data. It needs checking on data not used here (a later CTPP release, or the PSRC household travel survey).
@@ -235,3 +235,44 @@ p-values are from the coefficient over its bootstrap standard error and interval
 
 Counting every variant of a route in the morning wait (version E) was also tried: it does not predict better (-3.0075 per rider).
 
+## 12. Household income and household size (2026-12-16)
+
+Two properties of the home tract were tested: the income mix (share of households under $50,000 and share at $150,000 or more) and average household size, both from ACS 2020-2024 ([dataset](../../datasets/puget-sound-tract-household-income-size/README.md)). Car ownership was left out on purpose, because it depends partly on the transit service and walkability a household has. The versions and the four-part rule for keeping a variable were committed before any version was fitted ([household_fit.py](household_fit.py)).
+
+**Result: both pass the rule. Not yet adopted: the published coefficients, scenarios and service menu still use the model without them.**
+
+Six versions, each scored on home tracts it was not fitted to (five folds, five random splits, stage 1 held at the published fit; [household_model_screen.csv](household_model_screen.csv)):
+
+| Added to the current model | Held-out error in transit share, points | Change | Splits with a better log-likelihood |
+| --- | --- | --- | --- |
+| Nothing (current model) | 5.39 | | |
+| Median household income | 5.32 | -0.08 | 5 of 5 (fails the 0.1-point rule) |
+| Income mix: under $50k and $150k+ | 5.22 | -0.17 | 5 of 5 |
+| Household size | 5.26 | -0.14 | 5 of 5 |
+| **Income mix and household size** | **5.07** | **-0.33** | **5 of 5** |
+| Median income and household size | 5.17 | -0.23 | 5 of 5 |
+
+Household size still helps on top of the income mix: a better held-out log-likelihood on all five splits and a further 0.16 points off the error ([household_model_compare_E_C.csv](household_model_compare_E_C.csv)).
+
+The full two-stage fit with both, 300 resamples of home tracts ([household_model_parameters_E.csv](household_model_parameters_E.csv)):
+
+| Home tract has | Odds of commuting by transit | 95% interval | p | Same sign in King, and in Pierce and Snohomish? |
+| --- | --- | --- | --- | --- |
+| 10 points more households under $50k | +29% | +17% to +42% | < 0.0001 | Yes (+27%, +34%) |
+| 10 points more households at $150k+ | +7% | +1% to +14% | 0.017 | Yes (+4%, +5%) |
+| One more person in the average household | -40% | -51% to -24% | < 0.0001 | Yes, but close to nothing outside King (-42%, -4%) |
+
+The county columns are point estimates from the stage-2 screen ([household_model_coefficients.csv](household_model_coefficients.csv)); the income shares are relative to households between $50,000 and $150,000. Refitting from eight starting points gives the same coefficients to within 0.002.
+
+**What changes.**
+
+- The coefficient on home population density falls from 0.72 to 0.50: some of what density was credited with is who lives in dense places.
+- The service weights barely move. Morning waiting is -0.0380 per minute against -0.0375, off-peak waiting is still indistinguishable from zero (-0.002, p = 0.85), riding -0.75 against -0.80, walking -0.021 against -0.025. So the predicted response to more frequent service should be close to what it was; that has not been rerun.
+- Fit to all tracts improves (correlation 0.818 to 0.851, error 5.37 to 4.99 points). On the single 30% holdout that `log_time_fit.py` reports, it does not: correlation 0.825 to 0.830, error 5.22 to 5.25. The gain above is the average over 25 held-out folds, which is the test fixed in advance.
+
+**Reading it.**
+
+1. These are differences between neighbourhoods. More transit commuting where there are more high-income households does not show that the high-income people are the ones riding.
+2. The low-income effect is the solid one. The high-income effect is small and about half as large within either part of the region as in the pooled fit.
+3. Household size is mostly a King County result. It may stand for families with children, whose trips are harder to make on transit, or for the kind of housing; these data do not say which.
+4. None of the three is an effect of changing anyone's income or household. They belong in the model so that other coefficients are not credited with them, and so that predicted ridership by neighbourhood is closer.

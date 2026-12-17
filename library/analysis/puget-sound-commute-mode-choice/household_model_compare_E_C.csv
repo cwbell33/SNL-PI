@@ -1,0 +1,6 @@
+version,against,split,gain_in_held_out_log_likelihood,error_change_points
+E,C,1,1144.3,-0.156
+E,C,2,1264.8,-0.179
+E,C,3,1090.7,-0.151
+E,C,4,908.6,-0.139
+E,C,5,1249.1,-0.172

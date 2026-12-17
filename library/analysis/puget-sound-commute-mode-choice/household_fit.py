@@ -3,6 +3,7 @@
 Run from the repository folder, after log_time_fit.py final and the household income and size dataset's fetch.py:
 
     python library/analysis/puget-sound-commute-mode-choice/household_fit.py screen          # compare the versions, point estimates
+    python library/analysis/puget-sound-commute-mode-choice/household_fit.py compare E C     # one version against another, split by split
     python library/analysis/puget-sound-commute-mode-choice/household_fit.py final E 300     # one version, full fit with error bars
 
 Both are properties of the home tract, so they enter where population density at home already does: stage 2, the fit to
@@ -145,6 +146,27 @@ def screen():
     lt.write(HERE / "household_model_coefficients.csv", out)
 
 
+def compare(version, against):
+    """Held-out scores of one version against another on each split: the rule's check of household size on top of the income terms kept."""
+    import os
+    d, *_ = setup()
+    with open(HERE / "log_model_parameters.csv", newline="", encoding="utf-8") as f:
+        published = {r["term"]: float(r["coefficient"]) for r in csv.DictReader(f)}
+    state = {"d": d, "t1": np.array([published[f] for f in lt.PAIR]), "PAIR": lt.PAIR, "HOME": lt.HOME}
+    jobs = [(v, "fold", s, k) for v in (version, against) for s in range(SPLITS) for k in range(FOLDS)]
+    totals = {}
+    for v, s, ll, sq, w in lt.parallel(_score, jobs, max(1, (os.cpu_count() or 4) - 2), state):
+        t = totals.setdefault((v, s), [0.0, 0.0, 0.0])
+        t[0] += ll; t[1] += sq; t[2] += w
+    rows = []
+    for s in range(SPLITS):
+        a, b = totals[version, s], totals[against, s]
+        rows.append({"version": version, "against": against, "split": s + 1, "gain_in_held_out_log_likelihood": round(a[0] - b[0], 1),
+                     "error_change_points": round(100 * (np.sqrt(a[1] / a[2]) - np.sqrt(b[1] / b[2])), 3)})
+        print(rows[-1], flush=True)
+    lt.write(HERE / f"household_model_compare_{version}_{against}.csv", rows)
+
+
 def final(version, draws):
     d, ks, y, tot = setup()
     out = Path(tempfile.mkdtemp())
@@ -160,5 +182,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "screen":
         screen()
+    elif a[0] == "compare":
+        compare(a[1], a[2])
     elif a[0] == "final":
         final(a[1], int(a[2]) if len(a) > 2 else 0)
