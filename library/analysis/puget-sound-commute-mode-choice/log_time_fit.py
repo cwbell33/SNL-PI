@@ -4,6 +4,11 @@ Run from the repository folder, after `transit_assign.py --skims --tag _alld` an
 
     python library/analysis/puget-sound-commute-mode-choice/log_time_fit.py cv          # held-out comparison of forms
     python library/analysis/puget-sound-commute-mode-choice/log_time_fit.py final 300   # the two stages, with 300 resamples
+    python library/analysis/puget-sound-commute-mode-choice/log_time_fit.py final       # point estimates only, a few minutes: for trying changes
+
+Resamples run in parallel (--workers=N, default all cores but two; the draws are the same whatever N is). --starts=N refits
+stage 1 from N starting points and keeps the best: the utility has kinks, so one start can stop at a local optimum
+(MODEL_REVIEW.md, section 11). The default, 1, reproduces the published fit.
 
 cv: five folds of home tracts. For each form, the pair model of ctpp_fit.py (each home tract its own baseline) is fitted
 on four folds; on the fifth, where the baselines are not known, it is scored on how well it spreads each home tract's
@@ -18,7 +23,9 @@ tracts for stage 1 and ACS tracts for stage 2, so the standard errors carry both
 log_model_fit.csv and log_model_cv.csv.
 """
 import csv
+import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from math import erf, sqrt
 from pathlib import Path
 
@@ -178,7 +185,51 @@ def stage2(d, X, ok, theta1, samples, tw=None, start=None):
     return th, res.fun
 
 
-def final(d, ks0, y0, tot0, draws):
+_shared = {}  # what a worker process needs for its resamples or starting points, set once by _init
+
+
+def _init(state):
+    global PAIR
+    _shared.update(state)
+    PAIR = state["PAIR"]
+
+
+def _start_fit(start):
+    return fit_offset(_shared["pr"], start=start)
+
+
+def _draw(weights):
+    c, tw = weights
+    g = _shared
+    try:
+        t1b, _ = fit_offset(g["pr"], start=g["start1"], wt=c[g["pr"].org], polish=False)
+        t2b, _ = stage2(g["d"], g["X"], g["ok"], t1b[:len(PAIR)], g["all_tracts"], tw, start=g["start2"])
+    except Exception as e:  # a failed draw is skipped
+        return str(e)
+    return t2b
+
+
+def parallel(fn, jobs, workers, state):
+    """fn over jobs, in order, on `workers` processes (in this one if 1). Each process gets one BLAS thread."""
+    if workers <= 1:
+        _init(state)
+        yield from map(fn, jobs)
+        return
+    env = {k: os.environ.get(k) for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")}
+    os.environ.update({k: "1" for k in env})
+    try:
+        with ProcessPoolExecutor(workers, initializer=_init, initargs=(state,)) as ex:
+            yield from ex.map(fn, jobs)
+    finally:
+        for k, v in env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def final(d, ks0, y0, tot0, draws, workers=None, starts=1):
+    workers = max(1, (os.cpu_count() or 4) - 2) if workers is None else workers
     X, ok = lm.design(d, PAIR + ["ln_population_density_home", "park_and_ride_constant"])
     # stage 1 on the pair features only (the home-density and park-and-ride columns are not in the pair model's design)
     cols = [0] + [1 + k for k in range(len(PAIR))] + [1 + len(PAIR) + 1]  # constant, PAIR, park-and-ride
@@ -202,6 +253,23 @@ def final(d, ks0, y0, tot0, draws):
             break
     pnr_const = th2[-1]
     pr = problem_with_offset(d, ks, y, tot, X1, ok, pnr_const)
+    if starts > 1:  # the fit so far, zero, and random points around it; keep the best
+        base = th1[:len(PAIR)]
+        srng = np.random.default_rng(SEED + 1)
+        tries = [base, None] + [base + srng.normal(0, 1, len(base)) * np.maximum(np.abs(base) * 0.5, 0.02) for _ in range(starts - 2)]
+        found = list(parallel(_start_fit, tries, min(workers, len(tries)), {"pr": pr, "PAIR": PAIR}))
+        for k, (_, f) in enumerate(found):
+            print(f"  start {k + 1}: log-likelihood {-f:.1f}", flush=True)
+        t1, nll1 = min(found, key=lambda r: r[1])
+        for it in range(9):  # from the best start, make the two stages agree on the park-and-ride constant again
+            th1 = np.append(t1, pnr_const)
+            th2, nll2 = stage2(d, X, ok, t1, all_tracts, start=th2[[0, 1 + len(PAIR), 2 + len(PAIR)]])
+            if abs(th2[-1] - pnr_const) < 0.003 or it == 8:
+                break
+            print(f"  park-and-ride constant {pnr_const:.4f} -> {th2[-1]:.4f}", flush=True)
+            pnr_const = th2[-1]
+            pr = problem_with_offset(d, ks, y, tot, X1, ok, pnr_const)
+            t1, nll1 = fit_offset(pr, start=t1)
     names = ["constant"] + PAIR + ["ln_population_density_home", "park_and_ride_constant"]
     print("stage 2:", dict(zip(names, np.round(th2, 4))), "log-likelihood", round(-nll2, 1), flush=True)
     # fit statistics
@@ -227,17 +295,18 @@ def final(d, ks0, y0, tot0, draws):
     rng = np.random.default_rng(SEED)
     g = pr.groups
     tracts = np.flatnonzero(all_tracts)
-    boots = []
-    for b in range(draws):
+    weights = []  # drawn here, in order, so the resamples do not depend on the number of workers
+    for _ in range(draws):
         c = np.bincount(rng.integers(0, g, g), minlength=g).astype(float)
-        try:
-            t1b, _ = fit_offset(pr, start=th1[:len(PAIR)], wt=c[pr.org], polish=False)
-            tw = np.bincount(rng.choice(tracts, len(tracts)), minlength=n).astype(float)
-            t2b, _ = stage2(d, X, ok, t1b[:len(PAIR)], all_tracts, tw, start=th2[[0, 1 + len(PAIR), 2 + len(PAIR)]])
-        except Exception as e:  # a failed draw is skipped
-            print("draw failed:", e)
-            continue
-        boots.append(t2b)
+        weights.append((c, np.bincount(rng.choice(tracts, len(tracts)), minlength=n).astype(float)))
+    state = {"pr": pr, "d": d, "X": X, "ok": ok, "all_tracts": all_tracts, "PAIR": PAIR,
+             "start1": th1[:len(PAIR)], "start2": th2[[0, 1 + len(PAIR), 2 + len(PAIR)]]}
+    boots = []
+    for b, r in enumerate(parallel(_draw, weights, min(workers, draws), state) if draws else []):
+        if isinstance(r, str):
+            print("draw failed:", r)
+        else:
+            boots.append(r)
         if (b + 1) % 25 == 0:
             print(f"  draw {b + 1}", flush=True)
     boots = np.array(boots)
@@ -265,4 +334,5 @@ if __name__ == "__main__":
     if "cv" in args:
         cv(d, ks0, y0, tot0)
     if "final" in args:
-        final(d, ks0, y0, tot0, next((int(a) for a in args if a.isdigit()), 0))
+        opt = {a.split("=")[0]: int(a.split("=")[1]) for a in args if a.startswith(("--workers=", "--starts="))}
+        final(d, ks0, y0, tot0, next((int(a) for a in args if a.isdigit()), 0), opt.get("--workers"), opt.get("--starts", 1))
