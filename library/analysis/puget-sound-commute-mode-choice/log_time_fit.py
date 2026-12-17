@@ -40,7 +40,7 @@ import mode_choice as mc  # noqa: E402
 
 DESTINATION = ["ln_job_density_work", "ln_dist_downtown_work", "ln_jobs_in_tract_work"]
 PAIR = ["ln_ride_min", "ln_car_min", "wait_min", "wait_offpeak_weakest_min", "walk_min", "boardings"] + DESTINATION
-STAGE2 = ["constant", "ln_population_density_home", "park_and_ride_constant"]
+HOME = ["ln_population_density_home"]  # home-tract terms, fitted in stage 2 (household_fit.py tries others)
 SEED = 2028
 
 
@@ -162,8 +162,8 @@ def stage2(d, X, ok, theta1, samples, tw=None, start=None):
     """Fit the constant, home population density and park-and-ride constant, holding the stage-1 weights fixed, to each
     tract's transit share (grouped binomial, nested logit at 0). theta1: stage-1 weights for PAIR (without constant)."""
     n = len(d["names"])
-    col = {f: k + 1 for k, f in enumerate(PAIR + ["ln_population_density_home", "park_and_ride_constant"])}
-    free = [0, col["ln_population_density_home"], col["park_and_ride_constant"]]
+    col = {f: k + 1 for k, f in enumerate(PAIR + HOME + ["park_and_ride_constant"])}
+    free = [0] + [col[f] for f in HOME + ["park_and_ride_constant"]]
     base = np.zeros(X.shape[-1])
     for k, f in enumerate(PAIR):
         base[col[f]] = theta1[k]
@@ -177,7 +177,7 @@ def stage2(d, X, ok, theta1, samples, tw=None, start=None):
         m = samples & has & (C + T > 0)
         p = np.clip(p[m], 1e-9, 1 - 1e-9)
         return -float((wt[m] * (T[m] * np.log(p) + C[m] * np.log(1 - p))).sum())
-    t0 = np.array([-7.0, 0.5, -1.5]) if start is None else start
+    t0 = np.array([-7.0, 0.5] + [0.0] * (len(HOME) - 1) + [-1.5]) if start is None else start
     res = minimize(nll, t0, method="Nelder-Mead", options={"xatol": 1e-5, "fatol": 1e-6, "maxiter": 2000})
     res = minimize(nll, res.x, method="BFGS")
     th = base.copy()
@@ -189,9 +189,10 @@ _shared = {}  # what a worker process needs for its resamples or starting points
 
 
 def _init(state):
-    global PAIR
+    global PAIR, HOME
     _shared.update(state)
     PAIR = state["PAIR"]
+    HOME = state.get("HOME", HOME)
 
 
 def _start_fit(start):
@@ -230,9 +231,10 @@ def parallel(fn, jobs, workers, state):
 
 def final(d, ks0, y0, tot0, draws, workers=None, starts=1):
     workers = max(1, (os.cpu_count() or 4) - 2) if workers is None else workers
-    X, ok = lm.design(d, PAIR + ["ln_population_density_home", "park_and_ride_constant"])
+    X, ok = lm.design(d, PAIR + HOME + ["park_and_ride_constant"])
+    free2 = [0] + list(range(1 + len(PAIR), 2 + len(PAIR) + len(HOME)))  # where stage 2's own terms sit in its coefficients
     # stage 1 on the pair features only (the home-density and park-and-ride columns are not in the pair model's design)
-    cols = [0] + [1 + k for k in range(len(PAIR))] + [1 + len(PAIR) + 1]  # constant, PAIR, park-and-ride
+    cols = [0] + [1 + k for k in range(len(PAIR))] + [1 + len(PAIR) + len(HOME)]  # constant, PAIR, park-and-ride
     names1 = PAIR + ["park_and_ride_constant"]
     X1 = X[:, :, cols]
     ks, y, tot = pair_data(d, ks0, y0, tot0, X1, ok)
@@ -247,7 +249,7 @@ def final(d, ks0, y0, tot0, draws, workers=None, starts=1):
         pr = problem_with_offset(d, ks, y, tot, X1, ok, c_old)
         t1, nll1 = fit_offset(pr, start=th1[:len(PAIR)])
         th1 = np.append(t1, c_old)
-        th2, nll2 = stage2(d, X, ok, t1, all_tracts, start=th2[[0, 1 + len(PAIR), 2 + len(PAIR)]])
+        th2, nll2 = stage2(d, X, ok, t1, all_tracts, start=th2[free2])
         print(f"  iteration {it + 1}: park-and-ride constant {c_old:.4f} -> {th2[-1]:.4f}", flush=True)
         if abs(th2[-1] - c_old) < 0.003:
             break
@@ -263,14 +265,14 @@ def final(d, ks0, y0, tot0, draws, workers=None, starts=1):
         t1, nll1 = min(found, key=lambda r: r[1])
         for it in range(9):  # from the best start, make the two stages agree on the park-and-ride constant again
             th1 = np.append(t1, pnr_const)
-            th2, nll2 = stage2(d, X, ok, t1, all_tracts, start=th2[[0, 1 + len(PAIR), 2 + len(PAIR)]])
+            th2, nll2 = stage2(d, X, ok, t1, all_tracts, start=th2[free2])
             if abs(th2[-1] - pnr_const) < 0.003 or it == 8:
                 break
             print(f"  park-and-ride constant {pnr_const:.4f} -> {th2[-1]:.4f}", flush=True)
             pnr_const = th2[-1]
             pr = problem_with_offset(d, ks, y, tot, X1, ok, pnr_const)
             t1, nll1 = fit_offset(pr, start=t1)
-    names = ["constant"] + PAIR + ["ln_population_density_home", "park_and_ride_constant"]
+    names = ["constant"] + PAIR + HOME + ["park_and_ride_constant"]
     print("stage 2:", dict(zip(names, np.round(th2, 4))), "log-likelihood", round(-nll2, 1), flush=True)
     # fit statistics
     n = len(d["names"])
@@ -299,8 +301,8 @@ def final(d, ks0, y0, tot0, draws, workers=None, starts=1):
     for _ in range(draws):
         c = np.bincount(rng.integers(0, g, g), minlength=g).astype(float)
         weights.append((c, np.bincount(rng.choice(tracts, len(tracts)), minlength=n).astype(float)))
-    state = {"pr": pr, "d": d, "X": X, "ok": ok, "all_tracts": all_tracts, "PAIR": PAIR,
-             "start1": th1[:len(PAIR)], "start2": th2[[0, 1 + len(PAIR), 2 + len(PAIR)]]}
+    state = {"pr": pr, "d": d, "X": X, "ok": ok, "all_tracts": all_tracts, "PAIR": PAIR, "HOME": HOME,
+             "start1": th1[:len(PAIR)], "start2": th2[free2]}
     boots = []
     for b, r in enumerate(parallel(_draw, weights, min(workers, draws), state) if draws else []):
         if isinstance(r, str):
