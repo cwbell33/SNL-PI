@@ -462,6 +462,8 @@ def main():
     ap.add_argument("--window", help="START,END as H:MM,H:MM (24-hour clock; after 24:00 for the night): build the network from the trips that "
                     "start their route in this part of the day, in place of the morning window 6:45 to 8:45, so waits and paths are those of that time "
                     "(headway = window length over trips). A scenario: the base files are left alone, so give a --tag.")
+    ap.add_argument("--pool-variants", action="store_true", help="wait for any variant of the route that goes on to the same next stop: the headway "
+                    "at a boarding counts all of them (by default each variant, or stop pattern, is waited for on its own). A scenario: give a --tag.")
     ap.add_argument("--offpeak-weight", type=float, default=0.0, help="also count, at each boarding, the waiting the trip would "
                     "have at midday, in the PM peak, in the evening and at night (the mean of the four, half the headway "
                     "each) at this many minutes of riding per minute, so paths avoid routes that stop running")
@@ -517,6 +519,10 @@ def main():
         edge(SN + a, SN + b, w, 2)
         edge(SN + b, SN + a, w, 2)
     pnode = []
+    pair_trips = defaultdict(float)  # (route, direction, stop, next stop) -> trips in the window on any variant
+    for p in patterns:
+        for pair in set(zip(p["stops"][:-1], p["stops"][1:])):
+            pair_trips[(p["route"], p["dir"]) + pair] += (WINDOW[1] - WINDOW[0]) / p["headway"]
     for p_i, p in enumerate(patterns):
         base = nxt
         nxt += len(p["stops"])
@@ -525,6 +531,8 @@ def main():
         for k, s in enumerate(p["stops"]):
             s_node = SN + sidx[s]
             if k < len(p["stops"]) - 1:
+                if args.pool_variants:
+                    wait = min((WINDOW[1] - WINDOW[0]) / pair_trips[(p["route"], p["dir"], s, p["stops"][k + 1])] / 2, WAIT_CAP)
                 edge(s_node, base + k, wait, 3, p_i, k)
                 edge(base + k, base + k + 1, float(p["ride"][k]), 4, p_i, k)
             if k > 0:
@@ -667,7 +675,7 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["route_key", "direction", "position", "from_stop", "to_stop", "riders", "km"])
         w.writerows(rows)
-    scenario = bool(args.speed_up or args.more_service or args.keep_stops or not default_paths or args.date or args.feeds_dir or args.window)  # a scenario leaves the base network's shared files alone
+    scenario = bool(args.speed_up or args.more_service or args.keep_stops or not default_paths or args.date or args.feeds_dir or args.window or args.pool_variants)  # a scenario leaves the base network's shared files alone
     if not scenario:
         write_route_headways(HERE / "route_headways.csv", routes, service)
     if not scenario:

@@ -16,10 +16,17 @@ as a long wait and overstated the gaps, most of all in the early morning.
 A route's boardings are its average weekday rides in fall 2024 (Metro's System Evaluation, all purposes), spread over its minutes of service in
 proportion to when weekday transit trips happen: the PSRC household travel survey's share of trips in each part of the day (2017-2025, weighted), with
 the survey's share by hour giving the shape inside each part. --timing=nhts uses NHTS 2022's national timing by hour instead (outputs with _nhts_timing
-in their names). A rider's wait is the time to the next departure (someone who turns up without regard to the timetable); riders already on the route
-wait less once a gap is filled.
+in their names). Within a route and direction they are spread over the stops in proportion to each stop's departures in that part of the day (we have no
+boardings by stop). The added trips and the evened-out existing ones are carried to every stop they serve, and the waiting saved is worked out at each
+stop from that stop's own gaps, so a gap that is only on a branch counts only for the riders there.
+
+What a gap costs a rider (gap_cost): with buses up to PLAN_ABOVE_MIN apart people turn up without looking and wait half the gap; beyond that they plan
+around the timetable, and each further minute costs half as much (Wardman 2004, "Public transport values of time", Transport Policy 11(4), section 2.1:
+expected schedule delay is half expected wait time, so it rises at half the rate). The *_random columns are the same plans with everyone turning up at
+random however long the gap, the assumption until 2026-12-16, kept as an upper case. New riders are not affected by this choice: the models that predict
+them were fitted on half-the-headway waits, so the response uses those minutes.
 Cost is the added trips times the route's scheduled revenue hours per trip (the timetable's first departure to last arrival, summed over the
-weekday, divided by the trips) at the NTD cost per revenue hour. Benefit is clock hours of waiting saved at the Seattle-scaled value of time ($27.68
+weekday, divided by the trips) at the NTD cost per revenue hour. Benefit is those hours of waiting saved at the Seattle-scaled value of time ($27.68
 an hour), and, as a second figure, the same hours counted at PERCEIVED times that (the mode-choice model's weight on morning waiting in minutes of
 riding per minute, about 1.6; its off-peak weight is not estimated well, so this is an assumption). New riders: the non-commute model's response of transit trips to waiting (noncommute_wait_response.csv) is applied to the boardings
 that are not on work trips (the survey's share in each part of the day), as a logit semi-elasticity per minute of waiting saved (for the riders in the
@@ -69,6 +76,8 @@ TARGETS = [15.0, 30.0]
 TOLERANCE_MIN = 2.0  # a gap this little over the target already counts as meeting it (schedules run 31 or 32 minutes apart)
 MAX_GAP_MIN = 65.0  # a longer gap is a break in service: a case about longer hours, not frequency
 LEAD_IN_MIN = 15.0  # riders of the first bus of the day, or after a break: counted over this many minutes before it, and unaffected
+PLAN_ABOVE_MIN = 15.0  # buses further apart than this and riders plan around the timetable (the threshold is our assumption)
+PLANNED_RATE = 0.5  # how fast the cost of a gap rises beyond it, relative to turning up at random (Wardman 2004, section 2.1)
 METRO_FEED = ta.FEEDS / "raw" / "gtfs_king_county_metro.zip"
 PERCEIVED = 1.64  # minutes of riding per minute of waiting, the model's morning weight at a 35-minute ride (an assumption for the off-peak)
 BANDS = {"early": ta.EXTRA_BANDS["early"], "peak": ta.EXTRA_BANDS["peak"], "midday": ta.EXTRA_BANDS["midday_full"],
@@ -133,33 +142,35 @@ def commute_response():
 
 
 def timetable():
-    """Metro's weekday departures: {(route_id, direction): {stop_id: sorted minutes}}, and each route and direction's usual headsign."""
+    """Metro's weekday service: {(route_id, direction): {stop_id: sorted minutes}}, the same as trips ({(route_id, direction): {trip_id: {stop_id: minute}}}),
+    and each route and direction's usual headsign."""
     trips = ta.read(METRO_FEED, "trips.txt")
     trips = trips[trips.service_id.isin(ta.active_services(METRO_FEED))]
     st = ta.read(METRO_FEED, "stop_times.txt")[["trip_id", "departure_time", "stop_id"]].dropna()
     st = st.merge(trips[["trip_id", "route_id", "direction_id"]], on="trip_id")
     st["dep"] = st.departure_time.map(ta.minutes)
     st = st.drop_duplicates(["trip_id", "stop_id"])
-    deps = defaultdict(dict)
+    deps, runs = defaultdict(dict), defaultdict(dict)
     for (route_id, d, stop), g in st.groupby(["route_id", "direction_id", "stop_id"]):
         deps[(f"king_county_metro:{route_id}", d)][stop] = np.unique(g.dep.to_numpy())
+    for (route_id, d, trip), g in st.groupby(["route_id", "direction_id", "trip_id"]):
+        runs[(f"king_county_metro:{route_id}", d)][trip] = dict(zip(g.stop_id, g.dep))
     signs = {}
     for (route_id, d), g in trips.groupby(["route_id", "direction_id"]):
         mode = g.trip_headsign.dropna().mode()
         signs[(f"king_county_metro:{route_id}", d)] = mode.iloc[0] if len(mode) else f"direction {d}"
-    return deps, signs
+    return deps, runs, signs
 
 
 def typical_stop(stops, lo, hi):
-    """Departures at the stop with the median number of departures in the band; None if most stops have none."""
+    """The stop with the median number of departures in the band; None if most stops have none."""
     def inside(t):
         return int((((t >= lo) & (t < hi)) | ((t < DAY_START) if lo == 22 * 60 else False)).sum())
     counted = sorted((inside(t), s) for s, t in stops.items())
     med = float(np.median([n for n, _ in counted]))
     if med <= 0:
         return None
-    n, s = min((c for c in counted if c[0] > 0), key=lambda c: (abs(c[0] - med), c[1]))
-    return stops[s]
+    return min((c for c in counted if c[0] > 0), key=lambda c: (abs(c[0] - med), c[1]))[1]
 
 
 def band_of(minute):
@@ -170,12 +181,15 @@ def band_of(minute):
     return "night"
 
 
-def rider_minutes(deps, lo, hi, q):
-    """Over riders turning up from lo to hi: their weight (share of the day's trips) and weight times the minutes to the next departure."""
+def riders_weight(lo, hi, q):
+    """The share of the day's trips made from minute lo to minute hi."""
     t = np.arange(lo, hi, 0.25) + 0.125
-    w = q[t.astype(int) % DAY_MIN] * 0.25
-    nxt = deps[np.minimum(np.searchsorted(deps, t), len(deps) - 1)]
-    return float(w.sum()), float((w * np.maximum(nxt - t, 0)).sum())
+    return float(q[t.astype(int) % DAY_MIN].sum() * 0.25)
+
+
+def gap_cost(gap):
+    """Minutes of waiting, or their equivalent in planning around the timetable, for a rider whose buses are `gap` minutes apart."""
+    return (np.minimum(gap, PLAN_ABOVE_MIN) + PLANNED_RATE * np.maximum(gap - PLAN_ABOVE_MIN, 0)) / 2
 
 
 def fill(run, target):
@@ -202,16 +216,102 @@ def band_service(times, b, q):
     gaps, weight = [], 0.0
     for i, t in enumerate(times):
         if (i == 0 or t - times[i - 1] > MAX_GAP_MIN) and band_of(t) == b:
-            weight += rider_minutes(np.array([t]), t - LEAD_IN_MIN, t, q)[0]
+            weight += riders_weight(t - LEAD_IN_MIN, t, q)
         if i and t - times[i - 1] <= MAX_GAP_MIN and band_of((t + times[i - 1]) / 2) == b:
             gaps.append(i)
-            weight += rider_minutes(np.array([t]), times[i - 1], t, q)[0]
+            weight += riders_weight(times[i - 1], t, q)
     return gaps, weight
+
+
+def timetable_after(trips, anchor, plans):
+    """Every stop's departures once the plans are in. plans: [(departures at the anchor stop now, after)], one per run of long gaps. The buses already
+    in a run move to the nearest free slot of the even spacing and take their whole trip with them; each added trip copies the stops and running times
+    of the nearest existing trip."""
+    at_anchor = defaultdict(list)
+    for trip, times in trips.items():
+        if anchor in times:
+            at_anchor[times[anchor]].append(trip)
+    shift, added = {}, []
+    for old, new in plans:
+        taken = [int(round(j * (len(new) - 1) / (len(old) - 1))) for j in range(len(old))]
+        for t, slot in zip(old, taken):
+            for trip in at_anchor.get(t, []):
+                shift[trip] = new[slot] - t
+        for slot in sorted(set(range(len(new))) - set(taken)):
+            near = old[np.argmin(np.abs(old - new[slot]))]
+            template = max(at_anchor[near], key=lambda k: len(trips[k]))
+            added.append({stop: t + new[slot] - near for stop, t in trips[template].items()})
+    out = defaultdict(list)
+    for trip, times in trips.items():
+        for stop, t in times.items():
+            out[stop].append(t + shift.get(trip, 0.0))
+    for times in added:
+        for stop, t in times.items():
+            out[stop].append(t)
+    return {stop: np.unique(t) for stop, t in out.items()}
+
+
+def offsets_from(trips, anchor):
+    """Each stop's usual running time from the anchor stop (negative before it), over the trips that serve both."""
+    seen = defaultdict(list)
+    for times in trips.values():
+        if anchor in times:
+            for stop, t in times.items():
+                seen[stop].append(t - times[anchor])
+    return {stop: float(np.median(v)) for stop, v in seen.items()}
+
+
+def waits(times, t):
+    """For riders there at minutes t: minutes to the next departure, and the gap they are in (nan before the first bus and after the last)."""
+    i = np.searchsorted(times, t)
+    inside = (i > 0) & (i < len(times))
+    i = np.clip(i, 1, max(len(times) - 1, 1))
+    if len(times) < 2:
+        return np.full(len(t), np.nan), np.full(len(t), np.nan)
+    return np.where(inside, times[i] - t, np.nan), np.where(inside, times[i] - times[i - 1], np.nan)
+
+
+def savings_by_stop(before, after, offsets, plans, b, riders, q):
+    """For each stop and run of long gaps: riders affected, and the minutes of waiting each saves, at random arrival and as valued (gap_cost).
+    riders: the route direction's boardings in the band, spread over stops in proportion to their departures in it."""
+    lo_b, hi_b = BANDS[b]
+    weight = {}
+    for stop, times in before.items():
+        m = ((times >= lo_b) & (times < hi_b)) | ((times < DAY_START) if b == "night" else False)
+        if m.sum():
+            weight[stop] = int(m.sum())
+    total = sum(weight.values())
+    out = []
+    for stop, n in weight.items():
+        if stop not in offsets:
+            continue  # no trip links this stop to the one the plan is drawn at: nothing changes here
+        # the stop's gaps belong to the band by the anchor stop's clock, so a gap doesn't change band on the way down the route
+        band_weight = band_service(before[stop] - offsets[stop], b, q)[1]
+        spans = [(old[0] + offsets[stop], old[-1] + offsets[stop]) for old, _ in plans]
+        band_weight = max(band_weight, sum(riders_weight(lo, hi, q) for lo, hi in spans))  # never more riders than the stop has
+        if band_weight <= 0:
+            continue
+        density = riders * n / total / band_weight
+        for lo, hi in spans:
+            t = np.arange(lo, hi, 0.25) + 0.125
+            w0, g0 = waits(before[stop], t)
+            w1, g1 = waits(after[stop], t)
+            ok = np.isfinite(w0) & np.isfinite(w1) & (g0 <= MAX_GAP_MIN)
+            if not ok.any():
+                continue
+            r = density * q[t[ok].astype(int) % DAY_MIN] * 0.25
+            if r.sum() <= 0:
+                continue
+            w0, g0, w1, g1 = w0[ok], g0[ok], w1[ok], g1[ok]
+            random = float((r * (w0 - w1)).sum() / r.sum())
+            valued = float((r * (w0 * gap_cost(g0) / (g0 / 2) - w1 * gap_cost(g1) / (g1 / 2))).sum() / r.sum())
+            out.append((float(r.sum()), random, valued))
+    return out
 
 
 def main():
     _, routes, _, _, route_hours = ta.load_feeds()
-    deps, signs = timetable()
+    deps, trip_times, signs = timetable()
     q = demand_by_minute()
     wr = pd.read_csv(WAIT_RESPONSE).set_index("period")
     nonwork = nonwork_shares()
@@ -232,11 +332,12 @@ def main():
         service = {}  # (band, direction) -> (departures at the typical stop, the band's gaps, riders' weight)
         for b, (lo, hi) in BANDS.items():
             for d in dirs:
-                times = typical_stop(deps[(rid, d)], lo, hi)
-                if times is None:
+                anchor = typical_stop(deps[(rid, d)], lo, hi)
+                if anchor is None:
                     continue
+                times = deps[(rid, d)][anchor]
                 gaps, weight = band_service(times, b, q)
-                service[(b, d)] = (times, gaps, weight)
+                service[(b, d)] = (times, gaps, weight, anchor)
         total_weight = sum(v[2] for v in service.values())
         if total_weight <= 0:
             continue
@@ -247,14 +348,14 @@ def main():
                 continue
             base_share = {"nw": nonwork[b], "cw": (1 - nonwork[b]) if b in COMMUTE_BANDS else 0.0}
             for target in TARGETS:
-                clock_min, added, old_len, old_gaps, what, whole = 0.0, 0, 0.0, 0, [], []
+                clock_min, random_min, added, old_len, old_gaps, what, whole = 0.0, 0.0, 0, 0.0, 0, [], []
                 nw = {k: 0.0 for k in ("_low", "_per_minute", "_high")}
                 cw = dict(nw)
-                new_min = 0.0  # new trips x minutes saved
+                new_min, new_min_random = 0.0, 0.0  # new trips x minutes saved
                 for d in dirs:
                     if (b, d) not in service:
                         continue
-                    times, gaps, _ = service[(b, d)]
+                    times, gaps, weight, anchor = service[(b, d)]
                     runs = []
                     for i in gaps:
                         if times[i] - times[i - 1] <= target + TOLERANCE_MIN:
@@ -263,34 +364,40 @@ def main():
                             runs[-1].append(i)
                         else:
                             runs.append([i])
+                    if not runs:
+                        continue
+                    plans = []
                     for run in runs:
                         old = times[run[0] - 1:run[-1] + 1]
                         new_deps = fill(old, target)
+                        plans.append((old, new_deps))
                         whole.append(long_at_busiest_stop(deps[(rid, d)], old, target))
-                        w, before = rider_minutes(old, old[0], old[-1], q)
-                        _, after = rider_minutes(new_deps, old[0], old[-1], q)
-                        riders = per_weight * w
-                        dwait = (before - after) / w if w > 0 else 0.0
-                        clock_min += per_weight * (before - after)
-                        for k in nw:
-                            a_nw = riders * base_share["nw"] * (np.exp(wr.loc[b, f"semi_elasticity{k}"] * dwait) - 1)
-                            a_cw = riders * base_share["cw"] * (np.exp(semi_c[k] * dwait) - 1)
-                            nw[k] += a_nw
-                            cw[k] += a_cw
-                            if k == "_per_minute":
-                                new_min += (a_nw + a_cw) * dwait
                         k_added = len(new_deps) - len(old)
                         added += k_added
                         old_len += old[-1] - old[0]
                         old_gaps += len(old) - 1
                         what.append(f"+{k_added} toward {signs[(rid, d)]}, {clock(old[0])}-{clock(old[-1])}: every {(old[-1] - old[0]) / (len(old) - 1):.0f} min now, "
                                     f"{(new_deps[1] - new_deps[0]):.0f} after")
+                    trips = trip_times[(rid, d)]
+                    after = timetable_after(trips, anchor, plans)
+                    for riders, random, valued in savings_by_stop(deps[(rid, d)], after, offsets_from(trips, anchor), plans, b, per_weight * weight, q):
+                        clock_min += riders * valued
+                        random_min += riders * random
+                        for k in nw:  # the response is to half-the-headway minutes, which is what random is
+                            a_nw = riders * base_share["nw"] * (np.exp(wr.loc[b, f"semi_elasticity{k}"] * random) - 1)
+                            a_cw = riders * base_share["cw"] * (np.exp(semi_c[k] * random) - 1)
+                            nw[k] += a_nw
+                            cw[k] += a_cw
+                            if k == "_per_minute":
+                                new_min += (a_nw + a_cw) * valued
+                                new_min_random += (a_nw + a_cw) * random
                 if added < 1:
                     continue  # no gap in this part of the day is longer than the target
                 clock_hours = clock_min / 60
                 new = {k: nw[k] + cw[k] for k in nw}
                 new_trips = new["_per_minute"]
                 total_hours = clock_hours + 0.5 * new_min / 60  # the riders' time: those already there, and half for the new ones
+                random_hours = (random_min + 0.5 * new_min_random) / 60
                 # drivers' time: each new rider takes vehicles off the road, which speeds the other vehicles on its route
                 kc = k_c.get((b, ""), 0.0)
                 kch = k_c.get((b, "_high"), 0.0)
@@ -307,12 +414,13 @@ def main():
                              "ratio_perceived": round(clock_hours * PERCEIVED * value / c, 3) if c else np.nan,
                              "new_trips": round(new_trips, 2), "new_trips_low": round(new["_low"], 2), "new_trips_high": round(new["_high"], 2),
                              "new_commute_trips": round(cw["_per_minute"], 2), "new_noncommute_trips": round(nw["_per_minute"], 2),
-                             "rider_hours": round(total_hours, 2), "driver_hours": round(driver_hours, 3),
+                             "rider_hours": round(total_hours, 2), "rider_hours_random": round(random_hours, 2), "driver_hours": round(driver_hours, 3),
                              "driver_hours_low": round(driver_hours / BPR_EXPONENT, 3), "driver_hours_high": round(driver_hours_high, 3),
                              "ratio_clock_with_new_riders": round(total_hours * value / c, 3) if c else np.nan,
                              "ratio_all_users": round((total_hours + driver_hours) * value / c, 3) if c else np.nan,
                              "ratio_all_users_low": round((total_hours + driver_hours / BPR_EXPONENT) * value / c, 3) if c else np.nan,
                              "ratio_all_users_high": round((total_hours + driver_hours_high) * value / c, 3) if c else np.nan,
+                             "ratio_all_users_random": round((random_hours + driver_hours) * value / c, 3) if c else np.nan,
                              "cost_per_new_trip": round(c / new_trips) if new_trips > 0.01 else np.nan})
     d = pd.DataFrame(rows).sort_values(["target_headway_min", "ratio_clock"], ascending=[True, False])
     d.to_csv(HERE / f"off_peak_existing_riders{SUFFIX}.csv", index=False, lineterminator="\n")
@@ -325,11 +433,12 @@ def main():
                     "routes_with_ratio_clock_at_least_1": int((g.ratio_clock >= 1).sum()),
                     "new_trips": round(g.new_trips.sum(), 1), "new_trips_low": round(g.new_trips_low.sum(), 1), "new_trips_high": round(g.new_trips_high.sum(), 1),
                     "cost_per_new_trip": round(g.cost_dollars.sum() / g.new_trips.sum()) if g.new_trips.sum() > 0.01 else np.nan,
-                    "rider_hours": round(g.rider_hours.sum(), 1), "driver_hours": round(g.driver_hours.sum(), 2), "driver_hours_low": round(g.driver_hours_low.sum(), 2), "driver_hours_high": round(g.driver_hours_high.sum(), 2),
+                    "rider_hours": round(g.rider_hours.sum(), 1), "rider_hours_random": round(g.rider_hours_random.sum(), 1), "driver_hours": round(g.driver_hours.sum(), 2), "driver_hours_low": round(g.driver_hours_low.sum(), 2), "driver_hours_high": round(g.driver_hours_high.sum(), 2),
                     "ratio_clock_with_new_riders": round(g.rider_hours.sum() * value / g.cost_dollars.sum(), 3),
                     "ratio_all_users": round((g.rider_hours.sum() + g.driver_hours.sum()) * value / g.cost_dollars.sum(), 3),
                     "ratio_all_users_low": round((g.rider_hours.sum() + g.driver_hours_low.sum()) * value / g.cost_dollars.sum(), 3),
-                    "ratio_all_users_high": round((g.rider_hours.sum() + g.driver_hours_high.sum()) * value / g.cost_dollars.sum(), 3)})
+                    "ratio_all_users_high": round((g.rider_hours.sum() + g.driver_hours_high.sum()) * value / g.cost_dollars.sum(), 3),
+                    "ratio_all_users_random": round((g.rider_hours_random.sum() + g.driver_hours.sum()) * value / g.cost_dollars.sum(), 3)})
     s = pd.DataFrame(out)
     s.to_csv(HERE / f"off_peak_existing_riders_summary{SUFFIX}.csv", index=False, lineterminator="\n")
     pd.set_option("display.width", 220)
