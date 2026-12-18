@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 sys.dont_write_bytecode = True
 import claim_form  # noqa: E402
+import join_form  # noqa: E402
 import snl  # noqa: E402
 import website  # noqa: E402
 
@@ -20,6 +21,7 @@ SOURCES = ("## Sources\n\n| Claim | Source | Locator | Retrieved | Opened by |\n
 PEOPLE = [{"handle": "ann", "level": "member", "topics": []},
           {"handle": "bo", "level": "domain-reviewer", "topics": ["housing"]},
           {"handle": "cy", "level": "trusted", "topics": []}]
+REPO = Path(__file__).resolve().parent.parent
 # Fake keys are assembled at run time so this file does not trip the checker itself.
 AWS = "AKIA" + "A" * 16
 
@@ -1284,6 +1286,127 @@ class Checks(unittest.TestCase):
         self.assertIn('data-copy="Make &lt;tea&gt;."', page)
         self.assertIn("Boils water.", page)
         self.assertIn("/blob/main/.claude/skills/make-tea/SKILL.md", page)
+
+    # Get involved: ways to help, member profiles, the join form and the local website
+
+    def ways_file(self):
+        self.put(snl.WAYS_FILE, (REPO / snl.WAYS_FILE).read_text(encoding="utf-8"))
+
+    def test_ways_to_help_parse_and_match_the_join_form(self):
+        ways = snl.read_ways(REPO)
+        self.assertEqual(len(ways), 7)
+        self.assertEqual(snl.way_problems(REPO), [])
+        for way in ways:
+            self.assertTrue(website.MD_LINK.search(way["start here"]), way["key"])
+            self.assertTrue(website.MD_LINK.search(way["starter tasks"]), way["key"])
+        form = (REPO / ".github" / "ISSUE_TEMPLATE" / "join.yml").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"(?m)^      label: (.+)$", form), list(join_form.FIELDS.values()))
+        boxes = re.findall(r"(?m)^        - label: (.+)$", form)
+        self.assertEqual(boxes[:5], list(join_form.INTERESTS.values()))
+        self.assertEqual(boxes[5:12], [w["title"] for w in ways])
+        self.assertEqual(re.findall(r"(?m)^        - (?!label)(.+)$", form), list(join_form.SETUPS.values()))
+        self.assertEqual(dict(website.JOIN_INTERESTS), join_form.INTERESTS)
+        self.assertEqual(dict(website.JOIN_SETUPS), join_form.SETUPS)
+        self.put(snl.WAYS_FILE, "## A\n<!-- way: a -->\n**In short:** x\n\n## B\n<!-- way: a -->\n")
+        problems = "\n".join(snl.way_problems(self.root))
+        self.assertIn("'A' is missing good for", problems)
+        self.assertIn("'a' appears twice", problems)
+
+    def test_join_saves_a_public_profile_without_contact_details(self):
+        self.ways_file()
+        code, out = self.cli("join", "--handle", "dee", "--name", "Dee", "--expertise", "transit planning; GIS",
+                             "--background", "Planning  student", "--interests", "Housing,mobility",
+                             "--ways", "fact-check, write-brief")
+        self.assertEqual(code, 0, out)
+        dee = snl.read_people(self.root / snl.PEOPLE_FILE)["dee"]
+        self.assertEqual((dee["level"], dee["expertise"], dee["background"], dee["interests"], dee["ways"]),
+                         ("member", ["transit planning", "GIS"], "Planning student", ["housing", "mobility"],
+                          ["fact-check", "write-brief"]))
+        self.assertEqual(self.errors(), "")
+        self.assertIn("Updated", self.cli("join", "--handle", "DEE", "--name", "Dee B", "--ways", "build")[1])
+        dee = snl.read_people(self.root / snl.PEOPLE_FILE)["dee"]
+        self.assertEqual((dee["name"], dee["ways"], dee["expertise"]), ("Dee B", ["build"], ["transit planning", "GIS"]))
+        for flag, value in (("--background", "write to dee@example.org"), ("--background", "call 206-555-0100"),
+                            ("--expertise", "see https://example.org"), ("--background", "I'm @dee on Discord"),
+                            ("--expertise", "a;b;c;d;e;f;g"), ("--background", "x" * 201),
+                            ("--interests", "sports"), ("--ways", "juggling")):
+            code, _ = self.cli("join", "--handle", "eve", "--name", "Eve", flag, value)
+            self.assertIn("can't be saved", str(code), (flag, value))
+        self.assertNotIn("eve", snl.read_people(self.root / snl.PEOPLE_FILE))
+        people = json.loads(snl.read(self.root / snl.PEOPLE_FILE))
+        people["contributors"][0]["background"] = "email ann@example.org"  # edited by hand
+        self.put(snl.PEOPLE_FILE.as_posix(), json.dumps(people))
+        self.assertIn("'ann': the profile holds an email", self.errors())
+
+    def join_body(self, **change):
+        values = {"name": "Dee Example", "expertise": "transit planning; GIS", "background": "Planning student",
+                  "interests": "- [X] Housing\n- [ ] Technology\n- [X] Made up", "ways":
+                  "- [X] Check facts\n- [ ] Start a new question\n- [X] Write a policy brief",
+                  "setup": "An AI assistant on my computer",
+                  "confirm": "- [X] I understand my GitHub username and everything above will be public."}
+        values.update(change)
+        return "\n\n".join(f"### {join_form.FIELDS[k]}\n\n{v or '_No response_'}" for k, v in values.items())
+
+    def test_join_form_adds_a_profile_and_replies_with_where_to_start(self):
+        self.ways_file()
+        self.put("INDEX.md", snl.index_text(self.root))
+        send = lambda login="dee", **c: join_form.record(self.root, login, claim_form.parse_form(
+            self.join_body(**c), join_form.FIELDS))
+        done = send()
+        self.assertEqual((done["handle"], done["status"], done["ways"], done["setup"]),
+                         ("dee", "added", ["fact-check", "write-brief"], "computer"))
+        dee = snl.read_people_safely(self.root)["dee"]
+        self.assertEqual((dee["name"], dee["level"], dee["interests"], dee["expertise"]),
+                         ("Dee Example", "member", ["housing"], ["transit planning", "GIS"]))
+        reply = join_form.reply_for(self.root, done, "https://github.com/o/r")
+        self.assertIn("Welcome", reply)
+        self.assertIn("**Check facts:**", reply)
+        self.assertIn("**Write a policy brief:**", reply)
+        self.assertNotIn("**Improve the website and tools:**", reply)
+        self.assertIn("way C", reply)
+        self.assertIn("/compare/main...new-members", reply)
+        self.assertEqual(self.errors(index=False), "")
+        self.assertEqual(send(ways="- [X] Review others' work")["status"], "updated")
+        for change, why in ((dict(background="mail dee@example.org"), "email"),
+                            (dict(name="@someone"), "@username"),
+                            (dict(confirm="- [ ] I understand"), "Before you send"),
+                            (dict(expertise="", background="", interests="", ways=""), "already on the member list"),
+                            (dict(expertise="a;b;c;d;e;f;g"), "at most 6")):
+            with self.assertRaises(claim_form.Refused) as caught:
+                send(**change)
+            self.assertIn(why, str(caught.exception))
+        with self.assertRaises(claim_form.Refused):
+            send(login="bad name")
+
+    def test_join_form_workflow_never_puts_form_text_in_a_command(self):
+        workflow = (REPO / ".github" / "workflows" / "join-form.yml").read_text(encoding="utf-8")
+        self.assertNotIn("github.event.issue.body", workflow)
+        self.assertNotIn("${{ github.event.issue.title", workflow)
+        self.assertIn("python -I tools/join_form.py", workflow)
+
+    def test_get_involved_page(self):
+        self.ways_file()
+        self.put("library/questions/q/README.md", question())
+        with tempfile.TemporaryDirectory() as tmp:
+            out, home = self.build_site(tmp)
+            page = (out / "join.html").read_text(encoding="utf-8")
+        self.assertIn('href="join.html"', home)
+        self.assertIn('id="joinform"', page)
+        self.assertIn("/issues/new?template=join.yml", page)
+        for way in snl.read_ways(self.root):
+            self.assertIn(f'data-way="{way["key"]}"', page)
+            self.assertIn(f'name="ways" value="{way["key"]}"', page)
+        self.assertIn("python tools/snl.py serve", page)
+        self.assertIn("Everything you send is public", page)
+
+    def test_serve_notices_saved_files_but_not_its_own_output(self):
+        self.put("library/questions/q/README.md", question())
+        before = snl.site_stamp(self.root)
+        self.put("site/index.html", "built")
+        self.put(".git/HEAD", "ref")
+        self.assertEqual(snl.site_stamp(self.root), before)
+        self.put("library/questions/q/notes.md", "new")
+        self.assertNotEqual(snl.site_stamp(self.root), before)
 
 
 if __name__ == "__main__":

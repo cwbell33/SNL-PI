@@ -97,6 +97,15 @@ The website's "Check claims" page opens the `claim-check.yml` issue form. The `c
 - **No extra setting is needed.** The workflow saves to a branch; it doesn't open or approve pull requests.
 - **If spam appears:** the handler stops at 50 waiting checks. Turn the `claim check` workflow off under **Actions**, and delete the branch.
 
+## Join forms
+
+The website's "Get involved" page opens a filled-in GitHub issue titled `[Join] …` (or the `join.yml` form). The `join form` workflow (`tools/join_form.py`) adds the sender to `governance/contributors.json` with their profile, or updates it, on the `new-members` branch, and replies with where to start for the ways they ticked. It works like the claim forms:
+
+- **Label:** create a `join` label once (**Issues > Labels**).
+- **Merging:** open the link in the reply, **Create pull request**, read each entry, merge. The checker has already refused contact details, links and anything that isn't a plain profile; look for anything else that shouldn't be public.
+- **Levels, topics and reviews** are never set by the form. Change them by hand.
+- **If spam appears:** turn the `join form` workflow off under **Actions**, and delete the branch.
+
 ## Monitoring
 
 - **Watch the repository** (**Watch > All Activity**), so GitHub tells you about forms and pull requests.

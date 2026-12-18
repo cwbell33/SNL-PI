@@ -40,11 +40,11 @@ class Refused(Exception):
     """Why a form can't be recorded. The message is shown to the sender, so it never repeats their text."""
 
 
-def parse_form(body):
-    """{field id: text} from the Markdown GitHub makes of an issue form."""
+def parse_form(body, fields=None):
+    """{field id: text} from the Markdown GitHub makes of an issue form ('fields': id -> label, in order)."""
     text = str(body or "").replace("\r\n", "\n")
     found, start = [], 0
-    for key, label in FIELDS.items():
+    for key, label in (fields or FIELDS).items():
         match = re.compile(r"^### " + re.escape(label) + r"[ \t]*$", re.M).search(text, start)
         if match:
             found.append((key, match.start(), match.end()))
@@ -159,30 +159,37 @@ def git(root, *args):
     return done.stdout.strip()
 
 
-def save(root, login, fields, issue):
-    """Record the check on top of the waiting ones and push. Retries if another form got there first."""
+def save_on_branch(root, branch, change, message, what="checks"):
+    """Make 'change' (a function of the folder, returning a result) on top of what is already waiting on
+    'branch', commit it with message(result) and push. Retries if another form got there first."""
     git(root, "config", "user.name", "github-actions[bot]")
     git(root, "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
     for _ in range(6):
         git(root, "fetch", "-q", "--prune", "origin")
-        waiting = run(root, "rev-parse", "-q", "--verify", f"refs/remotes/origin/{BRANCH}").returncode == 0
-        merged = waiting and run(root, "merge-base", "--is-ancestor", f"origin/{BRANCH}", "origin/main").returncode == 0
-        git(root, "checkout", "-q", "-f", "-B", BRANCH, f"origin/{BRANCH}" if waiting and not merged else "origin/main")
+        waiting = run(root, "rev-parse", "-q", "--verify", f"refs/remotes/origin/{branch}").returncode == 0
+        merged = waiting and run(root, "merge-base", "--is-ancestor", f"origin/{branch}", "origin/main").returncode == 0
+        git(root, "checkout", "-q", "-f", "-B", branch, f"origin/{branch}" if waiting and not merged else "origin/main")
         if waiting and not merged:
             if run(root, "merge", "-q", "--no-edit", "origin/main").returncode:
                 run(root, "merge", "--abort")
-                raise Refused("earlier checks are waiting for the maintainer and clash with newer changes. "
+                raise Refused(f"earlier {what} are waiting for the maintainer and clash with newer changes. "
                               "Edit this form after they're merged")
             if int(git(root, "rev-list", "--count", "--no-merges", "origin/main..HEAD")) >= MAX_PENDING:
-                raise Refused("many checks are already waiting for the maintainer. Please try again later")
-        done = record(root, login, fields)
+                raise Refused(f"many {what} are already waiting for the maintainer. Please try again later")
+        done = change(root)
         git(root, "add", "-A")
-        message = (f"Claim check: {done['claim']} {done['result']}, by {done['handle']}\n\n"
-                   f"Project: {done['project']}\nCloses #{int(issue)}\n")
-        git(root, "commit", "-q", "--allow-empty", "-m", message)
-        if run(root, "push", "-q", "origin", f"HEAD:refs/heads/{BRANCH}").returncode == 0:
+        git(root, "commit", "-q", "--allow-empty", "-m", message(done))
+        if run(root, "push", "-q", "origin", f"HEAD:refs/heads/{branch}").returncode == 0:
             return done
     raise Refused("it couldn't be saved after several tries. Edit this form to try again")
+
+
+def save(root, login, fields, issue):
+    """Record the check on top of the waiting ones and push."""
+    return save_on_branch(
+        root, BRANCH, lambda folder: record(folder, login, fields),
+        lambda done: (f"Claim check: {done['claim']} {done['result']}, by {done['handle']}\n\n"
+                      f"Project: {done['project']}\nCloses #{int(issue)}\n"))
 
 
 def main(argv=None):
