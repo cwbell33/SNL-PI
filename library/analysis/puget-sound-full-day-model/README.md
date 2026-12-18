@@ -1,0 +1,108 @@
+---
+title: A full-day travel model for the Seattle metro: car ownership, commutes and other trips by transit or car
+type: analysis
+status: internal
+owner: cwbell33
+human_cleaned_by: TODO
+priority: mobility
+# topic (optional, for browsing): housing | transportation | public-safety | technology | economy | government | other
+topic: transportation
+# level (optional): city | county | regional | state | federal
+level: regional
+# kind: applied (uses an established framework) | descriptive
+kind: applied
+framework: Linked car-ownership, destination and mode-choice logits, with access log-sums carrying transit service into car ownership and destinations (the structure of PSRC's SoundCast, simplified to trips)
+framework_source: Train, K. (1980), "A structured logit model of auto ownership and mode choice", Review of Economic Studies 47(2), 357-370; Bowman, J. L. and Ben-Akiva, M. E. (2001), "Activity-based disaggregate travel demand model system with activity schedules", Transportation Research Part A 35(1), 1-28; Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis, MIT Press
+code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, noncommute_mode.py, noncommute_trips.py, fullday.py]
+---
+
+## Bottom line
+
+- **Question:** Can our commute and non-commute models be joined into one weekday model? It would cover every trip purpose and every part of the day, with car ownership responding to transit, so service changes can be judged on all riders.
+- **Answer so far:** Yes, at a first, calibrated level. Households' car ownership is now an outcome of transit, car and walking access. The commute and non-commute mode choices both depend on it, and non-commute destinations depend on how easy they are to reach by car and transit. Calibrated to the PSRC survey's 2023 totals, the model reproduces Metro's weekday boardings route by route:
+  - rank correlation 0.83 to 0.84 over 106 routes
+  - the median route within 3% of Metro's count
+  - the total 23 to 28% high, mostly on the busiest RapidRide lines
+- **How sure we are:** Low to medium.
+  - The pieces are each fitted or calibrated to local data and checked on data they were not fitted to.
+  - The car-ownership response to access is uncertain by a factor of four (the survey says 1.07, the census 0.27) and is partly self-selection. Forecasts use the census-sized effect, with the survey's as a high case.
+  - Non-commute trips are a household sample spread over 863 tracts, and short trips (under 1.5 miles) and walking and cycling are left out.
+- **Still open:** Short trips and walking; more than one path per trip in routing; tours (a stop on the way to work); growth to future years; a joint fit of the time weights across purposes.
+
+## Finding
+
+**How the pieces fit.** It follows the order of PSRC's own SoundCast model and Train (1980), simplified from tours to trips:
+
+1. **Car ownership** ([car_ownership.py](car_ownership.py)). A multinomial logit of households with no vehicle, one, or two or more, on 14,055 PSRC survey households (2017 to 2025). The terms are:
+   - income group, people, adults and workers
+   - home-tract population density
+   - three access measures from the home tract ([accessibility.py](accessibility.py)): jobs reachable by transit, weighted by the commute model's time weights; jobs reachable by car; and jobs within a mile on foot
+
+   | Effect on the odds of a household having no vehicle | Survey households | Census tracts (ACS share with no vehicle) |
+   | --- | --- | --- |
+   | Transit access, per unit (a unit is about e = 2.7 times more jobs reachable) | +1.07 (SE 0.12) | +0.27 (SE 0.07) |
+   | Walking access, per unit | +0.46 (SE 0.04) | +0.15 (SE 0.03) |
+   | Car access, per unit | -0.09 (not significant) | +0.20 (not significant) |
+
+   - **Fit:** fitted on 2017 to 2021 and scored on 2023 and 2025, it predicts 12.1% of households with no vehicle against 13.6% observed. The log-likelihood per household is -0.68 against -1.01 for the shares alone. The census version fits tract shares with correlation 0.91.
+   - **Which effect forecasts use:** the two disagree on the size of the access effect by a factor of four, and both include people who do not want a car choosing to live where access is good. So the forecasts scale the survey's access effects down to the census's ("main"), with the survey's as "high" and no response as "low". In a scenario, each tract's vehicle-group shares move from today's census counts by an incremental logit (B25044, [dataset](../../datasets/puget-sound-tract-vehicles-available/README.md)).
+2. **Commutes** ([commute_by_vehicles.py](commute_by_vehicles.py)). The published commute model with its pair weights unchanged and its stage 2 refitted to transit shares in each vehicle group in each tract (ACS B08141). Workers with no vehicle cannot drive to a park-and-ride lot.
+   - **Group constants:** +3.69 for no vehicle and +0.97 for one, against two or more.
+   - **Household size** falls from -0.51 to -0.14, so it had been standing in for car ownership.
+   - **Fit by group:** 46% predicted against 48% observed with no vehicle, 12.1% against 12.1% with one, 3.7% against 3.6% with two or more. The tract correlation, groups combined, is 0.90 (0.85 for the published model).
+3. **Other trips: mode** ([noncommute_mode.py](noncommute_mode.py)). The non-commute model refitted on the same vehicle groups (+4.15 for no vehicle, +0.86 for one), with waiting split into peaks (-0.015 a minute) and other times (-0.033). Its log-likelihood is within 15 units of the original, which used vehicles per adult.
+4. **Other trips: how many and where** ([noncommute_trips.py](noncommute_trips.py)).
+   - **Rates:** weekday car and transit trips over 1.5 miles per household, from the 2023 survey weights: 0.9 with no vehicle, 3.0 with one, 5.5 with two or more, split by purpose and part of the day.
+   - **Destinations:** a logit over every tract, with a size term (jobs plus a weight on population), ln(driving minutes), and the transit part of the mode-choice log-sum. Driving's weight is 2.7 to 3.1. Transit's is 0.34 for social trips, 0.18 for school, escort and business trips, 0.21 for trips that are not home-based, and zero for shopping. All are under 1, which consistency requires. So better transit also draws some trips to newly reachable places.
+5. **Putting it together** ([fullday.py](fullday.py)). Every tract's households and commuters by vehicle group, their commutes (morning out, PM home) and other trips by purpose and part of the day, each split between car and transit on that part of the day's network. Two calibrations to the survey's 2023 weighted trips ([fullday_calibration.csv](fullday_calibration.csv), [fullday_commute_attendance.csv](fullday_commute_attendance.csv)):
+   - **A constant for each part of the day, home-based or not.** Trips that are not home-based needed large negative constants: spreading their origins by jobs and population puts too many where transit is good.
+   - **Commute attendance:** transit commuters make 57%, and car commuters 62%, of the trips they would if they went in every weekday. That is hybrid work in 2023.
+
+**Today, on a weekday** ([fullday_base.csv](fullday_base.csv)):
+- **Transit trips:** 362,600 between tracts. That is 90,000 commutes and 272,600 other trips over 1.5 miles, about 4% of such trips.
+- **By part of the day:** 76,000 in the morning peak, 123,700 midday, 142,500 in the PM peak, 15,500 in the evening, and 4,800 early or at night.
+- **Against the survey:** it expands to 454,000 weekday transit trips in 2023 when short trips, trips within a tract and trips leaving the region are included.
+
+## Local fit
+
+- **Survey totals** ([fullday_check.csv](fullday_check.csv)): transit trips match by construction (calibration). Total car and transit trips by part of the day come from the survey's own rates applied to the census's households, and land within 1% of the survey's, so this only checks the bookkeeping.
+- **Metro's weekday boardings by route** ([fullday_route_check.csv](fullday_route_check.csv), [fullday_routes_base.csv](fullday_routes_base.csv)). Each part of the day's transit trips are routed on that part's network and the boardings added up, then compared with Metro's fall 2024 average weekday rides:
+
+  | Routing | Rank correlation, 106 routes | Model / Metro, total | Median route |
+  | --- | --- | --- | --- |
+  | Quickest on the clock | 0.83 | 1.28 | 1.03 |
+  | Waiting and walking 1.5 times, 5 minutes a transfer | 0.84 | 1.23 | 1.02 |
+
+  - The busiest RapidRide lines come out 1.4 to 2.3 times Metro's counts. Routing every trip on one best path piles riders onto fast, frequent lines.
+  - Some busy local routes come out low: route 7 at 0.63, and the A Line at 0.50.
+  - With the morning commute model alone, the rank correlation was 0.80.
+- **Link stations against Sound Transit's forecasts** ([Ballard Link alternatives](../ballard-link-alternatives/README.md)). For the preferred Ballard line, the nine new stations rank like Sound Transit's 2046 forecasts, at about a quarter of their size (today's homes and jobs, no growth).
+
+## Limitations
+
+- **Trips over 1.5 miles between tracts only,** by car or transit. Short trips, walking, cycling and ride-hailing are left out, so the model has no walk-to-transit switch for short trips. It has about a fifth fewer non-commute transit trips than the survey's full count for that reason (272,600 against 348,000 weighted trips without a work end in 2023).
+- **Car ownership's response to access is uncertain and partly self-selection** (see above). Even the high setting moves few households: 618 give up a vehicle with the preferred Ballard line. Their trips are a small part of any scenario's new riders.
+- **Trips, not tours.** A stop on the way to or from work is a separate trip, and its mode is not tied to the commute's. Trips that are not home-based are spread over origins by jobs and population, which needed a large calibration.
+- **One path per trip** in routing, which overloads fast frequent lines; the waits are timetable averages for each part of the day.
+- **Today only.** 2024 jobs, ACS 2020-2024 households, the 2023 survey and January 2027 timetables; no growth.
+- **The time weights are not fitted jointly** across commutes and other trips. Each mode model keeps its own (the commute model's from CTPP flows, the non-commute model's from survey trips). Joining them is possible with the same data.
+- **Standard errors** for the refitted commute stage 2 come from the curvature of the likelihood with the pair weights held fixed, so they are too small.
+
+## Disclosure
+
+## Sources
+
+<!-- One row per factual claim. Retrieved is YYYY-MM-DD. 'Opened by' is the handle of the person who actually read it. -->
+
+| Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
+| --- | --- | --- | --- | --- |
+| Households, persons and trips: vehicles, income, size, purposes, modes, times, tracts, weights | [PSRC household travel survey](../../datasets/psrc-household-travel-survey/README.md) | households.csv, trips.csv (raw, not committed) | 2026-12-13 | TODO |
+| Households and commuters by vehicles available, by tract | [ACS B25044 and B08141](../../datasets/puget-sound-tract-vehicles-available/README.md) | vehicles_available.csv | 2026-12-18 | TODO |
+| Commute mode-choice model and its pair weights | [Commute mode-choice model](../puget-sound-commute-mode-choice/README.md) | log_model_parameters.csv | 2026-12-17 | TODO |
+| Non-commute trip sample and transit trips by part of the day | [Non-commute mode-choice model](../puget-sound-noncommute-mode-choice/README.md) | build_trips.py, raw/trips_estimation.csv | 2026-12-13 | TODO |
+| Jobs and population by tract | [LODES 2024 tracts](../../datasets/puget-sound-commute-flows-lodes/README.md); [tract population](../../datasets/puget-sound-tract-population/README.md) | jobs_held_by_any_wa_resident; population, land_area_sq_km | 2026-12-09 | TODO |
+| Metro weekday rides by route, fall 2024 | [King County Metro route ridership](../../datasets/king-county-metro-route-ridership/README.md) | metro_route_ridership.csv, rides_fall_2024 | 2026-12-08 | TODO |
+| Car ownership and mode choice as a structured (nested) logit | Train, K. (1980), "A structured logit model of auto ownership and mode choice", Review of Economic Studies 47(2), 357-370, https://doi.org/10.2307/2296997 | TODO page (not opened by our agent; bibliographic record seen) | 2026-12-18 | TODO |
+| Activity-based model system linked by log-sums | Bowman, J. L. and Ben-Akiva, M. E. (2001), Transportation Research Part A 35(1), 1-28 | TODO page (not opened by our agent; bibliographic record seen) | 2026-12-18 | TODO |
+| SoundCast's car-ownership model is a multinomial logit using mode-choice log-sums | PSRC, SoundCast mode choice, log-sum and auto ownership estimation report, https://psrc.org/media/2224 | TODO page (seen in a search summary only) | 2026-12-18 | TODO |
+| Destination choice with a mode-choice log-sum; log-sum weight at most 1 | Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis, MIT Press | TODO page (not opened by our agent) | 2026-12-18 | TODO |

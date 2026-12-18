@@ -1,0 +1,8 @@
+case,cost_billion_2024,cost_vs_preferred_billion,new_weekday_transit_trips,low_to_high,vs_preferred,vs_preferred_pct,of_which_commutes,of_which_other_trips,households_giving_up_a_vehicle,new_station_weekday_boardings
+preferred,19.0 to 21.5,0.0,3423,3387 to 3543,0,0.0,1039,2384,147,27116
+DT-4 (lowest cost),17.4 to 19.9,-1.6,3227,3197 to 3333,-196,-5.7,1044,2183,145,26452
+SIB-2+IBB-3,20.0 to 22.8,1.15,3581,3540 to 3719,158,4.6,1091,2490,166,27629
+CID-2a+DT-3b,19.6 to 22.5,0.8,4264,4197 to 4484,841,24.6,1408,2856,218,31214
+CID-2b+DT-3b,19.8 to 22.7,1.0,4055,3993 to 4259,632,18.5,1370,2685,204,30432
+diagnostic CID-2a+DT-3a,,,3695,3645 to 3860,272,7.9,1119,2577,180,28391
+highest cost,23.7 to 27.3,5.25,4001,3946 to 4181,578,16.9,1333,2667,191,28876

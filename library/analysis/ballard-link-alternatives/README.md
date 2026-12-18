@@ -13,7 +13,7 @@ level: regional
 kind: applied
 framework: Logit mode choice and user benefit (the change in the log-sum) from our commute mode-choice model, run on the transit network with each alternative's stations added
 framework_source: Small, K. A. and Rosen, H. S. (1981), "Applied welfare economics with discrete choice models", Econometrica 49(1), 105-130; Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis, MIT Press
-code: [build_lines.py, run_cases.py, compare.py]
+code: [build_lines.py, run_cases.py, compare.py, fullday_cases.py, fullday_compare.py]
 ---
 
 ## Bottom line
@@ -24,7 +24,8 @@ code: [build_lines.py, run_cases.py, compare.py]
   - **The Prospect Street and 15th Avenue routes (SIB-2 with IBB-3 or IBB-1b)** cost $1.2 to $1.4 billion more than the preferred route for 3 to 4% more commuter time saved. Sound Transit forecasts no more riders.
   - **Where the Chinatown-International District station goes matters through transfers.** The preferred Dearborn Street station (CID-3) has no transfer inside the station complex to today's station. In our model a shallow 5th Avenue station would add about 6% more commuters and 7% more time saved, with the downtown route held the same. Sound Transit's numbers point the same way. The deep stations (CID-1b, CID-2b) lose about 2% against their shallow twins and cost more.
 - **How sure we are:** Low to medium. The model reproduces Sound Transit's pattern of riders along the line (rank correlation 0.95 across the nine new stations). But it cannot resolve a station moving a few blocks, and it gives the opposite answer from Sound Transit on exactly those choices: Midtown's location, and 14th against 15th Avenue in Ballard (see Limitations). It counts only morning commutes, between census tracts, with today's homes, jobs and buses.
-- **Still open:** A finer geography (blocks instead of tracts) for the downtown stations; trips other than commutes; 2042 growth and bus restructures; moveable-bridge openings; costs to operate.
+- **Full day (2026-12-18):** with every trip purpose and part of the weekday, and car ownership responding, the ranking mostly holds. Merging Denny and South Lake Union (DT-4) now costs about 6% of new riders, because the South Lake Union station serves trips other than commutes. The Prospect Street route still buys only about 5% more riders for over $1 billion (see "The full day" below).
+- **Still open:** A finer geography (blocks instead of tracts) for the downtown stations; 2042 growth and bus restructures; moveable-bridge openings; costs to operate.
 
 ## Finding
 
@@ -85,6 +86,37 @@ Files: [comparison.csv](comparison.csv), [cases.csv](cases.csv), and per case `r
    - The 4th Avenue stations cost $0.7 to 1.1 billion more than the matching 5th Avenue ones (midpoints) (the 4th Avenue South Viaduct rebuild, and roughly 6 more years of construction) and gain no commuters over them in our model.
 
 **Size.** Each morning the preferred line brings about 1,040 new transit commuters between tracts and saves about 1,300 net commuter hours (2,150 gained, 840 lost). These are a small part of what the line would carry, so they are for comparing alternatives, not for a benefit-cost ratio. Sound Transit forecasts 137,000 daily riders on the project in 2046 for all trips, and 15,000 more transit trips system-wide.
+
+## The full day (2026-12-18)
+
+The [full-day model](../puget-sound-full-day-model/README.md) adds trips other than commuting (from the PSRC household travel survey), every part of the weekday, and car ownership that responds to transit access. Each case's line is built into the network for all six parts of the day ([fullday_cases.py](fullday_cases.py), [fullday_compare.py](fullday_compare.py), [fullday_comparison.csv](fullday_comparison.csv)).
+
+New weekday transit trips use the main car-ownership setting; the range runs from no ownership response to the survey's full effect.
+
+| Case | Cost vs preferred ($ billion) | New weekday transit trips (range) | vs preferred | Commutes / other trips | Households giving up a vehicle | Weekday boardings at the new stations |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Preferred** (CID-3, DT-3a, SIB-1, IBB-2b) | | 3,423 (3,387 to 3,543) | | 1,039 / 2,384 | 147 | 27,116 |
+| **DT-4**, consolidated Denny/SLU (lowest cost) | -1.60 | 3,227 (3,197 to 3,333) | -6% | 1,044 / 2,183 | 145 | 26,452 |
+| SIB-2 + IBB-3, Prospect St and 15th Avenue bridge | +1.15 | 3,581 (3,540 to 3,719) | +5% | 1,091 / 2,490 | 166 | 27,629 |
+| CID-2a + DT-3b | +0.80 | 4,264 (4,197 to 4,484) | +25% [a] | 1,408 / 2,856 | 218 | 31,214 |
+| CID-2b + DT-3b (deep) | +1.00 | 4,055 (3,993 to 4,259) | +18% [a] | 1,370 / 2,685 | 204 | 30,432 |
+| Diagnostic: CID-2a with the preferred downtown route | | 3,695 (3,645 to 3,860) | +8% | 1,119 / 2,577 | 180 | 28,391 |
+| Highest cost (CID-1a, DT-2, SIB-3, IBB-1a) | +5.25 | 4,001 (3,946 to 4,181) | +17% [a] | 1,333 / 2,667 | 191 | 28,876 |
+
+[a] As in the morning-commute table, most of this is the Midtown station's position downtown, which our tract geography cannot be trusted on.
+
+**Reading it.**
+
+1. **Most of the line's riders already ride transit.** The preferred line carries about 27,100 boardings a weekday at its new stations but adds only about 3,400 transit trips. The rest move from buses and the existing tunnel. Sound Transit's forecast has the same shape: 137,000 riders on the project and 15,000 more trips system-wide in 2046.
+2. **Trips other than commuting are two thirds of the new riders** (2,384 of 3,423). This is why the full day changes the answer on DT-4: the morning commute model found no loss from merging the Denny and South Lake Union stations, but other trips to South Lake Union lose 201 riders (8% of the other-trip gain). For $1.6 billion less, DT-4 still costs only 196 riders a weekday (6%) in our model; Sound Transit's forecast has its project stations 8% lower.
+3. **The Prospect Street route** (SIB-2 with the 15th Avenue moveable bridge) adds 158 riders (5%) for $1.15 billion more.
+4. **The Chinatown-ID station:** with the downtown route held the same, a shallow 5th Avenue station adds 8% (272 riders), about what the morning commute showed (7.5% of hours). The deep version (CID-2b) has 5% fewer new riders than the shallow one (4,055 against 4,264, both with DT-3b).
+5. **Car ownership responds only a little.** 147 households give up a vehicle with the preferred line at the main setting, 618 at the high one. Their trips are a small part of any case's new riders: the range from no response to the full survey effect is -1% to +4% of the main figure.
+
+**Station check, full day** ([fullday_stations_vs_sound_transit.csv](fullday_stations_vs_sound_transit.csv)). Weekday boardings at the nine new stations of the preferred line against Sound Transit's 2046 daily boardings:
+- rank correlation 0.93
+- ours is 28% of theirs in total, with today's homes, jobs and buses
+- the ratio runs from 0.15 at the Chinatown-ID station and 0.21 at Midtown to 0.45 at Denny
 
 ## Local fit
 
