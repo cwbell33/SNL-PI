@@ -222,11 +222,11 @@ The largest benefit left out of the social return could be capacity in the downt
 
 None of these looks large enough to change the result above. The largest gap would then be growth: at Sound Transit's 2046 demand the benefit-cost ratio is still about 0.03.
 
-**To settle it,** two figures with primary sources are needed. Neither is in the EIS:
-- TODO: the shortest reliable time between trains in the existing tunnel. We have no source for 2 minutes. At Sound Transit's 2025 frequencies, the question is whether one tunnel could carry 30 trains an hour reliably.
-- TODO: the train-per-hour limit on each line's street-level sections, from a Sound Transit or SDOT document. For Rainier Valley we have only secondary sources for 6 minutes.
-
-Sound Transit's 2013–14 and 2025 tunnel studies are the likely source. With both figures, the network could be rebuilt for 2042, with the planned extensions and frequencies held to those limits, and the social return run again.
+**What Sound Transit's 2025 tunnel study adds** ([second-tunnel dataset](../../datasets/sound-transit-second-downtown-tunnel-assessment/README.md); counted in [Link capacity scenarios](../link-capacity-scenarios/README.md)):
+- **The existing tunnel allows a train every 3 minutes (20 an hour) today, not 2.** The ventilation zones in the tunnels from Capitol Hill to the University of Washington and from Roosevelt to the Maple Leaf portal set the same limit (report p. 30).
+- **Three lines every 6 minutes need 2 minutes (30 an hour).** That requires upgrades. Without them, three lines could each run no more often than every 9 minutes (p. v).
+- **The second tunnel's gain is south of downtown, not north of Westlake.** With it, the 2 and 3 Lines fill the 20 trains an hour north of Westlake. Today's 15 could reach 20 with a short-turn service in the core.
+- TODO: a primary source for the Rainier Valley limit. We still have only secondary sources for 6 minutes.
 
 **Station check, full day** ([fullday_stations_vs_sound_transit.csv](fullday_stations_vs_sound_transit.csv)). Weekday boardings at the nine new stations of the preferred line against Sound Transit's 2046 daily boardings:
 - rank correlation 0.93

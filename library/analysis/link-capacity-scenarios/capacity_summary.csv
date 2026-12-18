@@ -1,0 +1,64 @@
+scenario,corridor,tightest_stretch,trains_per_hour,most_trains_per_hour_allowed,breaks_limit,capacity_per_hour,riders_busiest_hour,load_factor,growth_to_full,load_factor_at_st_2046_scale
+A. 2026 service,south of SODO,Beacon Hill to SODO,7.5,10.0,False,5820,2609,0.448,2.23,1.57
+A. 2026 service,east (2 Line),Judkins Park to Int'l Dist/Chinatown,7.5,,False,5820,1793,0.308,3.25,1.08
+A. 2026 service,Westlake to Northgate,Capitol Hill to Westlake,15.0,20.0,False,11640,5398,0.464,2.16,1.62
+A. 2026 service,existing downtown tunnel,Int'l Dist/Chinatown to Pioneer Square,15.0,20.0,False,11640,4017,0.345,2.9,1.21
+A. 2026 service,SODO to Chinatown-ID,Stadium to Int'l Dist/Chinatown,7.5,,False,5820,2466,0.424,2.36,1.48
+A. 2026 service,north of Northgate,Pinehurst to Northgate,15.0,,False,11640,3904,0.335,2.98,1.17
+B. 2026 plus a core short-turn line,south of SODO,Beacon Hill to SODO,7.5,10.0,False,5820,2609,0.448,2.23,1.57
+B. 2026 plus a core short-turn line,east (2 Line),Judkins Park to Int'l Dist/Chinatown,7.5,,False,5820,1793,0.308,3.25,1.08
+B. 2026 plus a core short-turn line,Westlake to Northgate,Capitol Hill to Westlake,20.0,20.0,False,15520,5398,0.348,2.88,1.22
+B. 2026 plus a core short-turn line,existing downtown tunnel,Int'l Dist/Chinatown to Pioneer Square,20.0,20.0,False,15520,4017,0.259,3.86,0.91
+B. 2026 plus a core short-turn line,SODO to Chinatown-ID,SODO to Stadium,7.5,,False,5820,2401,0.412,2.42,1.44
+B. 2026 plus a core short-turn line,north of Northgate,Pinehurst to Northgate,15.0,,False,11640,3904,0.335,2.98,1.17
+C. ST3 with the second tunnel,south of SODO,Columbia City to Mount Baker,10.0,10.0,False,7760,2336,0.301,3.32,1.05
+C. ST3 with the second tunnel,Westlake to Ballard,South Lake Union (new) to Denny (new),10.0,,False,7760,1632,0.21,4.75,0.74
+C. ST3 with the second tunnel,east (2 Line),Judkins Park to Int'l Dist/Chinatown,10.0,,False,7760,1906,0.246,4.07,0.86
+C. ST3 with the second tunnel,Westlake to Northgate,Capitol Hill to Westlake,20.0,20.0,False,15520,5214,0.336,2.98,1.18
+C. ST3 with the second tunnel,existing downtown tunnel,Westlake to Symphony,20.0,20.0,False,15520,3564,0.23,4.35,0.8
+C. ST3 with the second tunnel,SODO to Chinatown-ID,Int'l Dist/Chinatown to Stadium,10.0,,False,7760,1230,0.159,6.31,0.55
+C. ST3 with the second tunnel,"new tunnel, SODO to Westlake",SODO to International District/Chinatown (new),10.0,,False,7760,2234,0.288,3.47,1.01
+C. ST3 with the second tunnel,north of Northgate,Pinehurst to Northgate,20.0,,False,15520,3886,0.25,3.99,0.88
+D. ST3 plus a core short-turn line,south of SODO,Columbia City to Mount Baker,10.0,10.0,False,7760,2336,0.301,3.32,1.05
+D. ST3 plus a core short-turn line,Westlake to Ballard,South Lake Union (new) to Denny (new),10.0,,False,7760,1632,0.21,4.75,0.74
+D. ST3 plus a core short-turn line,east (2 Line),Judkins Park to Int'l Dist/Chinatown,10.0,,False,7760,1906,0.246,4.07,0.86
+D. ST3 plus a core short-turn line,Westlake to Northgate,Capitol Hill to Westlake,25.0,20.0,True,19400,5214,0.269,3.72,0.94
+D. ST3 plus a core short-turn line,existing downtown tunnel,Westlake to Symphony,25.0,20.0,True,19400,3564,0.184,5.44,0.64
+D. ST3 plus a core short-turn line,SODO to Chinatown-ID,Stadium to SODO,10.0,,False,7760,861,0.111,9.01,0.39
+D. ST3 plus a core short-turn line,"new tunnel, SODO to Westlake",SODO to International District/Chinatown (new),10.0,,False,7760,2234,0.288,3.47,1.01
+D. ST3 plus a core short-turn line,north of Northgate,Pinehurst to Northgate,20.0,,False,15520,3886,0.25,3.99,0.88
+E. Interlining without upgrades,south of SODO,Beacon Hill to SODO,6.67,10.0,False,5176,2609,0.504,1.98,1.76
+E. Interlining without upgrades,Westlake to Ballard,South Lake Union (new) to Denny (new),6.67,,False,5176,1632,0.315,3.17,1.1
+E. Interlining without upgrades,east (2 Line),Judkins Park to Int'l Dist/Chinatown,6.67,,False,5176,1793,0.346,2.89,1.21
+E. Interlining without upgrades,Westlake to Northgate,Capitol Hill to Westlake,13.34,20.0,False,10352,5398,0.521,1.92,1.83
+E. Interlining without upgrades,existing downtown tunnel,Westlake to Symphony,13.34,20.0,False,10352,3881,0.375,2.67,1.31
+E. Interlining without upgrades,SODO to Chinatown-ID,Stadium to Int'l Dist/Chinatown,13.34,,False,10352,2466,0.238,4.2,0.83
+E. Interlining without upgrades,north of Northgate,Pinehurst to Northgate,13.34,,False,10352,3904,0.377,2.65,1.32
+F. Interlining with upgrades,south of SODO,Beacon Hill to SODO,10.0,10.0,False,7760,2609,0.336,2.97,1.18
+F. Interlining with upgrades,Westlake to Ballard,South Lake Union (new) to Denny (new),10.0,,False,7760,1632,0.21,4.75,0.74
+F. Interlining with upgrades,east (2 Line),Judkins Park to Int'l Dist/Chinatown,10.0,,False,7760,1793,0.231,4.33,0.81
+F. Interlining with upgrades,Westlake to Northgate,Capitol Hill to Westlake,20.0,30.0,False,15520,5398,0.348,2.88,1.22
+F. Interlining with upgrades,existing downtown tunnel,Westlake to Symphony,20.0,30.0,False,15520,3881,0.25,4.0,0.88
+F. Interlining with upgrades,SODO to Chinatown-ID,Stadium to Int'l Dist/Chinatown,20.0,,False,15520,2466,0.159,6.29,0.56
+F. Interlining with upgrades,north of Northgate,Pinehurst to Northgate,20.0,,False,15520,3904,0.252,3.98,0.88
+G. Ballard stub without upgrades,south of SODO,Beacon Hill to SODO,6.67,10.0,False,5176,2609,0.504,1.98,1.76
+G. Ballard stub without upgrades,Westlake to Ballard,South Lake Union (new) to Denny (new),10.0,,False,7760,1632,0.21,4.75,0.74
+G. Ballard stub without upgrades,east (2 Line),Judkins Park to Int'l Dist/Chinatown,6.67,,False,5176,1793,0.346,2.89,1.21
+G. Ballard stub without upgrades,Westlake to Northgate,Capitol Hill to Westlake,20.01,20.0,False,15528,5398,0.348,2.88,1.22
+G. Ballard stub without upgrades,existing downtown tunnel,Int'l Dist/Chinatown to Pioneer Square,20.01,20.0,False,15528,4017,0.259,3.87,0.91
+G. Ballard stub without upgrades,SODO to Chinatown-ID,Stadium to Int'l Dist/Chinatown,13.34,,False,10352,2466,0.238,4.2,0.83
+G. Ballard stub without upgrades,north of Northgate,Pinehurst to Northgate,13.34,,False,10352,3904,0.377,2.65,1.32
+"G2. Ballard stub without upgrades, trains split by demand",south of SODO,Beacon Hill to SODO,10.0,10.0,False,7760,2609,0.336,2.97,1.18
+"G2. Ballard stub without upgrades, trains split by demand",Westlake to Ballard,South Lake Union (new) to Denny (new),10.0,,False,7760,1632,0.21,4.75,0.74
+"G2. Ballard stub without upgrades, trains split by demand",east (2 Line),Judkins Park to Int'l Dist/Chinatown,5.0,,False,3880,1793,0.462,2.16,1.62
+"G2. Ballard stub without upgrades, trains split by demand",Westlake to Northgate,Capitol Hill to Westlake,20.0,20.0,False,15520,5398,0.348,2.88,1.22
+"G2. Ballard stub without upgrades, trains split by demand",existing downtown tunnel,Int'l Dist/Chinatown to Pioneer Square,20.0,20.0,False,15520,4017,0.259,3.86,0.91
+"G2. Ballard stub without upgrades, trains split by demand",SODO to Chinatown-ID,Stadium to Int'l Dist/Chinatown,15.0,,False,11640,2466,0.212,4.72,0.74
+"G2. Ballard stub without upgrades, trains split by demand",north of Northgate,Pinehurst to Northgate,10.0,,False,7760,3904,0.503,1.99,1.76
+H. Ballard stub with upgrades,south of SODO,Beacon Hill to SODO,10.0,10.0,False,7760,2609,0.336,2.97,1.18
+H. Ballard stub with upgrades,Westlake to Ballard,South Lake Union (new) to Denny (new),10.0,,False,7760,1632,0.21,4.75,0.74
+H. Ballard stub with upgrades,east (2 Line),Judkins Park to Int'l Dist/Chinatown,10.0,,False,7760,1793,0.231,4.33,0.81
+H. Ballard stub with upgrades,Westlake to Northgate,Capitol Hill to Westlake,30.0,30.0,False,23280,5398,0.232,4.31,0.81
+H. Ballard stub with upgrades,existing downtown tunnel,Int'l Dist/Chinatown to Pioneer Square,30.0,30.0,False,23280,4017,0.173,5.79,0.6
+H. Ballard stub with upgrades,SODO to Chinatown-ID,Stadium to Int'l Dist/Chinatown,20.0,,False,15520,2466,0.159,6.29,0.56
+H. Ballard stub with upgrades,north of Northgate,Pinehurst to Northgate,20.0,,False,15520,3904,0.252,3.98,0.88

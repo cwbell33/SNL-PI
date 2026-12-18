@@ -1,0 +1,35 @@
+scenario,service,stations,trains_per_hour,upgraded,loads,note
+A. 2026 service,1 Line,Federal Way Downtown>Lynnwood City Center,7.5,0,today,Every 8 minutes at peak (December 2025 deck slide 6)
+A. 2026 service,2 Line,2 Line,7.5,0,today,Every 8 minutes at peak (December 2025 deck slide 6)
+B. 2026 plus a core short-turn line,1 Line,Federal Way Downtown>Lynnwood City Center,7.5,0,today,
+B. 2026 plus a core short-turn line,2 Line,2 Line,7.5,0,today,
+B. 2026 plus a core short-turn line,Core short-turn line,Stadium>Northgate,5.0,0,today,Turns at the Stadium and Northgate pocket tracks; 5 more trains an hour fills the 20 the tunnels allow
+C. ST3 with the second tunnel,1 Line (Tacoma Dome to SODO then the new tunnel),Federal Way Downtown>SODO,10.0,0,second tunnel,Every 6 minutes (August 2025 deck slide 12)
+C. ST3 with the second tunnel,1 Line in the new tunnel to Ballard,new:SODO>Ballard (new),10.0,0,second tunnel,
+C. ST3 with the second tunnel,2 Line (Redmond to Mariner),2 Line,10.0,0,second tunnel,
+C. ST3 with the second tunnel,3 Line (West Seattle to Everett),SODO>Lynnwood City Center,10.0,0,second tunnel,Joins at SODO from West Seattle
+D. ST3 plus a core short-turn line,1 Line (Tacoma Dome to SODO then the new tunnel),Federal Way Downtown>SODO,10.0,0,second tunnel,
+D. ST3 plus a core short-turn line,1 Line in the new tunnel to Ballard,new:SODO>Ballard (new),10.0,0,second tunnel,
+D. ST3 plus a core short-turn line,2 Line (Redmond to Mariner),2 Line,10.0,0,second tunnel,
+D. ST3 plus a core short-turn line,3 Line (West Seattle to Everett),SODO>Lynnwood City Center,10.0,0,second tunnel,
+D. ST3 plus a core short-turn line,Core short-turn line,Stadium>Northgate,5.0,0,second tunnel,
+E. Interlining without upgrades,1 Line (Tacoma Dome to Symphony then Ballard),Federal Way Downtown>Symphony,6.67,0,today,Every 9 minutes: the most three lines can run without upgrades (report p. v)
+E. Interlining without upgrades,1 Line north of Symphony to Ballard,new:Westlake (new)>Ballard (new),6.67,0,today,
+E. Interlining without upgrades,2 Line (Redmond to Mariner),2 Line,6.67,0,today,
+E. Interlining without upgrades,3 Line (West Seattle to Everett),SODO>Lynnwood City Center,6.67,0,today,
+F. Interlining with upgrades,1 Line (Tacoma Dome to Symphony then Ballard),Federal Way Downtown>Symphony,10.0,1,today,Every 6 minutes; needs a 2-minute combined headway (report p. v)
+F. Interlining with upgrades,1 Line north of Symphony to Ballard,new:Westlake (new)>Ballard (new),10.0,1,today,
+F. Interlining with upgrades,2 Line (Redmond to Mariner),2 Line,10.0,1,today,
+F. Interlining with upgrades,3 Line (West Seattle to Everett),SODO>Lynnwood City Center,10.0,1,today,
+G. Ballard stub without upgrades,1 Line (Tacoma Dome to Northgate),Federal Way Downtown>Northgate,6.67,0,today,Turns at the Northgate pocket track (report p. 29); every 9 minutes
+G. Ballard stub without upgrades,2 Line (Redmond to Mariner),2 Line,6.67,0,today,
+G. Ballard stub without upgrades,3 Line (West Seattle to Everett),SODO>Lynnwood City Center,6.67,0,today,
+G. Ballard stub without upgrades,5 Line stub (Westlake to Ballard),new:Westlake (new)>Ballard (new),10.0,0,today,Every 6 minutes (report Appendix C)
+"G2. Ballard stub without upgrades, trains split by demand",1 Line (Tacoma Dome to Northgate),Federal Way Downtown>Northgate,10.0,0,today,"Every 6 minutes, the most Rainier Valley allows; the 20 trains an hour north of Westlake split 10, 5, 5"
+"G2. Ballard stub without upgrades, trains split by demand",2 Line (Redmond to Mariner),2 Line,5.0,0,today,Every 12 minutes
+"G2. Ballard stub without upgrades, trains split by demand",3 Line (West Seattle to Everett),SODO>Lynnwood City Center,5.0,0,today,Every 12 minutes
+"G2. Ballard stub without upgrades, trains split by demand",5 Line stub (Westlake to Ballard),new:Westlake (new)>Ballard (new),10.0,0,today,
+H. Ballard stub with upgrades,1 Line (Tacoma Dome to Northgate),Federal Way Downtown>Northgate,10.0,1,today,"Needs the ventilation zones changed, which the report calls theoretically possible but not practical (p. 29)"
+H. Ballard stub with upgrades,2 Line (Redmond to Mariner),2 Line,10.0,1,today,
+H. Ballard stub with upgrades,3 Line (West Seattle to Everett),SODO>Lynnwood City Center,10.0,1,today,
+H. Ballard stub with upgrades,5 Line stub (Westlake to Ballard),new:Westlake (new)>Ballard (new),10.0,1,today,

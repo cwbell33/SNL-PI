@@ -1,0 +1,6 @@
+location,condition,min_combined_headway_min,max_trains_per_hour,min_headway_per_line_min,reason,document,printed_page,pdf_page,check_text
+"Downtown Seattle Transit Tunnel (existing)","Required minimum, as summarised from a July 2013 Sound Transit and SDOT memo",3,20,,"fire and life safety, and service reliability",report,"Appendix A, p. 1 of 9",43,"3-min headway through DSTT"
+"U-Link tunnel, Capitol Hill to University of Washington","Existing ventilation zones",3,20,,"ventilation zones",report,30,30,"between Capitol Hill Station and University of Washington Station"
+"Northgate Link tunnel, Roosevelt to Maple Leaf portal","Existing ventilation zones",3,20,,"ventilation zones",report,30,30,"Maple Leaf Portal) limit the achievable combined headway to three minutes"
+"Three lines through the existing tunnel (interlining) or north of Westlake (stub)","Without upgrades to ventilation, traction power, platforms, special trackwork and train control",3,20,9,"current system constraints",report,v,5,"nine minutes on each of the three lines"
+"Three lines through the existing tunnel (interlining) or north of Westlake (stub)","Forecast capacity need",2,30,6,"forecast ridership",report,v,5,"two-minute combined"
