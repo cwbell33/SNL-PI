@@ -529,6 +529,10 @@ def main():
                     "a --tag. Also writes new_line_stations<tag>.csv, morning commuters boarding and leaving the train at each station")
     ap.add_argument("--new-line-through", default="sound_transit,1 Line,SODO", help="AGENCY,ROUTE,JUNCTION: the existing route whose "
                     "trains run onto the new line, and the stop where they leave it")
+    ap.add_argument("--station-minutes", help="CSV of stop_name, minutes: minutes added to (or, if negative, taken off) each "
+                    "boarding of a light rail train at the stops with that name, in how paths are chosen only. A boarding's cost "
+                    "never goes below zero. Used to test station-type terms against station counts (full-day model, "
+                    "link_station_fit.py)")
     ap.add_argument("--offpeak-weight", type=float, default=0.0, help="also count, at each boarding, the waiting the trip would "
                     "have at midday, in the PM peak, in the evening and at night (the mean of the four, half the headway "
                     "each) at this many minutes of riding per minute, so paths avoid routes that stop running")
@@ -640,6 +644,14 @@ def main():
         skim_rows = []
     if args.offpeak_weight:  # the waiting at other times of day along the way, averaged over the four periods
         cost[kind == 3] += args.offpeak_weight * attrs[11:15, kind == 3].mean(axis=0)
+    if args.station_minutes:  # station-type terms: extra (or fewer) minutes at each light rail boarding at the named stops
+        extra = {r["stop_name"]: float(r["minutes"]) for r in csv.DictReader(open(args.station_minutes, newline="", encoding="utf-8"))}
+        for e in np.flatnonzero(kind == 3):
+            q = patterns[pat_of[e]]
+            if routes[q["route"]]["type"] == 0:
+                add = extra.get(STOP_NAMES.get(q["stops"][pos_of[e]]), 0.0)
+                if add:
+                    cost[e] = max(cost[e] + add, 0.0)
     G = csr_matrix((cost, (eu, ev)), shape=(nxt, nxt))
     keys = eu.astype(np.int64) * nxt + ev
     print(f"{len(patterns)} patterns, {S} stops, {nxt:,} nodes, {len(eu):,} edges")
@@ -766,7 +778,7 @@ def main():
             w.writerow(["stop_key", "station", "new_station", "morning_boardings", "morning_alightings"])
             for st_ in sorted(set(on_) | set(off_), key=lambda x: -stops[x][0]):
                 w.writerow([st_, STOP_NAMES.get(st_, st_), st_.startswith("new_line:"), round(on_[st_], 1), round(off_[st_], 1)])
-    scenario = bool(args.new_line or args.speed_up or args.more_service or args.keep_stops or not default_paths or args.date or args.feeds_dir or args.window or args.pool_variants)  # a scenario leaves the base network's shared files alone
+    scenario = bool(args.new_line or args.station_minutes or args.speed_up or args.more_service or args.keep_stops or not default_paths or args.date or args.feeds_dir or args.window or args.pool_variants)  # a scenario leaves the base network's shared files alone
     if not scenario:
         write_route_headways(HERE / "route_headways.csv", routes, service)
     if not scenario:

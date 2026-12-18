@@ -103,6 +103,23 @@ code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, nonc
     - **Trips the model leaves out:** air travellers, visitors and students.
     - **Bus-to-rail transfers drawn too readily:** quickest-path routing sends riders to the nearest rail hub.
     - **Tract-point geography.**
+- **Station-type terms in route choice don't help** ([link_station_types.py](link_station_types.py), [link_station_fit.py](link_station_fit.py), [link_station_fit_grid.csv](link_station_fit_grid.csv), [link_station_fit_stations.csv](link_station_fit_stations.csv), 2026-12-18).
+  - **The test:** stations were sorted by rules set in advance:
+    - park-and-ride: a 2025 lot of 300 or more spaces within a 400 m walk (15 stations)
+    - airport: SeaTac only
+    - urban: the denser half of the rest by people and jobs per square kilometre (14 stations)
+    - other: the rest (9 stations)
+
+    A light rail boarding at an urban station then cost 0 to 6 minutes less, and at a park-and-ride station 0 to 12 minutes more: 36 pairs, each routed over the whole day. SeaTac was left out of every comparison.
+  - **Result:**
+    - The best pair (urban 1 minute less, park-and-ride no change) barely moves the fit. The shape error goes from 0.543 to 0.538, and the rank correlation falls from 0.75 to 0.73.
+    - Each half of the stations, scored with the pair fitted on the other half, improves by under 2%.
+    - Any park-and-ride penalty makes the fit worse. Metro's route ranking stays at 0.83 throughout.
+  - **Why:** the errors belong to particular stations, not to types.
+    - Among park-and-ride stations, Lynnwood (226%) and Mercer Island (279%) are too high, but Northgate (54%), Federal Way (27%) and Tukwila (53%) are too low.
+    - Among urban stations, University of Washington (24%) and Chinatown-ID (26%) are too low, while Symphony (174%) and Bellevue Downtown (143%) are too high.
+    - That points to how feeder buses meet the line at particular hubs, to particular trip generators (the university, King Street Station and the stadiums), and to tract-point geography splitting riders between neighbouring downtown stations.
+  - **The base model is unchanged.**
 - **Link stations against Sound Transit's forecasts** ([Ballard Link alternatives](../ballard-link-alternatives/README.md)). For the preferred Ballard line, the nine new stations rank like Sound Transit's 2046 forecasts, at about a quarter of their size (today's homes and jobs, no growth).
 
 ## Limitations
