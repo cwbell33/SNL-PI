@@ -80,6 +80,13 @@ code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, nonc
   - The busiest RapidRide lines come out 1.4 to 2.3 times Metro's counts. Routing every trip on one best path piles riders onto fast, frequent lines.
   - Some busy local routes come out low: route 7 at 0.63, and the A Line at 0.50.
   - With the morning commute model alone, the rank correlation was 0.80.
+- **Link against Sound Transit's counts** ([link_check.py](link_check.py), [fullday_link_check.csv](fullday_link_check.csv), 2026-12-18). The model puts 122,700 weekday boardings on the 1 and 2 Lines; with waits and walks weighted, 104,800.
+  - Sound Transit's average weekday in April, May and August 2026 was 159,900 ([Link boardings dataset](../../datasets/sound-transit-link-boardings/README.md)). These are the months after the 2 Line began crossing the lake, leaving out the World Cup months.
+  - So **the model has 77% of Link's riders (66% weighted), while it has 128% of Metro's bus riders**: it draws too few riders to rail relative to buses.
+  - Two likely reasons:
+    - Trips it leaves out: the airport, visitors, events and anyone from outside the three counties.
+    - No preference for rail over bus beyond time: the mode and route choices see only minutes.
+  - We could not check station by station: Sound Transit's station counts have no download.
 - **Link stations against Sound Transit's forecasts** ([Ballard Link alternatives](../ballard-link-alternatives/README.md)). For the preferred Ballard line, the nine new stations rank like Sound Transit's 2046 forecasts, at about a quarter of their size (today's homes and jobs, no growth).
 
 ## Limitations
@@ -110,3 +117,4 @@ code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, nonc
 | Activity-based model system linked by log-sums | Bowman, J. L. and Ben-Akiva, M. E. (2001), Transportation Research Part A 35(1), 1-28 | TODO page (not opened by our agent; bibliographic record seen) | 2026-12-18 | TODO |
 | SoundCast's car-ownership model is a multinomial logit using mode-choice log-sums | PSRC, SoundCast mode choice, log-sum and auto ownership estimation report, https://psrc.org/media/2224 | TODO page (seen in a search summary only) | 2026-12-18 | TODO |
 | Destination choice with a mode-choice log-sum; log-sum weight at most 1 | Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis, MIT Press | TODO page (not opened by our agent) | 2026-12-18 | TODO |
+| Link average weekday boardings, April, May and August 2026 | [Sound Transit Link boardings dataset](../../datasets/sound-transit-link-boardings/README.md) | link_boardings_monthly.csv | 2026-12-18 | TODO |

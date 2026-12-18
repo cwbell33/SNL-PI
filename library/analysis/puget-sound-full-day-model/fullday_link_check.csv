@@ -1,0 +1,3 @@
+routing,model_weekday_boardings_1_and_2_lines,sound_transit_average_weekday_boardings,months,ratio_model_to_actual
+quickest on the clock,122715,159894,2026-04; 2026-05; 2026-08,0.767
+waits and walks weighted,104836,159894,2026-04; 2026-05; 2026-08,0.656

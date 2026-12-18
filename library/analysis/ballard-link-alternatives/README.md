@@ -196,6 +196,8 @@ At a lower discount rate the NPV falls further, even though benefits rise: the c
 
    The NPV here is therefore a floor for this frame, not an appraisal of the project.
 
+   **Checked against Link's real riders (2026-12-18).** The full-day model has 77% of Link's average weekday boardings in 2026 (66% with waits and walks weighted), while it overstates Metro's buses by 28% ([full-day model](../puget-sound-full-day-model/README.md#local-fit)). If the line's benefits are short by the same share, they are about 30 to 50% higher than shown. That's a real correction, but far from the 25 to 110 times needed to break even.
+
 ### Does the second tunnel add train capacity? (2026-12-18)
 
 The largest benefit left out of the social return could be capacity in the downtown tunnel: if the existing tunnel limits how often trains can run, a second tunnel would let every line run more often. This section sets out Sound Transit's case and a member's argument against it. Nothing here is modelled yet.
