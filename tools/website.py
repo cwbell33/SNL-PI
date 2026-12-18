@@ -253,7 +253,8 @@ def head(title, prefix):
             f'<a class="skip" href="#main">Skip to content</a>\n')
 
 
-SITE_PAGES = (("index.html", "Library"), ("check.html", "Check claims"), ("skills.html", "Skills"),
+SITE_PAGES = (("index.html", "Library"), ("join.html", "Get involved"), ("check.html", "Check claims"),
+              ("skills.html", "Skills"),
               ("data.html", "Data"), ("todo.html", "To do"), ("changes.html", "What's new"))
 
 
@@ -417,7 +418,8 @@ def home(items, repo=DEFAULT_REPO):
             + '<h2>Your list</h2><div class="chips"><button type="button" class="chip" data-saved-filter '
               'aria-pressed="false">Saved for later</button></div>'
             + '<p class="hint">Saved and read marks stay in this browser only.</p>'
-            + f'<h2>Take part</h2><p><a class="button small" href="{esc(issue_link(repo, "question.yml", "[Question idea] "))}">'
+            + '<h2>Take part</h2><p><a class="button small primary" href="join.html">Get involved</a></p>'
+            + f'<p><a class="button small" href="{esc(issue_link(repo, "question.yml", "[Question idea] "))}">'
               'Suggest a research question</a></p></nav>'
             + '<main id="main">' + coming_up(items)
             + '<section id="pinned"><h2>Pinned</h2><p class="hint">Urgent questions on live bills, and work a '
@@ -852,10 +854,12 @@ def claim_card(item, row, repo, tier=""):
 # ---------- Skills: what members can ask their AI assistant ----------
 
 # Page groups. A skill not listed here still appears, under "Other".
-SKILL_GROUPS = (("Getting started", ("member-setup", "new-contribution", "duplicate-search")),
-                ("Doing research", ("framework-search", "add-dataset", "chart-and-map", "methodology-draft")),
+SKILL_GROUPS = (("Getting started", ("get-involved", "member-setup", "new-contribution", "duplicate-search")),
+                ("Doing research", ("framework-search", "add-dataset", "chart-and-map", "methodology-draft",
+                                    "write-brief")),
                 ("Testing and review", ("source-check", "reproducibility-check", "adversarial-review",
-                                        "help-review")))
+                                        "help-review")),
+                ("Building the library", ("improve-tools",)))
 
 
 def read_skills(root):
@@ -892,6 +896,100 @@ def skills_page(root, repo):
     if not skills:
         body.append('<p class="empty">No skills yet.</p>')
     return site_page("What your assistant can do", "skills.html", "".join(body), "skills")
+
+
+# ---------- Get involved: a profile, and the ways to help (GET-INVOLVED.md) ----------
+
+MD_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+# The labels of .github/ISSUE_TEMPLATE/join.yml and tools/join_form.py: the page writes the same form.
+JOIN_INTERESTS = (("housing", "Housing"), ("mobility", "Transportation and mobility"),
+                  ("technology", "Technology"), ("markets", "Economy and markets"),
+                  ("institutions", "Government and institutions"))
+JOIN_SETUPS = (("browser", "Just my browser"), ("web", "Claude Code in my browser"),
+               ("computer", "An AI assistant on my computer"), ("unsure", "Not sure yet"))
+
+
+def way_card(way):
+    start = MD_LINK.search(way["start here"])
+    tasks = MD_LINK.search(way["starter tasks"])
+    ask = way["ask your assistant"].strip('"\u201c\u201d')
+    buttons = ""
+    if start:
+        buttons += (f'<a class="button primary" href="{esc(start.group(2))}">{esc(start.group(1))}</a>')
+    if tasks:
+        buttons += f'<a class="button" href="{esc(tasks.group(2))}">Starter tasks</a>'
+    buttons += f'<button type="button" class="button" data-copy="{esc(ask)}">Copy for your assistant</button>'
+    return (f'<article class="way" id="way-{esc(way["key"])}" data-way="{esc(way["key"])}">'
+            f'<h3>{esc(way["title"])}</h3><p class="lead">{inline(way["in short"])}</p>'
+            f'<dl><dt>Good for</dt><dd>{inline(way["good for"])}</dd><dt>Time</dt><dd>{inline(way["time"])}</dd>'
+            f'<dt>You need</dt><dd>{inline(way["you need"])}</dd>'
+            f'<dt>Ask your assistant</dt><dd>&ldquo;{esc(ask)}&rdquo;</dd></dl>'
+            f'<div class="buttons">{buttons}</div>'
+            f'<details><summary>How it works</summary>{markdown(way["steps"])}</details></article>')
+
+
+def join_page(root, repo):
+    ways = snl.read_ways(root)
+    form = f"{repo}/issues/new?template=join.yml"
+
+    def boxes(name, options):
+        return "".join(f'<label class="tick"><input type="checkbox" name="{name}" value="{esc(key)}" '
+                       f'data-label="{esc(label)}"> {esc(label)}</label>' for key, label in options)
+
+    setups = "".join(f'<label class="tick"><input type="radio" name="setup" value="{esc(key)}" '
+                     f'data-label="{esc(label)}"' + (" checked" if key == "unsure" else "") + f'> {esc(label)}</label>'
+                     for key, label in JOIN_SETUPS)
+    body = [
+        '<h1>Get involved</h1>'
+        '<p class="lead">The library is written by volunteers: people who check facts, find data, research '
+        'questions before a council vote, write briefs and build the tools. Tell us a little about yourself, '
+        'pick how you&#x27;d like to help, and we&#x27;ll point you to where to start.</p>'
+        f'<p class="hint">No time for a profile? Skip to the <a href="#ways">ways to help</a>, or just '
+        '<a href="check.html">check a claim</a>: it takes five minutes and nothing to install.</p>',
+        '<section class="profile" aria-labelledby="about"><h2 id="about">1. About you</h2>'
+        '<p class="warn"><strong>Everything you send is public,</strong> on GitHub and the member list, and stays '
+        'in the history. Please leave out emails, phone numbers, links, employer contacts and Discord usernames. '
+        'Every field is optional.</p>'
+        '<form id="joinform" autocomplete="off">'
+        '<label>GitHub username <span class="hint">(for your assistant; the GitHub form knows it already)</span>'
+        '<input name="handle" maxlength="39" pattern="[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}"></label>'
+        '<label>Name to show <span class="hint">(a first name or nickname is fine)</span>'
+        '<input name="name" maxlength="60"></label>'
+        f'<label>Areas of expertise <span class="hint">(up to {snl.MAX_EXPERTISE}, separated by semicolons)</span>'
+        '<input name="expertise" placeholder="transit planning; GIS; housing finance"></label>'
+        f'<label>Work or study background <span class="hint">(one line; say what you know, not who you work '
+        f'for, if you prefer)</span><input name="background" maxlength="{snl.BACKGROUND_CHARS}" '
+        'placeholder="Urban planning graduate student; five years in transportation consulting"></label>'
+        f'<fieldset><legend>Topics you care about</legend>{boxes("interests", JOIN_INTERESTS)}</fieldset>'
+        '<fieldset><legend>How you&#x27;d like to help</legend>'
+        f'{boxes("ways", [(w["key"], w["title"]) for w in ways])}</fieldset>'
+        f'<fieldset><legend>How you&#x27;ll work</legend>{setups}</fieldset>'
+        '<p class="hint" id="problem" role="alert" hidden></p>'
+        '<div class="buttons">'
+        f'<a class="button primary" id="sendjoin" href="{esc(form)}" target="_blank" rel="noopener">Send to '
+        'GitHub</a>'
+        '<button type="button" class="button" id="copyjoin">Copy for your AI assistant</button></div>'
+        '<p class="hint"><strong>Send to GitHub</strong> opens a filled-in form (sign in if asked, then click '
+        '<strong>Create</strong>). It adds you to the member list once a maintainer approves, and the reply '
+        'says where to start. <strong>Copy for your AI assistant</strong> gives Claude Code or Codex the same '
+        'details, so it can add you and walk you through your first task. Your answers stay in this browser '
+        'until you send them.</p></form></section>',
+        f'<section id="ways" aria-labelledby="waysh"><h2 id="waysh">2. Ways to help</h2>'
+        f'<p class="hint" id="waysnote">{len(ways)} ways, from five minutes in a browser to owning a piece of '
+        'research. The ones you tick above move to the top. The same list is in '
+        f'<a href="{esc(repo)}/blob/main/{snl.WAYS_FILE}">{snl.WAYS_FILE}</a>, for people and assistants alike.</p>'
+        f'<div class="ways">{"".join(way_card(w) for w in ways)}</div></section>',
+        '<section aria-labelledby="side"><h2 id="side">3. The library and your assistant, side by side</h2>'
+        '<p>With a copy of the library on your computer, run <code>python tools/snl.py serve</code> and open '
+        '<code>http://127.0.0.1:8765</code>. It is this website, built from your copy, and it rebuilds a few seconds '
+        'after you or your assistant save a file, so you see your work as it will look.</p>'
+        '<ul><li><strong>Claude desktop app:</strong> ask &ldquo;Show me the library in the browser pane.&rdquo; '
+        'It opens beside the chat.</li>'
+        '<li><strong>Claude Code in a terminal, Codex or another assistant:</strong> ask it to run the command, '
+        'then open the address in your browser next to it.</li>'
+        f'<li><strong>New to all this?</strong> <a href="{esc(repo)}/blob/main/START-HERE.md">START-HERE.md</a> '
+        'gets you set up.</li></ul></section>']
+    return site_page("Get involved", "join.html", "".join(body), "get involved")
 
 
 def claims_page(root, items, repo):
@@ -1152,6 +1250,7 @@ def build(root, out):
     snl.write(out / "todo.html", todo_page(items, snl.read_people_safely(root)))
     snl.write(out / "check.html", claims_page(root, items, repo))
     snl.write(out / "skills.html", skills_page(root, repo))
+    snl.write(out / "join.html", join_page(root, repo))
     snl.write(out / "data.html", data_page(root, items))
     snl.write(out / "changes.html", changes_page(root, items, repo))
     events = upcoming(items)
@@ -1165,6 +1264,18 @@ def build(root, out):
 
 SCRIPT = r"""(function () {
   'use strict';
+  // Served on this computer by 'python tools/snl.py serve': reload after each rebuild (build.txt changes).
+  var here = document.currentScript && document.currentScript.src;
+  if (here && /^https?:$/.test(location.protocol) && /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname)) {
+    var stampUrl = new URL('build.txt', here).href, lastStamp = null;
+    setInterval(function () {
+      fetch(stampUrl, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) {
+        if (t === null) { return; }
+        if (lastStamp !== null && t !== lastStamp) { location.reload(); }
+        lastStamp = t;
+      }).catch(function () { /* the server is rebuilding or stopped */ });
+    }, 2000);
+  }
   // Everything shown from the data is set with textContent, never as HTML.
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -1513,6 +1624,97 @@ SCRIPT = r"""(function () {
     }
     render();
   });
+
+  // ---------- Get involved: a profile, sent as a GitHub form or copied for an assistant ----------
+  var joinform = document.getElementById('joinform');
+  if (joinform) {
+    var JOINKEY = 'snl-join';
+    var send = document.getElementById('sendjoin'), problem = document.getElementById('problem');
+    var formBase = send.getAttribute('href').split('?')[0];
+    var waysGrid = document.querySelector('.ways');
+    var cards = waysGrid ? Array.prototype.slice.call(waysGrid.querySelectorAll('.way')) : [];
+    // Same rule as the checker (tools/snl.py CONTACT): the member list is public.
+    var contact = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?!\d)|https?:\/\/|www\.|@\w/;
+    var TEXTS = ['handle', 'name', 'expertise', 'background'];
+    function value(name) { return (joinform.elements[name].value || '').replace(/\s+/g, ' ').trim(); }
+    function inputs(name) { return Array.prototype.slice.call(joinform.querySelectorAll('input[name="' + name + '"]')); }
+    function chosen(name) { return inputs(name).filter(function (b) { return b.checked; }); }
+    function labelsOf(name) { return chosen(name).map(function (b) { return b.getAttribute('data-label'); }); }
+    function ticks(name) {
+      return inputs(name).map(function (b) { return '- [' + (b.checked ? 'X' : ' ') + '] ' + b.getAttribute('data-label'); }).join('\n');
+    }
+    function setup() { var r = chosen('setup')[0]; return r ? r.getAttribute('data-label') : 'Not sure yet'; }
+    function remember() {
+      var data = {};
+      TEXTS.forEach(function (n) { data[n] = joinform.elements[n].value; });
+      ['interests', 'ways', 'setup'].forEach(function (n) { data[n] = chosen(n).map(function (b) { return b.value; }); });
+      try { localStorage.setItem(JOINKEY, JSON.stringify(data)); } catch (e) { /* private browsing */ }
+    }
+    function restore() {
+      var data;
+      try { data = JSON.parse(localStorage.getItem(JOINKEY)) || {}; } catch (e) { data = {}; }
+      TEXTS.forEach(function (n) { if (typeof data[n] === 'string') { joinform.elements[n].value = data[n]; } });
+      ['interests', 'ways', 'setup'].forEach(function (n) {
+        if (Array.isArray(data[n])) { inputs(n).forEach(function (b) { b.checked = data[n].indexOf(b.value) >= 0; }); }
+      });
+      if (!chosen('setup').length) { inputs('setup').forEach(function (b) { b.checked = b.value === 'unsure'; }); }
+    }
+    function blocked() { return contact.test(TEXTS.map(value).join(' ')); }
+    function update() {
+      var bad = blocked();
+      problem.hidden = !bad;
+      problem.textContent = bad ? 'Please remove the email, phone number, link or @username: everything here is public.' : '';
+      var body = ['### Name to show', value('name') || '_No response_',
+                  '### Areas of expertise', value('expertise') || '_No response_',
+                  '### Work or study background', value('background') || '_No response_',
+                  '### Topics you care about', ticks('interests'),
+                  "### How you'd like to help", ticks('ways'),
+                  "### How you'll work", setup(),
+                  '### Before you send', '- [X] I understand my GitHub username and everything above will be public.'];
+      send.href = formBase + '?title=' + encodeURIComponent('[Join] ' + (value('name') || value('handle'))) +
+        '&body=' + encodeURIComponent(body.join('\n\n'));
+      send.setAttribute('aria-disabled', bad ? 'true' : 'false');
+      var picked = chosen('ways').map(function (b) { return b.value; });
+      cards.slice().sort(function (a, b) {
+        var ia = picked.indexOf(a.getAttribute('data-way')), ib = picked.indexOf(b.getAttribute('data-way'));
+        if (ia < 0) { ia = picked.length + cards.indexOf(a); }
+        if (ib < 0) { ib = picked.length + cards.indexOf(b); }
+        return ia - ib;
+      }).forEach(function (card) {
+        card.classList.toggle('picked', picked.indexOf(card.getAttribute('data-way')) >= 0);
+        waysGrid.appendChild(card);
+      });
+      remember();
+    }
+    send.addEventListener('click', function (event) {
+      if (blocked()) { event.preventDefault(); update(); return; }
+      if (!window.confirm('This opens a public GitHub form with your answers. Your GitHub username and ' +
+                          'everything you wrote will be visible to anyone. Continue?')) { event.preventDefault(); }
+    });
+    document.getElementById('copyjoin').addEventListener('click', function () {
+      if (blocked()) { update(); return; }
+      var ways = labelsOf('ways');
+      var lines = [
+        "I'd like to help with the Seattle New Liberal Policy Institute's research library: " + formBase.replace(/\/issues\/new$/, ''),
+        'Read AGENTS.md and GET-INVOLVED.md there first. If the library is not on this computer yet, follow JOIN.md.',
+        'My GitHub username: ' + (value('handle') || '(ask me)'),
+        'Name to show: ' + (value('name') || '(ask me)'),
+        'Areas of expertise: ' + (value('expertise') || '(none given)'),
+        'Background: ' + (value('background') || '(none given)'),
+        'Topics I care about: ' + (labelsOf('interests').join(', ') || '(none given)'),
+        "Ways I'd like to help: " + (ways.join(', ') || '(help me choose)'),
+        "I'll work with: " + setup(),
+        'Add me to the member list with this profile using python tools/snl.py join, or update my profile if ' +
+        "I'm already on it. It is public, so show me what will be saved and ask before you send it for review.",
+        'Then help me start on ' + (ways.length ? '"' + ways[0] + '"' : 'the way that suits me best') +
+        ', one step at a time, in plain words.'];
+      copy(lines.join('\n'), this);
+    });
+    restore();
+    joinform.addEventListener('input', update);
+    joinform.addEventListener('change', update);
+    update();
+  }
 })();
 """
 
@@ -1659,6 +1861,25 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .todolist .row .hint { display: block; flex-basis: 100%; margin: 0; }
 .catalog td, .catalog th { white-space: normal; }
 .search.inline input { width: min(420px, 100%); margin: 4px 0 12px; }
+.lead { font-size: 1.08rem; max-width: 760px; }
+.warn { background: var(--draft-soft); border-radius: var(--radius); padding: 10px 14px; max-width: 760px; }
+.profile { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 20px 14px; max-width: 800px; }
+.profile label { display: block; margin: 12px 0; font-weight: 600; }
+.profile label input:not([type]) { display: block; width: 100%; margin-top: 4px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 400; background: var(--bg); color: var(--ink); }
+.profile fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 12px 0; padding: 6px 12px 10px; }
+.profile legend { font-weight: 600; padding: 0 4px; }
+.profile .tick { display: inline-flex; align-items: center; gap: 6px; margin: 6px 16px 0 0; font-weight: 400; }
+.profile [aria-disabled="true"] { opacity: .5; }
+#problem { color: var(--draft); font-weight: 600; }
+.ways { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.way { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--line); border-radius: var(--radius); padding: 4px 16px 12px; display: flex; flex-direction: column; }
+.way.picked { border-top-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.way h3 { margin: 10px 0 4px; }
+.way .lead { font-size: 1rem; margin: 0 0 8px; }
+.way dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0 0 6px; font-size: .92rem; }
+.way dt { color: var(--muted); } .way dd { margin: 0; }
+.way .buttons { margin-top: auto; padding-top: 8px; }
+.way details summary { cursor: pointer; color: var(--accent); }
 .changes .row { align-items: baseline; }
 .changes .when { margin-left: 0; min-width: 96px; }
 .changes .what { flex: 1; }

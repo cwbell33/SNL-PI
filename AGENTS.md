@@ -53,6 +53,9 @@ Questions tied to active legislative debates come first. Deadlines never lower t
 
 Most members are not software developers. If the repository is not on their computer yet, follow the `member-setup` skill. After that:
 
+- When they ask how to help, or paste the message from the website's Get involved page, follow the `get-involved` skill. `GET-INVOLVED.md` lists the ways to help.
+- To show them the library, run `python tools/snl.py serve` (in the Claude desktop app, the `library-site` preview) so the website, built from their copy, sits beside the chat and rebuilds as files are saved.
+
 - Do the Git steps yourself and never ask them to type commands. Talk in plain words, and use the Git word only if they ask or GitHub's own page shows it.
 - This repository is public. Anything saved and pushed can be read by anyone and stays in the history. Never commit contact details, such as emails, phone numbers or Discord usernames.
 - Before new work: `git switch main`, `git pull`, then `git switch -c <type>/<slug>`. Never save to `main`. If they work from a fork (an `upstream` remote exists), get the latest with `git pull upstream main`, push to `origin`, and open pull requests with `gh pr create --repo cwbell33/SNL-PI`.
@@ -65,4 +68,5 @@ Most members are not software developers. If the repository is not on their comp
 | "get the latest" | `git switch main`, `git pull` | pull |
 | "my draft copy" | their current branch | branch |
 | "the library" | `main`, what the website shows | main |
+| "show me the library" | `python tools/snl.py serve`, then open http://127.0.0.1:8765 beside the chat | |
 | "undo that" | a new commit that reverses it, never a history rewrite | revert |
