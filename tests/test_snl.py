@@ -850,8 +850,14 @@ class Checks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out, _ = self.build_site(tmp)
             todo = (out / "todo.html").read_text(encoding="utf-8")
-            self.assertIn('data-who="ann"', todo)  # the owner's sign-offs
-            self.assertIn("sign off as read and cleaned; 1 source to open; 1 other TODO", todo)
+            owner = todo.split("Waiting on the owner")[1].split("</section>")[0]
+            self.assertIn('data-who="ann"', owner)  # the owner's sign-offs
+            self.assertIn("sign off as read and cleaned; 1 other TODO", owner)
+            self.assertNotIn("to open", owner)
+            opening = todo.split("Sources anyone can open")[1].split("</section>")[0]
+            self.assertIn("1 source to open", opening)
+            self.assertIn('data-who="ann bo cy"', opening)  # "Opened by" is whoever opened it
+            self.assertLess(todo.index("Sources anyone can open"), todo.index("Waiting on the owner"))
             data = todo.split("Waiting for a data review")[1].split("</section>")[0]
             self.assertIn('data-who="bo"', data)  # the data reviewer, not the owner
             self.assertIn("python tools/snl.py review library/datasets/d data", data)

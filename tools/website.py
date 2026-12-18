@@ -945,7 +945,7 @@ def todo_page(items, people):
     people = people or {}
     reviewers = {role: {h for h, p in people.items() if role in as_list(p.get("reviews"))}
                  for role in snl.REVIEW_KINDS}
-    groups = {"owner": [], "check": [], "data": [], "claims": [], "returned": []}
+    groups = {"check": [], "open": [], "owner": [], "data": [], "claims": [], "returned": []}
     members = set(people)
     for item in sorted(items, key=lambda i: i["title"].lower()):
         if item["stage"] == "public":
@@ -959,8 +959,9 @@ def todo_page(items, people):
             needs.append(plural(len(item["problems"]), "failing check"))
         if "unchecked" in tags:
             needs.append("sign off as read and cleaned")
-        if tags.count("unopened"):
-            needs.append(plural(tags.count("unopened"), "source") + " to open")
+        if tags.count("unopened"):  # "Opened by" is whoever opened it, so any member can
+            groups["open"].append((members, f'{link_to(item)} <span class="hint">'
+                                            f'{esc(plural(tags.count("unopened"), "source"))} to open</span>'))
         if tags.count("todo"):
             needs.append(plural(tags.count("todo"), "other TODO"))
         if needs:
@@ -990,10 +991,14 @@ def todo_page(items, people):
     choose = ('<label class="who">Show what <select id="who"><option value="">everyone</option>'
               + "".join(f'<option value="{esc(n)}">{esc(n)}</option>' for n in names)
               + '</select> can do</label>')
-    titles = {"owner": ("Waiting on the owner", "Sign-offs, sources to open, TODOs and failing checks. Only the "
-                                                "owner, or the person who opened a source, can fill these in."),
-              "check": ("Claims anyone can check", "Open a source and say whether it supports the claim. The Check "
+    titles = {"check": ("Claims anyone can check", "Open a source and say whether it supports the claim. The Check "
                                                   "claims page shows them one at a time."),
+              "open": ("Sources anyone can open", "Open each source in the project's Sources table, check it says "
+                                                  "what the claim says, and put your GitHub username in its "
+                                                  "“Opened by” cell. You don't need to be the owner. If it "
+                                                  "doesn't match, or the link is broken, tell the owner instead."),
+              "owner": ("Waiting on the owner", "Sign-offs, TODOs and failing checks. Only the owner can fill "
+                                                "these in."),
               "data": ("Waiting for a data review", "Numbers, files and scripts, checked by a data reviewer who "
                                                     "didn't write the work."),
               "claims": ("Waiting for a claims review", "What the text says, checked against its sources by a "
@@ -1001,7 +1006,8 @@ def todo_page(items, people):
               "returned": ("Changes asked by a reviewer", "The owner revises the work, then asks for the review "
                                                           "again.")}
     body = ['<h1>What needs doing</h1><p class="hint">Everything open across the library, by what it is '
-            'waiting for. Pick a name to see what that person can do.</p>', choose]
+            'waiting for. Pick a name to see what that person can do.</p>'
+            '<p>New here? The first two lists are open to every member, with no expertise needed.</p>', choose]
     for key, (title, hint) in titles.items():
         rows = groups[key]
         body.append(f'<section class="todolist"><h2>{esc(title)} <span class="count">{len(rows)}</span></h2>'
