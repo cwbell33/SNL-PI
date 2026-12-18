@@ -280,3 +280,51 @@ The county columns are point estimates from the stage-2 screen ([household_model
 2. The low-income effect is the solid one. The high-income effect is small and about half as large within either part of the region as in the pooled fit.
 3. Household size is mostly a King County result. It may stand for families with children, whose trips are harder to make on transit, or for the kind of housing; these data do not say which.
 4. None of the three is an effect of changing anyone's income or household. They belong in the model so that other coefficients are not credited with them, and so that predicted ridership by neighbourhood is closer.
+
+## 13. Does it match actual ridership, and does it agree with natural-experiment research? (2026-12-17)
+
+Both checks are on the current model (with household income and size). The first is the model against counts. The second is a comparison of its weights with studies that have better controls than ours; a person has not yet opened these sources (the README's source rows say `TODO`).
+
+### 13a. Against actual ridership
+
+**Tracts** ([validation_fit.py](validation_fit.py); [by group](validation_by_group.csv), [by decile](validation_by_decile.csv), [by tract](validation_by_tract.csv)). For each tract the prediction comes from a stage-2 fit that never saw it (five folds; stage 1 saw every tract). Car and transit commuters, ACS 2020-2024:
+
+| | Tracts | Observed transit share | Predicted | Mean absolute error, points | Correlation |
+| --- | --- | --- | --- | --- | --- |
+| Region | 859 | 7.05% | 7.06% | 3.3 | 0.85 |
+| King County | 494 | 10.55% | 10.26% | 4.3 | 0.83 |
+| Pierce County | 192 | 2.60% | 2.56% | 1.9 | 0.50 |
+| Snohomish County | 173 | 3.66% | 4.47% | 2.5 | 0.55 |
+
+Grouping tracts into ten equal-sized groups by predicted share, the observed share rises with the prediction all the way up (1.0% observed against 0.7% predicted in the lowest group, 26.5% against 25.0% in the highest). The worst gap is the eighth group, 7.8% observed against 9.3% predicted. Most of the fit is King County against the rest of the region. Within Pierce and Snohomish it is weaker (correlation about 0.5), and Snohomish is overpredicted by 0.8 points.
+
+**Routes** ([ridership_fit_current.csv](../../maps/puget-sound-commute-transit-routes/ridership_fit_current.csv)). The model's morning commute boardings by Metro route against Metro's average weekday rides, fall 2024. They count different things (commuters, one direction, 6:45 to 8:45 against every ride all day), so the ratio is not expected to be one; the check is whether routes rank alike:
+
+| Routes | Matched | Rank correlation, now | Job-density-only model (earlier) | Median ratio |
+| --- | --- | --- | --- | --- |
+| All matched | 97 | 0.80 | 0.79 | 0.17 |
+| RapidRide | 8 | 0.48 | 0.31 | 0.41 |
+| Other Metro routes | 80 | 0.74 | 0.74 | 0.15 |
+| DART and shuttles | 9 | 0.52 | 0.43 | 0.08 |
+
+Twenty-five Metro routes (20,821 rides) have no modelled riders, and 23 routes in the model are not in Metro's table (13,904 boardings). The RapidRide ranking is better than in the job-density-only model but eight routes is a small sample, and the other groups barely moved.
+
+**Park-and-ride lots** ([lot_use_fit_current.csv](../../maps/puget-sound-commute-transit-routes/lot_use_fit_current.csv)). Modelled commuters who drive to a lot, against cars PSRC counted there in 2025: 12,879 against 18,497 (70%; 76% in the job-density-only model); correlation by lot 0.71 (0.72 before), rank 0.62 (0.58 before); 12 of the top 20 lots are the same. The model leaves 89 of 160 lots nearly empty (91 before), including 9 where PSRC counted 100 or more cars (9 before), and puts more commuters than spaces at 11 lots (13 before). The same weaknesses: it undercounts overall and leaves many lots with no riders.
+
+### 13b. Against research with better controls
+
+Compared with the model's weights at the median 35-minute ride. "Quasi-experimental" below means the study uses variation from a service change or a strike, with a comparison group or the same route over time; the others are surveys or choice experiments, listed as the usual benchmark.
+
+| What | This model | Research | Same direction? |
+| --- | --- | --- | --- |
+| **Waiting against riding.** Minutes of riding a minute of waiting is worth | 1.8 (1.2 to 2.5) at 35 minutes; 3.6 at 70 | **Quasi-experimental:** Jakarta's bus rapid transit expansion, 2016 to 2020, matched to route-launch event studies: 2.4 times for BRT stops, 4.2 times for ordinary stops (Kreindler et al. 2023). Benchmark: UK pooled evidence, 1.47 times (Wardman 2001a, as reported in Wardman 2004); recommended 2.5 times (Wardman 2004). | **Yes, inside the range** |
+| **Boardings** (transfers), beyond the waiting and riding they bring | -0.4 min (-5.2 to +5.7) | **Quasi-experimental:** Jakarta finds no transfer penalty beyond waiting and riding; for BRT it rules out a cost of more than 4.3 minutes of bus time. The review it cites finds 22 minutes on average (5 to 50) in mostly hypothetical choices (Currie 2005, second-hand). | **Yes**: ours is also about zero, well under 22 |
+| **Frequency** (waits all day halved) | transit commuters +22%, an elasticity of about 0.29 | **Within-route panel, not a policy shock:** weekday boardings per route segment, four US agencies, 2012 to 2018: elasticity 0.66 to 0.78 (Berrebi et al. 2021, Table 6); comparing route segments at one time gives 1.21 to 1.50. Metro's own year-on-year change gives 0.6 to 1.2 per cent of platform hours ([service response](../puget-sound-metro-service-response/README.md)). | **Same sign, ours is smaller**: boardings also include new trips and switches between routes; ours counts commuters choosing between car and transit |
+| **Riding time** (10% faster) | +5.4% (elasticity about 0.5) | **Quasi-experimental:** Chile, about 500 routes, bus rapid transit corridors raised speeds about 7% at peak and 5% off-peak; peak ridership showed no detectable change, off-peak ridership rose about 10%, and one estimator found no ridership effect at all (González and Silva 2025, Table 2, Fig. 1). | **Cannot tell**: their ridership intervals are wide |
+| **Walking** | 1.0 min of riding per minute (0.6 to 1.6) at 35 minutes | Benchmark only: 1.66 times (Wardman 2001a); about 2 times recommended (Wardman 2004). No quasi-experimental estimate found. | Same sign; **ours is at or below the low end** |
+| **Off-peak waiting** | about zero (p = 0.85) | Nothing contradicts a role for it: Chile's off-peak ridership responded more than peak. The usual rule that off-peak elasticities run 1.5 to 2 times peak is from a review the Chile paper cites, not tested there. | **Unclear**; our test uses commuters only (sections 6 and 11) |
+| **Driving time and cost**, **home density**, **income mix and household size**, **park-and-ride** | see section 3 | No quasi-experimental study of these weights found in this scan; the Stockholm trial's transit effects were not located. | **Not checked** |
+
+**Reading it.** The weights on time (waiting, riding, boardings) are the ones the quasi-experimental research can speak to, and they are in the same direction and plausible size. The strongest agreement is on waiting against riding and on transfers, both from Jakarta, a very different city. The frequency elasticity is lower than the panel evidence; the panel's weights (section 5) give a lower one still, and the panel estimate carries its own endogeneity caveat (service may follow demand). Neighbourhood terms (density, income, household size) are controls we cannot test this way.
+
+**What was not read.** The Chicago study of Almagro et al. (NBER 32185) could not be fetched (403), and only a research brief was read; its estimates are not used. Tsivanidis (2026) on Bogotá was read, but it estimates commuting-location elasticities, not mode weights. The Hall, Palsson and Price study of Uber and transit could not be fetched. These numbers are from papers read by an agent, not by a person.
