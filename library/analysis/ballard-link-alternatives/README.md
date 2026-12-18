@@ -191,10 +191,40 @@ At a lower discount rate the NPV falls further, even though benefits rise: the c
    - **Land use:** housing and jobs drawn near the stations, and wider productivity effects.
    - **Buses:** savings from restructuring them around the line.
    - **Growth:** Sound Transit forecasts three and a half times our station boardings in 2046.
-   - **The line structure:** in our network the line keeps today's 1 Line frequency, so riders from the south lose about 3,700 hours a day changing trains. Sound Transit's 2042 plan runs more trains.
+   - **The line structure:** in our network the line keeps today's 1 Line frequency, so riders from the south lose about 3,700 hours a day changing trains. Sound Transit's 2042 plan runs more trains. Whether the second tunnel allows more trains is set out in the next section.
    - **Short trips and walking,** which are left out.
 
    The NPV here is therefore a floor for this frame, not an appraisal of the project.
+
+### Does the second tunnel add train capacity? (2026-12-18)
+
+The largest benefit left out of the social return could be capacity in the downtown tunnel: if the existing tunnel limits how often trains can run, a second tunnel would let every line run more often. This section sets out Sound Transit's case and a member's argument against it. Nothing here is modelled yet.
+
+**Sound Transit's case** (Draft EIS main body, section 1.2.2.2, p. 1-7; Appendix M, p. M2-3):
+- In the ST3 plan, the 1 Line (Tacoma Dome to Ballard) runs through the new tunnel. The 2 Line (Mariner to Downtown Redmond) and the 3 Line (West Seattle to Everett) run through the existing one.
+- Its reason: with every ST3 extension built, the existing tunnel "would not have enough capacity to reliably serve downtown because of operational headway (service frequency) requirements and future passenger volumes." Sound Transit studied this in 2013 and 2014, and again in 2025.
+- The new line would run every 5 minutes at peak (Table 2-2, p. 2-46). That is 12 trains an hour, so three lines in one tunnel would mean 36.
+- The EIS gives no figure for the existing tunnel's capacity.
+
+**The argument against.** Suppose the existing tunnel can take a train every 2 minutes (30 trains an hour). Suppose also that each of the three lines has a street-level section that limits it to 10 trains an hour, and those limits remain after ST3 is built. Then three lines fit in the existing tunnel at their own limits, and a second tunnel adds no trains anywhere.
+
+**What it turns on:**
+1. **Each line's limit.** The Ballard to Tacoma Dome line runs at street level on Martin Luther King Jr. Way. If that section limits it to 10 trains an hour, Sound Transit's 5-minute peak cannot run on that line, with or without the new tunnel. The EIS does not address this.
+2. **"Reliably."** Scheduling 30 trains an hour through a tunnel whose limit is 30 leaves no recovery margin. Trains that come off street sections arrive bunched, and the lines merge at junctions on both sides of downtown. The practical limit is therefore below the signal minimum. That could cut the scheduled service a little, but it does not by itself call for a second tunnel.
+3. **Passenger volumes.** Trains cannot be longer than four cars (main body, p. 2-45), so once they are full, carrying more means running more trains. Sound Transit forecasts about three and a half times our station boardings. At our demand, crowding would not be the binding limit.
+
+**If the argument holds,** the second tunnel's benefits are:
+- access to Ballard, which this analysis already measures
+- a second route through downtown when the existing tunnel is closed, which helps only as far as trains can move between the tunnels
+- shorter lines, which Sound Transit says run more reliably than one Everett to Tacoma Dome line
+
+None of these looks large enough to change the result above. The largest gap would then be growth: at Sound Transit's 2046 demand the benefit-cost ratio is still about 0.03.
+
+**To settle it,** two figures with sources are needed. Neither is in the EIS, and we have no source for the 2-minute or 10-trains-an-hour figures:
+- TODO: the shortest reliable time between trains in the existing tunnel
+- TODO: the train-per-hour limit on each line's street-level sections
+
+Sound Transit's 2013–14 and 2025 tunnel studies are the likely source. With both figures, the network could be rebuilt for 2042, with the planned extensions and frequencies held to those limits, and the social return run again.
 
 **Station check, full day** ([fullday_stations_vs_sound_transit.csv](fullday_stations_vs_sound_transit.csv)). Weekday boardings at the nine new stations of the preferred line against Sound Transit's 2046 daily boardings:
 - rank correlation 0.93
@@ -239,6 +269,8 @@ At a lower discount rate the NPV falls further, even though benefits rise: the c
 | Jobs at downtown tract points | [LODES 2024 tracts](../../datasets/puget-sound-commute-flows-lodes/README.md) | tracts.csv: jobs_held_by_region_residents, lat, lon | 2026-12-09 | TODO |
 | USDOT's current benefit-cost guidance uses a 7% real discount rate (OMB Circular A-94, reinstated in the 2025 update); 30-year analysis period in an application | Secondary sources only, seen in a search summary: USDOT, "BUILD Grants: Preparing a Benefit-Cost Analysis" (2 February 2026), https://www.transportation.gov/sites/dot.gov/files/2026-02/BUILD%20Grants%20Preparing%20a%20Benefit-Cost%20Analysis%202-2-26.pdf; Caltrans, Cal-B/C federal comparison of values (2026); Maine DOT BCA technical memorandum. USDOT's site refused our reader | TODO: open the USDOT guidance and confirm | 2026-12-18 | TODO |
 | 3.1% real discount rate (sensitivity) | Minnesota DOT benefit-cost tables, Table A.1 (16 September 2024), https://dot.state.mn.us/planning/program/pdf/Table%20A.1%20SV%20L-ML-H%2016-Sep-2024.pdf (seen in a search summary only) | TODO | 2026-12-18 | TODO |
+| ST3 line plan through the two tunnels; the existing tunnel would not reliably serve downtown with every extension built (studied 2013-14 and 2025); 5-minute peak trains; trains of up to four cars | [Ballard Link Draft EIS dataset](../../datasets/sound-transit-ballard-link-draft-eis/README.md) | Main body section 1.2.2.2, p. 1-7; Table 2-2, p. 2-46; p. 2-45; Appendix M, p. M2-3 | 2026-12-18 | TODO |
+| The existing tunnel takes a train every 2 minutes; each line's street-level sections limit it to 10 trains an hour | A member's argument; no source yet | TODO | 2026-12-18 | TODO |
 | Construction from 2032, opening 2042; operating and maintenance $120 to 130 million a year | [Ballard Link Draft EIS dataset](../../datasets/sound-transit-ballard-link-draft-eis/README.md) | Fact sheet p. i; main body p. 2-53 | 2026-12-17 | TODO |
 | King County Metro 2024 unlinked bus trips (motor bus directly operated and purchased, trolleybus) | [NTD King County Metro dataset](../../datasets/ntd-king-county-metro-cost-per-hour/README.md) | cost_per_hour.csv, unlinked_passenger_trips, 2024 | 2026-12-11 | TODO |
 | Value of time $19.40 an hour for personal travel (2023 dollars), scaled to Seattle incomes as $27.68 | [USDOT value of travel time dataset](../../datasets/usdot-value-of-travel-time/README.md); scaling as in the [transit service priorities analysis](../puget-sound-transit-service-priorities/README.md) | value_of_travel_time.csv | 2026-12-10 | TODO |
