@@ -13,7 +13,7 @@ level: regional
 kind: applied
 framework: Logit mode choice and user benefit (the change in the log-sum) from our commute mode-choice model, run on the transit network with each alternative's stations added
 framework_source: Small, K. A. and Rosen, H. S. (1981), "Applied welfare economics with discrete choice models", Econometrica 49(1), 105-130; Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis, MIT Press
-code: [build_lines.py, run_cases.py, compare.py, fullday_cases.py, fullday_compare.py]
+code: [build_lines.py, run_cases.py, compare.py, fullday_cases.py, fullday_compare.py, fullday_benefits.py]
 ---
 
 ## Bottom line
@@ -112,6 +112,26 @@ New weekday transit trips use the main car-ownership setting; the range runs fro
 3. **The Prospect Street route** (SIB-2 with the 15th Avenue moveable bridge) adds 158 riders (5%) for $1.15 billion more.
 4. **The Chinatown-ID station:** with the downtown route held the same, a shallow 5th Avenue station adds 8% (272 riders), about what the morning commute showed (7.5% of hours). The deep version (CID-2b) has 5% fewer new riders than the shallow one (4,055 against 4,264, both with DT-3b).
 5. **Car ownership responds only a little.** 147 households give up a vehicle with the preferred line at the main setting, 618 at the high one. Their trips are a small part of any case's new riders: the range from no response to the full survey effect is -1% to +4% of the main figure.
+
+**Time saved for all riders, against cost and net new trips** ([fullday_benefits.py](fullday_benefits.py), [fullday_benefits.csv](fullday_benefits.csv)).
+
+Riders' net hours saved per weekday cover every commute and other trip the full-day model has today: time saved by people who already ride, half the gain of people who switch, and time lost where a trip gets worse ([benefits.py](../puget-sound-full-day-model/benefits.py); the log-sum measure, Small and Rosen 1981). The yearly value uses $27.68 an hour (USDOT's personal value scaled to Seattle incomes) and 250 weekdays. That figure leaves out weekends, drivers' time on less crowded roads, trips under 1.5 miles and any growth, so it understates a year.
+
+| Case | Cost vs preferred ($ billion) | Net new weekday transit trips | Riders' net hours saved per weekday (commutes / other) | Value per year ($ million) | Capital cost per net new weekday trip ($ million) | Capital cost per weekday hour saved ($ million) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Preferred** | | 3,423 | 2,953 (1,436 / 1,517) | 20.4 | 5.9 | 6.9 |
+| **DT-4** (lowest cost) | -1.60 | 3,227 | 2,684 (1,456 / 1,228) | 18.6 | 5.8 | 6.9 |
+| SIB-2 + IBB-3 | +1.15 | 3,581 | 3,040 (1,505 / 1,535) | 21.0 | 6.0 | 7.0 |
+| CID-2a + DT-3b [a] | +0.80 | 4,264 | 3,930 (2,002 / 1,927) | 27.2 | 4.9 | 5.4 |
+| CID-2b + DT-3b [a] | +1.00 | 4,055 | 3,665 (1,950 / 1,715) | 25.4 | 5.2 | 5.8 |
+| Diagnostic: CID-2a with the preferred downtown route | | 3,695 | 3,338 (1,566 / 1,771) | 23.1 | | |
+| Highest cost [a] | +5.25 | 4,001 | 3,381 (1,866 / 1,515) | 23.4 | 6.4 | 7.5 |
+
+- **Riders gain and lose.** The preferred line saves riders 6,650 hours a weekday and costs others 3,690, so the net is 2,950. Most of the loss is riders from the south, who in every case must change trains to reach today's tunnel. The Chinatown-ID stations with a transfer in the complex cut that loss to about 3,450.
+- **DT-4** gives up 270 hours a weekday ($1.9 million a year) and 196 new trips for $1.6 billion less. The saving equals about 860 years of the lost value, before discounting.
+- **SIB-2 + IBB-3** buys 87 more hours a weekday for $1.15 billion more, about 1,900 years of that extra value.
+- **A shallow 5th Avenue Chinatown-ID station** with the preferred downtown route (diagnostic) adds 384 hours a weekday (13%) and 272 trips (8%). Our model can't price this combination, because the EIS pairs the 5th Avenue stations with DT-1, DT-2 or DT-3b, not DT-3a.
+- **The whole line** costs about $6 million of capital per net new weekday transit trip and about $7 million per weekday hour saved, at today's trips. These are not benefit-cost ratios. Sound Transit's 2046 forecast has about three and a half times our station boardings, and a year has weekends.
 
 **Station check, full day** ([fullday_stations_vs_sound_transit.csv](fullday_stations_vs_sound_transit.csv)). Weekday boardings at the nine new stations of the preferred line against Sound Transit's 2046 daily boardings:
 - rank correlation 0.93

@@ -13,7 +13,7 @@ level: regional
 kind: applied
 framework: Linked car-ownership, destination and mode-choice logits, with access log-sums carrying transit service into car ownership and destinations (the structure of PSRC's SoundCast, simplified to trips)
 framework_source: Train, K. (1980), "A structured logit model of auto ownership and mode choice", Review of Economic Studies 47(2), 357-370; Bowman, J. L. and Ben-Akiva, M. E. (2001), "Activity-based disaggregate travel demand model system with activity schedules", Transportation Research Part A 35(1), 1-28; Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis, MIT Press
-code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, noncommute_mode.py, noncommute_trips.py, fullday.py]
+code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, noncommute_mode.py, noncommute_trips.py, fullday.py, benefits.py]
 ---
 
 ## Bottom line
@@ -62,6 +62,8 @@ code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, nonc
 - **Transit trips:** 362,600 between tracts. That is 90,000 commutes and 272,600 other trips over 1.5 miles, about 4% of such trips.
 - **By part of the day:** 76,000 in the morning peak, 123,700 midday, 142,500 in the PM peak, 15,500 in the evening, and 4,800 early or at night.
 - **Against the survey:** it expands to 454,000 weekday transit trips in 2023 when short trips, trips within a tract and trips leaving the region are included.
+
+**Riders' time saved by a change** ([benefits.py](benefits.py)). For every trip the model has today, the change in the car-and-transit log-sum is turned into minutes of riding at that trip's length (Small and Rosen 1981), net of time lost. Commutes count both trips of the day at the survey's attendance; other trips count on each part of the day's network. Used for the [Ballard Link cases](../ballard-link-alternatives/README.md).
 
 ## Local fit
 
