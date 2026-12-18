@@ -13,7 +13,7 @@ level: regional
 kind: applied
 framework: Logit mode choice and user benefit (the change in the log-sum) from our commute mode-choice model, run on the transit network with each alternative's stations added
 framework_source: Small, K. A. and Rosen, H. S. (1981), "Applied welfare economics with discrete choice models", Econometrica 49(1), 105-130; Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis, MIT Press
-code: [build_lines.py, run_cases.py, compare.py, fullday_cases.py, fullday_compare.py, fullday_benefits.py]
+code: [build_lines.py, run_cases.py, compare.py, fullday_cases.py, fullday_compare.py, fullday_benefits.py, roi.py]
 ---
 
 ## Bottom line
@@ -133,6 +133,69 @@ Riders' net hours saved per weekday cover every commute and other trip the full-
 - **A shallow 5th Avenue Chinatown-ID station** with the preferred downtown route (diagnostic) adds 384 hours a weekday (13%) and 272 trips (8%). Our model can't price this combination, because the EIS pairs the 5th Avenue stations with DT-1, DT-2 or DT-3b, not DT-3a.
 - **The whole line** costs about $6 million of capital per net new weekday transit trip and about $7 million per weekday hour saved, at today's trips. These are not benefit-cost ratios. Sound Transit's 2046 forecast has about three and a half times our station boardings, and a year has weekends.
 
+### Social return: net present value (2026-12-18)
+
+[roi.py](roi.py) ([roi_main.csv](roi_main.csv), every setting in [roi.csv](roi.csv)) sets each case's long-run benefits to travellers against its capital and operating costs.
+
+**Benefits**, per weekday at today's demand:
+1. **Transit riders' time saved** (above): faster rides, fewer or easier transfers, shorter walks and waits, net of time lost.
+2. **Drivers' time saved** on less crowded roads. Each car trip taken off the road saves the other vehicles that part of the day's marginal external delay (the road model's). This adds 115 hours a weekday for the preferred line (29 to 324 across the road model's low and high cases).
+3. **Trips that did not happen before by any mode**, valued at their travel time times the value of time, as asked. The PSRC survey shows no more trips where transit access is better: -0.010 per unit of access, 95% interval -0.034 to +0.013 ([induced.py](../puget-sound-full-day-model/induced.py)). So the main case counts none. The high case uses the top of the interval at 66 minutes a trip, and it still comes out close to zero or negative for most cases, because the line makes transit access worse in some tracts (riders from the south must change trains).
+
+Hours are worth $27.68, constant in real terms. A year is 250 weekdays (weekends are not modelled), or 308 weekday-equivalents with weekends (Metro's 2024 annual bus trips over its weekday rides, rough).
+
+**Costs** (2024 dollars):
+- **Capital:** the case's range (midpoint; low and high ends as settings), spread evenly over 2032 to 2041.
+- **Operating:** $125 million a year from 2042 (the Draft EIS gives $120 to 130 million for the line, not by alternative).
+- **Not included:** light rail vehicles (not in the EIS capital costs), changes to bus service, construction disruption, and any residual value after the analysis period.
+
+**Discounting:** to 2026 at 7% real over 30 years of operation (main), with 3.1% and 60 years as settings. The 7% is what secondary sources report as USDOT's current rate; USDOT's site refused our reader, so it is not yet checked in the guidance itself.
+
+| Case | PV of benefits ($ billion) | PV of capital ($ billion) | PV of operating ($ billion) | NPV ($ billion) | Benefit-cost ratio | NPV vs preferred ($ billion) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Preferred** | 0.095 | 10.14 | 0.56 | -10.61 | 0.009 | |
+| **DT-4** (lowest cost) | 0.087 | 9.34 | 0.56 | -9.82 | 0.009 | **+0.79** |
+| SIB-2 + IBB-3 | 0.098 | 10.72 | 0.56 | -11.18 | 0.009 | -0.57 |
+| CID-2a + DT-3b [a] | 0.127 | 10.54 | 0.56 | -10.98 | 0.011 | -0.37 |
+| CID-2b + DT-3b [a] | 0.118 | 10.64 | 0.56 | -11.09 | 0.011 | -0.48 |
+| Highest cost [a] | 0.109 | 12.77 | 0.56 | -13.22 | 0.008 | -2.62 |
+
+Settings for the preferred line, one at a time:
+
+| Setting | PV of benefits ($ billion) | NPV ($ billion) | Benefit-cost ratio |
+| --- | --- | --- | --- |
+| Main | 0.095 | -10.61 | 0.009 |
+| 3.1% discount rate | 0.260 | -16.02 | 0.016 |
+| 60 years | 0.108 | -10.67 | 0.010 |
+| With weekends | 0.118 | -10.59 | 0.011 |
+| Sound Transit's 2046 demand (3.5 times ours) | 0.336 | -10.37 | 0.031 |
+| Drivers high | 0.102 | -10.60 | 0.010 |
+| All of the above favourable settings, and induced trips high | 1.459 | -15.44 | 0.086 |
+
+At a lower discount rate the NPV falls further, even though benefits rise: the capital is spent sooner than the benefits arrive, so a lower rate raises the present value of the costs more.
+
+**Reading it.**
+
+1. **On time savings alone, none of the alternatives comes near repaying its cost.**
+   - **Main setting:** riders' and drivers' time is worth about 1% of the capital and operating cost in present value.
+   - **Most favourable settings together:** 8 to 14%.
+   - **Break-even:** the preferred line would need about 344,000 net hours saved a weekday at today's scale to break even in the main setting, against the 3,070 we find. With the favourable settings it needs about 33,000 at today's scale, or 115,000 at 2046 demand.
+2. **The choice between alternatives is decided by cost,** because their benefits differ by a few tens of millions of dollars in present value while their costs differ by hundreds of millions to billions:
+   - **DT-4** raises the NPV by $0.79 billion against the preferred line.
+   - **SIB-2 + IBB-3** lowers it by $0.57 billion.
+   - **The highest-cost line** lowers it by $2.62 billion.
+   - The Chinatown-ID alternatives that come with DT-3b lower it by $0.37 to 0.48 billion, even with the Midtown gain our model may overstate.
+3. **Why the benefits are so small here, and what a full appraisal would add.** This measures what was asked: travel time for trips today. Each of these raises the benefits:
+   - **Money:** car switchers' savings on driving and parking. The mode models have no money terms, so this is left out.
+   - **Other effects:** safety, emissions and reliability.
+   - **Land use:** housing and jobs drawn near the stations, and wider productivity effects.
+   - **Buses:** savings from restructuring them around the line.
+   - **Growth:** Sound Transit forecasts three and a half times our station boardings in 2046.
+   - **The line structure:** in our network the line keeps today's 1 Line frequency, so riders from the south lose about 3,700 hours a day changing trains. Sound Transit's 2042 plan runs more trains.
+   - **Short trips and walking,** which are left out.
+
+   The NPV here is therefore a floor for this frame, not an appraisal of the project.
+
 **Station check, full day** ([fullday_stations_vs_sound_transit.csv](fullday_stations_vs_sound_transit.csv)). Weekday boardings at the nine new stations of the preferred line against Sound Transit's 2046 daily boardings:
 - rank correlation 0.93
 - ours is 28% of theirs in total, with today's homes, jobs and buses
@@ -174,5 +237,12 @@ Riders' net hours saved per weekday cover every commute and other trip the full-
 | Network with the new line | This repository: [transit map](../../maps/puget-sound-commute-transit-routes/README.md), transit_assign.py --new-line | raw/transit_skims_ble_*.csv | 2026-12-17 | TODO |
 | 1 Line scheduled times between stations | Sound Transit GTFS ([tract travel-time dataset](../../datasets/puget-sound-tract-travel-times/README.md)) | gtfs_sound_transit.zip, route 100479, stop_times.txt | 2026-12-08 | TODO |
 | Jobs at downtown tract points | [LODES 2024 tracts](../../datasets/puget-sound-commute-flows-lodes/README.md) | tracts.csv: jobs_held_by_region_residents, lat, lon | 2026-12-09 | TODO |
+| USDOT's current benefit-cost guidance uses a 7% real discount rate (OMB Circular A-94, reinstated in the 2025 update); 30-year analysis period in an application | Secondary sources only, seen in a search summary: USDOT, "BUILD Grants: Preparing a Benefit-Cost Analysis" (2 February 2026), https://www.transportation.gov/sites/dot.gov/files/2026-02/BUILD%20Grants%20Preparing%20a%20Benefit-Cost%20Analysis%202-2-26.pdf; Caltrans, Cal-B/C federal comparison of values (2026); Maine DOT BCA technical memorandum. USDOT's site refused our reader | TODO: open the USDOT guidance and confirm | 2026-12-18 | TODO |
+| 3.1% real discount rate (sensitivity) | Minnesota DOT benefit-cost tables, Table A.1 (16 September 2024), https://dot.state.mn.us/planning/program/pdf/Table%20A.1%20SV%20L-ML-H%2016-Sep-2024.pdf (seen in a search summary only) | TODO | 2026-12-18 | TODO |
+| Construction from 2032, opening 2042; operating and maintenance $120 to 130 million a year | [Ballard Link Draft EIS dataset](../../datasets/sound-transit-ballard-link-draft-eis/README.md) | Fact sheet p. i; main body p. 2-53 | 2026-12-17 | TODO |
+| King County Metro 2024 unlinked bus trips (motor bus directly operated and purchased, trolleybus) | [NTD King County Metro dataset](../../datasets/ntd-king-county-metro-cost-per-hour/README.md) | cost_per_hour.csv, unlinked_passenger_trips, 2024 | 2026-12-11 | TODO |
+| Value of time $19.40 an hour for personal travel (2023 dollars), scaled to Seattle incomes as $27.68 | [USDOT value of travel time dataset](../../datasets/usdot-value-of-travel-time/README.md); scaling as in the [transit service priorities analysis](../puget-sound-transit-service-priorities/README.md) | value_of_travel_time.csv | 2026-12-10 | TODO |
+| No more trips where transit access is better; 3.82 weekday trips per resident; 66-minute average weekday transit trip (2023) | [Full-day model](../puget-sound-full-day-model/README.md), induced.py, from the PSRC survey | induced_trip_parameters.csv; induced_trip_inputs.csv | 2026-12-18 | TODO |
+| Marginal external delay of a car trip by part of the day | [Non-commute model](../puget-sound-noncommute-mode-choice/README.md) | noncommute_externality.csv | 2026-12-13 | TODO |
 | Log-sum change as logit user benefit | Small, K. A. and Rosen, H. S. (1981), "Applied welfare economics with discrete choice models", Econometrica 49(1), 105-130 | TODO page (not opened by our agent) | 2026-12-17 | TODO |
 | Logit mode choice | Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis, MIT Press | TODO page (not opened by our agent) | 2026-12-17 | TODO |
