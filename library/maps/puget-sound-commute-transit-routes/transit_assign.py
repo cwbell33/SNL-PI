@@ -26,6 +26,7 @@ common stops.
 Writes into raw/ next to this file (not committed, because it is derived from the
 agencies' feeds; see the README):
 - ride_loads.csv: riders on each route pattern between consecutive stops;
+- stop_boardings.csv: riders boarding each route at each stop (for checks against agencies' station counts);
 - stops.csv: stop locations;
 - graph_times.csv: quickest transit time between every pair of tracts on this network.
 And (committed): route_totals.csv, riders boarding and passenger-km by route;
@@ -740,8 +741,15 @@ def main():
         km = math.dist(sxy[a], sxy[b])
         rows.append([p["route"], p["dir"], k, used[a], used[b], round(load[e], 2), round(km, 3)])
         pkm[p["route"]] += load[e] * km
+    stop_board = defaultdict(float)  # boardings at each stop by route, for checks against agencies' station counts
     for e in np.flatnonzero(kind == 3):
-        board[patterns[pat_of[e]]["route"]] += load[e]
+        q = patterns[pat_of[e]]
+        board[q["route"]] += load[e]
+        stop_board[(q["route"], q["stops"][pos_of[e]])] += load[e]
+    with open(RAW / f"stop_boardings{tag}.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["route_key", "stop_key", "stop_name", "boardings"])
+        w.writerows([r, s, STOP_NAMES.get(s, s), round(v, 2)] for (r, s), v in sorted(stop_board.items()) if v > 0)
     with open(RAW / f"ride_loads{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["route_key", "direction", "position", "from_stop", "to_stop", "riders", "km"])

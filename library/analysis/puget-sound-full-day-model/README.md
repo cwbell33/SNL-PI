@@ -86,7 +86,23 @@ code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, nonc
   - Two likely reasons:
     - Trips it leaves out: the airport, visitors, events and anyone from outside the three counties.
     - No preference for rail over bus beyond time: the mode and route choices see only minutes.
-  - We could not check station by station: Sound Transit's station counts have no download.
+- **Station by station** ([link_station_check.py](link_station_check.py), [fullday_link_stations.csv](fullday_link_stations.csv)). Against Sound Transit's October 2026 average weekday at 39 stations, read from its ridership dashboard: rank correlation 0.70, and the model has 73% of the boardings. The pattern is clear:
+  - **Too few at stations people walk to and at special trip generators:**
+    - SeaTac/Airport: 14%
+    - University of Washington: 24%
+    - Chinatown-ID: 26%
+    - Capitol Hill to Northgate together: 53%
+    - Federal Way: 27%
+  - **Too many at hubs where buses and cars feed the line:**
+    - Lynnwood: 226%
+    - Mercer Island: 279%
+    - Overlake Village: 266%
+    - the 2 Line's own stations together: 141%
+    - Symphony: 174%, against 72% at the next station, Westlake. Each tract's trips start from one point, which decides which downtown station they use.
+  - Likely reasons:
+    - **Trips the model leaves out:** air travellers, visitors and students.
+    - **Bus-to-rail transfers drawn too readily:** quickest-path routing sends riders to the nearest rail hub.
+    - **Tract-point geography.**
 - **Link stations against Sound Transit's forecasts** ([Ballard Link alternatives](../ballard-link-alternatives/README.md)). For the preferred Ballard line, the nine new stations rank like Sound Transit's 2046 forecasts, at about a quarter of their size (today's homes and jobs, no growth).
 
 ## Limitations
@@ -118,3 +134,4 @@ code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, nonc
 | SoundCast's car-ownership model is a multinomial logit using mode-choice log-sums | PSRC, SoundCast mode choice, log-sum and auto ownership estimation report, https://psrc.org/media/2224 | TODO page (seen in a search summary only) | 2026-12-18 | TODO |
 | Destination choice with a mode-choice log-sum; log-sum weight at most 1 | Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis, MIT Press | TODO page (not opened by our agent) | 2026-12-18 | TODO |
 | Link average weekday boardings, April, May and August 2026 | [Sound Transit Link boardings dataset](../../datasets/sound-transit-link-boardings/README.md) | link_boardings_monthly.csv | 2026-12-18 | TODO |
+| Link average weekday boardings by station, October 2026 | [Sound Transit Link boardings dataset](../../datasets/sound-transit-link-boardings/README.md) | station_boardings_monthly.csv | 2026-12-18 | TODO |
