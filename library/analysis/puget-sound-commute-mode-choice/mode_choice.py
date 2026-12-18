@@ -87,6 +87,7 @@ SKIMS = LIB / "maps" / "puget-sound-commute-transit-routes" / "raw" / "transit_s
 PNR_SKIMS = LIB / "maps" / "puget-sound-commute-transit-routes" / "raw" / "pnr_skims.csv"  # driving to transit
 # 7-8 a.m. driving times with congestion, from the road model (equilibrium.py --skims)
 CAR_SKIMS = LIB / "maps" / "puget-sound-commute-road-volumes" / "raw" / "car_skims.npz"
+HOUSEHOLD = DATA / "puget-sound-tract-household-income-size" / "household_income_size.csv"
 CAR = ("B08301_002", "B08301_016", "B08301_017")  # car, truck or van; taxi or ride-hailing; motorcycle
 TRANSIT = "B08301_010"
 SEED = 2026
@@ -221,6 +222,7 @@ def load():
     km = 111.0 * np.hypot(lat - DOWNTOWN[0], (lon - DOWNTOWN[1]) * np.cos(np.radians(DOWNTOWN[0])))
     d["ln_dist_downtown_work"] = np.log(np.maximum(km, 0.2))[d["dj"]]
     d["ln_jobs_in_tract_work"] = np.log(np.maximum(jobs, 1.0))[d["dj"]]
+    add_household_terms(d, names)
     d["names"] = names
     d["car_n"] = np.array([sum(modes[t].get(v, 0) for v in CAR) for t in names], float)
     d["transit_n"] = np.array([modes[t].get(TRANSIT, 0) for t in names], float)
@@ -228,6 +230,29 @@ def load():
     d["has_skims"] = bool(skims)
     d["has_pnr"] = bool(pnr)
     return d
+
+
+def add_household_terms(d, names):
+    """The home tract's household income mix and size (ACS 2020-2024, the puget-sound-tract-household-income-size dataset), centred
+    to keep the optimiser well behaved: ln(median income / $100,000); the shares of households under $50,000 and at $150,000 or
+    more, per 10 percentage points from the regional figures (20.0 and 37.6); average household size in people from 2.5. A tract
+    with no estimate takes the median of its county's tracts. The car options get the same values under a pnr_ name."""
+    with open(HOUSEHOLD, newline="", encoding="utf-8") as f:
+        rows = {r["tract"]: r for r in csv.DictReader(f)}
+    terms = {
+        "ln_median_income": ("median_household_income", lambda x: np.log(x / 100_000)),
+        "under_50k": ("pct_households_under_50k", lambda x: (x - 20.0) / 10),
+        "from_150k": ("pct_households_150k_or_more", lambda x: (x - 37.6) / 10),
+        "household_size": ("average_household_size", lambda x: x - 2.5),
+    }
+    names = [str(t) for t in names]
+    county = np.array([t[:5] for t in names])
+    for term, (column, transform) in terms.items():
+        v = np.array([float(rows[t][column]) if t in rows and rows[t][column] else np.nan for t in names])
+        for c in np.unique(county):
+            v[(county == c) & np.isnan(v)] = np.nanmedian(v[county == c])
+        x = transform(v)[d["oi"]]
+        d[term], d["pnr_" + term] = x, x
 
 
 def car_delay(names, oi, dj, path=CAR_SKIMS):

@@ -1,6 +1,7 @@
 """Do household income or household size belong in the commute mode-choice model?
 
-Run from the repository folder, after log_time_fit.py final and the household income and size dataset's fetch.py:
+Run from the repository folder, after the household income and size dataset's fetch.py (the terms themselves are added by mode_choice.py).
+The screen and compare hold stage 1 at log_model_parameters_before_household.csv, the published fit before these terms were adopted (2026-12-16):
 
     python library/analysis/puget-sound-commute-mode-choice/household_fit.py screen          # compare the versions, point estimates
     python library/analysis/puget-sound-commute-mode-choice/household_fit.py compare E C     # one version against another, split by split
@@ -31,7 +32,7 @@ A set of terms is kept only if all of the following hold:
 Household size is judged against A, and again on top of whichever income version is kept.
 
 Outputs: household_model_screen.csv and household_model_coefficients.csv; final writes household_model_parameters_<X>.csv
-and household_model_fit_<X>.csv. The current model's files are not touched.
+and household_model_fit_<X>.csv. On 2026-12-16 version E was adopted as the current model (MODEL_REVIEW.md, section 12); these files are the record of the test.
 """
 import csv
 import shutil
@@ -47,6 +48,7 @@ import log_time_fit as lt  # noqa: E402
 
 DATA = HERE.parents[1] / "datasets" / "puget-sound-tract-household-income-size" / "household_income_size.csv"
 DENSITY = "ln_population_density_home"
+PREVIOUS = "log_model_parameters_before_household.csv"  # stage 1 of the model without these terms, which the screen holds fixed
 VERSIONS = {
     "A": [],
     "B": ["ln_median_income"],
@@ -58,31 +60,8 @@ VERSIONS = {
 SPLITS, FOLDS = 5, 5
 
 
-def add_household_terms(d):
-    """Add the home-tract terms to the model's data. Centred, to keep the optimiser well behaved: income as ln(median / $100,000),
-    the two shares per 10 percentage points from the regional figures, size in people from 2.5. A tract with no estimate takes
-    the median of its county's tracts."""
-    with open(DATA, newline="", encoding="utf-8") as f:
-        rows = {r["tract"]: r for r in csv.DictReader(f)}
-    terms = {
-        "ln_median_income": ("median_household_income", lambda x: np.log(x / 100_000)),
-        "under_50k": ("pct_households_under_50k", lambda x: (x - 20.0) / 10),
-        "from_150k": ("pct_households_150k_or_more", lambda x: (x - 37.6) / 10),
-        "household_size": ("average_household_size", lambda x: x - 2.5),
-    }
-    names = [str(t) for t in d["names"]]
-    county = np.array([t[:5] for t in names])
-    for term, (column, transform) in terms.items():
-        v = np.array([float(rows[t][column]) if t in rows and rows[t][column] else np.nan for t in names])
-        for c in np.unique(county):
-            v[(county == c) & np.isnan(v)] = np.nanmedian(v[county == c])
-        x = transform(v)[d["oi"]]
-        d[term], d["pnr_" + term] = x, x
-
-
 def setup():
     d, ks, y, tot = lt.load()
-    add_household_terms(d)
     return d, ks, y, tot
 
 
@@ -116,7 +95,7 @@ def _score(job):
 def screen():
     import os
     d, *_ = setup()
-    with open(HERE / "log_model_parameters.csv", newline="", encoding="utf-8") as f:
+    with open(HERE / PREVIOUS, newline="", encoding="utf-8") as f:
         published = {r["term"]: float(r["coefficient"]) for r in csv.DictReader(f)}
     state = {"d": d, "t1": np.array([published[f] for f in lt.PAIR]), "PAIR": lt.PAIR, "HOME": lt.HOME}
     workers = max(1, (os.cpu_count() or 4) - 2)
@@ -150,7 +129,7 @@ def compare(version, against):
     """Held-out scores of one version against another on each split: the rule's check of household size on top of the income terms kept."""
     import os
     d, *_ = setup()
-    with open(HERE / "log_model_parameters.csv", newline="", encoding="utf-8") as f:
+    with open(HERE / PREVIOUS, newline="", encoding="utf-8") as f:
         published = {r["term"]: float(r["coefficient"]) for r in csv.DictReader(f)}
     state = {"d": d, "t1": np.array([published[f] for f in lt.PAIR]), "PAIR": lt.PAIR, "HOME": lt.HOME}
     jobs = [(v, "fold", s, k) for v in (version, against) for s in range(SPLITS) for k in range(FOLDS)]

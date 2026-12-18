@@ -1,84 +1,88 @@
-# Review of the commute mode-choice model as it stands (2026-12-12, after adding distance to downtown and jobs in the work tract to its destination controls)
+# Review of the commute mode-choice model as it stands (2026-12-17, after adding household income mix and size to the home-tract terms; distance to downtown and jobs in the work tract were added 2026-12-12)
 
 A plain-words inventory: what is in the model, the coefficient on each term with its standard error and p-value, how it responds to changes, what is assumed and not estimated, where every input comes from, and what is weak. Everything here is provisional and no person has checked it. Detailed write-ups: [README.md](README.md) (mode choice), the [transit map](../../maps/puget-sound-commute-transit-routes/README.md), the [route ranking](../puget-sound-transit-service-priorities/README.md) (**still on the earlier linear model**, see section 10).
 
 ## 1. Summary
 
 - **What it is:** a logit for the chance a commuter takes transit rather than drives, from each home tract to each work tract, with time in logs, fitted in two stages (CTPP pairs set the weights that vary between work tracts; ACS tract shares set the constant, home density and the park-and-ride constant).
-- **What changed last (2026-12-12):** a test showed ln(job density) alone leaves much of "downtown against a suburb" in the weights ([destination_controls_check.py](destination_controls_check.py), section 6). Adding the work tract's distance from downtown Seattle (Westlake station) and its number of jobs improved the fit (pair log-likelihood -279,223 to -272,280; held-out tract-share correlation 0.81 to 0.825) and cut every time and frequency weight: riding -1.13 to -0.80, driving +1.83 to +1.16, morning waiting -0.049 to -0.038, walking -0.048 to -0.025, off-peak waiting -0.039 to **-0.005 (no longer distinguishable from zero, p = 0.53)**, boardings about zero. The previous coefficients are kept in [log_model_parameters_job_density_only.csv](log_model_parameters_job_density_only.csv).
-- **What holds up:** it reproduces tract transit shares (correlation 0.82, 0.825 on held-out tracts), and gives the Route 48 bus-lane result of the earlier models (+32 commuters, -7 peak car trips, +25 hours of riding a weekday, against +48, -11, +26). Morning waiting (p < 0.001), walking, riding and driving time are clearly estimated. Metro's route ridership order and park-and-ride use were checked on the model before this change (0.79; 76% of PSRC's cars, correlation 0.72) and **have not been rerun on this version**.
-- **What does not:** the size of the responses to time and frequency is still uncertain. Distance to downtown may over-control (transit service is concentrated near downtown, so some of its effect could be a real service effect); a baseline for every work tract moves the weights further still, and the same-pair comparison over time ([panel](../puget-sound-commute-panel/README.md)) gives smaller morning-waiting and ride-time weights and clear off-peak and walking weights. **Treat the responses as a range, not a number** (section 6). Doubling frequency all day now gives about +25% transit commuters in the main model (+57% before the refit), against +12% with the panel's weights.
+- **What changed last (2026-12-16, adopted 2026-12-17):** the home tract's income mix (share of households under $50,000, share at $150,000 or more) and average household size were added to stage 2, after passing a rule fixed before fitting (section 12). Held-out error in transit share 5.39 to 5.07 points (25 held-out folds). The service weights barely moved (morning waiting -0.0375 to -0.0380, riding -0.800 to -0.746); home population density fell from 0.72 to 0.50; doubling frequency all day gives +22% against +25%. The coefficients before are in [log_model_parameters_before_household.csv](log_model_parameters_before_household.csv). Tables below are the current model unless a column says otherwise; the tests in sections 6 to 11 were run on the version before.
+- **Before that (2026-12-12):** a test showed ln(job density) alone leaves much of "downtown against a suburb" in the weights ([destination_controls_check.py](destination_controls_check.py), section 6). Adding the work tract's distance from downtown Seattle (Westlake station) and its number of jobs improved the fit (pair log-likelihood -279,223 to -272,280; held-out tract-share correlation 0.81 to 0.825) and cut every time and frequency weight: riding -1.13 to -0.80, driving +1.83 to +1.16, morning waiting -0.049 to -0.038, walking -0.048 to -0.025, off-peak waiting -0.039 to **-0.005 (no longer distinguishable from zero, p = 0.53)**, boardings about zero. The previous coefficients are kept in [log_model_parameters_job_density_only.csv](log_model_parameters_job_density_only.csv).
+- **What holds up:** it reproduces tract transit shares (correlation 0.85, 0.83 on held-out tracts), and gives the Route 48 bus-lane result of the earlier models (+29 commuters, -6 peak car trips, +26 hours of riding a weekday, against +48, -11, +26 on the job-density-only model). Morning waiting (p < 0.001), walking, riding and driving time are clearly estimated. Metro's route ridership order and park-and-ride use were checked on the model before this change (0.79; 76% of PSRC's cars, correlation 0.72) and **have not been rerun on this version**.
+- **What does not:** the size of the responses to time and frequency is still uncertain. Distance to downtown may over-control (transit service is concentrated near downtown, so some of its effect could be a real service effect); a baseline for every work tract moves the weights further still, and the same-pair comparison over time ([panel](../puget-sound-commute-panel/README.md)) gives smaller morning-waiting and ride-time weights and clear off-peak and walking weights. **Treat the responses as a range, not a number** (section 6). Doubling frequency all day gives about +22% transit commuters in the main model (+25% before household terms, +57% before the 2026-12-12 refit), against +11% with the panel's weights.
 - **An earlier review found and fixed one inconsistency:** the two stages had estimated different park-and-ride constants (-0.69 and -1.51). Making them agree changed the pair weights by 7 to 34%. The refit's stages agree on -1.145 (section 3).
 
 ## 2. How the model works
 
 For a commute from home tract *i* to work tract *j*, it gives the chance that the worker takes transit rather than drives (a logit; McFadden 1974, Ben-Akiva and Lerman 1985). Transit is reached on foot or by driving to a park-and-ride lot; the two ways form a nest with parameter 0, so each commuter reaches transit whichever way is better. A tract's predicted transit share is the average over its commutes (LODES), and the weights are chosen to match observed shares. For each way of reaching transit the utility against driving is
 
-constant + b₁·ln(riding minutes) + b₂·ln(driving minutes) + b₃·waiting minutes (morning) + b₄·off-peak waiting at the weakest leg + b₅·walking minutes + b₆·boardings + b₇·ln(job density at work) + b₈·ln(km from the work tract to downtown Seattle) + b₉·ln(jobs in the work tract) + b₁₀·ln(population density at home) + b₁₁·[driving to a lot]
+constant + b₁·ln(riding minutes) + b₂·ln(driving minutes) + b₃·waiting minutes (morning) + b₄·off-peak waiting at the weakest leg + b₅·walking minutes + b₆·boardings + b₇·ln(job density at work) + b₈·ln(km from the work tract to downtown Seattle) + b₉·ln(jobs in the work tract) + b₁₀·ln(population density at home) + b₁₁·(share of home-tract households under $50,000) + b₁₂·(share at $150,000 or more) + b₁₃·(average household size) + b₁₄·[driving to a lot]
 
 Riding minutes include 3 times the expected minutes late and, for a park-and-ride trip, the drive to the lot. Driving minutes are free-flow plus the road model's congestion delay. The off-peak term is the longest, over the trip's boardings, of the mean waiting (half the headway, at most 30 minutes; no service counts as 30) the boarding would have at midday, in the PM peak, in the evening and at night.
 
 ## 3. Coefficients
 
-Stage 1 is fitted to 36,684 pairs of home and work tract (806 home tracts, 135,567 transit riders; CTPP 2017-2021) with each home tract its own baseline. Stage 2 is fitted to the transit shares of 859 tracts (ACS 2020-2024). The two stages are iterated until they agree on the park-and-ride constant. **Standard errors are from 300 resamples that redraw CTPP home tracts for stage 1 and ACS tracts for stage 2, so they carry both stages** ([log_model_parameters.csv](log_model_parameters.csv)). p-values are normal approximations (z = coefficient / SE).
+Stage 1 is fitted to 36,684 pairs of home and work tract (806 home tracts, 135,567 transit riders; CTPP 2017-2021) with each home tract its own baseline. Stage 2 is fitted to the transit shares of 859 tracts (ACS 2020-2024; the income and size terms are from the same survey). The two stages are iterated until they agree on the park-and-ride constant. **Standard errors are from 300 resamples that redraw CTPP home tracts for stage 1 and ACS tracts for stage 2, so they carry both stages** ([log_model_parameters.csv](log_model_parameters.csv)). p-values are normal approximations (z = coefficient / SE).
 
-| Term | Stage | Coefficient | Standard error | z | p-value | Before (job density only) | Source of the feature |
+| Term | Stage | Coefficient | Standard error | z | p-value | Before household terms (2026-12-12) | Source of the feature |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Constant | 2 | -9.039 | 0.625 | -14.47 | <0.001 | -11.050 |  |
-| ln(riding minutes) | 1 | -0.800 | 0.110 | -7.27 | <0.001 | -1.135 | Our transit network (agency timetables); lateness from Metro |
-| ln(driving minutes) | 1 | +1.164 | 0.124 | 9.38 | <0.001 | +1.832 | r5py on OpenStreetMap, plus the road model's congestion delay |
-| Waiting, morning (minutes) | 1 | -0.0375 | 0.0059 | -6.35 | <0.001 | -0.0489 | Our network: half the headway at each boarding, 6:45 to 8:45 |
-| Off-peak waiting at the weakest leg (minutes) | 1 | -0.0053 | 0.0084 | -0.63 | **0.53** | -0.0386 | Our network: timetables at midday, PM peak, evening, night |
-| Walking (minutes) | 1 | -0.0248 | 0.0054 | -4.61 | <0.001 | -0.0482 | Our network (3.6 km/h, 1.25 times the straight line) |
-| Boardings (count) | 1 | -0.0043 | 0.0542 | -0.08 | **0.94** | -0.0171 | Our network |
-| ln(job density at work tract) | 1 | +0.224 | 0.026 | 8.69 | <0.001 | +0.513 | LODES 2024 jobs per land area |
-| ln(km from work tract to downtown Seattle) | 1 | -0.504 | 0.029 | -17.56 | <0.001 | (not in) | Tract point (LODES activity-weighted) to Westlake station (47.6113, -122.3376; location TODO source) |
-| ln(jobs in work tract) | 1 | +0.050 | 0.023 | 2.19 | 0.029 | (not in) | LODES 2024 |
-| ln(population density at home tract) | 2 | +0.720 | 0.065 | 11.07 | <0.001 | +0.644 | ACS and Census Gazetteer |
-| Driving to a park-and-ride lot | 2 | -1.145 | 0.117 | -9.77 | <0.001 | -1.742 | PSRC lots; drive from the road model |
+| Constant | 2 | -7.514 | 0.601 | -12.50 | <0.001 | -9.039 |  |
+| ln(riding minutes) | 1 | -0.746 | 0.105 | -7.12 | <0.001 | -0.800 | Our transit network (agency timetables); lateness from Metro |
+| ln(driving minutes) | 1 | +1.073 | 0.120 | 8.97 | <0.001 | +1.164 | r5py on OpenStreetMap, plus the road model's congestion delay |
+| Waiting, morning (minutes) | 1 | -0.0380 | 0.0062 | -6.15 | <0.001 | -0.0375 | Our network: half the headway at each boarding, 6:45 to 8:45 |
+| Off-peak waiting at the weakest leg (minutes) | 1 | -0.0018 | 0.0094 | -0.19 | **0.85** | -0.0053 | Our network: timetables at midday, PM peak, evening, night |
+| Walking (minutes) | 1 | -0.0210 | 0.0052 | -4.00 | <0.001 | -0.0248 | Our network (3.6 km/h, 1.25 times the straight line) |
+| Boardings (count) | 1 | +0.0074 | 0.0578 | 0.13 | **0.90** | -0.0043 | Our network |
+| ln(job density at work tract) | 1 | +0.222 | 0.026 | 8.65 | <0.001 | +0.223 | LODES 2024 jobs per land area |
+| ln(km from work tract to downtown Seattle) | 1 | -0.510 | 0.030 | -17.29 | <0.001 | -0.504 | Tract point (LODES activity-weighted) to Westlake station (47.6113, -122.3376; location TODO source) |
+| ln(jobs in work tract) | 1 | +0.055 | 0.023 | 2.41 | 0.016 | +0.050 | LODES 2024 |
+| ln(population density at home tract) | 2 | +0.503 | 0.061 | 8.23 | <0.001 | +0.720 | ACS and Census Gazetteer |
+| Households under $50,000, per 10 points of share | 2 | +0.258 | 0.048 | 5.35 | <0.001 | (not in) | [ACS 2020-2024 B19001](../../datasets/puget-sound-tract-household-income-size/README.md); centred at 20.0 |
+| Households at $150,000 or more, per 10 points of share | 2 | +0.071 | 0.030 | 2.39 | 0.017 | (not in) | Same; centred at 37.6 |
+| Average household size, per person | 2 | -0.514 | 0.109 | -4.70 | <0.001 | (not in) | ACS B25010; centred at 2.5 people |
+| Driving to a park-and-ride lot | 2 | -0.959 | 0.124 | -7.71 | <0.001 | -1.145 | PSRC lots; drive from the road model |
 
-Because time is in logs, the cost of a minute depends on trip length: a minute of riding costs b₁ divided by the trip's riding minutes. In minutes of riding, for the median transit commuter (about 35 riding minutes) and for a 70-minute trip, with 95% intervals from the same resamples ([log_model_ratios.csv](log_model_ratios.csv)):
+Because time is in logs, the cost of a minute depends on trip length: a minute of riding costs b₁ divided by the trip's riding minutes. In minutes of riding, for the median transit commuter (about 35 riding minutes) and for a 70-minute trip, with 95% intervals from the same resamples ([log_model_ratios.csv](log_model_ratios.csv); before household terms: [log_model_ratios_before_household.csv](log_model_ratios_before_household.csv)):
 
 | One unit of | At 35 minutes of riding | At 70 minutes of riding |
 | --- | --- | --- |
-| Morning waiting, minute | 1.6 (1.2 to 2.6) | 3.3 (2.4 to 5.2) |
-| Off-peak waiting at the weakest leg, minute | 0.2 (-0.4 to 1.1) | 0.5 (-0.9 to 2.3) |
-| Walking, minute | 1.1 (0.6 to 1.6) | 2.2 (1.2 to 3.1) |
-| A boarding | 0.2 (-4.7 to 4.7) | 0.4 (-9.5 to 9.4) |
-| Driving to a lot, beyond its minutes | 50 (38 to 69) | 100 (76 to 139) |
+| Morning waiting, minute | 1.8 (1.2 to 2.5) | 3.6 (2.3 to 5.1) |
+| Off-peak waiting at the weakest leg, minute | 0.1 (-0.5 to 1.3) | 0.2 (-1.0 to 2.5) |
+| Walking, minute | 1.0 (0.6 to 1.6) | 2.0 (1.2 to 3.1) |
+| A boarding | -0.4 (-5.2 to 5.7) | -0.7 (-10.4 to 11.4) |
+| Driving to a lot, beyond its minutes | 45 (32 to 64) | 90 (64 to 127) |
 
 **The consistency fix (for the earlier, job-density-only model).** Stage 1 had estimated its own park-and-ride constant (-0.69) and stage 2 then fitted -1.51. With stage 1 held at -1.51 its weights moved by 13 to 24% (riding -0.97 to -1.10, driving +1.43 to +1.76, waiting -0.036 to -0.044, walking -0.037 to -0.046, a boarding -0.076 to -0.039); iterating until the stages agree, at -1.74, moved them again (table above, against the first fit: riding -0.97, driving +1.43, waiting -0.036, off-peak -0.036, walking -0.037, boarding -0.076). The pair weights depend on the park-and-ride constant because it decides which pairs reach transit by car. The boarding weight is the most sensitive and is never distinguishable from zero.
 
 ## 4. How well it fits and what it was checked against
 
-| Measure | New model (distance and jobs added) | Job density only | Earlier ACS fit (linear) |
-| --- | --- | --- | --- |
-| Pair log-likelihood (stage 1; 36,684 pairs) | -272,280 | -279,223 | |
-| Correlation of predicted and observed tract shares | 0.818 | 0.805 | 0.833 |
-| Weighted error, percentage points | 5.37 | 5.58 | 5.16 |
-| Same, refitted on two-thirds of tracts, scored on the other 256: correlation / error | 0.825 / 5.22 | 0.81 / 5.47 | 0.835 / 5.05 |
-| Modelled transit commuters between tracts (share) | 80,307 (6.9%) | 80,651 (6.9%) | 79,532 (6.8%) |
-| Modelled boardings by Metro route against Metro's weekday rides, rank correlation (RapidRide only) | not rerun | 0.79, 95 routes (0.31) | 0.81, 99 routes (0.21) |
-| Modelled park-and-ride cars against PSRC's 2025 count, total and correlation by lot | not rerun | 14,105 of 18,497; 0.72 | 12,890 of 18,497; 0.69 |
-| Lots the model leaves empty / lots over capacity | not rerun | 91 / 13 | 72 / 15 |
+| Measure | Current (household terms added) | Before household terms | Job density only | Earlier ACS fit (linear) |
+| --- | --- | --- | --- | --- |
+| Pair log-likelihood (stage 1; 36,684 pairs) | -272,178 | -272,280 | -279,223 | |
+| Correlation of predicted and observed tract shares | 0.851 | 0.818 | 0.805 | 0.833 |
+| Weighted error, percentage points | 4.99 | 5.37 | 5.58 | 5.16 |
+| Same, refitted on two-thirds of tracts, scored on the other 256: correlation / error | 0.830 / 5.25 | 0.825 / 5.22 | 0.81 / 5.47 | 0.835 / 5.05 |
+| Modelled transit commuters between tracts (share) | 80,118 (6.9%) | 80,307 (6.9%) | 80,651 (6.9%) | 79,532 (6.8%) |
+| Modelled boardings by Metro route against Metro's weekday rides, rank correlation (RapidRide only) | not rerun | not rerun | 0.79, 95 routes (0.31) | 0.81, 99 routes (0.21) |
+| Modelled park-and-ride cars against PSRC's 2025 count, total and correlation by lot | not rerun | not rerun | 14,105 of 18,497; 0.72 | 12,890 of 18,497; 0.69 |
+| Lots the model leaves empty / lots over capacity | not rerun | not rerun | 91 / 13 | 72 / 15 |
 
-The new model fits tract shares better than the job-density-only model and close to the earlier ACS-only fit (0.818 against 0.833), though its pair-level weights are not free to chase the tract shares. The route-ridership and park-and-ride checks (compare_ridership.py, compare_lots.py) were run on the earlier model and not repeated here.
+The current model fits tract shares better than the job-density-only model and the earlier ACS-only fit (0.851 against 0.833), though its pair-level weights are not free to chase the tract shares. On the single 256-tract holdout reported here the household terms do not lower the error (5.22 to 5.25); the gain is in the average over 25 held-out folds (section 12). The route-ridership and park-and-ride checks (compare_ridership.py, compare_lots.py) were run on the earlier model and not repeated here.
 
 ## 5. How it responds
 
-The change in the overall transit share (7.97% of commuters between tracts) from changing every transit trip, or every drive, in the region ([model_review_checks.csv](model_review_checks.csv)). Columns: the new model as fitted; the same model with the weights on riding, morning and off-peak waiting, walking and boardings replaced by the panel's (constant moved to keep the base share; [panel](../puget-sound-commute-panel/README.md)); the job-density-only model; and its within-destination version (next section). New model and panel columns from the same function as the panel's [panel_responses.csv](../puget-sound-commute-panel/panel_responses.csv); the last two from [model_review_checks.csv](model_review_checks.csv).
+The change in the overall transit share (7.97% of commuters between tracts) from changing every transit trip, or every drive, in the region ([model_review_checks.csv](model_review_checks.csv)). Columns: the current model as fitted; the model before household terms; the same model with the weights on riding, morning and off-peak waiting, walking and boardings replaced by the panel's (constant moved to keep the base share; [panel](../puget-sound-commute-panel/README.md)); the job-density-only model; and its within-destination version (next section). The first, second and third columns from the same function as the panel's [panel_responses.csv](../puget-sound-commute-panel/panel_responses.csv); the last two from [model_review_checks.csv](model_review_checks.csv).
 
-| Change | New model | New model, panel weights | Job density only | Within-destination version (job density only) |
-| --- | --- | --- | --- | --- |
-| Riding 10% faster | +5.9% | +1.3% | +8.6% | +2.9% |
-| Driving 10% slower (congestion) | not rerun | not applicable | +12.7% | +3.1% |
-| Morning waits halved | +22% | +3.1% | +28% | +15% |
-| Off-peak waits at the weakest leg halved | +2.7% | +8.1% | +21% | -0.3% |
-| Morning and off-peak waits halved (frequency doubled all day) | +25% | +11.5% | +57% | +15% |
-| Walking halved | +14.6% | +9.6% | +29.5% | +6.4% |
-| No park-and-ride | not rerun | | -7.1% | -3.8% |
+| Change | Current model | Before household terms | Current model, panel weights | Job density only | Within-destination version (job density only) |
+| --- | --- | --- | --- | --- | --- |
+| Riding 10% faster | +5.4% | +5.9% | +1.2% | +8.6% | +2.9% |
+| Driving 10% slower (congestion) | not rerun | not rerun | not applicable | +12.7% | +3.1% |
+| Morning waits halved | +21% | +22% | +3.0% | +28% | +15% |
+| Off-peak waits at the weakest leg halved | +0.9% | +2.7% | +7.9% | +21% | -0.3% |
+| Morning and off-peak waits halved (frequency doubled all day) | +22% | +25% | +11.1% | +57% | +15% |
+| Walking halved | +11.7% | +14.6% | +9.2% | +29.5% | +6.4% |
+| No park-and-ride | not rerun | not rerun | | -7.1% | -3.8% |
 
-For scale: in the job-density-only model a doubling of frequency all day (waits halved) was a ridership elasticity of about 0.65 to frequency (the new model's +25% is about 0.35); Metro's riders moved 0.6 to 1.2% for each 1% of service hours between fall 2023 and 2024, though hours changed for reasons other than frequency ([analysis](../puget-sound-metro-service-response/README.md)). The Route 48 bus-lane scenario (the 48 made 6.5 minutes faster end to end; [scenario](../../maps/puget-sound-commute-transit-routes/README.md)) through [scenario_log.py](scenario_log.py) gives +32 transit commuters, -7.0 peak-hour car trips and +24.8 hours of riding time saved a weekday on the new model (+48, -11.1 and +26.4 on the job-density-only model; +44, -10.8 and +26.0 from the earlier linear model). The within-destination version would give far fewer new commuters (its response to riding time is about a third as large); that run was not done.
+For scale: in the job-density-only model a doubling of frequency all day (waits halved) was a ridership elasticity of about 0.65 to frequency (the current model's +22% is about 0.29); Metro's riders moved 0.6 to 1.2% for each 1% of service hours between fall 2023 and 2024, though hours changed for reasons other than frequency ([analysis](../puget-sound-metro-service-response/README.md)). The Route 48 bus-lane scenario (the 48 made 6.5 minutes faster end to end; [scenario](../../maps/puget-sound-commute-transit-routes/README.md)) through [scenario_log.py](scenario_log.py) gives +29 transit commuters, -6.4 peak-hour car trips and +25.7 hours of riding time saved a weekday on the current model (+32, -7.0 and +24.8 before household terms; +48, -11.1 and +26.4 on the job-density-only model; +44, -10.8 and +26.0 from the earlier linear model). The within-destination version would give far fewer new commuters (its response to riding time is about a third as large); that run was not done.
 
 ## 6. The main caveat: differences between destinations
 
@@ -185,7 +189,7 @@ All forms predict about equally well. The best (logs, summed over legs) beats th
 
 ## 10. What is still missing or weak
 
-1. **Destination effects** (section 6): adding distance to downtown and jobs in the tract narrowed the range (doubling frequency all day +25% against +57%), but the remaining responses to time and frequency are uncertain by about a factor of two, and whether off-peak service matters is not settled.
+1. **Destination effects** (section 6): adding distance to downtown and jobs in the tract narrowed the range (doubling frequency all day +25% against +57%; +22% with household terms), but the remaining responses to time and frequency are uncertain by about a factor of two, and whether off-peak service matters is not settled.
 2. **No money.** No fares, parking prices, tolls or fuel. Density stands in for parking and car ownership, so the model cannot value a fare or parking change, and a service benefit is only a time saving.
 3. **No household characteristics in the published model.** Income mix and household size have been tested and pass (section 12) but are not adopted yet. Car ownership is left out on purpose, because it depends partly on transit service and walkability.
 4. **One path per pair.** Real riders choose among several; dense networks are undervalued. The weakest-leg measure is a partial fix.
@@ -239,7 +243,7 @@ Counting every variant of a route in the morning wait (version E) was also tried
 
 Two properties of the home tract were tested: the income mix (share of households under $50,000 and share at $150,000 or more) and average household size, both from ACS 2020-2024 ([dataset](../../datasets/puget-sound-tract-household-income-size/README.md)). Car ownership was left out on purpose, because it depends partly on the transit service and walkability a household has. The versions and the four-part rule for keeping a variable were committed before any version was fitted ([household_fit.py](household_fit.py)).
 
-**Result: both pass the rule. Not yet adopted: the published coefficients, scenarios and service menu still use the model without them.**
+**Result: both pass the rule. Adopted as the current model on 2026-12-17.** `log_time_fit.py final` now fits them (the terms are added in `mode_choice.py`'s `load`), the previous coefficients are kept in `log_model_parameters_before_household.csv`, and the scenarios, route ranking inputs and service menu were rerun on the new coefficients. The tests in sections 6 to 11 were run on the version before and are not repeated; `span_fit.py` keeps fitting without the new terms, so that record can be reproduced.
 
 Six versions, each scored on home tracts it was not fitted to (five folds, five random splits, stage 1 held at the published fit; [household_model_screen.csv](household_model_screen.csv)):
 
@@ -267,7 +271,7 @@ The county columns are point estimates from the stage-2 screen ([household_model
 **What changes.**
 
 - The coefficient on home population density falls from 0.72 to 0.50: some of what density was credited with is who lives in dense places.
-- The service weights barely move. Morning waiting is -0.0380 per minute against -0.0375, off-peak waiting is still indistinguishable from zero (-0.002, p = 0.85), riding -0.75 against -0.80, walking -0.021 against -0.025. So the predicted response to more frequent service should be close to what it was; that has not been rerun.
+- The service weights barely move. Morning waiting is -0.0380 per minute against -0.0375, off-peak waiting is still indistinguishable from zero (-0.002, p = 0.85), riding -0.75 against -0.80, walking -0.021 against -0.025. Doubling frequency all day now gives +22% transit commuters instead of +25% (section 5), and the Route 48 bus lanes +29 commuters instead of +32.
 - Fit to all tracts improves (correlation 0.818 to 0.851, error 5.37 to 4.99 points). On the single 30% holdout that `log_time_fit.py` reports, it does not: correlation 0.825 to 0.830, error 5.22 to 5.25. The gain above is the average over 25 held-out folds, which is the test fixed in advance.
 
 **Reading it.**

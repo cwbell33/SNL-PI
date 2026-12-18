@@ -63,6 +63,8 @@ The observed 0.6 to 1.2 is for Metro routes in 2023 and 2024; the model numbers 
 
 [service_response_log.py](service_response_log.py) reruns the check for the rebuilt model ([review](../puget-sound-commute-mode-choice/MODEL_REVIEW.md)) with two sets of coefficients: the main weights, and weights that can only come from differences between pairs sharing a work tract. For 20 busy routes with a quarter more trips at every time of day ([model_elasticity_log.csv](model_elasticity_log.csv)): median route elasticity 1.11 (middle half 0.95 to 1.79) with the main weights, 0.95 (0.65 to 1.72) with the within-destination ones; Metro's observed figure is 0.6 to 1.2 (from higher and lower platform hours, which are not only frequency). Both are in range, so **the route data cannot tell the versions apart**: most of a route's extra boardings are riders switching from other routes (new transit commuters are 21% and 9% of the added boardings), which the mode-choice weights barely affect. Paths are chosen on the clock here as above.
 
+**Rerun 2026-12-17 with household income and size added to the main model** ([MODEL_REVIEW.md](../puget-sound-commute-mode-choice/MODEL_REVIEW.md), section 12): the main weights now give a median route elasticity of 0.99 instead of 1.11, still inside Metro's observed 0.6 to 1.2. The within-destination column is unchanged (it uses the earlier coefficients).
+
 ## Disclosure
 
 ## Sources

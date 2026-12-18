@@ -204,6 +204,7 @@ def fit(name, draws):
     out = Path(tempfile.mkdtemp())
     (out / "raw").mkdir()
     lt.PAIR = versions(list(lt.PAIR))[name]
+    lt.HOME = ["ln_population_density_home"]  # as when this was run (2026-12-15), before the household terms were adopted
     lt.HERE = out
     lt.final(d, ks, y, tot, draws)
     shutil.copy(out / "log_model_parameters.csv", HERE / f"span_model_parameters_{name}.csv")

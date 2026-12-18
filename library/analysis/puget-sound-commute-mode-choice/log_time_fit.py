@@ -40,7 +40,7 @@ import mode_choice as mc  # noqa: E402
 
 DESTINATION = ["ln_job_density_work", "ln_dist_downtown_work", "ln_jobs_in_tract_work"]
 PAIR = ["ln_ride_min", "ln_car_min", "wait_min", "wait_offpeak_weakest_min", "walk_min", "boardings"] + DESTINATION
-HOME = ["ln_population_density_home"]  # home-tract terms, fitted in stage 2 (household_fit.py tries others)
+HOME = ["ln_population_density_home", "under_50k", "from_150k", "household_size"]  # home-tract terms, fitted in stage 2 (MODEL_REVIEW.md, section 12)
 SEED = 2028
 
 
