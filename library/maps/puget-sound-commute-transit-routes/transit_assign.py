@@ -32,7 +32,20 @@ And (committed): route_totals.csv, riders boarding and passenger-km by route;
 (with --demand and --tag, the demand comes from a file and these outputs get the tag);
 time_check.csv, this network's times against the r5py transit times; and
 demand_summary.csv, how many transit commuters were routed. With --skims, also
-raw/transit_skims.csv (see SKIM_FIELDS).
+raw/transit_skims<tag>.csv (see SKIM_FIELDS). --speed-up FILE makes chosen stretches of a route faster
+(a scenario, such as scenarios/route48_bus_lanes.csv); --more-service FILE adds a share of trips to routes (agency, route,
+trips_change), so shorter waits, and prints the revenue hours added in the morning window.
+
+Driving to transit (park-and-ride): if the road map's raw/lot_skims.npz exists (equilibrium.py
+--skims, after the park-and-ride dataset's fetch.py), each of PSRC's park-and-ride lots joins the
+network, with a walk to stops within LOT_WALK_KM. A trip by car to transit drives from the home
+tract to a lot (7-8 a.m. congested minutes from lot_skims.npz) and takes the quickest transit trip
+from there, with at least one boarding. Each pair of tracts uses its quickest such trip among the
+lots whose drive is at most DRIVE_SHARE_MAX of the congested drive to work (car_skims.npz), so no
+one drives most of the way and parks beside work. With --skims, these trips go to
+raw/pnr_skims<tag>.csv (SKIM_FIELDS, with drive_min, and the lot used). With --demand, a pnr_riders
+column is routed through them, and the riders parking at each lot go to pnr_lot_use<tag>.csv,
+next to PSRC's 2025 counts of cars parked there.
 """
 import csv
 import datetime as dt
@@ -60,8 +73,22 @@ R5 = FEEDS / "raw" / "travel_times.csv"
 DATE = dt.date(2027, 1, 13)  # a Wednesday inside every feed's service dates (feeds.csv)
 WINDOW = (6 * 60 + 45, 8 * 60 + 45)  # first-stop departures counted, minutes after midnight
 WAIT_CAP = 30.0
+STOP_NAMES = {}  # stop key -> stop_name, filled by load_feeds (for --keep-stops)
+# Other times of day, in minutes after midnight of the service day (GTFS times run past 24:00 for late trips): the trips
+# at each stop in these periods give the off-peak and night frequencies. Night is 22:00 to 05:00 (late trips of this
+# service day, plus the early ones before 05:00).
+# Bands for the route table (route_headways.csv) that PERIODS does not cover; counted after PERIODS in each stop's list.
+EXTRA_BANDS = {"early": (5 * 60, 6 * 60 + 45), "peak": WINDOW, "midday_full": (8 * 60 + 45, 15 * 60)}
+PERIODS = {"midday": (9 * 60, 15 * 60), "pm": (15 * 60, 18 * 60 + 30), "evening": (18 * 60 + 30, 22 * 60),
+           "night": (22 * 60, 29 * 60)}
 WALK_KMH, DETOUR = 3.6, 1.25  # r5py's default walking speed; the detour factor is our assumption
 ACCESS_KM, TRANSFER_KM = 1.2, 0.3
+LOT_WALK_KM = 0.4  # assumption (TODO source): longest walk from a park-and-ride lot to a stop
+LOTS = DATA / "psrc-park-and-ride-lots" / "raw" / "park_and_ride_lots.csv"
+LOT_SKIMS = HERE.parent / "puget-sound-commute-road-volumes" / "raw" / "lot_skims.npz"
+CAR_SKIMS = HERE.parent / "puget-sound-commute-road-volumes" / "raw" / "car_skims.npz"
+DRIVE_SHARE_MAX = 0.5  # assumption (TODO source): the drive to the lot is at most this share of the drive to work
+LOT_YEAR = "2025"
 to_m = Transformer.from_crs("EPSG:4326", "EPSG:32610", always_xy=True)
 
 
@@ -81,11 +108,12 @@ def read(z, name):
         return pd.read_csv(io.TextIOWrapper(f.open(name), encoding="utf-8-sig"), dtype=str)
 
 
-def active_services(z):
+def active_services(z, date=None):
+    date = date or DATE
     on = set()
     cal = read(z, "calendar.txt")
-    day = DATE.strftime("%A").lower()
-    ymd = DATE.strftime("%Y%m%d")
+    day = date.strftime("%A").lower()
+    ymd = date.strftime("%Y%m%d")
     for r in cal.itertuples():
         if getattr(r, day) == "1" and r.start_date <= ymd <= r.end_date:
             on.add(r.service_id)
@@ -99,17 +127,23 @@ def load_feeds():
     """Route patterns with headway and ride times; stop coordinates; route names."""
     feeds = pd.read_csv(FEEDS / "feeds.csv")
     stops, routes, patterns = {}, {}, []
+    service = defaultdict(lambda: [0.0] * (len(PERIODS) + len(EXTRA_BANDS)))  # (route, direction, stop) -> departures in each period
+    route_hours = defaultdict(float)  # route -> scheduled revenue hours over the whole weekday (first departure to last arrival)
     for f in feeds[feeds.source != "osm"].itertuples():
         z = FEEDS / "raw" / f.file
         key = f.source
         for r in read(z, "stops.txt").itertuples():
             if pd.notna(r.stop_lat):
                 stops[f"{key}:{r.stop_id}"] = (float(r.stop_lat), float(r.stop_lon))
+                STOP_NAMES[f"{key}:{r.stop_id}"] = str(r.stop_name)
         for r in read(z, "routes.txt").itertuples():
             name = r.route_short_name if isinstance(r.route_short_name, str) else r.route_long_name
             routes[f"{key}:{r.route_id}"] = {"agency": key, "route": str(name), "type": int(r.route_type)}
         trips = read(z, "trips.txt")
-        trips = trips[trips.service_id.isin(active_services(z))]
+        # An archive may start later for some agencies: a service_date column in feeds.csv sets that feed's own Wednesday.
+        sd = getattr(f, "service_date", None)
+        feed_date = dt.date.fromisoformat(sd) if isinstance(sd, str) and sd else None
+        trips = trips[trips.service_id.isin(active_services(z, feed_date))]
         if "direction_id" not in trips:
             trips["direction_id"] = "0"
         st = read(z, "stop_times.txt")[["trip_id", "arrival_time", "departure_time", "stop_id", "stop_sequence"]]
@@ -119,6 +153,17 @@ def load_feeds():
         st["dep"] = st.departure_time.map(minutes)
         st = st.sort_values(["trip_id", "seq"])
         info = trips.set_index("trip_id")[["route_id", "direction_id"]]
+        # Departures by route, direction and stop in each period of the whole service day.
+        m = st.dep.to_numpy()
+        for j, (lo, hi) in enumerate(list(PERIODS.values()) + list(EXTRA_BANDS.values())):
+            inside = ((m >= lo) & (m < hi)) | ((m < 5 * 60) if lo == 22 * 60 else False)
+            cnt = (st[inside].assign(route=lambda x: x.trip_id.map(info.route_id), dr=lambda x: x.trip_id.map(info.direction_id))
+                   .groupby(["route", "dr", "stop_id"]).size())
+            for (route_id, dr, stop_id), n in cnt.items():
+                service[(f"{key}:{route_id}", dr, f"{key}:{stop_id}")][j] += n
+        span = st.groupby("trip_id").agg(d0=("dep", "min"), a1=("arr", "max"))
+        for route_id, h in ((span.a1 - span.d0) / 60).groupby(span.index.map(info.route_id)).sum().items():
+            route_hours[f"{key}:{route_id}"] += float(h)
         groups = defaultdict(list)  # (route, direction, stop sequence) -> [(arr, dep) arrays]
         for trip, g in st.groupby("trip_id", sort=False):
             if len(g) < 2 or not WINDOW[0] <= g.dep.iloc[0] < WINDOW[1]:
@@ -133,18 +178,29 @@ def load_feeds():
             patterns.append({"route": route, "dir": direction, "stops": seq, "ride": ride,
                              "headway": (WINDOW[1] - WINDOW[0]) / len(runs)})
         print(f"{key}: {len(groups)} patterns")
-    return stops, routes, patterns
+    return stops, routes, patterns, dict(service), dict(route_hours)
 
 
-SKIM_FIELDS = ["ride_min", "wait_min", "walk_min", "boardings", "rail_min", "late_min", "crowded_min"]
+SKIM_FIELDS = ["ride_min", "wait_min", "walk_min", "boardings", "rail_min", "late_min", "crowded_min", "mean_late_min",
+               "drive_min", "wait_first_min", "wait_transfer_min", "wait_midday_min", "wait_pm_min",
+               "wait_evening_min", "wait_night_min", "wait_offpeak_weakest_min"]  # wait_first/transfer split wait_min (first boarding, later ones); the last four are
+# the waiting the same trip would have at midday, in the PM peak, in the evening and at night (wait_offpeak_weakest_min: the
+# mean of those four at the boarding where it is longest, the trip's weakest link): half the headway at each boarding (WAIT_CAP where there is no service)
+# Assumption (TODO source): a Metro trip counted late (more than 5 minutes behind schedule) is on average this
+# many minutes late. Expected lateness of a leg = the route's share of trips late x this.
+LATE_WHEN_LATE_MIN = 8.0
 RAIL_TYPES = {0, 1, 2, 12}
 METRO_RELIABILITY = (HERE.parent.parent / "datasets" / "king-county-metro-route-ridership" /
                      "metro_route_reliability.csv")
 
 
-def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes):
+def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes, late_change=None, service=None):
     """Per edge: minutes riding, waiting, walking; boardings; rail minutes; expected minutes late
-    (riding minutes x Metro's weekday share of trips late, Metro routes only); crowded minutes."""
+    (riding minutes x Metro's weekday share of trips late, Metro routes only); crowded minutes; and
+    mean lateness, the expected minutes late on arrival of each Metro leg (added at boarding: the
+    route's share of weekday trips late x LATE_WHEN_LATE_MIN; RapidRide's share is of trips off their
+    headway). late_change scales a route's share late (scenarios)."""
+    late_change = late_change or {}
     late = {}
     if METRO_RELIABILITY.exists():
         for r in csv.DictReader(open(METRO_RELIABILITY, newline="", encoding="utf-8")):
@@ -159,9 +215,21 @@ def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes):
     ride = kind == 4
     a[0, ride] = ew[ride]
     a[1, kind == 3] = ew[kind == 3]
-    walk = (kind == 0) | (kind == 1) | (kind == 2)
+    walk = (kind == 0) | (kind == 1) | (kind == 2) | (kind == 7)  # 7: lot to stop
     a[2, walk] = ew[walk]
     a[3, kind == 3] = 1
+    service = service or {}
+    for e in np.flatnonzero(kind == 3):
+        p = patterns[pat_of[e]]
+        counts = service.get((p["route"], p["dir"], p["stops"][pos_of[e]]), [0.0] * (len(PERIODS) + len(EXTRA_BANDS)))
+        for j, (lo, hi) in enumerate(PERIODS.values()):
+            n = counts[j]
+            a[11 + j, e] = min((hi - lo) / n / 2, WAIT_CAP) if n > 0 else WAIT_CAP
+        a[15, e] = a[11:15, e].mean()
+        info = routes.get(patterns[pat_of[e]]["route"], {"agency": "", "route": ""})
+        if info["agency"] == "king_county_metro" and info["route"] in late:
+            share = late[info["route"]] * (1 + late_change.get(info["route"], 0.0))
+            a[7, e] = share * LATE_WHEN_LATE_MIN
     for e in np.flatnonzero(ride):
         p = patterns[pat_of[e]]
         info = routes.get(p["route"], {"agency": "", "route": "", "type": 3})
@@ -175,37 +243,250 @@ def skim_attributes(kind, ew, pat_of, pos_of, patterns, routes):
     return a
 
 
-def skim_origin(o, dist, pred, ON, DN, T, nxt, keys, attrs):
-    """Walk back from every reachable work tract at once, adding up each trip's parts."""
+def skim_origin(src, o, dist, pred, DN, T, nxt, keys, attrs):
+    """Walk back from every reachable work tract at once (from start node src, home tract o), adding up
+    each trip's parts. Returns each trip's clock minutes (riding, waiting and walking), not the path cost
+    used to choose it, and splits waiting into the first boarding's and the later ones' (transfers)."""
     dests = np.flatnonzero(np.isfinite(dist[DN:DN + T]))
     dests = dests[dests != o]
     sums = np.zeros((attrs.shape[0], T))
+    first_wait = np.zeros(T)
+    weakest = np.zeros(T)
     cur, who = DN + dests, dests.copy()
-    src = ON + o
     while len(cur):
         p = pred[cur]
         e = np.searchsorted(keys, p.astype(np.int64) * nxt + cur)
         for k in range(attrs.shape[0]):
             np.add.at(sums[k], who, attrs[k, e])
+        board = attrs[3, e] == 1
+        first_wait[who[board]] = attrs[1, e[board]]  # walking back from the end, the last boarding seen is the first
+        np.maximum.at(weakest, who[board], attrs[15, e[board]])
         more = p != src
         cur, who = p[more], who[more]
-    return [(int(d), float(dist[DN + d]), sums[:, d]) for d in dests]
+    sums[9], sums[10], sums[15] = first_wait, sums[1] - first_wait, weakest
+    return [(int(d), float(sums[0, d] + sums[1, d] + sums[2, d]), sums[:, d]) for d in dests]
+
+
+def speed_up(path, stops, routes, patterns):
+    """Scenario: faster scheduled riding on stretches of a route (for example a new bus lane)."""
+    rules = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
+    # Optional: relative change in a route's share of trips late (same on every row of the route).
+    late_change = {r["route"]: float(r["late_share_change"]) for r in rules if r.get("late_share_change")}
+    for p in patterns:
+        info = routes[p["route"]]
+        lat = [stops[s][0] for s in p["stops"]]
+        before = float(p["ride"].sum())
+        for r in rules:
+            if info["agency"] != r["agency"] or info["route"] != r["route"]:
+                continue
+            lo, hi, f = float(r["lat_min"]), float(r["lat_max"]), 1 + float(r["ride_time_change"])
+            for k in range(len(p["stops"]) - 1):
+                if lo <= lat[k] <= hi and lo <= lat[k + 1] <= hi:
+                    p["ride"][k] *= f
+        if p["ride"].sum() < before:
+            print(f"Speed-up: {info['route']} direction {p['dir']}, {len(p['stops'])} stops: {before:.1f} -> "
+                  f"{p['ride'].sum():.1f} scheduled minutes riding end to end")
+    for route, c in late_change.items():
+        print(f"Speed-up: route {route}'s share of trips late changed by {c:+.0%}")
+    return late_change
+
+
+def more_service(path, routes, patterns, service=None, route_hours=None):
+    """Scenario: more trips on a route, so shorter headways (waits). File: agency, route, then either
+    - trips_change (0.25 is a quarter more trips on every pattern of the route, in both directions, at every time of day), or
+    - added_trips (leave trips_change blank): that many extra trips in each direction, in the morning window only, spread over
+      the direction's patterns in proportion to their trips there. Only the morning wait changes; service at other times of day
+      is left as it is."""
+    rules = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
+    hours, added = {}, {}
+    span = WINDOW[1] - WINDOW[0]
+    for p in patterns:
+        info = routes[p["route"]]
+        for r in rules:
+            if info["agency"] == r["agency"] and info["route"] == r["route"]:
+                if (r.get("added_trips") or "").strip():
+                    # trips starting in the window on all of this route's patterns in this direction, before the change
+                    total = sum(span / q["headway"] for q in patterns
+                                if q["route"] == p["route"] and q["dir"] == p["dir"])
+                    change = float(r["added_trips"]) / total if total > 0 else 0.0
+                    added[r["route"]] = added.get(r["route"], 0.0) + change * span / p["headway"]
+                else:
+                    change = float(r["trips_change"])
+                if change <= -0.999:  # the route did not exist: drop its patterns
+                    p["removed"] = True
+                    continue
+                trips = span / p["headway"]  # trips starting in the window, before the change
+                # Added revenue hours: the added trips times the scheduled time between a pattern's first and last stop.
+                hours[r["route"]] = hours.get(r["route"], 0.0) + change * trips * float(p["ride"].sum()) / 60
+                p["headway"] /= 1 + change
+    for r in rules:  # every period of the day gets the same share of trips
+        if (r.get("added_trips") or "").strip():
+            continue
+        for k in service or {}:
+            info = routes.get(k[0])
+            if info and info["agency"] == r["agency"] and info["route"] == r["route"]:
+                service[k] = [n * (1 + float(r["trips_change"])) for n in service[k]]
+    for r in rules:
+        if (r.get("added_trips") or "").strip():
+            print(f"More service: {r['agency']} route {r['route']}, {r['added_trips']} extra trip(s) per direction in the morning "
+                  f"window ({added.get(r['route'], 0.0):.2f} trips over all patterns); added revenue hours {hours.get(r['route'], 0.0):.2f}")
+            continue
+        day = sum(h for k, h in (route_hours or {}).items()
+                  if routes.get(k, {}).get("agency") == r["agency"] and routes[k]["route"] == r["route"]) * float(r["trips_change"])
+        print(f"More service: {r['agency']} route {r['route']}, trips {float(r['trips_change']):+.0%}; "
+              f"added revenue hours in the morning window {hours.get(r['route'], 0.0):.2f}; "
+              f"over the whole weekday {day:.2f}")
+
+
+def keep_stops(path, routes, patterns):
+    """Scenario: on the listed routes, only the listed stops (by stop name) exist: a station that had not opened yet. File: agency,
+    route,stop_name. A pattern is cut down to those stops (the ride time between two kept stops is the sum of the times between);
+    one left with fewer than two stops is dropped."""
+    keep = defaultdict(set)
+    for r in csv.DictReader(open(path, newline="", encoding="utf-8")):
+        keep[(r["agency"], r["route"])].add(r["stop_name"])
+    cut = 0
+    for p in patterns:
+        info = routes[p["route"]]
+        names = keep.get((info["agency"], info["route"]))
+        if names is None:
+            continue
+        idx = [k for k, st in enumerate(p["stops"]) if STOP_NAMES.get(st) in names]
+        if len(idx) < 2:
+            p["removed"] = True
+            continue
+        if len(idx) < len(p["stops"]):
+            ride = [float(p["ride"][a:b].sum()) for a, b in zip(idx[:-1], idx[1:])]
+            p["stops"] = tuple(p["stops"][k] for k in idx)
+            p["ride"] = np.array(ride)
+            cut += 1
+    print(f"Keep-stops: {cut} patterns cut down to the listed stops")
+
+
+def write_route_headways(path, routes, service):
+    """Per route, the typical headway in minutes in each part of the weekday (blank: no service): for each direction the
+    median over the route's stops of the departures in the band, and the band's length over that, averaged over directions."""
+    bands = dict(PERIODS, **EXTRA_BANDS)
+    names = list(bands)
+    by = defaultdict(lambda: defaultdict(list))  # (route, direction) -> band index -> counts per stop
+    for (route, direction, stop), counts in service.items():
+        for j in range(len(names)):
+            by[(route, direction)][j].append(counts[j])
+    rows = defaultdict(lambda: defaultdict(list))
+    for (route, direction), per in by.items():
+        for j, name in enumerate(names):
+            lo, hi = bands[name]
+            n = float(np.median(per[j]))
+            rows[route][name].append((hi - lo) / n if n > 0 else float("inf"))
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["agency_feed", "route"] + [f"headway_{n}_min" for n in ("early", "peak", "midday_full", "pm", "evening", "night")])
+        for route in sorted(rows, key=lambda r: (routes[r]["agency"], routes[r]["route"]) if r in routes else ("", r)):
+            if route not in routes:
+                continue
+            out = []
+            for n in ("early", "peak", "midday_full", "pm", "evening", "night"):
+                v = rows[route][n]
+                out.append("" if all(np.isinf(x) for x in v) else f"{np.mean([x for x in v if np.isfinite(x)]):.1f}")
+            w.writerow([routes[route]["agency"], routes[route]["route"]] + out)
+
+
+def load_lots(names):
+    """Park-and-ride lots with driving minutes from each home tract (congested), or None."""
+    if not (LOT_SKIMS.exists() and LOTS.exists()):
+        print("No park-and-ride lot skims: driving to transit left out")
+        return None
+    z, c = np.load(LOT_SKIMS), np.load(CAR_SKIMS)
+    assert z["tracts"].tolist() == names and c["tracts"].tolist() == names, "skims are for different tracts"
+    info = {r["prasset_id"]: r for r in csv.DictReader(open(LOTS, newline="", encoding="utf-8"))
+            if r["data_year"] == LOT_YEAR}
+    ids = z["lots"].tolist()
+    return {"ids": ids, "info": [info[i] for i in ids], "drive": z["congested_min"], "car": c["congested_min"]}
+
+
+def lot_trips(lots, G, LN, DN, T, nxt, keys, attrs):
+    """From every lot, the quickest transit trip to every work tract (needing a boarding): total minutes,
+    the trip's parts (rows of attrs), and the shortest-path distances and predecessors, for routing."""
+    L = len(lots["ids"])
+    tot = np.full((L, T), np.inf)
+    parts = np.zeros((L, attrs.shape[0], T))
+    dists, preds = [], []
+    for l in range(L):
+        dist, pred = dijkstra(G, indices=LN + l, return_predecessors=True)
+        dists.append(dist); preds.append(pred)
+        for d, _, vals in skim_origin(LN + l, -1, dist, pred, DN, T, nxt, keys, attrs):
+            if vals[3] >= 1:  # boardings
+                tot[l, d], parts[l, :, d] = dist[DN + d], vals  # the path cost, which picks the lot
+    return tot, parts, dists, preds
+
+
+def choose_lots(lots, tot, o):
+    """For home tract o: the lot used to reach each work tract (-1 if none) and the trip's total minutes,
+    the quickest among lots whose drive is at most DRIVE_SHARE_MAX of the drive to work."""
+    drive = lots["drive"][o]
+    allowed = np.isfinite(drive)[:, None] & (drive[:, None] <= DRIVE_SHARE_MAX * np.nan_to_num(lots["car"][o], nan=-1)[None, :])
+    total = np.where(allowed, np.nan_to_num(drive, nan=0)[:, None] + tot, np.inf)
+    best = total.argmin(axis=0)
+    t = total[best, np.arange(total.shape[1])]
+    best = np.where(np.isfinite(t), best, -1)
+    best[o] = -1
+    return best, t
 
 
 def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--demand", help="CSV of home_tract, work_tract, transit_riders (for example from the mode-choice "
-                    "model) in place of the home-tract transit shares")
+    ap.add_argument("--demand", help="CSV of home_tract, work_tract, transit_riders and optionally pnr_riders (for "
+                    "example from the mode-choice model) in place of the home-tract transit shares; transit_riders walk "
+                    "to transit, pnr_riders drive to a park-and-ride")
     ap.add_argument("--skims", action="store_true", help="also write raw/transit_skims.csv: the quickest trip "
                     "between every pair of tracts broken into riding, waiting, walking, boardings, rail, late and "
                     "crowded minutes (needs route_characteristics.py's raw/crowded_stretches.csv and the Metro "
                     "reliability table for the last two)")
     ap.add_argument("--tag", default="", help="suffix for output files, for example _mode_choice")
+    ap.add_argument("--speed-up", help="CSV of agency, route, stretch, lat_min, lat_max, ride_time_change (and optionally late_share_change): scheduled "
+                    "riding time between consecutive stops of that route that both lie between the two latitudes is "
+                    "multiplied by 1 + ride_time_change (for example -0.28), in every direction")
+    ap.add_argument("--more-service", help="CSV of agency, route, trips_change: the trips a route runs in the morning "
+                    "window (and so its headway) change by that fraction, for example 0.25 for a quarter more trips")
+    ap.add_argument("--path-weights", default="1,1,0", help="WAIT,WALK,BOARDING: how paths are chosen. A minute "
+                    "waiting counts WAIT minutes of riding, a minute walking WALK, and each boarding adds BOARDING "
+                    "minutes (so a transfer costs its wait times WAIT plus BOARDING). The default 1,1,0 is the quickest "
+                    "path on the clock. Trips are still reported in clock minutes.")
+    ap.add_argument("--date", help="service date to build the network for, YYYY-MM-DD (default the Wednesday in the current feeds, "
+                    "13 January 2027); use with --feeds-dir to build an older period's network")
+    ap.add_argument("--feeds-dir", help="folder with feeds.csv (columns source, file, and service dates) and the GTFS zips under raw/, "
+                    "in place of the travel-time dataset's: for example archived feeds from an earlier year")
+    ap.add_argument("--keep-stops", help="CSV of agency, route, stop_name: on those routes only the listed stops exist (a station "
+                    "that had not opened yet; Link in an earlier period). Combine with --more-service rows of change -1 to drop whole routes")
+    ap.add_argument("--window", help="START,END as H:MM,H:MM (24-hour clock; after 24:00 for the night): build the network from the trips that "
+                    "start their route in this part of the day, in place of the morning window 6:45 to 8:45, so waits and paths are those of that time "
+                    "(headway = window length over trips). A scenario: the base files are left alone, so give a --tag.")
+    ap.add_argument("--pool-variants", action="store_true", help="wait for any variant of the route that goes on to the same next stop: the headway "
+                    "at a boarding counts all of them (by default each variant, or stop pattern, is waited for on its own). A scenario: give a --tag.")
+    ap.add_argument("--offpeak-weight", type=float, default=0.0, help="also count, at each boarding, the waiting the trip would "
+                    "have at midday, in the PM peak, in the evening and at night (the mean of the four, half the headway "
+                    "each) at this many minutes of riding per minute, so paths avoid routes that stop running")
     args = ap.parse_args()
+    global DATE, FEEDS, WINDOW
+    if args.date:
+        DATE = dt.date.fromisoformat(args.date)
+    if args.feeds_dir:
+        FEEDS = Path(args.feeds_dir)
+    if args.window:
+        a, b = (x.split(":") for x in args.window.split(","))
+        WINDOW = (int(a[0]) * 60 + int(a[1]), int(b[0]) * 60 + int(b[1]))
     tag = args.tag
+    w_wait, w_walk, w_board = (float(x) for x in args.path_weights.split(","))
+    default_paths = (w_wait, w_walk, w_board) == (1.0, 1.0, 0.0) and not args.offpeak_weight
     RAW.mkdir(exist_ok=True)
-    stops, routes, patterns = load_feeds()
+    stops, routes, patterns, service, route_hours = load_feeds()
+    late_change = speed_up(args.speed_up, stops, routes, patterns) if args.speed_up else {}
+    if args.more_service:
+        more_service(args.more_service, routes, patterns, service, route_hours)
+    if args.keep_stops:
+        keep_stops(args.keep_stops, routes, patterns)
+    patterns = [p for p in patterns if not p.get("removed")]
     used = sorted({s for p in patterns for s in p["stops"] if s in stops})
     patterns = [p for p in patterns if all(s in stops for s in p["stops"])]
     sidx = {s: i for i, s in enumerate(used)}
@@ -238,6 +519,10 @@ def main():
         edge(SN + a, SN + b, w, 2)
         edge(SN + b, SN + a, w, 2)
     pnode = []
+    pair_trips = defaultdict(float)  # (route, direction, stop, next stop) -> trips in the window on any variant
+    for p in patterns:
+        for pair in set(zip(p["stops"][:-1], p["stops"][1:])):
+            pair_trips[(p["route"], p["dir"]) + pair] += (WINDOW[1] - WINDOW[0]) / p["headway"]
     for p_i, p in enumerate(patterns):
         base = nxt
         nxt += len(p["stops"])
@@ -246,10 +531,26 @@ def main():
         for k, s in enumerate(p["stops"]):
             s_node = SN + sidx[s]
             if k < len(p["stops"]) - 1:
+                if args.pool_variants:
+                    wait = min((WINDOW[1] - WINDOW[0]) / pair_trips[(p["route"], p["dir"], s, p["stops"][k + 1])] / 2, WAIT_CAP)
                 edge(s_node, base + k, wait, 3, p_i, k)
                 edge(base + k, base + k + 1, float(p["ride"][k]), 4, p_i, k)
             if k > 0:
                 edge(base + k, s_node, 0.0, 5, p_i, k)
+    lots = load_lots(names)
+    LN = None
+    if lots:  # one node per lot, with walks to nearby stops (driving to it is added per trip, not in the graph)
+        L = len(lots["ids"])
+        LN = nxt
+        nxt += L
+        lxy = np.column_stack(to_m.transform([float(r["lon"]) for r in lots["info"]],
+                                             [float(r["lat"]) for r in lots["info"]])) / 1000
+        linked = 0
+        for l, near in enumerate(stree.query_ball_point(lxy, LOT_WALK_KM)):
+            linked += bool(near)
+            for s in near:
+                edge(LN + l, SN + s, walk_min(math.dist(lxy[l], sxy[s])), 7)
+        print(f"Park-and-ride: {L} lots, {linked} with a stop within {LOT_WALK_KM} km")
     eu, ev, ew = np.array(eu), np.array(ev), np.array(ew)
     kind, pat_of, pos_of = np.array(kind), np.array(pat_of), np.array(pos_of)
     order = np.lexsort((ew, ev, eu))
@@ -257,7 +558,17 @@ def main():
     first[1:] = (eu[order][1:] != eu[order][:-1]) | (ev[order][1:] != ev[order][:-1])
     keep = order[first]
     eu, ev, ew, kind, pat_of, pos_of = eu[keep], ev[keep], ew[keep], kind[keep], pat_of[keep], pos_of[keep]
-    G = csr_matrix((ew, (eu, ev)), shape=(nxt, nxt))
+    # Path cost: riding counts as it is; waiting, walking and each boarding as set by --path-weights.
+    cost = ew.copy()
+    cost[kind == 3] = ew[kind == 3] * w_wait + w_board
+    cost[np.isin(kind, (0, 1, 2, 7))] *= w_walk
+    attrs = None
+    if args.skims or LN is not None or args.offpeak_weight:
+        attrs = skim_attributes(kind, ew, pat_of, pos_of, patterns, routes, late_change, service)
+        skim_rows = []
+    if args.offpeak_weight:  # the waiting at other times of day along the way, averaged over the four periods
+        cost[kind == 3] += args.offpeak_weight * attrs[11:15, kind == 3].mean(axis=0)
+    G = csr_matrix((cost, (eu, ev)), shape=(nxt, nxt))
     keys = eu.astype(np.int64) * nxt + ev
     print(f"{len(patterns)} patterns, {S} stops, {nxt:,} nodes, {len(eu):,} edges")
 
@@ -266,11 +577,13 @@ def main():
         m[r["tract"]][r["variable"]] = int(r["workers"])
     share = {t: (m[t].get("B08301_010", 0) / m[t]["B08301_001"]) if m[t].get("B08301_001") else 0.0 for t in names}
     tidx = {t: i for i, t in enumerate(names)}
-    demand = defaultdict(dict)
+    demand, demand_p = defaultdict(dict), defaultdict(dict)
     if args.demand:
         for r in csv.DictReader(open(args.demand, newline="", encoding="utf-8")):
             if r["home_tract"] in tidx and r["work_tract"] in tidx:
                 demand[tidx[r["home_tract"]]][tidx[r["work_tract"]]] = float(r["transit_riders"])
+                if LN is not None and float(r.get("pnr_riders") or 0) > 0:
+                    demand_p[tidx[r["home_tract"]]][tidx[r["work_tract"]]] = float(r["pnr_riders"])
     for r in ([] if args.demand else csv.DictReader(open(FLOWS, newline="", encoding="utf-8"))):
         h, w = r["home_tract"], r["work_tract"]
         if h != w and share.get(h, 0) > 0:
@@ -278,26 +591,16 @@ def main():
 
     load = np.zeros(len(eu))
     times = np.full((T, T), np.inf)
-    if args.skims:
-        attrs = skim_attributes(kind, ew, pat_of, pos_of, patterns, routes)
-        skim_rows = []
-    total = routed = 0.0
-    for count, o in enumerate(range(T)):
-        dist, pred = dijkstra(G, indices=ON + o, return_predecessors=True)
-        times[o] = dist[DN:DN + T]
-        if args.skims:
-            skim_rows.append(skim_origin(o, dist, pred, ON, DN, T, nxt, keys, attrs))
-        dests = demand.get(o, {})
-        if not dests:
-            continue
+    total = routed = total_p = routed_p = 0.0
+
+    def route(src, dests, dist, pred):
+        """Load riders from start node src onto their quickest paths; returns (riders, routed)."""
         cur = np.array([DN + d for d in dests])
         w = np.array(list(dests.values()))
-        total += w.sum()
         ok = np.isfinite(dist[cur])
-        cur, w = cur[ok], w[ok]
-        routed += w.sum()
+        all_, cur, w = w.sum(), cur[ok], w[ok]
+        got = w.sum()
         steps_f, steps_t, steps_w = [], [], []
-        src = ON + o
         while len(cur):
             p = pred[cur]
             steps_f.append(p); steps_t.append(cur); steps_w.append(w)
@@ -306,18 +609,56 @@ def main():
         if steps_f:
             f_, t_ = np.concatenate(steps_f), np.concatenate(steps_t)
             np.add.at(load, np.searchsorted(keys, f_.astype(np.int64) * nxt + t_), np.concatenate(steps_w))
+        return all_, got
+
+    for count, o in enumerate(range(T)):
+        dist, pred = dijkstra(G, indices=ON + o, return_predecessors=True)
+        times[o] = dist[DN:DN + T]
+        if args.skims:
+            skim_rows.append(skim_origin(ON + o, o, dist, pred, DN, T, nxt, keys, attrs))
+        if demand.get(o):
+            a, b = route(ON + o, demand[o], dist, pred)
+            total += a; routed += b
         if count % 100 == 0:
             print(f"  {count} of {T} tracts")
 
+    if LN is not None:  # driving to transit
+        tot, parts, dists, preds = lot_trips(lots, G, LN, DN, T, nxt, keys, attrs)
+        by_lot = defaultdict(dict)
+        use = np.zeros(len(lots["ids"]))
+        if args.skims:
+            fp = open(RAW / f"pnr_skims{tag}.csv", "w", newline="", encoding="utf-8")
+            wp = csv.writer(fp, lineterminator="\n")
+            wp.writerow(["from_id", "to_id", "total_min"] + SKIM_FIELDS + ["lot_id"])
+        for o in range(T):
+            best, t = choose_lots(lots, tot, o)
+            if args.skims:
+                for d in np.flatnonzero(best >= 0):
+                    vals = parts[best[d], :, d].copy()
+                    vals[8] = lots["drive"][o, best[d]]
+                    clock = vals[8] + vals[0] + vals[1] + vals[2]
+                    wp.writerow([names[o], names[d], f"{clock:.1f}"] + [f"{v:.2f}" for v in vals] + [lots["ids"][best[d]]])
+            for d, riders in demand_p.get(o, {}).items():
+                total_p += riders
+                if best[d] >= 0:
+                    routed_p += riders
+                    by_lot[best[d]][d] = by_lot[best[d]].get(d, 0.0) + riders
+                    use[best[d]] += riders
+        if args.skims:
+            fp.close()
+            print(f"Wrote raw/pnr_skims{tag}.csv")
+        for l, dests in by_lot.items():
+            route(LN + l, dests, dists[l], preds[l])
+
     if args.skims:
         names_ = names
-        with open(RAW / "transit_skims.csv", "w", newline="", encoding="utf-8") as f:
+        with open(RAW / f"transit_skims{tag}.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f, lineterminator="\n")
             w.writerow(["from_id", "to_id", "total_min"] + SKIM_FIELDS)
             for o, block in enumerate(skim_rows):
                 for d, total_, vals in block:
                     w.writerow([names_[o], names_[d], f"{total_:.1f}"] + [f"{v:.2f}" for v in vals])
-        print("Wrote raw/transit_skims.csv")
+        print(f"Wrote raw/transit_skims{tag}.csv")
 
     # Ride loads per pattern stop pair, and route totals.
     rows, board, pkm = [], defaultdict(float), defaultdict(float)
@@ -334,10 +675,14 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["route_key", "direction", "position", "from_stop", "to_stop", "riders", "km"])
         w.writerows(rows)
-    with open(RAW / "stops.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(["stop_key", "lat", "lon"])
-        w.writerows([s, f"{stops[s][0]:.6f}", f"{stops[s][1]:.6f}"] for s in used)
+    scenario = bool(args.speed_up or args.more_service or args.keep_stops or not default_paths or args.date or args.feeds_dir or args.window or args.pool_variants)  # a scenario leaves the base network's shared files alone
+    if not scenario:
+        write_route_headways(HERE / "route_headways.csv", routes, service)
+    if not scenario:
+        with open(RAW / "stops.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["stop_key", "lat", "lon"])
+            w.writerows([s, f"{stops[s][0]:.6f}", f"{stops[s][1]:.6f}"] for s in used)
     with open(HERE / f"route_totals{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["agency_feed", "route", "route_type", "morning_boardings", "morning_passenger_km"])
@@ -347,17 +692,27 @@ def main():
                 w.writerow([info["agency"], info["route"], info["type"], round(board[r]), round(pkm[r])])
     with open(HERE / f"demand_summary{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["transit_commuters_between_tracts", "routed", "share_routed", "boardings", "boardings_per_rider"])
+        w.writerow(["transit_commuters_between_tracts", "routed", "share_routed", "boardings", "boardings_per_rider",
+                    "of_which_park_and_ride", "park_and_ride_routed"])
         b = sum(board.values())
-        w.writerow([round(total), round(routed), f"{routed / total:.3f}", round(b), f"{b / routed:.2f}"])
-    with open(RAW / "graph_times.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(["from_id", "to_id", "graph_min"])
-        for o in range(T):
-            for d in range(T):
-                if o != d and np.isfinite(times[o, d]):
-                    w.writerow([names[o], names[d], f"{times[o, d]:.1f}"])
-    if R5.exists():
+        tt, rr = total + total_p, routed + routed_p
+        w.writerow([round(tt), round(rr), f"{rr / tt:.3f}", round(b), f"{b / rr:.2f}", round(total_p), round(routed_p)])
+    if demand_p:
+        with open(HERE / f"pnr_lot_use{tag}.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["prasset_id", "lot_name", "city", "modelled_park_and_ride_commuters"])
+            for l in np.argsort(-use):
+                r = lots["info"][l]
+                w.writerow([r["prasset_id"], r["lot_name"], r["city"], round(use[l], 1)])
+    if not scenario:
+        with open(RAW / "graph_times.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["from_id", "to_id", "graph_min"])
+            for o in range(T):
+                for d in range(T):
+                    if o != d and np.isfinite(times[o, d]):
+                        w.writerow([names[o], names[d], f"{times[o, d]:.1f}"])
+    if R5.exists() and not scenario:  # the check is of the base network
         r5 = pd.read_csv(R5, dtype={"from_id": str, "to_id": str}).dropna(subset=["transit_min"])
         g = times[r5.from_id.map(tidx).to_numpy(), r5.to_id.map(tidx).to_numpy()]
         ok = np.isfinite(g)
@@ -368,7 +723,8 @@ def main():
                         "r5py_pairs_unreachable_here"])
             w.writerow([len(a), f"{np.corrcoef(a, b)[0, 1]:.3f}", f"{np.median(a / b):.3f}",
                         f"{np.median(np.abs(a - b)):.1f}", int((~ok).sum())])
-    print(f"Transit commuters {total:,.0f}; routed {routed:,.0f}; boardings {sum(board.values()):,.0f}")
+    print(f"Transit commuters {total + total_p:,.0f} ({total_p:,.0f} driving to transit); routed "
+          f"{routed + routed_p:,.0f}; boardings {sum(board.values()):,.0f}")
 
 
 if __name__ == "__main__":

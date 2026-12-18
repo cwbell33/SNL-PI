@@ -69,7 +69,7 @@ def mode_of(info):
 
 
 def main():
-    stops, routes, patterns = ta.load_feeds()
+    stops, routes, patterns, _, _ = ta.load_feeds()
     patterns = [p for p in patterns if all(s in stops for s in p["stops"])]
     loads = defaultdict(dict)  # (route, direction, stop sequence) -> {position: riders}
     with open(HERE / "raw" / "ride_loads.csv", newline="", encoding="utf-8") as f:

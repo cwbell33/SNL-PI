@@ -1,0 +1,9 @@
+version,pairs,home_tracts,transit_workers,car_and_transit_workers,log_likelihood,log_likelihood_weights_at_zero
+waiting and walking apart,36684,806,135567,1028340,-279566.2,-341381.0
+"waiting and walking apart, no transfer term",36684,806,135567,1028340,-280176.5,-341381.0
+"waiting and walking apart, transfer dummy",36684,806,135567,1028340,-279938.4,-341381.0
+waiting and walking together,36684,806,135567,1028340,-280156.7,-341381.0
+"waiting and walking apart, no home-tract baselines",37944,858,135567,1064013,-300179.7,-737517.6
+"waiting and walking apart, home and work tract baselines",31531,806,135567,921013,-255605.1,-256180.1
+"waiting and walking apart, no transfer term, home and work tract baselines",31531,806,135567,921013,-255678.4,-256180.1
+"waiting and walking apart, transfer dummy, home and work tract baselines",31531,806,135567,921013,-255668.6,-256180.1

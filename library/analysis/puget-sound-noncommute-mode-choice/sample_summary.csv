@@ -1,0 +1,11 @@
+step,trips,transit_trips
+all survey trips,229253,15828
+weekday (Monday to Friday),184514,14077
+by car or transit (ride hail left out),135900,14077
+neither end is the workplace (Work),106100,7051
+both tracts in the model,94556,6663
+different tracts,83686,6441
+over 1.5 miles,65254,5158
+with a departure time,65254,5158
+not the 2021 wave,61531,5033
+transit trip found on the period's network,48861,4814

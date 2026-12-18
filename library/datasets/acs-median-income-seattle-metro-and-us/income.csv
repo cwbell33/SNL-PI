@@ -1,0 +1,9 @@
+acs_period,geography,variable,measure,dollars_2024,margin_of_error
+2020-2024,"Seattle-Tacoma-Bellevue, WA Metro Area",B19013_001,Median household income,115177,719
+2020-2024,"Seattle-Tacoma-Bellevue, WA Metro Area",B20002_001,Median earnings of workers with earnings,63627,572
+2020-2024,"Seattle-Tacoma-Bellevue, WA Metro Area",B20002_002,Median earnings of male workers with earnings,75082,735
+2020-2024,"Seattle-Tacoma-Bellevue, WA Metro Area",B20002_003,Median earnings of female workers with earnings,52539,489
+2020-2024,United States,B19013_001,Median household income,80734,166
+2020-2024,United States,B20002_001,Median earnings of workers with earnings,46151,90
+2020-2024,United States,B20002_002,Median earnings of male workers with earnings,53015,138
+2020-2024,United States,B20002_003,Median earnings of female workers with earnings,39325,80

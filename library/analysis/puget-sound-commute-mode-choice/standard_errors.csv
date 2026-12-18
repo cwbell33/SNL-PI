@@ -26,6 +26,18 @@ time difference and trip parts,wait_and_walk_min,-0.02516,0.00442,-0.03375,-0.01
 time difference and trip parts,boardings,-0.23727,0.09744,-0.44115,-0.07169,0.998
 time difference and trip parts,ln_job_density_work,0.28771,0.06495,0.17669,0.42333,1.000
 time difference and trip parts,ln_population_density_home,0.54391,0.06240,0.42262,0.66267,1.000
+time difference with congestion,constant,-7.24177,0.97902,-9.30039,-5.61907,1.000
+time difference with congestion,ride_minus_congested_car_min,-0.04144,0.00577,-0.05099,-0.02859,1.000
+time difference with congestion,wait_and_walk_min,-0.02677,0.00442,-0.03523,-0.01834,1.000
+time difference with congestion,boardings,-0.28992,0.09890,-0.50780,-0.12608,1.000
+time difference with congestion,ln_job_density_work,0.31187,0.06755,0.19240,0.45045,1.000
+time difference with congestion,ln_population_density_home,0.55198,0.06423,0.43007,0.67498,1.000
+time difference with congestion and lateness,constant,-8.14238,1.04750,-10.29883,-6.27721,1.000
+time difference with congestion and lateness,ride_minus_congested_car_plus_late_min,-0.03388,0.00558,-0.04274,-0.02090,1.000
+time difference with congestion and lateness,wait_and_walk_min,-0.02814,0.00453,-0.03694,-0.01925,1.000
+time difference with congestion and lateness,boardings,-0.23014,0.10305,-0.46191,-0.05542,0.994
+time difference with congestion and lateness,ln_job_density_work,0.40004,0.07120,0.27174,0.55471,1.000
+time difference with congestion and lateness,ln_population_density_home,0.56161,0.06684,0.43692,0.68840,1.000
 route characteristics,constant,-5.97458,1.10281,-8.25983,-4.01983,1.000
 route characteristics,ride_min,-0.05633,0.01084,-0.07733,-0.03415,1.000
 route characteristics,wait_and_walk_min,-0.02769,0.00487,-0.03591,-0.01757,1.000
@@ -36,3 +48,33 @@ route characteristics,late_min,0.01732,0.02290,-0.02517,0.06495,0.792
 route characteristics,crowded_min,0.03663,0.00965,0.01838,0.05671,1.000
 route characteristics,ln_job_density_work,0.21652,0.08203,0.07394,0.38812,0.994
 route characteristics,ln_population_density_home,0.49508,0.06228,0.38015,0.61000,1.000
+"park-and-ride, drive minutes weighted separately",constant,-7.72599,1.11492,-9.88091,-5.64147,1.000
+"park-and-ride, drive minutes weighted separately",ride_minus_congested_car_plus_late_min,-0.04652,0.00776,-0.05852,-0.02696,1.000
+"park-and-ride, drive minutes weighted separately",wait_and_walk_min,-0.06227,0.00825,-0.07991,-0.04790,1.000
+"park-and-ride, drive minutes weighted separately",boardings,-0.07636,0.13552,-0.35728,0.15289,0.722
+"park-and-ride, drive minutes weighted separately",ln_job_density_work,0.49665,0.08364,0.34696,0.67787,1.000
+"park-and-ride, drive minutes weighted separately",ln_population_density_home,0.47880,0.06389,0.34968,0.60911,1.000
+"park-and-ride, drive minutes weighted separately",park_and_ride_constant,-2.61082,0.25664,-3.10200,-2.10625,1.000
+"park-and-ride, drive minutes weighted separately",drive_access_min,0.06186,0.01219,0.03980,0.08655,1.000
+"park-and-ride, all tracts",constant,-7.76898,1.14184,-10.03512,-5.66933,1.000
+"park-and-ride, all tracts",ride_minus_congested_car_plus_late_min,-0.04612,0.00815,-0.05856,-0.02574,1.000
+"park-and-ride, all tracts",wait_and_walk_min,-0.05325,0.00776,-0.06833,-0.03902,1.000
+"park-and-ride, all tracts",boardings,-0.23003,0.15107,-0.54089,0.03854,0.948
+"park-and-ride, all tracts",ln_job_density_work,0.50865,0.08406,0.36074,0.70127,1.000
+"park-and-ride, all tracts",ln_population_density_home,0.45977,0.06740,0.32179,0.59824,1.000
+"park-and-ride, all tracts",park_and_ride_constant,-1.63053,0.13928,-1.87291,-1.33830,1.000
+"park-and-ride, nested",constant,-7.33776,0.92152,-9.05666,-5.65690,1.000
+"park-and-ride, nested",ride_minus_congested_car_plus_late_min,-0.03980,0.00653,-0.05171,-0.02593,1.000
+"park-and-ride, nested",wait_and_walk_min,-0.05088,0.00639,-0.06446,-0.03860,1.000
+"park-and-ride, nested",boardings,0.05677,0.09293,-0.13378,0.21895,0.706
+"park-and-ride, nested",ln_job_density_work,0.41558,0.06679,0.29275,0.54595,1.000
+"park-and-ride, nested",ln_population_density_home,0.47049,0.06074,0.34980,0.58569,1.000
+"park-and-ride, nested",park_and_ride_constant,-1.41516,0.11277,-1.63186,-1.18311,1.000
+"park-and-ride, nested, waiting and walking apart",constant,-7.80178,0.94734,-9.49965,-5.95590,1.000
+"park-and-ride, nested, waiting and walking apart",ride_minus_congested_car_plus_late_min,-0.03865,0.00602,-0.04997,-0.02615,1.000
+"park-and-ride, nested, waiting and walking apart",wait_min,-0.03495,0.00910,-0.05657,-0.02293,1.000
+"park-and-ride, nested, waiting and walking apart",walk_min,-0.05935,0.00810,-0.07598,-0.04551,1.000
+"park-and-ride, nested, waiting and walking apart",boardings,-0.08001,0.11382,-0.30123,0.16473,0.714
+"park-and-ride, nested, waiting and walking apart",ln_job_density_work,0.46219,0.06849,0.32468,0.59344,1.000
+"park-and-ride, nested, waiting and walking apart",ln_population_density_home,0.49084,0.06120,0.36380,0.60787,1.000
+"park-and-ride, nested, waiting and walking apart",park_and_ride_constant,-1.54040,0.12956,-1.76767,-1.25245,1.000

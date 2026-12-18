@@ -1,0 +1,12 @@
+term,home_baselines,home_and_work_baselines,home_and_work_se,home_and_work_with_instruments,with_instruments_se
+ln_ride_min,-1.4761,-0.3853,0.1141,-0.9335,0.4275
+ln_car_min,2.738,0.4003,0.1446,0.8962,0.3556
+wait_min,-0.0644,-0.0147,0.0076,-0.0094,0.0157
+wait_offpeak_weakest_min,-0.0345,0.0045,0.0079,0.0045,0.0082
+walk_min,-0.074,-0.0083,0.0054,-0.004,0.0073
+boardings,-0.0657,0.0155,0.0648,0.0347,0.0623
+"first-stage residual, ln_ride_min",,,,0.6247,0.4462
+"first-stage residual, ln_car_min",,,,-0.5201,0.4434
+"first-stage residual, wait_min",,,,-0.0045,0.0148
+log-likelihood,-282910.3,-239803.2,,-239763.9,
+"first-stage partial R-squared, riding / driving / waiting",,,,0.818 / 0.975 / 0.432,

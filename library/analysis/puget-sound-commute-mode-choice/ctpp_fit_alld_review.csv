@@ -1,0 +1,3 @@
+version,pairs,home_tracts,transit_workers,car_and_transit_workers,log_likelihood,log_likelihood_weights_at_zero
+waiting and walking apart,36684,806,135567,1028340,-279566.2,-341381.0
+with the average of the four,36684,806,135567,1028340,-278636.3,-341381.0

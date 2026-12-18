@@ -1,0 +1,7 @@
+version,added,held_out_log_likelihood,gain_over_A,splits_better_than_A,held_out_error_points,error_change_points
+A,(current model),-332208.2,0.0,,5.39,0.0
+B,ln_median_income,-331727.4,480.8,5,5.32,-0.08
+C,under_50k + from_150k,-330776.7,1431.5,5,5.22,-0.17
+D,household_size,-330785.1,1423.1,5,5.26,-0.14
+E,under_50k + from_150k + household_size,-329645.2,2563.0,5,5.07,-0.33
+F,ln_median_income + household_size,-330385.6,1822.6,5,5.17,-0.23

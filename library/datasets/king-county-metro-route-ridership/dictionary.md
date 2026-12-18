@@ -36,3 +36,18 @@ One row per Metro route in Table 15 (percent late, Appendix D) or Table 23 (trip
 - `TODO` the report's methodology appendix says over which months the lateness and cancellation figures are measured, and what counts as late; record them here.
 - The report says interlined routes (for example 65 and 67) show identical trip delivery rates, because a cancelled trip cancels both.
 - DART routes are not in Table 15 (footnote 13).
+
+## metro_route_history.csv
+
+One row per route and period, from Appendix G (Appendix D in 2021) of the 2016 to 2022 System Evaluations.
+
+| Column | Meaning | Units |
+| --- | --- | --- |
+| route | Route as numbered in that period (for example 8, 15X, E Line) | text |
+| period | fall or spring and the year | text |
+| weekday_rides | Average weekday rides on the route, rounded by Metro (to 100 in 2016-2019 editions) | rides |
+| platform_hours | Average weekday platform hours, hours the vehicles are in service from leaving to returning to the base, layover included | hours |
+| edition | The System Evaluation the value comes from (the newest that has the period) | year |
+| rides_in_older_edition, hours_in_older_edition | The same figure in an older edition, if any (blank otherwise) | |
+
+Quirks: the fall 2020 table (2021 edition) includes routes suspended during the pandemic, which have 0 rides and hours in fall 2020; the 2022 edition's table is for spring 2021 and spring 2022, not fall; the 2016 edition has spring and fall 2015 in a layout that does not parse for the fall, so fall 2015 comes from the 2017 edition (restated).

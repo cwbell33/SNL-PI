@@ -1,0 +1,10 @@
+origin_county,destination_county,flow_rows,time_rows,total_workers
+King,King,26513,26513,1027135
+King,Pierce,1219,1219,23966
+King,Snohomish,1675,1675,31662
+Pierce,King,3955,3955,88262
+Pierce,Pierce,7492,7492,279649
+Pierce,Snohomish,92,92,1488
+Snohomish,King,4989,4989,107777
+Snohomish,Pierce,41,41,759
+Snohomish,Snohomish,6161,6161,245786

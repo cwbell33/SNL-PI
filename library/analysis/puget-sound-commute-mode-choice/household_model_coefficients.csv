@@ -1,0 +1,46 @@
+version,fitted_on,term,coefficient
+A,all,ln_population_density_home,0.72
+A,King County,ln_population_density_home,0.787
+A,Pierce and Snohomish,ln_population_density_home,0.338
+B,all,ln_population_density_home,0.684
+B,all,ln_median_income,-0.397
+B,King County,ln_population_density_home,0.73
+B,King County,ln_median_income,-0.474
+B,Pierce and Snohomish,ln_population_density_home,0.33
+B,Pierce and Snohomish,ln_median_income,-0.717
+C,all,ln_population_density_home,0.649
+C,all,under_50k,0.288
+C,all,from_150k,0.084
+C,King County,ln_population_density_home,0.705
+C,King County,under_50k,0.26
+C,King County,from_150k,0.049
+C,Pierce and Snohomish,ln_population_density_home,0.35
+C,Pierce and Snohomish,under_50k,0.293
+C,Pierce and Snohomish,from_150k,0.045
+D,all,ln_population_density_home,0.537
+D,all,household_size,-0.577
+D,King County,ln_population_density_home,0.57
+D,King County,household_size,-0.578
+D,Pierce and Snohomish,ln_population_density_home,0.336
+D,Pierce and Snohomish,household_size,-0.254
+E,all,ln_population_density_home,0.501
+E,all,under_50k,0.258
+E,all,from_150k,0.074
+E,all,household_size,-0.513
+E,King County,ln_population_density_home,0.507
+E,King County,under_50k,0.243
+E,King County,from_150k,0.038
+E,King County,household_size,-0.551
+E,Pierce and Snohomish,ln_population_density_home,0.349
+E,Pierce and Snohomish,under_50k,0.29
+E,Pierce and Snohomish,from_150k,0.046
+E,Pierce and Snohomish,household_size,-0.036
+F,all,ln_population_density_home,0.516
+F,all,ln_median_income,-0.362
+F,all,household_size,-0.552
+F,King County,ln_population_density_home,0.521
+F,King County,ln_median_income,-0.477
+F,King County,household_size,-0.57
+F,Pierce and Snohomish,ln_population_density_home,0.326
+F,Pierce and Snohomish,ln_median_income,-0.678
+F,Pierce and Snohomish,household_size,-0.09

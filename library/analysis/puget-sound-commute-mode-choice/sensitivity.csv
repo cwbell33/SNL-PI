@@ -1,5 +1,8 @@
 case,transit_share
-as modelled,0.0777
-riding 10% faster on every transit trip,0.0844
-"waits halved (frequency doubled), walking unchanged",0.0898
-every drive 10% slower,0.0816
+as modelled,0.0800
+riding 10% faster on every transit trip,0.0862
+"waits halved (frequency doubled), walking unchanged",0.0958
+every drive 10% slower (to work and to the lot),0.0843
+every Metro route's share of trips late halved,0.0843
+no park-and-ride (transit on foot only),0.0751
+as modelled: share reaching transit by car,0.0106

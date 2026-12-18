@@ -1,0 +1,11 @@
+term,coefficient,stage
+constant,-14.4637,1
+ln_ride_min,-0.3954,1
+ln_car_min,0.4762,1
+wait_min,-0.0255,1
+wait_offpeak_weakest_min,0.0005,1
+walk_min,-0.011,1
+boardings,0.0563,1
+ln_job_density_work,0.7347,1
+ln_population_density_home,0.7633,1
+park_and_ride_constant,-0.6531,1

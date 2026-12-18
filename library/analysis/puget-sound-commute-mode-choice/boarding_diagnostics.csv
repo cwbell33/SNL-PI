@@ -1,0 +1,14 @@
+version,pairs,log_likelihood,ride_minus_congested_car_plus_late_min,wait_min,walk_min,boardings,ln_job_density_work,wait_min / ride_minus_congested_car_plus_late_min,walk_min / ride_minus_congested_car_plus_late_min,boardings / ride_minus_congested_car_plus_late_min,ln_job_density_work / ride_minus_congested_car_plus_late_min,r5_diff,boardings / r5_diff,ln_job_density_work / r5_diff,wait_r5_cap,wait_r5_cap / ride_minus_congested_car_plus_late_min,car_min,car_min2,ride_min2,car_min / ride_minus_congested_car_plus_late_min,car_min2 / ride_minus_congested_car_plus_late_min,ride_min2 / ride_minus_congested_car_plus_late_min,ln_ride_min,ln_car_min,ln_car_min / ln_ride_min,wait_min / ln_ride_min,walk_min / ln_ride_min,boardings / ln_ride_min,ln_job_density_work / ln_ride_min,rail_min,any_rail,rail_min / ride_minus_congested_car_plus_late_min,any_rail / ride_minus_congested_car_plus_late_min,rail_min / ln_ride_min,any_rail / ln_ride_min
+"A time, waiting, walking, boardings",31101,-265210.2,-0.02956,-0.03067,-0.01049,0.26466,0.62924,1.038,0.355,-8.953,-21.286,,,,,,,,,,,,,,,,,,,,,,,,
+A0 without boardings,31101,-265638.9,-0.02253,-0.01174,-0.00692,,0.63811,0.521,0.307,,-28.318,,,,,,,,,,,,,,,,,,,,,,,,
+"B r5py time difference, boardings",31101,-267014.5,,,,-0.0235,0.64944,,,,,-0.01052,2.233,-61.706,,,,,,,,,,,,,,,,,,,,,
+B0 r5py time difference only,31101,-267020.7,,,,,0.64931,,,,,-0.01138,,-57.066,,,,,,,,,,,,,,,,,,,,,
+"F r5py-implied waiting, boardings",31101,-265328.0,-0.02952,,-0.01069,0.17782,0.62475,,0.362,-6.023,-21.161,,,,-0.02098,0.711,,,,,,,,,,,,,,,,,,,
+"F0 r5py-implied waiting, no boardings",31101,-265597.0,-0.02341,,-0.00754,,0.63348,,0.322,,-27.065,,,,-0.01126,0.481,,,,,,,,,,,,,,,,,,,
+"G our waiting and r5py-implied waiting, boardings",31101,-265148.8,-0.03012,-0.02198,-0.01105,0.26838,0.62459,0.73,0.367,-8.911,-20.738,,,,-0.00959,0.319,,,,,,,,,,,,,,,,,,,
+"C squares of times, boardings",31101,-260538.3,-0.06495,-0.05972,-0.03466,0.2595,0.53872,0.92,0.534,-3.996,-8.295,,,,,,0.06565,-0.04096,0.01762,-1.011,0.631,-0.271,,,,,,,,,,,,,
+"C0 squares of times, no boardings",31101,-260907.2,-0.05664,-0.04149,-0.03163,,0.54609,0.733,0.558,,-9.641,,,,,,0.06926,-0.04036,0.01504,-1.223,0.713,-0.265,,,,,,,,,,,,,
+"D logs of riding and driving times, boardings",31101,-264027.5,,-0.03747,-0.0258,-0.03426,0.61952,,,,,,,,,,,,,,,,-0.93771,1.64265,-1.752,0.04,0.028,0.037,-0.661,,,,,,
+"D0 logs, no boardings",31101,-264035.6,,-0.0399,-0.02598,,0.61969,,,,,,,,,,,,,,,,-0.94871,1.64205,-1.731,0.042,0.027,,-0.653,,,,,,
+"H rail minutes and any rail, boardings",31101,-264342.8,-0.03071,-0.03657,-0.01609,0.24614,0.60475,1.191,0.524,-8.016,-19.694,,,,,,,,,,,,,,,,,,,0.01741,-0.04268,-0.567,1.39,,
+"I logs plus rail, boardings",31101,-263667.3,,-0.03945,-0.02848,-0.06587,0.60679,,,,,,,,,,,,,,,,-0.87769,1.5069,-1.717,0.045,0.032,0.075,-0.691,0.00422,0.18807,,,-0.005,-0.214

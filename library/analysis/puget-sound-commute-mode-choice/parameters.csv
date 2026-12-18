@@ -26,6 +26,18 @@ time difference and trip parts,wait_and_walk_min,-0.02516
 time difference and trip parts,boardings,-0.23727
 time difference and trip parts,ln_job_density_work,0.28771
 time difference and trip parts,ln_population_density_home,0.54391
+time difference with congestion,constant,-7.24177
+time difference with congestion,ride_minus_congested_car_min,-0.04144
+time difference with congestion,wait_and_walk_min,-0.02677
+time difference with congestion,boardings,-0.28992
+time difference with congestion,ln_job_density_work,0.31187
+time difference with congestion,ln_population_density_home,0.55198
+time difference with congestion and lateness,constant,-8.14238
+time difference with congestion and lateness,ride_minus_congested_car_plus_late_min,-0.03388
+time difference with congestion and lateness,wait_and_walk_min,-0.02814
+time difference with congestion and lateness,boardings,-0.23014
+time difference with congestion and lateness,ln_job_density_work,0.40004
+time difference with congestion and lateness,ln_population_density_home,0.56161
 route characteristics,constant,-5.97458
 route characteristics,ride_min,-0.05633
 route characteristics,wait_and_walk_min,-0.02769
@@ -36,3 +48,40 @@ route characteristics,late_min,0.01732
 route characteristics,crowded_min,0.03663
 route characteristics,ln_job_density_work,0.21652
 route characteristics,ln_population_density_home,0.49508
+park-and-ride,constant,-8.14238
+park-and-ride,ride_minus_congested_car_plus_late_min,-0.03388
+park-and-ride,wait_and_walk_min,-0.02814
+park-and-ride,boardings,-0.23014
+park-and-ride,ln_job_density_work,0.40004
+park-and-ride,ln_population_density_home,0.56161
+park-and-ride,park_and_ride_constant,-29.95526
+"park-and-ride, drive minutes weighted separately",constant,-7.72599
+"park-and-ride, drive minutes weighted separately",ride_minus_congested_car_plus_late_min,-0.04652
+"park-and-ride, drive minutes weighted separately",wait_and_walk_min,-0.06227
+"park-and-ride, drive minutes weighted separately",boardings,-0.07636
+"park-and-ride, drive minutes weighted separately",ln_job_density_work,0.49665
+"park-and-ride, drive minutes weighted separately",ln_population_density_home,0.47880
+"park-and-ride, drive minutes weighted separately",park_and_ride_constant,-2.61082
+"park-and-ride, drive minutes weighted separately",drive_access_min,0.06186
+"park-and-ride, all tracts",constant,-7.76898
+"park-and-ride, all tracts",ride_minus_congested_car_plus_late_min,-0.04612
+"park-and-ride, all tracts",wait_and_walk_min,-0.05325
+"park-and-ride, all tracts",boardings,-0.23003
+"park-and-ride, all tracts",ln_job_density_work,0.50865
+"park-and-ride, all tracts",ln_population_density_home,0.45977
+"park-and-ride, all tracts",park_and_ride_constant,-1.63053
+"park-and-ride, nested",constant,-7.33776
+"park-and-ride, nested",ride_minus_congested_car_plus_late_min,-0.03980
+"park-and-ride, nested",wait_and_walk_min,-0.05088
+"park-and-ride, nested",boardings,0.05677
+"park-and-ride, nested",ln_job_density_work,0.41558
+"park-and-ride, nested",ln_population_density_home,0.47049
+"park-and-ride, nested",park_and_ride_constant,-1.41516
+"park-and-ride, nested, waiting and walking apart",constant,-7.80178
+"park-and-ride, nested, waiting and walking apart",ride_minus_congested_car_plus_late_min,-0.03865
+"park-and-ride, nested, waiting and walking apart",wait_min,-0.03495
+"park-and-ride, nested, waiting and walking apart",walk_min,-0.05935
+"park-and-ride, nested, waiting and walking apart",boardings,-0.08001
+"park-and-ride, nested, waiting and walking apart",ln_job_density_work,0.46219
+"park-and-ride, nested, waiting and walking apart",ln_population_density_home,0.49084
+"park-and-ride, nested, waiting and walking apart",park_and_ride_constant,-1.54040

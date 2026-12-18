@@ -1,0 +1,21 @@
+test,park_and_ride_constant,what,pairs,transit_riders,term,coefficient,bootstrap_se,p_value,ci95_low,ci95_high
+as fitted,held at the full model's value,"all pairs, a baseline for each home tract",36684,135567,wait_min,-0.02848,0.00716,0.0001,-0.0404,-0.01398
+as fitted,held at the full model's value,"all pairs, a baseline for each home tract",36684,135567,wait_running_offpeak_min,-0.02303,0.01228,0.0608,-0.04721,-0.00264
+work-tract baselines,held at the full model's value,a baseline for each work tract as well (the destination controls drop out),31531,135567,wait_min,-0.01812,0.00664,0.0063,-0.03752,-0.00878
+work-tract baselines,held at the full model's value,a baseline for each work tract as well (the destination controls drop out),31531,135567,wait_running_offpeak_min,0.00525,0.00984,0.5941,-0.01708,0.02231
+midday service only,held at the full model's value,only pairs whose trips have midday service on every boarding (no peak-only routes),27663,121234,wait_min,-0.02647,0.00997,0.0079,-0.04851,-0.00866
+midday service only,held at the full model's value,only pairs whose trips have midday service on every boarding (no peak-only routes),27663,121234,wait_running_offpeak_min,-0.02392,0.01638,0.1442,-0.05286,0.01182
+King County homes,held at the full model's value,only home tracts in King County,22008,110244,wait_min,-0.02035,0.01132,0.0723,-0.04964,-0.00542
+King County homes,held at the full model's value,only home tracts in King County,22008,110244,wait_running_offpeak_min,-0.03947,0.01725,0.0221,-0.06327,0.00191
+other counties' homes,held at the full model's value,only home tracts outside King County,14676,25323,wait_min,-0.03076,0.00896,0.0006,-0.04912,-0.01462
+other counties' homes,held at the full model's value,only home tracts outside King County,14676,25323,wait_running_offpeak_min,-0.00813,0.01208,0.5010,-0.0297,0.01819
+as fitted,estimated with the pairs,"all pairs, a baseline for each home tract",36684,135567,wait_min,-0.02807,0.00719,0.0001,-0.04162,-0.01502
+as fitted,estimated with the pairs,"all pairs, a baseline for each home tract",36684,135567,wait_running_offpeak_min,-0.01553,0.00995,0.1184,-0.03503,0.00243
+work-tract baselines,estimated with the pairs,a baseline for each work tract as well (the destination controls drop out),31531,135567,wait_min,-0.03024,0.0059,0.0000,-0.04528,-0.01936
+work-tract baselines,estimated with the pairs,a baseline for each work tract as well (the destination controls drop out),31531,135567,wait_running_offpeak_min,0.01379,0.00992,0.1644,-0.0076,0.03209
+midday service only,estimated with the pairs,only pairs whose trips have midday service on every boarding (no peak-only routes),27663,121234,wait_min,-0.01831,0.00989,0.0642,-0.04137,-0.00057
+midday service only,estimated with the pairs,only pairs whose trips have midday service on every boarding (no peak-only routes),27663,121234,wait_running_offpeak_min,-0.02162,0.01154,0.0610,-0.04399,-0.00152
+King County homes,estimated with the pairs,only home tracts in King County,22008,110244,wait_min,-0.02166,0.01091,0.0472,-0.04783,-0.00387
+King County homes,estimated with the pairs,only home tracts in King County,22008,110244,wait_running_offpeak_min,-0.02053,0.01192,0.0850,-0.04601,0.00023
+other counties' homes,estimated with the pairs,only home tracts outside King County,14676,25323,wait_min,-0.03173,0.01173,0.0068,-0.05744,-0.01505
+other counties' homes,estimated with the pairs,only home tracts outside King County,14676,25323,wait_running_offpeak_min,6e-05,0.01305,0.9961,-0.02416,0.02351

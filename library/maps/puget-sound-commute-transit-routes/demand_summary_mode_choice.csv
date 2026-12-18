@@ -1,2 +1,2 @@
-transit_commuters_between_tracts,routed,share_routed,boardings,boardings_per_rider
-76547,76547,1.000,132471,1.73
+transit_commuters_between_tracts,routed,share_routed,boardings,boardings_per_rider,of_which_park_and_ride,park_and_ride_routed
+79527,79527,1.000,129734,1.63,12891,12891

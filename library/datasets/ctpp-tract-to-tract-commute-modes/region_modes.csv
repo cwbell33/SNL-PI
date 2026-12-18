@@ -1,0 +1,19 @@
+variable,mode,workers
+B302103_e1,"Total, means of transportation",1806484
+B302103_e2,"Car, truck, or van -- Drove alone",1094018
+B302103_e3,"Car, truck, or van -- In a 2-person carpool",120525
+B302103_e4,"Car, truck, or van -- In a 3-person carpool",20013
+B302103_e5,"Car, truck, or van -- In a 4-person carpool",6502
+B302103_e6,"Car, truck, or van -- In a 5-or-6-person carpool",5828
+B302103_e7,"Car, truck, or van -- In a 7-or-more-person carpool",2401
+B302103_e8,Bus,123563
+B302103_e9,Subway or elevated rail,6065
+B302103_e10,Long-distance train or commuter rail,8301
+B302103_e11,"Light rail, streetcar or trolley (carro público in Puerto Rico)",6596
+B302103_e12,Ferryboat,921
+B302103_e13,Bicycle,16314
+B302103_e14,Walked,67826
+B302103_e15,Taxicab,2568
+B302103_e16,Motorcycle,3858
+B302103_e17,Other means,12766
+B302103_e18,Worked from home,306925
