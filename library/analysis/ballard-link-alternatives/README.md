@@ -206,10 +206,12 @@ The largest benefit left out of the social return could be capacity in the downt
 - The new line would run every 5 minutes at peak (Table 2-2, p. 2-46). That is 12 trains an hour, so three lines in one tunnel would mean 36.
 - The EIS gives no figure for the existing tunnel's capacity.
 
+**Sound Transit's later operating plan uses 6 minutes, not 5.** A Sound Transit board presentation from August 2025 ("System Performance and ST3 Policies Review", slide 12) says of the three lines: "All lines planned to run every 6 minutes peak, 10 minutes off-peak." The 2 Line and 3 Line together would give "combined 3-minute peak service" between Mariner and Chinatown-ID. That is 10 trains an hour per line and 30 in all: 20 through the existing tunnel and 10 through the new one. The EIS does not explain why its table differs. One possibility, not confirmed, is that some trains would run only between Ballard and SODO.
+
 **The argument against.** Suppose the existing tunnel can take a train every 2 minutes (30 trains an hour). Suppose also that each of the three lines has a street-level section that limits it to 10 trains an hour, and those limits remain after ST3 is built. Then three lines fit in the existing tunnel at their own limits, and a second tunnel adds no trains anywhere.
 
 **What it turns on:**
-1. **Each line's limit.** The Ballard to Tacoma Dome line runs at street level on Martin Luther King Jr. Way. If that section limits it to 10 trains an hour, Sound Transit's 5-minute peak cannot run on that line, with or without the new tunnel. The EIS does not address this.
+1. **Each line's limit.** The Ballard to Tacoma Dome line runs at street level on Martin Luther King Jr. Way. Secondary sources say SDOT has long treated a train every 6 minutes as the limit there, so that trains do not disrupt the traffic signal cycles and pedestrian crossings. The same sources say Link's own signals allow a train about every 90 seconds. If that is right, the 5-minute peak in the EIS table cannot run through Rainier Valley, with or without the new tunnel; Sound Transit's 2025 plan of 6 minutes is consistent with the limit. We have not found the limit in a Sound Transit or SDOT document. We have not checked the 2 Line's street-level crossings in Bel-Red, or whether the 3 Line has any.
 2. **"Reliably."** Scheduling 30 trains an hour through a tunnel whose limit is 30 leaves no recovery margin. Trains that come off street sections arrive bunched, and the lines merge at junctions on both sides of downtown. The practical limit is therefore below the signal minimum. That could cut the scheduled service a little, but it does not by itself call for a second tunnel.
 3. **Passenger volumes.** Trains cannot be longer than four cars (main body, p. 2-45), so once they are full, carrying more means running more trains. Sound Transit forecasts about three and a half times our station boardings. At our demand, crowding would not be the binding limit.
 
@@ -220,9 +222,9 @@ The largest benefit left out of the social return could be capacity in the downt
 
 None of these looks large enough to change the result above. The largest gap would then be growth: at Sound Transit's 2046 demand the benefit-cost ratio is still about 0.03.
 
-**To settle it,** two figures with sources are needed. Neither is in the EIS, and we have no source for the 2-minute or 10-trains-an-hour figures:
-- TODO: the shortest reliable time between trains in the existing tunnel
-- TODO: the train-per-hour limit on each line's street-level sections
+**To settle it,** two figures with primary sources are needed. Neither is in the EIS:
+- TODO: the shortest reliable time between trains in the existing tunnel. We have no source for 2 minutes. At Sound Transit's 2025 frequencies, the question is whether one tunnel could carry 30 trains an hour reliably.
+- TODO: the train-per-hour limit on each line's street-level sections, from a Sound Transit or SDOT document. For Rainier Valley we have only secondary sources for 6 minutes.
 
 Sound Transit's 2013–14 and 2025 tunnel studies are the likely source. With both figures, the network could be rebuilt for 2042, with the planned extensions and frequencies held to those limits, and the social return run again.
 
@@ -271,6 +273,8 @@ Sound Transit's 2013–14 and 2025 tunnel studies are the likely source. With bo
 | 3.1% real discount rate (sensitivity) | Minnesota DOT benefit-cost tables, Table A.1 (16 September 2024), https://dot.state.mn.us/planning/program/pdf/Table%20A.1%20SV%20L-ML-H%2016-Sep-2024.pdf (seen in a search summary only) | TODO | 2026-12-18 | TODO |
 | ST3 line plan through the two tunnels; the existing tunnel would not reliably serve downtown with every extension built (studied 2013-14 and 2025); 5-minute peak trains; trains of up to four cars | [Ballard Link Draft EIS dataset](../../datasets/sound-transit-ballard-link-draft-eis/README.md) | Main body section 1.2.2.2, p. 1-7; Table 2-2, p. 2-46; p. 2-45; Appendix M, p. M2-3 | 2026-12-18 | TODO |
 | The existing tunnel takes a train every 2 minutes; each line's street-level sections limit it to 10 trains an hour | A member's argument; no source yet | TODO | 2026-12-18 | TODO |
+| After the 1 Line is split, all three lines planned to run every 6 minutes at peak and 10 off-peak; the 2 Line and 3 Line combined every 3 minutes between Mariner and Chinatown-ID | Sound Transit, "System Performance and ST3 Policies Review", board presentation, 7 August 2025, https://www.soundtransit.org/st_sharepoint/download/sites/PRDA/FinalRecords/2025/Presentation%20-%20System%20Performance%20and%20ST3%20Policies%20Review%20-%2008-07-25.pdf | Slide 12, "Link service design: Post-spine segmentation" | 2026-12-18 | TODO |
+| SDOT has treated 6 minutes as the limit in Rainier Valley because of traffic signal cycles and pedestrian crossings; Link's signals allow trains about every 90 seconds | Secondary only, seen in a search summary: Seattle Transit Blog, "Automate Ballard Link", 25 February 2025, https://seattletransitblog.com/2025/02/25/automate-ballard-link/ | TODO: find a Sound Transit or SDOT document | 2026-12-18 | TODO |
 | Construction from 2032, opening 2042; operating and maintenance $120 to 130 million a year | [Ballard Link Draft EIS dataset](../../datasets/sound-transit-ballard-link-draft-eis/README.md) | Fact sheet p. i; main body p. 2-53 | 2026-12-17 | TODO |
 | King County Metro 2024 unlinked bus trips (motor bus directly operated and purchased, trolleybus) | [NTD King County Metro dataset](../../datasets/ntd-king-county-metro-cost-per-hour/README.md) | cost_per_hour.csv, unlinked_passenger_trips, 2024 | 2026-12-11 | TODO |
 | Value of time $19.40 an hour for personal travel (2023 dollars), scaled to Seattle incomes as $27.68 | [USDOT value of travel time dataset](../../datasets/usdot-value-of-travel-time/README.md); scaling as in the [transit service priorities analysis](../puget-sound-transit-service-priorities/README.md) | value_of_travel_time.csv | 2026-12-10 | TODO |
