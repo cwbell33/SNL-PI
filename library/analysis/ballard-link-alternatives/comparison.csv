@@ -1,0 +1,19 @@
+case,alternatives,cost_billion_2024,cost_vs_preferred_billion,new_transit_commuters,vs_preferred,net_commuter_hours_saved_per_weekday,hours_vs_preferred,hours_vs_preferred_pct,hours_lost_per_weekday,peak_hour_car_trips_change,sodo_to_ballard_min
+preferred,CID-3 DT-3a SIB-1 IBB-2b,19.0 to 21.5,0.0,1036,0,1309,0,0.0,838,-260.0,20.4
+IBB-1a,CID-3 DT-3a SIB-1 IBB-1a,19.1 to 21.7,0.15,1031,-5,1297,-12,-0.9,823,-258.7,20.4
+IBB-2a,CID-3 DT-3a SIB-1 IBB-2a,19.2 to 21.7,0.2,1043,7,1310,1,0.1,825,-261.3,20.4
+SIB-2+IBB-1b,CID-3 DT-3a SIB-2 IBB-1b,20.2 to 23.1,1.4,1080,44,1346,37,2.8,835,-264.0,20.3
+SIB-2+IBB-3,CID-3 DT-3a SIB-2 IBB-3,20.0 to 22.8,1.15,1083,47,1356,47,3.6,833,-266.8,20.2
+DT-4 (lowest cost),CID-3 DT-4 SIB-1 IBB-2b,17.4 to 19.9,-1.6,1037,1,1343,34,2.6,837,-274.5,19.3
+CID-1a+DT-3b,CID-1a DT-3b SIB-1 IBB-2b,20.4 to 23.4,1.65,1369,333,1770,461,35.2,689,-346.2,20.4
+CID-1b+DT-3b,CID-1b DT-3b SIB-1 IBB-2b,20.5 to 23.4,1.7,1331,295,1735,426,32.6,686,-338.6,20.4
+CID-1c+DT-3b,CID-1c DT-3b SIB-1 IBB-2b,20.4 to 23.3,1.6,1369,333,1770,461,35.2,689,-346.2,20.4
+CID-2a+DT-3b,CID-2a DT-3b SIB-1 IBB-2b,19.6 to 22.5,0.8,1366,330,1777,468,35.7,677,-345.1,20.4
+CID-2b+DT-3b,CID-2b DT-3b SIB-1 IBB-2b,19.8 to 22.7,1.0,1332,296,1737,429,32.7,681,-339.0,20.4
+CID-2c+DT-3b,CID-2c DT-3b SIB-1 IBB-2b,19.4 to 22.2,0.55,1366,330,1777,468,35.7,677,-345.1,20.4
+CID-2a+DT-1,CID-2a DT-1 SIB-1 IBB-2b,20.1 to 23.5,1.55,1274,238,1547,238,18.2,673,-325.2,20.3
+CID-2a+DT-2+SIB-3,CID-2a DT-2 SIB-3 IBB-2b,22.8 to 26.2,4.25,1303,267,1686,377,28.8,679,-328.2,20.4
+highest cost,CID-1a DT-2 SIB-3 IBB-1a,23.7 to 27.3,5.25,1294,258,1648,340,25.9,681,-323.0,20.4
+diagnostic CID-3+DT-3b,CID-3 DT-3b SIB-1 IBB-2b,,,1283,247,1665,356,27.2,751,-329.7,20.4
+diagnostic CID-2a+DT-3a,CID-2a DT-3a SIB-1 IBB-2b,,,1101,65,1407,98,7.5,761,-271.3,20.4
+diagnostic preferred without the Westlake transfer penalty,CID-3 DT-3a SIB-1 IBB-2b (no Westlake transfer penalty),,,1047,11,1326,18,1.3,825,-261.9,20.4

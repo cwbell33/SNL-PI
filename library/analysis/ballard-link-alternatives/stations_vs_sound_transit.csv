@@ -1,0 +1,11 @@
+station,model_morning_commuters_on_and_off,sound_transit_daily_boardings_2046,ratio
+International District/Chinatown,184,3200,0.058
+Midtown,3010,20200,0.149
+Westlake,4120,24500,0.168
+Denny,3338,11200,0.298
+South Lake Union,1264,8100,0.156
+Seattle Center,1323,8400,0.158
+Smith Cove,469,3400,0.138
+Interbay,478,4300,0.111
+Ballard,1668,12100,0.138
+all nine (rank correlation; total ratio),15854,95400,0.95; 0.166

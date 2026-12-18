@@ -1,0 +1,34 @@
+stop_key,station,new_station,morning_boardings,morning_alightings
+new_line:Ballard (IBB-2b),Ballard (IBB-2b),True,1736.9,164.2
+new_line:Interbay (IBB-2b),Interbay (IBB-2b),True,571.4,56.4
+new_line:Smith Cove (SIB-3),Smith Cove (SIB-3),True,422.5,204.6
+new_line:Seattle Center (DT-2),Seattle Center (DT-2),True,666.4,319.2
+new_line:South Lake Union (DT-2),South Lake Union (DT-2),True,94.2,933.4
+new_line:Denny (DT-2),Denny (DT-2),True,77.6,3209.4
+new_line:Westlake (DT-2),Westlake (DT-2),True,328.2,1474.5
+new_line:Midtown (DT-2),Midtown (DT-2),True,229.1,5787.5
+new_line:International District/Chinatown (CID-2a),International District/Chinatown (CID-2a),True,440.6,1183.6
+sound_transit:99256,SODO,False,305.4,880.1
+sound_transit:99111,SODO,False,188.2,641.5
+sound_transit:99240,Beacon Hill,False,655.4,50.9
+sound_transit:99121,Beacon Hill,False,27.7,107.1
+sound_transit:55860,Mount Baker,False,599.0,213.1
+sound_transit:55949,Mount Baker,False,35.7,26.6
+sound_transit:55778,Columbia City,False,448.5,29.9
+sound_transit:56039,Columbia City,False,37.4,23.3
+sound_transit:55656,Othello,False,843.8,19.5
+sound_transit:56159,Othello,False,67.4,14.3
+sound_transit:55578,Rainier Beach,False,1117.7,10.1
+sound_transit:56173,Rainier Beach,False,39.2,15.2
+sound_transit:99900,Tukwila Int'l Blvd,False,33.1,159.3
+sound_transit:99905,Tukwila Int'l Blvd,False,1370.4,353.9
+sound_transit:99903,SeaTac/Airport,False,570.7,169.3
+sound_transit:99904,SeaTac/Airport,False,7.5,146.6
+sound_transit:99913,Angle Lake,False,1897.4,87.0
+sound_transit:99914,Angle Lake,False,13.1,121.3
+sound_transit:S03-T1,Kent Des Moines,False,1239.7,11.0
+sound_transit:S03-T2,Kent Des Moines,False,24.5,20.1
+sound_transit:S05-T1,Star Lake,False,559.5,0.1
+sound_transit:S05-T2,Star Lake,False,9.1,1.2
+sound_transit:S07-T2,Federal Way Downtown,False,1595.3,102.0
+sound_transit:S07-T1,Federal Way Downtown,False,283.4,0.0

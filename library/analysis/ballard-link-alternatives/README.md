@@ -1,0 +1,126 @@
+---
+title: Ballard Link alternatives: commuters served and time saved against cost (Sound Transit Draft EIS, December 2026)
+type: analysis
+status: internal
+owner: cwbell33
+human_cleaned_by: TODO
+priority: mobility
+# topic (optional, for browsing): housing | transportation | public-safety | technology | economy | government | other
+topic: transportation
+# level (optional): city | county | regional | state | federal
+level: regional
+# kind: applied (uses an established framework) | descriptive
+kind: applied
+framework: Logit mode choice and user benefit (the change in the log-sum) from our commute mode-choice model, run on the transit network with each alternative's stations added
+framework_source: Small, K. A. and Rosen, H. S. (1981), "Applied welfare economics with discrete choice models", Econometrica 49(1), 105-130; Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis, MIT Press
+code: [build_lines.py, run_cases.py, compare.py]
+---
+
+## Bottom line
+
+- **Question:** Sound Transit's Draft EIS for the Ballard Link Extension (December 2026; comments due 9 February 2027) offers several alternatives in each of four segments, with capital costs from $17.4 to $27.0 billion end to end. How many more commuters, and how much commuter time, does each alternative buy for its cost?
+- **Answer so far:** On today's commute pattern, most choices change commuter benefits by a few percent while their costs differ by $1 to $5 billion. Three results stand out:
+  - **Merging the Denny and South Lake Union stations (DT-4)** is the cheapest whole line, $1.6 billion below the preferred one, and in our model loses no commuters. The trip is a minute faster, which offsets the lost station. Sound Transit's own forecast shows 5% fewer boardings in that segment.
+  - **The Prospect Street and 15th Avenue routes (SIB-2 with IBB-3 or IBB-1b)** cost $1.2 to $1.4 billion more than the preferred route for 3 to 4% more commuter time saved. Sound Transit forecasts no more riders.
+  - **Where the Chinatown-International District station goes matters through transfers.** The preferred Dearborn Street station (CID-3) has no transfer inside the station complex to today's station. In our model a shallow 5th Avenue station would add about 6% more commuters and 7% more time saved, with the downtown route held the same. Sound Transit's numbers point the same way. The deep stations (CID-1b, CID-2b) lose about 2% against their shallow twins and cost more.
+- **How sure we are:** Low to medium. The model reproduces Sound Transit's pattern of riders along the line (rank correlation 0.95 across the nine new stations). But it cannot resolve a station moving a few blocks, and it gives the opposite answer from Sound Transit on exactly those choices: Midtown's location, and 14th against 15th Avenue in Ballard (see Limitations). It counts only morning commutes, between census tracts, with today's homes, jobs and buses.
+- **Still open:** A finer geography (blocks instead of tracts) for the downtown stations; trips other than commutes; 2042 growth and bus restructures; moveable-bridge openings; costs to operate.
+
+## Finding
+
+Each case adds the line to our transit network as a branch of the 1 Line. The 1 Line's trains from the south continue at SODO into the new tunnel, and the rest of the 1 Line keeps running north from SODO through today's tunnel, so service there is unchanged. The [commute mode-choice model](../puget-sound-commute-mode-choice/README.md) then compares each morning commute between tracts with and without the line.
+
+**Measures:**
+- New transit commuters.
+- Net commuter hours saved each weekday morning: time gained minus time lost, in minutes of riding at each trip's length (the change in the log-sum, Small and Rosen 1981).
+- Morning commuters boarding and leaving at each station.
+
+Costs are the sum of the four segments' capital cost ranges ([Draft EIS Table 2-4](../../datasets/sound-transit-ballard-link-draft-eis/README.md), 2024 dollars). The EIS warns those ranges are not strictly additive; for the preferred line the sum, $19.0 to 21.5 billion, is close to its own end-to-end $19.1 to 21.5 billion.
+
+| Case | Cost ($ billion, 2024) | Cost vs preferred | New transit commuters | Net hours saved per weekday morning | vs preferred |
+| --- | --- | --- | --- | --- | --- |
+| **Preferred** (CID-3, DT-3a, SIB-1, IBB-2b) | 19.0 to 21.5 | | 1,036 | 1,309 | |
+| Elevated 14th Avenue, IBB-1a | 19.1 to 21.7 | +0.15 | 1,031 | 1,297 | -1% |
+| Tunnel 14th Avenue, IBB-2a | 19.2 to 21.7 | +0.20 | 1,043 | 1,310 | 0% |
+| Prospect St + elevated 14th Avenue, SIB-2 + IBB-1b | 20.2 to 23.1 | +1.40 | 1,080 | 1,346 | +3% |
+| Prospect St + 15th Avenue moveable bridge, SIB-2 + IBB-3 | 20.0 to 22.8 | +1.15 | 1,083 | 1,356 | +4% |
+| **Consolidated Denny/SLU, DT-4** (lowest cost) | 17.4 to 19.9 | **-1.60** | 1,037 | 1,343 | +3% |
+| 4th Avenue shallow, CID-1a + DT-3b | 20.4 to 23.4 | +1.65 | 1,369 | 1,770 | +35% [a] |
+| 4th Avenue deep, CID-1b + DT-3b | 20.5 to 23.4 | +1.70 | 1,331 | 1,735 | +33% [a] |
+| 4th Avenue shallower, CID-1c + DT-3b | 20.4 to 23.3 | +1.60 | 1,369 | 1,770 | +35% [a][b] |
+| 5th Avenue shallow, CID-2a + DT-3b | 19.6 to 22.5 | +0.80 | 1,366 | 1,777 | +36% [a] |
+| 5th Avenue deep, CID-2b + DT-3b | 19.8 to 22.7 | +1.00 | 1,332 | 1,737 | +33% [a] |
+| 5th Avenue diagonal, CID-2c + DT-3b | 19.4 to 22.2 | +0.55 | 1,366 | 1,777 | +36% [a][b] |
+| CID-2a + DT-1 | 20.1 to 23.5 | +1.55 | 1,274 | 1,547 | +18% [a] |
+| CID-2a + 6th Avenue/Mercer, DT-2 + SIB-3 | 22.8 to 26.2 | +4.25 | 1,303 | 1,686 | +29% [a] |
+| Highest cost (CID-1a, DT-2, SIB-3, IBB-1a) | 23.7 to 27.3 | +5.25 | 1,294 | 1,648 | +26% [a] |
+
+Diagnostic runs (not combinations the EIS studies) split the gap between the preferred route and the others:
+
+| Diagnostic | New transit commuters | Net hours | vs preferred |
+| --- | --- | --- | --- |
+| Preferred CID-3 with DT-3b's downtown route | 1,283 | 1,665 | +27% |
+| CID-2a with the preferred downtown route DT-3a | 1,101 | 1,407 | +7.5% |
+| Preferred, without the 0.75-minute longer Westlake transfer | 1,047 | 1,326 | +1.3% |
+
+[a] Most of this gap is the downtown route, not the Chinatown-ID station. DT-3b's Midtown Station (5th Avenue and Columbia Street) sits 190 m from the point that stands for a downtown tract with 46,000 jobs; DT-3a's Midtown Station (4th Avenue and James Street) is 510 m from it. Our tract geography cannot tell a 300 m station move from a real change in access, and Sound Transit's model, with smaller zones, ranks DT-3a's Midtown Station higher (20,200 daily boardings against 14,800). **We do not trust this part of the result.**
+
+[b] We could not place CID-1c and CID-2c differently from CID-1a and CID-2a, and the EIS gives no figure for their extra transfer or access time, so the model treats each pair as the same station. Sound Transit forecasts CID-2c far below CID-2a (8,800 against 18,100 station boardings).
+
+Files: [comparison.csv](comparison.csv), [cases.csv](cases.csv), and per case `results/scenario_<case>.csv` and `results/stations_<case>.csv`.
+
+**Reading it.**
+
+1. **Downtown (DT).**
+   - Dropping the South Lake Union station (DT-4) costs our model nothing: the station's commuters walk to Denny or Westlake instead, and everyone riding through gains a minute. Sound Transit's forecast has the segment's project stations at 66,200 daily boardings against 72,300 (8% fewer), and the whole segment at 153,700 against 161,300. Both models say any loss is small next to a $1.6 billion saving.
+   - DT-2 (6th Avenue and Mercer Street) is the dearest downtown route and does not beat DT-3b in our model.
+2. **South Interbay and the Salmon Bay crossing (SIB, IBB).**
+   - With the stations in the same places, a tunnel, a fixed bridge and a moveable bridge carry the same commuters; the moveable bridge's openings are not modelled.
+   - The 15th Avenue routes (IBB-3 with its moveable bridge, and IBB-1b) only connect to SIB-2, which costs $1.1 to 1.4 billion more than SIB-1. SIB-2's Prospect Street station adds 3 to 4% in our model and nothing in Sound Transit's (3,400 boardings for every South Interbay alternative). The elevated 14th Avenue route with a fixed bridge (IBB-1a) connects to SIB-1 and costs about the same as the preferred tunnel; its fixed bridge falls short of the Coast Guard's preliminary 205-foot clearance (EIS p. 2-41).
+   - 14th against 15th Avenue in Ballard is within 1% in our model and 4% in Sound Transit's. The two disagree on which is better, which is a sign the difference is below what either can measure.
+3. **Chinatown-ID (CID).**
+   - Held to the same downtown route, a shallow station on 5th Avenue (CID-2a) instead of Dearborn Street (CID-3) adds 65 commuters (6%) and 98 hours (7.5%) a morning. It also cuts the time lost by riders from the south, who in every alternative must change trains to reach today's tunnel: 761 hours lost against 838.
+   - Sound Transit's forecast agrees on direction: its proposed station has 3,200 boardings with CID-3 and 18,100 with CID-2a, and it says the differences mostly reflect where people transfer.
+   - Deep stations (CID-1b, CID-2b) add 1 to 2 minutes from street to platform (we use 1.5) and lose about 2% of hours against their shallow twins, and cost up to $0.2 billion more.
+   - The 4th Avenue stations cost $0.7 to 1.1 billion more than the matching 5th Avenue ones (midpoints) (the 4th Avenue South Viaduct rebuild, and roughly 6 more years of construction) and gain no commuters over them in our model.
+
+**Size.** Each morning the preferred line brings about 1,040 new transit commuters between tracts and saves about 1,300 net commuter hours (2,150 gained, 840 lost). These are a small part of what the line would carry, so they are for comparing alternatives, not for a benefit-cost ratio. Sound Transit forecasts 137,000 daily riders on the project in 2046 for all trips, and 15,000 more transit trips system-wide.
+
+## Local fit
+
+- **Station pattern matches Sound Transit's** ([stations_vs_sound_transit.csv](stations_vs_sound_transit.csv)). Morning commuters on and off at the nine new stations, preferred alternative, against Sound Transit's 2046 daily boardings (Appendix N.1, Tables 3-12 to 3-15):
+  - rank correlation 0.95
+  - ours is about 15% of theirs at most stations: Midtown 0.15, Westlake 0.17, South Lake Union 0.16, Seattle Center 0.16, Ballard 0.14
+  - Denny is higher (0.30) and the Chinatown-ID station lower (0.06)
+- **Differences between alternatives, segment by segment** ([segments_vs_sound_transit.csv](segments_vs_sound_transit.csv)):
+  - Both models agree that CID-3 draws the fewest, that deep stations draw fewer than their shallow twins, and that the South Interbay and Interbay/Ballard alternatives differ little.
+  - They disagree on the downtown routes: Sound Transit ranks DT-3a first and we rank it last, for the reason in note [a]. They also disagree on 14th against 15th Avenue.
+- **The model** is the commute mode-choice model as adopted on 2026-12-17 (time in logs, fitted to CTPP tract-to-tract commuting and ACS tract shares; [review](../puget-sound-commute-mode-choice/MODEL_REVIEW.md)). Its weights on waiting against riding and on transfers fall within the range found in the Jakarta bus rapid transit expansion (review, section 13), the closest natural-experiment evidence to these choices about transfers and station depth.
+- **The network without the line** reproduces the model's own base trips exactly: every one of 506,232 tract pairs has the same time.
+
+## Limitations
+
+- **Tract geography.** Every home and job is placed at its tract's activity point, and walking is a straight line from it, 1.25 times longer, at 3.6 km/h. A station moving one to three blocks (Midtown, Ballard on 14th or 15th Avenue, Smith Cove on Galer or Prospect Street) can move a whole tract in or out of easy reach. This is the main reason our answers on station placement differ from Sound Transit's.
+- **Morning commutes between tracts only,** with 2024 homes and jobs (LODES), 2020-2024 commuting shares (ACS) and January 2027 timetables. No trips to events, school or shopping; no 2042 growth or rezoning; no bus restructure around the new stations; no West Seattle, Everett or Tacoma Dome extensions. Absolute numbers are therefore far below Sound Transit's; the comparison between cases is the point.
+- **Running times are estimated.** The EIS gives one figure for all alternatives (Westlake to Ballard, 14 minutes, Table 3-11). We fitted the 1 Line's speed between stops and set the time per stop so the preferred line matches that figure; alternatives then differ only by where their stations are and how many there are. A longer route between the same stations is not counted.
+- **Station access and transfers.** Only what the EIS quantifies is modelled: 1 to 2 minutes extra at the deep Chinatown-ID stations (we use 1.5) and 0.5 to 1 minute longer Westlake transfers with DT-3a (we use 0.75). Otherwise a transfer is a walk between stations no more than 300 m apart, with no time for going up and down. The EIS says the 4th Avenue stations connect underground to today's southbound platform only, and the 5th Avenue stations to the northbound only; we do not separate directions.
+- **Line structure is simplified.** The new line keeps today's 1 Line frequency, and the old tunnel keeps today's service. In 2042 Sound Transit plans a 3 Line from West Seattle and more frequent trains; shorter waits would shrink the time lost by riders who must change trains, in every alternative.
+- **Costs.** Capital only, as ranges summed across segments. The cost of operating (EIS: $120 to 130 million a year, more with deep stations) and of extra vehicles is not included. Partner funding (the 4th Avenue Viaduct rebuild) is in the EIS figures.
+- **Losses are counted.** The model's scenario script drops pairs that lose time, which suits small changes where losses are noise. Here the losses are real (riders from the south now change trains), so the net figure adds them back.
+
+## Disclosure
+
+## Sources
+
+<!-- One row per factual claim. Retrieved is YYYY-MM-DD. 'Opened by' is the handle of the person who actually read it. -->
+
+| Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
+| --- | --- | --- | --- | --- |
+| Alternatives, stations, connections, capital costs, Sound Transit's 2046 boardings, Westlake to Ballard 14 minutes, deep-station and Westlake transfer times, 137,000 project riders and 15,000 more system trips, comment deadline | [Ballard Link Extension Draft EIS dataset](../../datasets/sound-transit-ballard-link-draft-eis/README.md) | alternatives.csv; stations.csv; st_station_boardings_2046.csv; the dataset's source rows | 2026-12-17 | TODO |
+| Station locations | Draft EIS station descriptions placed on OpenStreetMap (dataset's locate_stations.py) | stations_located.csv | 2026-12-17 | TODO |
+| Mode choice and commuter benefit | This repository: [commute mode-choice model](../puget-sound-commute-mode-choice/README.md), scenario_log.py | log_model_parameters.csv | 2026-12-17 | TODO |
+| Network with the new line | This repository: [transit map](../../maps/puget-sound-commute-transit-routes/README.md), transit_assign.py --new-line | raw/transit_skims_ble_*.csv | 2026-12-17 | TODO |
+| 1 Line scheduled times between stations | Sound Transit GTFS ([tract travel-time dataset](../../datasets/puget-sound-tract-travel-times/README.md)) | gtfs_sound_transit.zip, route 100479, stop_times.txt | 2026-12-08 | TODO |
+| Jobs at downtown tract points | [LODES 2024 tracts](../../datasets/puget-sound-commute-flows-lodes/README.md) | tracts.csv: jobs_held_by_region_residents, lat, lon | 2026-12-09 | TODO |
+| Log-sum change as logit user benefit | Small, K. A. and Rosen, H. S. (1981), "Applied welfare economics with discrete choice models", Econometrica 49(1), 105-130 | TODO page (not opened by our agent) | 2026-12-17 | TODO |
+| Logit mode choice | Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis, MIT Press | TODO page (not opened by our agent) | 2026-12-17 | TODO |
