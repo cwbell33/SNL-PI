@@ -103,6 +103,16 @@ code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, nonc
     - **Trips the model leaves out:** air travellers, visitors and students.
     - **Bus-to-rail transfers drawn too readily:** quickest-path routing sends riders to the nearest rail hub.
     - **Tract-point geography.**
+- **Where the overcounts come from: bus transfers** (fullday_link_stations.csv, model boardings split by how riders reached the platform; transit_assign.py writes the split in raw/stop_boardings<tag>.csv; 2026-12-18).
+  - **Lynnwood:** 9,256 weekday Link boardings in the model against 4,097 counted.
+    - Of the model's, 7,379 come off buses, 1,270 from park-and-ride and 607 on foot.
+    - PSRC's 2025 count found 1,727 cars parked at the Lynnwood garage and lots, so the model's park-and-ride figure is in the right range.
+    - The bus transfers alone are 1.8 times the station's whole count.
+  - **Mercer Island:** 2,092 off buses, 1,278 on foot and 182 from park-and-ride, against 1,274 counted in all.
+  - **South Bellevue:** 3,521 off buses, against 2,213 counted in all. The model has only 72 from park-and-ride, but PSRC counted 426 cars parked there.
+  - **Mountlake Terrace and Shoreline South** get most of their model riders off buses as well.
+  - So the model sends far too many bus riders onto Link at the hubs where buses end. A plausible cause is that a change from bus to train costs nothing in route choice, so a bus-and-train path wins whenever it saves a minute.
+  - **University of Washington and Stadium have no walk-up riders in the model at all.** No tract's starting point is within walking reach of either station, so every rider there arrives by bus. This is part of why UW has only 24% of its count.
 - **Station-type terms in route choice don't help** ([link_station_types.py](link_station_types.py), [link_station_fit.py](link_station_fit.py), [link_station_fit_grid.csv](link_station_fit_grid.csv), [link_station_fit_stations.csv](link_station_fit_stations.csv), 2026-12-18).
   - **The test:** stations were sorted by rules set in advance:
     - park-and-ride: a 2025 lot of 300 or more spaces within a 400 m walk (15 stations)
@@ -152,3 +162,4 @@ code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, nonc
 | Destination choice with a mode-choice log-sum; log-sum weight at most 1 | Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis, MIT Press | TODO page (not opened by our agent) | 2026-12-18 | TODO |
 | Link average weekday boardings, April, May and August 2026 | [Sound Transit Link boardings dataset](../../datasets/sound-transit-link-boardings/README.md) | link_boardings_monthly.csv | 2026-12-18 | TODO |
 | Link average weekday boardings by station, October 2026 | [Sound Transit Link boardings dataset](../../datasets/sound-transit-link-boardings/README.md) | station_boardings_monthly.csv | 2026-12-18 | TODO |
+| Cars parked at park-and-ride lots near Lynnwood City Center, Mercer Island and South Bellevue stations, 2025 | [PSRC park-and-ride lots dataset](../../datasets/psrc-park-and-ride-lots/README.md) (raw/, not committed) | occupancy, data_year 2025 | 2026-12-18 | TODO |

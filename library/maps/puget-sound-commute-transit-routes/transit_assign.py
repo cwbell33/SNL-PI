@@ -26,7 +26,8 @@ common stops.
 Writes into raw/ next to this file (not committed, because it is derived from the
 agencies' feeds; see the README):
 - ride_loads.csv: riders on each route pattern between consecutive stops;
-- stop_boardings.csv: riders boarding each route at each stop (for checks against agencies' station counts);
+- stop_boardings.csv: riders boarding each route at each stop, split by how they reached it (walking from the start,
+  from a park-and-ride lot, or off a bus, a train or another route), for checks against agencies' station counts;
 - stops.csv: stop locations;
 - graph_times.csv: quickest transit time between every pair of tracts on this network.
 And (committed): route_totals.csv, riders boarding and passenger-km by route;
@@ -674,7 +675,31 @@ def main():
             demand[tidx[h]][tidx[w]] = int(r["workers"]) * share[h]
 
     load = np.zeros(len(eu))
+    ACCESS = ["walk", "park_and_ride", "from_bus", "from_rail", "from_other"]  # how riders reached each boarding
+    access = np.zeros((len(eu), len(ACCESS)))
     times = np.full((T, T), np.inf)
+
+    def access_of(s, pred):
+        """How the path from this origin reached stop node s: walking from the start, from a park-and-ride lot, or off another
+        route (bus, rail or other), looking back past walks between stops."""
+        node = s
+        while True:
+            p = pred[node]
+            if p < 0:
+                return 0
+            e = np.searchsorted(keys, np.int64(p) * nxt + node)
+            k = kind[e]
+            if k == 2:
+                node = p
+                continue
+            if k == 0:
+                return 0
+            if k == 7:
+                return 1
+            if k == 5:
+                t_ = routes[patterns[pat_of[e]]["route"]]["type"]
+                return 3 if t_ in (0, 1, 2) else 2 if t_ == 3 else 4
+            return 4
     total = routed = total_p = routed_p = 0.0
 
     def route(src, dests, dist, pred):
@@ -692,7 +717,12 @@ def main():
             cur, w = p[more], w[more]
         if steps_f:
             f_, t_ = np.concatenate(steps_f), np.concatenate(steps_t)
-            np.add.at(load, np.searchsorted(keys, f_.astype(np.int64) * nxt + t_), np.concatenate(steps_w))
+            e_, w_ = np.searchsorted(keys, f_.astype(np.int64) * nxt + t_), np.concatenate(steps_w)
+            np.add.at(load, e_, w_)
+            b = kind[e_] == 3
+            if b.any():
+                cats = {sn: access_of(sn, pred) for sn in np.unique(f_[b])}
+                np.add.at(access, (e_[b], np.array([cats[sn] for sn in f_[b]])), w_[b])
         return all_, got
 
     for count, o in enumerate(range(T)):
@@ -753,15 +783,15 @@ def main():
         km = math.dist(sxy[a], sxy[b])
         rows.append([p["route"], p["dir"], k, used[a], used[b], round(load[e], 2), round(km, 3)])
         pkm[p["route"]] += load[e] * km
-    stop_board = defaultdict(float)  # boardings at each stop by route, for checks against agencies' station counts
+    stop_board = defaultdict(lambda: np.zeros(1 + len(ACCESS)))  # boardings at each stop by route, and how riders got there
     for e in np.flatnonzero(kind == 3):
         q = patterns[pat_of[e]]
         board[q["route"]] += load[e]
-        stop_board[(q["route"], q["stops"][pos_of[e]])] += load[e]
+        stop_board[(q["route"], q["stops"][pos_of[e]])] += np.concatenate([[load[e]], access[e]])
     with open(RAW / f"stop_boardings{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["route_key", "stop_key", "stop_name", "boardings"])
-        w.writerows([r, s, STOP_NAMES.get(s, s), round(v, 2)] for (r, s), v in sorted(stop_board.items()) if v > 0)
+        w.writerow(["route_key", "stop_key", "stop_name", "boardings"] + [f"boardings_{a}" for a in ACCESS])
+        w.writerows([r, s, STOP_NAMES.get(s, s)] + [round(x, 2) for x in v] for (r, s), v in sorted(stop_board.items()) if v[0] > 0)
     with open(RAW / f"ride_loads{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["route_key", "direction", "position", "from_stop", "to_stop", "riders", "km"])

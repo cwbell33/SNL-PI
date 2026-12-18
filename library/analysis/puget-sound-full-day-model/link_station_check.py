@@ -7,8 +7,9 @@ writes raw/stop_boardings_fd_base_<period>.csv next to transit_assign.py):
 
 Adds up the model's weekday boardings on the 1 and 2 Lines at each station over the six parts of the day (quickest paths on the
 clock), and sets them against Sound Transit's average weekday boardings in October 2026 (the dashboard month with the same stations
-as the model's January 2027 timetable). Writes fullday_link_stations.csv (each station) and prints the rank correlation, the
-total ratio and the ratio for groups of stations.
+as the model's January 2027 timetable). Writes fullday_link_stations.csv (each station, with the model's boardings split by how
+riders reached the platform: walking from where the trip starts, from a park-and-ride lot, off a bus, off another train, or off
+another route such as the monorail) and prints the rank correlation, the total ratio and the ratio for groups of stations.
 """
 from pathlib import Path
 
@@ -41,6 +42,9 @@ def main():
     model = pd.concat([pd.read_csv(RAW / f"stop_boardings_fd_base_{p}.csv") for p in PERIODS])
     model = model[model.route_key.isin(LINK)]
     model["station"] = model.stop_name.replace(RENAME)
+    parts = ["walk", "park_and_ride", "from_bus", "from_rail", "from_other"]
+    split = model.groupby("station")[[f"boardings_{a}" for a in parts]].sum().round()
+    split.columns = [f"model_{a}" for a in parts]
     m = model.groupby("station").boardings.sum().rename("model_weekday_boardings")
     st = pd.read_csv(ST)
     st = st[(st.year == MONTH[0]) & (st.month == MONTH[1])].set_index("station").average_weekday_boardings
@@ -52,7 +56,7 @@ def main():
     df["ratio"] = (df.model_weekday_boardings / df.sound_transit_average_weekday_boardings).round(3)
     df = df.sort_values("sound_transit_average_weekday_boardings", ascending=False)
     df.model_weekday_boardings = df.model_weekday_boardings.round()
-    df.reset_index(names="station").to_csv(HERE / "fullday_link_stations.csv", index=False, lineterminator="\n")
+    df.join(split).reset_index(names="station").to_csv(HERE / "fullday_link_stations.csv", index=False, lineterminator="\n")
     rho = df.model_weekday_boardings.rank().corr(df.sound_transit_average_weekday_boardings.rank())
     print(f"{len(df)} stations; rank correlation {rho:.2f}; model {df.model_weekday_boardings.sum():,.0f} against "
           f"{df.sound_transit_average_weekday_boardings.sum():,.0f} (ratio {df.model_weekday_boardings.sum() / df.sound_transit_average_weekday_boardings.sum():.2f})")
