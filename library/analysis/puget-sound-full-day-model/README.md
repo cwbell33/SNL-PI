@@ -126,6 +126,21 @@ code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, nonc
     - Capitol Hill to Northgate is still 54%.
   - About 1% of trips can't be routed: their point has no stop within the 1.2 km walk.
   - **The base model still uses tract points.** The access points are an option, and the mode choice's transit times are still from tract points.
+- **Jurisdiction dummies: transit use outside Seattle is lower than the model predicts** ([jurisdictions.py](jurisdictions.py), [tract_jurisdictions.csv](tract_jurisdictions.csv), [jurisdiction_fit.py](jurisdiction_fit.py), [jurisdiction_fit.csv](jurisdiction_fit.csv), [jurisdiction_fit_summary.csv](jurisdiction_fit_summary.csv), 2026-12-18).
+  - **The setup:** each tract is assigned to the city holding most of its workers and jobs, or to its county's unincorporated area. Cities with fewer than 8 tracts are pooled by county, giving 26 groups with Seattle as the base. A dummy for each other group entered the commute model (home tract, stage 2) and the non-commute model (origin tract). Those with |z| of 1.96 or more were kept and the models refitted.
+  - **Commute:**
+    - All 25 dummies are negative, from −0.40 (Bellevue, Redmond, Tacoma) to −0.97 (Edmonds, unincorporated Snohomish).
+    - The standard errors are scaled for overdispersion: tract shares vary 52 times more than a binomial of their worker counts allows. On that basis, 20 dummies are kept.
+    - On the third of tracts held out of the fit, the error in tract transit share falls from 5.25 to 5.04 points, and the correlation rises from 0.83 to 0.85.
+  - **Non-commute:**
+    - All 25 are negative, and 15 are kept. The kept set includes Lynnwood (−1.36), unincorporated Snohomish (−1.42) and smaller Snohomish cities (−2.08).
+    - Held-out log-likelihood per trip improves only slightly, from −0.1962 to −0.1953.
+    - Several kept dummies rest on very few transit trips. Edmonds has 2, University Place 3, smaller Snohomish cities 5 and smaller Pierce cities 6, so those estimates are fragile.
+  - **What it means:**
+    - Given travel times, density, income, household size and cars, people outside Seattle use transit less than the model predicts. That fits the overcount of suburban bus-to-rail transfers.
+    - The dummies don't say why. Possible reasons include parking that is free and plentiful (not in the model), walking environments, and who chooses to live where.
+    - Testing 25 dummies at 5% would flag about one by chance alone. The held-out improvement and the consistent sign are the stronger evidence.
+  - **Not yet in the full-day model or its routing.**
 - **Station-type terms in route choice don't help** ([link_station_types.py](link_station_types.py), [link_station_fit.py](link_station_fit.py), [link_station_fit_grid.csv](link_station_fit_grid.csv), [link_station_fit_stations.csv](link_station_fit_stations.csv), 2026-12-18).
   - **The test:** stations were sorted by rules set in advance:
     - park-and-ride: a 2025 lot of 300 or more spaces within a 400 m walk (15 stations)
