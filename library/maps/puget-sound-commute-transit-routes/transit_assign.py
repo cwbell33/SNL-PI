@@ -530,6 +530,8 @@ def main():
                     "a --tag. Also writes new_line_stations<tag>.csv, morning commuters boarding and leaving the train at each station")
     ap.add_argument("--new-line-through", default="sound_transit,1 Line,SODO", help="AGENCY,ROUTE,JUNCTION: the existing route whose "
                     "trains run onto the new line, and the stop where they leave it")
+    ap.add_argument("--access-points", help="CSV of tract, point_id, lat, lon, share_of_tract (access_points.py): start and end "
+                    "each tract's trips at these points, split by share, instead of at the tract's single point")
     ap.add_argument("--station-minutes", help="CSV of stop_name, minutes: minutes added to (or, if negative, taken off) each "
                     "boarding of a light rail train at the stops with that name, in how paths are chosen only. A boarding's cost "
                     "never goes below zero. Used to test station-type terms against station counts (full-day model, "
@@ -573,8 +575,35 @@ def main():
     tx, ty = to_m.transform([float(r["lon"]) for r in tr], [float(r["lat"]) for r in tr])
     txy = np.column_stack([np.asarray(tx), np.asarray(ty)]) / 1000
     T, S = len(names), len(used)
-    # Node numbers: home tracts, work tracts, stops, then one node per pattern stop (on board).
-    ON, DN, SN = 0, T, 2 * T
+    # Zones where trips start and end: each tract's point, or with --access-points the tract's access points, each taking its
+    # share of the tract's trips at both ends.
+    if args.access_points:
+        if args.skims:
+            raise SystemExit("--access-points does not write skims yet")
+        ti = {t: i for i, t in enumerate(names)}
+        pts = [r for r in csv.DictReader(open(args.access_points, newline="", encoding="utf-8")) if r["tract"] in ti]
+        have = {r["tract"] for r in pts}
+        zone_tract = np.array([ti[r["tract"]] for r in pts] + [i for i, t in enumerate(names) if t not in have])
+        zshare = np.array([float(r["share_of_tract"]) for r in pts] + [1.0] * (T - len(have)))
+        zx, zy = to_m.transform([float(r["lon"]) for r in pts], [float(r["lat"]) for r in pts])
+        zxy = np.vstack([np.column_stack([np.asarray(zx), np.asarray(zy)]) / 1000] +
+                        [txy[[i for i, t in enumerate(names) if t not in have]]])
+        print(f"Access points: {len(zone_tract):,} in {T} tracts")
+    else:
+        zone_tract, zshare, zxy = np.arange(T), np.ones(T), txy
+    Z = len(zone_tract)
+    zones_of = [np.flatnonzero(zone_tract == t) for t in range(T)]
+    to_tract = np.zeros((Z, T))
+    to_tract[np.arange(Z), zone_tract] = zshare
+
+    def tract_mean(v):
+        """Zone values to each tract's share-weighted mean over its zones that have one (inf where none do)."""
+        ok = np.isfinite(v)
+        num, den = np.where(ok, v, 0.0) @ to_tract, ok.astype(float) @ to_tract
+        return np.where(den > 0, num / np.where(den > 0, den, 1.0), np.inf)
+
+    # Node numbers: start zones, end zones, stops, then one node per pattern stop (on board).
+    ON, DN, SN = 0, Z, 2 * Z
     nxt = SN + S
     eu, ev, ew, kind, pat_of, pos_of = [], [], [], [], [], []
 
@@ -582,9 +611,9 @@ def main():
         eu.append(a); ev.append(b); ew.append(max(w, 1e-6)); kind.append(k); pat_of.append(p); pos_of.append(pos)
 
     stree = cKDTree(sxy)
-    for t, near in enumerate(stree.query_ball_point(txy, ACCESS_KM)):
+    for t, near in enumerate(stree.query_ball_point(zxy, ACCESS_KM)):
         for s in near:
-            w = walk_min(math.dist(txy[t], sxy[s])) + extra.get(used[s], 0.0)
+            w = walk_min(math.dist(zxy[t], sxy[s])) + extra.get(used[s], 0.0)
             edge(ON + t, SN + s, w, 0)
             edge(SN + s, DN + t, w, 1)
 
@@ -678,6 +707,11 @@ def main():
     ACCESS = ["walk", "park_and_ride", "from_bus", "from_rail", "from_other"]  # how riders reached each boarding
     access = np.zeros((len(eu), len(ACCESS)))
     times = np.full((T, T), np.inf)
+    times_sum, times_w = np.zeros((T, T)), np.zeros((T, T))
+
+    def split(dests):
+        """Tract destinations to zone destinations, by each zone's share."""
+        return {int(j): v * zshare[j] for d, v in dests.items() for j in zones_of[d]}
 
     def access_of(s, pred):
         """How the path from this origin reached stop node s: walking from the start, from a park-and-ride lot, or off another
@@ -725,19 +759,26 @@ def main():
                 np.add.at(access, (e_[b], np.array([cats[sn] for sn in f_[b]])), w_[b])
         return all_, got
 
-    for count, o in enumerate(range(T)):
-        dist, pred = dijkstra(G, indices=ON + o, return_predecessors=True)
-        times[o] = dist[DN:DN + T]
+    for count, i in enumerate(range(Z)):
+        o, h = zone_tract[i], zshare[i]
+        dist, pred = dijkstra(G, indices=ON + i, return_predecessors=True)
+        tm = tract_mean(dist[DN:DN + Z])
+        ok = np.isfinite(tm)
+        times_sum[o] += h * np.where(ok, tm, 0.0)
+        times_w[o] += h * ok
         if args.skims:
-            skim_rows.append(skim_origin(ON + o, o, dist, pred, DN, T, nxt, keys, attrs))
+            skim_rows.append(skim_origin(ON + i, o, dist, pred, DN, T, nxt, keys, attrs))
         if demand.get(o):
-            a, b = route(ON + o, demand[o], dist, pred)
+            a, b = route(ON + i, split({d: v * h for d, v in demand[o].items()}), dist, pred)
             total += a; routed += b
-        if count % 100 == 0:
-            print(f"  {count} of {T} tracts")
+        if count % 300 == 0:
+            print(f"  {count} of {Z} zones")
+    times = np.where(times_w > 0, times_sum / np.where(times_w > 0, times_w, 1.0), np.inf)
 
     if LN is not None:  # driving to transit
-        tot, parts, dists, preds = lot_trips(lots, G, LN, DN, T, nxt, keys, attrs)
+        tot, parts, dists, preds = lot_trips(lots, G, LN, DN, Z, nxt, keys, attrs)
+        if Z != T:  # each tract's share-weighted mean over its zones, for choosing lots
+            tot = np.array([tract_mean(row) for row in tot])
         by_lot = defaultdict(dict)
         use = np.zeros(len(lots["ids"]))
         if args.skims:
@@ -762,7 +803,7 @@ def main():
             fp.close()
             print(f"Wrote raw/pnr_skims{tag}.csv")
         for l, dests in by_lot.items():
-            route(LN + l, dests, dists[l], preds[l])
+            route(LN + l, split(dests), dists[l], preds[l])
 
     if args.skims:
         names_ = names
@@ -808,7 +849,7 @@ def main():
             w.writerow(["stop_key", "station", "new_station", "morning_boardings", "morning_alightings"])
             for st_ in sorted(set(on_) | set(off_), key=lambda x: -stops[x][0]):
                 w.writerow([st_, STOP_NAMES.get(st_, st_), st_.startswith("new_line:"), round(on_[st_], 1), round(off_[st_], 1)])
-    scenario = bool(args.new_line or args.station_minutes or args.speed_up or args.more_service or args.keep_stops or not default_paths or args.date or args.feeds_dir or args.window or args.pool_variants)  # a scenario leaves the base network's shared files alone
+    scenario = bool(args.new_line or args.access_points or args.station_minutes or args.speed_up or args.more_service or args.keep_stops or not default_paths or args.date or args.feeds_dir or args.window or args.pool_variants)  # a scenario leaves the base network's shared files alone
     if not scenario:
         write_route_headways(HERE / "route_headways.csv", routes, service)
     if not scenario:

@@ -104,6 +104,8 @@ Run with `transit_assign.py --speed-up scenarios/route48_bus_lanes.csv --skims -
 - **Terms.** The network comes from the agencies' feeds. King County's terms allow derived works with the credit line below; Sound Transit's terms (also covering the Community Transit and Pierce Transit files) don't say whether derived data may be republished (`TODO` a maintainer, as for the [travel-time dataset](../../datasets/puget-sound-tract-travel-times/README.md)). So the stop-by-stop loads stay in `raw/`; the maps and route totals here are summaries.
 
 
+**Access points option (2026-12-18).** `access_points.py` writes [access_points.csv](access_points.csv): one point per census block group, placed and weighted by its workers and jobs (LODES 2024). `transit_assign.py --access-points access_points.csv` then starts and ends each tract's trips at those points, split by weight, instead of at the tract's single point. It doesn't yet write skims.
+
 **Station-type test option (2026-12-18).** `transit_assign.py --station-minutes FILE` adds minutes to (or takes them off) each light rail boarding at the named stops, in route choice only. It's used by the full-day model's link_station_fit.py, which found these terms don't improve the fit to Sound Transit's station counts. Every run also writes `raw/stop_boardings<tag>.csv`, boardings by route and stop.
 
 ## Sources

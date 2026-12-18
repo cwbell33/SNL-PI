@@ -113,6 +113,19 @@ code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, nonc
   - **Mountlake Terrace and Shoreline South** get most of their model riders off buses as well.
   - So the model sends far too many bus riders onto Link at the hubs where buses end. A plausible cause is that a change from bus to train costs nothing in route choice, so a bus-and-train path wins whenever it saves a minute.
   - **University of Washington and Stadium have no walk-up riders in the model at all.** No tract's starting point is within walking reach of either station, so every rider there arrives by bus. This is part of why UW has only 24% of its count.
+- **Finer access: block-group access points** ([access_points.py](../../maps/puget-sound-commute-transit-routes/access_points.py), `transit_assign.py --access-points`, [fullday_link_stations_ap.csv](fullday_link_stations_ap.csv), 2026-12-18).
+  - **The change:** each tract's trips start and end at its block groups (2,738 points, about 3 a tract) instead of one point. Each point is placed and weighted by the workers and jobs in its blocks (LODES 2024). Rerouting the base day this way:
+  - **Metro routes improve:** rank correlation 0.83 to 0.86 on the same 106 routes.
+  - **The station pattern improves a little and ranks a little worse:** shape error 0.543 to 0.517, rank correlation 0.75 to 0.71 (SeaTac left out).
+  - **Downtown and the Eastside sort out better:**
+    - Symphony goes from 174% to 139%, Pioneer Square from 66% to 102%, BelRed from 16% to 100%, Spring District from 200% to 90%.
+    - Others overshoot instead: SODO goes from 143% to 19%, Stadium from 59% to 176%.
+  - **The main misses stay:**
+    - Lynnwood (220%), Mercer Island (274%) and South Bellevue (162%) are still bus transfers.
+    - University of Washington is still 26%: it gets almost no walk-up riders, because the nearest points are 0.8 to 1.1 km away and students aren't in LODES.
+    - Capitol Hill to Northgate is still 54%.
+  - About 1% of trips can't be routed: their point has no stop within the 1.2 km walk.
+  - **The base model still uses tract points.** The access points are an option, and the mode choice's transit times are still from tract points.
 - **Station-type terms in route choice don't help** ([link_station_types.py](link_station_types.py), [link_station_fit.py](link_station_fit.py), [link_station_fit_grid.csv](link_station_fit_grid.csv), [link_station_fit_stations.csv](link_station_fit_stations.csv), 2026-12-18).
   - **The test:** stations were sorted by rules set in advance:
     - park-and-ride: a 2025 lot of 300 or more spaces within a 400 m walk (15 stations)

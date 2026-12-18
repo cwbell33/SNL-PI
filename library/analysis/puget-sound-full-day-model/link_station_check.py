@@ -4,6 +4,8 @@ Run from the repository folder, after the base run's trips have been routed for 
 writes raw/stop_boardings_fd_base_<period>.csv next to transit_assign.py):
 
     python library/analysis/puget-sound-full-day-model/link_station_check.py
+    python library/analysis/puget-sound-full-day-model/link_station_check.py --tag _fd_ap   # trips routed from access points
+                                                                                          # (writes fullday_link_stations_ap.csv)
 
 Adds up the model's weekday boardings on the 1 and 2 Lines at each station over the six parts of the day (quickest paths on the
 clock), and sets them against Sound Transit's average weekday boardings in October 2026 (the dashboard month with the same stations
@@ -39,7 +41,10 @@ GROUPS = {
 
 
 def main():
-    model = pd.concat([pd.read_csv(RAW / f"stop_boardings_fd_base_{p}.csv") for p in PERIODS])
+    import sys
+    tag = sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else "_fd_base"
+    suffix = "" if tag == "_fd_base" else "_" + tag.split("_")[-1]
+    model = pd.concat([pd.read_csv(RAW / f"stop_boardings{tag}_{p}.csv") for p in PERIODS])
     model = model[model.route_key.isin(LINK)]
     model["station"] = model.stop_name.replace(RENAME)
     parts = ["walk", "park_and_ride", "from_bus", "from_rail", "from_other"]
@@ -56,7 +61,7 @@ def main():
     df["ratio"] = (df.model_weekday_boardings / df.sound_transit_average_weekday_boardings).round(3)
     df = df.sort_values("sound_transit_average_weekday_boardings", ascending=False)
     df.model_weekday_boardings = df.model_weekday_boardings.round()
-    df.join(split).reset_index(names="station").to_csv(HERE / "fullday_link_stations.csv", index=False, lineterminator="\n")
+    df.join(split).reset_index(names="station").to_csv(HERE / f"fullday_link_stations{suffix}.csv", index=False, lineterminator="\n")
     rho = df.model_weekday_boardings.rank().corr(df.sound_transit_average_weekday_boardings.rank())
     print(f"{len(df)} stations; rank correlation {rho:.2f}; model {df.model_weekday_boardings.sum():,.0f} against "
           f"{df.sound_transit_average_weekday_boardings.sum():,.0f} (ratio {df.model_weekday_boardings.sum() / df.sound_transit_average_weekday_boardings.sum():.2f})")
