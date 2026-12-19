@@ -120,11 +120,11 @@ The website's "Get involved" page opens a filled-in GitHub issue titled `[Join] 
    > Welcome! GitHub just emailed you an invitation to our research repository; accept it first. Then open https://github.com/cwbell33/SNL-PI/blob/main/START-HERE.md and pick your way in. The quickest, checking a claim, is free and needs nothing installed. The repository is public, so your contact details stay off it. Ask here if you get stuck.
 
 3. **If they added themselves,** approve their "Add … as a member" pull request when they post it. It changes only `governance/contributors.json` and gives them the `member` level.
-4. **To make someone a reviewer,** do both in one pull request:
-   - in `governance/contributors.json`, set their `reviews` to `["data"]`, `["claims"]` or both
-   - in `.github/CODEOWNERS`, add their username to the matching lines: `library/datasets/` for data, `library/questions/` for claims, and both for analysis, visualizations and maps
+4. **To make someone a reviewer,** use two pull requests, in this order:
+   - first, in `governance/contributors.json`, set their `reviews` to `["data"]`, `["claims"]` or both (and their `level`, if it changes), and merge it
+   - then, in `.github/CODEOWNERS`, add their username to the matching lines: `library/datasets/` for data, `library/questions/` for claims, and both for analysis, visualizations and maps
 
-   The checker refuses a code owner who isn't a registered reviewer of that kind.
+   The checker refuses a code owner who isn't a registered reviewer of that kind. On GitHub it reads reviewers from `main`, not from the pull request, so that no pull request can make its own reviewers: the code owners change fails until the first one has merged.
 
 ## Later: an organization
 
