@@ -1,7 +1,7 @@
 case,setting,transit_riders_hours_per_weekday,drivers_hours_per_weekday,induced_trips_per_weekday,induced_trip_hours_per_weekday,pv_benefits_billion,pv_capital_billion,pv_operating_billion,npv_billion,benefit_cost_ratio,break_even_hours_per_weekday,npv_vs_preferred_billion,pv_benefits_vs_preferred_billion,pv_costs_vs_preferred_billion
-preferred,main,2953,114.8,0,0,0.095,10.141,0.562,-10.607,0.009,343883,0.0,0.0,0.0
-DT-4 (lowest cost),main,2684,108.4,0,0,0.087,9.339,0.562,-9.815,0.009,318139,0.792,-0.008,-0.802
-SIB-2+IBB-3,main,3040,119.9,0,0,0.098,10.717,0.562,-11.18,0.009,362386,-0.573,0.003,0.576
-CID-2a+DT-3b,main,3930,144.0,0,0,0.127,10.541,0.562,-10.977,0.011,356755,-0.37,0.032,0.4
-CID-2b+DT-3b,main,3665,136.8,0,0,0.118,10.641,0.562,-11.085,0.011,359973,-0.478,0.023,0.5
-highest cost,main,3381,135.0,0,0,0.109,12.77,0.562,-13.222,0.008,428355,-2.615,0.014,2.629
+preferred,main,3865,135.7,0,0,0.125,10.141,0.562,-10.578,0.012,343883,0.0,0.0,0.0
+DT-4 (lowest cost),main,3630,129.7,0,0,0.117,9.339,0.562,-9.785,0.012,318139,0.793,-0.008,-0.802
+SIB-2+IBB-3,main,3967,141.2,0,0,0.128,10.717,0.562,-11.151,0.011,362386,-0.573,0.003,0.576
+CID-2a+DT-3b,main,4968,168.2,0,0,0.16,10.541,0.562,-10.944,0.014,356755,-0.366,0.035,0.4
+CID-2b+DT-3b,main,4680,160.4,0,0,0.151,10.641,0.562,-11.053,0.013,359973,-0.475,0.026,0.5
+highest cost,main,4400,159.0,0,0,0.142,12.77,0.562,-13.19,0.011,428355,-2.612,0.017,2.629

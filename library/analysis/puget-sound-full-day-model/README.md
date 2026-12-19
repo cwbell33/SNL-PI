@@ -13,16 +13,17 @@ level: regional
 kind: applied
 framework: Linked car-ownership, destination and mode-choice logits, with access log-sums carrying transit service into car ownership and destinations (the structure of PSRC's SoundCast, simplified to trips)
 framework_source: Train, K. (1980), "A structured logit model of auto ownership and mode choice", Review of Economic Studies 47(2), 357-370; Bowman, J. L. and Ben-Akiva, M. E. (2001), "Activity-based disaggregate travel demand model system with activity schedules", Transportation Research Part A 35(1), 1-28; Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis, MIT Press
-code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, noncommute_mode.py, noncommute_trips.py, fullday.py, benefits.py, induced.py]
+code: [core.py, accessibility.py, car_ownership.py, jurisdictions.py, jurisdiction_fit.py, commute_by_vehicles.py, noncommute_mode.py, noncommute_trips.py, fullday.py, benefits.py, induced.py, link_check.py, link_station_check.py]
 ---
 
 ## Bottom line
 
 - **Question:** Can our commute and non-commute models be joined into one weekday model? It would cover every trip purpose and every part of the day, with car ownership responding to transit, so service changes can be judged on all riders.
 - **Answer so far:** Yes, at a first, calibrated level. Households' car ownership is now an outcome of transit, car and walking access. The commute and non-commute mode choices both depend on it, and non-commute destinations depend on how easy they are to reach by car and transit. Calibrated to the PSRC survey's 2023 totals, the model reproduces Metro's weekday boardings route by route:
-  - rank correlation 0.83 to 0.84 over 106 routes
-  - the median route within 3% of Metro's count
-  - the total 23 to 28% high, mostly on the busiest RapidRide lines
+  - rank correlation 0.83 to 0.85 over 106 routes
+  - the median route 5 to 8% above Metro's count
+  - the total 27 to 32% high, mostly on the busiest RapidRide lines
+  - **Adopted 2026-12-18:** jurisdiction terms in both mode choices (every city and unincorporated area outside Seattle uses transit less than the other terms predict; see Local fit). Link station fit improved, the Metro total rose a little. The model before them is kept in the files ending `_before_jurisdictions`.
 - **How sure we are:** Low to medium.
   - The pieces are each fitted or calibrated to local data and checked on data they were not fitted to.
   - The car-ownership response to access is uncertain by a factor of four (the survey says 1.07, the census 0.27) and is partly self-selection. Forecasts use the census-sized effect, with the survey's as a high case.
@@ -74,19 +75,21 @@ code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, nonc
 
   | Routing | Rank correlation, 106 routes | Model / Metro, total | Median route |
   | --- | --- | --- | --- |
-  | Quickest on the clock | 0.83 | 1.28 | 1.03 |
-  | Waiting and walking 1.5 times, 5 minutes a transfer | 0.84 | 1.23 | 1.02 |
+  | Quickest on the clock | 0.83 | 1.32 | 1.08 |
+  | Waiting and walking 1.5 times, 5 minutes a transfer | 0.85 | 1.27 | 1.05 |
+
+  With the jurisdiction terms adopted on 2026-12-18. Before them: 0.83, 1.28, 1.03 and 0.84, 1.23, 1.02 ([fullday_route_check_before_jurisdictions.csv](fullday_route_check_before_jurisdictions.csv)).
 
   - The busiest RapidRide lines come out 1.4 to 2.3 times Metro's counts. Routing every trip on one best path piles riders onto fast, frequent lines.
   - Some busy local routes come out low: route 7 at 0.63, and the A Line at 0.50.
   - With the morning commute model alone, the rank correlation was 0.80.
-- **Link against Sound Transit's counts** ([link_check.py](link_check.py), [fullday_link_check.csv](fullday_link_check.csv), 2026-12-18). The model puts 122,700 weekday boardings on the 1 and 2 Lines; with waits and walks weighted, 104,800.
+- **Link against Sound Transit's counts** ([link_check.py](link_check.py), [fullday_link_check.csv](fullday_link_check.csv), 2026-12-18). The model puts 122,700 weekday boardings on the 1 and 2 Lines; with waits and walks weighted, 104,100.
   - Sound Transit's average weekday in April, May and August 2026 was 159,900 ([Link boardings dataset](../../datasets/sound-transit-link-boardings/README.md)). These are the months after the 2 Line began crossing the lake, leaving out the World Cup months.
-  - So **the model has 77% of Link's riders (66% weighted), while it has 128% of Metro's bus riders**: it draws too few riders to rail relative to buses.
+  - So **the model has 77% of Link's riders (65% weighted), while it has 132% of Metro's bus riders**: it draws too few riders to rail relative to buses. (Before the jurisdiction terms: 77%, 66% and 128%.)
   - Two likely reasons:
     - Trips it leaves out: the airport, visitors, events and anyone from outside the three counties.
     - No preference for rail over bus beyond time: the mode and route choices see only minutes.
-- **Station by station** ([link_station_check.py](link_station_check.py), [fullday_link_stations.csv](fullday_link_stations.csv)). Against Sound Transit's October 2026 average weekday at 39 stations, read from its ridership dashboard: rank correlation 0.70, and the model has 73% of the boardings. The pattern is clear:
+- **Station by station** ([link_station_check.py](link_station_check.py), [fullday_link_stations.csv](fullday_link_stations.csv)). Against Sound Transit's October 2026 average weekday at 39 stations, read from its ridership dashboard: rank correlation 0.72, and the model has 73% of the boardings (with the jurisdiction terms; 0.70 before). The station figures below, and the tests under them, are from the model before the jurisdiction terms ([fullday_link_stations_before_jurisdictions.csv](fullday_link_stations_before_jurisdictions.csv)); with them, Lynnwood is 173% of its count and South Bellevue 141%. The pattern is clear:
   - **Too few at stations people walk to and at special trip generators:**
     - SeaTac/Airport: 14%
     - University of Washington: 24%
@@ -163,7 +166,10 @@ code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, nonc
     - **What changes:** fewer suburban transit trips, so less overcounting at Lynnwood and South Bellevue. The totals are held to the survey, so riders move toward Seattle and the 1 Line south. North of Northgate falls from 127% to 110%.
     - **What doesn't:** Mercer Island, the University of Washington, the airport and the shortfall from Capitol Hill to Northgate.
     - **Standard errors:** in the commute refit they come from the curvature of the likelihood, not scaled for overdispersion, so they are too small. The kept set came from jurisdiction_fit.py, where they were scaled.
-    - **Not yet adopted:** the Ballard Link and other results still use the published model.
+    - **Adopted on 2026-12-18.**
+      - The commute and non-commute mode parameters, the destination parameters, the calibration and the attendance factors were refitted, and the base day rerun and routed.
+      - The Ballard Link full-day cases, benefits and social return, and the Link capacity scenarios, were rerun too.
+      - The model before the terms is kept in the files ending `_before_jurisdictions`.
 - **Station-type terms in route choice don't help** ([link_station_types.py](link_station_types.py), [link_station_fit.py](link_station_fit.py), [link_station_fit_grid.csv](link_station_fit_grid.csv), [link_station_fit_stations.csv](link_station_fit_stations.csv), 2026-12-18).
   - **The test:** stations were sorted by rules set in advance:
     - park-and-ride: a 2025 lot of 300 or more spaces within a 400 m walk (15 stations)

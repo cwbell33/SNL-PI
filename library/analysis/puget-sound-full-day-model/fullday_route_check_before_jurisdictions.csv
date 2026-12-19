@@ -1,0 +1,3 @@
+routes_matched,rank_correlation,model_boardings,metro_rides,ratio_total,median_route_ratio,path_weights,boardings_all_routes
+106,0.83,328018,256620,1.278,1.025,"1,1,0",620189.0
+106,0.843,315707,256620,1.23,1.015,"1.5,1.5,5",568688.0

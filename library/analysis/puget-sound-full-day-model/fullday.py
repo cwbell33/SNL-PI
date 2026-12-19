@@ -101,10 +101,12 @@ def commute(names, peak_tag, workers):
     mc.PNR_SKIMS = mc.PNR_SKIMS.with_name(f"pnr_skims{peak_tag}.csv")
     d = mc.load()
     assert [str(t) for t in d["names"]] == list(names)
-    cols = lt.PAIR + lt.HOME + ["park_and_ride_constant"]
-    X, ok = lt.lm.design(d, cols)
     pub = {r["term"]: float(r["coefficient"]) for r in lt.csv.DictReader(open(core.MODE / "log_model_parameters.csv", encoding="utf-8"))}
     st2 = {r["term"]: float(r["coefficient"]) for r in read_csv(f"commute_by_vehicles_parameters{core.SUFFIX}.csv")}
+    jt = [k for k in st2 if k.startswith("j_")]
+    core.add_commute_jurisdictions(d, jt)
+    cols = lt.PAIR + lt.HOME + jt + ["park_and_ride_constant"]
+    X, ok = lt.lm.design(d, cols)
     theta = np.array([st2.get("constant", pub["constant"])] + [st2[c] if c in st2 else pub[c] for c in cols])
     gamma = {"none": st2["no_vehicle"], "one": st2["one_vehicle"], "two_or_more": 0.0}
     n = len(names)

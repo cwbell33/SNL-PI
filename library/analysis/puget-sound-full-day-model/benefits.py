@@ -38,11 +38,14 @@ def _load(tag):
 def commute_hours(names, peak_tag, workers):
     d0, d1 = _load("_alld"), _load(peak_tag)
     assert np.array_equal(d0["oi"], d1["oi"]) and np.array_equal(d0["dj"], d1["dj"])
-    cols = lt.PAIR + lt.HOME + ["park_and_ride_constant"]
-    X0, ok0 = lt.lm.design(d0, cols)
-    X1, ok1 = lt.lm.design(d1, cols)
     pub = {r["term"]: float(r["coefficient"]) for r in lt.csv.DictReader(open(core.MODE / "log_model_parameters.csv", encoding="utf-8"))}
     st2 = {r["term"]: float(r["coefficient"]) for r in fd.read_csv(f"commute_by_vehicles_parameters{fd.core.SUFFIX}.csv")}
+    jt = [k for k in st2 if k.startswith("j_")]
+    core.add_commute_jurisdictions(d0, jt)
+    core.add_commute_jurisdictions(d1, jt)
+    cols = lt.PAIR + lt.HOME + jt + ["park_and_ride_constant"]
+    X0, ok0 = lt.lm.design(d0, cols)
+    X1, ok1 = lt.lm.design(d1, cols)
     theta = np.array([st2.get("constant", pub["constant"])] + [st2[c] if c in st2 else pub[c] for c in cols])
     gamma = {"none": st2["no_vehicle"], "one": st2["one_vehicle"], "two_or_more": 0.0}
     b_ride = abs(theta[1 + cols.index("ln_ride_min")])

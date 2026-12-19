@@ -40,6 +40,7 @@ import noncommute_mode as nm  # noqa: E402
 import fit_noncommute as fn  # noqa: E402
 
 Z = 1.96
+BASE_NC = [c for c in nm.COLS if not c.startswith("j_")]  # the non-commute model before the dummies were adopted
 
 
 def groups():
@@ -138,11 +139,11 @@ def noncommute(j, names, col):
     for g in names:
         t[col[g]] = (og == g).astype(float)
     dums = [col[g] for g in names]
-    m_all = fn.fit(t, nm.COLS + dums, "all dummies")
+    m_all = fn.fit(t, BASE_NC + dums, "all dummies")
     terms = dict(zip(m_all["terms"], zip(m_all["coef"], m_all["se"])))
     kept = [g for g in names if abs(terms[col[g]][0] / terms[col[g]][1]) >= Z and t[col[g]].sum() > 0]
-    m_k = fn.fit(t, nm.COLS + [col[g] for g in kept], "kept")
-    m_0 = fn.fit(t, nm.COLS, "published")
+    m_k = fn.fit(t, BASE_NC + [col[g] for g in kept], "kept")
+    m_0 = fn.fit(t, BASE_NC, "published")
     kt = dict(zip(m_k["terms"], m_k["coef"]))
     # held out: five folds of households
     hh = t.household_id.unique()
@@ -159,7 +160,7 @@ def noncommute(j, names, col):
             ll += float((yk * -np.logaddexp(0, -u) + (1 - yk) * -np.logaddexp(0, u)).sum())
             n += len(yk)
         return ll / n
-    cv0, cvk = cv(nm.COLS), cv(nm.COLS + [col[g] for g in kept])
+    cv0, cvk = cv(BASE_NC), cv(BASE_NC + [col[g] for g in kept])
     rows = []
     for g in names:
         b, s = terms[col[g]]

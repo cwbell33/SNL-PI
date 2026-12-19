@@ -29,6 +29,10 @@ MODE = LIB / "analysis" / "puget-sound-commute-mode-choice"
 VEH = LIB / "datasets" / "puget-sound-tract-vehicles-available" / "raw" / "vehicles_available_full.csv"
 sys.path.insert(0, str(MODE))
 import log_time_fit as lt  # noqa: E402
+sys.path.insert(0, str(HERE))
+import core  # noqa: E402
+
+JUR = core.kept_jurisdictions("commute")  # home-tract jurisdiction dummies (jurisdiction_fit.py; adopted 2026-12-18)
 
 GROUPS = {"none": ["0"], "one": ["1"], "two_or_more": ["2", "3plus"]}
 SUFFIX = ""  # output files of a model variant (jurisdiction_variant.py sets "_j")
@@ -47,7 +51,8 @@ def counts(names):
 def setup():
     d, *_ = lt.load()
     names = [str(t) for t in d["names"]]
-    cols = lt.PAIR + lt.HOME + ["park_and_ride_constant"]
+    core.add_commute_jurisdictions(d, JUR)
+    cols = lt.PAIR + lt.HOME + JUR + ["park_and_ride_constant"]
     X, ok = lt.lm.design(d, cols)
     with open(MODE / "log_model_parameters.csv", newline="", encoding="utf-8") as f:
         pub = {r["term"]: float(r["coefficient"]) for r in csv.DictReader(f)}
@@ -73,8 +78,8 @@ def main():
     obs = counts(names)
     _, usable = lt.mc.fit_tracts(d)
     col = {c: k + 1 for k, c in enumerate(cols)}
-    free_names = ["constant"] + lt.HOME + ["park_and_ride_constant", "no_vehicle", "one_vehicle"]
-    free_idx = [0] + [col[c] for c in lt.HOME + ["park_and_ride_constant"]]
+    free_names = ["constant"] + lt.HOME + JUR + ["park_and_ride_constant", "no_vehicle", "one_vehicle"]
+    free_idx = [0] + [col[c] for c in lt.HOME + JUR + ["park_and_ride_constant"]]
 
     def unpack(t):
         th = theta0.copy()

@@ -24,7 +24,7 @@ code: [build_lines.py, run_cases.py, compare.py, fullday_cases.py, fullday_compa
   - **The Prospect Street and 15th Avenue routes (SIB-2 with IBB-3 or IBB-1b)** cost $1.2 to $1.4 billion more than the preferred route for 3 to 4% more commuter time saved. Sound Transit forecasts no more riders.
   - **Where the Chinatown-International District station goes matters through transfers.** The preferred Dearborn Street station (CID-3) has no transfer inside the station complex to today's station. In our model a shallow 5th Avenue station would add about 6% more commuters and 7% more time saved, with the downtown route held the same. Sound Transit's numbers point the same way. The deep stations (CID-1b, CID-2b) lose about 2% against their shallow twins and cost more.
 - **How sure we are:** Low to medium. The model reproduces Sound Transit's pattern of riders along the line (rank correlation 0.95 across the nine new stations). But it cannot resolve a station moving a few blocks, and it gives the opposite answer from Sound Transit on exactly those choices: Midtown's location, and 14th against 15th Avenue in Ballard (see Limitations). It counts only morning commutes, between census tracts, with today's homes, jobs and buses.
-- **Full day (2026-12-18):** with every trip purpose and part of the weekday, and car ownership responding, the ranking mostly holds. Merging Denny and South Lake Union (DT-4) now costs about 6% of new riders, because the South Lake Union station serves trips other than commutes. The Prospect Street route still buys only about 5% more riders for over $1 billion (see "The full day" below).
+- **Full day (2026-12-18):** with every trip purpose and part of the weekday, and car ownership responding, the ranking mostly holds. Merging Denny and South Lake Union (DT-4) now costs about 4% of new riders, because the South Lake Union station serves trips other than commutes. The Prospect Street route still buys only about 4% more riders for over $1 billion (see "The full day" below).
 - **Still open:** A finer geography (blocks instead of tracts) for the downtown stations; 2042 growth and bus restructures; moveable-bridge openings; costs to operate.
 
 ## Finding
@@ -91,27 +91,32 @@ Files: [comparison.csv](comparison.csv), [cases.csv](cases.csv), and per case `r
 
 The [full-day model](../puget-sound-full-day-model/README.md) adds trips other than commuting (from the PSRC household travel survey), every part of the weekday, and car ownership that responds to transit access. Each case's line is built into the network for all six parts of the day ([fullday_cases.py](fullday_cases.py), [fullday_compare.py](fullday_compare.py), [fullday_comparison.csv](fullday_comparison.csv)).
 
+**Rerun 2026-12-18 with the full-day model's jurisdiction terms** (transit use outside Seattle lower than the other terms predict; see that model's README).
+- More of the model's riders are now in Seattle, where the line runs. So every case gains riders and hours: the preferred line goes from 3,423 to 4,058 new trips, and from 2,953 to 3,865 net hours a weekday.
+- The benefit-cost ratio goes from 0.009 to 0.012.
+- The ranking of alternatives and the cost differences between them are unchanged.
+
 New weekday transit trips use the main car-ownership setting; the range runs from no ownership response to the survey's full effect.
 
 | Case | Cost vs preferred ($ billion) | New weekday transit trips (range) | vs preferred | Commutes / other trips | Households giving up a vehicle | Weekday boardings at the new stations |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Preferred** (CID-3, DT-3a, SIB-1, IBB-2b) | | 3,423 (3,387 to 3,543) | | 1,039 / 2,384 | 147 | 27,116 |
-| **DT-4**, consolidated Denny/SLU (lowest cost) | -1.60 | 3,227 (3,197 to 3,333) | -6% | 1,044 / 2,183 | 145 | 26,452 |
-| SIB-2 + IBB-3, Prospect St and 15th Avenue bridge | +1.15 | 3,581 (3,540 to 3,719) | +5% | 1,091 / 2,490 | 166 | 27,629 |
-| CID-2a + DT-3b | +0.80 | 4,264 (4,197 to 4,484) | +25% [a] | 1,408 / 2,856 | 218 | 31,214 |
-| CID-2b + DT-3b (deep) | +1.00 | 4,055 (3,993 to 4,259) | +18% [a] | 1,370 / 2,685 | 204 | 30,432 |
-| Diagnostic: CID-2a with the preferred downtown route | | 3,695 (3,645 to 3,860) | +8% | 1,119 / 2,577 | 180 | 28,391 |
-| Highest cost (CID-1a, DT-2, SIB-3, IBB-1a) | +5.25 | 4,001 (3,946 to 4,181) | +17% [a] | 1,333 / 2,667 | 191 | 28,876 |
+| **Preferred** (CID-3, DT-3a, SIB-1, IBB-2b) |  | 4,058 (4,027 to 4,165) |  | 1,122 / 2,936 | 147 | 29,004 |
+| **DT-4**, consolidated Denny/SLU (lowest cost) | -1.60 | 3,879 (3,855 to 3,970) | -4% | 1,122 / 2,756 | 145 | 28,339 |
+| SIB-2 + IBB-3, Prospect St and 15th Avenue bridge | +1.15 | 4,231 (4,195 to 4,353) | +4% | 1,176 / 3,055 | 166 | 29,529 |
+| CID-2a + DT-3b | +0.80 | 5,005 (4,943 to 5,207) | +23% [a] | 1,503 / 3,502 | 218 | 33,364 |
+| CID-2b + DT-3b (deep) | +1.00 | 4,778 (4,721 to 4,964) | +18% [a] | 1,464 / 3,314 | 204 | 32,562 |
+| Diagnostic: CID-2a with the preferred downtown route |  | 4,357 (4,312 to 4,510) | +7% | 1,203 / 3,155 | 180 | 30,310 |
+| Highest cost (CID-1a, DT-2, SIB-3, IBB-1a) | +5.25 | 4,730 (4,682 to 4,891) | +17% [a] | 1,420 / 3,311 | 191 | 30,834 |
 
 [a] As in the morning-commute table, most of this is the Midtown station's position downtown, which our tract geography cannot be trusted on.
 
 **Reading it.**
 
-1. **Most of the line's riders already ride transit.** The preferred line carries about 27,100 boardings a weekday at its new stations but adds only about 3,400 transit trips. The rest move from buses and the existing tunnel. Sound Transit's forecast has the same shape: 137,000 riders on the project and 15,000 more trips system-wide in 2046.
-2. **Trips other than commuting are two thirds of the new riders** (2,384 of 3,423). This is why the full day changes the answer on DT-4: the morning commute model found no loss from merging the Denny and South Lake Union stations, but other trips to South Lake Union lose 201 riders (8% of the other-trip gain). For $1.6 billion less, DT-4 still costs only 196 riders a weekday (6%) in our model; Sound Transit's forecast has its project stations 8% lower.
-3. **The Prospect Street route** (SIB-2 with the 15th Avenue moveable bridge) adds 158 riders (5%) for $1.15 billion more.
-4. **The Chinatown-ID station:** with the downtown route held the same, a shallow 5th Avenue station adds 8% (272 riders), about what the morning commute showed (7.5% of hours). The deep version (CID-2b) has 5% fewer new riders than the shallow one (4,055 against 4,264, both with DT-3b).
-5. **Car ownership responds only a little.** 147 households give up a vehicle with the preferred line at the main setting, 618 at the high one. Their trips are a small part of any case's new riders: the range from no response to the full survey effect is -1% to +4% of the main figure.
+1. **Most of the line's riders already ride transit.** The preferred line carries about 29,000 boardings a weekday at its new stations but adds only about 4,100 transit trips. The rest move from buses and the existing tunnel. Sound Transit's forecast has the same shape: 137,000 riders on the project and 15,000 more trips system-wide in 2046.
+2. **Trips other than commuting are nearly three quarters of the new riders** (2,936 of 4,058). This is why the full day changes the answer on DT-4: the morning commute model found no loss from merging the Denny and South Lake Union stations, but trips other than commutes lose 180 riders (6% of their gain). For $1.6 billion less, DT-4 still costs only 179 riders a weekday (4%) in our model; Sound Transit's forecast has its project stations 8% lower.
+3. **The Prospect Street route** (SIB-2 with the 15th Avenue moveable bridge) adds 173 riders (4%) for $1.15 billion more.
+4. **The Chinatown-ID station:** with the downtown route held the same, a shallow 5th Avenue station adds 7% (299 riders), about what the morning commute showed (7.5% of hours). The deep version (CID-2b) has 5% fewer new riders than the shallow one (4,778 against 5,005, both with DT-3b).
+5. **Car ownership responds only a little.** 147 households give up a vehicle with the preferred line at the main setting, 618 at the high one. Their trips are a small part of any case's new riders: the range from no response to the full survey effect is -1% to +3% of the main figure.
 
 **Time saved for all riders, against cost and net new trips** ([fullday_benefits.py](fullday_benefits.py), [fullday_benefits.csv](fullday_benefits.csv)).
 
@@ -119,19 +124,19 @@ Riders' net hours saved per weekday cover every commute and other trip the full-
 
 | Case | Cost vs preferred ($ billion) | Net new weekday transit trips | Riders' net hours saved per weekday (commutes / other) | Value per year ($ million) | Capital cost per net new weekday trip ($ million) | Capital cost per weekday hour saved ($ million) |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Preferred** | | 3,423 | 2,953 (1,436 / 1,517) | 20.4 | 5.9 | 6.9 |
-| **DT-4** (lowest cost) | -1.60 | 3,227 | 2,684 (1,456 / 1,228) | 18.6 | 5.8 | 6.9 |
-| SIB-2 + IBB-3 | +1.15 | 3,581 | 3,040 (1,505 / 1,535) | 21.0 | 6.0 | 7.0 |
-| CID-2a + DT-3b [a] | +0.80 | 4,264 | 3,930 (2,002 / 1,927) | 27.2 | 4.9 | 5.4 |
-| CID-2b + DT-3b [a] | +1.00 | 4,055 | 3,665 (1,950 / 1,715) | 25.4 | 5.2 | 5.8 |
-| Diagnostic: CID-2a with the preferred downtown route | | 3,695 | 3,338 (1,566 / 1,771) | 23.1 | | |
-| Highest cost [a] | +5.25 | 4,001 | 3,381 (1,866 / 1,515) | 23.4 | 6.4 | 7.5 |
+| **Preferred** |  | 4,058 | 3,865 (1,636 / 2,229) | 26.7 | 5.0 | 5.2 |
+| **DT-4** (lowest cost) | -1.60 | 3,879 | 3,630 (1,651 / 1,979) | 25.1 | 4.8 | 5.1 |
+| SIB-2 + IBB-3 | +1.15 | 4,231 | 3,967 (1,709 / 2,258) | 27.5 | 5.1 | 5.4 |
+| CID-2a + DT-3b [a] | +0.80 | 5,005 | 4,968 (2,222 / 2,746) | 34.4 | 4.2 | 4.2 |
+| CID-2b + DT-3b [a] | +1.00 | 4,778 | 4,680 (2,168 / 2,511) | 32.4 | 4.5 | 4.5 |
+| Diagnostic: CID-2a with the preferred downtown route |  | 4,357 | 4,297 (1,769 / 2,527) | 29.7 |  |  |
+| Highest cost [a] | +5.25 | 4,730 | 4,400 (2,066 / 2,334) | 30.4 | 5.4 | 5.8 |
 
-- **Riders gain and lose.** The preferred line saves riders 6,650 hours a weekday and costs others 3,690, so the net is 2,950. Most of the loss is riders from the south, who in every case must change trains to reach today's tunnel. The Chinatown-ID stations with a transfer in the complex cut that loss to about 3,450.
-- **DT-4** gives up 270 hours a weekday ($1.9 million a year) and 196 new trips for $1.6 billion less. The saving equals about 860 years of the lost value, before discounting.
-- **SIB-2 + IBB-3** buys 87 more hours a weekday for $1.15 billion more, about 1,900 years of that extra value.
-- **A shallow 5th Avenue Chinatown-ID station** with the preferred downtown route (diagnostic) adds 384 hours a weekday (13%) and 272 trips (8%). Our model can't price this combination, because the EIS pairs the 5th Avenue stations with DT-1, DT-2 or DT-3b, not DT-3a.
-- **The whole line** costs about $6 million of capital per net new weekday transit trip and about $7 million per weekday hour saved, at today's trips. These are not benefit-cost ratios. Sound Transit's 2046 forecast has about three and a half times our station boardings, and a year has weekends.
+- **Riders gain and lose.** The preferred line saves riders 7,400 hours a weekday and costs others 3,535, so the net is 3,865. Most of the loss is riders from the south, who in every case must change trains to reach today's tunnel. The Chinatown-ID stations with a transfer in the complex cut that loss to about 3,250.
+- **DT-4** gives up 236 hours a weekday ($1.6 million a year) and 179 new trips for $1.6 billion less. The saving equals about 980 years of the lost value, before discounting.
+- **SIB-2 + IBB-3** buys 102 more hours a weekday for $1.15 billion more, about 1,600 years of that extra value.
+- **A shallow 5th Avenue Chinatown-ID station** with the preferred downtown route (diagnostic) adds 431 hours a weekday (11%) and 299 trips (7%). Our model can't price this combination, because the EIS pairs the 5th Avenue stations with DT-1, DT-2 or DT-3b, not DT-3a.
+- **The whole line** costs about $5 million of capital per net new weekday transit trip and about $5 million per weekday hour saved, at today's trips. These are not benefit-cost ratios. Sound Transit's 2046 forecast has about 3.3 times our station boardings, and a year has weekends.
 
 ### Social return: net present value (2026-12-18)
 
@@ -139,7 +144,7 @@ Riders' net hours saved per weekday cover every commute and other trip the full-
 
 **Benefits**, per weekday at today's demand:
 1. **Transit riders' time saved** (above): faster rides, fewer or easier transfers, shorter walks and waits, net of time lost.
-2. **Drivers' time saved** on less crowded roads. Each car trip taken off the road saves the other vehicles that part of the day's marginal external delay (the road model's). This adds 115 hours a weekday for the preferred line (29 to 324 across the road model's low and high cases).
+2. **Drivers' time saved** on less crowded roads. Each car trip taken off the road saves the other vehicles that part of the day's marginal external delay (the road model's). This adds 136 hours a weekday for the preferred line (34 to 383 across the road model's low and high cases).
 3. **Trips that did not happen before by any mode**, valued at their travel time times the value of time, as asked. The PSRC survey shows no more trips where transit access is better: -0.010 per unit of access, 95% interval -0.034 to +0.013 ([induced.py](../puget-sound-full-day-model/induced.py)). So the main case counts none. The high case uses the top of the interval at 66 minutes a trip, and it still comes out close to zero or negative for most cases, because the line makes transit access worse in some tracts (riders from the south must change trains).
 
 Hours are worth $27.68, constant in real terms. A year is 250 weekdays (weekends are not modelled), or 308 weekday-equivalents with weekends (Metro's 2024 annual bus trips over its weekday rides, rough).
@@ -153,45 +158,45 @@ Hours are worth $27.68, constant in real terms. A year is 250 weekdays (weekends
 
 | Case | PV of benefits ($ billion) | PV of capital ($ billion) | PV of operating ($ billion) | NPV ($ billion) | Benefit-cost ratio | NPV vs preferred ($ billion) |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Preferred** | 0.095 | 10.14 | 0.56 | -10.61 | 0.009 | |
-| **DT-4** (lowest cost) | 0.087 | 9.34 | 0.56 | -9.82 | 0.009 | **+0.79** |
-| SIB-2 + IBB-3 | 0.098 | 10.72 | 0.56 | -11.18 | 0.009 | -0.57 |
-| CID-2a + DT-3b [a] | 0.127 | 10.54 | 0.56 | -10.98 | 0.011 | -0.37 |
-| CID-2b + DT-3b [a] | 0.118 | 10.64 | 0.56 | -11.09 | 0.011 | -0.48 |
-| Highest cost [a] | 0.109 | 12.77 | 0.56 | -13.22 | 0.008 | -2.62 |
+| **Preferred** | 0.125 | 10.14 | 0.56 | -10.58 | 0.012 |  |
+| **DT-4** (lowest cost) | 0.117 | 9.34 | 0.56 | -9.79 | 0.012 | **+0.79** |
+| SIB-2 + IBB-3 | 0.128 | 10.72 | 0.56 | -11.15 | 0.011 | -0.57 |
+| CID-2a + DT-3b [a] | 0.160 | 10.54 | 0.56 | -10.94 | 0.014 | -0.37 |
+| CID-2b + DT-3b [a] | 0.151 | 10.64 | 0.56 | -11.05 | 0.013 | -0.47 |
+| Highest cost [a] | 0.142 | 12.77 | 0.56 | -13.19 | 0.011 | -2.61 |
 
 Settings for the preferred line, one at a time:
 
 | Setting | PV of benefits ($ billion) | NPV ($ billion) | Benefit-cost ratio |
 | --- | --- | --- | --- |
-| Main | 0.095 | -10.61 | 0.009 |
-| 3.1% discount rate | 0.260 | -16.02 | 0.016 |
-| 60 years | 0.108 | -10.67 | 0.010 |
-| With weekends | 0.118 | -10.59 | 0.011 |
-| Sound Transit's 2046 demand (3.5 times ours) | 0.336 | -10.37 | 0.031 |
-| Drivers high | 0.102 | -10.60 | 0.010 |
-| All of the above favourable settings, and induced trips high | 1.459 | -15.44 | 0.086 |
+| Main | 0.125 | -10.58 | 0.012 |
+| 3.1% discount rate | 0.339 | -15.94 | 0.021 |
+| 60 years | 0.141 | -10.64 | 0.013 |
+| With weekends | 0.154 | -10.55 | 0.014 |
+| Sound Transit's 2046 demand (3.3 times ours) | 0.410 | -10.29 | 0.038 |
+| Drivers high | 0.132 | -10.57 | 0.012 |
+| All of the above favourable settings, and induced trips high | 1.832 | -15.06 | 0.108 |
 
 At a lower discount rate the NPV falls further, even though benefits rise: the capital is spent sooner than the benefits arrive, so a lower rate raises the present value of the costs more.
 
 **Reading it.**
 
 1. **On time savings alone, none of the alternatives comes near repaying its cost.**
-   - **Main setting:** riders' and drivers' time is worth about 1% of the capital and operating cost in present value.
-   - **Most favourable settings together:** 8 to 14%.
-   - **Break-even:** the preferred line would need about 344,000 net hours saved a weekday at today's scale to break even in the main setting, against the 3,070 we find. With the favourable settings it needs about 33,000 at today's scale, or 115,000 at 2046 demand.
+   - **Main setting:** riders' and drivers' time is worth about 1.2% of the capital and operating cost in present value.
+   - **Most favourable settings together:** 11 to 16%.
+   - **Break-even:** the preferred line would need about 344,000 net hours saved a weekday at today's scale to break even in the main setting, against the 4,000 we find. With the favourable settings it needs about 35,000 at today's scale, or 115,000 at 2046 demand.
 2. **The choice between alternatives is decided by cost,** because their benefits differ by a few tens of millions of dollars in present value while their costs differ by hundreds of millions to billions:
    - **DT-4** raises the NPV by $0.79 billion against the preferred line.
    - **SIB-2 + IBB-3** lowers it by $0.57 billion.
-   - **The highest-cost line** lowers it by $2.62 billion.
+   - **The highest-cost line** lowers it by $2.61 billion.
    - The Chinatown-ID alternatives that come with DT-3b lower it by $0.37 to 0.48 billion, even with the Midtown gain our model may overstate.
 3. **Why the benefits are so small here, and what a full appraisal would add.** This measures what was asked: travel time for trips today. Each of these raises the benefits:
    - **Money:** car switchers' savings on driving and parking. The mode models have no money terms, so this is left out.
    - **Other effects:** safety, emissions and reliability.
    - **Land use:** housing and jobs drawn near the stations, and wider productivity effects.
    - **Buses:** savings from restructuring them around the line.
-   - **Growth:** Sound Transit forecasts three and a half times our station boardings in 2046.
-   - **The line structure:** in our network the line keeps today's 1 Line frequency, so riders from the south lose about 3,700 hours a day changing trains. Sound Transit's 2042 plan runs more trains. Whether the second tunnel allows more trains is set out in the next section.
+   - **Growth:** Sound Transit forecasts about 3.3 times our station boardings in 2046.
+   - **The line structure:** in our network the line keeps today's 1 Line frequency, so riders from the south lose about 3,500 hours a day changing trains. Sound Transit's 2042 plan runs more trains. Whether the second tunnel allows more trains is set out in the next section.
    - **Short trips and walking,** which are left out.
 
    The NPV here is therefore a floor for this frame, not an appraisal of the project.
@@ -217,14 +222,14 @@ The largest benefit left out of the social return could be capacity in the downt
 **What it turns on:**
 1. **Each line's limit.** The Ballard to Tacoma Dome line runs at street level on Martin Luther King Jr. Way. Secondary sources say SDOT has long treated a train every 6 minutes as the limit there, so that trains do not disrupt the traffic signal cycles and pedestrian crossings. The same sources say Link's own signals allow a train about every 90 seconds. If that is right, the 5-minute peak in the EIS table cannot run through Rainier Valley, with or without the new tunnel; Sound Transit's 2025 plan of 6 minutes is consistent with the limit. We have not found the limit in a Sound Transit or SDOT document. We have not checked the 2 Line's street-level crossings in Bel-Red, or whether the 3 Line has any.
 2. **"Reliably."** Scheduling 30 trains an hour through a tunnel whose limit is 30 leaves no recovery margin. Trains that come off street sections arrive bunched, and the lines merge at junctions on both sides of downtown. The practical limit is therefore below the signal minimum. That could cut the scheduled service a little, but it does not by itself call for a second tunnel.
-3. **Passenger volumes.** Trains cannot be longer than four cars (main body, p. 2-45), so once they are full, carrying more means running more trains. Sound Transit forecasts about three and a half times our station boardings. At our demand, crowding would not be the binding limit.
+3. **Passenger volumes.** Trains cannot be longer than four cars (main body, p. 2-45), so once they are full, carrying more means running more trains. Sound Transit forecasts about 3.3 times our station boardings. At our demand, crowding would not be the binding limit.
 
 **If the argument holds,** the second tunnel's benefits are:
 - access to Ballard, which this analysis already measures
 - a second route through downtown when the existing tunnel is closed, which helps only as far as trains can move between the tunnels
 - shorter lines, which Sound Transit says run more reliably than one Everett to Tacoma Dome line
 
-None of these looks large enough to change the result above. The largest gap would then be growth: at Sound Transit's 2046 demand the benefit-cost ratio is still about 0.03.
+None of these looks large enough to change the result above. The largest gap would then be growth: at Sound Transit's 2046 demand the benefit-cost ratio is still about 0.04.
 
 **What Sound Transit's 2025 tunnel study adds** ([second-tunnel dataset](../../datasets/sound-transit-second-downtown-tunnel-assessment/README.md); counted in [Link capacity scenarios](../link-capacity-scenarios/README.md)):
 - **The existing tunnel allows a train every 3 minutes (20 an hour) today, not 2.** The ventilation zones in the tunnels from Capitol Hill to the University of Washington and from Roosevelt to the Maple Leaf portal set the same limit (report p. 30).
@@ -234,8 +239,8 @@ None of these looks large enough to change the result above. The largest gap wou
 
 **Station check, full day** ([fullday_stations_vs_sound_transit.csv](fullday_stations_vs_sound_transit.csv)). Weekday boardings at the nine new stations of the preferred line against Sound Transit's 2046 daily boardings:
 - rank correlation 0.93
-- ours is 28% of theirs in total, with today's homes, jobs and buses
-- the ratio runs from 0.15 at the Chinatown-ID station and 0.21 at Midtown to 0.45 at Denny
+- ours is 30% of theirs in total, with today's homes, jobs and buses
+- the ratio runs from 0.16 at the Chinatown-ID station and 0.22 at Midtown to 0.48 at Denny
 
 ## Local fit
 

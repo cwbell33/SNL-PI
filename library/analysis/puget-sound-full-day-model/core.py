@@ -31,7 +31,12 @@ LATE = 3.0
 MIN_KM = 1.5 * 1.609 / 1.25  # the survey sample's 1.5-mile cut, as a straight line (network distance taken as 1.25 times)
 
 
+_TRACTS = []
+
+
 def tracts():
+    if _TRACTS:
+        return _TRACTS[0][0], _TRACTS[0][1].copy()
     names, feat = bt.tract_features()
     tr = {r["tract"]: r for r in csv.DictReader(open(mc.TRACTS, newline="", encoding="utf-8")) if r["year"] == "2024"}
     pop = {r["tract"]: r for r in csv.DictReader(open(mc.POP, newline="", encoding="utf-8"))}
@@ -39,7 +44,8 @@ def tracts():
     feat["lon"] = [float(tr[t]["lon"]) for t in names]
     feat["jobs"] = [float(tr[t]["jobs_held_by_any_wa_resident"].replace("<10", "5")) for t in names]
     feat["population"] = [float(pop[t]["population"]) if t in pop else 0.0 for t in names]
-    return names, feat
+    _TRACTS.append((names, feat))
+    return names, feat.copy()
 
 
 def straight_km(feat):
@@ -82,6 +88,38 @@ def transit(names, tag):
     return out
 
 
+JURISDICTIONS = HERE / "tract_jurisdictions.csv"  # jurisdictions.py
+_JUR = {}
+
+
+def jcol(group):
+    """The term name of a jurisdiction group's dummy, as in jurisdiction_fit.py."""
+    return "j_" + "".join(ch if ch.isalnum() else "_" for ch in group).lower()
+
+
+def jurisdiction_dummies(names):
+    """{term: 0/1 array over the given tracts} for every jurisdiction group but Seattle (the base)."""
+    key = tuple(names)
+    if key not in _JUR:
+        j = pd.read_csv(JURISDICTIONS, dtype={"tract": str}).set_index("tract").jurisdiction_group.reindex([str(t) for t in names]).to_numpy()
+        _JUR[key] = {jcol(g): (j == g).astype(float) for g in sorted(set(j[pd.notna(j)])) if g != "Seattle"}
+    return _JUR[key]
+
+
+def kept_jurisdictions(model):
+    """The dummy terms jurisdiction_fit.py kept for "commute" or "non-commute" (adopted 2026-12-18)."""
+    f = pd.read_csv(HERE / "jurisdiction_fit.csv")
+    k = f[(f.kept.astype(str) == "True") & f.model.str.startswith(model + " (")]
+    return [jcol(g) for g in k.jurisdiction]
+
+
+def add_commute_jurisdictions(d, terms):
+    """The home tract's jurisdiction dummies on every commute pair of d (and for its park-and-ride option)."""
+    dummies = jurisdiction_dummies([str(t) for t in d["names"]])
+    for t in terms:
+        d[t] = d["pnr_" + t] = dummies[t][d["oi"]]
+
+
 def nc_params():
     with open(HERE / f"noncommute_mode_parameters{SUFFIX}.csv", newline="", encoding="utf-8") as f:
         return {r["term"]: float(r["coefficient"]) for r in csv.DictReader(f)}
@@ -118,6 +156,10 @@ def nc_utility(b, feat, car, tr, period, group, purpose, hh):
     V = V + {"none": b["no_vehicle"], "one": b["one_vehicle"], "two_or_more": 0.0}[group]
     V = V + b["adults"] * hh[group]["adults"] + b["income_group"] * hh[group]["income_group"] + b["w2023"]
     V = V + (b[period] if period in b else 0.0) + (b[f"p_{purpose}"] if f"p_{purpose}" in b else 0.0)
+    jt = [k for k in b if k.startswith("j_")]
+    if jt:  # the origin tract's jurisdiction
+        dummies = jurisdiction_dummies(tracts()[0])
+        V = V + sum(b[k] * dummies[k] for k in jt)[:, None]
     return np.where(tr["ok"] & np.isfinite(car), V, -np.inf)
 
 

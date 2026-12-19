@@ -50,7 +50,7 @@ CAR_CAPACITY = 194  # passengers a car: TODO source in a Sound Transit document 
 CRUSH_CAR_CAPACITY = 250  # a crowded car, for a sensitivity: TODO source (a PSRC presentation gives 233 to 254 for newer cars)
 RAINIER_VALLEY_TPH = 10  # a train every 6 minutes on Martin Luther King Jr. Way: TODO primary source (secondary sources only)
 TURNBACK_MIN = 5.0  # minutes a short-turn train spends reversing at each end: an ASSUMPTION, TODO source
-ST_2046_SCALE = 3.5  # Sound Transit's 2046 boardings at the Ballard Link stations against ours (ballard-link-alternatives)
+ST_2046_SCALE = 3.3  # Sound Transit's 2046 boardings at the Ballard Link stations against ours (ballard-link-alternatives)
 TOLERANCE = 0.05  # trains an hour: three lines every 9 minutes are written 6.67 each
 
 WINDOW_H = {"am": 2.0, "pm": 3.5}  # the full-day model's peak (6:45 to 8:45) and afternoon (3:00 to 6:30) periods

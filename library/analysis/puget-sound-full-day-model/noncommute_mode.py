@@ -21,11 +21,15 @@ HERE = Path(__file__).parent
 NC = HERE.parents[0] / "puget-sound-noncommute-mode-choice"
 sys.path.insert(0, str(NC))
 import fit_noncommute as fn  # noqa: E402
+sys.path.insert(0, str(HERE))
+import core  # noqa: E402
+
+JUR = core.kept_jurisdictions("non-commute")  # origin-tract jurisdiction dummies (jurisdiction_fit.py; adopted 2026-12-18)
 
 TIME = ["ln_ride", "ln_car", "wait_peak", "wait_other", "walk_min", "boardings"]
 HOUSEHOLD = ["no_vehicle", "one_vehicle", "adults", "income_group", "income_missing"]
 SUFFIX = ""  # output files of a model variant (jurisdiction_variant.py sets "_j")
-COLS = TIME + fn.DEST + ["ln_pop_density_orig"] + HOUSEHOLD + fn.PERIOD_DUMMIES + fn.PUR + fn.WAVE
+COLS = TIME + fn.DEST + ["ln_pop_density_orig"] + HOUSEHOLD + fn.PERIOD_DUMMIES + fn.PUR + fn.WAVE + JUR
 
 
 def prepare():
@@ -33,6 +37,10 @@ def prepare():
     t["no_vehicle"] = (t.hh_vehicles == 0).astype(float)
     t["one_vehicle"] = (t.hh_vehicles == 1).astype(float)
     t["adults"] = t.hh_adults.fillna(1).clip(1, 4)
+    dummies = core.jurisdiction_dummies(sorted(set(t.origin_tract_2020)))
+    pos = {tr: i for i, tr in enumerate(sorted(set(t.origin_tract_2020)))}
+    for k in JUR:
+        t[k] = dummies[k][t.origin_tract_2020.map(pos).to_numpy()]
     return t
 
 

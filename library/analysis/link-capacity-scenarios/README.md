@@ -23,13 +23,15 @@ code: [capacity.py]
   - A short-turn line between Stadium and Northgate could add the missing 5 trains an hour now, with about 20 more vehicles. That gives Westlake to Northgate the same capacity the second tunnel would.
   - The second tunnel's capacity gain is south of downtown: the 1 Line from Rainier Valley no longer shares the existing tunnel.
   - A Ballard stub works on capacity if the 20 trains an hour north of Westlake are split by demand.
-  - On today's homes and jobs, demand would have to roughly triple before trains fill in any plan Sound Transit studied. Only interlining without upgrades fills sooner, at about twice today's demand.
+  - On today's homes and jobs, demand would have to grow by about two and a half to three times before trains fill in the plans Sound Transit studied. Rainier Valley fills soonest wherever the 1 Line shares the existing tunnel. Interlining without upgrades fills at well under twice today's demand.
 - **How sure we are:** Medium on the limits, which come from Sound Transit's December 2025 study. Low on the riders, which are our model's, on today's homes and jobs, at an unsourced 194 passengers a car.
-- **Still open:** primary sources for passengers a car, for the Rainier Valley limit and for turnback times. Also a check of our Link loads against Sound Transit's counts, demand on the West Seattle and Everett extensions, and the social return of the stub.
+- **Still open:** primary sources for passengers a car, for the Rainier Valley limit and for turnback times. Also demand on the West Seattle and Everett extensions, and the social return of the stub.
 
 ## Finding
 
-[capacity.py](capacity.py) counts the trains an hour on every stretch between two Link stations for each plan in [scenarios.csv](scenarios.csv). It compares them with Sound Transit's limits from the [second-tunnel dataset](../../datasets/sound-transit-second-downtown-tunnel-assessment/README.md), and their capacity (4 cars of 194 passengers) with modelled riders in the busiest hour. Each corridor's tightest stretch is in [capacity_summary.csv](capacity_summary.csv), and every stretch in [capacity_by_stretch.csv](capacity_by_stretch.csv).
+Riders updated 2026-12-18 to the full-day model with jurisdiction terms (see its README). Before that change, the busiest stretch was Capitol Hill to Westlake at 46% full, and Rainier Valley's headroom was 2.2 times today's riders in 2026 and 3.3 with the second tunnel.
+
+[capacity.py](capacity.py)(capacity.py) counts the trains an hour on every stretch between two Link stations for each plan in [scenarios.csv](scenarios.csv). It compares them with Sound Transit's limits from the [second-tunnel dataset](../../datasets/sound-transit-second-downtown-tunnel-assessment/README.md), and their capacity (4 cars of 194 passengers) with modelled riders in the busiest hour. Each corridor's tightest stretch is in [capacity_summary.csv](capacity_summary.csv), and every stretch in [capacity_by_stretch.csv](capacity_by_stretch.csv).
 
 **The limits** (Sound Transit's feasibility assessment, December 2025):
 - **20 trains an hour today** (one every 3 minutes) in the existing downtown tunnel. The same limit applies in the ventilation zones between Capitol Hill and the University of Washington, and between Roosevelt and the Maple Leaf portal (report p. 30).
@@ -41,15 +43,15 @@ code: [capacity.py]
 
 | Plan | Trains an hour, Westlake to Northgate | Growth to full, Westlake to Northgate | Growth to full, south of SODO | Growth to full, north of Northgate | Growth to full, Westlake to Ballard | Breaks a limit? |
 | --- | --- | --- | --- | --- | --- | --- |
-| A. 2026 service | 15 | 2.2 | 2.2 | 3.0 | – | no |
-| B. 2026 plus a core short-turn line | 20 | 2.9 | 2.2 | 3.0 | – | no |
-| C. ST3 with the second tunnel | 20 | 3.0 | 3.3 | 4.0 | 4.8 | no |
-| D. ST3 plus a core short-turn line | 25 | 3.7 | 3.3 | 4.0 | 4.8 | **yes**: 25 trains an hour north of Westlake |
-| E. Interlining without upgrades | 13.3 | 1.9 | 2.0 | 2.7 | 3.2 | no |
-| F. Interlining with upgrades | 20 | 2.9 | 3.0 | 4.0 | 4.8 | no, with upgrades |
-| G. Ballard stub without upgrades, every line every 9 minutes | 20 | 2.9 | 2.0 | 2.7 | 4.8 | no |
-| G2. Ballard stub without upgrades, 1 Line every 6 minutes and 2 and 3 Lines every 12 | 20 | 2.9 | 3.0 | 2.0 | 4.8 | no |
-| H. Ballard stub with upgrades | 30 | 4.3 | 3.0 | 4.0 | 4.8 | no, but needs ventilation work the report calls not practical |
+| A. 2026 service | 15 | 2.1 | 1.8 | 3.2 | – | no |
+| B. 2026 plus a core short-turn line | 20 | 2.8 | 1.8 | 3.2 | – | no |
+| C. ST3 with the second tunnel | 20 | 2.8 | 2.9 | 4.3 | 5.1 | no |
+| D. ST3 plus a core short-turn line | 25 | 3.5 | 2.9 | 4.3 | 5.1 | **yes**: 25 trains an hour north of Westlake |
+| E. Interlining without upgrades | 13.3 | 1.8 | 1.6 | 2.9 | 3.4 | no |
+| F. Interlining with upgrades | 20 | 2.8 | 2.4 | 4.3 | 5.1 | no, with upgrades |
+| G. Ballard stub without upgrades, every line every 9 minutes | 20 | 2.8 | 1.6 | 2.9 | 5.1 | no |
+| G2. Ballard stub without upgrades, 1 Line every 6 minutes and 2 and 3 Lines every 12 | 20 | 2.8 | 2.4 | 2.2 | 5.1 | no |
+| H. Ballard stub with upgrades | 30 | 4.1 | 2.4 | 4.3 | 5.1 | no, but needs ventilation work the report calls not practical |
 
 Reading it:
 
@@ -62,12 +64,12 @@ Reading it:
 2. **The short-turn line does not help south of downtown or north of Northgate.** Rainier Valley stays at the 1 Line's 7.5 trains an hour. Once the second tunnel opens, the short-turn line no longer fits (D breaks the limit).
 3. **What the second tunnel does add is south of downtown.** The 1 Line from Rainier Valley gets its own tunnel. It can run every 6 minutes (the street-level limit) without taking slots from the 2 and 3 Lines. In every plan that keeps a single tunnel, three lines share 20 trains an hour.
 4. **A Ballard stub works on capacity if trains are split by demand (G2).** The 1 Line runs every 6 minutes, as often as Rainier Valley allows, and the 2 and 3 Lines every 12.
-   - Westlake to Northgate and Rainier Valley then match the second tunnel.
-   - North of Northgate (2 and 3 Lines only) and the 2 Line across the lake have half the trains. They fill at about twice today's demand, against four times with the second tunnel.
+   - Westlake to Northgate then matches the second tunnel. Rainier Valley gets the same trains (10 an hour) but fills sooner, at 2.4 times today's riders against 2.9. With the second tunnel, some riders from the south leave the 1 Line in our Ballard run rather than change trains to reach the existing tunnel.
+   - North of Northgate (2 and 3 Lines only) and the 2 Line across the lake have half the trains. They fill at 2.2 to 2.3 times today's demand, against 4.3 to 4.4 times with the second tunnel.
    - Splitting all three lines equally (G) does the opposite: it squeezes Rainier Valley instead.
-   - The stub line itself, every 6 minutes, has room for almost five times our modelled riders.
+   - The stub line itself, every 6 minutes, has room for about five times our modelled riders.
 5. **Interlining without upgrades (E) is the only plan worse than today's service** on its tightest stretch.
-6. **Sound Transit's forecast is far above ours.** At three and a half times our riders (its 2046 boardings at the Ballard Link stations against ours), every plan except D and H runs above 194 a car on its tightest stretch. That's 1.2 times on Westlake to Northgate even with the second tunnel (column `load_factor_at_st_2046_scale`).
+6. **Sound Transit's forecast is far above ours.** At 3.3 times our riders (its 2046 boardings at the Ballard Link stations against ours), every plan except D and H runs above 194 a car on its tightest stretch. That's 1.2 times on Westlake to Northgate even with the second tunnel (column `load_factor_at_st_2046_scale`).
    - Taken at face value, this means Westlake to Northgate needs more than the 20 trains an hour the ventilation zones allow. The second tunnel does not change that.
    - A crowded car holds about 250, which is 1.29 times 194. At that load, plans B, C, F, G and G2 still fit on Westlake to Northgate.
 
@@ -80,8 +82,8 @@ Reading it:
 ## Local fit
 
 - **Limits:** Sound Transit's own operational modelling (OpenTrack simulations and capacity analysis) for the Seattle tunnels. Its practical headways add 25% to the theoretical separation between trains (p. 15).
-- **Riders:** from the [full-day model](../puget-sound-full-day-model/README.md) on the January 2027 timetable. That model ranks Metro's routes much as Metro's counts do (rank correlation 0.83 over 106 routes), but its total is about 1.28 times Metro's. **We have not checked its Link loads against Sound Transit's counts.**
-- **Today's busiest stretch is Capitol Hill to Westlake** in the morning, at about 5,400 riders in the busiest hour. That's 46% of the capacity of 15 four-car trains an hour.
+- **Riders:** from the [full-day model](../puget-sound-full-day-model/README.md) on the January 2027 timetable. That model ranks Metro's routes much as Metro's counts do (rank correlation 0.83 over 106 routes), but its total is about 1.32 times Metro's. Against Sound Transit's October 2026 station counts it has 73% of Link's boardings, with a rank correlation of 0.72: too few at walk-up stations and too many at bus hubs ([full-day model](../puget-sound-full-day-model/README.md#local-fit)).
+- **Today's busiest stretch is Roosevelt to U District** in the morning, at about 5,600 riders in the busiest hour. That's 49% of the capacity of 15 four-car trains an hour.
 - **Busiest hour:** the morning peak window's riders times 1.074, the busiest hour of departures to work against the window's average (ACS). For the afternoon we use the period's average hour, with no adjustment.
 
 ## Limitations
@@ -112,5 +114,5 @@ Written with an AI agent (Claude). A named member must review it before it is pu
 | 194 passengers a car | Wikipedia, "Link light rail", https://en.wikipedia.org/wiki/Link_light_rail (search summary only); Sound Transit, https://www.soundtransit.org/service-modes/light-rail (600 to 800 a train, search summary only) | TODO: find in a Sound Transit document | 2026-12-18 | TODO |
 | A crowded car about 250 | PSRC presentation, https://www.psrc.org/media/8629 (search summary only: 233 to 254 for newer cars) | TODO | 2026-12-18 | TODO |
 | Rainier Valley limited to a train every 6 minutes | Secondary only: Seattle Transit Blog, "Automate Ballard Link", 25 February 2025 (search summary only) | TODO: Sound Transit or SDOT document | 2026-12-18 | TODO |
-| Sound Transit's 2046 boardings about 3.5 times ours at the Ballard Link stations | [Ballard Link alternatives](../ballard-link-alternatives/README.md) | fullday_stations_vs_sound_transit.csv; roi.py | 2026-12-18 | TODO |
+| Sound Transit's 2046 boardings about 3.3 times ours at the Ballard Link stations | [Ballard Link alternatives](../ballard-link-alternatives/README.md) | fullday_stations_vs_sound_transit.csv; roi.py | 2026-12-18 | TODO |
 | Line capacity method | Transit Capacity and Quality of Service Manual, 3rd edition, TCRP Report 165, Transportation Research Board, 2013 | TODO page (not opened by our agent) | 2026-12-18 | TODO |

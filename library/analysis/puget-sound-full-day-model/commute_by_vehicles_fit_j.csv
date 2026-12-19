@@ -1,5 +1,0 @@
-group,tracts,car_and_transit_commuters,observed_transit_share_pct,predicted_transit_share_pct,correlation_by_tract
-none,697,55687,47.61,46.4,0.605
-one,856,302949,12.07,12.11,0.667
-two_or_more,854,1119576,3.63,3.65,0.574
-all groups combined,859,1478212,7.01,6.99,0.914
