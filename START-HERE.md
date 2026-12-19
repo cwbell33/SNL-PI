@@ -53,7 +53,7 @@ Do the steps yourself and explain them in plain words.
 
 4. When your work is ready, click **Create PR**, then post the link on Discord.
 
-The browser version can't reach most websites by default, so open sources yourself, or use way C to download data.
+The same works in the Claude phone app, under **Code**. Each session starts on a fresh computer in the cloud, which installs the library's Python packages by itself. It can't reach most websites by default, so open sources yourself, and it doesn't have the large downloaded data, so rerunning the big models needs way C.
 
 ## C. An assistant on your computer
 

@@ -1,0 +1,17 @@
+# Python packages the library's analysis scripts use. tools/ and tests/ need none of them.
+# Cloud sessions (Claude Code in the browser or the phone app) install these automatically
+# when they start (tools/cloud_setup.py). On your own computer: python -m pip install -r requirements.txt
+#
+# A change to this file runs on every member's cloud session, so code owners approve it.
+#
+# Not listed, because they are heavy and only a few scripts need them; install them by hand:
+#   geopandas  (maps and the travel-time grid)
+#   r5py       (transit travel times; also needs Java 21, and hours of computing)
+#   osmium     (reading OpenStreetMap files)
+numpy
+pandas
+scipy
+matplotlib
+pyproj
+pypdf
+shapely
