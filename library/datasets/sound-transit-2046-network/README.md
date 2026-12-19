@@ -13,7 +13,7 @@ license: Public law or public record (cited source)
 # retrieved: YYYY-MM-DD
 retrieved: 2026-12-18
 data_dictionary: dictionary.md
-cleaning_script: check.py
+cleaning_script: check.py (and locate_stations.py, which places the stations)
 ---
 
 ## Summary
@@ -27,6 +27,15 @@ Files:
   - its opening year, and whether it is open by 2046
   - any stated headways and travel times
 - [stations.csv](stations.csv): each project's stations in order, with any stated location and notes (provisional, removed, phase 2).
+- [stations_located.csv](stations_located.csv): the same, with latitude and longitude from [locate_stations.py](locate_stations.py). Each station is placed from its `place` in stations.csv, in one of three ways:
+  - a street intersection, or two of them for a station "between" two cross streets, in OpenStreetMap
+  - a named OpenStreetMap feature
+  - an existing station or transit centre, from the agency's GTFS stops
+
+  Placement is good to about a block. 33 of 42 stations are placed. Not placed:
+  - the seven Everett stations, which have no location source yet
+  - Stride S3's 104th Ave NE and Beardslee Blvd, whose exact spots the folio doesn't give
+  - Avalon, which was removed
 
 What it shows:
 - **Open by 2046:**
@@ -40,7 +49,12 @@ What it shows:
 - **Sounder N Line:** the plan assumes its service ends in 2033.
 
 Limits:
-- **Station locations:** the web pages name the West Seattle and Tacoma Dome stations only by area, and give no street locations for the Everett or West Seattle stations. Placing them needs each project's EIS (TODO; ask before downloading).
+- **Station locations:**
+  - **Tacoma Dome:** the Board's preferred stations in Motion M2025-30 (June 2025): SF 99-352nd, Fife north of 15th St E, Portland Avenue along E 26th St, and Close-to-Sounder at Freighthouse Square.
+  - **West Seattle:** the October 2024 fact sheet map shows Delridge near Delridge Way SW and SW Andover St, and Alaska Junction near 41st Ave SW and SW Alaska St. The new SODO station is placed at today's SODO station.
+  - **Everett:** no location yet. The 2026 fact sheet's address returned a web page, not the PDF. The Draft EIS (September 2026) would give them (TODO; ask before downloading).
+  - **Portland Avenue:** placed at E 26th St and E Portland Ave, because OpenStreetMap has no E Bay St there to take the midpoint.
+  - **Fife:** 59th Ave E appears as "59th Avenue Court East" in OpenStreetMap.
 - **Line structure and headways:** neither is in the plan documents. The line structure after the split (1, 2 and 3 Lines) and the 6-minute peak headways are in the [second-tunnel dataset](../sound-transit-second-downtown-tunnel-assessment/README.md). Everett's 4 to 6 minutes at peak is from its project page.
 - **Opening years:**
   - The Tacoma Dome year (2035) is from its project page. The Enterprise Initiative added two to three years to some schedules, and Tacoma Dome's page may not reflect that.
@@ -66,3 +80,9 @@ Used by: the planned 2046 network for the Ballard Link and full-day work (not ye
 | Tacoma Dome station areas, 8.5 miles, travel times, service from 2035 | https://www.soundtransit.org/system-expansion/tacoma-dome-link-extension; https://www.soundtransit.org/system-expansion/tacoma-dome-link-extension/timeline-milestones | page text | 2026-12-18 | TODO |
 | T Line extension 3.5 miles | https://www.soundtransit.org/system-expansion/tacoma-community-college-link-extension | page text | 2026-12-18 | TODO |
 | Graham Street station location, 8-minute peak, 18-minute travel times | https://www.soundtransit.org/system-expansion/graham-street-station | page text | 2026-12-18 | TODO |
+| West Seattle station locations (Delridge near SW Andover St, Alaska Junction near 41st Ave SW), route selected by the Board | Sound Transit, West Seattle Link Extension fact sheet, November 2024 (map dated October 2024), https://soundtransit.org/sites/default/files/documents/west-seattle-link-extension-fact-sheet-en.pdf | Page 1, map | 2026-12-18 | TODO |
+| West Seattle SODO station alternatives | Sound Transit, West Seattle Link Extension Final EIS briefing book, https://soundtransit.org/sites/default/files/documents/WSLE-FEIS-briefing-book-english.pdf | SODO segment alternatives map | 2026-12-18 | TODO |
+| Tacoma Dome preferred stations (SF 99-352nd, Fife, Portland Avenue, Close-to-Sounder) | Sound Transit, Motion M2025-30, June 2025, https://www.soundtransit.org/st_sharepoint/download/sites/PRDA/FinalRecords/2025/Motion%20M2025-30.pdf | Staff report pages 2 to 4 of 7 | 2026-12-18 | TODO |
+| SF 99-352nd station between S 352nd and S 356th St; Fife station on 59th Ave E between 12th and 15th St E | Sound Transit, Tacoma Dome Link Extension Draft EIS, Executive Summary, December 2024, https://www.soundtransit.org/sites/default/files/documents/00-TDLE-DEIS-execusummary.pdf | Station table (text extract lines 1045 to 1066) | 2026-12-18 | TODO |
+| Street intersections and named places | OpenStreetMap contributors, Washington extract (Geofabrik), via the tract travel-time dataset | ways and nodes; ODbL | 2026-12-08 | TODO |
+| Existing stations and transit centres | King County Metro, Sound Transit and Community Transit GTFS, via the tract travel-time dataset | stops.txt | 2026-12-08 | TODO |

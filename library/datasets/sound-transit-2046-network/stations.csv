@@ -1,43 +1,43 @@
-project,order,station,location,note,document,pdf_page,source
-West Seattle Link (no Avalon Station),1,SODO,,new SODO station,web,,https://www.soundtransit.org/system-expansion/west-seattle-link-extension
-West Seattle Link (no Avalon Station),2,Delridge,,,web,,https://www.soundtransit.org/system-expansion/west-seattle-link-extension
-West Seattle Link (no Avalon Station),3,Avalon,,removed in the updated plan,web,,https://www.soundtransit.org/system-expansion/west-seattle-link-extension
-West Seattle Link (no Avalon Station),4,Alaska Junction,,,web,,https://www.soundtransit.org/system-expansion/west-seattle-link-extension
-Everett Link,1,West Alderwood,,,web,,https://www.soundtransit.org/system-expansion/everett-link-extension
-Everett Link,2,Ash Way,,,web,,https://www.soundtransit.org/system-expansion/everett-link-extension
-Everett Link,3,Mariner,,,web,,https://www.soundtransit.org/system-expansion/everett-link-extension
-Everett Link,4,SR 99/Airport Road,,provisional (funded through environmental review),web,,https://www.soundtransit.org/system-expansion/everett-link-extension
-Everett Link,5,SW Everett Industrial Center,,,web,,https://www.soundtransit.org/system-expansion/everett-link-extension
-Everett Link,6,SR 526/Evergreen,,phase 2 (2041),web,,https://www.soundtransit.org/system-expansion/everett-link-extension
-Everett Link,7,Everett Station,,phase 2 (2041),web,,https://www.soundtransit.org/system-expansion/everett-link-extension
-Tacoma Dome Link,1,South Federal Way,area only,,web,,https://www.soundtransit.org/system-expansion/tacoma-dome-link-extension
-Tacoma Dome Link,2,Fife,area only,,web,,https://www.soundtransit.org/system-expansion/tacoma-dome-link-extension
-Tacoma Dome Link,3,East Tacoma/Portland Avenue,area only,,web,,https://www.soundtransit.org/system-expansion/tacoma-dome-link-extension
-Tacoma Dome Link,4,Tacoma Dome,area only,,web,,https://www.soundtransit.org/system-expansion/tacoma-dome-link-extension
-Graham Street Infill Station,1,Graham Street,"MLK & South Graham Street, between Columbia City and Othello",,web,,https://www.soundtransit.org/system-expansion/graham-street-station
-Stride S1,1,Bellevue Transit Center,existing transit center,,folio_s1,1,https://www.soundtransit.org/stride
-Stride S1,2,Renton/NE 44th,I-405 and NE 44th St interchange,,folio_s1,1,https://www.soundtransit.org/stride
-Stride S1,3,Renton Transit Center,new transit center in south Renton,,folio_s1,1,https://www.soundtransit.org/stride
-Stride S1,4,Tukwila International Blvd Station,inline station connecting to the Link station,,folio_s1,1,https://www.soundtransit.org/stride
-Stride S1,5,Burien Transit Center,existing transit center,,folio_s1,1,https://www.soundtransit.org/stride
-Stride S2,1,Lynnwood City Center,existing transit center,,folio_s2,1,https://www.soundtransit.org/stride
-Stride S2,2,Canyon Park,inline on I-405 express toll lane ramps,,folio_s2,1,https://www.soundtransit.org/stride
-Stride S2,3,Bothell/Woodinville Transit Center,"inline on I-405 ramps, connecting to S3",,folio_s2,1,https://www.soundtransit.org/stride
-Stride S2,4,Brickyard,"inline on the express toll lane, Brickyard Park-and-Ride",,folio_s2,1,https://www.soundtransit.org/stride
-Stride S2,5,Totem Lake,existing Totem Lake freeway station,,folio_s2,1,https://www.soundtransit.org/stride
-Stride S2,6,Kirkland/NE 85th,inline at the NE 85th St interchange,,folio_s2,1,https://www.soundtransit.org/stride
-Stride S2,7,Bellevue Transit Center,existing transit center,,folio_s2,1,https://www.soundtransit.org/stride
-Stride S3,1,Shoreline South/148th,,,folio_s3,1,https://www.soundtransit.org/stride
-Stride S3,2,15th Ave NE,,,folio_s3,1,https://www.soundtransit.org/stride
-Stride S3,3,30th Ave NE,,,folio_s3,1,https://www.soundtransit.org/stride
-Stride S3,4,NE 153rd St,,,folio_s3,1,https://www.soundtransit.org/stride
-Stride S3,5,NE 165th St,,,folio_s3,1,https://www.soundtransit.org/stride
-Stride S3,6,Ballinger Way,next to the Lake Forest Park Town Center,,folio_s3,1,https://www.soundtransit.org/stride
-Stride S3,7,61st Ave NE,,,folio_s3,1,https://www.soundtransit.org/stride
-Stride S3,8,68th Ave NE,,,folio_s3,1,https://www.soundtransit.org/stride
-Stride S3,9,Kenmore Park-and-Ride,,,folio_s3,1,https://www.soundtransit.org/stride
-Stride S3,10,98th Ave NE,,,folio_s3,1,https://www.soundtransit.org/stride
-Stride S3,11,104th Ave NE,,,folio_s3,1,https://www.soundtransit.org/stride
-Stride S3,12,UW Bothell/Cascadia College,,,folio_s3,1,https://www.soundtransit.org/stride
-Stride S3,13,Beardslee Blvd,,,folio_s3,1,https://www.soundtransit.org/stride
-Stride S3,14,Bothell/Woodinville Transit Center,constructed by WSDOT,,folio_s3,1,https://www.soundtransit.org/stride
+project,order,station,location,note,document,pdf_page,source,place
+West Seattle Link (no Avalon Station),1,SODO,new station next to today's SODO station (WSLE Final EIS briefing book); placed at today's station,new SODO station,web,,https://www.soundtransit.org/system-expansion/west-seattle-link-extension,gtfs:sound_transit:^SODO$
+West Seattle Link (no Avalon Station),2,Delridge,"near Delridge Way SW and SW Andover St (WSLE fact sheet map, October 2024)",,web,,https://www.soundtransit.org/system-expansion/west-seattle-link-extension,Delridge Way Southwest & Southwest Andover Street
+West Seattle Link (no Avalon Station),3,Avalon,,removed in the updated plan,web,,https://www.soundtransit.org/system-expansion/west-seattle-link-extension,
+West Seattle Link (no Avalon Station),4,Alaska Junction,"near 41st Ave SW and SW Alaska St (WSLE fact sheet map, October 2024)",,web,,https://www.soundtransit.org/system-expansion/west-seattle-link-extension,41st Avenue Southwest & Southwest Alaska Street
+Everett Link,1,West Alderwood,,,web,,https://www.soundtransit.org/system-expansion/everett-link-extension,
+Everett Link,2,Ash Way,,,web,,https://www.soundtransit.org/system-expansion/everett-link-extension,
+Everett Link,3,Mariner,,,web,,https://www.soundtransit.org/system-expansion/everett-link-extension,
+Everett Link,4,SR 99/Airport Road,,provisional (funded through environmental review),web,,https://www.soundtransit.org/system-expansion/everett-link-extension,
+Everett Link,5,SW Everett Industrial Center,,,web,,https://www.soundtransit.org/system-expansion/everett-link-extension,
+Everett Link,6,SR 526/Evergreen,,phase 2 (2041),web,,https://www.soundtransit.org/system-expansion/everett-link-extension,
+Everett Link,7,Everett Station,,phase 2 (2041),web,,https://www.soundtransit.org/system-expansion/everett-link-extension,
+Tacoma Dome Link,1,South Federal Way,SF 99-352nd Station: between S 352nd St and S 356th St (Motion M2025-30; Draft EIS executive summary),,motion_m2025_30,,https://www.soundtransit.org/st_sharepoint/download/sites/PRDA/FinalRecords/2025/Motion%20M2025-30.pdf,Pacific Highway South & South 352nd Street; Pacific Highway South & South 356th Street
+Tacoma Dome Link,2,Fife,"elevated, north of 15th St E on 59th Ave E between 15th St E and 12th St E (Motion M2025-30; Draft EIS executive summary); 59th Avenue Court East in OpenStreetMap",,motion_m2025_30,,https://www.soundtransit.org/st_sharepoint/download/sites/PRDA/FinalRecords/2025/Motion%20M2025-30.pdf,59th Avenue Court East & 15th Street East; 59th Avenue Court East & 12th Street East
+Tacoma Dome Link,3,East Tacoma/Portland Avenue,"Portland Avenue Station: elevated, between E Portland Ave and E Bay St along E 26th St (Motion M2025-30)",,motion_m2025_30,,https://www.soundtransit.org/st_sharepoint/download/sites/PRDA/FinalRecords/2025/Motion%20M2025-30.pdf,East 26th Street & East Portland Avenue
+Tacoma Dome Link,4,Tacoma Dome,"Tacoma Close-to-Sounder Station: elevated, west of G St at Freighthouse Square (Motion M2025-30)",,motion_m2025_30,,https://www.soundtransit.org/st_sharepoint/download/sites/PRDA/FinalRecords/2025/Motion%20M2025-30.pdf,East 25th Street & East D Street; East 25th Street & East G Street
+Graham Street Infill Station,1,Graham Street,"MLK & South Graham Street, between Columbia City and Othello",,web,,https://www.soundtransit.org/system-expansion/graham-street-station,Martin Luther King Junior Way South & South Graham Street
+Stride S1,1,Bellevue Transit Center,existing transit center,,folio_s1,1,https://www.soundtransit.org/stride,gtfs:king_county_metro:^Bellevue Transit Center
+Stride S1,2,Renton/NE 44th,I-405 and NE 44th St interchange,,folio_s1,1,https://www.soundtransit.org/stride,ref:I 405 & Northeast 44th Street
+Stride S1,3,Renton Transit Center,new transit center in south Renton,,folio_s1,1,https://www.soundtransit.org/stride,osm:South Renton Park & Ride
+Stride S1,4,Tukwila International Blvd Station,inline station connecting to the Link station,,folio_s1,1,https://www.soundtransit.org/stride,gtfs:sound_transit:^Tukwila Int'l Blvd$
+Stride S1,5,Burien Transit Center,existing transit center,,folio_s1,1,https://www.soundtransit.org/stride,gtfs:king_county_metro:^Burien Transit Center
+Stride S2,1,Lynnwood City Center,existing transit center,,folio_s2,1,https://www.soundtransit.org/stride,gtfs:sound_transit:^Lynnwood City Center$
+Stride S2,2,Canyon Park,inline on I-405 express toll lane ramps,,folio_s2,1,https://www.soundtransit.org/stride,gtfs:community_transit:^Canyon Park Park & Ride
+Stride S2,3,Bothell/Woodinville Transit Center,"inline on I-405 ramps, connecting to S3",,folio_s2,1,https://www.soundtransit.org/stride,ref:I 405 & ref:SR 522
+Stride S2,4,Brickyard,"inline on the express toll lane, Brickyard Park-and-Ride",,folio_s2,1,https://www.soundtransit.org/stride,gtfs:community_transit:^Brickyard Fwy Station
+Stride S2,5,Totem Lake,existing Totem Lake freeway station,,folio_s2,1,https://www.soundtransit.org/stride,gtfs:community_transit:^Totem Lake Fwy Station
+Stride S2,6,Kirkland/NE 85th,inline at the NE 85th St interchange,,folio_s2,1,https://www.soundtransit.org/stride,ref:I 405 & Northeast 85th Street
+Stride S2,7,Bellevue Transit Center,existing transit center,,folio_s2,1,https://www.soundtransit.org/stride,gtfs:king_county_metro:^Bellevue Transit Center
+Stride S3,1,Shoreline South/148th,,,folio_s3,1,https://www.soundtransit.org/stride,gtfs:sound_transit:^Shoreline South/148th$
+Stride S3,2,15th Ave NE,,,folio_s3,1,https://www.soundtransit.org/stride,15th Avenue Northeast & Northeast 145th Street
+Stride S3,3,30th Ave NE,,,folio_s3,1,https://www.soundtransit.org/stride,30th Avenue Northeast & Northeast 145th Street
+Stride S3,4,NE 153rd St,,,folio_s3,1,https://www.soundtransit.org/stride,Bothell Way Northeast & Northeast 153rd Street
+Stride S3,5,NE 165th St,,,folio_s3,1,https://www.soundtransit.org/stride,Bothell Way Northeast & Northeast 165th Street
+Stride S3,6,Ballinger Way,next to the Lake Forest Park Town Center,,folio_s3,1,https://www.soundtransit.org/stride,Bothell Way Northeast & Ballinger Way Northeast
+Stride S3,7,61st Ave NE,,,folio_s3,1,https://www.soundtransit.org/stride,Northeast Bothell Way & 61st Avenue Northeast
+Stride S3,8,68th Ave NE,,,folio_s3,1,https://www.soundtransit.org/stride,Northeast Bothell Way & 68th Avenue Northeast
+Stride S3,9,Kenmore Park-and-Ride,,,folio_s3,1,https://www.soundtransit.org/stride,gtfs:king_county_metro:^Kenmore Park & Ride
+Stride S3,10,98th Ave NE,,,folio_s3,1,https://www.soundtransit.org/stride,Bothell Way Northeast & 98th Avenue Northeast
+Stride S3,11,104th Ave NE,,,folio_s3,1,https://www.soundtransit.org/stride,
+Stride S3,12,UW Bothell/Cascadia College,,,folio_s3,1,https://www.soundtransit.org/stride,gtfs:community_transit:^UW Bothell & Cascadia College
+Stride S3,13,Beardslee Blvd,,,folio_s3,1,https://www.soundtransit.org/stride,
+Stride S3,14,Bothell/Woodinville Transit Center,constructed by WSDOT,,folio_s3,1,https://www.soundtransit.org/stride,ref:I 405 & ref:SR 522

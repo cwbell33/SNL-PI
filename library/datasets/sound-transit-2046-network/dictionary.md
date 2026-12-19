@@ -27,5 +27,15 @@
 | note | Provisional, removed or phase 2 |
 | document, pdf_page | The folio it comes from, or "web" |
 | source | The page it comes from |
+| place | How locate_stations.py finds it: "Street A & Street B" (";" between several), "ref:I 405" for a road by its number, "osm:Name", or "gtfs:feed:pattern"; blank if not placed |
 
 Blank means not stated.
+
+## stations_located.csv
+
+stations.csv's columns, plus:
+
+| Column | Meaning |
+| --- | --- |
+| lat, lon | WGS84 degrees; blank if not placed |
+| located_by | How each part of the place was found (shared node, closest nodes and their distance, number of stops) |
