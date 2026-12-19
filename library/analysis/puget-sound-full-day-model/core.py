@@ -26,6 +26,7 @@ import build_trips as bt  # noqa: E402
 PERIODS = [p[0] for p in bt.PERIODS]
 PURPOSES = ["shopping_errands", "meal", "social", "escort", "school", "work_related", "other"]
 GROUPS = ["none", "one", "two_or_more"]
+SUFFIX = ""  # parameter and calibration files of a model variant (jurisdiction_variant.py sets "_j"); "" is the published model
 LATE = 3.0
 MIN_KM = 1.5 * 1.609 / 1.25  # the survey sample's 1.5-mile cut, as a straight line (network distance taken as 1.25 times)
 
@@ -82,7 +83,7 @@ def transit(names, tag):
 
 
 def nc_params():
-    with open(HERE / "noncommute_mode_parameters.csv", newline="", encoding="utf-8") as f:
+    with open(HERE / f"noncommute_mode_parameters{SUFFIX}.csv", newline="", encoding="utf-8") as f:
         return {r["term"]: float(r["coefficient"]) for r in csv.DictReader(f)}
 
 

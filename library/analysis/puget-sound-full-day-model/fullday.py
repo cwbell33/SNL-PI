@@ -104,8 +104,8 @@ def commute(names, peak_tag, workers):
     cols = lt.PAIR + lt.HOME + ["park_and_ride_constant"]
     X, ok = lt.lm.design(d, cols)
     pub = {r["term"]: float(r["coefficient"]) for r in lt.csv.DictReader(open(core.MODE / "log_model_parameters.csv", encoding="utf-8"))}
-    st2 = {r["term"]: float(r["coefficient"]) for r in read_csv("commute_by_vehicles_parameters.csv")}
-    theta = np.array([st2.get("constant", pub["constant"])] + [st2.get(c, pub[c]) for c in cols])
+    st2 = {r["term"]: float(r["coefficient"]) for r in read_csv(f"commute_by_vehicles_parameters{core.SUFFIX}.csv")}
+    theta = np.array([st2.get("constant", pub["constant"])] + [st2[c] if c in st2 else pub[c] for c in cols])
     gamma = {"none": st2["no_vehicle"], "one": st2["one_vehicle"], "two_or_more": 0.0}
     n = len(names)
     oi = d["oi"]
@@ -128,10 +128,10 @@ def commute(names, peak_tag, workers):
 
 
 def calibration():
-    f = HERE / "fullday_calibration.csv"
+    f = HERE / f"fullday_calibration{core.SUFFIX}.csv"
     if not f.exists():
         return {}
-    return {(r["home_based"], r["period"]): float(r["constant"]) for r in read_csv("fullday_calibration.csv")}
+    return {(r["home_based"], r["period"]): float(r["constant"]) for r in read_csv(f"fullday_calibration{core.SUFFIX}.csv")}
 
 
 def noncommute(names, feat, period_tags, households, rows_out, od, delta=None):
@@ -232,10 +232,10 @@ def survey_home_work():
 
 
 def attendance():
-    f = HERE / "fullday_commute_attendance.csv"
+    f = HERE / f"fullday_commute_attendance{core.SUFFIX}.csv"
     if not f.exists():
         return {"transit": 1.0, "car": 1.0}
-    return {r["mode"]: float(r["factor"]) for r in read_csv("fullday_commute_attendance.csv")}
+    return {r["mode"]: float(r["factor"]) for r in read_csv(f"fullday_commute_attendance{core.SUFFIX}.csv")}
 
 
 def survey_totals():
@@ -258,7 +258,7 @@ def calibrate(iterations=5):
     model = {"transit": 2 * float(walk.sum() + pnr.sum()), "car": 2 * float(motor - walk.sum() - pnr.sum())}
     pd.DataFrame([{"mode": m, "factor": round(hw[m] / model[m], 4), "survey_2023_home_work_trips": round(hw[m]),
                    "model_trips_if_every_weekday": round(model[m])} for m in ("transit", "car")]).to_csv(
-        HERE / "fullday_commute_attendance.csv", index=False, lineterminator="\n")
+        HERE / f"fullday_commute_attendance{core.SUFFIX}.csv", index=False, lineterminator="\n")
     print("commute attendance:", {m: round(hw[m] / model[m], 3) for m in hw}, flush=True)
     for it in range(iterations):
         rows = []
@@ -270,7 +270,7 @@ def calibrate(iterations=5):
             delta[k] += float(np.log(target[k] / max(got.get(k, 1e-9), 1e-9)))
         print(f"  calibration pass {it + 1}: " + ", ".join(f"{k[0]}/{k[1]} {got.get(k, 0) / target[k]:.3f}" for k in sorted(delta)), flush=True)
     pd.DataFrame([{"home_based": k[0], "period": k[1], "constant": round(v, 4), "survey_transit_trips": round(target[k])}
-                  for k, v in sorted(delta.items())]).to_csv(HERE / "fullday_calibration.csv", index=False, lineterminator="\n")
+                  for k, v in sorted(delta.items())]).to_csv(HERE / f"fullday_calibration{core.SUFFIX}.csv", index=False, lineterminator="\n")
 
 
 def survey_check(out):

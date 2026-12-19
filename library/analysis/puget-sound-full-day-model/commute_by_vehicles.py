@@ -31,6 +31,7 @@ sys.path.insert(0, str(MODE))
 import log_time_fit as lt  # noqa: E402
 
 GROUPS = {"none": ["0"], "one": ["1"], "two_or_more": ["2", "3plus"]}
+SUFFIX = ""  # output files of a model variant (jurisdiction_variant.py sets "_j")
 
 
 def counts(names):
@@ -50,7 +51,7 @@ def setup():
     X, ok = lt.lm.design(d, cols)
     with open(MODE / "log_model_parameters.csv", newline="", encoding="utf-8") as f:
         pub = {r["term"]: float(r["coefficient"]) for r in csv.DictReader(f)}
-    theta = np.array([pub["constant"]] + [pub[c] for c in cols])
+    theta = np.array([pub["constant"]] + [pub.get(c, 0.0) for c in cols])  # a variant's extra home terms start at 0
     return d, names, cols, X, ok, theta, pub
 
 
@@ -105,7 +106,7 @@ def main():
     rows = [{"term": nm, "coefficient": round(float(x), 5), "se": round(float(e), 5),
              "published_model": round(pub[nm], 5) if nm in pub else ""} for nm, x, e in zip(free_names, r.x, se)]
     rows.append({"term": "log_likelihood", "coefficient": round(-f0, 1), "se": "", "published_model": ""})
-    with open(HERE / "commute_by_vehicles_parameters.csv", "w", newline="", encoding="utf-8") as f:
+    with open(HERE / f"commute_by_vehicles_parameters{SUFFIX}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
     for x in rows:
         print(x)
@@ -129,7 +130,7 @@ def main():
                 "observed_transit_share_pct": round(100 * float(tot_T[m].sum() / (tot_T + tot_C)[m].sum()), 2),
                 "predicted_transit_share_pct": round(100 * float(pred[m].sum() / (tot_T + tot_C)[m].sum()), 2),
                 "correlation_by_tract": round(float(np.corrcoef(tot_T[m] / (tot_T + tot_C)[m], pred[m] / (tot_T + tot_C)[m])[0, 1]), 3)})
-    with open(HERE / "commute_by_vehicles_fit.csv", "w", newline="", encoding="utf-8") as f:
+    with open(HERE / f"commute_by_vehicles_fit{SUFFIX}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(fit[0]), lineterminator="\n"); w.writeheader(); w.writerows(fit)
     for x in fit:
         print(x)

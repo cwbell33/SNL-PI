@@ -24,6 +24,7 @@ import fit_noncommute as fn  # noqa: E402
 
 TIME = ["ln_ride", "ln_car", "wait_peak", "wait_other", "walk_min", "boardings"]
 HOUSEHOLD = ["no_vehicle", "one_vehicle", "adults", "income_group", "income_missing"]
+SUFFIX = ""  # output files of a model variant (jurisdiction_variant.py sets "_j")
 COLS = TIME + fn.DEST + ["ln_pop_density_orig"] + HOUSEHOLD + fn.PERIOD_DUMMIES + fn.PUR + fn.WAVE
 
 
@@ -41,11 +42,11 @@ def main():
     old_cols = fn.BASE + fn.DEST + ["ln_pop_density_orig"] + fn.HH + fn.PERIOD_DUMMIES + fn.PUR + fn.WAVE
     m0 = fn.fit(t, old_cols, "non-commute model's main specification")
     rows = fn.rows_of(m)
-    with open(HERE / "noncommute_mode_parameters.csv", "w", newline="", encoding="utf-8") as f:
+    with open(HERE / f"noncommute_mode_parameters{SUFFIX}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
     fit = [{"model": x["name"], "trips": x["n"], "transit_trips": x["transit"], "log_likelihood": round(x["ll"], 1),
             "parameters": len(x["terms"]), "mcfadden_r2": round(1 - x["ll"] / x["ll0"], 4)} for x in (m, m0)]
-    with open(HERE / "noncommute_mode_fit.csv", "w", newline="", encoding="utf-8") as f:
+    with open(HERE / f"noncommute_mode_fit{SUFFIX}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(fit[0]), lineterminator="\n"); w.writeheader(); w.writerows(fit)
     for r in rows:
         if r["term"] in ["constant"] + TIME + HOUSEHOLD:

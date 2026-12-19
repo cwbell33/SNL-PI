@@ -42,8 +42,8 @@ def commute_hours(names, peak_tag, workers):
     X0, ok0 = lt.lm.design(d0, cols)
     X1, ok1 = lt.lm.design(d1, cols)
     pub = {r["term"]: float(r["coefficient"]) for r in lt.csv.DictReader(open(core.MODE / "log_model_parameters.csv", encoding="utf-8"))}
-    st2 = {r["term"]: float(r["coefficient"]) for r in fd.read_csv("commute_by_vehicles_parameters.csv")}
-    theta = np.array([st2.get("constant", pub["constant"])] + [st2.get(c, pub[c]) for c in cols])
+    st2 = {r["term"]: float(r["coefficient"]) for r in fd.read_csv(f"commute_by_vehicles_parameters{fd.core.SUFFIX}.csv")}
+    theta = np.array([st2.get("constant", pub["constant"])] + [st2[c] if c in st2 else pub[c] for c in cols])
     gamma = {"none": st2["no_vehicle"], "one": st2["one_vehicle"], "two_or_more": 0.0}
     b_ride = abs(theta[1 + cols.index("ln_ride_min")])
     n, oi = len(names), d0["oi"]
@@ -64,7 +64,7 @@ def commute_hours(names, peak_tag, workers):
         people = d0["w"] * acs_motor[oi] * share_g[oi]
         h = people * (ls1 - ls0) * r / b_ride / 60
         gain += float(h[h > 0].sum()); loss += float(h[h < 0].sum())
-    hw = pd.read_csv(HERE / "fullday_commute_attendance.csv").set_index("mode")
+    hw = pd.read_csv(HERE / f"fullday_commute_attendance{fd.core.SUFFIX}.csv").set_index("mode")
     overall = float(hw.survey_2023_home_work_trips.sum() / hw.model_trips_if_every_weekday.sum())  # attendance of all car and transit commuters
     return 2 * overall * gain, 2 * overall * loss
 

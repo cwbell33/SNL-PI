@@ -140,7 +140,30 @@ code: [core.py, accessibility.py, car_ownership.py, commute_by_vehicles.py, nonc
     - Given travel times, density, income, household size and cars, people outside Seattle use transit less than the model predicts. That fits the overcount of suburban bus-to-rail transfers.
     - The dummies don't say why. Possible reasons include parking that is free and plentiful (not in the model), walking environments, and who chooses to live where.
     - Testing 25 dummies at 5% would flag about one by chance alone. The held-out improvement and the consistent sign are the stronger evidence.
-  - **Not yet in the full-day model or its routing.**
+  - **Carried into the full day as a variant** ([jurisdiction_variant.py](jurisdiction_variant.py); files ending `_j`, with the published files unchanged; [jurisdiction_variant_check.csv](jurisdiction_variant_check.csv)).
+    - **The steps:**
+      - The commute model by vehicle group was refitted with the 20 commute dummies at the home tract ([commute_by_vehicles_parameters_j.csv](commute_by_vehicles_parameters_j.csv)).
+      - The non-commute mode model was refitted with the 15 non-commute dummies at the origin ([noncommute_mode_parameters_j.csv](noncommute_mode_parameters_j.csv)).
+      - Attendance factors and part-of-day constants were recalibrated, so today's totals still match the 2023 survey.
+      - The base day was rerun and routed.
+    - **Results against the published model:**
+
+      | | Published | With jurisdiction dummies |
+      | --- | --- | --- |
+      | Link station shape error (no SeaTac) | 0.543 | **0.496** |
+      | Link station rank correlation (no SeaTac) | 0.75 | **0.77** |
+      | Link weekday boardings | 122,700 | 122,700 |
+      | Metro route rank correlation | 0.830 | 0.834 |
+      | Metro total, model against counts | 1.28 | 1.32 |
+      | Lynnwood, model against count | 2.26 | **1.73** |
+      | South Bellevue | 1.67 | **1.41** |
+      | Mercer Island | 2.79 | 2.78 |
+      | Capitol Hill to Northgate | 0.53 | 0.56 |
+
+    - **What changes:** fewer suburban transit trips, so less overcounting at Lynnwood and South Bellevue. The totals are held to the survey, so riders move toward Seattle and the 1 Line south. North of Northgate falls from 127% to 110%.
+    - **What doesn't:** Mercer Island, the University of Washington, the airport and the shortfall from Capitol Hill to Northgate.
+    - **Standard errors:** in the commute refit they come from the curvature of the likelihood, not scaled for overdispersion, so they are too small. The kept set came from jurisdiction_fit.py, where they were scaled.
+    - **Not yet adopted:** the Ballard Link and other results still use the published model.
 - **Station-type terms in route choice don't help** ([link_station_types.py](link_station_types.py), [link_station_fit.py](link_station_fit.py), [link_station_fit_grid.csv](link_station_fit_grid.csv), [link_station_fit_stations.csv](link_station_fit_stations.csv), 2026-12-18).
   - **The test:** stations were sorted by rules set in advance:
     - park-and-ride: a 2025 lot of 300 or more spaces within a 400 m walk (15 stations)
