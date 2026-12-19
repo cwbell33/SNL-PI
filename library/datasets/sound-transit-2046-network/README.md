@@ -13,7 +13,7 @@ license: Public law or public record (cited source)
 # retrieved: YYYY-MM-DD
 retrieved: 2026-12-18
 data_dictionary: dictionary.md
-cleaning_script: check.py (and locate_stations.py, which places the stations)
+cleaning_script: check.py
 ---
 
 ## Summary
