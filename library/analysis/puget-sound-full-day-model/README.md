@@ -189,6 +189,62 @@ code: [core.py, accessibility.py, car_ownership.py, jurisdictions.py, jurisdicti
   - **The base model is unchanged.**
 - **Link stations against Sound Transit's forecasts** ([Ballard Link alternatives](../ballard-link-alternatives/README.md)). For the preferred Ballard line, the nine new stations rank like Sound Transit's 2046 forecasts, at about a quarter of their size (today's homes and jobs, no growth).
 
+## Where this stands (2026-12-18)
+
+**Status:** a working first version, calibrated to the PSRC 2023 survey, with jurisdiction terms adopted on 2026-12-18. It drives the Ballard Link full-day results and the Link capacity riders. Not reviewed by a member.
+
+**Run order** (from the repository folder; times are rough, on a 16-thread computer, and "not timed" where we didn't measure):
+1. `accessibility.py`: transit, car and walking access log-sums. Not timed.
+2. `car_ownership.py`: the car-ownership model, with its ACS check. Not timed.
+3. `jurisdictions.py`, then `jurisdiction_fit.py`: tract jurisdictions, and the dummy test that picks the kept terms. Several minutes.
+4. `commute_by_vehicles.py`: the commute model's stage 2 by household vehicles, with the kept commute dummies. About 3 to 5 minutes.
+5. `noncommute_mode.py`: under a minute.
+6. `noncommute_trips.py`: trip rates and destination parameters. About 3 minutes.
+7. `fullday.py --calibrate --check`. About 5 to 10 minutes:
+   - calibration: commute attendance, then part-of-day constants
+   - the base day
+   - the survey check
+   - routing each part of the day twice (quickest path, then waits and walks weighted)
+
+   The weighted routing runs second and overwrites the `_fd_base_` ride loads and stop boardings in the transit map's `raw/`. Before the Link station checks, reroute the six parts of the day with quickest paths (as `fullday.route_check("base")` does).
+8. Checks: `link_check.py` and `link_station_check.py` (seconds). `link_station_types.py` and `link_station_fit.py` (36 pairs, each routed over six parts of the day) take roughly 15 to 30 minutes; `induced.py` isn't timed.
+
+**Inputs kept out of the repository** (each rebuilt by its dataset's or map's own script):
+- **Transit timetables** (`puget-sound-tract-travel-times/raw/gtfs_*.zip`): that dataset's `fetch.py`. Downloading the feeds means accepting each agency's terms.
+- **r5py car and transit times** (`puget-sound-tract-travel-times/raw/travel_times.csv`): that dataset's `compute.py`. It needs `pip install r5py` and Java 21, and took about 45 minutes on a 16-thread computer with 32 GB of memory.
+- **Road network, congested car times and park-and-ride drive times** (`puget-sound-commute-road-volumes/raw/car_skims.npz`, `lot_skims.npz`, `external_delay.npz`): that map's `assign.py`, `background.py` and `equilibrium.py`.
+- **LODES flows and block files** (`puget-sound-commute-flows-lodes/raw/`) and **ACS commute modes** (`puget-sound-tract-commute-modes/raw/`): their `fetch.py`. These are public domain.
+- **CTPP tract-to-tract commute modes** (`ctpp-tract-to-tract-commute-modes/raw/`): its `fetch.py` with a member's own `CTPP_API_KEY` (never written into a file). Its terms are unread, so it isn't committed.
+- **PSRC household travel survey** (`psrc-household-travel-survey/raw/`, about 126 MB, about 20 minutes): its `fetch.py`. **No licence is stated, so the microdata must never be committed.** The non-commute model's `raw/trips_estimation.csv` is built from it by `build_trips.py`.
+- **PSRC park-and-ride lots** (`psrc-park-and-ride-lots/raw/`): its `fetch.py`. Licence TODO, so not committed.
+- **Transit network skims:**
+  - the morning skims (`transit_assign.py --skims --tag _alld`)
+  - the six part-of-day skims (`--window ... --skims --tag _tp_<period>`; see the non-commute model's `build_trips.py`)
+  - with `transit_assign.py` writing ride loads and stop boardings to the transit map's `raw/`
+
+**Calibration choices:**
+- Part-of-day constants, home-based or not, match the survey's 2023 weighted transit trips.
+- Commute attendance factors match the survey's home-to-work trips (transit 0.567, car 0.622).
+- Car ownership responds to access at the ACS-sized effect (0.27), with the survey's (1.07) as a high case.
+- Destination log-sum weights are kept between 0 and 1.
+
+**Known weaknesses:**
+- **Link:** 73% of Sound Transit's October 2026 station boardings, rank 0.72. Too few at walk-up stations, UW (23%) and the airport (14%); too many at bus hubs (Lynnwood 173%, Mercer Island 278%).
+- **Metro routes:** 132% of the total, with the busiest RapidRide lines 1.4 to 2.3 times their counts.
+- **Routing:** single-path, quickest on the clock, with no transfer cost.
+- **Trips left out:** short trips (under 1.5 miles), walking and cycling, tours, and airport and visitor trips.
+- **Mode choice:** the commute model's boarding term is near zero; the non-commute one is borderline.
+- **Fragile estimates:** several non-commute jurisdiction dummies rest on under 10 transit trips.
+
+**Open TODOs:**
+- A bus-to-rail transfer cost tested within the estimated bounds (0 to 3 minutes).
+- Routing over several paths.
+- Adopting the block-group access points, which would need skims from them and a refit.
+- Airport and university trip markets.
+- Growth to future years.
+- A joint fit of the time weights across purposes.
+- Overdispersion-scaled standard errors in `commute_by_vehicles.py`.
+
 ## Limitations
 
 - **Trips over 1.5 miles between tracts only,** by car or transit. Short trips, walking, cycling and ride-hailing are left out, so the model has no walk-to-transit switch for short trips. It has about a fifth fewer non-commute transit trips than the survey's full count for that reason (272,600 against 348,000 weighted trips without a work end in 2023).

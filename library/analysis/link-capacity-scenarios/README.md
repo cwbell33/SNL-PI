@@ -86,6 +86,35 @@ Reading it:
 - **Today's busiest stretch is Roosevelt to U District** in the morning, at about 5,600 riders in the busiest hour. That's 49% of the capacity of 15 four-car trains an hour.
 - **Busiest hour:** the morning peak window's riders times 1.074, the busiest hour of departures to work against the window's average (ACS). For the afternoon we use the period's average hour, with no adjustment.
 
+## Where this stands (2026-12-18)
+
+**Status:** a stretch-by-stretch capacity count for nine service plans, with riders from the full-day model (jurisdiction terms adopted). Not reviewed by a member.
+
+**Run:** `python library/analysis/link-capacity-scenarios/capacity.py`, which takes seconds. It needs:
+- the full-day model's base routing: `raw/ride_loads_fd_base_peak.csv` and `_pm.csv` in the transit map, quickest-path routing
+- the morning commute run: `ride_loads_alld.csv`
+- the Ballard Link preferred run: `ride_loads_ble_preferred.csv`, from `run_cases.py`
+- Sound Transit's timetable (GTFS) and the ACS departure-time table
+
+Plans are edited in `scenarios.csv`.
+
+**Choices:**
+- **Limits:** 20 trains an hour (30 with upgrades) in the existing tunnel and the two ventilation zones, from Sound Transit's December 2025 study (the second-tunnel dataset). 10 an hour in Rainier Valley.
+- **Trains:** four cars of 194 passengers; 250 for a crowded car.
+- **Busiest hour:** the morning window times 1.074.
+- **Short-turn line:** 5 minutes to reverse at each end.
+- **Sound Transit's 2046 scale:** 3.3.
+
+**Known weaknesses:**
+- Today's riders only, on today's stations; no extension demand.
+- Interlining and stub plans don't move riders who would change trains.
+- Platform and egress limits and reliability are not counted.
+
+**Open TODOs:**
+- Primary sources for passengers a car, the Rainier Valley limit and turnback times.
+- Demand on the West Seattle and Everett lines.
+- The stub's social return.
+
 ## Limitations
 
 - **Today's homes and jobs, and today's network.** There is no West Seattle, Everett, Tacoma Dome or Redmond–Mariner demand, so loads north of SODO and north of Lynnwood leave out riders from those extensions. "Growth to full" is the room left for growth and new extensions together.

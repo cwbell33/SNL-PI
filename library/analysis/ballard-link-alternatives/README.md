@@ -254,6 +254,46 @@ None of these looks large enough to change the result above. The largest gap wou
 - **The model** is the commute mode-choice model as adopted on 2026-12-17 (time in logs, fitted to CTPP tract-to-tract commuting and ACS tract shares; [review](../puget-sound-commute-mode-choice/MODEL_REVIEW.md)). Its weights on waiting against riding and on transfers fall within the range found in the Jakarta bus rapid transit expansion (review, section 13), the closest natural-experiment evidence to these choices about transfers and station depth.
 - **The network without the line** reproduces the model's own base trips exactly: every one of 506,232 tract pairs has the same time.
 
+## Where this stands (2026-12-18)
+
+**Status:** every Draft EIS combination has been run through the morning commute model and the full-day model (rerun on 2026-12-18 with the full-day model's jurisdiction terms). The social return is computed, and the downtown-tunnel capacity question is set out. Not reviewed by a member. The EIS comment deadline is 9 February 2027.
+
+**Run order** (from the repository folder):
+1. `build_lines.py`: each case's stations and running times (`lines/`). Seconds.
+2. `run_cases.py --workers=3`: the morning networks with each line (`transit_assign.py --new-line --skims`) and the commute model's scenario. About 15 minutes.
+3. `compare.py`: the morning comparison tables. Seconds.
+4. `fullday_cases.py --workers=4`: each case's other five part-of-day networks, the full-day model at three car-ownership settings, and routing of the main setting. About 10 minutes a case, so about 30 minutes for seven.
+5. `fullday_compare.py`, then `fullday_benefits.py`, then `roi.py`. Seconds each; `roi.py` needs the full-day model's `induced.py` outputs.
+
+**Inputs:**
+- The EIS tables are committed in the Ballard Link Draft EIS dataset. Its PDFs (about 130 MB) are re-downloaded by `check.py --download`.
+- Everything else comes from the full-day model and the transit map. See "Where this stands" in the full-day model's README for the raw inputs and how to rebuild them.
+
+**Choices:**
+- **The line:** a branch of the 1 Line at SODO. Trains from the south run onto it; the rest of the 1 Line keeps today's frequency north of SODO.
+- **Running times:** a + d × 0.96 min/km, set so the preferred line takes 14 minutes from Westlake to Ballard.
+- **Station extras:** 1.5 extra minutes at the deep Chinatown-ID stations, and 0.75 at the DT-3a and DT-4 Westlake transfer.
+- **Social return:**
+  - discounting: 7% (from secondary sources, TODO confirm in USDOT's guidance) and 3.1%
+  - years: 30 and 60 of operation
+  - value of time: $27.68 an hour
+  - year: 250 weekdays
+  - capital: spread evenly over 2032 to 2041
+  - operating cost: $125 million a year
+
+**Known weaknesses:**
+- **Station placement at tract level is unreliable:** Midtown, 14th against 15th Avenue, and Smith Cove.
+- **Today's homes and jobs only,** with no 2042 network: no West Seattle, Everett or Tacoma extensions, and no bus restructure.
+- **The model undercounts walk-up Link riders,** so benefits may be up to about twice what is shown.
+- **The social return counts only travel time.**
+
+**Open TODOs:**
+- A Ballard stub run (needs `transit_assign.py` to build a standalone line, not only a branch).
+- A 2042 network with the planned extensions.
+- A primary source for the tunnel and Rainier Valley headways (the tunnel's is now in the second-tunnel dataset).
+- Growth paths in `roi.py`, and a housing and land-use benefit.
+- Confirming USDOT's discount rate.
+
 ## Limitations
 
 - **Tract geography.** Every home and job is placed at its tract's activity point, and walking is a straight line from it, 1.25 times longer, at 3.6 km/h. A station moving one to three blocks (Midtown, Ballard on 14th or 15th Avenue, Smith Cove on Galer or Prospect Street) can move a whole tract in or out of easy reach. This is the main reason our answers on station placement differ from Sound Transit's.

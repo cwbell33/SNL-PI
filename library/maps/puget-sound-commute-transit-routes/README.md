@@ -92,6 +92,22 @@ Run with `transit_assign.py --speed-up scenarios/route48_bus_lanes.csv --skims -
 
 **To rerun,** from the repository folder: the fetch scripts of the LODES, travel-mode and travel-time datasets, then `python library/maps/puget-sound-commute-transit-routes/transit_assign.py` (about 15 seconds) and `map.py` (it also needs the road map's `assign.py` output for the grey roads); for the ridership check, the Metro ridership dataset's fetch.py and then `compare_ridership.py`. For park-and-ride, the PSRC lot dataset's fetch.py and the road map's `equilibrium.py --skims-only --lots-only` first; for the lot check, `compare_lots.py _mode_choice` after the mode-choice model's `--demand` run. The stop-by-stop loads stay in `raw/`.
 
+## Where this stands (2026-12-18)
+
+`transit_assign.py` is shared by the commute, non-commute, full-day and Ballard Link work.
+
+**Added on this branch:**
+- `--new-line`: a new rail line as a branch of an existing one.
+- `--station-minutes`: a test option.
+- `--access-points`, with `access_points.py`: block-group start and end points. This is an option and isn't used by the adopted models; it doesn't write skims yet.
+- On every run, boardings by stop, split by how riders reached the platform (`raw/stop_boardings<tag>.csv`).
+
+**Timings:** one part of the day without skims takes about 15 seconds, or about 75 seconds with access points.
+
+**Inputs:** the raw inputs are listed under "Where this stands" in the full-day model's README. None of the map's `raw/` outputs are committed.
+
+**Open:** routing over several paths, a transfer cost, and skims from access points.
+
 ## Limits
 
 - **Shared corridors go to one line.** Where several lines serve the same stops, every rider takes the line with the shortest wait instead of whichever comes first. Corridor totals (the map) are not affected, but per-route totals are: the 1 Line and 2 Line share track north of downtown Seattle, so their split here is not meaningful, nor is the split among buses sharing a street. The standard fix is the "optimal strategies" model of Spiess and Florian (1989), which shares riders among common lines by frequency.
