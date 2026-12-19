@@ -1,0 +1,10 @@
+term,coefficient,se,published_model
+constant,-7.21392,0.05067,-7.51393
+ln_population_density_home,0.38562,0.00641,0.50308
+under_50k,0.17188,0.00609,0.25842
+from_150k,0.07605,0.00399,0.07113
+household_size,-0.14132,0.01091,-0.51398
+park_and_ride_constant,-0.85233,0.01245,-0.95946
+no_vehicle,3.68863,0.01527,
+one_vehicle,0.97439,0.0099,
+log_likelihood,-301759.3,,

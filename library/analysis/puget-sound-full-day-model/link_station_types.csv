@@ -1,0 +1,40 @@
+station,lat,lon,large_lot_within_walk,people_and_jobs_per_sq_km,type
+SeaTac/Airport,47.445011,-122.29686,False,3171,airport
+Columbia City,47.559652,-122.292641,False,4852,other
+Kent Des Moines,47.389544,-122.294398,False,2750,other
+Mount Baker,47.576715,-122.297802,False,4239,other
+Othello,47.538016,-122.281582,False,4936,other
+Pinehurst,47.724049,-122.323834,False,3211,other
+Rainier Beach,47.52261,-122.279335,False,2293,other
+SODO,47.581299,-122.32741,False,4973,other
+Wilburton,47.618069,-122.183747,False,5111,other
+Angle Lake,47.422585,-122.297799,True,3439,park-and-ride
+BelRed,47.624449,-122.165794,True,6767,park-and-ride
+Federal Way Downtown,47.316225,-122.303638,True,3632,park-and-ride
+Lynnwood City Center,47.81564,-122.29473,True,2872,park-and-ride
+Marymoor Village,47.667274,-122.109758,True,12132,park-and-ride
+Mercer Island,47.588208,-122.233261,True,2974,park-and-ride
+Mountlake Terrace,47.784998,-122.314781,True,2956,park-and-ride
+Northgate,47.703038,-122.328282,True,5802,park-and-ride
+Redmond Technology,47.644812,-122.133614,True,17753,park-and-ride
+Roosevelt,47.676594,-122.315984,True,7445,park-and-ride
+Shoreline North/185th,47.764088,-122.32289,True,2899,park-and-ride
+Shoreline South/148th,47.736126,-122.325243,True,2557,park-and-ride
+South Bellevue,47.586571,-122.190403,True,1240,park-and-ride
+Tukwila Int'l Blvd,47.464098,-122.288201,True,2695,park-and-ride
+Beacon Hill,47.579401,-122.31134,False,6169,urban
+Bellevue Downtown,47.615234,-122.191917,False,40259,urban
+Capitol Hill,47.619591,-122.320213,False,19789,urban
+Downtown Redmond,47.671627,-122.118408,False,12132,urban
+East Main,47.608055,-122.19115,False,11788,urban
+Int'l Dist/Chinatown,47.598049,-122.328018,False,58954,urban
+Judkins Park,47.590296,-122.304296,False,7205,urban
+Overlake Village,47.636387,-122.138799,False,15686,urban
+Pioneer Square,47.602669,-122.331318,False,67030,urban
+Spring District,47.623774,-122.17857,False,6767,urban
+Stadium,47.592055,-122.327171,False,20834,urban
+Star Lake,47.359318,-122.29742,False,5863,urban
+Symphony,47.607746,-122.33596,False,70809,urban
+U District,47.660312,-122.314131,False,13450,urban
+Univ of Washington,47.649831,-122.303765,False,48534,urban
+Westlake,47.611604,-122.336658,False,73956,urban

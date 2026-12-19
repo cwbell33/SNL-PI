@@ -1,0 +1,9 @@
+station,lat,lon,ride_from_prev_min,extra_access_min,transfer_to,transfer_extra_min,line_name
+International District/Chinatown (CID-3),47.595428,-122.326960,2.53,0,,,Ballard Link
+Midtown (DT-4),47.602519,-122.329656,1.80,0,,,Ballard Link
+Westlake (DT-4),47.611190,-122.336024,2.05,0,Westlake,0.75,Ballard Link
+Denny (DT-4),47.619128,-122.339141,1.90,0,,,Ballard Link
+Seattle Center (DT-4),47.623273,-122.356716,2.36,0,,,Ballard Link
+Smith Cove (SIB-1),47.632197,-122.375605,2.68,0,,,Ballard Link
+Interbay (IBB-2b),47.648467,-122.378880,2.77,0,,,Ballard Link
+Ballard (IBB-2b),47.668668,-122.376203,3.18,0,,,Ballard Link

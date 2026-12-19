@@ -1,0 +1,45 @@
+segment,alternative,order,station,profile,platform_depth_ft,entrances,extra_access_min,eis_page,notes
+CID/SODO,CID-3,1,International District/Chinatown,tunnel,80,6th Avenue South & Seattle Boulevard South; Seattle Boulevard South & South Dearborn Street,0,2-18,No transfer within the station complex to the existing International District/Chinatown Station
+CID/SODO,CID-1a,1,International District/Chinatown,tunnel,80,4th Avenue South & South King Street,0,2-19,Under 4th Avenue South west of the existing station; underground transfer to the southbound platform only
+CID/SODO,CID-1b,1,International District/Chinatown,tunnel,190,4th Avenue South & South King Street,1.5,2-20,Deep; Appendix N.1 p. 3-18 gives 1 to 2 extra minutes to reach the platform (midpoint used)
+CID/SODO,CID-1c,1,International District/Chinatown,tunnel,50,4th Avenue South & South King Street,0,2-21,Shifted slightly south of CID-1a (not located more precisely here)
+CID/SODO,CID-2a,1,International District/Chinatown,tunnel,50 and 90 (stacked),5th Avenue South & South King Street,0,2-22,Under 5th Avenue South east of the existing station; underground transfer to the northbound platform only
+CID/SODO,CID-2b,1,International District/Chinatown,tunnel,180,5th Avenue South & South King Street,1.5,2-23,Deep; Appendix N.1 p. 3-18 gives 1 to 2 extra minutes to reach the platform (midpoint used)
+CID/SODO,CID-2c,1,International District/Chinatown,tunnel,110,5th Avenue South & South King Street,0,2-24,Platform between 5th and 6th Avenue South; Appendix N.1 p. 3-19 says slightly longer transfers (not quantified)
+DT,DT-3a,2,Midtown,tunnel,,4th Avenue & Terrace Street; 4th Avenue & James Street,0,2-26,Undercrossing to Pioneer Square Station beneath Jefferson Street
+DT,DT-3a,3,Westlake,tunnel,,5th Avenue & Pine Street; 5th Avenue & Pike Street,0,2-26,Transfers to the existing Westlake Station 0.5 to 1 minute longer than other alternatives (Appendix N.1 p. 3-19; midpoint 0.75 used)
+DT,DT-3a,4,Denny,tunnel,,Westlake Avenue & Denny Way; Westlake Avenue North & John Street,0,2-26,
+DT,DT-3a,5,South Lake Union,tunnel,,Harrison Street & Dexter Avenue North; Harrison Street & 7th Avenue North,0,2-26,
+DT,DT-3a,6,Seattle Center,tunnel,,West Republican Street & Queen Anne Avenue North,0,2-26,
+DT,DT-1,2,Midtown,tunnel,,5th Avenue & Columbia Street; 4th Avenue & Madison Street,0,2-28,
+DT,DT-1,3,Westlake,tunnel,,5th Avenue & Pike Street; 5th Avenue & Pine Street,0,2-28,
+DT,DT-1,4,Denny,tunnel,,Westlake Avenue & 8th Avenue; Westlake Avenue & Denny Way,0,2-28,
+DT,DT-1,5,South Lake Union,tunnel,,Harrison Street & Dexter Avenue North; Harrison Street & 7th Avenue North,0,2-28,
+DT,DT-1,6,Seattle Center,tunnel,,Republican Street & Queen Anne Avenue North; Republican Street & 2nd Avenue North,0,2-28,
+DT,DT-2,2,Midtown,tunnel,,6th Avenue & Spring Street; 6th Avenue & Seneca Street; 5th Avenue & Spring Street; 5th Avenue & Seneca Street,0,2-30,Entrances on 6th and on 5th Avenue between Spring and Seneca streets (the four corners averaged)
+DT,DT-2,3,Westlake,tunnel,,6th Avenue & Olive Way; 6th Avenue & Pine Street,0,2-30,
+DT,DT-2,4,Denny,tunnel,,Terry Avenue North & Denny Way; Terry Avenue North & John Street,0,2-30,
+DT,DT-2,5,South Lake Union,tunnel,,Mercer Street & Taylor Avenue North; Aurora Avenue North & Mercer Street,0,2-30,
+DT,DT-2,6,Seattle Center,tunnel,,Mercer Street & Warren Avenue North; Mercer Street & 1st Avenue North,0,2-30,
+DT,DT-3b,2,Midtown,tunnel,,5th Avenue & Columbia Street; 4th Avenue & Madison Street,0,2-32,Same Midtown Station as DT-1
+DT,DT-3b,3,Westlake,tunnel,,5th Avenue & Pine Street; 5th Avenue & Pike Street,0,2-32,Same as DT-3a from Union Street north
+DT,DT-3b,4,Denny,tunnel,,Westlake Avenue & Denny Way; Westlake Avenue North & John Street,0,2-32,
+DT,DT-3b,5,South Lake Union,tunnel,,Harrison Street & Dexter Avenue North; Harrison Street & 7th Avenue North,0,2-32,
+DT,DT-3b,6,Seattle Center,tunnel,,West Republican Street & Queen Anne Avenue North,0,2-32,
+DT,DT-4,2,Midtown,tunnel,,4th Avenue & Terrace Street; 4th Avenue & James Street,0,2-33,Same as DT-3a
+DT,DT-4,3,Westlake,tunnel,,5th Avenue & Pine Street; 5th Avenue & Pike Street,0,2-33,Same as DT-3a
+DT,DT-4,4,Denny,tunnel,,Westlake Avenue & Denny Way; 9th Avenue North & John Street,0,2-33,Consolidated Denny/South Lake Union station
+DT,DT-4,6,Seattle Center,tunnel,,West Republican Street & Queen Anne Avenue North,0,2-33,Same as DT-3a
+SIB,SIB-1,7,Smith Cove,elevated,,Elliott Avenue West & West Galer Street,0,2-36,Above the West Galer Street Flyover
+SIB,SIB-2,7,Smith Cove,elevated,,Elliott Avenue West & West Prospect Street,0,2-37,East side of Elliott Avenue West north of West Prospect Street
+SIB,SIB-3,7,Smith Cove,tunnel,,Elliott Avenue West & West Prospect Street,0,2-38,North of West Prospect Street
+IBB,IBB-2b,8,Interbay,retained cut,,West Dravus Street & 17th Avenue West,0,2-40,Below West Dravus Street; bus stops just west of 17th Avenue West (Appendix N.1 p. 3-17)
+IBB,IBB-2b,9,Ballard,tunnel,,15th Avenue Northwest & Northwest Market Street,0,2-40,East of 15th Avenue Northwest and south of Northwest Market Street
+IBB,IBB-1a,8,Interbay,elevated,,West Dravus Street & 17th Avenue West,0,2-40,North of West Dravus Street between the railroad and 17th Avenue West
+IBB,IBB-1a,9,Ballard,elevated,,14th Avenue Northwest & Northwest Market Street,0,2-41,
+IBB,IBB-1b,8,Interbay,elevated,,15th Avenue West & West Dravus Street,0,2-42,Above 15th Avenue West straddling West Dravus Street
+IBB,IBB-1b,9,Ballard,elevated,,14th Avenue Northwest & Northwest Market Street,0,2-42,Same as IBB-1a
+IBB,IBB-2a,8,Interbay,retained cut,,17th Avenue West & West Bertona Street,0,2-43,
+IBB,IBB-2a,9,Ballard,tunnel,,14th Avenue Northwest & Northwest Market Street,0,2-43,
+IBB,IBB-3,8,Interbay,elevated,,15th Avenue West & West Dravus Street,0,2-44,
+IBB,IBB-3,9,Ballard,elevated,,15th Avenue Northwest & Northwest Market Street; 15th Avenue Northwest & Northwest 53rd Street,0,2-44,Moveable bridge over Salmon Bay (openings not modelled)

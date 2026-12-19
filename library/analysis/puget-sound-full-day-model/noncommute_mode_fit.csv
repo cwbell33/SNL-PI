@@ -1,0 +1,3 @@
+model,trips,transit_trips,log_likelihood,parameters,mcfadden_r2
+"vehicle groups, waiting split",48851,4811,-9364.0,45,0.4042
+non-commute model's main specification,48851,4811,-9455.1,28,0.3984

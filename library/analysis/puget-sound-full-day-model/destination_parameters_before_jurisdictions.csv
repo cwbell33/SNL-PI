@@ -1,0 +1,5 @@
+class,trips,driving_weight,driving_se,theta_transit,theta_se,population_weight,ln_population_weight_se,log_likelihood,log_likelihood_size_only
+"home-based shopping, errands, meals",17071,3.1343,0.014,-0.0923,0.0579,0.3788,0.0377,-79860.8,-108528.1
+home-based social,9426,2.7476,0.0176,0.3395,0.0643,1.9901,0.0494,-49212.8,-62362.5
+"home-based school, escort, business, other",14210,2.7273,0.0142,0.1768,0.0533,1.0428,0.0332,-73085.4,-92385.8
+not home-based,16366,2.8194,0.0133,0.2066,0.0599,1.2791,0.0339,-83012.5,-107261.4

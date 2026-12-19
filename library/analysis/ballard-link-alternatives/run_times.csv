@@ -1,0 +1,19 @@
+case,file,alternatives,stations,sodo_to_ballard_min,westlake_to_ballard_min
+preferred,preferred.csv,CID-3 DT-3a SIB-1 IBB-2b,9,20.4,14.0
+IBB-1a,IBB-1a.csv,CID-3 DT-3a SIB-1 IBB-1a,9,20.4,14.0
+IBB-2a,IBB-2a.csv,CID-3 DT-3a SIB-1 IBB-2a,9,20.4,14.0
+SIB-2+IBB-1b,SIB-2_IBB-1b.csv,CID-3 DT-3a SIB-2 IBB-1b,9,20.3,13.9
+SIB-2+IBB-3,SIB-2_IBB-3.csv,CID-3 DT-3a SIB-2 IBB-3,9,20.2,13.8
+DT-4 (lowest cost),DT-4.csv,CID-3 DT-4 SIB-1 IBB-2b,8,19.3,12.9
+CID-1a+DT-3b,CID-1a_DT-3b.csv,CID-1a DT-3b SIB-1 IBB-2b,9,20.4,14.0
+CID-1b+DT-3b,CID-1b_DT-3b.csv,CID-1b DT-3b SIB-1 IBB-2b,9,20.4,14.0
+CID-1c+DT-3b,CID-1c_DT-3b.csv,CID-1c DT-3b SIB-1 IBB-2b,9,20.4,14.0
+CID-2a+DT-3b,CID-2a_DT-3b.csv,CID-2a DT-3b SIB-1 IBB-2b,9,20.4,14.0
+CID-2b+DT-3b,CID-2b_DT-3b.csv,CID-2b DT-3b SIB-1 IBB-2b,9,20.4,14.0
+CID-2c+DT-3b,CID-2c_DT-3b.csv,CID-2c DT-3b SIB-1 IBB-2b,9,20.4,14.0
+CID-2a+DT-1,CID-2a_DT-1.csv,CID-2a DT-1 SIB-1 IBB-2b,9,20.3,13.9
+CID-2a+DT-2+SIB-3,CID-2a_DT-2_SIB-3.csv,CID-2a DT-2 SIB-3 IBB-2b,9,20.4,13.9
+highest cost,highest_cost.csv,CID-1a DT-2 SIB-3 IBB-1a,9,20.4,13.9
+diagnostic CID-3+DT-3b,diag_CID-3_DT-3b.csv,CID-3 DT-3b SIB-1 IBB-2b,9,20.4,14.0
+diagnostic CID-2a+DT-3a,diag_CID-2a_DT-3a.csv,CID-2a DT-3a SIB-1 IBB-2b,9,20.4,14.0
+diagnostic preferred without the Westlake transfer penalty,diag_preferred_no_westlake_penalty.csv,CID-3 DT-3a SIB-1 IBB-2b (no Westlake transfer penalty),9,20.4,14.0
