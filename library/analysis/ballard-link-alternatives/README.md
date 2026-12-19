@@ -242,6 +242,20 @@ None of these looks large enough to change the result above. The largest gap wou
 - ours is 30% of theirs in total, with today's homes, jobs and buses
 - the ratio runs from 0.16 at the Chinatown-ID station and 0.22 at Midtown to 0.48 at Denny
 
+**Why Sound Transit's forecast is 3.3 times ours (2026-12-18).** Our rough breakdown; the factors overlap and are not fitted:
+1. **Our model undercounts today's Link riders**, roughly ×1.4 to 1.8. It has 73% of Sound Transit's October 2026 station boardings, and about 50 to 80% at walk-up stations in dense neighbourhoods like the Ballard line's ([full-day model](../puget-sound-full-day-model/README.md#local-fit)).
+2. **Growth to 2046**, roughly ×1.3 to 1.5. PSRC's corridor forecast, cited in the EIS, has population up 63% and jobs up 51% from 2018 to 2050. We use today's homes and jobs.
+3. **Pandemic recovery**, up to about ×1.45.
+   - Sound Transit's forecasts come from its Incremental Ridership Model (2019), calibrated on 2019 data.
+   - Its base case assumes recovery from pandemic-era travel reductions (Appendix N.1, p. 3-20). Its low case, with those reductions persisting and lower growth, has 578,000 system trips against 842,000, and 90,000 project riders against 137,000.
+   - Our model uses the 2023 survey and 2024 counts.
+4. **The 2046 network.**
+   - The full ST3 system feeds the new stations, and the downtown stations count transfers between the two tunnels. The EIS attributes the differences between the Chinatown-ID options largely to where light rail transfers happen (p. 3-21).
+   - The gap is 4.4 times at the three downtown stations (47,900 against 11,000), and 2.6 times at the six to the north.
+   - Our network is today's, with no extensions and no bus restructure.
+
+The first three multiply to about 2.6 to 3.9, so the network accounts for whatever is left. Neither forecast includes special events (p. 3-20). At Sound Transit's demand the preferred line's benefit-cost ratio is 0.038; its low case would put it near 0.025.
+
 ## Local fit
 
 - **Station pattern matches Sound Transit's** ([stations_vs_sound_transit.csv](stations_vs_sound_transit.csv)). Morning commuters on and off at the nine new stations, preferred alternative, against Sound Transit's 2046 daily boardings (Appendix N.1, Tables 3-12 to 3-15):
@@ -331,3 +345,4 @@ None of these looks large enough to change the result above. The largest gap wou
 | Marginal external delay of a car trip by part of the day | [Non-commute model](../puget-sound-noncommute-mode-choice/README.md) | noncommute_externality.csv | 2026-12-13 | TODO |
 | Log-sum change as logit user benefit | Small, K. A. and Rosen, H. S. (1981), "Applied welfare economics with discrete choice models", Econometrica 49(1), 105-130 | TODO page (not opened by our agent) | 2026-12-17 | TODO |
 | Logit mode choice | Ben-Akiva, M. and Lerman, S. R. (1985), Discrete Choice Analysis, MIT Press | TODO page (not opened by our agent) | 2026-12-17 | TODO |
+| Sound Transit's 2046 forecast: Incremental Ridership Model (2019), 2019 calibration data, base case assumes pandemic recovery; low case 578,000 system trips and 90,000 project riders; events excluded; Chinatown-ID differences from transfer locations | [Ballard Link Draft EIS dataset](../../datasets/sound-transit-ballard-link-draft-eis/README.md) | Appendix N.1, pp. 3-1, 3-20, 3-21 | 2026-12-18 | TODO |
