@@ -5,38 +5,38 @@
 # organization, teams such as @org/data-reviewers can replace usernames.
 
 # Data reviewers: numbers, files and scripts.
-/library/datasets/        @cwbell33 @gdonnelly16
+/library/datasets/        @cwbell33
 
 # Claims reviewers: what the research text says against its sources.
-/library/questions/       @cwbell33 @gdonnelly16
+/library/questions/       @cwbell33
 
 # Both: work with its own data and its own claims. Either kind may approve here; the
 # reviews/data.md and reviews/claims.md records show which halves were reviewed.
-/library/analysis/        @cwbell33 @gdonnelly16
-/library/visualizations/  @cwbell33 @gdonnelly16
-/library/maps/            @cwbell33 @gdonnelly16
-/INDEX.md                 @cwbell33 @gdonnelly16
+/library/analysis/        @cwbell33
+/library/visualizations/  @cwbell33
+/library/maps/            @cwbell33
+/INDEX.md                 @cwbell33
 
 # Promotion and publication: maintainers.
-/approved/        @cwbell33 @gdonnelly16
-/publications/    @cwbell33 @gdonnelly16
+/approved/        @cwbell33
+/publications/    @cwbell33
 
 # Rules, tools and settings: maintainers.
-/README.md        @cwbell33 @gdonnelly16
-/START-HERE.md    @cwbell33 @gdonnelly16
-/JOIN.md          @cwbell33 @gdonnelly16
-/GET-INVOLVED.md  @cwbell33 @gdonnelly16
-/glossary.md      @cwbell33 @gdonnelly16
-/LICENSE.md       @cwbell33 @gdonnelly16
-/AGENTS.md        @cwbell33 @gdonnelly16
-/CLAUDE.md        @cwbell33 @gdonnelly16
-/CONTRIBUTING.md  @cwbell33 @gdonnelly16
-/.gitignore       @cwbell33 @gdonnelly16
-/.gitattributes   @cwbell33 @gdonnelly16
-/tools/           @cwbell33 @gdonnelly16
-/tests/           @cwbell33 @gdonnelly16
-/templates/       @cwbell33 @gdonnelly16
-/governance/      @cwbell33 @gdonnelly16
-/.github/         @cwbell33 @gdonnelly16
-/.claude/         @cwbell33 @gdonnelly16
-/.agents/         @cwbell33 @gdonnelly16
+/README.md        @cwbell33
+/START-HERE.md    @cwbell33
+/JOIN.md          @cwbell33
+/GET-INVOLVED.md  @cwbell33
+/glossary.md      @cwbell33
+/LICENSE.md       @cwbell33
+/AGENTS.md        @cwbell33
+/CLAUDE.md        @cwbell33
+/CONTRIBUTING.md  @cwbell33
+/.gitignore       @cwbell33
+/.gitattributes   @cwbell33
+/tools/           @cwbell33
+/tests/           @cwbell33
+/templates/       @cwbell33
+/governance/      @cwbell33
+/.github/         @cwbell33
+/.claude/         @cwbell33
+/.agents/         @cwbell33
