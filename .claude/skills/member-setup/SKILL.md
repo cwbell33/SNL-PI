@@ -24,6 +24,7 @@ The repository is already downloaded. Do not install anything or sign in again.
 - Show them the library: https://cwbell33.github.io/SNL-PI/. Ask what they want to do.
 - To send work for review, push the branch and ask them to click **Create PR**. `gh pr create` may be refused in a browser session.
 - The session may not reach outside websites. Say so plainly; never fill in what you couldn't open.
+- The Python packages in `requirements.txt` install by themselves when the session starts (`tools/cloud_setup.py`). The ignored `raw/` folders are empty here: don't rerun the big models, and say they need a computer.
 
 ## Setting up a computer
 

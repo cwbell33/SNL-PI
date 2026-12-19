@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 sys.dont_write_bytecode = True
 import claim_form  # noqa: E402
+import cloud_setup  # noqa: E402
 import join_form  # noqa: E402
 import snl  # noqa: E402
 import website  # noqa: E402
@@ -1407,6 +1408,46 @@ class Checks(unittest.TestCase):
         self.assertEqual(snl.site_stamp(self.root), before)
         self.put("library/questions/q/notes.md", "new")
         self.assertNotEqual(snl.site_stamp(self.root), before)
+
+    def test_cloud_setup_acts_only_in_cloud_sessions(self):
+        calls = []
+        out = io.StringIO()
+        with mock.patch("sys.stdout", out):
+            cloud_setup.main({}, run_install=lambda: calls.append(1) or "")
+        self.assertEqual((calls, out.getvalue()), ([], ""))
+        with mock.patch("sys.stdout", out), mock.patch.object(cloud_setup, "missing", side_effect=[["numpy"], []]):
+            cloud_setup.main({"CLAUDE_CODE_REMOTE": "true"}, run_install=lambda: calls.append(1) or "")
+        self.assertEqual(calls, [1])
+        self.assertIn("raw/ folders are empty", out.getvalue())
+        self.assertIn("Installed Python packages: numpy", out.getvalue())
+        with mock.patch("sys.stdout", out), mock.patch.object(cloud_setup, "missing", return_value=["numpy"]):
+            self.assertEqual(cloud_setup.main({"CLAUDE_CODE_REMOTE": "true"}, run_install=lambda: "pip failed: offline"), 0)
+        self.assertIn("not installed: numpy (pip failed: offline)", out.getvalue())
+
+    def test_requirements_cover_every_package_the_library_imports(self):
+        listed = set(cloud_setup.requirements())
+        heavy = {"geopandas", "r5py", "osmium"}  # named in requirements.txt's comment, installed by hand
+        self.assertEqual(heavy & listed, set())
+        for name in heavy:
+            self.assertIn(name, (REPO / "requirements.txt").read_text(encoding="utf-8"))
+        files = subprocess.run(["git", "ls-files", "*.py"], cwd=REPO, capture_output=True, text=True).stdout.split()
+        local = {Path(f).stem for f in files}
+        imported = set()
+        for f in files:
+            for line in (REPO / f).read_text(encoding="utf-8", errors="replace").splitlines():
+                found = (re.match(r"\s*import\s+([A-Za-z_]\w*)\s*(?:$|[,.#]|as\s)", line)
+                         or re.match(r"\s*from\s+([A-Za-z_]\w*)[\w.]*\s+import\s", line))
+                if found:
+                    imported.add(found.group(1))
+        unknown = imported - set(sys.stdlib_module_names) - local - listed - heavy - {"__future__"}
+        self.assertEqual(unknown, set(), "add these to requirements.txt, or to its hand-installed list")
+
+    def test_cloud_hook_runs_the_setup_only_in_the_cloud(self):
+        hook = json.loads((REPO / ".claude/settings.json").read_text(encoding="utf-8"))["hooks"]["SessionStart"][0]["hooks"][0]
+        self.assertIn('"$CLAUDE_CODE_REMOTE" = "true"', hook["command"])
+        self.assertIn("tools/cloud_setup.py", hook["command"])
+        self.assertTrue(hook["command"].endswith("exit 0"))
+        self.assertIn("/requirements.txt", (REPO / ".github/CODEOWNERS").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

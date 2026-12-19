@@ -112,6 +112,18 @@ The website's "Get involved" page opens a filled-in GitHub issue titled `[Join] 
 - **Instant alerts in Discord (optional):** make a webhook in a private maintainers' channel, then add it under **Settings > Webhooks** with `/github` on the end, content type `application/json`, for issues, issue comments, pull requests and pushes. The webhook address works like a password: keep it out of the repository and out of chats.
 - **A daily summary from an agent:** give it `governance/monitoring-brief.md`. It reads public pages only, with no token. Keep it read-only: strangers write what it reads.
 
+## Maintaining from a phone or browser
+
+Everything a maintainer does works without their own computer switched on.
+
+1. **Set up Claude Code in the cloud once:** at https://claude.ai/code, connect GitHub and allow the repository. Under the environment's settings:
+   - **Network access:** the default allows package installs but blocks most government sites. To download data, choose a custom list (the agencies' domains, such as `census.gov`, `psrc.org`, `soundtransit.org`, `seattle.gov`, `kingcounty.gov`, `wsdot.wa.gov`) or full access.
+   - **Environment variables:** keys such as `CTPP_API_KEY` go here, never in a file.
+2. **Each session** starts from GitHub on a fresh cloud computer. `.claude/settings.json` runs `tools/cloud_setup.py` there, which installs `requirements.txt` and tells the assistant what the cloud lacks. Only what is pushed to GitHub exists there, and the ignored `raw/` folders are empty, so the big models (r5py travel times, the full-day model) wait for a computer. Each model's README says where it stands.
+3. **Merging:** the cloud session pushes a branch; open the pull request on GitHub (the website or the GitHub app). Merge your own with **Merge without waiting for requirements to be met (bypass rules)**; that box appears only for the admin. Another code owner can approve the rest.
+4. **Forms, labels, issues and the waiting `claim-checks` and `new-members` branches** are all on GitHub's pages, and work the same from a phone.
+5. **Before switching your computer off,** push every branch you want to keep. Unpushed commits and ignored data stay on that computer.
+
 ## Welcoming a new member
 
 1. **Invite them.** Ask for their GitHub username and the name they want shown. Go to the repository's **Settings > Collaborators > Add people** and invite them, with the **Write** role. Add them to `governance/contributors.json` too, so they can record claim checks right away. The invitation is optional for outside contributors; the member entry is what claim checks need.
