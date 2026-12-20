@@ -1,0 +1,9 @@
+period,sample,stations,comparison,middle,near,station_years,near_per_station_year,middle_per_station_year,comparison_per_station_year,near_share,change_in_near_share_vs_before,change_low,change_high
+before,all stations opened by 2021,19,5202.0,5455.0,6849.0,95,72.1,57.4,54.8,0.5683,0.0,,
+construction,all stations opened by 2021,19,4995.0,7431.0,11881.0,95,125.1,78.2,52.6,0.704,0.1357,0.0449,0.2633
+first_5_years,all stations opened by 2021,19,7464.0,9347.0,9700.0,95,102.1,98.4,78.6,0.5651,-0.0032,-0.1008,0.1274
+later,all stations opened by 2021,19,8579.0,16948.0,25417.0,190,133.8,89.2,45.2,0.7476,0.1793,0.0538,0.3484
+before,without downtown tunnel stations,14,4217.0,3199.0,4976.0,70,71.1,45.7,60.2,0.5413,0.0,,
+construction,without downtown tunnel stations,14,4001.0,5856.0,9204.0,70,131.5,83.7,57.2,0.697,0.1557,0.0443,0.3465
+first_5_years,without downtown tunnel stations,14,6236.0,7922.0,7753.0,70,110.8,113.2,89.1,0.5542,0.0129,-0.0884,0.2055
+later,without downtown tunnel stations,14,4890.0,6842.0,8883.0,125,71.1,54.7,39.1,0.645,0.1037,-0.0834,0.3913

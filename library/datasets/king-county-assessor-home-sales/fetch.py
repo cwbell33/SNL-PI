@@ -8,8 +8,9 @@ Run from the repository folder (standard library only):
 The Assessor's download page (https://info.kingcounty.gov/assessor/DataDownload/default.aspx) asks you to agree that, under
 RCW 42.56.070(9), you will not release or use lists of individuals from these records for commercial purposes. Read it and pass
 --accept-rcw-disclaimer only if you agree. Downloads, all into raw/ (not committed):
-- the Assessor's Real Property Sales (about 150 MB zipped), Residential Building (about 22 MB) and Lookup files, with their
-  .doc descriptions;
+- the Assessor's Real Property Sales (about 150 MB zipped), Residential Building (about 22 MB) and Lookup files, and for the
+  land value and new housing work Value History (about 555 MB), Parcel (32 MB), Condo Complex and Units (7 MB), Apartment
+  Complex and Unit Breakdown (under 1 MB each), all with their .doc descriptions;
 - King County GIS's address points (Addresses in King County), keeping only each primary address's parcel number (PIN),
   latitude and longitude (about 575,000 points, a few minutes through the ArcGIS service).
 Cleaning writes raw/home_sales.csv: ordinary sales of houses and townhouses, one row per sale, with the building's details and
@@ -29,7 +30,8 @@ HERE = Path(__file__).parent
 RAW = HERE / "raw"
 ASSESSOR = "https://aqua.kingcounty.gov/extranet/assessor/{}.zip"
 DESC = "https://info.kingcounty.gov/assessor/datadownload/desc/{}.doc"
-FILES = ["Real Property Sales", "Residential Building", "Lookup"]
+FILES = ["Real Property Sales", "Residential Building", "Lookup", "Value History", "Parcel", "Condo Complex and Units",
+         "Apartment Complex", "Unit Breakdown"]
 POINTS = "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/ADDRESS_POINT_642/FeatureServer/0/query"
 UA = {"User-Agent": "Mozilla/5.0 (research download)"}
 
