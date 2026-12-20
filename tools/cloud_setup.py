@@ -18,10 +18,13 @@ REQUIREMENTS = ROOT / "requirements.txt"
 NOTE = """\
 This is a cloud session (Claude Code on the web or the phone app). Before working:
 - The ignored raw/ folders are empty here. Rebuild only small inputs with the folder's fetch
-  script, and only if this environment allows outside websites. Don't rerun the big models
-  (r5py travel times, the full-day model, Ballard Link cases). Java 21 is installed, but they need
-  gigabytes of raw data rebuilt in every new session, and runs of an hour or more, which a cloud
-  machine pauses when the session goes quiet. Say so, and leave them for a computer.
+  script, and only if this environment allows outside websites.
+- The big models (the full-day model, Ballard Link cases) need about 1 GB of inputs that aren't
+  public. The owner keeps them in a private repository, cwbell33/SNL-PI-data; its README says how
+  to restore them here. Without access to it, don't rerun those models: say so. Their long steps
+  take more than the 10 minutes one command may wait, so run them in the background and keep
+  checking; a session left idle pauses and can lose a running job. Never rebuild the r5py travel
+  times in the cloud (hours, and more memory than these machines have).
 - Each model's README says where it stands and what comes next. Read it before changing the model.
 - To send work for review, push the branch and ask the person to click Create PR. Only the owner
   or a code owner merges, on GitHub itself.
