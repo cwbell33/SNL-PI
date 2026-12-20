@@ -1,0 +1,100 @@
+segment,station,ring,sales
+Airport Link,SeaTac/Airport,comparison,1494
+Airport Link,SeaTac/Airport,middle,1014
+Airport Link,SeaTac/Airport,near,138
+Angle Lake extension,Angle Lake,comparison,2991
+Angle Lake extension,Angle Lake,middle,752
+Angle Lake extension,Angle Lake,near,205
+Central Link (Westlake to Tukwila),Beacon Hill,comparison,110
+Central Link (Westlake to Tukwila),Beacon Hill,middle,368
+Central Link (Westlake to Tukwila),Beacon Hill,near,1329
+Central Link (Westlake to Tukwila),Columbia City,comparison,1952
+Central Link (Westlake to Tukwila),Columbia City,middle,3475
+Central Link (Westlake to Tukwila),Columbia City,near,2015
+Central Link (Westlake to Tukwila),Int'l Dist/Chinatown,comparison,14
+Central Link (Westlake to Tukwila),Int'l Dist/Chinatown,middle,428
+Central Link (Westlake to Tukwila),Int'l Dist/Chinatown,near,<10
+Central Link (Westlake to Tukwila),Mount Baker,middle,1004
+Central Link (Westlake to Tukwila),Mount Baker,near,1354
+Central Link (Westlake to Tukwila),Othello,comparison,912
+Central Link (Westlake to Tukwila),Othello,middle,2670
+Central Link (Westlake to Tukwila),Othello,near,1565
+Central Link (Westlake to Tukwila),Pioneer Square,middle,61
+Central Link (Westlake to Tukwila),Rainier Beach,comparison,3928
+Central Link (Westlake to Tukwila),Rainier Beach,middle,1336
+Central Link (Westlake to Tukwila),Rainier Beach,near,1164
+Central Link (Westlake to Tukwila),SODO,comparison,538
+Central Link (Westlake to Tukwila),SODO,middle,<10
+Central Link (Westlake to Tukwila),Stadium,middle,64
+Central Link (Westlake to Tukwila),Stadium,near,16
+Central Link (Westlake to Tukwila),Tukwila Int'l Blvd,comparison,3068
+Central Link (Westlake to Tukwila),Tukwila Int'l Blvd,middle,1542
+Central Link (Westlake to Tukwila),Tukwila Int'l Blvd,near,443
+Central Link (Westlake to Tukwila),Westlake,comparison,2025
+Central Link (Westlake to Tukwila),Westlake,near,<10
+Crosslake Connection,Judkins Park,comparison,1505
+Crosslake Connection,Judkins Park,middle,2900
+Crosslake Connection,Judkins Park,near,2472
+Crosslake Connection,Mercer Island,comparison,1298
+Crosslake Connection,Mercer Island,middle,1406
+Crosslake Connection,Mercer Island,near,414
+Downtown Redmond Link,Downtown Redmond,comparison,4713
+Downtown Redmond Link,Downtown Redmond,middle,1219
+Downtown Redmond Link,Downtown Redmond,near,186
+Downtown Redmond Link,Marymoor Village,comparison,1304
+Downtown Redmond Link,Marymoor Village,middle,76
+East Link (South Bellevue to Redmond Technology),BelRed,comparison,1361
+East Link (South Bellevue to Redmond Technology),BelRed,middle,886
+East Link (South Bellevue to Redmond Technology),BelRed,near,121
+East Link (South Bellevue to Redmond Technology),Bellevue Downtown,comparison,2050
+East Link (South Bellevue to Redmond Technology),Bellevue Downtown,middle,777
+East Link (South Bellevue to Redmond Technology),Bellevue Downtown,near,34
+East Link (South Bellevue to Redmond Technology),East Main,comparison,185
+East Link (South Bellevue to Redmond Technology),East Main,middle,618
+East Link (South Bellevue to Redmond Technology),East Main,near,337
+East Link (South Bellevue to Redmond Technology),Overlake Village,comparison,3352
+East Link (South Bellevue to Redmond Technology),Overlake Village,middle,864
+East Link (South Bellevue to Redmond Technology),Overlake Village,near,22
+East Link (South Bellevue to Redmond Technology),Redmond Technology,comparison,2133
+East Link (South Bellevue to Redmond Technology),Redmond Technology,middle,1347
+East Link (South Bellevue to Redmond Technology),Redmond Technology,near,50
+East Link (South Bellevue to Redmond Technology),South Bellevue,comparison,2829
+East Link (South Bellevue to Redmond Technology),South Bellevue,middle,1234
+East Link (South Bellevue to Redmond Technology),South Bellevue,near,730
+East Link (South Bellevue to Redmond Technology),Spring District,comparison,1067
+East Link (South Bellevue to Redmond Technology),Spring District,middle,209
+East Link (South Bellevue to Redmond Technology),Wilburton,comparison,26
+East Link (South Bellevue to Redmond Technology),Wilburton,middle,203
+East Link (South Bellevue to Redmond Technology),Wilburton,near,67
+Federal Way Link,Federal Way Downtown,comparison,7914
+Federal Way Link,Federal Way Downtown,middle,1074
+Federal Way Link,Federal Way Downtown,near,20
+Federal Way Link,Kent Des Moines,comparison,2484
+Federal Way Link,Kent Des Moines,middle,1704
+Federal Way Link,Kent Des Moines,near,405
+Federal Way Link,Star Lake,comparison,4529
+Federal Way Link,Star Lake,middle,3208
+Federal Way Link,Star Lake,near,456
+Lynnwood Link,Mountlake Terrace,comparison,780
+Lynnwood Link,Mountlake Terrace,middle,338
+Lynnwood Link,Shoreline North/185th,comparison,4427
+Lynnwood Link,Shoreline North/185th,middle,3150
+Lynnwood Link,Shoreline North/185th,near,1378
+Lynnwood Link,Shoreline South/148th,comparison,6634
+Lynnwood Link,Shoreline South/148th,middle,3727
+Lynnwood Link,Shoreline South/148th,near,911
+Northgate Link,Northgate,comparison,12917
+Northgate Link,Northgate,middle,6323
+Northgate Link,Northgate,near,554
+Northgate Link,Roosevelt,comparison,7640
+Northgate Link,Roosevelt,middle,5587
+Northgate Link,Roosevelt,near,2167
+Northgate Link,U District,comparison,5915
+Northgate Link,U District,middle,2431
+Northgate Link,U District,near,551
+University Link,Capitol Hill,comparison,5473
+University Link,Capitol Hill,middle,4032
+University Link,Capitol Hill,near,1229
+University Link,Univ of Washington,comparison,4257
+University Link,Univ of Washington,middle,1596
+University Link,Univ of Washington,near,192
