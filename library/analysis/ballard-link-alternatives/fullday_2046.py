@@ -4,7 +4,8 @@ Run from the repository folder, after network_2046.py and the full-day model's f
 
     python library/analysis/ballard-link-alternatives/fullday_2046.py [--workers=3] [--cases=base,ballard] [--land-use=2046]
 
-With --land-use=2046 every step uses 2046 homes and jobs (PSRC's LUV-it growth added to today's; the full-day model's
+With --against=base_split the cases are measured against that network instead of "base" (it must be among --cases), and
+the three summary tables gain "_vs_base_split". With --land-use=2046 every step uses 2046 homes and jobs (PSRC's LUV-it growth added to today's; the full-day model's
 landuse.py) instead of today's, "today" means today's network with 2046 homes and jobs, and every output name gains "_lu46".
 
 For each network in network_2046.py's CASES_2046 (lines/network_2046_<case>.csv):
@@ -40,6 +41,7 @@ from network_2046 import CASES_2046  # noqa: E402
 REMOVED = HERE / "lines" / "network_2046_removed.csv"
 LEVELS = ["main", "high", "low"]
 LU = ""  # "_lu46" with --land-use=2046
+AGAINST = "base"  # the network the Ballard cases are measured against (--against=); outputs gain "_vs_<it>" unless it is "base"
 
 
 def use_land(lu):
@@ -100,16 +102,16 @@ def route(job):
 
 
 def saved(job):
-    case, lu = job
+    case, lu, against = job
     use_land(lu)
     import benefits
-    b = tags("base")
-    if case == "base":
+    b = tags(against)
+    if case == against:
         r = benefits.time_savings(b["peak"], b)
         r["against"] = "today"
     else:
         r = benefits.time_savings(tags(case)["peak"], tags(case), base_peak=b["peak"], base_period_tags=b)
-        r["against"] = "2046 base"
+        r["against"] = against
     r["network"] = case
     return r
 
@@ -123,8 +125,10 @@ def totals(out):
 
 
 def main():
-    global LU
+    global LU, AGAINST
     a = sys.argv[1:]
+    AGAINST = next((x.split("=", 1)[1] for x in a if x.startswith("--against=")), "base")
+    suf = "" if AGAINST == "base" else f"_vs_{AGAINST}"
     if "--land-use=2046" in a:
         LU = "_lu46"
         use_land(LU)
@@ -147,32 +151,32 @@ def main():
     df = pd.DataFrame(rows)
     for c in ("weekday_transit_trips", "commute_transit_trips", "households_no_vehicle"):
         df[f"{c}_vs_today"] = df[c] - df[c].iloc[0]
-        base = df[df.network == "base"].set_index("ownership_setting")[c] if "base" in cases else None
+        base = df[df.network == AGAINST].set_index("ownership_setting")[c] if AGAINST in cases else None
         df[f"{c}_vs_2046_base"] = [(v - base[s]) if base is not None and n not in ("today",) and s in base else None
                                    for n, s, v in zip(df.network, df.ownership_setting, df[c])]
-    df.round(0).to_csv(HERE / f"fullday_2046{LU}.csv", index=False, lineterminator="\n")
+    df.round(0).to_csv(HERE / f"fullday_2046{LU}{suf}.csv", index=False, lineterminator="\n")
     print(df.round(0).to_string(index=False), flush=True)
 
     with ProcessPoolExecutor(workers) as ex:
         parts = list(ex.map(route, [(c, p, LU) for c in ["today"] + cases for p in core.PERIODS]))
-        hours = list(ex.map(saved, [(c, LU) for c in cases]))
+        hours = list(ex.map(saved, [(c, LU, AGAINST) for c in cases]))
     r = pd.concat([t for t, _ in parts])
     lines = (r.groupby(["network", "agency_feed", "route", "route_type"]).morning_boardings.sum().unstack("network").fillna(0)
              .reset_index())
     lines = lines[["agency_feed", "route", "route_type", "today"] + cases].sort_values(cases[0], ascending=False)
-    lines.round(0).to_csv(HERE / f"fullday_2046{LU}_lines.csv", index=False, lineterminator="\n")
+    lines.round(0).to_csv(HERE / f"fullday_2046{LU}{suf}_lines.csv", index=False, lineterminator="\n")
     print(lines[lines.agency_feed == "sound_transit"].round(0).to_string(index=False))
     st = pd.concat([s for _, s in parts])
     ble = st.groupby("network").boardings.sum() if len(st) else pd.Series(dtype=float)
     h = pd.DataFrame(hours)
     h["ballard_station_weekday_boardings"] = h.network.map(ble).fillna(0).round(0)
     m = df[df.ownership_setting == "main"].set_index("network")
-    h["net_new_weekday_transit_trips"] = [m.loc[n, "weekday_transit_trips_vs_today"] if n == "base"
+    h["net_new_weekday_transit_trips"] = [m.loc[n, "weekday_transit_trips_vs_today"] if n == AGAINST
                                           else m.loc[n, "weekday_transit_trips_vs_2046_base"] for n in h.network]
     cols = ["network", "against", "net_new_weekday_transit_trips", "net_hours", "commute_net_hours", "other_trip_net_hours",
             "commute_hours_gained", "commute_hours_lost", "other_trip_hours_gained", "other_trip_hours_lost",
             "ballard_station_weekday_boardings"]
-    h[cols].round(0).to_csv(HERE / f"fullday_2046{LU}_benefits.csv", index=False, lineterminator="\n")
+    h[cols].round(0).to_csv(HERE / f"fullday_2046{LU}{suf}_benefits.csv", index=False, lineterminator="\n")
     print(h[cols].round(0).to_string(index=False))
 
 

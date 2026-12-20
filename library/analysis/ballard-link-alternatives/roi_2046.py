@@ -4,6 +4,7 @@ Run from the repository folder, after fullday_2046.py:
 
     python library/analysis/ballard-link-alternatives/roi_2046.py [--land-use=2046]
 
+With --against=base_split it measures against fullday_2046.py's run against that network (roi_2046_vs_base_split.csv).
 With --land-use=2046 it reads fullday_2046.py's 2046-homes-and-jobs run and writes roi_2046_lu46.csv.
 
 The same method as roi.py (its pv and evaluate: construction spread over 2032 to 2041, opening 2042, $125 million a year to run,
@@ -39,15 +40,18 @@ import roi  # noqa: E402
 
 PERIODS = ["early", "peak", "midday", "pm", "evening", "night"]
 LU = "_lu46" if "--land-use=2046" in sys.argv else ""
+AGAINST = next((x.split("=", 1)[1] for x in sys.argv[1:] if x.startswith("--against=")), "base")
+SUF = "" if AGAINST == "base" else f"_vs_{AGAINST}"
 STUB_COST = (17.4, 21.1)
 CASES = {"ballard": "Ballard Link, every 6 minutes (Sound Transit's plan)", "ballard_9min": "Ballard Link, every 9 minutes",
-         "ballard_seattle_center": "to Seattle Center only, every 6 minutes", "ballard_stub": "stub from Westlake, every 6 minutes"}
+         "ballard_seattle_center": "to Seattle Center only, every 6 minutes", "ballard_stub": "stub from Westlake, every 6 minutes",
+         "ballard_stub_split": "stub from Westlake, other lines split by demand"}
 
 
 def drivers_hours(case):
     tr = lambda n: pd.read_csv(HERE / "results" / f"fullday_2046{LU}_{n}_main.csv").pipe(
         lambda d: d[d.purpose != "households"].groupby("period").transit_trips.sum())
-    dtr = (tr(case) - tr("base")).fillna(0.0)
+    dtr = (tr(case) - tr(AGAINST)).fillna(0.0)
     ext = pd.read_csv(NC / "noncommute_externality.csv").set_index("period")
     return {k: float((dtr * ext[col].reindex(dtr.index).fillna(0.0)).sum() / 60)
             for k, col in (("model", "delay_saved_min_per_new_transit_trip"), ("low", "delay_saved_min_low"), ("high", "delay_saved_min_high"))}
@@ -65,14 +69,14 @@ def station_scale(case):
 
 
 def main():
-    fb = pd.read_csv(HERE / f"fullday_2046{LU}_benefits.csv").set_index("network")
+    fb = pd.read_csv(HERE / f"fullday_2046{LU}{SUF}_benefits.csv").set_index("network")
     pref = pd.read_csv(HERE / "fullday_benefits.csv").set_index("case").loc["preferred"]
     eis = tuple(float(x) for x in str(pref.cost_billion_2024).split(" to "))
     rows = []
     for case, label in CASES.items():
         if case not in fb.index:
             continue
-        cost = {"ballard": eis, "ballard_9min": eis, "ballard_stub": STUB_COST}.get(case)
+        cost = {"ballard": eis, "ballard_9min": eis, "ballard_stub": STUB_COST, "ballard_stub_split": STUB_COST}.get(case)
         riders = float(fb.loc[case, "net_hours"])
         drv = drivers_hours(case)
         scale, ours, st = station_scale(case)
@@ -97,7 +101,7 @@ def main():
                          "break_even_hours_per_weekday": round((pc + po) / (pb / hrs)) if cost and hrs > 0 and pb > 0 else ""})
         print(label, "riders", round(riders), "drivers", {k: round(v) for k, v in drv.items()}, "scale", round(scale, 2), flush=True)
     df = pd.DataFrame(rows)
-    df.to_csv(HERE / f"roi_2046{LU}.csv", index=False, lineterminator="\n")
+    df.to_csv(HERE / f"roi_2046{LU}{SUF}.csv", index=False, lineterminator="\n")
     pd.set_option("display.width", 250)
     print(df[df.setting.isin(["main", "Sound Transit 2046 demand"]) | df.setting.str.startswith("favourable")][
         ["case", "setting", "transit_riders_hours_per_weekday", "pv_benefits_billion", "npv_billion", "benefit_cost_ratio",

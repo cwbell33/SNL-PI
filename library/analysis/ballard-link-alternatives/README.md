@@ -26,7 +26,7 @@ code: [build_lines.py, run_cases.py, compare.py, fullday_cases.py, fullday_compa
 - **How sure we are:** Low to medium. The model reproduces Sound Transit's pattern of riders along the line (rank correlation 0.95 across the nine new stations). But it cannot resolve a station moving a few blocks, and it gives the opposite answer from Sound Transit on exactly those choices: Midtown's location, and 14th against 15th Avenue in Ballard (see Limitations). It counts only morning commutes, between census tracts, with today's homes, jobs and buses.
 - **Full day (2026-12-18):** with every trip purpose and part of the weekday, and car ownership responding, the ranking mostly holds. Merging Denny and South Lake Union (DT-4) now costs about 4% of new riders, because the South Lake Union station serves trips other than commutes. The Prospect Street route still buys only about 4% more riders for over $1 billion (see "The full day" below).
 - **On the 2046 network (2026-12-20):** built on the network Sound Transit plans for 2046 (West Seattle, Tacoma Dome, Everett and Stride), the preferred line saves riders 10,700 hours a weekday instead of 3,900. About 40% of that comes from the extra trains the second tunnel allows. It still recovers about 3% of its cost at 7% over 30 years, and 17% with every favourable assumption together. A stub from Westlake saves half as much (see "Ballard Link on the 2046 network").
-- **With 2046 homes and jobs (2026-12-20):** adding PSRC's growth forecast, the preferred line saves 15,600 hours a weekday and draws 80,900 boardings at its stations, 85% of Sound Transit's forecast. Its benefit-cost ratio rises to 0.047.
+- **With 2046 homes and jobs (2026-12-20):** adding PSRC's growth forecast, the preferred line saves 15,600 hours a weekday and draws 80,900 boardings at its stations, 85% of Sound Transit's forecast. Its benefit-cost ratio rises to 0.047, or 0.044 against a base that splits today's tunnel's trains by demand (which handles the riders about as well as the second tunnel does).
 - **Still open:** A finer geography (blocks instead of tracts) for the downtown stations; growth to 2046 and bus restructures; moveable-bridge openings; costs to operate.
 
 ## Finding
@@ -351,6 +351,31 @@ map's `--add-lines` option; today's 1 and 2 Lines, the N Line and the Link shutt
   on whether Ballard Link is built. Car travel times are today's (no added congestion, which would favour transit). Commuting
   grows by scaling today's tract-to-tract flows, so places with few commuters today gain few new ones however much they grow.
 
+**Against a base with trains split by demand** (`fullday_2046.py --against=base_split`, `roi_2046.py --against=base_split`;
+[fullday_2046_vs_base_split_benefits.csv](fullday_2046_vs_base_split_benefits.csv),
+[fullday_2046_lu46_vs_base_split_benefits.csv](fullday_2046_lu46_vs_base_split_benefits.csv), [roi_2046_vs_base_split.csv](roi_2046_vs_base_split.csv),
+[roi_2046_lu46_vs_base_split.csv](roi_2046_lu46_vs_base_split.csv)). The even base (three lines every 9 minutes) overfills the
+1 Line south of SODO, so Sound Transit couldn't run it as is. `base_split` gives the 20 trains an hour north of Westlake to the
+1 Line every 6 minutes and the 2 and 3 Lines every 12 (plan G2 in the link capacity analysis); `ballard_stub_split` is the
+stub with the same split.
+
+| Case, against base_split | Hours saved per weekday, today's homes and jobs | Benefit-cost ratio | Hours saved, 2046 homes and jobs | Benefit-cost ratio |
+| --- | --- | --- | --- | --- |
+| ballard (Sound Transit's plan) | 9,800 | 0.029 | 14,800 | 0.044 |
+| ballard_9min | 5,400 | 0.016 | 9,000 | 0.027 |
+| ballard_seattle_center | 6,900 | no cost | 10,800 | no cost |
+| ballard_stub | 4,500 | 0.014 | 7,500 | 0.024 |
+| ballard_stub_split | 5,500 | 0.017 | 8,500 | 0.027 |
+
+- **A fairer base lowers Ballard's benefit only a little,** by 5 to 8%: the split base saves riders slightly more time than the
+  even one (35,400 hours a weekday against today's network, with 2046 homes and jobs, against 34,500), but most of what the
+  second tunnel adds, more trains on the 2 and 3 Lines and a direct line to Ballard, remains.
+- **On train capacity the split base does about as well as Sound Transit's plan** (link capacity analysis): with 2046 homes and
+  jobs, Beacon Hill to SODO is 88% full on base_split and 90% with the tunnel; the cost is fuller 2 and 3 Line branches (east of
+  downtown 73%, north of Northgate 70%). So the tunnel's case rests on travel time, not on room for riders at this demand.
+- **The stub gains from the split too** (8,500 hours against 7,500 with 2046 homes and jobs), but remains the weakest option
+  for its cost.
+
 **Limits:**
 - Buses are left as they are today, because which ones the new lines replace isn't in the documents.
 - The planned garages at the new stations aren't in today's lot data, so Fife, South Federal Way and Everett draw few riders.
@@ -363,8 +388,7 @@ map's `--add-lines` option; today's 1 and 2 Lines, the N Line and the Link shutt
 - **Train capacity** ([link capacity analysis](../link-capacity-scenarios/README.md), "Capacity on the 2046 network"): in the
   no-Ballard base, three lines every 9 minutes overfill the 1 Line south of SODO even at today's homes and jobs (107% of
   capacity, Beacon Hill to SODO). Sound Transit's plan runs it every 6 (79%). So the base as built here is not one Sound Transit
-  could run as is: splitting the trains by demand (the 1 Line every 6, the 2 and 3 Lines every 12) would be the fairer base, and
-  would lower Ballard Link's measured benefit. Not yet run.
+  could run as is. Against a base with trains split by demand (above), Ballard's benefit is 5 to 8% lower.
 
 ## Local fit
 
@@ -413,7 +437,7 @@ map's `--add-lines` option; today's 1 and 2 Lines, the N Line and the Link shutt
 
 **Open TODOs:**
 - A Ballard stub run (`--add-lines` can now build a standalone line).
-- The 2046 network: the preferred alternative, Seattle Center only and a stub are run on it, with train capacity, on today's and on 2046 homes and jobs (PSRC LUV-it). Next: a base with trains split by demand (the 1 Line every 6, the 2 and 3 Lines every 12), the other alternatives on it, and a cost for Seattle Center only.
+- The 2046 network: the preferred alternative, Seattle Center only and a stub are run on it, with train capacity, on today's and on 2046 homes and jobs (PSRC LUV-it), against both an even and a split-by-demand base. Next: a base with trains split by demand (the 1 Line every 6, the 2 and 3 Lines every 12), the other alternatives on it, and a cost for Seattle Center only.
 - A primary source for the tunnel and Rainier Valley headways (the tunnel's is now in the second-tunnel dataset).
 - Growth paths in `roi.py`, and a housing and land-use benefit.
 - Confirming USDOT's discount rate.

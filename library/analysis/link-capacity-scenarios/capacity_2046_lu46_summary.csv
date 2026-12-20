@@ -41,3 +41,18 @@ ballard_stub,east (2 Line),Judkins Park to Int'l Dist/Chinatown,6.67,,False,5173
 ballard_stub,Westlake to Northgate,Capitol Hill to Westlake,20.0,20.0,False,15520,9821,0.633,1.58,0.75
 ballard_stub,existing downtown tunnel,Int'l Dist/Chinatown to Pioneer Square,20.0,20.0,False,15520,10307,0.664,1.51,0.78
 ballard_stub,SODO to Chinatown-ID,Stadium to Int'l Dist/Chinatown,13.33,,False,10347,7620,0.737,1.36,0.87
+base_split,West Seattle,SODO to Delridge,5.0,,False,3880,1556,0.401,2.49,0.47
+base_split,south of SODO,Beacon Hill to SODO,10.0,10.0,False,7760,6791,0.875,1.14,1.03
+base_split,north of Northgate,Pinehurst to Northgate,10.0,,False,7760,5444,0.702,1.43,0.83
+base_split,east (2 Line),Int'l Dist/Chinatown to Judkins Park,5.0,,False,3880,2819,0.727,1.38,0.86
+base_split,Westlake to Northgate,Capitol Hill to Westlake,20.0,20.0,False,15520,9411,0.606,1.65,0.71
+base_split,existing downtown tunnel,Int'l Dist/Chinatown to Pioneer Square,20.0,20.0,False,15520,10340,0.666,1.5,0.79
+base_split,SODO to Chinatown-ID,SODO to Stadium,15.0,,False,11640,7538,0.648,1.54,0.76
+ballard_stub_split,West Seattle,SODO to Delridge,5.0,,False,3880,1689,0.435,2.3,0.51
+ballard_stub_split,south of SODO,Beacon Hill to SODO,10.0,10.0,False,7760,6884,0.887,1.13,1.05
+ballard_stub_split,north of Northgate,Pinehurst to Northgate,10.0,,False,7760,5555,0.716,1.4,0.84
+ballard_stub_split,Westlake to Ballard,Denny (DT-3a) to Westlake (DT-3a),10.0,,False,7760,4238,0.546,1.83,0.64
+ballard_stub_split,east (2 Line),Int'l Dist/Chinatown to Judkins Park,5.0,,False,3880,2869,0.739,1.35,0.87
+ballard_stub_split,Westlake to Northgate,Capitol Hill to Westlake,20.0,20.0,False,15520,9794,0.631,1.58,0.74
+ballard_stub_split,existing downtown tunnel,Int'l Dist/Chinatown to Pioneer Square,20.0,20.0,False,15520,10629,0.685,1.46,0.81
+ballard_stub_split,SODO to Chinatown-ID,Stadium to Int'l Dist/Chinatown,15.0,,False,11640,7743,0.665,1.5,0.78

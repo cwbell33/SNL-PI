@@ -94,6 +94,13 @@ CASES_2046 = {
     # A stub from a new Westlake station to Ballard every 6 minutes, without the second tunnel downtown (the second-tunnel
     # report's Alternative 2): the other three lines stay at every 9 minutes and the 1 Line turns at Northgate.
     "ballard_stub": {"peak": 9.0, "stub_from": "Westlake (DT-3a)", "stub_peak": 6.0},
+    # No Ballard Link, with the 20 trains an hour north of Westlake split by demand: the 1 Line every 6 minutes (the most Rainier
+    # Valley allows), the 2 and 3 Lines every 12 (the second-tunnel analysis's plan G2). The even split above overfills the 1
+    # Line south of SODO.
+    "base_split": {"peak": 9.0, "line_peak": {"1 Line": 6.0, "2 Line": 12.0, "3 Line": 12.0}},
+    # The stub with the same split (plan G2).
+    "ballard_stub_split": {"peak": 9.0, "line_peak": {"1 Line": 6.0, "2 Line": 12.0, "3 Line": 12.0},
+                           "stub_from": "Westlake (DT-3a)", "stub_peak": 6.0},
 }
 
 
@@ -271,6 +278,7 @@ def main():
         """Rows for one network: the no-Ballard base, or a Ballard case (CASES_2046)."""
         c = CASES_2046[case]
         hw = dict(LINK_HW, peak=c["peak"], night=link_night)
+        hw_of = lambda line: dict(hw, peak=c.get("line_peak", {}).get(line, c["peak"]))
         rows = []
         one = ONE
         if c.get("ballard_to"):  # the 1 Line leaves the old route at SODO for the new tunnel
@@ -278,11 +286,11 @@ def main():
             one = ONE[:ONE.index("SODO") + 1]
             rides = link_line(one) + [float(r["ride_from_prev_min"]) for r in ble[:len(new)]]
             pts = [where[n] for n in one] + [ble_pts[n] for n in new]
-            emit(rows, "1 Line", "sound_transit", 0, one + new, pts, rides, hw, ble_extra)
+            emit(rows, "1 Line", "sound_transit", 0, one + new, pts, rides, hw_of("1 Line"), ble_extra)
         else:
-            emit(rows, "1 Line", "sound_transit", 0, one, [where[n] for n in one], link_line(one), hw)
+            emit(rows, "1 Line", "sound_transit", 0, one, [where[n] for n in one], link_line(one), hw_of("1 Line"))
         for line, names in (("2 Line", TWO), ("3 Line", THREE)):
-            emit(rows, line, "sound_transit", 0, names, [where[n] for n in names], link_line(names), hw)
+            emit(rows, line, "sound_transit", 0, names, [where[n] for n in names], link_line(names), hw_of(line))
         if c.get("stub_from"):  # a line on its own between a new Westlake station and Ballard
             new = ble_names[ble_names.index(c["stub_from"]):]
             rides = [None] + [float(r["ride_from_prev_min"]) for r in ble[ble_names.index(c["stub_from"]) + 1:]]

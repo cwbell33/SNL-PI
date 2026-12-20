@@ -129,7 +129,10 @@ Share of capacity used in the busiest hour, on the tightest stretch of each corr
   | New tunnel, SODO to Westlake | | 92% | 123% | 91% | |
   | Westlake to Ballard | | 70% | 95% | 67% | 55% |
 
-  Without Ballard the south is nearly at the crowded-car limit (5% short of 250 a car). With Sound Transit's plan the south and
+  Without Ballard the south is nearly at the crowded-car limit (5% short of 250 a car). Splitting the 20 trains north of
+  Westlake by demand instead (the 1 Line every 6, the 2 and 3 Lines every 12: `base_split`) brings it to 88%, about what Sound
+  Transit's plan gives (90%), with the 2 and 3 Line branches fuller (east of downtown 73%, north of Northgate 70%). The stub with
+  the same split (`ballard_stub_split`) is 89% south of SODO and 55% from Westlake to Ballard. With Sound Transit's plan the south and
   the new tunnel are about 90% full, and still 18% more riders (the gap left to Sound Transit's forecast) would fill them.
 
 ## Where this stands (2026-12-18)
@@ -158,7 +161,6 @@ Plans are edited in `scenarios.csv`.
 
 **Open TODOs:**
 - Primary sources for passengers a car, the Rainier Valley limit and turnback times.
-- Splitting trains by demand (the 1 Line every 6, the 2 and 3 Lines every 12) on the 2046 network, for the no-Ballard base and the stub.
 
 ## Limitations
 
