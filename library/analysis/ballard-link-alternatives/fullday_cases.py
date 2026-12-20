@@ -6,7 +6,7 @@ Run from the repository folder, after run_cases.py (which builds the morning net
     python library/analysis/ballard-link-alternatives/fullday_cases.py [--workers=3] [--cases=preferred,DT-4]
 
 For each case: the transit network with the line for the five other parts of the day (transit_assign.py --new-line --window
---skims; the morning one is run_cases.py's), then the full-day model (library/analysis/puget-sound-full-day-model/fullday.py)
+--skims; the morning one is run_cases.py's, built here if it is missing, as on a fresh checkout), then the full-day model (library/analysis/puget-sound-full-day-model/fullday.py)
 with car ownership responding to the change in transit access at the "main", "high" and "low" settings, and the main
 setting's trips routed on each part of the day's network to count weekday boardings at each new station. Writes
 fullday_cases.csv (one row per case and setting), results/fullday_<case>_<setting>.csv (trips by purpose and part of the day)
@@ -44,9 +44,12 @@ def tags(case):
 def networks(case):
     line = HERE / "lines" / f"{case}.csv"
     for p, tag in tags(case).items():
-        if p == "peak" or (TRANSIT / "raw" / f"transit_skims{tag}.csv").exists():
+        if (TRANSIT / "raw" / f"transit_skims{tag}.csv").exists():
             continue
-        run([TRANSIT / "transit_assign.py", "--new-line", line, "--window", fullday.WINDOWS[p], "--skims", "--tag", tag])
+        # The morning network is run_cases.py's (no --window); built here too, as run_cases.py skips cases whose results are
+        # committed, so on a fresh checkout it would be missing.
+        window = [] if p == "peak" else ["--window", fullday.WINDOWS[p]]
+        run([TRANSIT / "transit_assign.py", "--new-line", line] + window + ["--skims", "--tag", tag])
         for f in (f"new_line_stations{tag}.csv", f"route_totals{tag}.csv", f"demand_summary{tag}.csv"):
             (TRANSIT / f).unlink(missing_ok=True)
     return case
