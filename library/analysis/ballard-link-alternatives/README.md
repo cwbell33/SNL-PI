@@ -26,6 +26,7 @@ code: [build_lines.py, run_cases.py, compare.py, fullday_cases.py, fullday_compa
 - **How sure we are:** Low to medium. The model reproduces Sound Transit's pattern of riders along the line (rank correlation 0.95 across the nine new stations). But it cannot resolve a station moving a few blocks, and it gives the opposite answer from Sound Transit on exactly those choices: Midtown's location, and 14th against 15th Avenue in Ballard (see Limitations). It counts only morning commutes, between census tracts, with today's homes, jobs and buses.
 - **Full day (2026-12-18):** with every trip purpose and part of the weekday, and car ownership responding, the ranking mostly holds. Merging Denny and South Lake Union (DT-4) now costs about 4% of new riders, because the South Lake Union station serves trips other than commutes. The Prospect Street route still buys only about 4% more riders for over $1 billion (see "The full day" below).
 - **On the 2046 network (2026-12-20):** built on the network Sound Transit plans for 2046 (West Seattle, Tacoma Dome, Everett and Stride), the preferred line saves riders 10,700 hours a weekday instead of 3,900. About 40% of that comes from the extra trains the second tunnel allows. It still recovers about 3% of its cost at 7% over 30 years, and 17% with every favourable assumption together. A stub from Westlake saves half as much (see "Ballard Link on the 2046 network").
+- **With 2046 homes and jobs (2026-12-20):** adding PSRC's growth forecast, the preferred line saves 15,600 hours a weekday and draws 80,900 boardings at its stations, 85% of Sound Transit's forecast. Its benefit-cost ratio rises to 0.047.
 - **Still open:** A finer geography (blocks instead of tracts) for the downtown stations; growth to 2046 and bus restructures; moveable-bridge openings; costs to operate.
 
 ## Finding
@@ -321,6 +322,35 @@ map's `--add-lines` option; today's 1 and 2 Lines, the N Line and the Link shutt
   118,800 to 192,200. Part of the Link rise is method, not network: shared-track waits are pooled on the 2046 network but not
   on today's (where the 1 and 2 Lines share the tunnel).
 
+**With 2046 homes and jobs** (`fullday_2046.py --land-use=2046`, `roi_2046.py --land-use=2046`;
+[fullday_2046_lu46.csv](fullday_2046_lu46.csv), [fullday_2046_lu46_benefits.csv](fullday_2046_lu46_benefits.csv),
+[roi_2046_lu46.csv](roi_2046_lu46.csv)). The runs above use today's homes and jobs. These add PSRC's LUV-it growth to 2046 (the
+[LUV-it dataset](../../datasets/psrc-luv-it-land-use-forecast/README.md); the full-day model's `landuse.py`): 26% more people,
+31% more households and jobs, most of it in growth centres near high-capacity transit.
+
+| Network | New weekday transit trips | Riders' net hours saved per weekday | Weekday boardings at the Ballard stations (Sound Transit's 2046) | NPV, 7%, 30 years | Benefit-cost ratio |
+| --- | --- | --- | --- | --- | --- |
+| base, against today's network | 29,200 | 34,500 | | | |
+| ballard | 13,100 | 15,600 | 80,900 (95,400) | -$10.2 billion | 0.047 |
+| ballard_9min | 8,900 | 9,900 | 74,500 (95,400) | -$10.4 billion | 0.030 |
+| ballard_seattle_center | 10,200 | 11,600 | 67,200 (75,600) | no cost published | |
+| ballard_stub | 7,600 | 8,500 | 70,000 (72,000) | -$9.9 billion | 0.027 |
+
+- **The gap to Sound Transit's forecast is mostly closed.** With its 2046 network and PSRC's 2046 homes and jobs, our model has
+  85% of Sound Transit's boardings at the nine stations (80,900 against 95,400), up from 30% on today's network and homes.
+  The rest is within what pandemic recovery and our model's undercount of today's Link riders (73% of the October 2026 count)
+  could explain.
+- **Growth raises Ballard's value by about half again** (15,600 hours a weekday, against 10,700 on today's homes and jobs, and
+  3,900 on today's network). It is still far from paying for itself: the ratio is 0.047, and 0.17 with every favourable setting.
+- **Transit use grows faster than the population.** On today's network, 2046 homes and jobs alone raise weekday transit trips
+  from 362,500 to 533,400 (+47%, against 26% more people): commutes grow 26% and other trips 29%, and the share
+  going by transit rises (commutes 6.2% to 6.8%, other trips 4.0% to 4.7%) because the growth lands in dense places.
+- **Trains fill sooner** (link capacity analysis): without Ballard, Beacon Hill to SODO is 122% full in the busiest hour, close
+  to the crowded-car limit; with Sound Transit's plan, 90%, and the new tunnel 92%.
+- **Limits of the land use:** PSRC's forecast is the region's adopted targets, not a market prediction, and it does not depend
+  on whether Ballard Link is built. Car travel times are today's (no added congestion, which would favour transit). Commuting
+  grows by scaling today's tract-to-tract flows, so places with few commuters today gain few new ones however much they grow.
+
 **Limits:**
 - Buses are left as they are today, because which ones the new lines replace isn't in the documents.
 - The planned garages at the new stations aren't in today's lot data, so Fife, South Federal Way and Everett draw few riders.
@@ -383,7 +413,7 @@ map's `--add-lines` option; today's 1 and 2 Lines, the N Line and the Link shutt
 
 **Open TODOs:**
 - A Ballard stub run (`--add-lines` can now build a standalone line).
-- The 2046 network: the preferred alternative, Seattle Center only and a stub are run on it, with train capacity. Next: a base with trains split by demand (the 1 Line every 6, the 2 and 3 Lines every 12), the other alternatives on it, and a cost for Seattle Center only.
+- The 2046 network: the preferred alternative, Seattle Center only and a stub are run on it, with train capacity, on today's and on 2046 homes and jobs (PSRC LUV-it). Next: a base with trains split by demand (the 1 Line every 6, the 2 and 3 Lines every 12), the other alternatives on it, and a cost for Seattle Center only.
 - A primary source for the tunnel and Rainier Valley headways (the tunnel's is now in the second-tunnel dataset).
 - Growth paths in `roi.py`, and a housing and land-use benefit.
 - Confirming USDOT's discount rate.

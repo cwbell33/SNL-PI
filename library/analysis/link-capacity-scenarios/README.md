@@ -119,6 +119,18 @@ Share of capacity used in the busiest hour, on the tightest stretch of each corr
   network, and the no-Ballard base would gain from it too.
 - **At Sound Transit's 2046 scale** (riders times 1.74, the gap left at the Ballard stations), no plan has room: south of SODO
   is 137% full in Sound Transit's plan and 185% without Ballard, and the new tunnel 141%.
+- **With 2046 homes and jobs** (`capacity_2046.py --land-use=2046`; PSRC's LUV-it growth; [capacity_2046_lu46_summary.csv](capacity_2046_lu46_summary.csv)):
+
+  | Corridor | No Ballard | Sound Transit's plan | Same, every 9 min | Seattle Center only | Stub |
+  | --- | --- | --- | --- | --- | --- |
+  | South of SODO (Beacon Hill to SODO) | 122% | 90% | 125% | 90% | 124% |
+  | Existing downtown tunnel | 64% | 42% | 62% | 41% | 66% |
+  | Westlake to Northgate (Capitol Hill to Westlake) | 61% | 63% | 91% | 63% | 63% |
+  | New tunnel, SODO to Westlake | | 92% | 123% | 91% | |
+  | Westlake to Ballard | | 70% | 95% | 67% | 55% |
+
+  Without Ballard the south is nearly at the crowded-car limit (5% short of 250 a car). With Sound Transit's plan the south and
+  the new tunnel are about 90% full, and still 18% more riders (the gap left to Sound Transit's forecast) would fill them.
 
 ## Where this stands (2026-12-18)
 

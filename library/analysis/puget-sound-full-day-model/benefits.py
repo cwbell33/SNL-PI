@@ -32,7 +32,11 @@ def _load(tag):
     mc = lt.mc
     mc.SKIMS = mc.SKIMS.with_name(f"transit_skims{tag}.csv")
     mc.PNR_SKIMS = mc.PNR_SKIMS.with_name(f"pnr_skims{tag}.csv")
-    return mc.load()
+    d = mc.load()
+    if core.LAND_USE:
+        import landuse
+        landuse.apply_commute(d)
+    return d
 
 
 def commute_hours(names, peak_tag, workers, base_peak="_alld"):

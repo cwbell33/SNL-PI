@@ -3,7 +3,9 @@
 Run from the repository folder, after the Ballard Link analysis's fullday_2046.py (which routes each network's full-day trips and
 leaves the ride loads in the transit map's raw/ folder):
 
-    python library/analysis/link-capacity-scenarios/capacity_2046.py
+    python library/analysis/link-capacity-scenarios/capacity_2046.py [--land-use=2046]
+
+With --land-use=2046 riders come from the run with 2046 homes and jobs, and outputs are named capacity_2046_lu46_*.
 
 Same method as capacity.py, with riders and trains from the 2046 runs instead of today's network:
 - riders in the busiest hour on each stretch between two stations, each way: the busier of the morning peak hour (the 6:45 to
@@ -40,6 +42,7 @@ BALLARD_PART = {"Westlake (DT-3a)", "Denny (DT-3a)", "South Lake Union (DT-3a)",
 NORTH_TRUNK = ONE[ONE.index("Westlake"):]  # Westlake to Northgate
 SOUTH = ONE[:ONE.index("SODO")]
 LIGHT_RAIL = ("1 Line", "2 Line", "3 Line", "5 Line")
+LU = "_lu46" if "--land-use=2046" in sys.argv else ""
 
 
 def kind(a, b):
@@ -102,7 +105,7 @@ def riders(case):
     phf = capacity.peak_hour_factor()
     out = {}
     for period, hours, f in (("peak", capacity.WINDOW_H["am"], phf), ("pm", capacity.WINDOW_H["pm"], 1.0)):
-        d = pd.read_csv(TRANSIT / "raw" / f"ride_loads_n46_route_{case}_{period}.csv")
+        d = pd.read_csv(TRANSIT / "raw" / f"ride_loads_n46{LU}_route_{case}_{period}.csv")
         d = d[d.route_key.isin([f"sound_transit:add:{x}" for x in LIGHT_RAIL])]
         d = d.assign(a=d.from_stop.str.replace("^add:", "", regex=True), b=d.to_stop.str.replace("^add:", "", regex=True))
         for k, v in (d.groupby(["a", "b"]).riders.sum() / hours * f).items():
@@ -111,7 +114,7 @@ def riders(case):
 
 
 def main():
-    r = pd.read_csv(BLE / "roi_2046.csv")
+    r = pd.read_csv(BLE / f"roi_2046{LU}.csv")
     r = r[(r.setting == "main") & r.case.str.startswith("Ballard Link, every 6")].iloc[0]
     gap = float(r.sound_transit_2046_at_those_stations) / float(r.ballard_station_weekday_boardings)
     rows = []
@@ -130,7 +133,7 @@ def main():
                          "growth_to_crush": round(n * capacity.CARS * capacity.CRUSH_CAR_CAPACITY / v, 2) if v > 0 else None,
                          "load_factor_at_st_2046_scale": round(gap * v / cap, 2)})
     df = pd.DataFrame(rows)
-    df.to_csv(HERE / "capacity_2046_by_stretch.csv", index=False, lineterminator="\n")
+    df.to_csv(HERE / f"capacity_2046{LU}_by_stretch.csv", index=False, lineterminator="\n")
     summary = []
     for (case, c), g in df[df.riders_busiest_hour > 0].groupby(["case", "corridor"], sort=False):
         t = g.sort_values("growth_to_full").iloc[0]
@@ -140,7 +143,7 @@ def main():
                         "riders_busiest_hour": t.riders_busiest_hour, "load_factor": t.load_factor,
                         "growth_to_full": t.growth_to_full, "load_factor_at_st_2046_scale": t.load_factor_at_st_2046_scale})
     s = pd.DataFrame(summary)
-    s.to_csv(HERE / "capacity_2046_summary.csv", index=False, lineterminator="\n")
+    s.to_csv(HERE / f"capacity_2046{LU}_summary.csv", index=False, lineterminator="\n")
     pd.set_option("display.width", 250)
     print(f"gap left at the Ballard stations: {gap:.2f}")
     print(s.to_string(index=False))

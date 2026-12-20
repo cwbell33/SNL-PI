@@ -69,6 +69,9 @@ def base_groups(names):
     hh = np.column_stack([sum(v[f"households_{c}_vehicles"].fillna(0) for c in GROUP_COLS[g]) for g in core.GROUPS])
     wk = np.column_stack([sum(v[f"drove_alone_{c}_vehicles"].fillna(0) + v[f"carpooled_{c}_vehicles"].fillna(0)
                               + v[f"transit_{c}_vehicles"].fillna(0) for c in GROUP_COLS[g]) for g in core.GROUPS])
+    if core.LAND_USE:
+        import landuse
+        hh, wk = landuse.apply_groups(names, hh, wk)
     return hh, wk
 
 
@@ -79,7 +82,8 @@ def ownership_shift(names, peak_tag, level):
     p = {(r["alternative"], r["term"]): float(r["coefficient"]) for r in read_csv("car_ownership_parameters.csv")}
     acs = {r["term"]: float(r["coefficient"]) for r in read_csv("car_ownership_acs_check.csv")}
     scale = 1.0 if level == "high" else acs["access_transit"] / p[("no_vehicle", "access_transit")]
-    a0 = pd.read_csv(HERE / "accessibility.csv", dtype={"tract": str}).set_index("tract").reindex(names)
+    # Against today's network with the same homes and jobs: in a future year, today's network's access is recomputed with its jobs.
+    a0 = (accessibility.compute("_alld") if core.LAND_USE else pd.read_csv(HERE / "accessibility.csv", dtype={"tract": str})).set_index("tract").reindex(names)
     a1 = accessibility.compute(peak_tag).set_index("tract").reindex(names)
     dA = (a1.access_transit - a0.access_transit).to_numpy()
     dN = ((a1.access_transit == 0).astype(float) - (a0.access_transit == 0).astype(float)).to_numpy()
@@ -101,6 +105,9 @@ def commute(names, peak_tag, workers):
     mc.PNR_SKIMS = mc.PNR_SKIMS.with_name(f"pnr_skims{peak_tag}.csv")
     d = mc.load()
     assert [str(t) for t in d["names"]] == list(names)
+    if core.LAND_USE:
+        import landuse
+        landuse.apply_commute(d)
     pub = {r["term"]: float(r["coefficient"]) for r in lt.csv.DictReader(open(core.MODE / "log_model_parameters.csv", encoding="utf-8"))}
     st2 = {r["term"]: float(r["coefficient"]) for r in read_csv(f"commute_by_vehicles_parameters{core.SUFFIX}.csv")}
     jt = [k for k in st2 if k.startswith("j_")]

@@ -32,11 +32,21 @@ MIN_KM = 1.5 * 1.609 / 1.25  # the survey sample's 1.5-mile cut, as a straight l
 
 
 _TRACTS = []
+LAND_USE = ""  # "": today's homes and jobs; "2046": PSRC's LUV-it growth to 2046 added (landuse.py)
+
+
+def set_land_use(value):
+    global LAND_USE
+    LAND_USE = value
 
 
 def tracts():
     if _TRACTS:
-        return _TRACTS[0][0], _TRACTS[0][1].copy()
+        names, feat = _TRACTS[0][0], _TRACTS[0][1].copy()
+        if LAND_USE:
+            import landuse
+            feat = landuse.apply_feat(names, feat)
+        return names, feat
     names, feat = bt.tract_features()
     tr = {r["tract"]: r for r in csv.DictReader(open(mc.TRACTS, newline="", encoding="utf-8")) if r["year"] == "2024"}
     pop = {r["tract"]: r for r in csv.DictReader(open(mc.POP, newline="", encoding="utf-8"))}
@@ -45,7 +55,7 @@ def tracts():
     feat["jobs"] = [float(tr[t]["jobs_held_by_any_wa_resident"].replace("<10", "5")) for t in names]
     feat["population"] = [float(pop[t]["population"]) if t in pop else 0.0 for t in names]
     _TRACTS.append((names, feat))
-    return names, feat.copy()
+    return tracts()
 
 
 def straight_km(feat):

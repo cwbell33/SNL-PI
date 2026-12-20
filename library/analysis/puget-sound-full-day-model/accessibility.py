@@ -42,7 +42,12 @@ def tracts():
     t = pd.read_csv(TRACTS, dtype={"tract": str})
     t = t[t.year == 2024].copy()
     t["jobs"] = pd.to_numeric(t.jobs_held_by_any_wa_resident.replace("<10", "5"), errors="coerce").fillna(0)
-    return t[["tract", "lat", "lon", "jobs"]].reset_index(drop=True)
+    t = t[["tract", "lat", "lon", "jobs"]].reset_index(drop=True)
+    import core
+    if core.LAND_USE:  # a future year's jobs (landuse.py)
+        import landuse
+        t = landuse.apply_access(t)
+    return t
 
 
 def transit_access(tag, t, b):

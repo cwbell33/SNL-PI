@@ -189,6 +189,22 @@ code: [core.py, accessibility.py, car_ownership.py, jurisdictions.py, jurisdicti
   - **The base model is unchanged.**
 - **Link stations against Sound Transit's forecasts** ([Ballard Link alternatives](../ballard-link-alternatives/README.md)). For the preferred Ballard line, the nine new stations rank like Sound Transit's 2046 forecasts, at about a quarter of their size (today's homes and jobs, no growth).
 
+## A future year's homes and jobs (2026-12-20)
+
+`landuse.py` lets the model run on 2046 homes and jobs instead of today's: `core.set_land_use("2046")` before `fullday.run`
+(the Ballard Link analysis's `fullday_2046.py --land-use=2046` does this). Off by default; today's results are unchanged.
+- **Growth:** PSRC's LUV-it forecast ([dataset](../../datasets/psrc-luv-it-land-use-forecast/README.md)), 2024 to 2046, added to
+  each tract's people, jobs and households and rescaled to our regional totals.
+- **What follows:** densities and jobs counts in both mode models, destinations of other trips, jobs reachable in the access
+  measures, households and workers by vehicle group (each tract's shares kept), and commuting between tracts, scaled to the new
+  homes and jobs by iterative proportional fitting (Fratar).
+- **Car ownership:** a future network is compared with today's network on the same future homes and jobs, so only the network's
+  effect on car ownership counts.
+- **Result on today's network:** weekday transit trips 362,500 to 533,400 (+47%) for 26% more people: commutes grow 26% and
+  other trips 29%, and the transit share rises from 6.2% to 6.8% (commutes) and 4.0% to 4.7% (other trips).
+- **Not changed:** car travel times (no added congestion), car ownership shares beyond the network's effect, and the calibration
+  constants. Commuting can't appear between tracts with no commuters today.
+
 ## Where this stands (2026-12-18)
 
 **Status:** a working first version, calibrated to the PSRC 2023 survey, with jurisdiction terms adopted on 2026-12-18. It drives the Ballard Link full-day results and the Link capacity riders. Not reviewed by a member.

@@ -1,0 +1,230 @@
+purpose,group,period,trips,transit_trips
+commute (to work),all,peak,905536.9,69264.5
+commute (home),all,pm,905536.9,69264.5
+home-based shopping_errands,none,early,774.8,427.0
+home-based meal,none,early,14.8,8.6
+home-based social,none,early,21.1,12.7
+not home-based social,none,early,8.4,0.9
+home-based work_related,none,early,318.8,194.9
+home-based other,none,early,1078.8,717.9
+home-based shopping_errands,one,early,11935.7,691.8
+not home-based shopping_errands,one,early,233.2,0.9
+home-based meal,one,early,80.2,5.5
+not home-based meal,one,early,94.7,0.4
+home-based social,one,early,1858.1,123.4
+not home-based social,one,early,524.6,2.7
+home-based escort,one,early,6099.0,121.6
+not home-based escort,one,early,94.7,0.1
+home-based school,one,early,116.6,21.2
+home-based work_related,one,early,9502.0,703.4
+not home-based work_related,one,early,7694.8,42.7
+home-based other,one,early,575.7,57.1
+home-based shopping_errands,two_or_more,early,4166.3,68.4
+not home-based shopping_errands,two_or_more,early,2703.4,5.5
+home-based meal,two_or_more,early,5324.9,105.7
+not home-based meal,two_or_more,early,35.1,0.1
+home-based social,two_or_more,early,52863.2,1003.5
+not home-based social,two_or_more,early,81.9,0.2
+home-based escort,two_or_more,early,7466.6,39.4
+not home-based escort,two_or_more,early,257.5,0.2
+home-based school,two_or_more,early,1521.4,96.5
+not home-based school,two_or_more,early,269.2,2.9
+home-based work_related,two_or_more,early,38948.2,847.2
+not home-based work_related,two_or_more,early,3253.5,10.0
+home-based other,two_or_more,early,10802.0,328.6
+home-based shopping_errands,none,peak,12428.8,7120.3
+not home-based shopping_errands,none,peak,10.6,1.0
+home-based meal,none,peak,38.0,23.0
+home-based social,none,peak,1376.5,868.5
+not home-based social,none,peak,310.3,38.9
+home-based escort,none,peak,38.0,14.8
+not home-based escort,none,peak,35.9,1.5
+home-based school,none,peak,6048.6,4817.4
+home-based work_related,none,peak,156.2,99.9
+home-based other,none,peak,82.3,57.1
+home-based shopping_errands,one,peak,34816.2,2128.7
+not home-based shopping_errands,one,peak,5916.9,27.7
+home-based meal,one,peak,22020.6,1594.7
+not home-based meal,one,peak,20701.7,119.0
+home-based social,one,peak,13371.2,968.5
+not home-based social,one,peak,2433.8,15.9
+home-based escort,one,peak,44988.5,976.1
+not home-based escort,one,peak,5202.8,8.3
+home-based school,one,peak,27769.9,5478.8
+not home-based school,one,peak,670.4,15.7
+home-based work_related,one,peak,15287.7,1227.9
+not home-based work_related,one,peak,2120.5,14.9
+home-based other,one,peak,17590.3,1891.1
+not home-based other,one,peak,1501.1,15.2
+home-based shopping_errands,two_or_more,peak,45466.8,829.6
+not home-based shopping_errands,two_or_more,peak,21978.6,56.7
+home-based meal,two_or_more,peak,12592.6,277.8
+not home-based meal,two_or_more,peak,6507.0,20.7
+home-based social,two_or_more,peak,109974.7,2425.8
+not home-based social,two_or_more,peak,2726.8,9.9
+home-based escort,two_or_more,peak,219258.9,1340.1
+not home-based escort,two_or_more,peak,59674.5,52.1
+home-based school,two_or_more,peak,169192.7,12346.2
+not home-based school,two_or_more,peak,17636.7,235.5
+home-based work_related,two_or_more,peak,52676.0,1323.1
+not home-based work_related,two_or_more,peak,72220.3,280.7
+home-based other,two_or_more,peak,23921.3,839.2
+not home-based other,two_or_more,peak,12393.7,69.9
+home-based shopping_errands,none,midday,43269.5,28898.9
+not home-based shopping_errands,none,midday,4653.1,1323.9
+home-based meal,none,midday,4933.9,3427.0
+not home-based meal,none,midday,722.0,226.2
+home-based social,none,midday,15006.6,10767.2
+not home-based social,none,midday,1712.2,568.3
+home-based escort,none,midday,696.7,351.0
+not home-based escort,none,midday,413.8,64.9
+home-based school,none,midday,624.9,526.0
+not home-based school,none,midday,27.4,14.4
+home-based work_related,none,midday,690.4,498.6
+not home-based work_related,none,midday,25.3,8.7
+home-based other,none,midday,1061.9,812.2
+not home-based other,none,midday,1530.6,607.4
+home-based shopping_errands,one,midday,224986.4,24113.3
+not home-based shopping_errands,one,midday,193055.8,5075.0
+home-based meal,one,midday,45709.9,5674.3
+not home-based meal,one,midday,43035.7,1365.0
+home-based social,one,midday,132211.2,16339.8
+not home-based social,one,midday,45972.3,1638.4
+home-based escort,one,midday,38772.9,1600.3
+not home-based escort,one,midday,32484.4,308.5
+home-based school,one,midday,7498.1,2135.3
+not home-based school,one,midday,3439.4,356.8
+home-based work_related,one,midday,34502.9,4638.0
+not home-based work_related,one,midday,16468.1,624.0
+home-based other,one,midday,43247.0,7457.4
+not home-based other,one,midday,26370.8,1376.6
+home-based shopping_errands,two_or_more,midday,615060.1,20301.4
+not home-based shopping_errands,two_or_more,midday,299238.4,4515.5
+home-based meal,two_or_more,midday,114410.2,4502.4
+not home-based meal,two_or_more,midday,94795.7,1741.2
+home-based social,two_or_more,midday,216555.5,8349.6
+not home-based social,two_or_more,midday,88452.6,1836.8
+home-based escort,two_or_more,midday,257224.0,2907.2
+not home-based escort,two_or_more,midday,157559.8,833.7
+home-based school,two_or_more,midday,136985.6,15508.8
+not home-based school,two_or_more,midday,29492.0,1945.4
+home-based work_related,two_or_more,midday,91706.0,3972.4
+not home-based work_related,two_or_more,midday,128711.5,2851.8
+home-based other,two_or_more,midday,96516.0,5680.2
+not home-based other,two_or_more,midday,58047.7,1809.1
+home-based shopping_errands,none,pm,20295.2,13226.4
+not home-based shopping_errands,none,pm,6808.7,2045.6
+home-based meal,none,pm,553.1,376.3
+not home-based meal,none,pm,114.0,37.7
+home-based social,none,pm,8618.0,6097.9
+not home-based social,none,pm,2932.5,1028.5
+home-based escort,none,pm,310.3,149.3
+not home-based escort,none,pm,23.2,3.8
+home-based school,none,pm,8305.5,6976.8
+home-based work_related,none,pm,899.4,641.4
+not home-based work_related,none,pm,50.7,18.3
+home-based other,none,pm,1545.4,1172.2
+not home-based other,none,pm,620.7,260.1
+home-based shopping_errands,one,pm,164557.2,15425.0
+not home-based shopping_errands,one,pm,81305.8,2222.5
+home-based meal,one,pm,59955.6,6553.9
+not home-based meal,one,pm,66411.7,2190.9
+home-based social,one,pm,135956.6,15072.2
+not home-based social,one,pm,45491.3,1686.6
+home-based escort,one,pm,34910.9,1248.9
+not home-based escort,one,pm,12781.0,126.2
+home-based school,one,pm,12256.4,3286.6
+not home-based school,one,pm,1683.2,182.6
+home-based work_related,one,pm,33781.5,4091.6
+not home-based work_related,one,pm,7738.6,305.1
+home-based other,one,pm,31930.6,5025.3
+not home-based other,one,pm,27864.6,1514.7
+home-based shopping_errands,two_or_more,pm,337226.9,9957.5
+not home-based shopping_errands,two_or_more,pm,180392.7,2829.7
+home-based meal,two_or_more,pm,116844.5,4129.2
+not home-based meal,two_or_more,pm,38491.7,735.0
+home-based social,two_or_more,pm,299519.2,10698.4
+not home-based social,two_or_more,pm,101173.9,2184.2
+home-based escort,two_or_more,pm,354196.5,3650.2
+not home-based escort,two_or_more,pm,112596.2,619.4
+home-based school,two_or_more,pm,108722.5,11769.8
+not home-based school,two_or_more,pm,1720.4,118.3
+home-based work_related,two_or_more,pm,108219.2,4353.8
+not home-based work_related,two_or_more,pm,18795.3,433.0
+home-based other,two_or_more,pm,113825.0,6268.6
+not home-based other,two_or_more,pm,87937.6,2850.4
+home-based shopping_errands,none,evening,24074.2,9351.1
+not home-based shopping_errands,none,evening,3663.0,639.3
+home-based meal,none,evening,781.2,329.0
+not home-based meal,none,evening,639.7,125.8
+home-based social,none,evening,6188.0,2676.4
+not home-based social,none,evening,1021.8,216.0
+home-based escort,none,evening,187.9,40.7
+not home-based escort,none,evening,14.8,1.3
+home-based school,none,evening,130.9,83.7
+home-based work_related,none,evening,65.4,29.2
+home-based other,none,evening,209.0,105.8
+not home-based other,none,evening,325.1,86.2
+home-based shopping_errands,one,evening,40864.2,981.8
+not home-based shopping_errands,one,evening,54228.2,634.0
+home-based meal,one,evening,31952.5,928.2
+not home-based meal,one,evening,14821.3,211.4
+home-based social,one,evening,55262.9,1512.2
+not home-based social,one,evening,16431.7,265.4
+home-based escort,one,evening,21510.6,162.8
+not home-based escort,one,evening,15972.6,65.0
+home-based school,one,evening,8241.3,737.3
+home-based work_related,one,evening,4809.3,149.7
+not home-based work_related,one,evening,7097.3,122.4
+home-based other,one,evening,18785.3,815.8
+not home-based other,one,evening,20206.2,493.0
+home-based shopping_errands,two_or_more,evening,135054.6,820.8
+not home-based shopping_errands,two_or_more,evening,87773.8,574.9
+home-based meal,two_or_more,evening,146500.3,1089.3
+not home-based meal,two_or_more,evening,76726.0,616.2
+home-based social,two_or_more,evening,202265.9,1411.8
+not home-based social,two_or_more,evening,30205.9,275.7
+home-based escort,two_or_more,evening,80646.5,150.4
+not home-based escort,two_or_more,evening,35062.7,78.7
+home-based school,two_or_more,evening,3511.0,91.6
+home-based work_related,two_or_more,evening,19708.1,159.5
+not home-based work_related,two_or_more,evening,4166.3,40.7
+home-based other,two_or_more,evening,54876.2,636.0
+not home-based other,two_or_more,evening,20831.6,291.6
+home-based shopping_errands,none,night,282.9,90.5
+home-based meal,none,night,228.0,79.1
+home-based social,none,night,1209.7,439.4
+not home-based social,none,night,84.4,4.5
+home-based escort,none,night,154.1,27.6
+not home-based escort,none,night,107.7,1.7
+home-based school,none,night,177.3,95.5
+home-based other,none,night,272.3,115.3
+not home-based other,none,night,139.3,10.4
+home-based shopping_errands,one,night,2091.3,39.0
+not home-based shopping_errands,one,night,1595.8,2.7
+home-based meal,one,night,2637.8,59.5
+not home-based meal,one,night,2339.1,4.9
+home-based social,one,night,12234.5,256.3
+not home-based social,one,night,1894.6,4.5
+home-based escort,one,night,1348.1,7.8
+not home-based escort,one,night,444.5,0.3
+home-based work_related,one,night,6222.9,148.8
+not home-based work_related,one,night,1173.2,3.0
+home-based other,one,night,8168.5,272.9
+not home-based other,one,night,357.1,1.3
+home-based shopping_errands,two_or_more,night,27116.2,120.7
+not home-based shopping_errands,two_or_more,night,3780.1,3.5
+home-based meal,two_or_more,night,4096.1,22.3
+not home-based meal,two_or_more,night,5079.2,5.8
+home-based social,two_or_more,night,29047.3,144.4
+not home-based social,two_or_more,night,46.8,0.1
+home-based escort,two_or_more,night,35519.1,47.4
+not home-based escort,two_or_more,night,9397.6,2.9
+home-based school,two_or_more,night,105.3,2.0
+home-based work_related,two_or_more,night,26940.7,156.1
+not home-based work_related,two_or_more,night,9631.7,13.5
+home-based other,two_or_more,night,13025.6,108.1
+not home-based other,two_or_more,night,7712.4,15.8
+households,none,,211122.1,
+households,one,,728677.3,
+households,two_or_more,,1170317.1,
