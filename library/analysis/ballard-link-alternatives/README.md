@@ -256,6 +256,37 @@ None of these looks large enough to change the result above. The largest gap wou
 
 The first three multiply to about 2.6 to 3.9, so the network accounts for whatever is left. Neither forecast includes special events (p. 3-20). At Sound Transit's demand the preferred line's benefit-cost ratio is 0.038; its low case would put it near 0.025.
 
+### The 2046 network without Ballard Link (2026-12-20, in progress)
+
+The cases above are built on today's network. This is the first step towards building them on the network Sound Transit plans
+for 2046 instead. `network_2046.py` writes the lines from the [2046 network dataset](../../datasets/sound-transit-2046-network/README.md)
+into `lines/network_2046_base.csv`, for the transit map's new `--add-lines` option. Today's 1 and 2 Lines, the N Line and the
+Link shuttles are taken off (`lines/network_2046_removed.csv`).
+
+- **Lines:**
+  - 1 Line: Tacoma Dome to Northgate, with Graham Street
+  - 2 Line: Downtown Redmond to Mariner
+  - 3 Line: Alaska Junction to Everett Station
+  - Stride S1, S2 and S3
+- **Headways:** each Link line runs every 9 minutes at peak, the most three lines can share north of Westlake without the second
+  tunnel or upgrades, and every 10 minutes off-peak. Stride runs every 10 minutes at peak and 15 off-peak.
+- **Run times:**
+  - Where Link runs today, today's timetable. On new track, Sound Transit's published times (Everett to Lynnwood 33 minutes,
+    Federal Way to Tacoma Dome 20). Our Everett-to-Westlake time is 59.5 minutes, against Sound Transit's 60 to downtown.
+  - West Seattle has no published time. It is taken at Tacoma Dome Link's speed: 9 minutes from Alaska Junction to SODO.
+  - Stride S1 and S2 take today's ST Express 560 and 535 times, so they are probably a little slow.
+- **First routing, with today's morning commuters held fixed** (`route_totals_2046_base.csv` in the transit map):
+  - Link boardings rise from 31,200 to 41,200; the 3 Line carries 20,000 of them. Stride carries 4,600.
+  - The buses that lose the most riders are those the new lines parallel: the C Line, the 574 and 590, Swift Orange and the
+    513, and the 535 and 522.
+  - No one switches to transit here. That needs the full-day model rerun on this network (next step).
+- **Limits so far:**
+  - Buses are left as they are today, because which ones the new lines replace isn't in the documents.
+  - The planned garages at the new stations aren't in today's lot data, so Fife, South Federal Way and Everett draw few riders.
+  - The T Line extension to Tacoma Community College is left out: its stations have no names yet.
+  - Where lines share track, each line's wait is half its own headway, not the combined one, and riders go to one line.
+    Today's network has the same limit.
+
 ## Local fit
 
 - **Station pattern matches Sound Transit's** ([stations_vs_sound_transit.csv](stations_vs_sound_transit.csv)). Morning commuters on and off at the nine new stations, preferred alternative, against Sound Transit's 2046 daily boardings (Appendix N.1, Tables 3-12 to 3-15):
@@ -302,8 +333,8 @@ The first three multiply to about 2.6 to 3.9, so the network accounts for whatev
 - **The social return counts only travel time.**
 
 **Open TODOs:**
-- A Ballard stub run (needs `transit_assign.py` to build a standalone line, not only a branch).
-- A 2042 network with the planned extensions.
+- A Ballard stub run (`--add-lines` can now build a standalone line).
+- The 2046 network: routed with today's commuters; next, its skims for every part of the day, the full-day model, the Ballard cases on it (including Ballard to Seattle Center only), benefits, the social return and capacity.
 - A primary source for the tunnel and Rainier Valley headways (the tunnel's is now in the second-tunnel dataset).
 - Growth paths in `roi.py`, and a housing and land-use benefit.
 - Confirming USDOT's discount rate.

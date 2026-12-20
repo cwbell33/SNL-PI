@@ -38,7 +38,8 @@ raw/transit_skims<tag>.csv (see SKIM_FIELDS). --speed-up FILE makes chosen stret
 (a scenario, such as scenarios/route48_bus_lanes.csv); --more-service FILE adds a share of trips to routes (agency, route,
 trips_change), so shorter waits, and prints the revenue hours added in the morning window.
 --new-line FILE adds a rail line as a branch of an existing one (new_line; used for the Ballard Link alternatives) and
-writes new_line_stations<tag>.csv, morning commuters boarding and leaving at each of its stations.
+writes new_line_stations<tag>.csv, morning commuters boarding and leaving at each of its stations. --add-lines FILE adds whole
+lines run both ways, for a future network (add_lines; used for the 2046 Sound Transit network).
 
 Driving to transit (park-and-ride): if the road map's raw/lot_skims.npz exists (equilibrium.py
 --skims, after the park-and-ride dataset's fetch.py), each of PSRC's park-and-ride lots joins the
@@ -425,6 +426,53 @@ def new_line(path, through, stops, routes, patterns, service):
     return extra, transfer_extra, key
 
 
+def add_lines(path, stops, routes, patterns, service):
+    """Scenario: whole lines, run both ways (a future network). They replace nothing by themselves: take routes off with
+    --more-service (trips_change -1). File, one row per station in order along each line: line, agency, route_type (0 light rail,
+    3 bus), order, station, lat, lon, ride_from_prev_min (blank on a line's first row; the same both ways), peak_headway_min (the
+    morning and PM peaks), offpeak_headway_min (early, midday and evening), night_headway_min (22:00 to 05:00: the period's length
+    over its trips; blank for no night service). A station is one stop shared by every line that names it, so changing lines
+    there costs only the wait; other stops within the transfer walk are reached on foot as usual. The window's headway is the
+    peak one if the window's midpoint falls in the morning or PM peak, the night one if it falls between 22:00 and 05:00, and
+    otherwise the off-peak one. Returns the added route keys."""
+    rows = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
+    lines = defaultdict(list)
+    for r in rows:
+        lines[r["line"]].append(r)
+    mid = (WINDOW[0] + WINDOW[1]) / 2 % (24 * 60)
+    kind = ("peak" if EXTRA_BANDS["peak"][0] <= mid < EXTRA_BANDS["peak"][1] or PERIODS["pm"][0] <= mid < PERIODS["pm"][1]
+            else "night" if mid >= PERIODS["night"][0] or mid < 5 * 60 else "offpeak")
+    band_kind = {"midday": "offpeak", "pm": "peak", "evening": "offpeak", "night": "night",
+                 "early": "offpeak", "peak": "peak", "midday_full": "offpeak"}
+    bands = list(PERIODS.items()) + list(EXTRA_BANDS.items())
+    keys = []
+    for name, rs in lines.items():
+        rs.sort(key=lambda r: int(r["order"]))
+        first = rs[0]
+        key = f"{first['agency']}:add:{name}"
+        routes[key] = {"agency": first["agency"], "route": name, "type": int(first["route_type"])}
+        keys.append(key)
+        hw = {k: float(first[f"{k}_headway_min"]) if (first.get(f"{k}_headway_min") or "").strip() else None
+              for k in ("peak", "offpeak", "night")}
+        seq = []
+        for r in rs:
+            k = f"add:{r['station']}"
+            if k not in stops:
+                stops[k] = (float(r["lat"]), float(r["lon"]))
+                STOP_NAMES[k] = r["station"]
+            seq.append(k)
+        ride = np.array([float(r["ride_from_prev_min"]) for r in rs[1:]])
+        for d, (s, t) in enumerate(((tuple(seq), ride), (tuple(reversed(seq)), ride[::-1]))):
+            if hw[kind]:
+                patterns.append({"route": key, "dir": str(d), "stops": s, "ride": np.maximum(t, 0.2), "headway": hw[kind]})
+            if service is not None:
+                for stop in s[:-1]:
+                    service[(key, str(d), stop)] = [(hi - lo) / hw[band_kind[b]] if hw[band_kind[b]] else 0.0 for b, (lo, hi) in bands]
+        print(f"Added line: {name}, {len(seq)} stations, {ride.sum():.1f} minutes end to end, every "
+              f"{hw[kind] if hw[kind] else '-'} minutes in this window")
+    return keys
+
+
 def write_route_headways(path, routes, service):
     """Per route, the typical headway in minutes in each part of the weekday (blank: no service): for each direction the
     median over the route's stops of the departures in the band, and the band's length over that, averaged over directions."""
@@ -530,6 +578,8 @@ def main():
                     "a --tag. Also writes new_line_stations<tag>.csv, morning commuters boarding and leaving the train at each station")
     ap.add_argument("--new-line-through", default="sound_transit,1 Line,SODO", help="AGENCY,ROUTE,JUNCTION: the existing route whose "
                     "trains run onto the new line, and the stop where they leave it")
+    ap.add_argument("--add-lines", help="CSV of whole lines to add, run both ways, with their stations, ride times and headways (see "
+                    "add_lines). A scenario: give a --tag. Take replaced routes off with --more-service (trips_change -1)")
     ap.add_argument("--access-points", help="CSV of tract, point_id, lat, lon, share_of_tract (access_points.py): start and end "
                     "each tract's trips at these points, split by share, instead of at the tract's single point")
     ap.add_argument("--station-minutes", help="CSV of stop_name, minutes: minutes added to (or, if negative, taken off) each "
@@ -561,6 +611,8 @@ def main():
     extra, transfer_extra, new_key = {}, {}, None
     if args.new_line:
         extra, transfer_extra, new_key = new_line(args.new_line, args.new_line_through, stops, routes, patterns, service)
+    if args.add_lines:
+        add_lines(args.add_lines, stops, routes, patterns, service)
     patterns = [p for p in patterns if not p.get("removed")]
     used = sorted({s for p in patterns for s in p["stops"] if s in stops})
     patterns = [p for p in patterns if all(s in stops for s in p["stops"])]
@@ -849,7 +901,7 @@ def main():
             w.writerow(["stop_key", "station", "new_station", "morning_boardings", "morning_alightings"])
             for st_ in sorted(set(on_) | set(off_), key=lambda x: -stops[x][0]):
                 w.writerow([st_, STOP_NAMES.get(st_, st_), st_.startswith("new_line:"), round(on_[st_], 1), round(off_[st_], 1)])
-    scenario = bool(args.new_line or args.access_points or args.station_minutes or args.speed_up or args.more_service or args.keep_stops or not default_paths or args.date or args.feeds_dir or args.window or args.pool_variants)  # a scenario leaves the base network's shared files alone
+    scenario = bool(args.new_line or args.add_lines or args.access_points or args.station_minutes or args.speed_up or args.more_service or args.keep_stops or not default_paths or args.date or args.feeds_dir or args.window or args.pool_variants)  # a scenario leaves the base network's shared files alone
     if not scenario:
         write_route_headways(HERE / "route_headways.csv", routes, service)
     if not scenario:

@@ -62,7 +62,7 @@ Limits:
   - The provisional SR 99/Airport Road station is placed between Mariner and SW Everett Industrial Center by its location. Sound Transit's page lists it last.
   - The Stride S3 stations are in the order the folio lists them by city.
 
-Used by: the planned 2046 network for the Ballard Link and full-day work (not yet built).
+Used by: [network_2046.py](../../analysis/ballard-link-alternatives/network_2046.py) in the Ballard Link work, which builds the 2046 network for the transit map.
 
 ## Sources
 
