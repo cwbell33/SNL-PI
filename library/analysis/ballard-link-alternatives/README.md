@@ -329,8 +329,12 @@ map's `--add-lines` option; today's 1 and 2 Lines, the N Line and the Link shutt
   are left out, as in roi.py's main case.
 - Pooling assumes riders take the first train to the next station even where lines later split; this slightly understates waits
   for riders going past a branch point.
-- Only the preferred alternative has been run on the 2046 network. Train capacity on 2046 loads isn't done yet: the capacity
-  analysis still scales today's loads.
+- Only the preferred alternative has been run on the 2046 network.
+- **Train capacity** ([link capacity analysis](../link-capacity-scenarios/README.md), "Capacity on the 2046 network"): in the
+  no-Ballard base, three lines every 9 minutes overfill the 1 Line south of SODO even at today's homes and jobs (107% of
+  capacity, Beacon Hill to SODO). Sound Transit's plan runs it every 6 (79%). So the base as built here is not one Sound Transit
+  could run as is: splitting the trains by demand (the 1 Line every 6, the 2 and 3 Lines every 12) would be the fairer base, and
+  would lower Ballard Link's measured benefit. Not yet run.
 
 ## Local fit
 
@@ -379,7 +383,7 @@ map's `--add-lines` option; today's 1 and 2 Lines, the N Line and the Link shutt
 
 **Open TODOs:**
 - A Ballard stub run (`--add-lines` can now build a standalone line).
-- The 2046 network: the preferred alternative, Seattle Center only and a stub are run on it. Next: train capacity on 2046 loads, the other alternatives on it, and a cost for Seattle Center only.
+- The 2046 network: the preferred alternative, Seattle Center only and a stub are run on it, with train capacity. Next: a base with trains split by demand (the 1 Line every 6, the 2 and 3 Lines every 12), the other alternatives on it, and a cost for Seattle Center only.
 - A primary source for the tunnel and Rainier Valley headways (the tunnel's is now in the second-tunnel dataset).
 - Growth paths in `roi.py`, and a housing and land-use benefit.
 - Confirming USDOT's discount rate.

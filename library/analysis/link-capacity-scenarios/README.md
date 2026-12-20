@@ -25,7 +25,8 @@ code: [capacity.py]
   - A Ballard stub works on capacity if the 20 trains an hour north of Westlake are split by demand.
   - On today's homes and jobs, demand would have to grow by about two and a half to three times before trains fill in the plans Sound Transit studied. Rainier Valley fills soonest wherever the 1 Line shares the existing tunnel. Interlining without upgrades fills at well under twice today's demand.
 - **How sure we are:** Medium on the limits, which come from Sound Transit's December 2025 study. Low on the riders, which are our model's, on today's homes and jobs, at an unsourced 194 passengers a car.
-- **Still open:** primary sources for passengers a car, for the Rainier Valley limit and for turnback times. Also demand on the West Seattle and Everett extensions, and the social return of the stub.
+- **On the 2046 network (2026-12-20):** with Tacoma Dome, Everett and West Seattle Link open and riders from the full-day model, the tightest stretch moves south. Without the second tunnel, three lines every 9 minutes fill the 1 Line south of SODO at today's homes and jobs (Beacon Hill to SODO, 107% full). Sound Transit's plan with the tunnel runs the 1 Line every 6 minutes there (79%). The stub leaves it at every 9 minutes (108%). See "Capacity on the 2046 network".
+- **Still open:** primary sources for passengers a car, for the Rainier Valley limit and for turnback times.
 
 ## Finding
 
@@ -86,6 +87,39 @@ Reading it:
 - **Today's busiest stretch is Roosevelt to U District** in the morning, at about 5,600 riders in the busiest hour. That's 49% of the capacity of 15 four-car trains an hour.
 - **Busiest hour:** the morning peak window's riders times 1.074, the busiest hour of departures to work against the window's average (ACS). For the afternoon we use the period's average hour, with no adjustment.
 
+## Capacity on the 2046 network (2026-12-20)
+
+`capacity_2046.py` repeats the count on the 2046 Sound Transit network built for the Ballard Link work. Riders are the full-day
+model's trips on each network (main setting, today's homes and jobs); trains are each line's peak headway
+([capacity_2046_summary.csv](capacity_2046_summary.csv), [capacity_2046_by_stretch.csv](capacity_2046_by_stretch.csv)). The cases
+are those of the [Ballard Link analysis](../ballard-link-alternatives/README.md): no Ballard Link (three lines every 9 minutes),
+Sound Transit's plan (the 1 Line through the second tunnel to Ballard, all lines every 6), the same every 9, Seattle Center only,
+and a stub from Westlake every 6 with the other lines every 9.
+
+Share of capacity used in the busiest hour, on the tightest stretch of each corridor:
+
+| Corridor | No Ballard | Sound Transit's plan | Same, every 9 min | Seattle Center only | Stub |
+| --- | --- | --- | --- | --- | --- |
+| South of SODO (Beacon Hill to SODO) | 107% | 79% | 110% | 79% | 108% |
+| SODO to Chinatown-ID | 61% | 30% | 39% | 30% | 63% |
+| Existing downtown tunnel | 51% | 31% | 45% | 30% | 53% |
+| Westlake to Northgate (Capitol Hill to Westlake) | 47% | 49% | 70% | 49% | 49% |
+| North of Northgate | 40% | 29% | 43% | 29% | 41% |
+| New tunnel, SODO to Westlake | | 81% | 108% | 80% | |
+| Westlake to Ballard (Westlake to Denny) | | 53% | 71% | 51% | 41% |
+
+- **South of SODO binds first.** On today's network Beacon Hill to SODO carries 3,200 riders in the busiest hour, 55% of
+  capacity. On the 2046 network it carries 5,500: Tacoma Dome Link brings riders who now take Pierce County's express buses. At
+  a train every 9 minutes that is more than the trains hold, before any growth to 2046.
+- **What the second tunnel buys is mostly frequency on the 1 Line south of downtown.** With the tunnel the 1 Line runs every 6
+  minutes (the most Rainier Valley allows) and the stretch is 79% full; the new tunnel itself is 81% full at its busiest.
+- **No plan breaks a train limit.** Three lines every 9 minutes use exactly the 20 trains an hour north of Westlake.
+- **The stub doesn't help the south.** It leaves the 1 Line every 9 minutes. Splitting the 20 trains north of Westlake by
+  demand (the 1 Line every 6, the 2 and 3 Lines every 12, as in plan G2 above) would; that split hasn't been run on the 2046
+  network, and the no-Ballard base would gain from it too.
+- **At Sound Transit's 2046 scale** (riders times 1.74, the gap left at the Ballard stations), no plan has room: south of SODO
+  is 137% full in Sound Transit's plan and 185% without Ballard, and the new tunnel 141%.
+
 ## Where this stands (2026-12-18)
 
 **Status:** a stretch-by-stretch capacity count for nine service plans, with riders from the full-day model (jurisdiction terms adopted). Not reviewed by a member.
@@ -106,14 +140,13 @@ Plans are edited in `scenarios.csv`.
 - **Sound Transit's 2046 scale:** 3.3.
 
 **Known weaknesses:**
-- Today's riders only, on today's stations; no extension demand.
+- Today's homes and jobs only. The 2046 count (`capacity_2046.py`) adds the extensions; `capacity.py` still scales today's loads.
 - Interlining and stub plans don't move riders who would change trains.
 - Platform and egress limits and reliability are not counted.
 
 **Open TODOs:**
 - Primary sources for passengers a car, the Rainier Valley limit and turnback times.
-- Demand on the West Seattle and Everett lines.
-- The stub's social return.
+- Splitting trains by demand (the 1 Line every 6, the 2 and 3 Lines every 12) on the 2046 network, for the no-Ballard base and the stub.
 
 ## Limitations
 

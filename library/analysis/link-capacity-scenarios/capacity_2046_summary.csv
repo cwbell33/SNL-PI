@@ -1,0 +1,43 @@
+case,corridor,tightest_stretch,trains_per_hour,most_trains_per_hour_allowed,breaks_limit,capacity_per_hour,riders_busiest_hour,load_factor,growth_to_full,load_factor_at_st_2046_scale
+base,West Seattle,SODO to Delridge,6.67,,False,5173,1255,0.243,4.12,0.42
+base,south of SODO,Beacon Hill to SODO,6.67,10.0,False,5173,5519,1.067,0.94,1.85
+base,north of Northgate,Pinehurst to Northgate,13.33,,False,10347,4182,0.404,2.47,0.7
+base,east (2 Line),Judkins Park to Int'l Dist/Chinatown,6.67,,False,5173,2085,0.403,2.48,0.7
+base,Westlake to Northgate,Capitol Hill to Westlake,20.0,20.0,False,15520,7265,0.468,2.14,0.81
+base,existing downtown tunnel,Int'l Dist/Chinatown to Pioneer Square,20.0,20.0,False,15520,7980,0.514,1.94,0.89
+base,SODO to Chinatown-ID,Stadium to Int'l Dist/Chinatown,13.33,,False,10347,6295,0.608,1.64,1.06
+ballard,West Seattle,Delridge to SODO,10.0,,False,7760,1697,0.219,4.57,0.38
+ballard,south of SODO,Beacon Hill to SODO,10.0,10.0,False,7760,6146,0.792,1.26,1.37
+ballard,north of Northgate,Pinehurst to Northgate,20.0,,False,15520,4547,0.293,3.41,0.51
+ballard,Westlake to Ballard,Westlake (DT-3a) to Denny (DT-3a),10.0,,False,7760,4098,0.528,1.89,0.92
+ballard,east (2 Line),Judkins Park to Int'l Dist/Chinatown,10.0,,False,7760,2350,0.303,3.3,0.53
+ballard,Westlake to Northgate,Capitol Hill to Westlake,20.0,20.0,False,15520,7525,0.485,2.06,0.84
+ballard,existing downtown tunnel,Westlake to Symphony,20.0,20.0,False,15520,4748,0.306,3.27,0.53
+ballard,SODO to Chinatown-ID,Int'l Dist/Chinatown to Stadium,10.0,,False,7760,2348,0.303,3.3,0.53
+ballard,"new tunnel, SODO to Westlake",SODO to International District/Chinatown (CID-3),10.0,,False,7760,6290,0.811,1.23,1.41
+ballard_9min,West Seattle,Delridge to SODO,6.67,,False,5173,1353,0.262,3.82,0.45
+ballard_9min,south of SODO,Beacon Hill to SODO,6.67,10.0,False,5173,5667,1.095,0.91,1.9
+ballard_9min,north of Northgate,Pinehurst to Northgate,13.33,,False,10347,4428,0.428,2.34,0.74
+ballard_9min,Westlake to Ballard,Westlake (DT-3a) to Denny (DT-3a),6.67,,False,5173,3686,0.713,1.4,1.24
+ballard_9min,east (2 Line),Judkins Park to Int'l Dist/Chinatown,6.67,,False,5173,2128,0.411,2.43,0.71
+ballard_9min,Westlake to Northgate,Capitol Hill to Westlake,13.33,20.0,False,10347,7265,0.702,1.42,1.22
+ballard_9min,existing downtown tunnel,Westlake to Symphony,13.33,20.0,False,10347,4607,0.445,2.25,0.77
+ballard_9min,SODO to Chinatown-ID,Int'l Dist/Chinatown to Stadium,6.67,,False,5173,2016,0.39,2.57,0.68
+ballard_9min,"new tunnel, SODO to Westlake",International District/Chinatown (CID-3) to Midtown (DT-3a),6.67,,False,5173,5580,1.079,0.93,1.87
+ballard_seattle_center,West Seattle,Delridge to SODO,10.0,,False,7760,1690,0.218,4.59,0.38
+ballard_seattle_center,south of SODO,Beacon Hill to SODO,10.0,10.0,False,7760,6129,0.79,1.27,1.37
+ballard_seattle_center,north of Northgate,Pinehurst to Northgate,20.0,,False,15520,4543,0.293,3.42,0.51
+ballard_seattle_center,east (2 Line),Judkins Park to Int'l Dist/Chinatown,10.0,,False,7760,2349,0.303,3.3,0.53
+ballard_seattle_center,Westlake to Northgate,Capitol Hill to Westlake,20.0,20.0,False,15520,7551,0.487,2.06,0.84
+ballard_seattle_center,Westlake to Ballard,Westlake (DT-3a) to Denny (DT-3a),10.0,,False,7760,3945,0.508,1.97,0.88
+ballard_seattle_center,existing downtown tunnel,Pioneer Square to Int'l Dist/Chinatown,20.0,20.0,False,15520,4596,0.296,3.38,0.51
+ballard_seattle_center,SODO to Chinatown-ID,Int'l Dist/Chinatown to Stadium,10.0,,False,7760,2354,0.303,3.3,0.53
+ballard_seattle_center,"new tunnel, SODO to Westlake",International District/Chinatown (CID-3) to Midtown (DT-3a),10.0,,False,7760,6245,0.805,1.24,1.4
+ballard_stub,West Seattle,SODO to Delridge,6.67,,False,5173,1370,0.265,3.78,0.46
+ballard_stub,south of SODO,Beacon Hill to SODO,6.67,10.0,False,5173,5605,1.083,0.92,1.88
+ballard_stub,north of Northgate,Pinehurst to Northgate,13.33,,False,10347,4271,0.413,2.42,0.72
+ballard_stub,Westlake to Ballard,Westlake (DT-3a) to Denny (DT-3a),10.0,,False,7760,3141,0.405,2.47,0.7
+ballard_stub,east (2 Line),Judkins Park to Int'l Dist/Chinatown,6.67,,False,5173,2145,0.415,2.41,0.72
+ballard_stub,Westlake to Northgate,Capitol Hill to Westlake,20.0,20.0,False,15520,7564,0.487,2.05,0.85
+ballard_stub,existing downtown tunnel,Int'l Dist/Chinatown to Pioneer Square,20.0,20.0,False,15520,8273,0.533,1.88,0.93
+ballard_stub,SODO to Chinatown-ID,Stadium to Int'l Dist/Chinatown,13.33,,False,10347,6506,0.629,1.59,1.09

@@ -1,0 +1,571 @@
+case,from_station,to_station,corridor,kind,trains_per_hour,limit_trains_per_hour,breaks_limit,capacity_per_hour,riders_busiest_hour,load_factor,growth_to_full,growth_to_crush,load_factor_at_st_2046_scale
+base,Alaska Junction,Delridge,West Seattle,other,6.67,,False,5173,771,0.149,6.71,8.64,0.26
+base,Angle Lake,Kent Des Moines,south of SODO,other,6.67,,False,5173,1581,0.306,3.27,4.22,0.53
+base,Angle Lake,SeaTac/Airport,south of SODO,other,6.67,,False,5173,3241,0.626,1.6,2.06,1.09
+base,Ash Way,Mariner,north of Northgate,other,13.33,,False,10347,534,0.052,19.39,24.99,0.09
+base,Ash Way,West Alderwood,north of Northgate,other,13.33,,False,10347,772,0.075,13.4,17.27,0.13
+base,Beacon Hill,Mount Baker,south of SODO,other,6.67,,False,5173,2772,0.536,1.87,2.41,0.93
+base,Beacon Hill,SODO,south of SODO,other,6.67,,False,5173,5519,1.067,0.94,1.21,1.85
+base,BelRed,Overlake Village,east (2 Line),other,6.67,,False,5173,362,0.07,14.27,18.39,0.12
+base,BelRed,Spring District,east (2 Line),other,6.67,,False,5173,621,0.12,8.33,10.74,0.21
+base,Bellevue Downtown,East Main,east (2 Line),other,6.67,,False,5173,1224,0.237,4.23,5.45,0.41
+base,Bellevue Downtown,Wilburton,east (2 Line),other,6.67,,False,5173,807,0.156,6.41,8.26,0.27
+base,Capitol Hill,Univ of Washington,Westlake to Northgate,U-Link ventilation zone,20.0,20.0,False,15520,4879,0.314,3.18,4.1,0.55
+base,Capitol Hill,Westlake,Westlake to Northgate,other,20.0,,False,15520,7265,0.468,2.14,2.75,0.81
+base,Columbia City,Graham Street,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,2353,0.455,2.2,2.83,0.79
+base,Columbia City,Mount Baker,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,4951,0.957,1.04,1.35,1.66
+base,Delridge,Alaska Junction,West Seattle,other,6.67,,False,5173,880,0.17,5.88,7.58,0.3
+base,Delridge,SODO,West Seattle,other,6.67,,False,5173,1182,0.229,4.38,5.64,0.4
+base,Downtown Redmond,Marymoor Village,east (2 Line),other,6.67,,False,5173,181,0.035,28.6,36.85,0.06
+base,East Main,Bellevue Downtown,east (2 Line),other,6.67,,False,5173,1256,0.243,4.12,5.31,0.42
+base,East Main,South Bellevue,east (2 Line),other,6.67,,False,5173,1268,0.245,4.08,5.26,0.43
+base,East Tacoma/Portland Avenue,Fife,south of SODO,other,6.67,,False,5173,639,0.124,8.09,10.43,0.21
+base,East Tacoma/Portland Avenue,Tacoma Dome,south of SODO,other,6.67,,False,5173,712,0.138,7.26,9.36,0.24
+base,Everett Station,SR 526/Evergreen,north of Northgate,other,6.67,,False,5173,85,0.017,60.55,78.03,0.03
+base,Federal Way Downtown,South Federal Way,south of SODO,other,6.67,,False,5173,788,0.152,6.56,8.46,0.26
+base,Federal Way Downtown,Star Lake,south of SODO,other,6.67,,False,5173,1947,0.376,2.66,3.42,0.65
+base,Fife,East Tacoma/Portland Avenue,south of SODO,other,6.67,,False,5173,760,0.147,6.81,8.77,0.25
+base,Fife,South Federal Way,south of SODO,other,6.67,,False,5173,640,0.124,8.08,10.41,0.21
+base,Graham Street,Columbia City,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,4698,0.908,1.1,1.42,1.58
+base,Graham Street,Othello,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,2300,0.445,2.25,2.9,0.77
+base,Int'l Dist/Chinatown,Judkins Park,east (2 Line),other,6.67,,False,5173,1883,0.364,2.75,3.54,0.63
+base,Int'l Dist/Chinatown,Pioneer Square,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,7980,0.514,1.94,2.51,0.89
+base,Int'l Dist/Chinatown,Stadium,SODO to Chinatown-ID,other,13.33,,False,10347,4389,0.424,2.36,3.04,0.74
+base,Judkins Park,Int'l Dist/Chinatown,east (2 Line),other,6.67,,False,5173,2085,0.403,2.48,3.2,0.7
+base,Judkins Park,Mercer Island,east (2 Line),other,6.67,,False,5173,1698,0.328,3.05,3.93,0.57
+base,Kent Des Moines,Angle Lake,south of SODO,other,6.67,,False,5173,2601,0.503,1.99,2.56,0.87
+base,Kent Des Moines,Star Lake,south of SODO,other,6.67,,False,5173,1344,0.26,3.85,4.96,0.45
+base,Lynnwood City Center,Mountlake Terrace,north of Northgate,other,13.33,,False,10347,1706,0.165,6.07,7.82,0.29
+base,Lynnwood City Center,West Alderwood,north of Northgate,other,13.33,,False,10347,784,0.076,13.2,17.01,0.13
+base,Mariner,Ash Way,north of Northgate,other,13.33,,False,10347,377,0.036,27.43,35.35,0.06
+base,Mariner,SW Everett Industrial Center,north of Northgate,other,6.67,,False,5173,317,0.061,16.31,21.02,0.11
+base,Marymoor Village,Downtown Redmond,east (2 Line),other,6.67,,False,5173,240,0.046,21.55,27.76,0.08
+base,Marymoor Village,Redmond Technology,east (2 Line),other,6.67,,False,5173,403,0.078,12.83,16.53,0.14
+base,Mercer Island,Judkins Park,east (2 Line),other,6.67,,False,5173,1922,0.371,2.69,3.47,0.64
+base,Mercer Island,South Bellevue,east (2 Line),other,6.67,,False,5173,1523,0.294,3.4,4.38,0.51
+base,Mount Baker,Beacon Hill,south of SODO,other,6.67,,False,5173,5160,0.998,1.0,1.29,1.73
+base,Mount Baker,Columbia City,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,2546,0.492,2.03,2.62,0.85
+base,Mountlake Terrace,Lynnwood City Center,north of Northgate,other,13.33,,False,10347,1655,0.16,6.25,8.06,0.28
+base,Mountlake Terrace,Shoreline North/185th,north of Northgate,other,13.33,,False,10347,2794,0.27,3.7,4.77,0.47
+base,Northgate,Pinehurst,north of Northgate,other,13.33,,False,10347,2970,0.287,3.48,4.49,0.5
+base,Northgate,Roosevelt,Westlake to Northgate,Northgate Link ventilation zone,20.0,20.0,False,15520,5873,0.378,2.64,3.41,0.66
+base,Othello,Graham Street,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,4636,0.896,1.12,1.44,1.56
+base,Othello,Rainier Beach,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,2029,0.392,2.55,3.29,0.68
+base,Overlake Village,BelRed,east (2 Line),other,6.67,,False,5173,610,0.118,8.48,10.93,0.2
+base,Overlake Village,Redmond Technology,east (2 Line),other,6.67,,False,5173,302,0.058,17.12,22.06,0.1
+base,Pinehurst,Northgate,north of Northgate,other,13.33,,False,10347,4182,0.404,2.47,3.19,0.7
+base,Pinehurst,Shoreline South/148th,north of Northgate,other,13.33,,False,10347,2723,0.263,3.8,4.9,0.46
+base,Pioneer Square,Int'l Dist/Chinatown,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,6437,0.415,2.41,3.11,0.72
+base,Pioneer Square,Symphony,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,7260,0.468,2.14,2.75,0.81
+base,Rainier Beach,Othello,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,4253,0.822,1.22,1.57,1.43
+base,Rainier Beach,Tukwila Int'l Blvd,south of SODO,other,6.67,,False,5173,1702,0.329,3.04,3.92,0.57
+base,Redmond Technology,Marymoor Village,east (2 Line),other,6.67,,False,5173,364,0.07,14.22,18.33,0.12
+base,Redmond Technology,Overlake Village,east (2 Line),other,6.67,,False,5173,258,0.05,20.02,25.8,0.09
+base,Roosevelt,Northgate,Westlake to Northgate,Northgate Link ventilation zone,20.0,20.0,False,15520,3607,0.232,4.3,5.55,0.4
+base,Roosevelt,U District,Westlake to Northgate,other,20.0,,False,15520,6954,0.448,2.23,2.88,0.78
+base,SODO,Beacon Hill,south of SODO,other,6.67,,False,5173,3098,0.599,1.67,2.15,1.04
+base,SODO,Delridge,West Seattle,other,6.67,,False,5173,1255,0.243,4.12,5.31,0.42
+base,SODO,Stadium,SODO to Chinatown-ID,other,13.33,,False,10347,6272,0.606,1.65,2.13,1.05
+base,SR 526/Evergreen,Everett Station,north of Northgate,other,6.67,,False,5173,161,0.031,32.04,41.3,0.05
+base,SR 526/Evergreen,SW Everett Industrial Center,north of Northgate,other,6.67,,False,5173,157,0.03,32.98,42.51,0.05
+base,SW Everett Industrial Center,Mariner,north of Northgate,other,6.67,,False,5173,282,0.055,18.34,23.63,0.09
+base,SW Everett Industrial Center,SR 526/Evergreen,north of Northgate,other,6.67,,False,5173,284,0.055,18.25,23.51,0.1
+base,SeaTac/Airport,Angle Lake,south of SODO,other,6.67,,False,5173,1628,0.315,3.18,4.1,0.55
+base,SeaTac/Airport,Tukwila Int'l Blvd,south of SODO,other,6.67,,False,5173,3274,0.633,1.58,2.04,1.1
+base,Shoreline North/185th,Mountlake Terrace,north of Northgate,other,13.33,,False,10347,1937,0.187,5.34,6.89,0.32
+base,Shoreline North/185th,Shoreline South/148th,north of Northgate,other,13.33,,False,10347,3444,0.333,3.0,3.87,0.58
+base,Shoreline South/148th,Pinehurst,north of Northgate,other,13.33,,False,10347,3930,0.38,2.63,3.39,0.66
+base,Shoreline South/148th,Shoreline North/185th,north of Northgate,other,13.33,,False,10347,2246,0.217,4.61,5.94,0.38
+base,South Bellevue,East Main,east (2 Line),other,6.67,,False,5173,1305,0.252,3.97,5.11,0.44
+base,South Bellevue,Mercer Island,east (2 Line),other,6.67,,False,5173,1475,0.285,3.51,4.52,0.5
+base,South Federal Way,Federal Way Downtown,south of SODO,other,6.67,,False,5173,671,0.13,7.7,9.93,0.23
+base,South Federal Way,Fife,south of SODO,other,6.67,,False,5173,766,0.148,6.76,8.71,0.26
+base,Spring District,BelRed,east (2 Line),other,6.67,,False,5173,366,0.071,14.12,18.2,0.12
+base,Spring District,Wilburton,east (2 Line),other,6.67,,False,5173,822,0.159,6.3,8.11,0.28
+base,Stadium,Int'l Dist/Chinatown,SODO to Chinatown-ID,other,13.33,,False,10347,6295,0.608,1.64,2.12,1.06
+base,Stadium,SODO,SODO to Chinatown-ID,other,13.33,,False,10347,4132,0.399,2.5,3.23,0.69
+base,Star Lake,Federal Way Downtown,south of SODO,other,6.67,,False,5173,1243,0.24,4.16,5.36,0.42
+base,Star Lake,Kent Des Moines,south of SODO,other,6.67,,False,5173,2153,0.416,2.4,3.1,0.72
+base,Symphony,Pioneer Square,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,6126,0.395,2.53,3.26,0.69
+base,Symphony,Westlake,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,3768,0.243,4.12,5.31,0.42
+base,Tacoma Dome,East Tacoma/Portland Avenue,south of SODO,other,6.67,,False,5173,552,0.107,9.38,12.09,0.19
+base,Tukwila Int'l Blvd,Rainier Beach,south of SODO,other,6.67,,False,5173,3753,0.725,1.38,1.78,1.26
+base,Tukwila Int'l Blvd,SeaTac/Airport,south of SODO,other,6.67,,False,5173,1706,0.33,3.03,3.91,0.57
+base,U District,Roosevelt,Westlake to Northgate,other,20.0,,False,15520,4524,0.291,3.43,4.42,0.51
+base,U District,Univ of Washington,Westlake to Northgate,other,20.0,,False,15520,6936,0.447,2.24,2.88,0.78
+base,Univ of Washington,Capitol Hill,Westlake to Northgate,U-Link ventilation zone,20.0,20.0,False,15520,6838,0.441,2.27,2.92,0.76
+base,Univ of Washington,U District,Westlake to Northgate,other,20.0,,False,15520,4620,0.298,3.36,4.33,0.52
+base,West Alderwood,Ash Way,north of Northgate,other,13.33,,False,10347,622,0.06,16.62,21.42,0.1
+base,West Alderwood,Lynnwood City Center,north of Northgate,other,13.33,,False,10347,939,0.091,11.02,14.2,0.16
+base,Westlake,Capitol Hill,Westlake to Northgate,other,20.0,,False,15520,5606,0.361,2.77,3.57,0.63
+base,Westlake,Symphony,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,4501,0.29,3.45,4.44,0.5
+base,Wilburton,Bellevue Downtown,east (2 Line),other,6.67,,False,5173,941,0.182,5.5,7.08,0.32
+base,Wilburton,Spring District,east (2 Line),other,6.67,,False,5173,679,0.131,7.62,9.82,0.23
+ballard,Alaska Junction,Delridge,West Seattle,other,10.0,,False,7760,1020,0.131,7.61,9.8,0.23
+ballard,Angle Lake,Kent Des Moines,south of SODO,other,10.0,,False,7760,1691,0.218,4.59,5.91,0.38
+ballard,Angle Lake,SeaTac/Airport,south of SODO,other,10.0,,False,7760,3651,0.47,2.13,2.74,0.82
+ballard,Ash Way,Mariner,north of Northgate,other,20.0,,False,15520,559,0.036,27.76,35.77,0.06
+ballard,Ash Way,West Alderwood,north of Northgate,other,20.0,,False,15520,817,0.053,18.99,24.47,0.09
+ballard,Ballard (IBB-2b),Interbay (IBB-2b),Westlake to Ballard,Ballard line,10.0,,False,7760,997,0.128,7.79,10.03,0.22
+ballard,Beacon Hill,Mount Baker,south of SODO,other,10.0,,False,7760,2833,0.365,2.74,3.53,0.63
+ballard,Beacon Hill,SODO,south of SODO,other,10.0,,False,7760,6146,0.792,1.26,1.63,1.37
+ballard,BelRed,Overlake Village,east (2 Line),other,10.0,,False,7760,377,0.049,20.58,26.52,0.08
+ballard,BelRed,Spring District,east (2 Line),other,10.0,,False,7760,675,0.087,11.5,14.82,0.15
+ballard,Bellevue Downtown,East Main,east (2 Line),other,10.0,,False,7760,1332,0.172,5.82,7.51,0.3
+ballard,Bellevue Downtown,Wilburton,east (2 Line),other,10.0,,False,7760,842,0.108,9.22,11.88,0.19
+ballard,Capitol Hill,Univ of Washington,Westlake to Northgate,U-Link ventilation zone,20.0,20.0,False,15520,4950,0.319,3.14,4.04,0.55
+ballard,Capitol Hill,Westlake,Westlake to Northgate,other,20.0,,False,15520,7525,0.485,2.06,2.66,0.84
+ballard,Columbia City,Graham Street,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,2464,0.317,3.15,4.06,0.55
+ballard,Columbia City,Mount Baker,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,5521,0.711,1.41,1.81,1.23
+ballard,Delridge,Alaska Junction,West Seattle,other,10.0,,False,7760,945,0.122,8.21,10.58,0.21
+ballard,Delridge,SODO,West Seattle,other,10.0,,False,7760,1697,0.219,4.57,5.89,0.38
+ballard,Denny (DT-3a),South Lake Union (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,2239,0.289,3.47,4.47,0.5
+ballard,Denny (DT-3a),Westlake (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,3524,0.454,2.2,2.84,0.79
+ballard,Downtown Redmond,Marymoor Village,east (2 Line),other,10.0,,False,7760,207,0.027,37.52,48.35,0.05
+ballard,East Main,Bellevue Downtown,east (2 Line),other,10.0,,False,7760,1293,0.167,6.0,7.74,0.29
+ballard,East Main,South Bellevue,east (2 Line),other,10.0,,False,7760,1376,0.177,5.64,7.27,0.31
+ballard,East Tacoma/Portland Avenue,Fife,south of SODO,other,10.0,,False,7760,724,0.093,10.72,13.82,0.16
+ballard,East Tacoma/Portland Avenue,Tacoma Dome,south of SODO,other,10.0,,False,7760,770,0.099,10.08,12.99,0.17
+ballard,Everett Station,SR 526/Evergreen,north of Northgate,other,10.0,,False,7760,90,0.012,86.69,111.72,0.02
+ballard,Federal Way Downtown,South Federal Way,south of SODO,other,10.0,,False,7760,847,0.109,9.16,11.81,0.19
+ballard,Federal Way Downtown,Star Lake,south of SODO,other,10.0,,False,7760,2268,0.292,3.42,4.41,0.51
+ballard,Fife,East Tacoma/Portland Avenue,south of SODO,other,10.0,,False,7760,817,0.105,9.5,12.24,0.18
+ballard,Fife,South Federal Way,south of SODO,other,10.0,,False,7760,725,0.093,10.7,13.79,0.16
+ballard,Graham Street,Columbia City,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,5250,0.677,1.48,1.9,1.17
+ballard,Graham Street,Othello,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,2406,0.31,3.23,4.16,0.54
+ballard,Int'l Dist/Chinatown,Judkins Park,east (2 Line),other,10.0,,False,7760,1951,0.251,3.98,5.13,0.44
+ballard,Int'l Dist/Chinatown,Pioneer Square,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,3251,0.209,4.77,6.15,0.36
+ballard,Int'l Dist/Chinatown,Stadium,SODO to Chinatown-ID,other,10.0,,False,7760,2348,0.303,3.3,4.26,0.53
+ballard,Interbay (IBB-2b),Ballard (IBB-2b),Westlake to Ballard,Ballard line,10.0,,False,7760,911,0.117,8.52,10.97,0.2
+ballard,Interbay (IBB-2b),Smith Cove (SIB-1),Westlake to Ballard,Ballard line,10.0,,False,7760,1279,0.165,6.07,7.82,0.29
+ballard,International District/Chinatown (CID-3),Midtown (DT-3a),"new tunnel, SODO to Westlake",new downtown tunnel,10.0,,False,7760,6277,0.809,1.24,1.59,1.4
+ballard,International District/Chinatown (CID-3),SODO,"new tunnel, SODO to Westlake",new downtown tunnel,10.0,,False,7760,2269,0.292,3.42,4.41,0.51
+ballard,Judkins Park,Int'l Dist/Chinatown,east (2 Line),other,10.0,,False,7760,2350,0.303,3.3,4.25,0.53
+ballard,Judkins Park,Mercer Island,east (2 Line),other,10.0,,False,7760,1712,0.221,4.53,5.84,0.38
+ballard,Kent Des Moines,Angle Lake,south of SODO,other,10.0,,False,7760,2981,0.384,2.6,3.35,0.67
+ballard,Kent Des Moines,Star Lake,south of SODO,other,10.0,,False,7760,1431,0.184,5.42,6.99,0.32
+ballard,Lynnwood City Center,Mountlake Terrace,north of Northgate,other,20.0,,False,15520,1780,0.115,8.72,11.24,0.2
+ballard,Lynnwood City Center,West Alderwood,north of Northgate,other,20.0,,False,15520,818,0.053,18.97,24.45,0.09
+ballard,Mariner,Ash Way,north of Northgate,other,20.0,,False,15520,386,0.025,40.21,51.82,0.04
+ballard,Mariner,SW Everett Industrial Center,north of Northgate,other,10.0,,False,7760,327,0.042,23.71,30.56,0.07
+ballard,Marymoor Village,Downtown Redmond,east (2 Line),other,10.0,,False,7760,290,0.037,26.75,34.48,0.06
+ballard,Marymoor Village,Redmond Technology,east (2 Line),other,10.0,,False,7760,467,0.06,16.62,21.41,0.1
+ballard,Mercer Island,Judkins Park,east (2 Line),other,10.0,,False,7760,2115,0.273,3.67,4.73,0.47
+ballard,Mercer Island,South Bellevue,east (2 Line),other,10.0,,False,7760,1559,0.201,4.98,6.41,0.35
+ballard,Midtown (DT-3a),International District/Chinatown (CID-3),"new tunnel, SODO to Westlake",new downtown tunnel,10.0,,False,7760,2276,0.293,3.41,4.39,0.51
+ballard,Midtown (DT-3a),Westlake (DT-3a),"new tunnel, SODO to Westlake",new downtown tunnel,10.0,,False,7760,4421,0.57,1.76,2.26,0.99
+ballard,Mount Baker,Beacon Hill,south of SODO,other,10.0,,False,7760,5724,0.738,1.36,1.75,1.28
+ballard,Mount Baker,Columbia City,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,2655,0.342,2.92,3.77,0.59
+ballard,Mountlake Terrace,Lynnwood City Center,north of Northgate,other,20.0,,False,15520,1717,0.111,9.04,11.65,0.19
+ballard,Mountlake Terrace,Shoreline North/185th,north of Northgate,other,20.0,,False,15520,2924,0.188,5.31,6.84,0.33
+ballard,Northgate,Pinehurst,north of Northgate,other,20.0,,False,15520,3064,0.197,5.06,6.53,0.34
+ballard,Northgate,Roosevelt,Westlake to Northgate,Northgate Link ventilation zone,20.0,20.0,False,15520,5996,0.386,2.59,3.34,0.67
+ballard,Othello,Graham Street,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,5180,0.668,1.5,1.93,1.16
+ballard,Othello,Rainier Beach,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,2132,0.275,3.64,4.69,0.48
+ballard,Overlake Village,BelRed,east (2 Line),other,10.0,,False,7760,661,0.085,11.75,15.14,0.15
+ballard,Overlake Village,Redmond Technology,east (2 Line),other,10.0,,False,7760,289,0.037,26.82,34.56,0.06
+ballard,Pinehurst,Northgate,north of Northgate,other,20.0,,False,15520,4547,0.293,3.41,4.4,0.51
+ballard,Pinehurst,Shoreline South/148th,north of Northgate,other,20.0,,False,15520,2815,0.181,5.51,7.1,0.31
+ballard,Pioneer Square,Int'l Dist/Chinatown,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,4599,0.296,3.37,4.35,0.51
+ballard,Pioneer Square,Symphony,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,4126,0.266,3.76,4.85,0.46
+ballard,Rainier Beach,Othello,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,4777,0.616,1.62,2.09,1.07
+ballard,Rainier Beach,Tukwila Int'l Blvd,south of SODO,other,10.0,,False,7760,1798,0.232,4.32,5.56,0.4
+ballard,Redmond Technology,Marymoor Village,east (2 Line),other,10.0,,False,7760,419,0.054,18.51,23.85,0.09
+ballard,Redmond Technology,Overlake Village,east (2 Line),other,10.0,,False,7760,289,0.037,26.83,34.58,0.06
+ballard,Roosevelt,Northgate,Westlake to Northgate,Northgate Link ventilation zone,20.0,20.0,False,15520,3581,0.231,4.33,5.59,0.4
+ballard,Roosevelt,U District,Westlake to Northgate,other,20.0,,False,15520,7104,0.458,2.18,2.82,0.79
+ballard,SODO,Beacon Hill,south of SODO,other,10.0,,False,7760,3163,0.408,2.45,3.16,0.71
+ballard,SODO,Delridge,West Seattle,other,10.0,,False,7760,1407,0.181,5.52,7.11,0.31
+ballard,SODO,International District/Chinatown (CID-3),"new tunnel, SODO to Westlake",new downtown tunnel,10.0,,False,7760,6290,0.811,1.23,1.59,1.41
+ballard,SODO,Stadium,SODO to Chinatown-ID,other,10.0,,False,7760,1098,0.141,7.07,9.11,0.25
+ballard,SR 526/Evergreen,Everett Station,north of Northgate,other,10.0,,False,7760,174,0.022,44.49,57.33,0.04
+ballard,SR 526/Evergreen,SW Everett Industrial Center,north of Northgate,other,10.0,,False,7760,169,0.022,45.83,59.06,0.04
+ballard,SW Everett Industrial Center,Mariner,north of Northgate,other,10.0,,False,7760,296,0.038,26.2,33.77,0.07
+ballard,SW Everett Industrial Center,SR 526/Evergreen,north of Northgate,other,10.0,,False,7760,300,0.039,25.87,33.33,0.07
+ballard,SeaTac/Airport,Angle Lake,south of SODO,other,10.0,,False,7760,1739,0.224,4.46,5.75,0.39
+ballard,SeaTac/Airport,Tukwila Int'l Blvd,south of SODO,other,10.0,,False,7760,3683,0.475,2.11,2.72,0.82
+ballard,Seattle Center (DT-3a),Smith Cove (SIB-1),Westlake to Ballard,Ballard line,10.0,,False,7760,1440,0.186,5.39,6.95,0.32
+ballard,Seattle Center (DT-3a),South Lake Union (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,2345,0.302,3.31,4.26,0.52
+ballard,Shoreline North/185th,Mountlake Terrace,north of Northgate,other,20.0,,False,15520,2004,0.129,7.74,9.98,0.22
+ballard,Shoreline North/185th,Shoreline South/148th,north of Northgate,other,20.0,,False,15520,3615,0.233,4.29,5.53,0.4
+ballard,Shoreline South/148th,Pinehurst,north of Northgate,other,20.0,,False,15520,4141,0.267,3.75,4.83,0.46
+ballard,Shoreline South/148th,Shoreline North/185th,north of Northgate,other,20.0,,False,15520,2322,0.15,6.68,8.61,0.26
+ballard,Smith Cove (SIB-1),Interbay (IBB-2b),Westlake to Ballard,Ballard line,10.0,,False,7760,1138,0.147,6.82,8.79,0.25
+ballard,Smith Cove (SIB-1),Seattle Center (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,1657,0.214,4.68,6.04,0.37
+ballard,South Bellevue,East Main,east (2 Line),other,10.0,,False,7760,1344,0.173,5.78,7.44,0.3
+ballard,South Bellevue,Mercer Island,east (2 Line),other,10.0,,False,7760,1568,0.202,4.95,6.38,0.35
+ballard,South Federal Way,Federal Way Downtown,south of SODO,other,10.0,,False,7760,758,0.098,10.24,13.19,0.17
+ballard,South Federal Way,Fife,south of SODO,other,10.0,,False,7760,823,0.106,9.43,12.15,0.18
+ballard,South Lake Union (DT-3a),Denny (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,2565,0.33,3.03,3.9,0.57
+ballard,South Lake Union (DT-3a),Seattle Center (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,2049,0.264,3.79,4.88,0.46
+ballard,Spring District,BelRed,east (2 Line),other,10.0,,False,7760,379,0.049,20.46,26.37,0.08
+ballard,Spring District,Wilburton,east (2 Line),other,10.0,,False,7760,882,0.114,8.8,11.34,0.2
+ballard,Stadium,Int'l Dist/Chinatown,SODO to Chinatown-ID,other,10.0,,False,7760,1098,0.142,7.07,9.11,0.25
+ballard,Stadium,SODO,SODO to Chinatown-ID,other,10.0,,False,7760,2116,0.273,3.67,4.73,0.47
+ballard,Star Lake,Federal Way Downtown,south of SODO,other,10.0,,False,7760,1325,0.171,5.85,7.55,0.3
+ballard,Star Lake,Kent Des Moines,south of SODO,other,10.0,,False,7760,2491,0.321,3.11,4.01,0.56
+ballard,Symphony,Pioneer Square,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,4451,0.287,3.49,4.49,0.5
+ballard,Symphony,Westlake,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,3305,0.213,4.7,6.05,0.37
+ballard,Tacoma Dome,East Tacoma/Portland Avenue,south of SODO,other,10.0,,False,7760,635,0.082,12.23,15.75,0.14
+ballard,Tukwila Int'l Blvd,Rainier Beach,south of SODO,other,10.0,,False,7760,4240,0.546,1.83,2.36,0.95
+ballard,Tukwila Int'l Blvd,SeaTac/Airport,south of SODO,other,10.0,,False,7760,1819,0.234,4.27,5.5,0.41
+ballard,U District,Roosevelt,Westlake to Northgate,other,20.0,,False,15520,4517,0.291,3.44,4.43,0.51
+ballard,U District,Univ of Washington,Westlake to Northgate,other,20.0,,False,15520,7108,0.458,2.18,2.81,0.79
+ballard,Univ of Washington,Capitol Hill,Westlake to Northgate,U-Link ventilation zone,20.0,20.0,False,15520,7006,0.451,2.22,2.85,0.78
+ballard,Univ of Washington,U District,Westlake to Northgate,other,20.0,,False,15520,4596,0.296,3.38,4.35,0.51
+ballard,West Alderwood,Ash Way,north of Northgate,other,20.0,,False,15520,651,0.042,23.85,30.73,0.07
+ballard,West Alderwood,Lynnwood City Center,north of Northgate,other,20.0,,False,15520,987,0.064,15.73,20.27,0.11
+ballard,Westlake,Capitol Hill,Westlake to Northgate,other,20.0,,False,15520,5734,0.369,2.71,3.49,0.64
+ballard,Westlake,Symphony,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,4748,0.306,3.27,4.21,0.53
+ballard,Westlake (DT-3a),Denny (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,4098,0.528,1.89,2.44,0.92
+ballard,Westlake (DT-3a),Midtown (DT-3a),"new tunnel, SODO to Westlake",new downtown tunnel,10.0,,False,7760,2219,0.286,3.5,4.51,0.5
+ballard,Wilburton,Bellevue Downtown,east (2 Line),other,10.0,,False,7760,1006,0.13,7.71,9.94,0.23
+ballard,Wilburton,Spring District,east (2 Line),other,10.0,,False,7760,707,0.091,10.98,14.15,0.16
+ballard_9min,Alaska Junction,Delridge,West Seattle,other,6.67,,False,5173,859,0.166,6.02,7.76,0.29
+ballard_9min,Angle Lake,Kent Des Moines,south of SODO,other,6.67,,False,5173,1586,0.307,3.26,4.2,0.53
+ballard_9min,Angle Lake,SeaTac/Airport,south of SODO,other,6.67,,False,5173,3317,0.641,1.56,2.01,1.11
+ballard_9min,Ash Way,Mariner,north of Northgate,other,13.33,,False,10347,539,0.052,19.18,24.72,0.09
+ballard_9min,Ash Way,West Alderwood,north of Northgate,other,13.33,,False,10347,777,0.075,13.32,17.16,0.13
+ballard_9min,Ballard (IBB-2b),Interbay (IBB-2b),Westlake to Ballard,Ballard line,6.67,,False,5173,889,0.172,5.82,7.5,0.3
+ballard_9min,Beacon Hill,Mount Baker,south of SODO,other,6.67,,False,5173,2672,0.516,1.94,2.5,0.9
+ballard_9min,Beacon Hill,SODO,south of SODO,other,6.67,,False,5173,5667,1.095,0.91,1.18,1.9
+ballard_9min,BelRed,Overlake Village,east (2 Line),other,6.67,,False,5173,313,0.061,16.51,21.28,0.11
+ballard_9min,BelRed,Spring District,east (2 Line),other,6.67,,False,5173,634,0.123,8.16,10.51,0.21
+ballard_9min,Bellevue Downtown,East Main,east (2 Line),other,6.67,,False,5173,1235,0.239,4.19,5.4,0.41
+ballard_9min,Bellevue Downtown,Wilburton,east (2 Line),other,6.67,,False,5173,753,0.146,6.87,8.85,0.25
+ballard_9min,Capitol Hill,Univ of Washington,Westlake to Northgate,U-Link ventilation zone,13.33,20.0,False,10347,4760,0.46,2.17,2.8,0.8
+ballard_9min,Capitol Hill,Westlake,Westlake to Northgate,other,13.33,,False,10347,7265,0.702,1.42,1.84,1.22
+ballard_9min,Columbia City,Graham Street,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,2311,0.447,2.24,2.88,0.78
+ballard_9min,Columbia City,Mount Baker,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,5080,0.982,1.02,1.31,1.7
+ballard_9min,Delridge,Alaska Junction,West Seattle,other,6.67,,False,5173,874,0.169,5.92,7.63,0.29
+ballard_9min,Delridge,SODO,West Seattle,other,6.67,,False,5173,1353,0.262,3.82,4.93,0.45
+ballard_9min,Denny (DT-3a),South Lake Union (DT-3a),Westlake to Ballard,Ballard line,6.67,,False,5173,1885,0.364,2.74,3.54,0.63
+ballard_9min,Denny (DT-3a),Westlake (DT-3a),Westlake to Ballard,Ballard line,6.67,,False,5173,3012,0.582,1.72,2.21,1.01
+ballard_9min,Downtown Redmond,Marymoor Village,east (2 Line),other,6.67,,False,5173,179,0.035,28.9,37.25,0.06
+ballard_9min,East Main,Bellevue Downtown,east (2 Line),other,6.67,,False,5173,1204,0.233,4.3,5.54,0.4
+ballard_9min,East Main,South Bellevue,east (2 Line),other,6.67,,False,5173,1278,0.247,4.05,5.22,0.43
+ballard_9min,East Tacoma/Portland Avenue,Fife,south of SODO,other,6.67,,False,5173,637,0.123,8.12,10.46,0.21
+ballard_9min,East Tacoma/Portland Avenue,Tacoma Dome,south of SODO,other,6.67,,False,5173,708,0.137,7.3,9.41,0.24
+ballard_9min,Everett Station,SR 526/Evergreen,north of Northgate,other,6.67,,False,5173,84,0.016,61.47,79.21,0.03
+ballard_9min,Federal Way Downtown,South Federal Way,south of SODO,other,6.67,,False,5173,785,0.152,6.59,8.49,0.26
+ballard_9min,Federal Way Downtown,Star Lake,south of SODO,other,6.67,,False,5173,2017,0.39,2.56,3.3,0.68
+ballard_9min,Fife,East Tacoma/Portland Avenue,south of SODO,other,6.67,,False,5173,757,0.146,6.83,8.81,0.25
+ballard_9min,Fife,South Federal Way,south of SODO,other,6.67,,False,5173,638,0.123,8.1,10.44,0.21
+ballard_9min,Graham Street,Columbia City,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,4821,0.932,1.07,1.38,1.62
+ballard_9min,Graham Street,Othello,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,2257,0.436,2.29,2.95,0.76
+ballard_9min,Int'l Dist/Chinatown,Judkins Park,east (2 Line),other,6.67,,False,5173,1888,0.365,2.74,3.53,0.63
+ballard_9min,Int'l Dist/Chinatown,Pioneer Square,existing downtown tunnel,existing downtown tunnel,13.33,20.0,False,10347,3030,0.293,3.42,4.4,0.51
+ballard_9min,Int'l Dist/Chinatown,Stadium,SODO to Chinatown-ID,other,6.67,,False,5173,2016,0.39,2.57,3.31,0.68
+ballard_9min,Interbay (IBB-2b),Ballard (IBB-2b),Westlake to Ballard,Ballard line,6.67,,False,5173,823,0.159,6.29,8.1,0.28
+ballard_9min,Interbay (IBB-2b),Smith Cove (SIB-1),Westlake to Ballard,Ballard line,6.67,,False,5173,1139,0.22,4.54,5.85,0.38
+ballard_9min,International District/Chinatown (CID-3),Midtown (DT-3a),"new tunnel, SODO to Westlake",new downtown tunnel,6.67,,False,5173,5580,1.079,0.93,1.19,1.87
+ballard_9min,International District/Chinatown (CID-3),SODO,"new tunnel, SODO to Westlake",new downtown tunnel,6.67,,False,5173,2310,0.447,2.24,2.89,0.78
+ballard_9min,Judkins Park,Int'l Dist/Chinatown,east (2 Line),other,6.67,,False,5173,2128,0.411,2.43,3.13,0.71
+ballard_9min,Judkins Park,Mercer Island,east (2 Line),other,6.67,,False,5173,1659,0.321,3.12,4.02,0.56
+ballard_9min,Kent Des Moines,Angle Lake,south of SODO,other,6.67,,False,5173,2672,0.516,1.94,2.5,0.9
+ballard_9min,Kent Des Moines,Star Lake,south of SODO,other,6.67,,False,5173,1349,0.261,3.83,4.94,0.45
+ballard_9min,Lynnwood City Center,Mountlake Terrace,north of Northgate,other,13.33,,False,10347,1722,0.166,6.01,7.74,0.29
+ballard_9min,Lynnwood City Center,West Alderwood,north of Northgate,other,13.33,,False,10347,791,0.076,13.08,16.85,0.13
+ballard_9min,Mariner,Ash Way,north of Northgate,other,13.33,,False,10347,373,0.036,27.73,35.74,0.06
+ballard_9min,Mariner,SW Everett Industrial Center,north of Northgate,other,6.67,,False,5173,312,0.06,16.58,21.36,0.1
+ballard_9min,Marymoor Village,Downtown Redmond,east (2 Line),other,6.67,,False,5173,235,0.045,21.99,28.34,0.08
+ballard_9min,Marymoor Village,Redmond Technology,east (2 Line),other,6.67,,False,5173,400,0.077,12.92,16.65,0.13
+ballard_9min,Mercer Island,Judkins Park,east (2 Line),other,6.67,,False,5173,1926,0.372,2.69,3.46,0.65
+ballard_9min,Mercer Island,South Bellevue,east (2 Line),other,6.67,,False,5173,1470,0.284,3.52,4.54,0.49
+ballard_9min,Midtown (DT-3a),International District/Chinatown (CID-3),"new tunnel, SODO to Westlake",new downtown tunnel,6.67,,False,5173,2318,0.448,2.23,2.88,0.78
+ballard_9min,Midtown (DT-3a),Westlake (DT-3a),"new tunnel, SODO to Westlake",new downtown tunnel,6.67,,False,5173,4145,0.801,1.25,1.61,1.39
+ballard_9min,Mount Baker,Beacon Hill,south of SODO,other,6.67,,False,5173,5269,1.019,0.98,1.27,1.77
+ballard_9min,Mount Baker,Columbia City,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,2498,0.483,2.07,2.67,0.84
+ballard_9min,Mountlake Terrace,Lynnwood City Center,north of Northgate,other,13.33,,False,10347,1665,0.161,6.21,8.01,0.28
+ballard_9min,Mountlake Terrace,Shoreline North/185th,north of Northgate,other,13.33,,False,10347,2839,0.274,3.64,4.7,0.48
+ballard_9min,Northgate,Pinehurst,north of Northgate,other,13.33,,False,10347,2965,0.287,3.49,4.5,0.5
+ballard_9min,Northgate,Roosevelt,Westlake to Northgate,Northgate Link ventilation zone,13.33,20.0,False,10347,5857,0.566,1.77,2.28,0.98
+ballard_9min,Othello,Graham Street,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,4755,0.919,1.09,1.4,1.6
+ballard_9min,Othello,Rainier Beach,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,1990,0.385,2.6,3.35,0.67
+ballard_9min,Overlake Village,BelRed,east (2 Line),other,6.67,,False,5173,620,0.12,8.34,10.75,0.21
+ballard_9min,Overlake Village,Redmond Technology,east (2 Line),other,6.67,,False,5173,262,0.051,19.72,25.42,0.09
+ballard_9min,Pinehurst,Northgate,north of Northgate,other,13.33,,False,10347,4428,0.428,2.34,3.01,0.74
+ballard_9min,Pinehurst,Shoreline South/148th,north of Northgate,other,13.33,,False,10347,2730,0.264,3.79,4.88,0.46
+ballard_9min,Pioneer Square,Int'l Dist/Chinatown,existing downtown tunnel,existing downtown tunnel,13.33,20.0,False,10347,4357,0.421,2.37,3.06,0.73
+ballard_9min,Pioneer Square,Symphony,existing downtown tunnel,existing downtown tunnel,13.33,20.0,False,10347,3036,0.293,3.41,4.39,0.51
+ballard_9min,Rainier Beach,Othello,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,4364,0.844,1.19,1.53,1.46
+ballard_9min,Rainier Beach,Tukwila Int'l Blvd,south of SODO,other,6.67,,False,5173,1683,0.325,3.07,3.96,0.56
+ballard_9min,Redmond Technology,Marymoor Village,east (2 Line),other,6.67,,False,5173,359,0.069,14.42,18.59,0.12
+ballard_9min,Redmond Technology,Overlake Village,east (2 Line),other,6.67,,False,5173,252,0.049,20.56,26.5,0.08
+ballard_9min,Roosevelt,Northgate,Westlake to Northgate,Northgate Link ventilation zone,13.33,20.0,False,10347,3483,0.337,2.97,3.83,0.58
+ballard_9min,Roosevelt,U District,Westlake to Northgate,other,13.33,,False,10347,6933,0.67,1.49,1.92,1.16
+ballard_9min,SODO,Beacon Hill,south of SODO,other,6.67,,False,5173,2986,0.577,1.73,2.23,1.0
+ballard_9min,SODO,Delridge,West Seattle,other,6.67,,False,5173,1302,0.252,3.97,5.12,0.44
+ballard_9min,SODO,International District/Chinatown (CID-3),"new tunnel, SODO to Westlake",new downtown tunnel,6.67,,False,5173,5583,1.079,0.93,1.19,1.87
+ballard_9min,SODO,Stadium,SODO to Chinatown-ID,other,6.67,,False,5173,933,0.18,5.54,7.14,0.31
+ballard_9min,SR 526/Evergreen,Everett Station,north of Northgate,other,6.67,,False,5173,164,0.032,31.47,40.56,0.06
+ballard_9min,SR 526/Evergreen,SW Everett Industrial Center,north of Northgate,other,6.67,,False,5173,157,0.03,32.95,42.46,0.05
+ballard_9min,SW Everett Industrial Center,Mariner,north of Northgate,other,6.67,,False,5173,279,0.054,18.56,23.92,0.09
+ballard_9min,SW Everett Industrial Center,SR 526/Evergreen,north of Northgate,other,6.67,,False,5173,287,0.056,18.0,23.19,0.1
+ballard_9min,SeaTac/Airport,Angle Lake,south of SODO,other,6.67,,False,5173,1633,0.316,3.17,4.08,0.55
+ballard_9min,SeaTac/Airport,Tukwila Int'l Blvd,south of SODO,other,6.67,,False,5173,3345,0.647,1.55,1.99,1.12
+ballard_9min,Seattle Center (DT-3a),Smith Cove (SIB-1),Westlake to Ballard,Ballard line,6.67,,False,5173,1316,0.254,3.93,5.06,0.44
+ballard_9min,Seattle Center (DT-3a),South Lake Union (DT-3a),Westlake to Ballard,Ballard line,6.67,,False,5173,2063,0.399,2.51,3.23,0.69
+ballard_9min,Shoreline North/185th,Mountlake Terrace,north of Northgate,other,13.33,,False,10347,1948,0.188,5.31,6.85,0.33
+ballard_9min,Shoreline North/185th,Shoreline South/148th,north of Northgate,other,13.33,,False,10347,3512,0.339,2.95,3.8,0.59
+ballard_9min,Shoreline South/148th,Pinehurst,north of Northgate,other,13.33,,False,10347,4028,0.389,2.57,3.31,0.68
+ballard_9min,Shoreline South/148th,Shoreline North/185th,north of Northgate,other,13.33,,False,10347,2258,0.218,4.58,5.9,0.38
+ballard_9min,Smith Cove (SIB-1),Interbay (IBB-2b),Westlake to Ballard,Ballard line,6.67,,False,5173,1043,0.202,4.96,6.39,0.35
+ballard_9min,Smith Cove (SIB-1),Seattle Center (DT-3a),Westlake to Ballard,Ballard line,6.67,,False,5173,1466,0.283,3.53,4.55,0.49
+ballard_9min,South Bellevue,East Main,east (2 Line),other,6.67,,False,5173,1253,0.242,4.13,5.32,0.42
+ballard_9min,South Bellevue,Mercer Island,east (2 Line),other,6.67,,False,5173,1482,0.286,3.49,4.5,0.5
+ballard_9min,South Federal Way,Federal Way Downtown,south of SODO,other,6.67,,False,5173,670,0.129,7.72,9.95,0.22
+ballard_9min,South Federal Way,Fife,south of SODO,other,6.67,,False,5173,763,0.147,6.78,8.74,0.26
+ballard_9min,South Lake Union (DT-3a),Denny (DT-3a),Westlake to Ballard,Ballard line,6.67,,False,5173,2215,0.428,2.34,3.01,0.74
+ballard_9min,South Lake Union (DT-3a),Seattle Center (DT-3a),Westlake to Ballard,Ballard line,6.67,,False,5173,1803,0.348,2.87,3.7,0.6
+ballard_9min,Spring District,BelRed,east (2 Line),other,6.67,,False,5173,325,0.063,15.9,20.49,0.11
+ballard_9min,Spring District,Wilburton,east (2 Line),other,6.67,,False,5173,835,0.161,6.2,7.99,0.28
+ballard_9min,Stadium,Int'l Dist/Chinatown,SODO to Chinatown-ID,other,6.67,,False,5173,991,0.192,5.22,6.72,0.33
+ballard_9min,Stadium,SODO,SODO to Chinatown-ID,other,6.67,,False,5173,1814,0.351,2.85,3.68,0.61
+ballard_9min,Star Lake,Federal Way Downtown,south of SODO,other,6.67,,False,5173,1248,0.241,4.15,5.34,0.42
+ballard_9min,Star Lake,Kent Des Moines,south of SODO,other,6.67,,False,5173,2225,0.43,2.33,3.0,0.75
+ballard_9min,Symphony,Pioneer Square,existing downtown tunnel,existing downtown tunnel,13.33,20.0,False,10347,4234,0.409,2.44,3.15,0.71
+ballard_9min,Symphony,Westlake,existing downtown tunnel,existing downtown tunnel,13.33,20.0,False,10347,3159,0.305,3.28,4.22,0.53
+ballard_9min,Tacoma Dome,East Tacoma/Portland Avenue,south of SODO,other,6.67,,False,5173,551,0.107,9.39,12.1,0.18
+ballard_9min,Tukwila Int'l Blvd,Rainier Beach,south of SODO,other,6.67,,False,5173,3852,0.745,1.34,1.73,1.29
+ballard_9min,Tukwila Int'l Blvd,SeaTac/Airport,south of SODO,other,6.67,,False,5173,1700,0.329,3.04,3.92,0.57
+ballard_9min,U District,Roosevelt,Westlake to Northgate,other,13.33,,False,10347,4398,0.425,2.35,3.03,0.74
+ballard_9min,U District,Univ of Washington,Westlake to Northgate,other,13.33,,False,10347,6925,0.669,1.49,1.93,1.16
+ballard_9min,Univ of Washington,Capitol Hill,Westlake to Northgate,U-Link ventilation zone,13.33,20.0,False,10347,6826,0.66,1.52,1.95,1.15
+ballard_9min,Univ of Washington,U District,Westlake to Northgate,other,13.33,,False,10347,4472,0.432,2.31,2.98,0.75
+ballard_9min,West Alderwood,Ash Way,north of Northgate,other,13.33,,False,10347,629,0.061,16.45,21.2,0.11
+ballard_9min,West Alderwood,Lynnwood City Center,north of Northgate,other,13.33,,False,10347,945,0.091,10.95,14.11,0.16
+ballard_9min,Westlake,Capitol Hill,Westlake to Northgate,other,13.33,,False,10347,5465,0.528,1.89,2.44,0.92
+ballard_9min,Westlake,Symphony,existing downtown tunnel,existing downtown tunnel,13.33,20.0,False,10347,4607,0.445,2.25,2.89,0.77
+ballard_9min,Westlake (DT-3a),Denny (DT-3a),Westlake to Ballard,Ballard line,6.67,,False,5173,3686,0.713,1.4,1.81,1.24
+ballard_9min,Westlake (DT-3a),Midtown (DT-3a),"new tunnel, SODO to Westlake",new downtown tunnel,6.67,,False,5173,2099,0.406,2.46,3.18,0.7
+ballard_9min,Wilburton,Bellevue Downtown,east (2 Line),other,6.67,,False,5173,953,0.184,5.43,7.0,0.32
+ballard_9min,Wilburton,Spring District,east (2 Line),other,6.67,,False,5173,625,0.121,8.27,10.66,0.21
+ballard_seattle_center,Alaska Junction,Delridge,West Seattle,other,10.0,,False,7760,1017,0.131,7.63,9.83,0.23
+ballard_seattle_center,Angle Lake,Kent Des Moines,south of SODO,other,10.0,,False,7760,1688,0.217,4.6,5.93,0.38
+ballard_seattle_center,Angle Lake,SeaTac/Airport,south of SODO,other,10.0,,False,7760,3644,0.47,2.13,2.74,0.82
+ballard_seattle_center,Ash Way,Mariner,north of Northgate,other,20.0,,False,15520,559,0.036,27.77,35.78,0.06
+ballard_seattle_center,Ash Way,West Alderwood,north of Northgate,other,20.0,,False,15520,817,0.053,19.0,24.48,0.09
+ballard_seattle_center,Beacon Hill,Mount Baker,south of SODO,other,10.0,,False,7760,2823,0.364,2.75,3.54,0.63
+ballard_seattle_center,Beacon Hill,SODO,south of SODO,other,10.0,,False,7760,6129,0.79,1.27,1.63,1.37
+ballard_seattle_center,BelRed,Overlake Village,east (2 Line),other,10.0,,False,7760,378,0.049,20.55,26.48,0.08
+ballard_seattle_center,BelRed,Spring District,east (2 Line),other,10.0,,False,7760,663,0.085,11.7,15.08,0.15
+ballard_seattle_center,Bellevue Downtown,East Main,east (2 Line),other,10.0,,False,7760,1305,0.168,5.95,7.66,0.29
+ballard_seattle_center,Bellevue Downtown,Wilburton,east (2 Line),other,10.0,,False,7760,840,0.108,9.24,11.91,0.19
+ballard_seattle_center,Capitol Hill,Univ of Washington,Westlake to Northgate,U-Link ventilation zone,20.0,20.0,False,15520,4986,0.321,3.11,4.01,0.56
+ballard_seattle_center,Capitol Hill,Westlake,Westlake to Northgate,other,20.0,,False,15520,7551,0.487,2.06,2.65,0.84
+ballard_seattle_center,Columbia City,Graham Street,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,2456,0.316,3.16,4.07,0.55
+ballard_seattle_center,Columbia City,Mount Baker,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,5507,0.71,1.41,1.82,1.23
+ballard_seattle_center,Delridge,Alaska Junction,West Seattle,other,10.0,,False,7760,941,0.121,8.24,10.62,0.21
+ballard_seattle_center,Delridge,SODO,West Seattle,other,10.0,,False,7760,1690,0.218,4.59,5.92,0.38
+ballard_seattle_center,Denny (DT-3a),South Lake Union (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,1621,0.209,4.79,6.17,0.36
+ballard_seattle_center,Denny (DT-3a),Westlake (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,3279,0.422,2.37,3.05,0.73
+ballard_seattle_center,Downtown Redmond,Marymoor Village,east (2 Line),other,10.0,,False,7760,206,0.027,37.66,48.53,0.05
+ballard_seattle_center,East Main,Bellevue Downtown,east (2 Line),other,10.0,,False,7760,1281,0.165,6.06,7.81,0.29
+ballard_seattle_center,East Main,South Bellevue,east (2 Line),other,10.0,,False,7760,1349,0.174,5.75,7.42,0.3
+ballard_seattle_center,East Tacoma/Portland Avenue,Fife,south of SODO,other,10.0,,False,7760,723,0.093,10.73,13.83,0.16
+ballard_seattle_center,East Tacoma/Portland Avenue,Tacoma Dome,south of SODO,other,10.0,,False,7760,768,0.099,10.1,13.02,0.17
+ballard_seattle_center,Everett Station,SR 526/Evergreen,north of Northgate,other,10.0,,False,7760,90,0.012,86.7,111.72,0.02
+ballard_seattle_center,Federal Way Downtown,South Federal Way,south of SODO,other,10.0,,False,7760,845,0.109,9.18,11.83,0.19
+ballard_seattle_center,Federal Way Downtown,Star Lake,south of SODO,other,10.0,,False,7760,2264,0.292,3.43,4.42,0.51
+ballard_seattle_center,Fife,East Tacoma/Portland Avenue,south of SODO,other,10.0,,False,7760,815,0.105,9.52,12.27,0.18
+ballard_seattle_center,Fife,South Federal Way,south of SODO,other,10.0,,False,7760,724,0.093,10.71,13.8,0.16
+ballard_seattle_center,Graham Street,Columbia City,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,5237,0.675,1.48,1.91,1.17
+ballard_seattle_center,Graham Street,Othello,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,2398,0.309,3.24,4.17,0.54
+ballard_seattle_center,Int'l Dist/Chinatown,Judkins Park,east (2 Line),other,10.0,,False,7760,1943,0.25,3.99,5.15,0.43
+ballard_seattle_center,Int'l Dist/Chinatown,Pioneer Square,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,3255,0.21,4.77,6.14,0.36
+ballard_seattle_center,Int'l Dist/Chinatown,Stadium,SODO to Chinatown-ID,other,10.0,,False,7760,2354,0.303,3.3,4.25,0.53
+ballard_seattle_center,International District/Chinatown (CID-3),Midtown (DT-3a),"new tunnel, SODO to Westlake",new downtown tunnel,10.0,,False,7760,6245,0.805,1.24,1.6,1.4
+ballard_seattle_center,International District/Chinatown (CID-3),SODO,"new tunnel, SODO to Westlake",new downtown tunnel,10.0,,False,7760,2230,0.287,3.48,4.48,0.5
+ballard_seattle_center,Judkins Park,Int'l Dist/Chinatown,east (2 Line),other,10.0,,False,7760,2349,0.303,3.3,4.26,0.53
+ballard_seattle_center,Judkins Park,Mercer Island,east (2 Line),other,10.0,,False,7760,1706,0.22,4.55,5.86,0.38
+ballard_seattle_center,Kent Des Moines,Angle Lake,south of SODO,other,10.0,,False,7760,2976,0.383,2.61,3.36,0.67
+ballard_seattle_center,Kent Des Moines,Star Lake,south of SODO,other,10.0,,False,7760,1428,0.184,5.43,7.0,0.32
+ballard_seattle_center,Lynnwood City Center,Mountlake Terrace,north of Northgate,other,20.0,,False,15520,1779,0.115,8.72,11.24,0.2
+ballard_seattle_center,Lynnwood City Center,West Alderwood,north of Northgate,other,20.0,,False,15520,818,0.053,18.98,24.46,0.09
+ballard_seattle_center,Mariner,Ash Way,north of Northgate,other,20.0,,False,15520,386,0.025,40.22,51.83,0.04
+ballard_seattle_center,Mariner,SW Everett Industrial Center,north of Northgate,other,10.0,,False,7760,327,0.042,23.73,30.58,0.07
+ballard_seattle_center,Marymoor Village,Downtown Redmond,east (2 Line),other,10.0,,False,7760,289,0.037,26.82,34.56,0.06
+ballard_seattle_center,Marymoor Village,Redmond Technology,east (2 Line),other,10.0,,False,7760,467,0.06,16.63,21.43,0.1
+ballard_seattle_center,Mercer Island,Judkins Park,east (2 Line),other,10.0,,False,7760,2113,0.272,3.67,4.73,0.47
+ballard_seattle_center,Mercer Island,South Bellevue,east (2 Line),other,10.0,,False,7760,1546,0.199,5.02,6.47,0.35
+ballard_seattle_center,Midtown (DT-3a),International District/Chinatown (CID-3),"new tunnel, SODO to Westlake",new downtown tunnel,10.0,,False,7760,2237,0.288,3.47,4.47,0.5
+ballard_seattle_center,Midtown (DT-3a),Westlake (DT-3a),"new tunnel, SODO to Westlake",new downtown tunnel,10.0,,False,7760,4381,0.565,1.77,2.28,0.98
+ballard_seattle_center,Mount Baker,Beacon Hill,south of SODO,other,10.0,,False,7760,5708,0.736,1.36,1.75,1.28
+ballard_seattle_center,Mount Baker,Columbia City,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,2647,0.341,2.93,3.78,0.59
+ballard_seattle_center,Mountlake Terrace,Lynnwood City Center,north of Northgate,other,20.0,,False,15520,1716,0.111,9.04,11.65,0.19
+ballard_seattle_center,Mountlake Terrace,Shoreline North/185th,north of Northgate,other,20.0,,False,15520,2922,0.188,5.31,6.84,0.33
+ballard_seattle_center,Northgate,Pinehurst,north of Northgate,other,20.0,,False,15520,3062,0.197,5.07,6.53,0.34
+ballard_seattle_center,Northgate,Roosevelt,Westlake to Northgate,Northgate Link ventilation zone,20.0,20.0,False,15520,6057,0.39,2.56,3.3,0.68
+ballard_seattle_center,Othello,Graham Street,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,5168,0.666,1.5,1.94,1.16
+ballard_seattle_center,Othello,Rainier Beach,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,2125,0.274,3.65,4.71,0.48
+ballard_seattle_center,Overlake Village,BelRed,east (2 Line),other,10.0,,False,7760,649,0.084,11.96,15.41,0.15
+ballard_seattle_center,Overlake Village,Redmond Technology,east (2 Line),other,10.0,,False,7760,289,0.037,26.82,34.56,0.06
+ballard_seattle_center,Pinehurst,Northgate,north of Northgate,other,20.0,,False,15520,4543,0.293,3.42,4.4,0.51
+ballard_seattle_center,Pinehurst,Shoreline South/148th,north of Northgate,other,20.0,,False,15520,2813,0.181,5.52,7.11,0.31
+ballard_seattle_center,Pioneer Square,Int'l Dist/Chinatown,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,4596,0.296,3.38,4.35,0.51
+ballard_seattle_center,Pioneer Square,Symphony,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,4131,0.266,3.76,4.84,0.46
+ballard_seattle_center,Rainier Beach,Othello,south of SODO,Rainier Valley (street level),10.0,10.0,False,7760,4766,0.614,1.63,2.1,1.07
+ballard_seattle_center,Rainier Beach,Tukwila Int'l Blvd,south of SODO,other,10.0,,False,7760,1792,0.231,4.33,5.58,0.4
+ballard_seattle_center,Redmond Technology,Marymoor Village,east (2 Line),other,10.0,,False,7760,419,0.054,18.54,23.89,0.09
+ballard_seattle_center,Redmond Technology,Overlake Village,east (2 Line),other,10.0,,False,7760,289,0.037,26.81,34.55,0.06
+ballard_seattle_center,Roosevelt,Northgate,Westlake to Northgate,Northgate Link ventilation zone,20.0,20.0,False,15520,3665,0.236,4.23,5.46,0.41
+ballard_seattle_center,Roosevelt,U District,Westlake to Northgate,other,20.0,,False,15520,7172,0.462,2.16,2.79,0.8
+ballard_seattle_center,SODO,Beacon Hill,south of SODO,other,10.0,,False,7760,3151,0.406,2.46,3.17,0.7
+ballard_seattle_center,SODO,Delridge,West Seattle,other,10.0,,False,7760,1391,0.179,5.58,7.19,0.31
+ballard_seattle_center,SODO,International District/Chinatown (CID-3),"new tunnel, SODO to Westlake",new downtown tunnel,10.0,,False,7760,6260,0.807,1.24,1.6,1.4
+ballard_seattle_center,SODO,Stadium,SODO to Chinatown-ID,other,10.0,,False,7760,1101,0.142,7.05,9.08,0.25
+ballard_seattle_center,SR 526/Evergreen,Everett Station,north of Northgate,other,10.0,,False,7760,174,0.022,44.49,57.33,0.04
+ballard_seattle_center,SR 526/Evergreen,SW Everett Industrial Center,north of Northgate,other,10.0,,False,7760,169,0.022,45.84,59.07,0.04
+ballard_seattle_center,SW Everett Industrial Center,Mariner,north of Northgate,other,10.0,,False,7760,296,0.038,26.21,33.78,0.07
+ballard_seattle_center,SW Everett Industrial Center,SR 526/Evergreen,north of Northgate,other,10.0,,False,7760,300,0.039,25.87,33.34,0.07
+ballard_seattle_center,SeaTac/Airport,Angle Lake,south of SODO,other,10.0,,False,7760,1735,0.224,4.47,5.76,0.39
+ballard_seattle_center,SeaTac/Airport,Tukwila Int'l Blvd,south of SODO,other,10.0,,False,7760,3675,0.474,2.11,2.72,0.82
+ballard_seattle_center,Seattle Center (DT-3a),South Lake Union (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,1387,0.179,5.59,7.21,0.31
+ballard_seattle_center,Shoreline North/185th,Mountlake Terrace,north of Northgate,other,20.0,,False,15520,2003,0.129,7.75,9.99,0.22
+ballard_seattle_center,Shoreline North/185th,Shoreline South/148th,north of Northgate,other,20.0,,False,15520,3612,0.233,4.3,5.54,0.4
+ballard_seattle_center,Shoreline South/148th,Pinehurst,north of Northgate,other,20.0,,False,15520,4138,0.267,3.75,4.83,0.46
+ballard_seattle_center,Shoreline South/148th,Shoreline North/185th,north of Northgate,other,20.0,,False,15520,2319,0.149,6.69,8.62,0.26
+ballard_seattle_center,South Bellevue,East Main,east (2 Line),other,10.0,,False,7760,1331,0.172,5.83,7.51,0.3
+ballard_seattle_center,South Bellevue,Mercer Island,east (2 Line),other,10.0,,False,7760,1539,0.198,5.04,6.5,0.34
+ballard_seattle_center,South Federal Way,Federal Way Downtown,south of SODO,other,10.0,,False,7760,757,0.098,10.25,13.2,0.17
+ballard_seattle_center,South Federal Way,Fife,south of SODO,other,10.0,,False,7760,821,0.106,9.45,12.17,0.18
+ballard_seattle_center,South Lake Union (DT-3a),Denny (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,1728,0.223,4.49,5.79,0.39
+ballard_seattle_center,South Lake Union (DT-3a),Seattle Center (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,1138,0.147,6.82,8.79,0.25
+ballard_seattle_center,Spring District,BelRed,east (2 Line),other,10.0,,False,7760,380,0.049,20.44,26.34,0.08
+ballard_seattle_center,Spring District,Wilburton,east (2 Line),other,10.0,,False,7760,869,0.112,8.93,11.51,0.19
+ballard_seattle_center,Stadium,Int'l Dist/Chinatown,SODO to Chinatown-ID,other,10.0,,False,7760,1102,0.142,7.04,9.08,0.25
+ballard_seattle_center,Stadium,SODO,SODO to Chinatown-ID,other,10.0,,False,7760,2122,0.273,3.66,4.71,0.47
+ballard_seattle_center,Star Lake,Federal Way Downtown,south of SODO,other,10.0,,False,7760,1323,0.17,5.87,7.56,0.3
+ballard_seattle_center,Star Lake,Kent Des Moines,south of SODO,other,10.0,,False,7760,2487,0.321,3.12,4.02,0.56
+ballard_seattle_center,Symphony,Pioneer Square,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,4449,0.287,3.49,4.5,0.5
+ballard_seattle_center,Symphony,Westlake,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,3305,0.213,4.7,6.05,0.37
+ballard_seattle_center,Tacoma Dome,East Tacoma/Portland Avenue,south of SODO,other,10.0,,False,7760,634,0.082,12.24,15.77,0.14
+ballard_seattle_center,Tukwila Int'l Blvd,Rainier Beach,south of SODO,other,10.0,,False,7760,4230,0.545,1.83,2.36,0.95
+ballard_seattle_center,Tukwila Int'l Blvd,SeaTac/Airport,south of SODO,other,10.0,,False,7760,1814,0.234,4.28,5.51,0.41
+ballard_seattle_center,U District,Roosevelt,Westlake to Northgate,other,20.0,,False,15520,4596,0.296,3.38,4.35,0.51
+ballard_seattle_center,U District,Univ of Washington,Westlake to Northgate,other,20.0,,False,15520,7170,0.462,2.16,2.79,0.8
+ballard_seattle_center,Univ of Washington,Capitol Hill,Westlake to Northgate,U-Link ventilation zone,20.0,20.0,False,15520,7054,0.455,2.2,2.84,0.79
+ballard_seattle_center,Univ of Washington,U District,Westlake to Northgate,other,20.0,,False,15520,4669,0.301,3.32,4.28,0.52
+ballard_seattle_center,West Alderwood,Ash Way,north of Northgate,other,20.0,,False,15520,651,0.042,23.86,30.75,0.07
+ballard_seattle_center,West Alderwood,Lynnwood City Center,north of Northgate,other,20.0,,False,15520,986,0.064,15.74,20.28,0.11
+ballard_seattle_center,Westlake,Capitol Hill,Westlake to Northgate,other,20.0,,False,15520,5728,0.369,2.71,3.49,0.64
+ballard_seattle_center,Westlake,Symphony,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,4561,0.294,3.4,4.38,0.51
+ballard_seattle_center,Westlake (DT-3a),Denny (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,3945,0.508,1.97,2.54,0.88
+ballard_seattle_center,Westlake (DT-3a),Midtown (DT-3a),"new tunnel, SODO to Westlake",new downtown tunnel,10.0,,False,7760,2166,0.279,3.58,4.62,0.48
+ballard_seattle_center,Wilburton,Bellevue Downtown,east (2 Line),other,10.0,,False,7760,993,0.128,7.81,10.07,0.22
+ballard_seattle_center,Wilburton,Spring District,east (2 Line),other,10.0,,False,7760,706,0.091,11.0,14.17,0.16
+ballard_stub,Alaska Junction,Delridge,West Seattle,other,6.67,,False,5173,833,0.161,6.21,8.01,0.28
+ballard_stub,Angle Lake,Kent Des Moines,south of SODO,other,6.67,,False,5173,1588,0.307,3.26,4.2,0.53
+ballard_stub,Angle Lake,SeaTac/Airport,south of SODO,other,6.67,,False,5173,3270,0.632,1.58,2.04,1.1
+ballard_stub,Ash Way,Mariner,north of Northgate,other,13.33,,False,10347,548,0.053,18.89,24.34,0.09
+ballard_stub,Ash Way,West Alderwood,north of Northgate,other,13.33,,False,10347,783,0.076,13.22,17.04,0.13
+ballard_stub,Ballard (IBB-2b),Interbay (IBB-2b),Westlake to Ballard,Ballard line,10.0,,False,7760,950,0.122,8.17,10.52,0.21
+ballard_stub,Beacon Hill,Mount Baker,south of SODO,other,6.67,,False,5173,2795,0.54,1.85,2.39,0.94
+ballard_stub,Beacon Hill,SODO,south of SODO,other,6.67,,False,5173,5605,1.083,0.92,1.19,1.88
+ballard_stub,BelRed,Overlake Village,east (2 Line),other,6.67,,False,5173,387,0.075,13.38,17.24,0.13
+ballard_stub,BelRed,Spring District,east (2 Line),other,6.67,,False,5173,641,0.124,8.07,10.4,0.22
+ballard_stub,Bellevue Downtown,East Main,east (2 Line),other,6.67,,False,5173,1258,0.243,4.11,5.3,0.42
+ballard_stub,Bellevue Downtown,Wilburton,east (2 Line),other,6.67,,False,5173,814,0.157,6.35,8.19,0.27
+ballard_stub,Capitol Hill,Univ of Washington,Westlake to Northgate,U-Link ventilation zone,20.0,20.0,False,15520,4970,0.32,3.12,4.02,0.56
+ballard_stub,Capitol Hill,Westlake,Westlake to Northgate,other,20.0,,False,15520,7564,0.487,2.05,2.64,0.85
+ballard_stub,Columbia City,Graham Street,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,2370,0.458,2.18,2.81,0.8
+ballard_stub,Columbia City,Mount Baker,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,5021,0.97,1.03,1.33,1.68
+ballard_stub,Delridge,Alaska Junction,West Seattle,other,6.67,,False,5173,919,0.178,5.63,7.26,0.31
+ballard_stub,Delridge,SODO,West Seattle,other,6.67,,False,5173,1283,0.248,4.03,5.19,0.43
+ballard_stub,Denny (DT-3a),South Lake Union (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,1868,0.241,4.15,5.35,0.42
+ballard_stub,Denny (DT-3a),Westlake (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,3021,0.389,2.57,3.31,0.68
+ballard_stub,Downtown Redmond,Marymoor Village,east (2 Line),other,6.67,,False,5173,181,0.035,28.58,36.82,0.06
+ballard_stub,East Main,Bellevue Downtown,east (2 Line),other,6.67,,False,5173,1275,0.247,4.06,5.23,0.43
+ballard_stub,East Main,South Bellevue,east (2 Line),other,6.67,,False,5173,1302,0.252,3.97,5.12,0.44
+ballard_stub,East Tacoma/Portland Avenue,Fife,south of SODO,other,6.67,,False,5173,640,0.124,8.08,10.41,0.21
+ballard_stub,East Tacoma/Portland Avenue,Tacoma Dome,south of SODO,other,6.67,,False,5173,715,0.138,7.24,9.33,0.24
+ballard_stub,Everett Station,SR 526/Evergreen,north of Northgate,other,6.67,,False,5173,85,0.017,60.56,78.04,0.03
+ballard_stub,Federal Way Downtown,South Federal Way,south of SODO,other,6.67,,False,5173,791,0.153,6.54,8.43,0.27
+ballard_stub,Federal Way Downtown,Star Lake,south of SODO,other,6.67,,False,5173,1964,0.38,2.63,3.4,0.66
+ballard_stub,Fife,East Tacoma/Portland Avenue,south of SODO,other,6.67,,False,5173,762,0.147,6.79,8.75,0.26
+ballard_stub,Fife,South Federal Way,south of SODO,other,6.67,,False,5173,642,0.124,8.06,10.39,0.22
+ballard_stub,Graham Street,Columbia City,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,4764,0.921,1.09,1.4,1.6
+ballard_stub,Graham Street,Othello,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,2317,0.448,2.23,2.88,0.78
+ballard_stub,Int'l Dist/Chinatown,Judkins Park,east (2 Line),other,6.67,,False,5173,1947,0.376,2.66,3.42,0.65
+ballard_stub,Int'l Dist/Chinatown,Pioneer Square,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,8273,0.533,1.88,2.42,0.93
+ballard_stub,Int'l Dist/Chinatown,Stadium,SODO to Chinatown-ID,other,13.33,,False,10347,4556,0.44,2.27,2.93,0.76
+ballard_stub,Interbay (IBB-2b),Ballard (IBB-2b),Westlake to Ballard,Ballard line,10.0,,False,7760,864,0.111,8.98,11.58,0.19
+ballard_stub,Interbay (IBB-2b),Smith Cove (SIB-1),Westlake to Ballard,Ballard line,10.0,,False,7760,1228,0.158,6.32,8.15,0.27
+ballard_stub,Judkins Park,Int'l Dist/Chinatown,east (2 Line),other,6.67,,False,5173,2145,0.415,2.41,3.11,0.72
+ballard_stub,Judkins Park,Mercer Island,east (2 Line),other,6.67,,False,5173,1753,0.339,2.95,3.8,0.59
+ballard_stub,Kent Des Moines,Angle Lake,south of SODO,other,6.67,,False,5173,2617,0.506,1.98,2.55,0.88
+ballard_stub,Kent Des Moines,Star Lake,south of SODO,other,6.67,,False,5173,1350,0.261,3.83,4.94,0.45
+ballard_stub,Lynnwood City Center,Mountlake Terrace,north of Northgate,other,13.33,,False,10347,1729,0.167,5.98,7.71,0.29
+ballard_stub,Lynnwood City Center,West Alderwood,north of Northgate,other,13.33,,False,10347,802,0.078,12.9,16.63,0.13
+ballard_stub,Mariner,Ash Way,north of Northgate,other,13.33,,False,10347,377,0.036,27.42,35.33,0.06
+ballard_stub,Mariner,SW Everett Industrial Center,north of Northgate,other,6.67,,False,5173,318,0.061,16.28,20.98,0.11
+ballard_stub,Marymoor Village,Downtown Redmond,east (2 Line),other,6.67,,False,5173,240,0.046,21.55,27.77,0.08
+ballard_stub,Marymoor Village,Redmond Technology,east (2 Line),other,6.67,,False,5173,399,0.077,12.97,16.72,0.13
+ballard_stub,Mercer Island,Judkins Park,east (2 Line),other,6.67,,False,5173,1973,0.381,2.62,3.38,0.66
+ballard_stub,Mercer Island,South Bellevue,east (2 Line),other,6.67,,False,5173,1545,0.299,3.35,4.31,0.52
+ballard_stub,Mount Baker,Beacon Hill,south of SODO,other,6.67,,False,5173,5236,1.012,0.99,1.27,1.76
+ballard_stub,Mount Baker,Columbia City,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,2566,0.496,2.02,2.6,0.86
+ballard_stub,Mountlake Terrace,Lynnwood City Center,north of Northgate,other,13.33,,False,10347,1690,0.163,6.12,7.89,0.28
+ballard_stub,Mountlake Terrace,Shoreline North/185th,north of Northgate,other,13.33,,False,10347,2845,0.275,3.64,4.69,0.48
+ballard_stub,Northgate,Pinehurst,north of Northgate,other,13.33,,False,10347,3032,0.293,3.41,4.4,0.51
+ballard_stub,Northgate,Roosevelt,Westlake to Northgate,Northgate Link ventilation zone,20.0,20.0,False,15520,5940,0.383,2.61,3.37,0.66
+ballard_stub,Othello,Graham Street,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,4700,0.908,1.1,1.42,1.58
+ballard_stub,Othello,Rainier Beach,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,2043,0.395,2.53,3.26,0.69
+ballard_stub,Overlake Village,BelRed,east (2 Line),other,6.67,,False,5173,629,0.122,8.22,10.6,0.21
+ballard_stub,Overlake Village,Redmond Technology,east (2 Line),other,6.67,,False,5173,335,0.065,15.44,19.89,0.11
+ballard_stub,Pinehurst,Northgate,north of Northgate,other,13.33,,False,10347,4271,0.413,2.42,3.12,0.72
+ballard_stub,Pinehurst,Shoreline South/148th,north of Northgate,other,13.33,,False,10347,2781,0.269,3.72,4.79,0.47
+ballard_stub,Pioneer Square,Int'l Dist/Chinatown,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,6683,0.431,2.32,2.99,0.75
+ballard_stub,Pioneer Square,Symphony,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,7674,0.494,2.02,2.61,0.86
+ballard_stub,Rainier Beach,Othello,south of SODO,Rainier Valley (street level),6.67,10.0,False,5173,4312,0.833,1.2,1.55,1.45
+ballard_stub,Rainier Beach,Tukwila Int'l Blvd,south of SODO,other,6.67,,False,5173,1712,0.331,3.02,3.89,0.57
+ballard_stub,Redmond Technology,Marymoor Village,east (2 Line),other,6.67,,False,5173,364,0.07,14.23,18.34,0.12
+ballard_stub,Redmond Technology,Overlake Village,east (2 Line),other,6.67,,False,5173,255,0.049,20.3,26.16,0.09
+ballard_stub,Roosevelt,Northgate,Westlake to Northgate,Northgate Link ventilation zone,20.0,20.0,False,15520,3582,0.231,4.33,5.58,0.4
+ballard_stub,Roosevelt,U District,Westlake to Northgate,other,20.0,,False,15520,7054,0.455,2.2,2.84,0.79
+ballard_stub,SODO,Beacon Hill,south of SODO,other,6.67,,False,5173,3126,0.604,1.65,2.13,1.05
+ballard_stub,SODO,Delridge,West Seattle,other,6.67,,False,5173,1370,0.265,3.78,4.87,0.46
+ballard_stub,SODO,Stadium,SODO to Chinatown-ID,other,13.33,,False,10347,6482,0.627,1.6,2.06,1.09
+ballard_stub,SR 526/Evergreen,Everett Station,north of Northgate,other,6.67,,False,5173,169,0.033,30.62,39.45,0.06
+ballard_stub,SR 526/Evergreen,SW Everett Industrial Center,north of Northgate,other,6.67,,False,5173,158,0.03,32.79,42.25,0.05
+ballard_stub,SW Everett Industrial Center,Mariner,north of Northgate,other,6.67,,False,5173,282,0.055,18.32,23.61,0.09
+ballard_stub,SW Everett Industrial Center,SR 526/Evergreen,north of Northgate,other,6.67,,False,5173,293,0.057,17.65,22.75,0.1
+ballard_stub,SeaTac/Airport,Angle Lake,south of SODO,other,6.67,,False,5173,1635,0.316,3.16,4.08,0.55
+ballard_stub,SeaTac/Airport,Tukwila Int'l Blvd,south of SODO,other,6.67,,False,5173,3302,0.638,1.57,2.02,1.11
+ballard_stub,Seattle Center (DT-3a),Smith Cove (SIB-1),Westlake to Ballard,Ballard line,10.0,,False,7760,1364,0.176,5.69,7.33,0.31
+ballard_stub,Seattle Center (DT-3a),South Lake Union (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,2263,0.292,3.43,4.42,0.51
+ballard_stub,Shoreline North/185th,Mountlake Terrace,north of Northgate,other,13.33,,False,10347,1976,0.191,5.24,6.75,0.33
+ballard_stub,Shoreline North/185th,Shoreline South/148th,north of Northgate,other,13.33,,False,10347,3518,0.34,2.94,3.79,0.59
+ballard_stub,Shoreline South/148th,Pinehurst,north of Northgate,other,13.33,,False,10347,4012,0.388,2.58,3.32,0.67
+ballard_stub,Shoreline South/148th,Shoreline North/185th,north of Northgate,other,13.33,,False,10347,2291,0.221,4.52,5.82,0.38
+ballard_stub,Smith Cove (SIB-1),Interbay (IBB-2b),Westlake to Ballard,Ballard line,10.0,,False,7760,1086,0.14,7.15,9.21,0.24
+ballard_stub,Smith Cove (SIB-1),Seattle Center (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,1596,0.206,4.86,6.27,0.36
+ballard_stub,South Bellevue,East Main,east (2 Line),other,6.67,,False,5173,1325,0.256,3.9,5.03,0.44
+ballard_stub,South Bellevue,Mercer Island,east (2 Line),other,6.67,,False,5173,1510,0.292,3.43,4.41,0.51
+ballard_stub,South Federal Way,Federal Way Downtown,south of SODO,other,6.67,,False,5173,673,0.13,7.68,9.9,0.23
+ballard_stub,South Federal Way,Fife,south of SODO,other,6.67,,False,5173,768,0.149,6.73,8.68,0.26
+ballard_stub,South Lake Union (DT-3a),Denny (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,2350,0.303,3.3,4.25,0.53
+ballard_stub,South Lake Union (DT-3a),Seattle Center (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,1950,0.251,3.98,5.13,0.44
+ballard_stub,Spring District,BelRed,east (2 Line),other,6.67,,False,5173,399,0.077,12.97,16.71,0.13
+ballard_stub,Spring District,Wilburton,east (2 Line),other,6.67,,False,5173,843,0.163,6.14,7.91,0.28
+ballard_stub,Stadium,Int'l Dist/Chinatown,SODO to Chinatown-ID,other,13.33,,False,10347,6506,0.629,1.59,2.05,1.09
+ballard_stub,Stadium,SODO,SODO to Chinatown-ID,other,13.33,,False,10347,4291,0.415,2.41,3.11,0.72
+ballard_stub,Star Lake,Federal Way Downtown,south of SODO,other,6.67,,False,5173,1248,0.241,4.15,5.34,0.42
+ballard_stub,Star Lake,Kent Des Moines,south of SODO,other,6.67,,False,5173,2172,0.42,2.38,3.07,0.73
+ballard_stub,Symphony,Pioneer Square,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,6515,0.42,2.38,3.07,0.73
+ballard_stub,Symphony,Westlake,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,4300,0.277,3.61,4.65,0.48
+ballard_stub,Tacoma Dome,East Tacoma/Portland Avenue,south of SODO,other,6.67,,False,5173,553,0.107,9.36,12.06,0.19
+ballard_stub,Tukwila Int'l Blvd,Rainier Beach,south of SODO,other,6.67,,False,5173,3804,0.735,1.36,1.75,1.28
+ballard_stub,Tukwila Int'l Blvd,SeaTac/Airport,south of SODO,other,6.67,,False,5173,1714,0.331,3.02,3.89,0.58
+ballard_stub,U District,Roosevelt,Westlake to Northgate,other,20.0,,False,15520,4522,0.291,3.43,4.42,0.51
+ballard_stub,U District,Univ of Washington,Westlake to Northgate,other,20.0,,False,15520,7080,0.456,2.19,2.82,0.79
+ballard_stub,Univ of Washington,Capitol Hill,Westlake to Northgate,U-Link ventilation zone,20.0,20.0,False,15520,7018,0.452,2.21,2.85,0.78
+ballard_stub,Univ of Washington,U District,Westlake to Northgate,other,20.0,,False,15520,4623,0.298,3.36,4.33,0.52
+ballard_stub,West Alderwood,Ash Way,north of Northgate,other,13.33,,False,10347,638,0.062,16.21,20.88,0.11
+ballard_stub,West Alderwood,Lynnwood City Center,north of Northgate,other,13.33,,False,10347,952,0.092,10.87,14.01,0.16
+ballard_stub,Westlake,Capitol Hill,Westlake to Northgate,other,20.0,,False,15520,5834,0.376,2.66,3.43,0.65
+ballard_stub,Westlake,Symphony,existing downtown tunnel,existing downtown tunnel,20.0,20.0,False,15520,5411,0.349,2.87,3.7,0.61
+ballard_stub,Westlake (DT-3a),Denny (DT-3a),Westlake to Ballard,Ballard line,10.0,,False,7760,3141,0.405,2.47,3.18,0.7
+ballard_stub,Wilburton,Bellevue Downtown,east (2 Line),other,6.67,,False,5173,964,0.186,5.37,6.91,0.32
+ballard_stub,Wilburton,Spring District,east (2 Line),other,6.67,,False,5173,685,0.132,7.55,9.73,0.23
