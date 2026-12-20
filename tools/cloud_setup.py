@@ -19,13 +19,15 @@ NOTE = """\
 This is a cloud session (Claude Code on the web or the phone app). Before working:
 - The ignored raw/ folders are empty here. Rebuild only small inputs with the folder's fetch
   script, and only if this environment allows outside websites. Don't rerun the big models
-  (r5py travel times, the full-day model, Ballard Link cases): they need large raw data, Java
-  and hours of computing. Say so, and leave them for a computer.
+  (r5py travel times, the full-day model, Ballard Link cases). Java 21 is installed, but they need
+  gigabytes of raw data rebuilt in every new session, and runs of an hour or more, which a cloud
+  machine pauses when the session goes quiet. Say so, and leave them for a computer.
 - Each model's README says where it stands and what comes next. Read it before changing the model.
 - To send work for review, push the branch and ask the person to click Create PR. Only the owner
   or a code owner merges, on GitHub itself.
-- No secrets in files: keys such as CTPP_API_KEY are set as environment variables in the cloud
-  environment's settings."""
+- No secrets in files. Keys live in the cloud environment's settings: as an environment variable
+  (CTPP_API_KEY, which the CTPP scripts read), or as a network secret that is added to requests
+  on their way out and never enters the session. Never print a key."""
 
 
 def requirements(path=REQUIREMENTS):
