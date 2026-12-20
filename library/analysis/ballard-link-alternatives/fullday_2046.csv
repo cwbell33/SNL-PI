@@ -1,0 +1,5 @@
+network,ownership_setting,weekday_transit_trips,commute_transit_trips,households_no_vehicle,households_one_vehicle,weekday_transit_trips_change,commute_transit_trips_change,households_no_vehicle_change,noncommute_transit_trips_change
+today,,362514.0,89941.0,139551.0,531976.0,0.0,0.0,0.0,0.0
+2046 without Ballard,main,378769.0,97445.0,141803.0,534883.0,16255.0,7503.0,2252.0,8751.0
+2046 without Ballard,high,381792.0,99190.0,149012.0,543529.0,19278.0,9248.0,9461.0,10029.0
+2046 without Ballard,low,377836.0,96904.0,139551.0,531976.0,15322.0,6963.0,0.0,8360.0

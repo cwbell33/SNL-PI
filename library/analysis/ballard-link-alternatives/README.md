@@ -279,7 +279,18 @@ Link shuttles are taken off (`lines/network_2046_removed.csv`).
   - Link boardings rise from 31,200 to 41,200; the 3 Line carries 20,000 of them. Stride carries 4,600.
   - The buses that lose the most riders are those the new lines parallel: the C Line, the 574 and 590, Swift Orange and the
     513, and the 535 and 522.
-  - No one switches to transit here. That needs the full-day model rerun on this network (next step).
+  - No one switches to transit here; the full-day run below lets them.
+- **Full day** (`fullday_2046.py`; [fullday_2046.csv](fullday_2046.csv), [fullday_2046_lines.csv](fullday_2046_lines.csv)). On
+  today's homes and jobs, with car ownership responding:
+  - Weekday transit trips rise from 362,500 to 378,800 at the main setting (+16,300, +4.5%; 15,300 to 19,300 over the three
+    settings). Commute trips make up 7,500 of the rise and other trips 8,800. About 2,300 more households have no vehicle.
+  - Weekday Link boardings rise from 122,700 to 182,900. Leaving out changes from another rail line, which the shared stations
+    add, trips entering Link rise from 118,800 to 170,300 (+43%). So most of Link's gain is riders moving from buses, not new
+    transit riders.
+  - By line: the 3 Line has 98,400 boardings, the 1 Line 47,300 and the 2 Line 37,200. Stride S1, S2 and S3 have 3,400, 5,100
+    and 4,700. The split between Link lines on shared track is arbitrary (see the limits below).
+  - For scale: today's model has 73% of Sound Transit's October 2026 Link count, and this run has no growth in homes or jobs
+    to 2046.
 - **Limits so far:**
   - Buses are left as they are today, because which ones the new lines replace isn't in the documents.
   - The planned garages at the new stations aren't in today's lot data, so Fife, South Federal Way and Everett draw few riders.
@@ -334,7 +345,7 @@ Link shuttles are taken off (`lines/network_2046_removed.csv`).
 
 **Open TODOs:**
 - A Ballard stub run (`--add-lines` can now build a standalone line).
-- The 2046 network: routed with today's commuters; next, its skims for every part of the day, the full-day model, the Ballard cases on it (including Ballard to Seattle Center only), benefits, the social return and capacity.
+- The 2046 network: built and run through the full-day model; next, the Ballard cases on it (including Ballard to Seattle Center only, and a stub), their benefits, the social return and capacity.
 - A primary source for the tunnel and Rainier Valley headways (the tunnel's is now in the second-tunnel dataset).
 - Growth paths in `roi.py`, and a housing and land-use benefit.
 - Confirming USDOT's discount rate.
