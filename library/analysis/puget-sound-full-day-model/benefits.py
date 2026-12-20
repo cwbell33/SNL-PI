@@ -35,8 +35,8 @@ def _load(tag):
     return mc.load()
 
 
-def commute_hours(names, peak_tag, workers):
-    d0, d1 = _load("_alld"), _load(peak_tag)
+def commute_hours(names, peak_tag, workers, base_peak="_alld"):
+    d0, d1 = _load(base_peak), _load(peak_tag)
     assert np.array_equal(d0["oi"], d1["oi"]) and np.array_equal(d0["dj"], d1["dj"])
     pub = {r["term"]: float(r["coefficient"]) for r in lt.csv.DictReader(open(core.MODE / "log_model_parameters.csv", encoding="utf-8"))}
     st2 = {r["term"]: float(r["coefficient"]) for r in fd.read_csv(f"commute_by_vehicles_parameters{fd.core.SUFFIX}.csv")}
@@ -72,7 +72,8 @@ def commute_hours(names, peak_tag, workers):
     return 2 * overall * gain, 2 * overall * loss
 
 
-def noncommute_hours(names, feat, period_tags, households):
+def noncommute_hours(names, feat, period_tags, households, base_period_tags=None):
+    base_period_tags = base_period_tags or {p: f"_tp_{p}" for p in core.PERIODS}
     b, hh = core.nc_params(), core.household_means()
     delta = fd.calibration()
     rates = pd.read_csv(HERE / "noncommute_rates.csv")
@@ -87,7 +88,7 @@ def noncommute_hours(names, feat, period_tags, households):
     for period in core.PERIODS:
         car = core.car_minutes(names, period)
         lncar = np.log(np.maximum(np.nan_to_num(car, nan=999.0), 1.0))
-        tr0, tr1 = core.transit(names, f"_tp_{period}"), core.transit(names, period_tags[period])
+        tr0, tr1 = core.transit(names, base_period_tags[period]), core.transit(names, period_tags[period])
         R = np.where(tr0["ok"], tr0["ride_min"] + core.LATE * tr0["mean_late_min"], tr1["ride_min"] + core.LATE * tr1["mean_late_min"])
         R = np.maximum(R, 1.0)
         hp = 0.0
@@ -118,12 +119,13 @@ def noncommute_hours(names, feat, period_tags, households):
     return gain, loss, by_period
 
 
-def time_savings(peak_tag, period_tags):
-    """Net weekday hours saved by transit riders: commutes and other trips, with the gains and losses apart."""
+def time_savings(peak_tag, period_tags, base_peak="_alld", base_period_tags=None):
+    """Net weekday hours saved by transit riders: commutes and other trips, with the gains and losses apart. The base network is
+    today's unless base_peak and base_period_tags name another (such as the 2046 network without Ballard Link)."""
     names, feat = core.tracts()
     hh0, wk0 = fd.base_groups(names)
-    cg, cl = commute_hours(names, peak_tag, wk0)
-    ng, nl, byp = noncommute_hours(names, feat, period_tags, hh0)
+    cg, cl = commute_hours(names, peak_tag, wk0, base_peak)
+    ng, nl, byp = noncommute_hours(names, feat, period_tags, hh0, base_period_tags)
     return {"commute_hours_gained": cg, "commute_hours_lost": cl, "commute_net_hours": cg + cl,
             "other_trip_hours_gained": ng, "other_trip_hours_lost": nl, "other_trip_net_hours": ng + nl,
             "net_hours": cg + cl + ng + nl, **{f"other_trip_net_hours_{p}": v for p, v in byp.items()}}

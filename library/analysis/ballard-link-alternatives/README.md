@@ -25,7 +25,8 @@ code: [build_lines.py, run_cases.py, compare.py, fullday_cases.py, fullday_compa
   - **Where the Chinatown-International District station goes matters through transfers.** The preferred Dearborn Street station (CID-3) has no transfer inside the station complex to today's station. In our model a shallow 5th Avenue station would add about 6% more commuters and 7% more time saved, with the downtown route held the same. Sound Transit's numbers point the same way. The deep stations (CID-1b, CID-2b) lose about 2% against their shallow twins and cost more.
 - **How sure we are:** Low to medium. The model reproduces Sound Transit's pattern of riders along the line (rank correlation 0.95 across the nine new stations). But it cannot resolve a station moving a few blocks, and it gives the opposite answer from Sound Transit on exactly those choices: Midtown's location, and 14th against 15th Avenue in Ballard (see Limitations). It counts only morning commutes, between census tracts, with today's homes, jobs and buses.
 - **Full day (2026-12-18):** with every trip purpose and part of the weekday, and car ownership responding, the ranking mostly holds. Merging Denny and South Lake Union (DT-4) now costs about 4% of new riders, because the South Lake Union station serves trips other than commutes. The Prospect Street route still buys only about 4% more riders for over $1 billion (see "The full day" below).
-- **Still open:** A finer geography (blocks instead of tracts) for the downtown stations; 2042 growth and bus restructures; moveable-bridge openings; costs to operate.
+- **On the 2046 network (2026-12-20):** built on the network Sound Transit plans for 2046 (West Seattle, Tacoma Dome, Everett and Stride), the preferred line saves riders 10,700 hours a weekday instead of 3,900. About 40% of that comes from the extra trains the second tunnel allows. It still recovers about 3% of its cost at 7% over 30 years, and 17% with every favourable assumption together. A stub from Westlake saves half as much (see "Ballard Link on the 2046 network").
+- **Still open:** A finer geography (blocks instead of tracts) for the downtown stations; growth to 2046 and bus restructures; moveable-bridge openings; costs to operate.
 
 ## Finding
 
@@ -256,47 +257,80 @@ None of these looks large enough to change the result above. The largest gap wou
 
 The first three multiply to about 2.6 to 3.9, so the network accounts for whatever is left. Neither forecast includes special events (p. 3-20). At Sound Transit's demand the preferred line's benefit-cost ratio is 0.038; its low case would put it near 0.025.
 
-### The 2046 network without Ballard Link (2026-12-20, in progress)
+### Ballard Link on the 2046 network (2026-12-20)
 
-The cases above are built on today's network. This is the first step towards building them on the network Sound Transit plans
-for 2046 instead. `network_2046.py` writes the lines from the [2046 network dataset](../../datasets/sound-transit-2046-network/README.md)
-into `lines/network_2046_base.csv`, for the transit map's new `--add-lines` option. Today's 1 and 2 Lines, the N Line and the
-Link shuttles are taken off (`lines/network_2046_removed.csv`).
+The cases above are built on today's network. Sound Transit's forecast is for its 2046 network, so we rebuilt the preferred
+alternative on that network too, against the same network without Ballard Link.
 
+**The network** (`network_2046.py`, from the [2046 network dataset](../../datasets/sound-transit-2046-network/README.md); the transit
+map's `--add-lines` option; today's 1 and 2 Lines, the N Line and the Link shuttles taken off):
 - **Lines:**
   - 1 Line: Tacoma Dome to Northgate, with Graham Street
   - 2 Line: Downtown Redmond to Mariner
   - 3 Line: Alaska Junction to Everett Station
   - Stride S1, S2 and S3
-- **Headways:** each Link line runs every 9 minutes at peak, the most three lines can share north of Westlake without the second
-  tunnel or upgrades, and every 10 minutes off-peak. Stride runs every 10 minutes at peak and 15 off-peak.
+- **Headways:** without Ballard, each Link line runs every 9 minutes at peak, the most three lines can share north of Westlake
+  without the second tunnel or upgrades. Off-peak, every 10 minutes. Stride runs every 10 minutes at peak and 15 off-peak.
 - **Run times:**
-  - Where Link runs today, today's timetable. On new track, Sound Transit's published times (Everett to Lynnwood 33 minutes,
-    Federal Way to Tacoma Dome 20). Our Everett-to-Westlake time is 59.5 minutes, against Sound Transit's 60 to downtown.
+  - Where Link runs today, today's timetable. On new track, Sound Transit's published times. Our Everett-to-Westlake time is
+    59.5 minutes, against Sound Transit's 60 to downtown.
   - West Seattle has no published time. It is taken at Tacoma Dome Link's speed: 9 minutes from Alaska Junction to SODO.
   - Stride S1 and S2 take today's ST Express 560 and 535 times, so they are probably a little slow.
-- **First routing, with today's morning commuters held fixed** (`route_totals_2046_base.csv` in the transit map):
-  - Link boardings rise from 31,200 to 41,200; the 3 Line carries 20,000 of them. Stride carries 4,600.
-  - The buses that lose the most riders are those the new lines parallel: the C Line, the 574 and 590, Swift Orange and the
-    513, and the 535 and 522.
-  - No one switches to transit here; the full-day run below lets them.
-- **Full day** (`fullday_2046.py`; [fullday_2046.csv](fullday_2046.csv), [fullday_2046_lines.csv](fullday_2046_lines.csv)). On
-  today's homes and jobs, with car ownership responding:
-  - Weekday transit trips rise from 362,500 to 378,800 at the main setting (+16,300, +4.5%; 15,300 to 19,300 over the three
-    settings). Commute trips make up 7,500 of the rise and other trips 8,800. About 2,300 more households have no vehicle.
-  - Weekday Link boardings rise from 122,700 to 182,900. Leaving out changes from another rail line, which the shared stations
-    add, trips entering Link rise from 118,800 to 170,300 (+43%). So most of Link's gain is riders moving from buses, not new
-    transit riders.
-  - By line: the 3 Line has 98,400 boardings, the 1 Line 47,300 and the 2 Line 37,200. Stride S1, S2 and S3 have 3,400, 5,100
-    and 4,700. The split between Link lines on shared track is arbitrary (see the limits below).
-  - For scale: today's model has 73% of Sound Transit's October 2026 Link count, and this run has no growth in homes or jobs
-    to 2046.
-- **Limits so far:**
-  - Buses are left as they are today, because which ones the new lines replace isn't in the documents.
-  - The planned garages at the new stations aren't in today's lot data, so Fife, South Federal Way and Everett draw few riders.
-  - The T Line extension to Tacoma Community College is left out: its stations have no names yet.
-  - Where lines share track, each line's wait is half its own headway, not the combined one, and riders go to one line.
-    Today's network has the same limit.
+- **Shared track:** where added Link lines run from the same station to the same next one, riders take whichever train comes
+  first, so the wait pools all of them. Without this, three lines every 9 minutes would each be waited for as if alone, though
+  together they run every 3. That would give Ballard a false waiting saving in today's tunnel.
+
+**The cases** (preferred alternative's stations and running times; `lines/network_2046_<case>.csv`):
+
+| Case | Line structure | Peak headway, each line |
+| --- | --- | --- |
+| base | no Ballard Link | 9 minutes |
+| ballard | Sound Transit's plan: the 1 Line runs from SODO through the second tunnel to Ballard; the 2 and 3 Lines keep today's tunnel | 6 minutes |
+| ballard_9min | the same lines | 9 minutes (separates the line from the extra trains the tunnel allows) |
+| ballard_seattle_center | the funded first segment: the 1 Line ends at Seattle Center | 6 minutes |
+| ballard_stub | a line from a new Westlake station to Ballard; the other three stay in today's tunnel and the 1 Line turns at Northgate | 9 minutes, stub every 6 |
+
+**Results** (`fullday_2046.py`: the full-day model on each network, today's homes and jobs; [fullday_2046.csv](fullday_2046.csv),
+[fullday_2046_lines.csv](fullday_2046_lines.csv), [fullday_2046_benefits.csv](fullday_2046_benefits.csv); `roi_2046.py`:
+[roi_2046.csv](roi_2046.csv)). Main car-ownership setting. Ballard cases are against the 2046 base; the base is against today.
+
+| Network | New weekday transit trips | Riders' net hours saved per weekday | Weekday boardings at the Ballard stations | NPV, 7%, 30 years | Benefit-cost ratio |
+| --- | --- | --- | --- | --- | --- |
+| base, against today | 20,500 | 24,400 | | | |
+| ballard | 8,800 | 10,700 | 55,000 | -$10.4 billion | 0.032 |
+| ballard_9min | 5,700 | 6,300 | 50,400 | -$10.5 billion | 0.019 |
+| ballard_seattle_center | 6,600 | 7,700 | 44,300 | no cost published | |
+| ballard_stub | 5,100 | 5,500 | 48,100 | -$10.0 billion | 0.017 |
+
+- **The 2046 network more than doubles Ballard Link's value in our model:**
+  - On today's network the preferred alternative saved 3,900 hours a weekday, drew 29,000 boardings at its stations and had a
+    benefit-cost ratio of 0.012. On the 2046 network it saves 10,700 hours, draws 55,000 boardings and has a ratio of 0.032.
+  - About 40% of the saving comes from the extra trains the second tunnel allows (every 6 minutes instead of 9 on all three
+    lines), not from the line itself: the same line every 9 minutes saves 6,300 hours.
+- **Still far from paying for itself:** break-even is about 344,000 net hours a weekday. With Sound Transit's 2046 demand at
+  these stations (1.7 times ours) the ratio is 0.056. With every favourable setting together (3.1%, 60 years, weekends, 2046
+  demand, drivers' high case) it is 0.17.
+- **The gap to Sound Transit's forecast narrows:** we now have 55,000 weekday boardings at the nine stations against Sound
+  Transit's 95,400 (58%), up from 30%. The rest is growth to 2046, pandemic recovery and the model's own undercount of Link
+  riders (today's model has 73% of Sound Transit's October 2026 count).
+- **Stub and Seattle Center:**
+  - The stub saves half the hours of the full plan for a little less capital ($17.4 to $21.1 billion in the second-tunnel
+    report, against $19.0 to $21.5 billion), so its NPV is slightly less negative and its ratio lower.
+  - Seattle Center only saves 72% of the full line's hours, but no cost for that segment is in our documents (TODO).
+- **The 2046 base against today:** weekday transit trips rise from 362,500 to 383,000 (+5.7%) and trips entering Link from
+  118,800 to 192,200. Part of the Link rise is method, not network: shared-track waits are pooled on the 2046 network but not
+  on today's (where the 1 and 2 Lines share the tunnel).
+
+**Limits:**
+- Buses are left as they are today, because which ones the new lines replace isn't in the documents.
+- The planned garages at the new stations aren't in today's lot data, so Fife, South Federal Way and Everett draw few riders.
+- The T Line extension to Tacoma Community College is left out: its stations have no names yet.
+- The same $125 million a year to run every case, including the stub (the EIS gives no figure by alternative). Induced trips
+  are left out, as in roi.py's main case.
+- Pooling assumes riders take the first train to the next station even where lines later split; this slightly understates waits
+  for riders going past a branch point.
+- Only the preferred alternative has been run on the 2046 network. Train capacity on 2046 loads isn't done yet: the capacity
+  analysis still scales today's loads.
 
 ## Local fit
 
@@ -345,7 +379,7 @@ Link shuttles are taken off (`lines/network_2046_removed.csv`).
 
 **Open TODOs:**
 - A Ballard stub run (`--add-lines` can now build a standalone line).
-- The 2046 network: built and run through the full-day model; next, the Ballard cases on it (including Ballard to Seattle Center only, and a stub), their benefits, the social return and capacity.
+- The 2046 network: the preferred alternative, Seattle Center only and a stub are run on it. Next: train capacity on 2046 loads, the other alternatives on it, and a cost for Seattle Center only.
 - A primary source for the tunnel and Rainier Valley headways (the tunnel's is now in the second-tunnel dataset).
 - Growth paths in `roi.py`, and a housing and land-use benefit.
 - Confirming USDOT's discount rate.

@@ -1,17 +1,21 @@
-"""Run the 2046 Sound Transit network (without Ballard Link) through the full-day model, and count weekday riders on each line.
+"""Run the 2046 Sound Transit network, without Ballard Link and with each Ballard Link case on it, through the full-day model.
 
-Run from the repository folder, after network_2046.py and the full-day model's fullday.py --calibrate (about 30 minutes):
+Run from the repository folder, after network_2046.py and the full-day model's fullday.py --calibrate (about an hour):
 
-    python library/analysis/ballard-link-alternatives/fullday_2046.py [--workers=3]
+    python library/analysis/ballard-link-alternatives/fullday_2046.py [--workers=3] [--cases=base,ballard]
 
-1. The 2046 network for each part of the weekday, with skims (transit_assign.py --add-lines lines/network_2046_base.csv
-   --more-service lines/network_2046_removed.csv; the morning one without --window, like the full-day model's _alld).
-2. The full-day model (fullday.py) on those skims, with car ownership responding at the "main", "high" and "low" settings, and
-   today's network ("base") for comparison. Today's homes, jobs and calibration constants.
-3. The main setting's trips of each part of the day routed on that part's 2046 network, and today's on today's network: weekday
-   boardings on each line.
-Writes fullday_2046.csv (weekday transit trips and households by setting, against today), fullday_2046_lines.csv (weekday boardings
-by line, today and 2046) and results/fullday_2046_<setting>.csv (trips by purpose and part of the day). Big files stay in raw/.
+For each network in network_2046.py's CASES_2046 (lines/network_2046_<case>.csv):
+1. The network for each part of the weekday, with skims (transit_assign.py --add-lines ... --more-service
+   lines/network_2046_removed.csv; the morning one without --window, like the full-day model's _alld).
+2. The full-day model (fullday.py) on those skims, with car ownership responding at the "main", "high" and "low" settings.
+   Today's homes, jobs and calibration constants.
+3. The main setting's trips of each part of the day routed on that part's network: weekday boardings on each line and at the
+   Ballard Link stations.
+4. Riders' net hours saved over the weekday (the full-day model's benefits.py): the 2046 base against today's network, and each
+   Ballard case against the 2046 base.
+Today's network ("today") is run through steps 2 and 3 for comparison. Writes fullday_2046.csv (weekday transit trips and
+households, against today and against the 2046 base), fullday_2046_lines.csv (weekday boardings by line), fullday_2046_benefits.csv
+(hours saved) and results/fullday_2046_<case>_<setting>.csv. Big files stay in raw/.
 """
 import subprocess
 import sys
@@ -25,14 +29,26 @@ ROOT = HERE.parents[2]
 FD = ROOT / "library" / "analysis" / "puget-sound-full-day-model"
 TRANSIT = ROOT / "library" / "maps" / "puget-sound-commute-transit-routes"
 sys.path.insert(0, str(FD))
+sys.path.insert(0, str(HERE))
 import fullday  # noqa: E402
 import core  # noqa: E402
+from network_2046 import CASES_2046  # noqa: E402
 
-LINES = HERE / "lines" / "network_2046_base.csv"
 REMOVED = HERE / "lines" / "network_2046_removed.csv"
-NET = ["--add-lines", LINES, "--more-service", REMOVED]
 LEVELS = ["main", "high", "low"]
-TAGS = {p: ("_n46" if p == "peak" else f"_n46_tp_{p}") for p in core.PERIODS}
+
+
+def net(case):
+    return ["--add-lines", HERE / "lines" / f"network_2046_{case}.csv", "--more-service", REMOVED]
+
+
+def tags(case):
+    stem = "_n46" if case == "base" else f"_n46_{case}"
+    return {p: (stem if p == "peak" else f"{stem}_tp_{p}") for p in core.PERIODS}
+
+
+def name(case, level):
+    return f"n46_{level}" if case == "base" else f"n46_{case}_{level}"
 
 
 def run(cmd):
@@ -46,61 +62,96 @@ def tidy(tag):
         (TRANSIT / f).unlink(missing_ok=True)
 
 
-def network(p):
-    tag = TAGS[p]
+def network(job):
+    case, p = job
+    tag = tags(case)[p]
     window = [] if p == "peak" else ["--window", fullday.WINDOWS[p]]
-    run([TRANSIT / "transit_assign.py"] + NET + window + ["--skims", "--tag", tag])
+    run([TRANSIT / "transit_assign.py"] + net(case) + window + ["--skims", "--tag", tag])
     tidy(tag)
-    return p
+    return job
 
 
 def route(job):
-    """Route one part of the day's trips; return its boardings by line."""
-    which, p = job
-    net = NET if which == "2046" else []
-    tag = f"_n46_route_{which}_{p}"
-    od = FD / "raw" / (f"od_n46_main_{p}.csv" if which == "2046" else f"od_base_{p}.csv")
-    run([TRANSIT / "transit_assign.py"] + net + ["--window", fullday.WINDOWS[p], "--demand", od, "--tag", tag])
-    t = pd.read_csv(TRANSIT / f"route_totals{tag}.csv")
+    """Route one part of the day's main-setting trips on its network; return boardings by line and at Ballard Link's stations."""
+    case, p = job
+    tag = f"_n46_route_{case}_{p}"
+    od = FD / "raw" / (f"od_base_{p}.csv" if case == "today" else f"od_{name(case, 'main')}_{p}.csv")
+    run([TRANSIT / "transit_assign.py"] + ([] if case == "today" else net(case)) + ["--window", fullday.WINDOWS[p], "--demand", od,
+                                                                                     "--tag", tag])
+    t = pd.read_csv(TRANSIT / f"route_totals{tag}.csv").assign(network=case, period=p)
+    s = pd.read_csv(TRANSIT / "raw" / f"stop_boardings{tag}.csv")
+    s = s[s.stop_key.str.contains(r"\((?:CID|DT|SIB|IBB)-", regex=True)].assign(network=case, period=p)
     tidy(tag)
-    return t.assign(network=which, period=p)
+    return t, s
+
+
+def saved(case):
+    import benefits
+    b = tags("base")
+    if case == "base":
+        r = benefits.time_savings(b["peak"], b)
+        r["against"] = "today"
+    else:
+        r = benefits.time_savings(tags(case)["peak"], tags(case), base_peak=b["peak"], base_period_tags=b)
+        r["against"] = "2046 base"
+    r["network"] = case
+    return r
+
+
+def totals(out):
+    tr = out[out.purpose != "households"]
+    hh = out[out.purpose == "households"].set_index("group").trips.astype(float)
+    return {"weekday_transit_trips": tr.transit_trips.astype(float).sum(),
+            "commute_transit_trips": tr[tr.purpose.str.startswith("commute")].transit_trips.astype(float).sum(),
+            "households_no_vehicle": hh["none"], "households_one_vehicle": hh["one"]}
 
 
 def main():
-    workers = next((int(x.split("=")[1]) for x in sys.argv[1:] if x.startswith("--workers=")), 3)
+    a = sys.argv[1:]
+    workers = next((int(x.split("=")[1]) for x in a if x.startswith("--workers=")), 3)
+    cases = next((x.split("=", 1)[1].split(",") for x in a if x.startswith("--cases=")), list(CASES_2046))
+    jobs = [(c, p) for c in cases for p in core.PERIODS if not (TRANSIT / "raw" / f"transit_skims{tags(c)[p]}.csv").exists()]
     with ProcessPoolExecutor(workers) as ex:
-        list(ex.map(network, [p for p in core.PERIODS if not (TRANSIT / "raw" / f"transit_skims{TAGS[p]}.csv").exists()]))
+        list(ex.map(network, jobs))
     print("networks built", flush=True)
 
-    def totals(out):
-        tr = out[out.purpose != "households"]
-        hh = out[out.purpose == "households"].set_index("group").trips.astype(float)
-        return {"weekday_transit_trips": tr.transit_trips.astype(float).sum(),
-                "commute_transit_trips": tr[tr.purpose.str.startswith("commute")].transit_trips.astype(float).sum(),
-                "households_no_vehicle": hh["none"], "households_one_vehicle": hh["one"]}
-
     rows = [dict(network="today", ownership_setting="", **totals(fullday.run("base")))]
-    for level in LEVELS:
-        out = fullday.run(f"n46_{level}", peak_tag=TAGS["peak"], period_tags=TAGS, level=level, write_od=(level == "main"))
-        (FD / f"fullday_n46_{level}.csv").replace(HERE / "results" / f"fullday_2046_{level}.csv")
-        rows.append(dict(network="2046 without Ballard", ownership_setting=level, **totals(out)))
+    for case in cases:
+        for level in LEVELS:
+            out = fullday.run(name(case, level), peak_tag=tags(case)["peak"], period_tags=tags(case), level=level,
+                              write_od=(level == "main"))
+            (FD / f"fullday_{name(case, level)}.csv").replace(HERE / "results" / f"fullday_2046_{case}_{level}.csv")
+            rows.append(dict(network=case, ownership_setting=level, **totals(out)))
     df = pd.DataFrame(rows)
     for c in ("weekday_transit_trips", "commute_transit_trips", "households_no_vehicle"):
-        df[f"{c}_change"] = df[c] - df[c].iloc[0]
-    df["noncommute_transit_trips_change"] = df.weekday_transit_trips_change - df.commute_transit_trips_change
+        df[f"{c}_vs_today"] = df[c] - df[c].iloc[0]
+        base = df[df.network == "base"].set_index("ownership_setting")[c] if "base" in cases else None
+        df[f"{c}_vs_2046_base"] = [(v - base[s]) if base is not None and n not in ("today",) and s in base else None
+                                   for n, s, v in zip(df.network, df.ownership_setting, df[c])]
     df.round(0).to_csv(HERE / "fullday_2046.csv", index=False, lineterminator="\n")
     print(df.round(0).to_string(index=False), flush=True)
 
     with ProcessPoolExecutor(workers) as ex:
-        parts = list(ex.map(route, [(w, p) for w in ("today", "2046") for p in core.PERIODS]))
-    r = pd.concat(parts)
+        parts = list(ex.map(route, [(c, p) for c in ["today"] + cases for p in core.PERIODS]))
+        hours = list(ex.map(saved, cases))
+    r = pd.concat([t for t, _ in parts])
     lines = (r.groupby(["network", "agency_feed", "route", "route_type"]).morning_boardings.sum().unstack("network").fillna(0)
-             .rename(columns={"today": "weekday_boardings_today", "2046": "weekday_boardings_2046"}).reset_index())
-    lines["change"] = lines.weekday_boardings_2046 - lines.weekday_boardings_today
-    lines = lines.sort_values("weekday_boardings_2046", ascending=False)
+             .reset_index())
+    lines = lines[["agency_feed", "route", "route_type", "today"] + cases].sort_values(cases[0], ascending=False)
     lines.round(0).to_csv(HERE / "fullday_2046_lines.csv", index=False, lineterminator="\n")
     print(lines[lines.agency_feed == "sound_transit"].round(0).to_string(index=False))
-    print("all transit boardings", lines.weekday_boardings_today.sum().round(0), lines.weekday_boardings_2046.sum().round(0))
+    st = pd.concat([s for _, s in parts])
+    ble = st.groupby("network").boardings.sum() if len(st) else pd.Series(dtype=float)
+    h = pd.DataFrame(hours)
+    h["ballard_station_weekday_boardings"] = h.network.map(ble).fillna(0).round(0)
+    m = df[df.ownership_setting == "main"].set_index("network")
+    h["net_new_weekday_transit_trips"] = [m.loc[n, "weekday_transit_trips_vs_today"] if n == "base"
+                                          else m.loc[n, "weekday_transit_trips_vs_2046_base"] for n in h.network]
+    cols = ["network", "against", "net_new_weekday_transit_trips", "net_hours", "commute_net_hours", "other_trip_net_hours",
+            "commute_hours_gained", "commute_hours_lost", "other_trip_hours_gained", "other_trip_hours_lost",
+            "ballard_station_weekday_boardings"]
+    h[cols].round(0).to_csv(HERE / "fullday_2046_benefits.csv", index=False, lineterminator="\n")
+    print(h[cols].round(0).to_string(index=False))
 
 
 if __name__ == "__main__":

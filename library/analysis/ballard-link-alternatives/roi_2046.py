@@ -1,0 +1,105 @@
+"""Social return on Ballard Link built on the 2046 Sound Transit network, against that network without it.
+
+Run from the repository folder, after fullday_2046.py:
+
+    python library/analysis/ballard-link-alternatives/roi_2046.py
+
+The same method as roi.py (its pv and evaluate: construction spread over 2032 to 2041, opening 2042, $125 million a year to run,
+$27.68 an hour, 7% over 30 years in the main setting), with benefits measured against the 2046 network without Ballard Link
+instead of today's network (fullday_2046_benefits.csv):
+1. transit riders' net hours saved per weekday;
+2. drivers' hours saved: the rise in transit trips in each part of the day (main car-ownership setting, against the 2046 base)
+   times that part of the day's delay per car trip taken off the road (noncommute_externality.csv), as in roi.py.
+Induced trips are left out: roi.py's main case has none, as the survey shows no more trips where transit access is better.
+
+Capital (billions; the dollar years differ slightly):
+- Ballard to Ballard, either frequency: the preferred alternative's Draft EIS range (2024 dollars, fullday_benefits.csv), as roi.py.
+- Stub from Westlake: the second-tunnel report's total for its Alternative 2, $17.4 to $21.1 billion (2025 dollars; second-tunnel
+  dataset, alternative_costs.csv). It counts the full project less the deferred SODO-Westlake segment, plus a maintenance
+  facility, system upgrades and delay; the same $125 million a year to run is assumed.
+- Seattle Center only: no cost in our documents, so no NPV; the table gives the present value of its benefits.
+
+"Sound Transit 2046 demand" scales benefits by Sound Transit's 2046 forecast at the stations the case has (fullday_stations_vs_
+sound_transit.csv) against our weekday boardings there on the 2046 network. The 2046 network is now in our model, so this ratio
+is the part of the gap left: growth, recovery and the model's own undercount. Writes roi_2046.csv.
+"""
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+HERE = Path(__file__).parent
+ROOT = HERE.parents[2]
+TRANSIT = ROOT / "library" / "maps" / "puget-sound-commute-transit-routes"
+NC = ROOT / "library" / "analysis" / "puget-sound-noncommute-mode-choice"
+sys.path.insert(0, str(HERE))
+import roi  # noqa: E402
+
+PERIODS = ["early", "peak", "midday", "pm", "evening", "night"]
+STUB_COST = (17.4, 21.1)
+CASES = {"ballard": "Ballard Link, every 6 minutes (Sound Transit's plan)", "ballard_9min": "Ballard Link, every 9 minutes",
+         "ballard_seattle_center": "to Seattle Center only, every 6 minutes", "ballard_stub": "stub from Westlake, every 6 minutes"}
+
+
+def drivers_hours(case):
+    tr = lambda n: pd.read_csv(HERE / "results" / f"fullday_2046_{n}_main.csv").pipe(
+        lambda d: d[d.purpose != "households"].groupby("period").transit_trips.sum())
+    dtr = (tr(case) - tr("base")).fillna(0.0)
+    ext = pd.read_csv(NC / "noncommute_externality.csv").set_index("period")
+    return {k: float((dtr * ext[col].reindex(dtr.index).fillna(0.0)).sum() / 60)
+            for k, col in (("model", "delay_saved_min_per_new_transit_trip"), ("low", "delay_saved_min_low"), ("high", "delay_saved_min_high"))}
+
+
+def station_scale(case):
+    """Sound Transit's 2046 boardings at the case's stations over ours on the 2046 network (main setting, whole weekday)."""
+    st = pd.read_csv(HERE / "fullday_stations_vs_sound_transit.csv")
+    st = st[~st.station.str.startswith("all nine")].set_index("station").sound_transit_daily_boardings_2046.astype(float)
+    ours = pd.concat([pd.read_csv(TRANSIT / "raw" / f"stop_boardings_n46_route_{case}_{p}.csv") for p in PERIODS])
+    ours = ours[ours.stop_key.str.contains(r"\((?:CID|DT|SIB|IBB)-", regex=True)]
+    ours = ours.groupby(ours.stop_name.str.replace(r" \(.*\)$", "", regex=True)).boardings.sum()
+    have = [s for s in ours.index if s in st.index]
+    return float(st[have].sum() / ours[have].sum()), int(round(ours[have].sum())), int(st[have].sum())
+
+
+def main():
+    fb = pd.read_csv(HERE / "fullday_2046_benefits.csv").set_index("network")
+    pref = pd.read_csv(HERE / "fullday_benefits.csv").set_index("case").loc["preferred"]
+    eis = tuple(float(x) for x in str(pref.cost_billion_2024).split(" to "))
+    rows = []
+    for case, label in CASES.items():
+        if case not in fb.index:
+            continue
+        cost = {"ballard": eis, "ballard_9min": eis, "ballard_stub": STUB_COST}.get(case)
+        riders = float(fb.loc[case, "net_hours"])
+        drv = drivers_hours(case)
+        scale, ours, st = station_scale(case)
+        settings = {"main": {}, "capital at low end": {"capital": 0}, "capital at high end": {"capital": 1},
+                    "3.1% discount rate": {"rate": "low rate"}, "60 years": {"horizon": "long"},
+                    "with weekends": {"days": "with weekends"}, "Sound Transit 2046 demand": {"scale": scale},
+                    "drivers low": {"drivers": "low"}, "drivers high": {"drivers": "high"},
+                    "favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)":
+                        {"rate": "low rate", "horizon": "long", "days": "with weekends", "scale": scale, "drivers": "high"}}
+        for name, s in settings.items():
+            cap = (cost[s["capital"]] if "capital" in s else sum(cost) / 2) * 1e9 if cost else 0.0
+            hrs = riders + drv[s.get("drivers", "model")]
+            pb, pc, po = roi.evaluate(cap, hrs, roi.RATES[s.get("rate", "main")], roi.HORIZON[s.get("horizon", "main")],
+                                      roi.YEAR_DAYS[s.get("days", "main")], s.get("scale", 1.0), roi.OM["main"])
+            rows.append({"case": label, "setting": name, "capital_billion": f"{cost[0]} to {cost[1]}" if cost else "TODO (not published)",
+                         "transit_riders_hours_per_weekday": round(riders), "drivers_hours_per_weekday": round(drv[s.get("drivers", "model")], 1),
+                         "ballard_station_weekday_boardings": ours, "sound_transit_2046_at_those_stations": st,
+                         "pv_benefits_billion": round(pb / 1e9, 3),
+                         "pv_capital_billion": round(pc / 1e9, 3) if cost else "", "pv_operating_billion": round(po / 1e9, 3),
+                         "npv_billion": round((pb - pc - po) / 1e9, 3) if cost else "",
+                         "benefit_cost_ratio": round(pb / (pc + po), 3) if cost else "",
+                         "break_even_hours_per_weekday": round((pc + po) / (pb / hrs)) if cost and hrs > 0 and pb > 0 else ""})
+        print(label, "riders", round(riders), "drivers", {k: round(v) for k, v in drv.items()}, "scale", round(scale, 2), flush=True)
+    df = pd.DataFrame(rows)
+    df.to_csv(HERE / "roi_2046.csv", index=False, lineterminator="\n")
+    pd.set_option("display.width", 250)
+    print(df[df.setting.isin(["main", "Sound Transit 2046 demand"]) | df.setting.str.startswith("favourable")][
+        ["case", "setting", "transit_riders_hours_per_weekday", "pv_benefits_billion", "npv_billion", "benefit_cost_ratio",
+         "break_even_hours_per_weekday"]].to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,6 @@
+network,against,net_new_weekday_transit_trips,net_hours,commute_net_hours,other_trip_net_hours,commute_hours_gained,commute_hours_lost,other_trip_hours_gained,other_trip_hours_lost,ballard_station_weekday_boardings
+base,today,20484.0,24366.0,14113.0,10253.0,14487.0,-374.0,14607.0,-4354.0,0.0
+ballard,2046 base,8820.0,10700.0,7236.0,3464.0,8064.0,-828.0,7295.0,-3831.0,54956.0
+ballard_9min,2046 base,5650.0,6344.0,2799.0,3546.0,4704.0,-1905.0,6927.0,-3381.0,50445.0
+ballard_seattle_center,2046 base,6590.0,7734.0,6073.0,1661.0,6898.0,-826.0,5166.0,-3505.0,44322.0
+ballard_stub,2046 base,5053.0,5511.0,3264.0,2247.0,3351.0,-87.0,3776.0,-1530.0,48111.0

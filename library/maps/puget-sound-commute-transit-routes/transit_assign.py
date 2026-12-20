@@ -431,10 +431,14 @@ def add_lines(path, stops, routes, patterns, service):
     --more-service (trips_change -1). File, one row per station in order along each line: line, agency, route_type (0 light rail,
     3 bus), order, station, lat, lon, ride_from_prev_min (blank on a line's first row; the same both ways), peak_headway_min (the
     morning and PM peaks), offpeak_headway_min (early, midday and evening), night_headway_min (22:00 to 05:00: the period's length
-    over its trips; blank for no night service). A station is one stop shared by every line that names it, so changing lines
-    there costs only the wait; other stops within the transfer walk are reached on foot as usual. The window's headway is the
-    peak one if the window's midpoint falls in the morning or PM peak, the night one if it falls between 22:00 and 05:00, and
-    otherwise the off-peak one. Returns the added route keys."""
+    over its trips; blank for no night service), and optionally extra_access_min, transfer_to and transfer_extra_min as in
+    new_line. A station is one stop shared by every line that names it, so changing lines there costs only the wait; other stops
+    within the transfer walk are reached on foot as usual. The window's headway is the peak one if the window's midpoint falls in
+    the morning or PM peak, the night one if it falls between 22:00 and 05:00, and otherwise the off-peak one.
+    Shared track: where added light rail lines run from the same station to the same next station, a rider takes whichever train
+    comes first, so the wait there (and the departures counted for other times of day) pools all of them. Without this, three
+    lines every 9 minutes would each be waited for as if alone, though together they run every 3.
+    Returns (added route keys, extra access minutes by stop, (stop name, minutes) extra on transfers by stop)."""
     rows = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
     lines = defaultdict(list)
     for r in rows:
@@ -445,11 +449,12 @@ def add_lines(path, stops, routes, patterns, service):
     band_kind = {"midday": "offpeak", "pm": "peak", "evening": "offpeak", "night": "night",
                  "early": "offpeak", "peak": "peak", "midday_full": "offpeak"}
     bands = list(PERIODS.items()) + list(EXTRA_BANDS.items())
-    keys = []
+    keys, extra, transfer_extra, entries = [], {}, {}, []
     for name, rs in lines.items():
         rs.sort(key=lambda r: int(r["order"]))
         first = rs[0]
         key = f"{first['agency']}:add:{name}"
+        rail = int(first["route_type"]) == 0
         routes[key] = {"agency": first["agency"], "route": name, "type": int(first["route_type"])}
         keys.append(key)
         hw = {k: float(first[f"{k}_headway_min"]) if (first.get(f"{k}_headway_min") or "").strip() else None
@@ -460,17 +465,31 @@ def add_lines(path, stops, routes, patterns, service):
             if k not in stops:
                 stops[k] = (float(r["lat"]), float(r["lon"]))
                 STOP_NAMES[k] = r["station"]
+            if float(r.get("extra_access_min") or 0):
+                extra[k] = float(r["extra_access_min"])
+            if (r.get("transfer_to") or "").strip():
+                transfer_extra[k] = (r["transfer_to"].strip(), float(r.get("transfer_extra_min") or 0))
             seq.append(k)
         ride = np.array([float(r["ride_from_prev_min"]) for r in rs[1:]])
         for d, (s, t) in enumerate(((tuple(seq), ride), (tuple(reversed(seq)), ride[::-1]))):
             if hw[kind]:
-                patterns.append({"route": key, "dir": str(d), "stops": s, "ride": np.maximum(t, 0.2), "headway": hw[kind]})
-            if service is not None:
-                for stop in s[:-1]:
-                    service[(key, str(d), stop)] = [(hi - lo) / hw[band_kind[b]] if hw[band_kind[b]] else 0.0 for b, (lo, hi) in bands]
+                patterns.append({"route": key, "dir": str(d), "stops": s, "ride": np.maximum(t, 0.2), "headway": hw[kind],
+                                 "pool": rail})
+            for a, b in zip(s[:-1], s[1:]):
+                entries.append((key, str(d), a, b, rail,
+                                [(hi - lo) / hw[band_kind[x]] if hw[band_kind[x]] else 0.0 for x, (lo, hi) in bands]))
         print(f"Added line: {name}, {len(seq)} stations, {ride.sum():.1f} minutes end to end, every "
               f"{hw[kind] if hw[kind] else '-'} minutes in this window")
-    return keys
+    pooled = defaultdict(lambda: np.zeros(len(bands)))
+    for key, d, a, b, rail, dep in entries:
+        if rail:
+            pooled[(a, b)] += dep
+    if service is not None:
+        for key, d, a, b, rail, dep in entries:
+            service[(key, d, a)] = list(pooled[(a, b)]) if rail else dep
+    shared = sum(1 for (a, b) in pooled if sum(1 for e in entries if e[4] and e[2] == a and e[3] == b) > 1)
+    print(f"Added lines: {shared} station-to-station stretches shared by more than one light rail line (waits pooled)")
+    return keys, extra, transfer_extra
 
 
 def write_route_headways(path, routes, service):
@@ -612,7 +631,9 @@ def main():
     if args.new_line:
         extra, transfer_extra, new_key = new_line(args.new_line, args.new_line_through, stops, routes, patterns, service)
     if args.add_lines:
-        add_lines(args.add_lines, stops, routes, patterns, service)
+        _, more_extra, more_transfer = add_lines(args.add_lines, stops, routes, patterns, service)
+        extra.update(more_extra)
+        transfer_extra.update(more_transfer)
     patterns = [p for p in patterns if not p.get("removed")]
     used = sorted({s for p in patterns for s in p["stops"] if s in stops})
     patterns = [p for p in patterns if all(s in stops for s in p["stops"])]
@@ -678,9 +699,12 @@ def main():
         edge(SN + b, SN + a, w, 2)
     pnode = []
     pair_trips = defaultdict(float)  # (route, direction, stop, next stop) -> trips in the window on any variant
+    pool_trips = defaultdict(float)  # (stop, next stop) -> trips in the window on added light rail lines (shared track)
     for p in patterns:
         for pair in set(zip(p["stops"][:-1], p["stops"][1:])):
             pair_trips[(p["route"], p["dir"]) + pair] += (WINDOW[1] - WINDOW[0]) / p["headway"]
+            if p.get("pool"):
+                pool_trips[pair] += (WINDOW[1] - WINDOW[0]) / p["headway"]
     for p_i, p in enumerate(patterns):
         base = nxt
         nxt += len(p["stops"])
@@ -689,7 +713,9 @@ def main():
         for k, s in enumerate(p["stops"]):
             s_node = SN + sidx[s]
             if k < len(p["stops"]) - 1:
-                if args.pool_variants:
+                if p.get("pool"):  # added light rail on shared track: whichever line comes first to the next station
+                    wait = min((WINDOW[1] - WINDOW[0]) / pool_trips[(s, p["stops"][k + 1])] / 2, WAIT_CAP)
+                elif args.pool_variants:
                     wait = min((WINDOW[1] - WINDOW[0]) / pair_trips[(p["route"], p["dir"], s, p["stops"][k + 1])] / 2, WAIT_CAP)
                 edge(s_node, base + k, wait, 3, p_i, k)
                 edge(base + k, base + k + 1, float(p["ride"][k]), 4, p_i, k)

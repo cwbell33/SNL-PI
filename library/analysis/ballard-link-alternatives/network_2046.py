@@ -4,8 +4,13 @@ Run from the repository folder, after the 2046 network dataset's locate_stations
 
     python library/analysis/ballard-link-alternatives/network_2046.py
 
-Writes lines/network_2046_base.csv (every Link and Stride line, station by station, with ride times and headways) and
-lines/network_2046_removed.csv (today's routes they replace, for --more-service). Prints each line's end-to-end minutes.
+Writes lines/network_2046_base.csv (every Link and Stride line, station by station, with ride times and headways), one file per
+Ballard Link case on that network (lines/network_2046_ballard*.csv; see CASES_2046) and lines/network_2046_removed.csv (today's
+routes they replace, for --more-service). Prints each line's end-to-end minutes.
+
+Ballard Link cases use the preferred alternative's stations and running times (build_lines.py's lines/preferred.csv): from SODO
+the 1 Line takes the new tunnel through the International District/Chinatown, Midtown, Westlake and on to Ballard, while the 2
+and 3 Lines keep today's tunnel.
 
 Lines (2046 network dataset; second-tunnel dataset for the line structure):
 - 1 Line: Tacoma Dome to Northgate, adding Graham Street. Without the new tunnel it turns at the Northgate pocket track (the
@@ -75,6 +80,21 @@ TWO = (["Downtown Redmond", "Marymoor Village", "Redmond Technology", "Overlake 
 THREE = (["Alaska Junction", "Delridge"] + ONE[ONE.index("SODO"):] + NORTH[1:]
          + ["West Alderwood", "Ash Way", "Mariner", "SW Everett Industrial Center", "SR 526/Evergreen", "Everett Station"])
 REMOVED = [("sound_transit", "1 Line"), ("sound_transit", "2 Line"), ("sound_transit", "N Line"), ("sound_transit", "Shuttle")]
+BALLARD_CASE = "preferred.csv"
+# Networks written: the base without Ballard Link, and Ballard Link cases on it (the preferred alternative's stations).
+CASES_2046 = {
+    "base": {"peak": 9.0},
+    # Sound Transit's plan with the second tunnel: the 1 Line runs through it to Ballard, and with two lines left in today's tunnel
+    # each line can run every 6 minutes (the August 2025 deck's 2039 plan).
+    "ballard": {"peak": 6.0, "ballard_to": "Ballard (IBB-2b)"},
+    # The same lines every 9 minutes, as in the base: what the line adds without the extra trains the tunnel allows.
+    "ballard_9min": {"peak": 9.0, "ballard_to": "Ballard (IBB-2b)"},
+    # The funded first segment, to Seattle Center, every 6 minutes.
+    "ballard_seattle_center": {"peak": 6.0, "ballard_to": "Seattle Center (DT-3a)"},
+    # A stub from a new Westlake station to Ballard every 6 minutes, without the second tunnel downtown (the second-tunnel
+    # report's Alternative 2): the other three lines stay at every 9 minutes and the 1 Line turns at Northgate.
+    "ballard_stub": {"peak": 9.0, "stub_from": "Westlake (DT-3a)", "stub_peak": 6.0},
+}
 
 
 def km(a, b):
@@ -203,21 +223,18 @@ def main():
         ("SODO", "Delridge", "Alaska Junction"): WEST_SEATTLE_MIN,
         ("Columbia City", "Graham Street", "Othello"): ride_today[frozenset(("Columbia City", "Othello"))],
     }
-    rows = []
-
-    def emit(line, agency, rtype, names, pts, rides, hw):
+    def emit(target, line, agency, rtype, names, pts, rides, hw, extras=None):
         for k, (n, p, t) in enumerate(zip(names, pts, rides)):
-            rows.append({"line": line, "agency": agency, "route_type": rtype, "order": k + 1, "station": n,
-                         "lat": f"{p[0]:.6f}", "lon": f"{p[1]:.6f}", "ride_from_prev_min": "" if t is None else f"{t:.2f}",
-                         "peak_headway_min": hw["peak"], "offpeak_headway_min": hw["offpeak"],
-                         "night_headway_min": "" if hw.get("night") is None else f"{hw['night']:.1f}"})
-
-    lhw = dict(LINK_HW, night=link_night)
-    for line, names in (("1 Line", ONE), ("2 Line", TWO), ("3 Line", THREE)):
-        rides = link_line(names)
-        emit(line, "sound_transit", 0, names, [where[n] for n in names], rides, lhw)
+            x = (extras or {}).get(n, {})
+            target.append({"line": line, "agency": agency, "route_type": rtype, "order": k + 1, "station": n,
+                           "lat": f"{p[0]:.6f}", "lon": f"{p[1]:.6f}", "ride_from_prev_min": "" if t is None else f"{t:.2f}",
+                           "peak_headway_min": hw["peak"], "offpeak_headway_min": hw["offpeak"],
+                           "night_headway_min": "" if hw.get("night") is None else f"{hw['night']:.1f}",
+                           "extra_access_min": x.get("extra_access_min", ""), "transfer_to": x.get("transfer_to", ""),
+                           "transfer_extra_min": x.get("transfer_extra_min", "")})
 
     # Stride: today's ST Express times on the same corridors.
+    stride_rows = []
     ct, _ = trips_of(gtfs("community_transit"), {r["route_id"] for r in gtfs("community_transit")("routes.txt")
                                                   if r["route_short_name"] == "535"})
     pt, _ = trips_of(gtfs("pierce_transit"), {r["route_id"] for r in gtfs("pierce_transit")("routes.txt")
@@ -226,14 +243,14 @@ def main():
     p1 = [p for _, _, p in s1]
     t1 = [None, between(pt, "^Bellevue TC", "^Kennydale"), between(pt, "^Kennydale", "^Renton TC"),
           between(pt, "^Renton TC", "^SeaTac Station"), between(pt, "^SeaTac Station", "^Burien TC")]
-    emit("Stride S1", "sound_transit", 3, [n for _, n, _ in s1], p1, t1, STRIDE_HW)
+    emit(stride_rows, "Stride S1", "sound_transit", 3, [n for _, n, _ in s1], p1, t1, STRIDE_HW)
     s2 = sorted(stride["S2"])
     p2 = [p for _, _, p in s2]
     t2 = ([None, between(ct, "^Lynnwood City Center", "^Canyon Park")]
           + split(between(ct, "^Canyon Park", "^Brickyard"), p2[1:4])
           + [between(ct, "^Brickyard", "^Totem Lake")]
           + split(between(ct, "^Totem Lake", "^Bellevue Transit Center"), p2[4:7]))
-    emit("Stride S2", "sound_transit", 3, [n for _, n, _ in s2], p2, t2, STRIDE_HW)
+    emit(stride_rows, "Stride S2", "sound_transit", 3, [n for _, n, _ in s2], p2, t2, STRIDE_HW)
     s3 = sorted(stride["S3"])
     p3 = [p for _, _, p in s3]
     names3 = [n for _, n, _ in s3]
@@ -241,22 +258,55 @@ def main():
     legs = split(S3_MIN, p3[:u + 1])
     speed = sum(km(p, q) for p, q in zip(p3[:u], p3[1:u + 1])) / S3_MIN
     t3 = [None] + legs + [km(p, q) / speed for p, q in zip(p3[u:-1], p3[u + 1:])]
-    emit("Stride S3", "sound_transit", 3, names3, p3, t3, STRIDE_HW)
+    emit(stride_rows, "Stride S3", "sound_transit", 3, names3, p3, t3, STRIDE_HW)
+
+    # Ballard Link: the preferred alternative's new stations and running times (build_lines.py), from SODO.
+    with open(HERE / "lines" / BALLARD_CASE, newline="", encoding="utf-8") as f:
+        ble = list(csv.DictReader(f))
+    ble_names = [r["station"] for r in ble]
+    ble_pts = {r["station"]: (float(r["lat"]), float(r["lon"])) for r in ble}
+    ble_extra = {r["station"]: r for r in ble}
+
+    def network(case):
+        """Rows for one network: the no-Ballard base, or a Ballard case (CASES_2046)."""
+        c = CASES_2046[case]
+        hw = dict(LINK_HW, peak=c["peak"], night=link_night)
+        rows = []
+        one = ONE
+        if c.get("ballard_to"):  # the 1 Line leaves the old route at SODO for the new tunnel
+            new = ble_names[:ble_names.index(c["ballard_to"]) + 1]
+            one = ONE[:ONE.index("SODO") + 1]
+            rides = link_line(one) + [float(r["ride_from_prev_min"]) for r in ble[:len(new)]]
+            pts = [where[n] for n in one] + [ble_pts[n] for n in new]
+            emit(rows, "1 Line", "sound_transit", 0, one + new, pts, rides, hw, ble_extra)
+        else:
+            emit(rows, "1 Line", "sound_transit", 0, one, [where[n] for n in one], link_line(one), hw)
+        for line, names in (("2 Line", TWO), ("3 Line", THREE)):
+            emit(rows, line, "sound_transit", 0, names, [where[n] for n in names], link_line(names), hw)
+        if c.get("stub_from"):  # a line on its own between a new Westlake station and Ballard
+            new = ble_names[ble_names.index(c["stub_from"]):]
+            rides = [None] + [float(r["ride_from_prev_min"]) for r in ble[ble_names.index(c["stub_from"]) + 1:]]
+            emit(rows, "5 Line", "sound_transit", 0, new, [ble_pts[n] for n in new], rides,
+                 dict(LINK_HW, peak=c["stub_peak"], night=link_night), ble_extra)
+        return rows + stride_rows
 
     out = HERE / "lines"
-    with open(out / "network_2046_base.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
+    for case in CASES_2046:
+        rows = network(case)
+        with open(out / f"network_2046_{case}.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        print(case)
+        for line in dict.fromkeys(r["line"] for r in rows):
+            rs = [r for r in rows if r["line"] == line]
+            tot = sum(float(r["ride_from_prev_min"]) for r in rs[1:])
+            print(f"  {line:10s} {rs[0]['station']} to {rs[-1]['station']}: {len(rs)} stations, {tot:.1f} min, every "
+                  f"{rs[0]['peak_headway_min']} at peak, night {rs[0]['night_headway_min'] or 'none'}")
     with open(out / "network_2046_removed.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["agency", "route", "trips_change"])
         w.writerows([a, r, -1] for a, r in REMOVED)
-    for line in dict.fromkeys(r["line"] for r in rows):
-        rs = [r for r in rows if r["line"] == line]
-        tot = sum(float(r["ride_from_prev_min"]) for r in rs[1:])
-        print(f"{line:10s} {rs[0]['station']} to {rs[-1]['station']}: {len(rs)} stations, {tot:.1f} min, every "
-              f"{rs[0]['peak_headway_min']} at peak, night {rs[0]['night_headway_min'] or 'none'}")
 
 
 if __name__ == "__main__":
