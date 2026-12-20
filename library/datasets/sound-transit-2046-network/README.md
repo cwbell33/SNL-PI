@@ -32,8 +32,7 @@ Files:
   - a named OpenStreetMap feature
   - an existing station or transit centre, from the agency's GTFS stops
 
-  Placement is good to about a block. 33 of 42 stations are placed. Not placed:
-  - the seven Everett stations, which have no location source yet
+  Placement is good to about a block. 40 of 42 stations are placed. Not placed:
   - Stride S3's 104th Ave NE and Beardslee Blvd, whose exact spots the folio doesn't give
   - Avalon, which was removed
 
@@ -52,7 +51,7 @@ Limits:
 - **Station locations:**
   - **Tacoma Dome:** the Board's preferred stations in Motion M2025-30 (June 2025): SF 99-352nd, Fife north of 15th St E, Portland Avenue along E 26th St, and Close-to-Sounder at Freighthouse Square.
   - **West Seattle:** the October 2024 fact sheet map shows Delridge near Delridge Way SW and SW Andover St, and Alaska Junction near 41st Ave SW and SW Alaska St. The new SODO station is placed at today's SODO station.
-  - **Everett:** no location yet. The 2026 fact sheet's address returned a web page, not the PDF. The Draft EIS (September 2026) would give them (TODO; ask before downloading).
+  - **Everett:** read off the segment maps in the Draft EIS executive summary (September 2026). The Board has named preferred stations in only three of the seven station segments: West Alderwood (ALD-2D), SW Everett Industrial Center (SWI-1A) and Everett Station (EVT-2C or EVT-3D). For Everett Station we use EVT-2C, on McDougall Ave near 32nd St. In the four segments without a preferred alternative we take the first-numbered one: Ash Way ASH-1A (at the Ash Way Park-and-Ride), Mariner MAR-1B (on 128th St SW), SR 99/Airport Road AIR-1A and SR 526/Evergreen EGN-1A (north side of SR 526). Each segment's options lie within about half a mile of each other, so the choice matters little at tract level.
   - **Portland Avenue:** placed at E 26th St and E Portland Ave, because OpenStreetMap has no E Bay St there to take the midpoint.
   - **Fife:** 59th Ave E appears as "59th Avenue Court East" in OpenStreetMap.
 - **Line structure and headways:** neither is in the plan documents. The line structure after the split (1, 2 and 3 Lines) and the 6-minute peak headways are in the [second-tunnel dataset](../sound-transit-second-downtown-tunnel-assessment/README.md). Everett's 4 to 6 minutes at peak is from its project page.
@@ -82,6 +81,7 @@ Used by: the planned 2046 network for the Ballard Link and full-day work (not ye
 | Graham Street station location, 8-minute peak, 18-minute travel times | https://www.soundtransit.org/system-expansion/graham-street-station | page text | 2026-12-18 | TODO |
 | West Seattle station locations (Delridge near SW Andover St, Alaska Junction near 41st Ave SW), route selected by the Board | Sound Transit, West Seattle Link Extension fact sheet, November 2024 (map dated October 2024), https://soundtransit.org/sites/default/files/documents/west-seattle-link-extension-fact-sheet-en.pdf | Page 1, map | 2026-12-18 | TODO |
 | West Seattle SODO station alternatives | Sound Transit, West Seattle Link Extension Final EIS briefing book, https://soundtransit.org/sites/default/files/documents/WSLE-FEIS-briefing-book-english.pdf | SODO segment alternatives map | 2026-12-18 | TODO |
+| Everett station alternatives, the Board's preferred alternatives (ALD-2D, SWI-1A, EVT-2C or EVT-3D) and the segments without one | Sound Transit, Everett Link Extension Draft EIS, Executive Summary, September 2026, https://www.soundtransit.org/sites/default/files/documents/01-EVLE-DEIS-ExecSummary.pdf | Page ES-5; Figures ES-2 to ES-7 and ES-9 (PDF pages 20, 23, 26, 29, 32, 35, 42) | 2026-12-18 | TODO |
 | Tacoma Dome preferred stations (SF 99-352nd, Fife, Portland Avenue, Close-to-Sounder) | Sound Transit, Motion M2025-30, June 2025, https://www.soundtransit.org/st_sharepoint/download/sites/PRDA/FinalRecords/2025/Motion%20M2025-30.pdf | Staff report pages 2 to 4 of 7 | 2026-12-18 | TODO |
 | SF 99-352nd station between S 352nd and S 356th St; Fife station on 59th Ave E between 12th and 15th St E | Sound Transit, Tacoma Dome Link Extension Draft EIS, Executive Summary, December 2024, https://www.soundtransit.org/sites/default/files/documents/00-TDLE-DEIS-execusummary.pdf | Station table (text extract lines 1045 to 1066) | 2026-12-18 | TODO |
 | Street intersections and named places | OpenStreetMap contributors, Washington extract (Geofabrik), via the tract travel-time dataset | ways and nodes; ODbL | 2026-12-08 | TODO |

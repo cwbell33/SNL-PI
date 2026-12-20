@@ -10,7 +10,7 @@ Needs the osmium package. The place column holds one of:
 - "osm:Name": the mean of the nodes of OpenStreetMap features with that exact name;
 - "gtfs:feed:pattern": the mean of the stops in that agency's GTFS feed whose names match the pattern (an existing station or
   transit centre).
-A station with no place (the Everett stations; Beardslee Blvd on Stride S3; Avalon, removed) is left without coordinates.
+A station with no place (104th Ave NE and Beardslee Blvd on Stride S3; Avalon, removed) is left without coordinates.
 Writes stations_located.csv: stations.csv with lat, lon and how each was found. Good to about a block; the projects' EIS drawings
 would place stations more exactly.
 """
