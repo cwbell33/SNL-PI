@@ -69,7 +69,7 @@ Metro's busiest mostly-Seattle routes ([all 142 routes](route_market_share.csv))
 - **Routing:** the paths take no longer, on average, than the plain shortest path, and every trip that can be routed arrives (tested on three destinations).
 - **Riders by route** ([fit.csv](fit.csv)): sending the model's own transit trips over the same paths and comparing with 98 Metro routes' real 2026 riders gives a rank correlation of 0.91. The previous one-line-only routing gives 0.85 against the same counts. The model's total is 21% too high, so its expected shares run high too; the "against the model" column corrects for this with the median route.
 
-## Limits
+## Limitations
 
 - **Shares are somewhat overstated.** Real riders include trips under 1.5 miles, trips inside one tract, and visitors. The potential leaves these out, along with walking and cycling trips. About 24% of car and transit trips have no transit path at all and are in no route's potential.
 - **Paths matter.** The main figures weight waiting and walking 1.5 times and add 5 minutes per boarding, because that fits real riders better. Clock-only paths give more transfers, so more potential and lower shares: both are in the table.
