@@ -390,6 +390,56 @@ stub with the same split.
   capacity, Beacon Hill to SODO). Sound Transit's plan runs it every 6 (79%). So the base as built here is not one Sound Transit
   could run as is. Against a base with trains split by demand (above), Ballard's benefit is 5 to 8% lower.
 
+### Comparison with other studies (2026-12-20)
+
+Economists who have valued urban transit put US rail well short of its cost, though usually not as far short as our 4 to 5
+cents a dollar. Most of the difference is how costs and time are counted, not the model.
+
+| Study | What it measured | Finding |
+| --- | --- | --- |
+| Severen (2023), *Review of Economics and Statistics* | Los Angeles Metro Rail, with a model of where people live and work | Commuting benefit of $94 million a year by 2000, 12% to 25% of annualised cost (95% range 2% to 64%); congestion, slow adoption and air pollution add at most about $300 million more |
+| Winston and Maheshri (2007), *Journal of Urban Economics* | Each US rail system in 2000: riders' benefit and congestion relief against the agency's deficit | Every system except BART reduces welfare |
+| Tsivanidis (2026), *American Economic Review* | Bogotá's TransMilenio bus rapid transit, whole-city model | Value-of-time calculations capture only 52% (54% in the 2023 draft) of the welfare gain; the system gained more than it cost |
+| Anderson (2014), *American Economic Review* | Los Angeles's 2003 transit strike | Highway delay rose 47% when transit stopped; transit's net benefits are larger than believed |
+| Flyvbjerg, Holm and Buhl (2005), *Journal of the American Planning Association* | Demand forecasts for 210 transport projects | Rail ridership forecasts too high for nine in ten projects, by 106% on average |
+
+**Accounting.** roi.py discounts everything to today at 7%, with construction from 2032 and benefits only from 2042. Severen
+compares one year's benefit with a yearly cost: capital as a 30-year loan at 6% or as 2.5% for ever, plus the operating subsidy.
+In his accounting Ballard Link, on the 2046 network with 2046 homes and jobs and against the base with trains split by demand,
+returns 6.6% (6% over 30 years) to 16.7% (2.5% for ever), against Los Angeles's 12% to 25%
+([compare_studies.py](compare_studies.py), [comparison_with_studies.csv](comparison_with_studies.csv)). The stub returns 4.0% to
+10.0%. The rest of the gap is plausible: Los Angeles's lines were its first rail ($8.7 billion for the system), while Ballard Link
+is one extension, at about $20 billion, where Link and frequent buses already run.
+
+**What each counts as a benefit:**
+
+| | This analysis | Severen | Tsivanidis | Winston and Maheshri |
+| --- | --- | --- | --- | --- |
+| Riders' time and convenience | Yes, every trip purpose, all day | Commutes | Yes | From each system's demand curve |
+| People moving home or job because of the line | No: homes and jobs are fixed (PSRC's forecast does not respond to the line) | Yes | Yes | No |
+| Housing and labour markets responding | No | Yes | Yes | No |
+| Productivity from density | No | Tested, small | Yes, a large share of what time savings miss | No |
+| Road congestion relief | Yes, at each part of the day's average delay per car (2.5 minutes per new peak transit trip) | Upper bound | Tested, little change | Yes |
+| Car ownership responding | Yes | No | No | No |
+| Air pollution | No | Rough estimate | No | No |
+| Cost of raising the subsidy through taxes | No | No | No | Yes (+10.2%) |
+
+**Where this analysis is likely low:**
+- **Relocation and density.** If Tsivanidis's share held here, the full benefit would be about twice the travel-time benefit:
+  about 9% in roi.py's accounting, or about a third in Severen's low-cost one. Ballard Link is a much smaller change than
+  TransMilenio was for Bogotá, so the share missed is likely smaller here.
+- **Road relief.** Anderson's point is that transit riders tend to travel the most congested corridors, so taking one off the
+  road saves more than the average delay this analysis uses. Five times our figure (447 drivers' hours a weekday) would add about 12% to the benefits.
+- **Zoning.** Severen estimates that 10% more housing density near Los Angeles's stations would have doubled its benefits, and
+  Tsivanidis that a well-targeted sale of building rights near stations would have raised the gains by 44% and repaid 6% to
+  23% of construction. That last range is close to the land value estimate for Ballard Link in the
+  [station land value analysis](../link-station-home-prices/README.md). This analysis takes homes and jobs as given, so it
+  cannot value "Ballard Link plus rezoning".
+
+**Where it is generous:** it adds no cost of raising taxes. Fares are left out on both sides (the running cost is gross of
+fares, and riders' benefits are not net of them), where Severen nets fares out of the operating cost. Winston and Maheshri also leave out construction already paid for, which favours rail, and still find
+losses.
+
 ## Local fit
 
 - **Station pattern matches Sound Transit's** ([stations_vs_sound_transit.csv](stations_vs_sound_transit.csv)). Morning commuters on and off at the nine new stations, preferred alternative, against Sound Transit's 2046 daily boardings (Appendix N.1, Tables 3-12 to 3-15):
@@ -460,6 +510,11 @@ stub with the same split.
 
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
+| Los Angeles Metro Rail: $94 million a year in commuting benefits by 2000, 12% to 25% of annualised cost; capital $8.7 billion, annualised at 6% over 30 years or 2.5% for ever, plus a $162 million operating subsidy | Severen, C. (2023), "Commuting, Labor, and Housing Market Effects of Mass Transportation: Welfare and Identification", Review of Economics and Statistics 105(5), 1073-1091, https://econpapers.repec.org/RePEc:tpr:restat:v:105:y:2023:i:5:p:1073-1091; working paper, Federal Reserve Bank of Philadelphia WP 18-14 (revised September 2021), https://www.philadelphiafed.org/-/media/frbp/assets/working-papers/2018/wp18-14r.pdf | Abstract; working paper sections 1 and 7, pp. 2, 21 | 2026-12-20 | TODO |
+| Every US rail system except BART reduces welfare; method (consumer surplus, agency deficit with depreciation, congestion savings, 10.2 cents per dollar cost of public funds) | Winston, C. and Maheshri, V. (2007), "On the social desirability of urban rail transit systems", Journal of Urban Economics 62(2), 362-382; Brookings copy, https://www.brookings.edu/wp-content/uploads/2016/06/08_rail_systems_winston.pdf | Abstract; section 4 and "Externalities" | 2026-12-20 | TODO |
+| Value-of-time calculations capture 52% of TransMilenio's welfare gains (54% in the 2023 draft); gains net of costs; land value capture counterfactual (+44% welfare, 6% to 23% of capital costs) | Tsivanidis, N. (2026), "Evaluating the Impact of Urban Transit Infrastructure: Evidence from Bogotá's TransMilenio", American Economic Review 116(2), 418-63, https://www.aeaweb.org/doi/10.1257/aer.20190874; August 2023 draft | Abstract; draft section 1 | 2026-12-20 | TODO |
+| Highway delay rose 47% when Los Angeles transit stopped; net benefits larger than believed | Anderson, M. L. (2014), "Subways, Strikes, and Slowdowns: The Impacts of Public Transit on Traffic Congestion", American Economic Review 104(9), https://escholarship.org/uc/item/3331j9pr | Abstract | 2026-12-20 | TODO |
+| Rail passenger forecasts overestimated in nine of ten projects, by 106% on average | Flyvbjerg, B., Holm, M. S. and Buhl, S. L. (2005), "How (In)accurate Are Demand Forecasts in Public Works Projects? The Case of Transportation", Journal of the American Planning Association 71(2), 131-146, https://arxiv.org/abs/1303.6654 | Abstract | 2026-12-20 | TODO |
 | Alternatives, stations, connections, capital costs, Sound Transit's 2046 boardings, Westlake to Ballard 14 minutes, deep-station and Westlake transfer times, 137,000 project riders and 15,000 more system trips, comment deadline | [Ballard Link Extension Draft EIS dataset](../../datasets/sound-transit-ballard-link-draft-eis/README.md) | alternatives.csv; stations.csv; st_station_boardings_2046.csv; the dataset's source rows | 2026-12-17 | TODO |
 | Station locations | Draft EIS station descriptions placed on OpenStreetMap (dataset's locate_stations.py) | stations_located.csv | 2026-12-17 | TODO |
 | Mode choice and commuter benefit | This repository: [commute mode-choice model](../puget-sound-commute-mode-choice/README.md), scenario_log.py | log_model_parameters.csv | 2026-12-17 | TODO |
