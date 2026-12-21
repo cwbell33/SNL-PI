@@ -13,7 +13,7 @@ level: regional
 kind: applied
 framework: Frequency-based transit assignment with optimal strategies, which splits riders among routes that share a street
 framework_source: Spiess, H. and Florian, M. (1989), "Optimal strategies: A new assignment model for transit networks", Transportation Research Part B 23(2), 83-102
-code: [trip_tables.py, route_potential.py, ratio_check.py, market_share.py, diagnose.py, route_speeds.py, income_variant.py, corrected_share.py, cline_test.py, cline_package.py, cline_load_check.py]
+code: [trip_tables.py, route_potential.py, ratio_check.py, market_share.py, diagnose.py, route_speeds.py, income_variant.py, corrected_share.py, cline_test.py, cline_package.py, cline_load_check.py, cline_costs.py, ramp_sketch.py]
 ---
 
 ## Bottom line
@@ -27,7 +27,8 @@ code: [trip_tables.py, route_potential.py, ratio_check.py, market_share.py, diag
 - **Why the C Line, 40, 70 and H Line are low:** Partly that error, partly slow trips; not crowding or lateness. After the correction the 70 and H Line are close to typical, and the C Line and 40 carry about 20% to 25% fewer riders than expected.
 - **C Line test:** Faster buses between Avalon Way and South Lake Union would save riders about 290 hours a weekday and pay for themselves if they cost under about $35 million. A third more trips would return about a third of its running cost.
 - **Which C Line fixes:** Recovering half of the delay on five stretches would be worth about $15 million to $17 million to C Line riders and bus budgets, and about $49 million if every bus on those stretches gains too. The West Seattle Bridge to SR 99 approach and 3rd Ave are nearly three quarters of that larger figure.
-- **Still open:** What these fixes would cost and how much time each really recovers. The same test on other routes, and what the 40 gains from the bus lanes finished in October 2026.
+- **What they might cost:** Our rough estimate is $15 million for all five ($7 million to $31 million). Counting every bus that gains, that pays off if at least about a fifth of the lost time is recovered. Counting the C Line alone, it does not quite.
+- **Still open:** How much time each fix really recovers. The same test on other routes, and what the 40 gains from the bus lanes finished in October 2026.
 
 ## Finding
 
@@ -132,7 +133,7 @@ Metro's busiest mostly-Seattle routes ([all 142 routes](route_market_share.csv))
 - **Speed beats frequency on this route.** This holds whichever way paths are chosen and whether or not results are scaled down. The C Line already runs every 8 to 13 minutes.
 - **"Faster" means late-evening running times all day:** 7.4 minutes less each way in the afternoon peak and 3.5 in the morning. That is the most lanes and signal priority could do, because late buses also stop less. 3rd Ave is already a transit street, so much of the delay there may be stops and signals, not traffic.
 - **Results are scaled by 0.61,** because the model has 13,200 C Line boardings and 8,000 are counted. Unscaled, the longer stretch saves 485 hours and breaks even at $51 million; on clock-only paths, scaled, 225 hours and $29 million.
-- **We have no cost estimate for the C Line.** The one comparison found, a 2022 budget of $26.5 million for about 3 miles of lanes on Route 40, comes from a search summary; we could not open the source, and another report puts that project far higher.
+- **Costs** are estimated in "What would the fixes cost?" below. An earlier comparison found, a 2022 budget of $26.5 million for about 3 miles of lanes on Route 40, comes from a search summary; we could not open the source, and another report puts that project far higher.
 - **Break-even** uses 30 years at 7%, $27.68 per rider hour, $271 per bus hour and 250 weekdays. Left out: weekends, better reliability, delay to drivers and freight, new buses, and gains to other routes on the same streets.
 
 ### Which C Line fixes?
@@ -158,6 +159,33 @@ Metro's busiest mostly-Seattle routes ([all 142 routes](route_market_share.csv))
 - **Checks:** recovering all the lost time gives 298 hours, against 294 from the earlier test. Counted riders on board, without the travel model, give 112 hours for the C Line at half recovery, not 142; that breaks even at about $15 million.
 - **Weaker for the other routes:** we assume they lose the same minutes as the C Line on the same stretch, and their riders were not checked against counts.
 
+### What would the fixes cost?
+
+([cline_costs.csv](cline_costs.csv), [cline_cost_comparables.csv](cline_cost_comparables.csv))
+
+**These are our planning-level estimates from comparable projects, not an engineer's or an agency's.**
+
+| Fix | Cost: middle (low to high) | Worth at half the lost time recovered, all buses | Benefits per dollar, half recovered | A quarter recovered |
+| --- | --- | --- | --- | --- |
+| Buses-first signal at the bridge split, northbound | $3.5 million ($1.5 to $7.0 million) | $12.0 million | 2.7 | 1.4 |
+| 3rd Ave: signals and faster boarding | $3.4 million ($1.1 to $12.2 million) | $17.1 million | 4.0 | 2.0 |
+| Avalon Way: queue jumps and short bus lanes | $2.3 million ($0.9 to $4.5 million) | $5.0 million | 1.8 | 0.9 |
+| Westlake Ave: finish and enforce bus lanes | $3.0 million ($1.7 to $4.3 million) | $4.5 million | 1.2 | 0.6 |
+| Blanchard and Lenora: bus priority | $2.5 million ($1.7 to $3.3 million) | $3.6 million | 1.2 | 0.6 |
+| **All five** | **$14.7 million ($6.8 to $31.4 million)** | **$42.2 million** | **2.3** | **1.15** |
+| Instead of the signal: widen the ramp | $26 million ($18 to $38 million) | $12.0 million | 0.4 | 0.2 |
+
+Benefits per dollar include upkeep at 2% of the cost a year. For the C Line alone, all five return 0.8 at half recovered. At the high cost, all five return 1.1 at half recovered and 0.5 at a quarter.
+
+![Concept sketch of a buses-first signal at the West Seattle Bridge split for northbound SR 99](ramp_sketch.png)
+
+- **The gap at the bridge.** The bridge's bus lane runs beside the exit lane to the split. Buses for northbound SR 99 must then join the cars on a one-lane ramp of about 2,400 feet; SR 99's bus lane starts about 800 feet after it. The deck looks 23 to 28 feet wide in aerial photos, too narrow for a second lane.
+- **The idea.** A signal at the split holds cars so buses go first onto a clear ramp. The queue stays on the bridge's exit lane, which is about 2,200 feet long. It needs a traffic and safety study: it would stop cars on a 45 mph bridge, and a longer queue could reach the through lanes. No comparable signal in this setting was found, so its cost is the least certain.
+- **The best evidence is local.** Rainier Ave S got 1.15 miles of bus lane with signals and queue jumps for about $5.8 million and cut transit travel time by 11% to 17%.
+- **SDOT already lists two of these.** An April 2026 memo names Westlake Ave (Stewart to Valley) and Lenora and Blanchard (3rd to Westlake) among candidate transit corridors, with up to $1.5 million a year for the program.
+- **3rd Ave's return is the least sure,** because it already has bus lanes and boarding through all doors, so less may be left to recover.
+- **Left out:** delay to drivers, weekends and reliability.
+
 ## Local fit
 
 - **Trips:** [trip_tables.py](trip_tables.py) reproduces the full-day model's all-mode and transit totals in every part of the day.
@@ -176,7 +204,7 @@ Metro's busiest mostly-Seattle routes ([all 142 routes](route_market_share.csv))
 
 - **The C Line test keeps destinations and cars fixed** and estimates new trips from the model's average response to travel time.
 
-**To rerun:** the full-day model's inputs, `python -m pip install numba`, then `trip_tables.py`, `route_potential.py`, `route_potential.py 1.5,1.5,5`, `ratio_check.py`, the ridership dataset's `fetch.py`, `market_share.py`, `diagnose.py` and `route_speeds.py`. For the correction and the C Line: `income_variant.py`, `trip_tables.py --income`, `route_potential.py 1.5,1.5,5 --income`, `corrected_share.py`, `cline_test.py`, `cline_package.py` and `cline_load_check.py` (about 15 minutes). The model steps take about three minutes on 16 threads.
+**To rerun:** the full-day model's inputs, `python -m pip install numba`, then `trip_tables.py`, `route_potential.py`, `route_potential.py 1.5,1.5,5`, `ratio_check.py`, the ridership dataset's `fetch.py`, `market_share.py`, `diagnose.py` and `route_speeds.py`. For the correction and the C Line: `income_variant.py`, `trip_tables.py --income`, `route_potential.py 1.5,1.5,5 --income`, `corrected_share.py`, `cline_test.py`, `cline_package.py`, `cline_load_check.py`, `cline_costs.py` and `ramp_sketch.py` (about 15 minutes). The model steps take about three minutes on 16 threads.
 
 ## Sources
 
@@ -199,6 +227,14 @@ Metro's busiest mostly-Seattle routes ([all 142 routes](route_market_share.csv))
 | Metro's cost per bus hour, $271 in 2025 | [ntd-king-county-metro-cost-per-hour](../../datasets/ntd-king-county-metro-cost-per-hour/README.md) | MB, DO, cost_per_hour | 2026-12-21 | TODO |
 | Value of riders' time, discount rate and horizon | [Ballard Link analysis](../ballard-link-alternatives/README.md) | roi.py | 2026-12-21 | TODO |
 | Route 40 budget of $26.5 million as of August 2022 | TODO: from a search summary; SDOT presentation to the Transit Advisory Board, 24 May 2023, not opened (the site refused the request) | TODO | 2026-12-21 | TODO |
+| Rainier, Aurora and Denny Way project costs; candidate corridors | Seattle Department of Transportation memo to the Mayor on Executive Order 2026-01, 17 April 2026, https://publicola.com/wp-content/uploads/2026/04/EO-Denny-Implementation-Memo-04_17_2026_Final.pdf | Budget; Appendix C | 2026-12-21 | TODO |
+| Bridge widening $350 to $450 per square foot; barrier $220 to $350 per foot | WSDOT Bridge Design Manual M 23-50.25, https://wsdot.wa.gov/publications/manuals/fulltext/M23-50/chapter12.pdf | Appendix 12.3-A1, page 12-29 | 2026-12-21 | TODO |
+| I-205 bus on shoulder, $2.2 million | Oregon Department of Transportation, https://www.oregon.gov/odot/projects/pages/project-details.aspx?project=23638 | Cost and Funding | 2026-12-21 | TODO |
+| I-5 bus on shoulder $6.13 million; ramp meters $6.11 million | The Columbian, 21 October 2019, https://www.columbian.com/news/2019/oct/21/transportation-projects-subject-wsdot-open-house/ | Project list | 2026-12-21 | TODO |
+| Denny Way bus lane results | Seattle Department of Transportation, 9 December 2026, https://sdotblog.seattle.gov/2026/12/09/denny-way-bus-lane-travel-data/ | Travel times | 2026-12-21 | TODO |
+| 3rd Ave corridor budget, $8.1 million | TODO: Seattle Design Commission minutes, 5 November 2015, from a search summary, not opened | TODO | 2026-12-21 | TODO |
+| Lanes and ramp lengths | OpenStreetMap contributors (ODbL), https://www.openstreetmap.org | Ways listed in ramp_sketch.py | 2026-12-21 | TODO |
+| Ramp width and bus lane markings | Esri World Imagery (Vantor), photos of 5 May 2025 | West Seattle Bridge at SR 99 | 2026-12-21 | TODO |
 | Optimal strategies assignment | Spiess and Florian (1989), https://doi.org/10.1016/0191-2615(89)90034-9 | TODO page (paper not opened) | 2026-12-21 | TODO |
 
 Credits: Transit scheduling, geographic, and real-time data provided by permission of King County. Schedule data from Sound Transit, Community Transit and Pierce Transit, provided "as is".
