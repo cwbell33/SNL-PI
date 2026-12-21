@@ -1,0 +1,11 @@
+stretch,direction,early,peak,midday,pm,evening,night
+bridge_sr99,north,1.2,2.9,1.1,1.9,0.1,0.0
+bridge_sr99,south,0.0,0.8,0.9,1.5,0.9,0.2
+south_lake_union,north,0.5,1.3,0.5,2.2,0.1,0.0
+south_lake_union,south,0.0,0.0,0.9,1.4,1.1,0.3
+denny_to_3rd,north,0.0,0.3,0.2,1.4,0.1,0.0
+denny_to_3rd,south,0.0,0.0,0.2,0.8,0.1,0.0
+third_ave,north,0.0,0.3,1.0,2.0,0.3,0.0
+third_ave,south,0.0,0.0,0.2,1.4,0.1,0.0
+waterfront_avalon,north,0.3,0.8,0.6,0.7,0.4,0.2
+waterfront_avalon,south,0.1,0.6,0.7,1.4,0.7,0.1

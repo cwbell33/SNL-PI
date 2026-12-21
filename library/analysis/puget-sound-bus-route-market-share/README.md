@@ -13,7 +13,7 @@ level: regional
 kind: applied
 framework: Frequency-based transit assignment with optimal strategies, which splits riders among routes that share a street
 framework_source: Spiess, H. and Florian, M. (1989), "Optimal strategies: A new assignment model for transit networks", Transportation Research Part B 23(2), 83-102
-code: [trip_tables.py, route_potential.py, ratio_check.py, market_share.py, diagnose.py, route_speeds.py, income_variant.py, corrected_share.py, cline_test.py]
+code: [trip_tables.py, route_potential.py, ratio_check.py, market_share.py, diagnose.py, route_speeds.py, income_variant.py, corrected_share.py, cline_test.py, cline_package.py, cline_load_check.py]
 ---
 
 ## Bottom line
@@ -26,7 +26,8 @@ code: [trip_tables.py, route_potential.py, ratio_check.py, market_share.py, diag
 - **Model error found (2026-12-21):** The model sends about 3.6 times too many non-commute trip ends to downtown and South Lake Union. Corrected, the C Line's share is 7.7%, the 40's 7.8%, the 70's 12.0% and the H Line's 6.8%. The tables below, apart from the two sections on the correction and the C Line, are from before it.
 - **Why the C Line, 40, 70 and H Line are low:** Partly that error, partly slow trips; not crowding or lateness. After the correction the 70 and H Line are close to typical, and the C Line and 40 carry about 20% to 25% fewer riders than expected.
 - **C Line test:** Faster buses between Avalon Way and South Lake Union would save riders about 290 hours a weekday and pay for themselves if they cost under about $35 million. A third more trips would return about a third of its running cost.
-- **Still open:** The same test on other routes, and what the 40 gains from the bus lanes finished in October 2026.
+- **Which C Line fixes:** Recovering half of the delay on five stretches would be worth about $15 million to $17 million to C Line riders and bus budgets, and about $49 million if every bus on those stretches gains too. The West Seattle Bridge to SR 99 approach and 3rd Ave are nearly three quarters of that larger figure.
+- **Still open:** What these fixes would cost and how much time each really recovers. The same test on other routes, and what the 40 gains from the bus lanes finished in October 2026.
 
 ## Finding
 
@@ -134,6 +135,29 @@ Metro's busiest mostly-Seattle routes ([all 142 routes](route_market_share.csv))
 - **We have no cost estimate for the C Line.** The one comparison found, a 2022 budget of $26.5 million for about 3 miles of lanes on Route 40, comes from a search summary; we could not open the source, and another report puts that project far higher.
 - **Break-even** uses 30 years at 7%, $27.68 per rider hour, $271 per bus hour and 250 weekdays. Left out: weekends, better reliability, delay to drivers and freight, new buses, and gains to other routes on the same streets.
 
+### Which C Line fixes?
+
+([cline_package.csv](cline_package.csv), [cline_stretches.csv](cline_stretches.csv), [cline_load_check.csv](cline_load_check.csv))
+
+"Lost" time is the scheduled time beyond late-evening trips, in each part of the day. The test gives back a share of it on five stretches between Avalon Way and Valley St. **The shares are our assumptions, not engineering estimates.** "All buses" adds Metro routes that run between the same stops or cross from West Seattle to Alaskan Way & Jackson St.
+
+| Half the lost time recovered on | Hours saved per weekday, C Line only | All buses there | Breaks even at, C Line only | All buses there |
+| --- | --- | --- | --- | --- |
+| West Seattle Bridge, SR 99 and Alaskan Way | 71 | 171 | $7.8 million | $18.9 million |
+| 3rd Ave, Columbia St to Virginia St | 18 | 130 | $2.5 million | $17.1 million |
+| Waterfront and Avalon Way | 35 | 44 | $3.9 million | $5.0 million |
+| South Lake Union, Denny Way to Valley St | 5 | 30 | $1.6 million | $4.5 million |
+| Denny Way to 3rd & Virginia | 9 | 31 | $1.3 million | $3.6 million |
+| **All five** | **142** | **408** | **$17.4 million** | **$49.3 million** |
+| All five, a quarter recovered | 69 | 201 | $8.5 million | $24.4 million |
+| All five, three quarters recovered | 218 | 619 | $26.5 million | $74.4 million |
+
+- **The bridge approach comes first either way.** It gains the most for the C Line alone, and the H Line and 125 share it.
+- **3rd Ave matters for every route, not for the C Line.** It is small for the C Line and second largest for all buses.
+- **South Lake Union is small for the C Line,** because buses are emptier near the end of the line.
+- **Checks:** recovering all the lost time gives 298 hours, against 294 from the earlier test. Counted riders on board, without the travel model, give 112 hours for the C Line at half recovery, not 142; that breaks even at about $15 million.
+- **Weaker for the other routes:** we assume they lose the same minutes as the C Line on the same stretch, and their riders were not checked against counts.
+
 ## Local fit
 
 - **Trips:** [trip_tables.py](trip_tables.py) reproduces the full-day model's all-mode and transit totals in every part of the day.
@@ -152,7 +176,7 @@ Metro's busiest mostly-Seattle routes ([all 142 routes](route_market_share.csv))
 
 - **The C Line test keeps destinations and cars fixed** and estimates new trips from the model's average response to travel time.
 
-**To rerun:** the full-day model's inputs, `python -m pip install numba`, then `trip_tables.py`, `route_potential.py`, `route_potential.py 1.5,1.5,5`, `ratio_check.py`, the ridership dataset's `fetch.py`, `market_share.py`, `diagnose.py` and `route_speeds.py`. For the correction and the C Line: `income_variant.py`, `trip_tables.py --income`, `route_potential.py 1.5,1.5,5 --income`, `corrected_share.py` and `cline_test.py` (about eight minutes). The model steps take about three minutes on 16 threads.
+**To rerun:** the full-day model's inputs, `python -m pip install numba`, then `trip_tables.py`, `route_potential.py`, `route_potential.py 1.5,1.5,5`, `ratio_check.py`, the ridership dataset's `fetch.py`, `market_share.py`, `diagnose.py` and `route_speeds.py`. For the correction and the C Line: `income_variant.py`, `trip_tables.py --income`, `route_potential.py 1.5,1.5,5 --income`, `corrected_share.py`, `cline_test.py`, `cline_package.py` and `cline_load_check.py` (about 15 minutes). The model steps take about three minutes on 16 threads.
 
 ## Sources
 
