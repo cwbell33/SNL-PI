@@ -39,7 +39,8 @@ sys.path.insert(0, str(HERE))
 import roi  # noqa: E402
 
 PERIODS = ["early", "peak", "midday", "pm", "evening", "night"]
-LU = "_lu46" if "--land-use=2046" in sys.argv else ""
+LU = ("_lu46" + next((f"_{x.split('=', 1)[1]}" for x in sys.argv[1:] if x.startswith("--zoning=")), "")
+      if "--land-use=2046" in sys.argv else "")  # --zoning=<name>: a zoning scenario run of fullday_2046.py
 AGAINST = next((x.split("=", 1)[1] for x in sys.argv[1:] if x.startswith("--against=")), "base")
 SUF = "" if AGAINST == "base" else f"_vs_{AGAINST}"
 STUB_COST = (17.4, 21.1)

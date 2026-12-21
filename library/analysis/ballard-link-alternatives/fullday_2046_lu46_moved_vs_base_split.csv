@@ -1,0 +1,8 @@
+network,ownership_setting,weekday_transit_trips,commute_transit_trips,households_no_vehicle,households_one_vehicle,weekday_transit_trips_vs_today,weekday_transit_trips_vs_2046_base,commute_transit_trips_vs_today,commute_transit_trips_vs_2046_base,households_no_vehicle_vs_today,households_no_vehicle_vs_2046_base
+today,,533354.0,122781.0,206014.0,724598.0,0.0,,0.0,,0.0,
+base_split,main,562811.0,135607.0,210384.0,729043.0,29457.0,0.0,12827.0,0.0,4370.0,0.0
+base_split,high,568293.0,138843.0,224370.0,742123.0,34939.0,0.0,16063.0,0.0,18355.0,0.0
+base_split,low,561134.0,134608.0,206014.0,724598.0,27781.0,0.0,11828.0,0.0,0.0,0.0
+ballard,main,576454.0,141368.0,211994.0,729883.0,43100.0,13643.0,18587.0,5761.0,5980.0,1610.0
+ballard,high,583486.0,145836.0,231185.0,745064.0,50133.0,15194.0,23055.0,6993.0,25170.0,6815.0
+ballard,low,574328.0,139991.0,206014.0,724598.0,40975.0,13194.0,17210.0,5383.0,0.0,0.0

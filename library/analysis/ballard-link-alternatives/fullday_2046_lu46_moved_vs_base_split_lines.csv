@@ -1,0 +1,233 @@
+agency_feed,route,route_type,today,base_split,ballard
+sound_transit,3 Line,0,0.0,175239.0,179097.0
+sound_transit,1 Line,0,57943.0,68455.0,148923.0
+sound_transit,2 Line,0,121430.0,57412.0,63637.0
+king_county_metro,E Line,3,49287.0,46548.0,37237.0
+king_county_metro,D Line,3,30374.0,29701.0,19588.0
+king_county_metro,40,3,22007.0,23278.0,12468.0
+king_county_metro,545,3,29782.0,18438.0,17467.0
+king_county_metro,8,3,17465.0,16136.0,14041.0
+king_county_metro,H Line,3,16140.0,13442.0,13116.0
+king_county_metro,G Line,3,15682.0,12702.0,11287.0
+king_county_metro,B Line,3,12706.0,12614.0,12029.0
+sound_transit,T Line,0,7627.0,11295.0,11288.0
+king_county_metro,255,3,10592.0,10582.0,10085.0
+king_county_metro,C Line,3,18231.0,10221.0,7514.0
+pierce_transit,3,3,10157.0,9996.0,10032.0
+sound_transit,S Line,2,9850.0,9524.0,9224.0
+king_county_metro,70,3,11892.0,9326.0,9108.0
+king_county_metro,44,3,9186.0,9104.0,9525.0
+seattle_monorail,Monorail,12,4934.0,9032.0,1259.0
+king_county_metro,62,3,8903.0,9014.0,9549.0
+king_county_metro,South Lake Union Streetcar,0,3280.0,8937.0,0.0
+king_county_metro,160,3,8483.0,8891.0,8927.0
+sound_transit,Stride S2,3,0.0,8708.0,8908.0
+king_county_metro,F Line,3,8330.0,8675.0,9163.0
+community_transit,Swift Blue,3,9761.0,8253.0,8245.0
+king_county_metro,5,3,8851.0,8198.0,8776.0
+king_county_metro,4,3,8581.0,8147.0,7357.0
+king_county_metro,72,3,9547.0,7991.0,8186.0
+king_county_metro,7,3,10621.0,7954.0,8163.0
+king_county_metro,240,3,7794.0,7922.0,7942.0
+king_county_metro,77,3,6950.0,7656.0,7773.0
+king_county_metro,270,3,7633.0,7190.0,6562.0
+king_county_metro,60,3,9281.0,7087.0,7901.0
+king_county_metro,50,3,8133.0,6996.0,7062.0
+king_county_metro,269,3,6496.0,6821.0,6914.0
+king_county_metro,128,3,6405.0,6697.0,6674.0
+sound_transit,Stride S3,3,0.0,6689.0,6791.0
+king_county_metro,A Line,3,7199.0,6604.0,6615.0
+pierce_transit,1,3,6565.0,6597.0,6614.0
+king_county_metro,250,3,6830.0,6313.0,6199.0
+sound_transit,Stride S1,3,0.0,5762.0,5908.0
+everett_transit,7,3,5809.0,5548.0,5641.0
+king_county_metro,101,3,6953.0,5522.0,5742.0
+king_county_metro,45,3,5361.0,5009.0,4968.0
+king_county_metro,36,3,7101.0,4962.0,4978.0
+king_county_metro,65,3,4521.0,4904.0,4929.0
+king_county_metro,181,3,4242.0,4823.0,4864.0
+community_transit,Swift Green,3,3958.0,4581.0,4575.0
+king_county_metro,49,3,4116.0,4538.0,4536.0
+king_county_metro,164,3,3845.0,4534.0,4604.0
+king_county_metro,556,3,4249.0,4461.0,4367.0
+king_county_metro,161,3,4014.0,4415.0,4346.0
+king_county_metro,124,3,4214.0,4342.0,3881.0
+king_county_metro,31,3,3908.0,4191.0,2960.0
+king_county_metro,106,3,3639.0,4002.0,4049.0
+pierce_transit,594,3,4384.0,4002.0,4082.0
+king_county_metro,61,3,3184.0,3793.0,3522.0
+king_county_metro,75,3,3456.0,3760.0,3218.0
+king_county_metro,333,3,3092.0,3671.0,3699.0
+king_county_metro,48,3,4138.0,3571.0,3684.0
+king_county_metro,111,3,3215.0,3505.0,3646.0
+community_transit,120,3,3541.0,3366.0,3398.0
+community_transit,Swift Orange,3,8879.0,3222.0,3185.0
+king_county_metro,168,3,3125.0,3177.0,3194.0
+pierce_transit,2,3,3099.0,3130.0,3144.0
+king_county_metro,331,3,4339.0,2963.0,2991.0
+king_county_metro,107,3,2487.0,2828.0,2846.0
+community_transit,202,3,2896.0,2788.0,2725.0
+pierce_transit,4,3,2756.0,2778.0,2798.0
+community_transit,201,3,3092.0,2744.0,2761.0
+king_county_metro,24,3,2671.0,2687.0,3048.0
+king_county_metro,21,3,3611.0,2599.0,2348.0
+king_county_metro,1,3,2710.0,2575.0,1649.0
+king_county_metro,245,3,2680.0,2506.0,2438.0
+king_county_metro,542,3,2050.0,2503.0,2448.0
+king_county_metro,348,3,2041.0,2429.0,2455.0
+king_county_metro,67,3,2986.0,2279.0,2355.0
+pierce_transit,402,3,2055.0,2148.0,2162.0
+king_county_metro,222,3,2130.0,2138.0,2140.0
+king_county_metro,166,3,1873.0,2137.0,2136.0
+king_county_metro,First Hill Streetcar,0,1755.0,2127.0,2131.0
+king_county_metro,14,3,2856.0,2106.0,2019.0
+pierce_transit,48,3,2027.0,2082.0,2088.0
+king_county_metro,32,3,2047.0,2045.0,2055.0
+community_transit,121,3,1708.0,2039.0,2052.0
+king_county_metro,150,3,3871.0,2039.0,2128.0
+king_county_metro,345,3,1788.0,2039.0,2109.0
+king_county_metro,225,3,1998.0,2017.0,2004.0
+king_county_metro,903,3,1981.0,2012.0,2013.0
+king_county_metro,11,3,1957.0,1975.0,1961.0
+pierce_transit,574,3,4512.0,1939.0,2109.0
+community_transit,512,3,4635.0,1923.0,1860.0
+pierce_transit,578,3,3947.0,1841.0,1821.0
+king_county_metro,930,3,1910.0,1831.0,1835.0
+community_transit,130,3,1721.0,1822.0,1892.0
+everett_transit,29,3,1896.0,1772.0,1737.0
+king_county_metro,226,3,1695.0,1766.0,1782.0
+pierce_transit,560,3,3199.0,1705.0,1693.0
+king_county_metro,28,3,2123.0,1704.0,1362.0
+community_transit,112,3,1465.0,1677.0,1721.0
+king_county_metro,220,3,1498.0,1624.0,1645.0
+king_county_metro,183,3,1463.0,1619.0,1613.0
+king_county_metro,131,3,1365.0,1532.0,1603.0
+king_county_metro,203,3,1436.0,1526.0,1555.0
+king_county_metro,182,3,1506.0,1445.0,1443.0
+pierce_transit,400,3,1369.0,1411.0,1419.0
+community_transit,209,3,1367.0,1397.0,1407.0
+community_transit,166,3,1197.0,1373.0,1387.0
+community_transit,532,3,2529.0,1348.0,1318.0
+pierce_transit,590,3,4135.0,1296.0,1337.0
+king_county_metro,215,3,1217.0,1296.0,1301.0
+king_county_metro,33,3,1410.0,1289.0,281.0
+king_county_metro,204,3,1159.0,1261.0,1273.0
+king_county_metro,256,3,2180.0,1254.0,603.0
+pierce_transit,41,3,1238.0,1240.0,1238.0
+pierce_transit,202,3,1209.0,1219.0,1221.0
+pierce_transit,28,3,1180.0,1208.0,1209.0
+king_county_metro,132,3,1476.0,1208.0,1223.0
+pierce_transit,206,3,1169.0,1187.0,1190.0
+pierce_transit,42,3,1163.0,1173.0,1175.0
+pierce_transit,57,3,1088.0,1146.0,1132.0
+pierce_transit,53,3,1106.0,1133.0,1141.0
+king_county_metro,239,3,1672.0,1127.0,1116.0
+king_county_metro,223,3,1037.0,1126.0,1147.0
+community_transit,119,3,1098.0,1124.0,1132.0
+king_county_metro,931,3,976.0,1061.0,1048.0
+community_transit,103,3,954.0,1051.0,1058.0
+king_county_metro,906,3,1094.0,1032.0,1038.0
+pierce_transit,10,3,1059.0,1016.0,1019.0
+pierce_transit,501,3,1224.0,998.0,999.0
+king_county_metro,148,3,846.0,959.0,965.0
+king_county_metro,224,3,918.0,948.0,950.0
+king_county_metro,522,3,2979.0,947.0,948.0
+community_transit,101,3,1100.0,942.0,939.0
+everett_transit,12,3,967.0,935.0,967.0
+pierce_transit,212,3,914.0,934.0,938.0
+king_county_metro,105,3,1044.0,932.0,937.0
+community_transit,510,3,1723.0,922.0,900.0
+pierce_transit,11,3,870.0,903.0,913.0
+king_county_metro,187,3,837.0,886.0,892.0
+pierce_transit,214,3,847.0,862.0,864.0
+king_county_metro,365,3,487.0,846.0,821.0
+king_county_metro,156,3,815.0,845.0,848.0
+king_county_metro,125,3,676.0,809.0,1012.0
+king_county_metro,915,3,778.0,806.0,804.0
+pierce_transit,100,3,738.0,750.0,755.0
+community_transit,280,3,684.0,747.0,757.0
+king_county_metro,907,3,743.0,718.0,726.0
+community_transit,535,3,3755.0,714.0,707.0
+community_transit,222,3,692.0,711.0,715.0
+king_county_metro,902,3,688.0,709.0,709.0
+community_transit,117,3,890.0,694.0,694.0
+king_county_metro,118,3,672.0,678.0,674.0
+king_county_metro,249,3,591.0,675.0,708.0
+king_county_metro,3,3,781.0,674.0,682.0
+community_transit,904,3,607.0,674.0,704.0
+community_transit,114,3,669.0,648.0,644.0
+community_transit,905,3,600.0,647.0,653.0
+king_county_metro,975,4,589.0,596.0,592.0
+king_county_metro,102,3,533.0,582.0,594.0
+pierce_transit,16,3,559.0,571.0,571.0
+community_transit,271,3,546.0,558.0,562.0
+pierce_transit,STCL,3,413.0,547.0,554.0
+king_county_metro,917,3,510.0,541.0,542.0
+king_county_metro,2,3,545.0,518.0,456.0
+pierce_transit,52,3,556.0,501.0,516.0
+king_county_metro,566,3,1190.0,489.0,483.0
+pierce_transit,45,3,458.0,461.0,461.0
+king_county_metro,12,3,889.0,459.0,519.0
+community_transit,901,3,536.0,457.0,470.0
+everett_transit,3,3,412.0,441.0,442.0
+community_transit,109,3,372.0,428.0,428.0
+pierce_transit,592,3,495.0,414.0,311.0
+community_transit,220,3,383.0,411.0,416.0
+community_transit,102,3,378.0,411.0,424.0
+pierce_transit,55,3,405.0,407.0,407.0
+king_county_metro,630,3,398.0,405.0,415.0
+king_county_metro,Valley Shuttle,3,349.0,362.0,363.0
+pierce_transit,54,3,364.0,360.0,360.0
+king_county_metro,153,3,277.0,348.0,358.0
+king_county_metro,346,3,440.0,307.0,294.0
+king_county_metro,184,3,260.0,272.0,273.0
+pierce_transit,595,3,391.0,248.0,253.0
+king_county_metro,631,3,221.0,240.0,241.0
+king_county_metro,231,3,308.0,224.0,215.0
+everett_transit,2,3,144.0,221.0,208.0
+king_county_metro,121,3,266.0,212.0,210.0
+community_transit,903,3,221.0,209.0,215.0
+community_transit,908,3,391.0,204.0,217.0
+community_transit,106,3,195.0,197.0,200.0
+community_transit,240,3,172.0,184.0,187.0
+king_county_metro,230,3,264.0,156.0,156.0
+king_county_metro,22,3,152.0,155.0,153.0
+everett_transit,19,3,135.0,134.0,134.0
+everett_transit,18,3,138.0,123.0,122.0
+community_transit,909,3,58.0,121.0,125.0
+king_county_metro,57,3,395.0,110.0,84.0
+king_county_metro,635,3,103.0,108.0,108.0
+pierce_transit,497,3,92.0,103.0,104.0
+everett_transit,8,3,95.0,101.0,98.0
+king_county_metro,9,3,144.0,100.0,105.0
+king_county_metro,775,3,84.0,84.0,84.0
+king_county_metro,322,3,273.0,79.0,10.0
+community_transit,270,3,71.0,74.0,75.0
+king_county_metro,17,3,72.0,73.0,4.0
+king_county_metro,914,3,66.0,70.0,70.0
+king_county_metro,119,3,67.0,69.0,69.0
+pierce_transit,596,3,56.0,65.0,67.0
+king_county_metro,79,3,87.0,60.0,59.0
+king_county_metro,13,3,59.0,59.0,321.0
+community_transit,111,3,50.0,59.0,62.0
+king_county_metro,973,4,73.0,53.0,34.0
+king_county_metro,547,3,78.0,53.0,53.0
+everett_transit,4,3,50.0,45.0,48.0
+pierce_transit,409,3,74.0,42.0,43.0
+king_county_metro,Duvall-Monroe Shuttle,3,42.0,41.0,40.0
+king_county_metro,43,3,34.0,37.0,38.0
+pierce_transit,500,3,1001.0,36.0,36.0
+pierce_transit,577,3,39.0,34.0,34.0
+king_county_metro,10,3,38.0,26.0,25.0
+community_transit,513,3,743.0,20.0,16.0
+community_transit,907,3,15.0,11.0,12.0
+king_county_metro,303,3,19.0,8.0,4.0
+king_county_metro,193,3,12.0,8.0,9.0
+community_transit,230,3,1.0,1.0,1.0
+king_county_metro,56,3,14.0,1.0,2.0
+pierce_transit,597,3,32.0,1.0,8.0
+king_county_metro,27,3,16.0,0.0,0.0
+king_county_metro,988,3,2.0,0.0,0.0
+king_county_metro,987,3,2.0,0.0,0.0
+king_county_metro,981,3,13.0,0.0,0.0
+sound_transit,N Line,2,67.0,0.0,0.0

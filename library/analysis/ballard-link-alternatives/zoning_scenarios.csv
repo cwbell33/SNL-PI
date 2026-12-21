@@ -1,0 +1,11 @@
+kind,measure,station,station_area_tracts,scenario_increase,ring_tracts,station_area_share_before,station_area_share_after
+homes,households,Ballard (IBB-2b),3,2009,,,
+homes,households,Interbay (IBB-2b),1,1807,,,
+homes,households,Seattle Center (DT-3a),5,1919,,,
+homes,households,South Lake Union (DT-3a),5,1615,,,
+homes,households,Denny (DT-3a),6,1872,,,
+homes,households,all,15,7607,43.0,0.507,0.686
+jobs,jobs,Smith Cove (SIB-1),2,2437,,,
+jobs,jobs,Interbay (IBB-2b),1,1371,,,
+jobs,jobs,Ballard (IBB-2b),3,1524,,,
+jobs,jobs,all,6,5332,37.0,0.215,0.394

@@ -1,0 +1,3 @@
+network,against,net_new_weekday_transit_trips,net_hours,commute_net_hours,other_trip_net_hours,commute_hours_gained,commute_hours_lost,other_trip_hours_gained,other_trip_hours_lost,ballard_station_weekday_boardings
+base_split,today,29466.0,35479.0,19625.0,15854.0,20154.0,-529.0,22310.0,-6456.0,0.0
+ballard,base_split,13893.0,16049.0,8666.0,7383.0,10221.0,-1555.0,12780.0,-5397.0,86550.0

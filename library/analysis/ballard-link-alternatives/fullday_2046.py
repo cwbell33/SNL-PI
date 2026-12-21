@@ -5,7 +5,8 @@ Run from the repository folder, after network_2046.py and the full-day model's f
     python library/analysis/ballard-link-alternatives/fullday_2046.py [--workers=3] [--cases=base,ballard] [--land-use=2046]
 
 With --against=base_split the cases are measured against that network instead of "base" (it must be among --cases), and
-the three summary tables gain "_vs_base_split". With --land-use=2046 every step uses 2046 homes and jobs (PSRC's LUV-it growth added to today's; the full-day model's
+the three summary tables gain "_vs_base_split". With --land-use=2046 --zoning=<name> the 2046 homes and jobs also carry a zoning scenario (zoning_scenarios.py) and names gain
+"_lu46_<name>". With --land-use=2046 every step uses 2046 homes and jobs (PSRC's LUV-it growth added to today's; the full-day model's
 landuse.py) instead of today's, "today" means today's network with 2046 homes and jobs, and every output name gains "_lu46".
 
 For each network in network_2046.py's CASES_2046 (lines/network_2046_<case>.csv):
@@ -45,8 +46,11 @@ AGAINST = "base"  # the network the Ballard cases are measured against (--agains
 
 
 def use_land(lu):
+    """lu is "" (today's homes and jobs), "_lu46" (PSRC's 2046) or "_lu46_<zoning>" (2046 with a zoning scenario,
+    zoning_scenarios.py's raw/zoning_<zoning>.csv)."""
     if lu:
-        core.set_land_use("2046")
+        zoning = lu[len("_lu46_"):] if lu.startswith("_lu46_") else ""
+        core.set_land_use("2046" + (f":{HERE / 'raw' / f'zoning_{zoning}.csv'}" if zoning else ""))
 
 
 def net(case):
@@ -64,7 +68,7 @@ def name(case, level, lu=None):
 
 
 def today_name(lu):
-    return "lu46_today" if lu else "base"
+    return f"{lu.lstrip('_')}_today" if lu else "base"
 
 
 def run(cmd):
@@ -130,7 +134,8 @@ def main():
     AGAINST = next((x.split("=", 1)[1] for x in a if x.startswith("--against=")), "base")
     suf = "" if AGAINST == "base" else f"_vs_{AGAINST}"
     if "--land-use=2046" in a:
-        LU = "_lu46"
+        zoning = next((x.split("=", 1)[1] for x in a if x.startswith("--zoning=")), "")
+        LU = "_lu46" + (f"_{zoning}" if zoning else "")
         use_land(LU)
     workers = next((int(x.split("=")[1]) for x in a if x.startswith("--workers=")), 3)
     cases = next((x.split("=", 1)[1].split(",") for x in a if x.startswith("--cases=")), list(CASES_2046))

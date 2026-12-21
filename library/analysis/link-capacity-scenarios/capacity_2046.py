@@ -42,7 +42,8 @@ BALLARD_PART = {"Westlake (DT-3a)", "Denny (DT-3a)", "South Lake Union (DT-3a)",
 NORTH_TRUNK = ONE[ONE.index("Westlake"):]  # Westlake to Northgate
 SOUTH = ONE[:ONE.index("SODO")]
 LIGHT_RAIL = ("1 Line", "2 Line", "3 Line", "5 Line")
-LU = "_lu46" if "--land-use=2046" in sys.argv else ""
+LU = ("_lu46" + next((f"_{x.split('=', 1)[1]}" for x in sys.argv[1:] if x.startswith("--zoning=")), "")
+      if "--land-use=2046" in sys.argv else "")  # --zoning=<name>: a zoning scenario run of fullday_2046.py
 
 
 def kind(a, b):

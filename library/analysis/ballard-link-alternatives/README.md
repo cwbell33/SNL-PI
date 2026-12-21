@@ -390,6 +390,49 @@ stub with the same split.
   capacity, Beacon Hill to SODO). Sound Transit's plan runs it every 6 (79%). So the base as built here is not one Sound Transit
   could run as is. Against a base with trains split by demand (above), Ballard's benefit is 5 to 8% lower.
 
+### Zoning near the Ballard Link stations (2026-12-21)
+
+**What Seattle plans.** No station-area rezone exists yet: the City's station area planning for Ballard Link "will start after
+station locations are finalized". Current and draft policy points housing and jobs to different stations:
+- **Smith Cove:** the draft BINMIC subarea plan (June 2026) would "Maintain Industry and Innovation zoning in the vicinity of the
+  future Sound Transit light rail stations at Smith Cove and Ballard" (policy BLU 3.1), and "Residential uses are not
+  permitted in the II zone". The 26-acre Interbay Armory site is to redevelop with industry (Comprehensive Plan LU 13.26).
+- **Interbay (Dravus):** light industry, arts and indoor sports near the station (BLU 3.2); the One Seattle Plan designates a
+  new Dravus Neighborhood Center next to it.
+- **Ballard:** reclassified as a Regional Center; its subarea plan is due in 2028. Industrial land west of the station could
+  change only with "no net-loss of industrial land" in the BINMIC (BLU 3.5).
+- **Seattle Center:** the Uptown Regional Center is to be expanded to half a mile around the station; South Lake Union and
+  Denny lie in Regional Centers already zoned for towers.
+- **State law:** HB 1491 (Chapter 267, Laws of 2025) requires an average of at least 3.5 FAR for housing and mixed use within
+  half a mile of a light rail station, at the City's next plan update or progress report after a station is funded or
+  completed. Only the segment to Seattle Center is funded, and industrial lots allowing only caretaker housing may be
+  excluded.
+
+**Two scenarios** ([zoning_scenarios.py](zoning_scenarios.py), [zoning_scenarios.csv](zoning_scenarios.csv)). On top of PSRC's
+2046 forecast, homes are added in the station areas (tracts within half a mile) of Ballard, Interbay, Seattle Center, South
+Lake Union and Denny, and jobs near Smith Cove, Interbay and Ballard, enough to raise the station areas' share of the growth
+within 2 miles by the 18 points measured after past openings ([station land value analysis](../link-station-home-prices/README.md)):
+7,600 more households (12.6% more than PSRC's 2046 in those tracts) and 5,300 more jobs (20.5%). "Moved" takes them from the
+other tracts within 2 miles (not from other station areas), keeping the region's totals; "added" adds them to the region.
+
+**Results** (`fullday_2046.py --land-use=2046 --zoning=<moved|added> --cases=base_split,ballard --against=base_split`; both
+networks carry the same zoning, so the difference is what Ballard Link is worth with it):
+
+| 2046 homes and jobs | Riders' net hours saved per weekday | Weekday boardings at the Ballard stations | Benefit-cost ratio (7%, 30 years) |
+| --- | --- | --- | --- |
+| PSRC's forecast | 14,764 | 80,900 | 0.044 |
+| Zoning, moved | 15,735 (+6.6%) | 84,800 | 0.047 |
+| Zoning, added | 16,049 (+8.7%) | 86,600 | 0.048 |
+
+- **Zoning on this scale adds 7% to 9% to Ballard Link's travel benefit,** far from Severen's finding that 10% more density
+  near Los Angeles's stations would have doubled its benefits. His measure includes housing and location choices, and Los
+  Angeles started from little transit; most of the homes here go to Uptown, South Lake Union and Denny, which frequent buses
+  and nearby Link stations already serve, so a new line saves their residents less.
+- **The housing itself is not valued here.** In "added", 7,600 homes the region would otherwise lack are worth something to
+  the people who live in them; that is the land value and housing benefit (the station land value analysis gives a ceiling)
+  and needs the spatial model, not this travel model.
+- **Smith Cove and Interbay stay job stations** under current policy; their station areas get no homes in either scenario.
+
 ### Comparison with other studies (2026-12-20)
 
 Economists who have valued urban transit put US rail well short of its cost, though usually not as far short as our 4 to 5
@@ -510,6 +553,11 @@ losses.
 
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
+| No station area planning for Ballard Link until station locations are final | City of Seattle, Office of Planning and Community Development, Station Area Planning, https://www.seattle.gov/opcd/station-area-planning | "Ballard Link Extension Station Areas" | 2026-12-21 | TODO |
+| Industry and Innovation zoning kept near the Smith Cove and Ballard stations; no housing in the II zone; Dravus uses; Armory industrial redevelopment; boundary changes with no net loss | City of Seattle, Ballard Interbay Northend Manufacturing and Industrial Center Subarea Plan (draft, June 2026), https://www.seattle.gov/documents/Departments/OPCD/OngoingInitiatives/IndustrialMaritimeStrategy/OPCDIndustrialMaritimeBallardInterbayNorthendMICSubareaPlan.pdf | Policies BLU 3.1 to 3.5 and their introduction; "Interbay Armory" | 2026-12-21 | TODO |
+| Ballard reclassified as a Regional Center; Uptown Regional Center expanded to half a mile of the planned station | City of Seattle, One Seattle Plan Growth Strategy Summary (2024), https://www.seattle.gov/documents/Departments/OPCD/SeattlePlan/OneSeattlePlanGrowthStrategySummary2024.pdf | Pages 2 and 5 | 2026-12-21 | TODO |
+| Ballard Regional Center plan in 2028; Uptown and South Lake Union in 2027; OPCD on the "tenuous timeline" of Ballard Link | Seattle Planning Commission, approved minutes of 10 September 2026, https://www.seattle.gov/documents/Departments/SeattlePlanningCommission/MinutesAndAgendas/2026-Minutes-and-Agendas/ApprovedSep10MeetingMinutes.pdf | Pages 4, 5 and 7 to 8 | 2026-12-21 | TODO |
+| 3.5 FAR average within half a mile of light rail stations; compliance after a station is funded or completed; industrial lots may be excluded | Washington State Legislature, Final Bill Report, 3SHB 1491 (Chapter 267, Laws of 2025), https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/House/1491-S3%20HBR%20FBR%2025.pdf | "Station Area Designation", "Density Requirements", "Compliance" | 2026-12-21 | TODO |
 | Los Angeles Metro Rail: $94 million a year in commuting benefits by 2000, 12% to 25% of annualised cost; capital $8.7 billion, annualised at 6% over 30 years or 2.5% for ever, plus a $162 million operating subsidy | Severen, C. (2023), "Commuting, Labor, and Housing Market Effects of Mass Transportation: Welfare and Identification", Review of Economics and Statistics 105(5), 1073-1091, https://econpapers.repec.org/RePEc:tpr:restat:v:105:y:2023:i:5:p:1073-1091; working paper, Federal Reserve Bank of Philadelphia WP 18-14 (revised September 2021), https://www.philadelphiafed.org/-/media/frbp/assets/working-papers/2018/wp18-14r.pdf | Abstract; working paper sections 1 and 7, pp. 2, 21 | 2026-12-20 | TODO |
 | Every US rail system except BART reduces welfare; method (consumer surplus, agency deficit with depreciation, congestion savings, 10.2 cents per dollar cost of public funds) | Winston, C. and Maheshri, V. (2007), "On the social desirability of urban rail transit systems", Journal of Urban Economics 62(2), 362-382; Brookings copy, https://www.brookings.edu/wp-content/uploads/2016/06/08_rail_systems_winston.pdf | Abstract; section 4 and "Externalities" | 2026-12-20 | TODO |
 | Value-of-time calculations capture 52% of TransMilenio's welfare gains (54% in the 2023 draft); gains net of costs; land value capture counterfactual (+44% welfare, 6% to 23% of capital costs) | Tsivanidis, N. (2026), "Evaluating the Impact of Urban Transit Infrastructure: Evidence from Bogotá's TransMilenio", American Economic Review 116(2), 418-63, https://www.aeaweb.org/doi/10.1257/aer.20190874; August 2023 draft | Abstract; draft section 1 | 2026-12-20 | TODO |

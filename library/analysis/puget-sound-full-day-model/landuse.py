@@ -33,8 +33,11 @@ _cache = {}
 
 
 def levels(names):
-    """Today's and the future year's people, jobs and households by tract, and land area (km2)."""
-    key = tuple(names)
+    """Today's and the future year's people, jobs and households by tract, and land area (km2). With a zoning adjustment
+    (core.set_land_use("2046:<file>")), the file's households, population and jobs by tract (columns tract, households,
+    population, jobs; positive or negative, in the model's own units) are added to the future year after PSRC's growth."""
+    import core
+    key = (tuple(names), core.LAND_USE)
     if key in _cache:
         return _cache[key]
     pop = pd.read_csv(POP, dtype={"tract": str}).set_index("tract").reindex(names)
@@ -50,6 +53,10 @@ def levels(names):
     for m, base in (("population", "pop0"), ("jobs", "jobs0"), ("households", "hh0")):
         scale = out[base].sum() / g[f"{m}_2024"].sum()
         out[base.replace("0", "1")] = np.maximum(out[base] + g[f"{m}_growth"].to_numpy(float) * scale, 0.0)
+    if ":" in core.LAND_USE:  # a zoning scenario on top of PSRC's growth
+        adj = pd.read_csv(core.LAND_USE.split(":", 1)[1], dtype={"tract": str}).set_index("tract").reindex(names).fillna(0.0)
+        for m, col in (("population", "pop1"), ("jobs", "jobs1"), ("households", "hh1")):
+            out[col] = np.maximum(out[col] + adj[m].to_numpy(float), 0.0)
     _cache[key] = out
     return out
 
