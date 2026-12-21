@@ -1,0 +1,18 @@
+model,term,coefficient,robust_se,z,log_likelihood,trips,trips_in_core
+published terms,ln_ride,-0.73835,0.08591,-8.59,-9364.0,48851,4835
+published terms,wait_peak,-0.00725,0.00729,-0.99,-9364.0,48851,4835
+published terms,wait_other,-0.02644,0.00667,-3.97,-9364.0,48851,4835
+published terms,income_group,-0.11587,0.03185,-3.64,-9364.0,48851,4835
+with home-tract income,ln_ride,-0.73453,0.08499,-8.64,-9359.8,48851,4835
+with home-tract income,wait_peak,-0.00725,0.00731,-0.99,-9359.8,48851,4835
+with home-tract income,wait_other,-0.02638,0.00669,-3.94,-9359.8,48851,4835
+with home-tract income,income_group,-0.11477,0.0322,-3.56,-9359.8,48851,4835
+with home-tract income,home_under_50k,0.07022,0.04301,1.63,-9359.8,48851,4835
+with home-tract income,home_from_150k,0.05055,0.04023,1.26,-9359.8,48851,4835
+"with South Lake Union, Queen Anne and Eastlake too (test only)",ln_ride,-0.73295,0.08501,-8.62,-9359.7,48851,4835
+"with South Lake Union, Queen Anne and Eastlake too (test only)",wait_peak,-0.00716,0.00729,-0.98,-9359.7,48851,4835
+"with South Lake Union, Queen Anne and Eastlake too (test only)",wait_other,-0.02631,0.00667,-3.95,-9359.7,48851,4835
+"with South Lake Union, Queen Anne and Eastlake too (test only)",income_group,-0.11464,0.03217,-3.56,-9359.7,48851,4835
+"with South Lake Union, Queen Anne and Eastlake too (test only)",home_under_50k,0.06829,0.04368,1.56,-9359.7,48851,4835
+"with South Lake Union, Queen Anne and Eastlake too (test only)",home_from_150k,0.04929,0.04044,1.22,-9359.7,48851,4835
+"with South Lake Union, Queen Anne and Eastlake too (test only)",core,-0.02685,0.09361,-0.29,-9359.7,48851,4835

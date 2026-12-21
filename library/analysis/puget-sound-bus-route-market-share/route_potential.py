@@ -79,6 +79,8 @@ def assign(n, rptr, tail, eid, cost, wait, isboard, walk, wwait, wboard, zones, 
     first = K - 2  # columns from here on empty at the first boarding
     load = np.zeros((ne, K))
     lost = np.zeros(2)
+    nt = total.shape[0]
+    gen, ride = np.zeros((nt, nt)), np.zeros((nt, nt))  # a trip's weighted minutes, and riding minutes, between tracts
     W, B, F = np.empty(n), np.empty(n), np.empty(n)
     We, clk, wt, wk = np.empty(n, np.int64), np.empty(n), np.empty(n), np.empty(n)
     done, order = np.empty(n, np.bool_), np.empty(n, np.int64)
@@ -142,6 +144,8 @@ def assign(n, rptr, tail, eid, cost, wait, isboard, walk, wwait, wboard, zones, 
             if not done[o]:
                 lost[0] += t; lost[1] += transit[tz[o], d] * s
                 continue
+            gen[tz[o], d] += s * min(W[o], B[o])
+            ride[tz[o], d] += s * (clk[o] - wt[o] - wk[o])
             cm = car[tz[o], d]
             flow[o, 0], flow[o, 1] = t, transit[tz[o], d] * s
             for r in range(len(ratios)):
@@ -167,13 +171,15 @@ def assign(n, rptr, tail, eid, cost, wait, isboard, walk, wwait, wboard, zones, 
                         if k < first:
                             flow[hd[e], k] += flow[i, k] * p
                     e = nextl[e]
-    return load, lost
+    return load, lost, gen, ride
 
 
-def network(period):
+def network(period, change=None):
     import transit_assign as ta
     ta.WINDOW = WINDOWS[period]
     stops, routes, patterns, _, _ = ta.load_feeds()
+    if change:  # a scenario (cline_test.py)
+        change(ta, stops, routes, patterns)
     patterns = [p for p in patterns if all(s in stops for s in p["stops"])]
     used = sorted({s for p in patterns for s in p["stops"]})
     sidx = {s: i for i, s in enumerate(used)}
@@ -204,20 +210,25 @@ def network(period):
     return ta, routes, patterns, pts, np.array(E, float), n
 
 
-def part(job):
-    period, weights = job
-    ta, routes, patterns, pts, E, n = network(period)
+def run(period, weights, trips, change=None):
+    ta, routes, patterns, pts, E, n = network(period, change)
     wwait, wwalk, wboard = weights
-    t = np.load(RAW / f"trips_{period}.npz")
+    t = np.load(RAW / f"trips{trips}_{period}.npz")
     pos = {x: i for i, x in enumerate(t["tracts"])}
     keep = pts.tract.isin(pos).to_numpy()
     assert keep.all() and len(set(pts.tract)) == len(pos)
     tail, head = E[:, 0].astype(np.int64), E[:, 1].astype(np.int64)
     order = np.argsort(head, kind="stable")
     rptr = np.searchsorted(head[order], np.arange(n + 1))
-    load, lost = assign(n, rptr, tail[order], order, np.maximum(E[:, 2], 1e-6), np.maximum(E[:, 3], 1e-6), E[:, 4] == 1, E[:, 5] * wwalk, wwait,
+    load, lost, gen, ride = assign(n, rptr, tail[order], order, np.maximum(E[:, 2], 1e-6), np.maximum(E[:, 3], 1e-6), E[:, 4] == 1, E[:, 5] * wwalk, wwait,
                         wboard, np.arange(len(pts)), pts.tract.map(pos).to_numpy(), pts.share_of_tract.to_numpy(), t["total"], t["transit"], t["commute_transit"],
                         np.nan_to_num(t["car_min"], nan=999.0), np.array(RATIOS), len(E))
+    return ta, routes, patterns, t, E, load, lost, gen, ride
+
+
+def part(job):
+    period, weights, trips = job
+    ta, routes, patterns, t, E, load, lost, _, _ = run(period, weights, trips)
     rows = []
     for e in np.flatnonzero((E[:, 4] == 1) & (load[:, 0] > 0)):
         p = patterns[int(E[e, 6])]
@@ -229,10 +240,12 @@ def part(job):
 
 
 def main():
-    w = sys.argv[1] if len(sys.argv) > 1 else "1,1,0"
-    tag = "" if w == "1,1,0" else "_weighted"
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]
+    w = a[0] if a else "1,1,0"
+    trips = "_income" if "--income" in sys.argv else ""  # trip_tables.py --income
+    tag = ("" if w == "1,1,0" else "_weighted") + trips
     with ProcessPoolExecutor(6) as ex:
-        res = list(ex.map(part, [(p, tuple(float(x) for x in w.split(","))) for p in WINDOWS]))
+        res = list(ex.map(part, [(p, tuple(float(x) for x in w.split(",")), trips) for p in WINDOWS]))
     pd.concat([r[0] for r in res]).round(3).to_csv(RAW / f"potential{tag}.csv", index=False, lineterminator="\n")
     s = pd.DataFrame([r[1] for r in res], columns=["period", "trips", "trips_no_path", "transit", "transit_no_path", "boardings_potential", "boardings_model"])
     s.round(0).to_csv(RAW / f"unrouted{tag}.csv", index=False, lineterminator="\n")

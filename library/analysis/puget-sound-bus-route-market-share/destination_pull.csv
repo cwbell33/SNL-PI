@@ -1,0 +1,6 @@
+district,ln_pull,survey_pct_of_ends,low_pct_of_ends,high_pct_of_ends,model_before_pct_of_ends,model_after_pct_of_ends
+Capitol Hill and First Hill,-0.5643,0.89,0.67,1.16,1.36,0.89
+Downtown and South Lake Union,-1.4554,1.48,1.19,1.83,5.3,1.48
+"Queen Anne, Belltown and Eastlake",-0.6279,1.12,0.78,1.47,1.85,1.12
+Rest of Seattle,-0.1086,11.14,9.69,12.75,11.09,11.15
+Rest of region,0.0,85.37,83.57,87.18,80.4,85.37
