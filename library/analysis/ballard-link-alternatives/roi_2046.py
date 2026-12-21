@@ -49,7 +49,12 @@ CASES = {"ballard": "Ballard Link, every 6 minutes (Sound Transit's plan)", "bal
          "ballard_seattle_center": "to Seattle Center only, every 6 minutes", "ballard_stub": "stub from Westlake, every 6 minutes",
          "ballard_stub_split": "stub from Westlake, other lines split by demand",
          "brt": "bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",
-         "atgrade": "at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C)"}
+         "atgrade": "at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C)",
+         "ballard_dt4": "Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)"}
+# Cost and schedule levers for the whole-line cases (recommendations): a further 15% or 30% off capital, opening in 2039 (Sound
+# Transit's date before the May 2026 plan moved it to 2042, built 2032 to 2038), and the zoning "added" scenario's gain in riders'
+# hours for the preferred line (fullday_2046_lu46_added_vs_base_split_benefits.csv), applied to all hours as an approximation.
+LEVER_CASES = ("ballard", "ballard_dt4")
 ATGRADE_COST = (0.8, 1.2)  # Ballard to Downtown study (2014), Corridor C; matches Hilltop Tacoma Link per mile at the low end
 BRT_TIMING = ((2028, 2030), 2031)  # built in three years, as the RapidRide G Line (funded 2021, opened 2024)
 
@@ -78,6 +83,11 @@ def main():
     fb = pd.read_csv(HERE / f"fullday_2046{LU}{SUF}_benefits.csv").set_index("network")
     pref = pd.read_csv(HERE / "fullday_benefits.csv").set_index("case").loc["preferred"]
     eis = tuple(float(x) for x in str(pref.cost_billion_2024).split(" to "))
+    dt4 = tuple(float(x) for x in str(pd.read_csv(HERE / "fullday_benefits.csv").set_index("case")
+                                      .loc["DT-4 (lowest cost)"].cost_billion_2024).split(" to "))
+    zon = HERE / f"fullday_2046{LU}_added{SUF}_benefits.csv"
+    zoning = (float(pd.read_csv(zon).set_index("network").loc["ballard", "net_hours"]) / float(fb.loc["ballard", "net_hours"])
+              if LU == "_lu46" and zon.exists() else None)
     rows = []
     for case, label in CASES.items():
         if case not in fb.index:
@@ -91,7 +101,8 @@ def main():
             cost = (float(bc["capital_low_million"]) / 1e3, float(bc["capital_high_million"]) / 1e3)
             om = float(bc["operating_change_per_year_million"]) * 1e6
         else:
-            cost = {"ballard": eis, "ballard_9min": eis, "ballard_stub": STUB_COST, "ballard_stub_split": STUB_COST}.get(case)
+            cost = {"ballard": eis, "ballard_9min": eis, "ballard_stub": STUB_COST, "ballard_stub_split": STUB_COST,
+                    "ballard_dt4": dt4}.get(case)
             om = roi.OM["main"]
         riders = float(fb.loc[case, "net_hours"])
         drv = drivers_hours(case)
@@ -105,16 +116,26 @@ def main():
         if brt:
             settings.pop("Sound Transit 2046 demand")
             settings["same timing as Ballard Link (open 2042)"] = {"timing": "ballard"}
+            # An interim upgrade: benefits only until Ballard Link opens in 2042 (11 years), nothing left after.
+            settings["only until Ballard Link opens (2031 to 2041)"] = {"years": 11}
         if atgrade:
             settings.pop("Sound Transit 2046 demand")
             settings["built in 5 years (open 2037)"] = {"timing": "five"}
+        if case in LEVER_CASES:
+            settings["capital 15% lower"] = {"cut": 0.15}
+            settings["capital 30% lower"] = {"cut": 0.30}
+            settings["open 2039 (built 2032 to 2038)"] = {"timing": "2039"}
+            if zoning:
+                settings[f"zoning near stations (riders' hours x{zoning:.3f})"] = {"zoning": zoning}
+                settings["package: capital 30% lower, open 2039, zoning"] = {"cut": 0.30, "timing": "2039", "zoning": zoning}
         for name, s in settings.items():
             roi.BUILD, roi.OPEN = (BRT_TIMING if brt and s.get("timing") != "ballard"
-                                   else ((2032, 2036), 2037) if s.get("timing") == "five" else ((2032, 2041), 2042))
-            cap = (cost[s["capital"]] if "capital" in s else sum(cost) / 2) * 1e9 if cost else 0.0
+                                   else ((2032, 2036), 2037) if s.get("timing") == "five"
+                                   else ((2032, 2038), 2039) if s.get("timing") == "2039" else ((2032, 2041), 2042))
+            cap = (cost[s["capital"]] if "capital" in s else sum(cost) / 2) * 1e9 * (1 - s.get("cut", 0.0)) if cost else 0.0
             hrs = riders + drv[s.get("drivers", "model")]
-            pb, pc, po = roi.evaluate(cap, hrs, roi.RATES[s.get("rate", "main")], roi.HORIZON[s.get("horizon", "main")],
-                                      roi.YEAR_DAYS[s.get("days", "main")], s.get("scale", 1.0), om)
+            pb, pc, po = roi.evaluate(cap, hrs, roi.RATES[s.get("rate", "main")], s.get("years", roi.HORIZON[s.get("horizon", "main")]),
+                                      roi.YEAR_DAYS[s.get("days", "main")], s.get("scale", 1.0) * s.get("zoning", 1.0), om)
             rows.append({"case": label, "setting": name, "capital_billion": f"{cost[0]} to {cost[1]}" if cost else "TODO (not published)",
                          "transit_riders_hours_per_weekday": round(riders), "drivers_hours_per_weekday": round(drv[s.get("drivers", "model")], 1),
                          "ballard_station_weekday_boardings": ours, "sound_transit_2046_at_those_stations": st,

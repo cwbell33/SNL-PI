@@ -9,6 +9,11 @@ case,setting,capital_billion,transit_riders_hours_per_weekday,drivers_hours_per_
 "Ballard Link, every 6 minutes (Sound Transit's plan)",drivers low,19.0 to 21.5,14764,111.7,80905,95400,0.463,10.141,0.562,-10.24,0.043,343883
 "Ballard Link, every 6 minutes (Sound Transit's plan)",drivers high,19.0 to 21.5,14764,1228.8,80905,95400,0.498,10.141,0.562,-10.205,0.047,343883
 "Ballard Link, every 6 minutes (Sound Transit's plan)","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",19.0 to 21.5,14764,1228.8,80905,95400,2.759,14.753,2.142,-14.136,0.163,97940
+"Ballard Link, every 6 minutes (Sound Transit's plan)",capital 15% lower,19.0 to 21.5,14764,446.8,80905,95400,0.473,8.62,0.562,-8.708,0.052,295010
+"Ballard Link, every 6 minutes (Sound Transit's plan)",capital 30% lower,19.0 to 21.5,14764,446.8,80905,95400,0.473,7.098,0.562,-7.187,0.062,246137
+"Ballard Link, every 6 minutes (Sound Transit's plan)",open 2039 (built 2032 to 2038),19.0 to 21.5,14764,446.8,80905,95400,0.58,11.116,0.689,-11.225,0.049,309605
+"Ballard Link, every 6 minutes (Sound Transit's plan)",zoning near stations (riders' hours x1.087),19.0 to 21.5,14764,446.8,80905,95400,0.515,10.141,0.562,-10.188,0.048,316349
+"Ballard Link, every 6 minutes (Sound Transit's plan)","package: capital 30% lower, open 2039, zoning",19.0 to 21.5,14764,446.8,80905,95400,0.63,7.781,0.689,-7.839,0.074,204356
 "Ballard Link, every 9 minutes",main,19.0 to 21.5,9042,287.6,74464,95400,0.29,10.141,0.562,-10.412,0.027,343883
 "Ballard Link, every 9 minutes",capital at low end,19.0 to 21.5,9042,287.6,74464,95400,0.29,9.515,0.562,-9.786,0.029,323771
 "Ballard Link, every 9 minutes",capital at high end,19.0 to 21.5,9042,287.6,74464,95400,0.29,10.767,0.562,-11.038,0.026,363995
@@ -59,6 +64,7 @@ case,setting,capital_billion,transit_riders_hours_per_weekday,drivers_hours_per_
 "bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",drivers high,0.1683 to 0.3367,1687,76.5,0,0,0.116,0.206,0.092,-0.183,0.386,4563
 "bus rapid transit: RapidRide D Line with dedicated lanes, twice as often","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",0.1683 to 0.3367,1687,76.5,0,0,0.361,0.23,0.234,-0.104,0.777,2271
 "bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",same timing as Ballard Link (open 2042),0.1683 to 0.3367,1687,30.3,0,0,0.053,0.126,0.044,-0.117,0.314,5475
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",only until Ballard Link opens (2031 to 2041),0.1683 to 0.3367,1687,30.3,0,0,0.068,0.206,0.056,-0.194,0.259,6626
 at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),main,0.8 to 1.2,1961,81.3,0,0,0.064,0.501,0.562,-0.999,0.06,34153
 at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),capital at low end,0.8 to 1.2,1961,81.3,0,0,0.064,0.401,0.562,-0.899,0.066,30935
 at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),capital at high end,0.8 to 1.2,1961,81.3,0,0,0.064,0.601,0.562,-1.1,0.055,37371
@@ -69,3 +75,18 @@ at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),drivers lo
 at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),drivers high,0.8 to 1.2,1961,220.5,0,0,0.068,0.501,0.562,-0.995,0.064,34153
 at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),"favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",0.8 to 1.2,1961,220.5,0,0,0.319,0.729,2.142,-2.552,0.111,19624
 at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),built in 5 years (open 2037),0.8 to 1.2,1961,81.3,0,0,0.089,0.585,0.789,-1.284,0.065,31458
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",main,17.4 to 19.9,13125,402.4,71190,87300,0.421,9.339,0.562,-9.481,0.043,318139
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",capital at low end,17.4 to 19.9,13125,402.4,71190,87300,0.421,8.713,0.562,-8.855,0.045,298027
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",capital at high end,17.4 to 19.9,13125,402.4,71190,87300,0.421,9.965,0.562,-10.107,0.04,338252
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",3.1% discount rate,17.4 to 19.9,13125,402.4,71190,87300,1.146,13.587,1.53,-13.971,0.076,178475
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",60 years,17.4 to 19.9,13125,402.4,71190,87300,0.476,9.339,0.636,-9.499,0.048,283296
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",with weekends,17.4 to 19.9,13125,402.4,71190,87300,0.519,9.339,0.562,-9.382,0.052,257906
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",Sound Transit 2046 demand,17.4 to 19.9,13125,402.4,71190,87300,0.516,9.339,0.562,-9.385,0.052,259430
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",drivers low,17.4 to 19.9,13125,100.6,71190,87300,0.412,9.339,0.562,-9.49,0.042,318139
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",drivers high,17.4 to 19.9,13125,1118.9,71190,87300,0.443,9.339,0.562,-9.458,0.045,318139
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",17.4 to 19.9,13125,1118.9,71190,87300,2.555,13.587,2.142,-13.174,0.162,87677
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",capital 15% lower,17.4 to 19.9,13125,402.4,71190,87300,0.421,7.938,0.562,-8.08,0.05,273128
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",capital 30% lower,17.4 to 19.9,13125,402.4,71190,87300,0.421,6.538,0.562,-6.679,0.059,228117
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",open 2039 (built 2032 to 2038),17.4 to 19.9,13125,402.4,71190,87300,0.516,10.237,0.689,-10.41,0.047,286570
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",zoning near stations (riders' hours x1.087),17.4 to 19.9,13125,402.4,71190,87300,0.458,9.339,0.562,-9.444,0.046,292667
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)","package: capital 30% lower, open 2039, zoning",17.4 to 19.9,13125,402.4,71190,87300,0.561,7.166,0.689,-7.294,0.071,189523

@@ -104,6 +104,9 @@ CASES_2046 = {
     # The stub with the same split (plan G2).
     "ballard_stub_split": {"peak": 9.0, "line_peak": {"1 Line": 6.0, "2 Line": 12.0, "3 Line": 12.0},
                            "stub_from": "Westlake (DT-3a)", "stub_peak": 6.0},
+    # The lowest-cost whole line in the Draft EIS: Denny and South Lake Union merged into one station (DT-4, build_lines.py's
+    # lines/DT-4.csv), otherwise as "ballard".
+    "ballard_dt4": {"peak": 6.0, "ballard_to": "Ballard (IBB-2b)", "ble": "DT-4.csv"},
 }
 
 
@@ -270,16 +273,18 @@ def main():
     t3 = [None] + legs + [km(p, q) / speed for p, q in zip(p3[u:-1], p3[u + 1:])]
     emit(stride_rows, "Stride S3", "sound_transit", 3, names3, p3, t3, STRIDE_HW)
 
-    # Ballard Link: the preferred alternative's new stations and running times (build_lines.py), from SODO.
-    with open(HERE / "lines" / BALLARD_CASE, newline="", encoding="utf-8") as f:
-        ble = list(csv.DictReader(f))
-    ble_names = [r["station"] for r in ble]
-    ble_pts = {r["station"]: (float(r["lat"]), float(r["lon"])) for r in ble}
-    ble_extra = {r["station"]: r for r in ble}
+    # Ballard Link: the preferred alternative's new stations and running times (build_lines.py), from SODO, unless the case
+    # names another alternative's file ("ble").
+    def ballard_line(name):
+        with open(HERE / "lines" / name, newline="", encoding="utf-8") as f:
+            ble = list(csv.DictReader(f))
+        return (ble, [r["station"] for r in ble], {r["station"]: (float(r["lat"]), float(r["lon"])) for r in ble},
+                {r["station"]: r for r in ble})
 
     def network(case):
         """Rows for one network: the no-Ballard base, or a Ballard case (CASES_2046)."""
         c = CASES_2046[case]
+        ble, ble_names, ble_pts, ble_extra = ballard_line(c.get("ble", BALLARD_CASE))
         hw = dict(LINK_HW, peak=c["peak"], night=link_night)
         hw_of = lambda line: dict(hw, peak=c.get("line_peak", {}).get(line, c["peak"]))
         rows = []
