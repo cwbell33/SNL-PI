@@ -30,6 +30,7 @@ This is newer than [Metro's own table](../king-county-metro-route-ridership/READ
 
 - Second-hand: the blog republishes the agencies' counts. The agencies' own release would be a better source (`TODO`).
 - Some routes turn into another route partway through a trip (the site lists 1/14, 2/13, 5/21, 24 and 33/124, 28/131 and 132, 45/75 and 65/67). Riders on board when the number changes count towards the new route.
+- Some older figures are wrong: the E Line shows 27,874 for fall 2024, twice Metro's 13,413. The spring and summer 2026 figures pass a check: each route's stops add up to its total, and none moved by half or more from the period before.
 - Metro's latest period includes the summer, when university routes are quieter.
 - The site failed to return five route-periods: Community Transit 115, 116 and 196 (October 2023) and Metro 893 and 895 (September 2024 to March 2025).
 

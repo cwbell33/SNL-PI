@@ -35,7 +35,8 @@ sys.path.insert(0, str(MAP))
 RAW = HERE / "raw"
 WINDOWS = {"early": (300, 405), "peak": (405, 525), "midday": (525, 900), "pm": (900, 1110), "evening": (1110, 1320), "night": (1320, 1740)}
 RATIOS = (3.0, 3.7, 5.0)  # 3.7: the median for real transit trips in the PSRC survey (ratio_check.py)
-COLS = ["potential", "model_riders", "potential_3x", "potential_3.7x", "potential_5x", "x_car_min", "x_transit_min", "x_wait_min", "x_walk_min"]
+COLS = ["potential", "model_riders", "potential_3x", "potential_3.7x", "potential_5x", "x_car_min", "x_transit_min", "x_wait_min", "x_walk_min",
+        "commute_riders", "potential_first", "model_first"]  # the last two: boardings that start a trip, not transfers
 
 
 @njit(cache=True)
@@ -72,9 +73,10 @@ def pop(hk, hn, size):
 
 
 @njit(cache=True)
-def assign(n, rptr, tail, eid, cost, wait, isboard, walk, wwait, wboard, zones, tz, zshare, total, transit, car, ratios, ne):
+def assign(n, rptr, tail, eid, cost, wait, isboard, walk, wwait, wboard, zones, tz, zshare, total, transit, commute, car, ratios, ne):
     """For each destination zone: the best strategy from every node, then all trips to it loaded onto their strategies."""
-    Z, K = len(zones), 6 + len(ratios)
+    Z, K = len(zones), 9 + len(ratios)
+    first = K - 2  # columns from here on empty at the first boarding
     load = np.zeros((ne, K))
     lost = np.zeros(2)
     W, B, F = np.empty(n), np.empty(n), np.empty(n)
@@ -147,6 +149,7 @@ def assign(n, rptr, tail, eid, cost, wait, isboard, walk, wwait, wboard, zones, 
                     flow[o, 2 + r] = t
             q = 2 + len(ratios)
             flow[o, q], flow[o, q + 1], flow[o, q + 2], flow[o, q + 3] = t * cm, t * clk[o], t * wt[o], t * wk[o]
+            flow[o, q + 4], flow[o, q + 5], flow[o, q + 6] = commute[tz[o], d] * s, t, flow[o, 1]
         for x in range(m - 1, 0, -1):
             i = order[x]
             if flow[i, 0] <= 0:
@@ -160,7 +163,9 @@ def assign(n, rptr, tail, eid, cost, wait, isboard, walk, wwait, wboard, zones, 
                 while e >= 0:
                     p = 1.0 / wait[e] / F[i]
                     for k in range(K):
-                        load[e, k] += flow[i, k] * p; flow[hd[e], k] += flow[i, k] * p
+                        load[e, k] += flow[i, k] * p
+                        if k < first:
+                            flow[hd[e], k] += flow[i, k] * p
                     e = nextl[e]
     return load, lost
 
@@ -211,7 +216,7 @@ def part(job):
     order = np.argsort(head, kind="stable")
     rptr = np.searchsorted(head[order], np.arange(n + 1))
     load, lost = assign(n, rptr, tail[order], order, np.maximum(E[:, 2], 1e-6), np.maximum(E[:, 3], 1e-6), E[:, 4] == 1, E[:, 5] * wwalk, wwait,
-                        wboard, np.arange(len(pts)), pts.tract.map(pos).to_numpy(), pts.share_of_tract.to_numpy(), t["total"], t["transit"],
+                        wboard, np.arange(len(pts)), pts.tract.map(pos).to_numpy(), pts.share_of_tract.to_numpy(), t["total"], t["transit"], t["commute_transit"],
                         np.nan_to_num(t["car_min"], nan=999.0), np.array(RATIOS), len(E))
     rows = []
     for e in np.flatnonzero((E[:, 4] == 1) & (load[:, 0] > 0)):

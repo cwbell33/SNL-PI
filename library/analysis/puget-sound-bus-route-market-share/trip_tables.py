@@ -6,7 +6,8 @@ Run from the repository folder, after the full-day model's inputs are in place:
 
 The full-day model (../puget-sound-full-day-model) already works out every trip and then keeps only the transit ones for
 routing. This keeps both: raw/trips_<part>.npz holds, for each pair of tracts in the direction travelled, all car and transit
-trips ("total") and the model's transit trips today ("transit"), with driving minutes ("car_min"). The same functions, rates,
+trips ("total") and the model's transit trips today ("transit"), those of them that are commutes
+("commute_transit"), and driving minutes ("car_min"). The same functions, rates,
 constants and commute attendance factors are used, and the transit totals are checked against fullday_base.csv.
 Not in it, as in the model: trips under 1.5 miles, trips inside a tract, trips on foot or by bike, working from home, and trips
 that start or end outside King, Pierce and Snohomish counties. The six parts of the day run side by side.
@@ -61,6 +62,7 @@ def part(period):
                 trips = made[:, None] * P
                 for out, x in ((total, trips), (transit, trips * pt)):
                     out += x * (1 - home) + (x * home).T
+    commute_transit = np.zeros((n, n))
     if period in ("peak", "pm"):  # commutes: to work in the morning peak, home in the PM peak
         d, walk, pnr, _ = fd.commute(names, "_alld", wk)
         att = fd.attendance()
@@ -73,9 +75,10 @@ def part(period):
         np.add.at(C, (d["oi"], d["dj"]), everyone)
         np.add.at(R, (d["oi"], d["dj"]), riders)
         total += C if period == "peak" else C.T
-        transit += R if period == "peak" else R.T
+        commute_transit = R if period == "peak" else R.T
+        transit += commute_transit
     RAW.mkdir(exist_ok=True)
-    np.savez_compressed(RAW / f"trips_{period}.npz", tracts=np.array(names), total=total, transit=transit, car_min=car)
+    np.savez_compressed(RAW / f"trips_{period}.npz", tracts=np.array(names), total=total, transit=transit, commute_transit=commute_transit, car_min=car)
     return period, float(total.sum()), float(transit.sum())
 
 

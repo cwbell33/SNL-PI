@@ -13,7 +13,7 @@ level: regional
 kind: applied
 framework: Frequency-based transit assignment with optimal strategies, which splits riders among routes that share a street
 framework_source: Spiess, H. and Florian, M. (1989), "Optimal strategies: A new assignment model for transit networks", Transportation Research Part B 23(2), 83-102
-code: [trip_tables.py, route_potential.py, ratio_check.py, market_share.py]
+code: [trip_tables.py, route_potential.py, ratio_check.py, market_share.py, diagnose.py, route_speeds.py]
 ---
 
 ## Bottom line
@@ -23,7 +23,8 @@ code: [trip_tables.py, route_potential.py, ratio_check.py, market_share.py]
   - **Highest shares:** routes 36 (24%), 7 (19%), the G Line (17%) and the 2, 14, 48, 49 and 60 (14% to 17%).
   - **Low shares on busy routes:** the C Line (6.5%), H Line (6.6%), 40 (6.8%) and 70 (7.0%).
 - **How sure we are:** Medium on which routes rank high or low, low on the exact percentages. The potential is modelled, not counted.
-- **Still open:** Why each low-share route is low, and which fixes (frequency, bus lanes, restructures) would gain the most riders per dollar.
+- **Why the C Line, 40, 70 and H Line are low (diagnosed 2026-12-21):** Mostly where they run and how slow they are, not crowding or lateness. The model overestimates riders in higher-income areas and around South Lake Union, whatever the route. That accounts for most of the 40's gap and part of the C Line's and 70's. The H Line has no real gap to explain: its trips are long and slow.
+- **Still open:** Which fixes (bus lanes, frequency, restructures) would gain the most riders per dollar, and what the 40 gains from the bus lanes finished in October 2026.
 
 ## Finding
 
@@ -59,9 +60,40 @@ Metro's busiest mostly-Seattle routes ([all 142 routes](route_market_share.csv))
 **What stands out**
 
 - **A low share is not a failing route.** The E Line is Metro's busiest and has an ordinary share, because it passes so many trips. One more percentage point there is about 1,500 riders a weekday; on the 36 it is about 350.
-- **Some routes have fewer riders than their service would predict.** The model already allows for travel time, waiting, walking and transfers. Even so, the C Line, 40, 70, 24, 31 and 33 carry about half to two-thirds of the riders it expects, relative to a typical route. Something it leaves out holds them back: for example crowding, cheap parking, who lives along the route, or competing routes. This analysis does not say which.
+- **Some routes have fewer riders than the model expects.** The C Line, 40, 70, 24, 31 and 33 carry about half to two-thirds of the expected riders, relative to a typical route. See the diagnosis below: part of this is the model, not the route.
 - **Routes 7, 36, 60 and 106, which serve southeast Seattle, get more riders than expected.** They carry 1.7 to 2.3 times the model's figure, relative to a typical route.
 - **About half the potential is competitive.** On Metro's mostly-Seattle routes, 53% of potential trips take at most 3.7 times as long by transit as by driving, against 31% on its other routes. That is the median for real transit trips in the regional travel survey ([ratio_check.csv](ratio_check.csv)); the ratios look high because driving times leave out parking. The rest are trips few people would switch at today's speeds.
+
+### Why are the C Line, 40, 70 and H Line low?
+
+([route_diagnosis.csv](route_diagnosis.csv), [area_fit.csv](area_fit.csv), [gap_regression.csv](gap_regression.csv), [route_speeds.csv](route_speeds.csv))
+
+| Route | Riders against the model | After allowing for income, place and service | Riders against fall 2019 | Afternoon trip longer than late evening | Potential trips: transit and driving minutes |
+| --- | --- | --- | --- | --- | --- |
+| C Line | 0.58 | 0.73 | 0.72 | 20% to 24% | 72 and 23 |
+| 40 | 0.64 | 0.90 | 0.68 | 35% to 44% | 64 and 20 |
+| 70 | 0.59 | 0.71 | 0.65 | 24% to 42% | 58 and 16 |
+| H Line | 0.90 | 0.79 | 1.03 (the 120, which it replaced) | 20% to 23% | 74 and 23 |
+| 7, for comparison | 1.90 | 1.29 | 1.06 | 23% to 33% | 60 and 19 |
+
+**Causes the data do not support**
+
+- **Crowding:** the fullest stretch averages 32 to 39 people a trip on each of the four, at any part of the day. Single trips can be fuller.
+- **Lateness:** late routes do not have bigger gaps across 69 Metro routes. The 70 was late least often of the four in 2024 (9%).
+- **Riders lost since 2019:** the C Line, 40 and 70 are 28% to 35% below fall 2019 and the H Line is not. But across 54 routes, those further below 2019 do not have bigger gaps, so this describes the three routes without explaining them.
+
+**Causes the data do support**
+
+- **Income.** Across the 69 routes, each $10,000 more in median household income around a route's stops goes with about 6% fewer riders than the model expects. The model lets income affect commutes but not, tract by tract, other trips, so this is partly the model's error.
+- **South Lake Union, Queen Anne and Eastlake.** Real boardings at Metro stops there, all routes together, are 42% to 60% of the model's; in Southeast Seattle they are 120%. Because all routes are added up, this is not riders choosing one route over another. We have not tested why. Hybrid work, employer shuttles and short walkable trips are possible.
+- These two, with transfers, commutes and lateness, explain 29% of the differences between routes. Most is unexplained.
+
+**Route by route**
+
+- **40:** mostly explained by where it runs. It is also slowed the most: 84 minutes to Northgate in the afternoon against 58 late in the evening. The City finished new bus lanes on it in October 2026, after these counts. Measure those before proposing more.
+- **70:** a real gap remains. Eastlake Ave was under construction for the RapidRide J Line during the counts. The J Line, with bus lanes, is due to replace the 70 in 2027.
+- **C Line:** a real gap remains and we found no finished or funded project for the whole line. About 5 of its 12.5 lost afternoon minutes northbound are between 3rd Ave and Seneca St and South Lake Union, and 2.6 are between Avalon Way and the waterfront. A detour near Westwood Village (April to September 2026) affected only its southern end.
+- **H Line:** close to what the model expects, and above the 120's 2019 riders. Its low share comes from long trips that take over three times as long as driving.
 
 ## Local fit
 
@@ -77,7 +109,9 @@ Metro's busiest mostly-Seattle routes ([all 142 routes](route_market_share.csv))
 - **Routes that change number partway** share riders in the counts. Route 27's 62% comes from this: with the 33, which it runs into, the two together get 9%.
 - **Potential riders are not a forecast.** Nobody expects 100%. Riders also can't be added up across routes, since one trip can board two.
 
-**To rerun:** the full-day model's inputs, `python -m pip install numba`, then `trip_tables.py`, `route_potential.py`, `route_potential.py 1.5,1.5,5`, `ratio_check.py`, the ridership dataset's `fetch.py` and `market_share.py`. The model steps take about three minutes on 16 threads.
+- **The diagnosis finds patterns, not proven causes.** The parts of Seattle are boxes we drew. Late-evening trips also stop less, so not all the extra afternoon time is traffic.
+
+**To rerun:** the full-day model's inputs, `python -m pip install numba`, then `trip_tables.py`, `route_potential.py`, `route_potential.py 1.5,1.5,5`, `ratio_check.py`, the ridership dataset's `fetch.py`, `market_share.py`, `diagnose.py` and `route_speeds.py`. The model steps take about three minutes on 16 threads.
 
 ## Sources
 
@@ -90,6 +124,12 @@ Metro's busiest mostly-Seattle routes ([all 142 routes](route_market_share.csv))
 | Transit timetables, January 2027 | Agency GTFS feeds in [puget-sound-tract-travel-times](../../datasets/puget-sound-tract-travel-times/README.md) | feeds.csv | 2026-12-21 | TODO |
 | Real transit trips' time against driving: median 3.7 | [PSRC household travel survey](../../datasets/psrc-household-travel-survey/README.md), with the model's travel times | ratio_check.csv | 2026-12-21 | TODO |
 | Route changes effective 29 August 2026 | King County Metro, Service Change, https://kingcounty.gov/en/dept/metro/routes-and-service/service-change | New, adjusted, and deleted or replaced routes | 2026-12-21 | TODO |
+| Ridership by route, fall 2019; lateness, 2024 | [king-county-metro-route-ridership](../../datasets/king-county-metro-route-ridership/README.md) | metro_route_history.csv; metro_route_reliability.csv | 2026-12-21 | TODO |
+| Median household income by tract | [puget-sound-tract-household-income-size](../../datasets/puget-sound-tract-household-income-size/README.md) | median_household_income | 2026-12-21 | TODO |
+| Route 40 bus lanes; completion celebrated 29 October 2026 | Seattle Department of Transportation, Route 40 Transit-Plus Multimodal Corridor, https://seattle.gov/transportation/route40 | Page updated 30 October 2026 | 2026-12-21 | TODO |
+| RapidRide J Line: replaces Route 70 in 2027, with bus lanes | Seattle Department of Transportation, RapidRide J Line, https://seattle.gov/transportation/projects-and-programs/programs/transit-program/transit-plus-multimodal-corridor-program/rapidride-j-line | Project overview; service launch | 2026-12-21 | TODO |
+| Construction on Eastlake Ave during the counts | RapidRide J Line Construction News, 1 May 2026, https://content.govdelivery.com/accounts/WASEATTLE/bulletins/4156e02 | Eastlake construction | 2026-12-21 | TODO |
+| C Line detour near Westwood Village; construction April to August 2026, routes restored 12 September 2026 | Seattle Department of Transportation, SW Barton St Layover Repaving, https://seattle.gov/transportation/projects-and-programs/current-projects/sw-barton-st-layover-repaving | Project schedule | 2026-12-21 | TODO |
 | Optimal strategies assignment | Spiess and Florian (1989), https://doi.org/10.1016/0191-2615(89)90034-9 | TODO page (paper not opened) | 2026-12-21 | TODO |
 
 Credits: Transit scheduling, geographic, and real-time data provided by permission of King County. Schedule data from Sound Transit, Community Transit and Pierce Transit, provided "as is".
