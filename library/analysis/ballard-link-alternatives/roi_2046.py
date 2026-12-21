@@ -48,7 +48,9 @@ STUB_COST = (17.4, 21.1)
 CASES = {"ballard": "Ballard Link, every 6 minutes (Sound Transit's plan)", "ballard_9min": "Ballard Link, every 9 minutes",
          "ballard_seattle_center": "to Seattle Center only, every 6 minutes", "ballard_stub": "stub from Westlake, every 6 minutes",
          "ballard_stub_split": "stub from Westlake, other lines split by demand",
-         "brt": "bus rapid transit: RapidRide D Line with dedicated lanes, twice as often"}
+         "brt": "bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",
+         "atgrade": "at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C)"}
+ATGRADE_COST = (0.8, 1.2)  # Ballard to Downtown study (2014), Corridor C; matches Hilltop Tacoma Link per mile at the low end
 BRT_TIMING = ((2028, 2030), 2031)  # built in three years, as the RapidRide G Line (funded 2021, opened 2024)
 
 
@@ -81,7 +83,10 @@ def main():
         if case not in fb.index:
             continue
         brt = case == "brt"
-        if brt:  # brt_scenario.py's costs; its own running cost; no Ballard Link stations
+        atgrade = case == "atgrade"
+        if atgrade:  # atgrade_scenario.py: the study's cost range; Ballard Link's running cost; no Ballard Link stations
+            cost, om = ATGRADE_COST, roi.OM["main"]
+        elif brt:  # brt_scenario.py's costs; its own running cost; no Ballard Link stations
             bc = pd.read_csv(HERE / "brt_costs.csv").set_index("item").value
             cost = (float(bc["capital_low_million"]) / 1e3, float(bc["capital_high_million"]) / 1e3)
             om = float(bc["operating_change_per_year_million"]) * 1e6
@@ -90,7 +95,7 @@ def main():
             om = roi.OM["main"]
         riders = float(fb.loc[case, "net_hours"])
         drv = drivers_hours(case)
-        scale, ours, st = (1.0, 0, 0) if brt else station_scale(case)
+        scale, ours, st = (1.0, 0, 0) if brt or atgrade else station_scale(case)
         settings = {"main": {}, "capital at low end": {"capital": 0}, "capital at high end": {"capital": 1},
                     "3.1% discount rate": {"rate": "low rate"}, "60 years": {"horizon": "long"},
                     "with weekends": {"days": "with weekends"}, "Sound Transit 2046 demand": {"scale": scale},
@@ -100,8 +105,12 @@ def main():
         if brt:
             settings.pop("Sound Transit 2046 demand")
             settings["same timing as Ballard Link (open 2042)"] = {"timing": "ballard"}
+        if atgrade:
+            settings.pop("Sound Transit 2046 demand")
+            settings["built in 5 years (open 2037)"] = {"timing": "five"}
         for name, s in settings.items():
-            roi.BUILD, roi.OPEN = BRT_TIMING if brt and s.get("timing") != "ballard" else ((2032, 2041), 2042)
+            roi.BUILD, roi.OPEN = (BRT_TIMING if brt and s.get("timing") != "ballard"
+                                   else ((2032, 2036), 2037) if s.get("timing") == "five" else ((2032, 2041), 2042))
             cap = (cost[s["capital"]] if "capital" in s else sum(cost) / 2) * 1e9 if cost else 0.0
             hrs = riders + drv[s.get("drivers", "model")]
             pb, pc, po = roi.evaluate(cap, hrs, roi.RATES[s.get("rate", "main")], roi.HORIZON[s.get("horizon", "main")],

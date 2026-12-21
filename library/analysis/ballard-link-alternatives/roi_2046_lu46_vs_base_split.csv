@@ -59,3 +59,13 @@ case,setting,capital_billion,transit_riders_hours_per_weekday,drivers_hours_per_
 "bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",drivers high,0.1683 to 0.3367,1687,76.5,0,0,0.116,0.206,0.092,-0.183,0.386,4563
 "bus rapid transit: RapidRide D Line with dedicated lanes, twice as often","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",0.1683 to 0.3367,1687,76.5,0,0,0.361,0.23,0.234,-0.104,0.777,2271
 "bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",same timing as Ballard Link (open 2042),0.1683 to 0.3367,1687,30.3,0,0,0.053,0.126,0.044,-0.117,0.314,5475
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),main,0.8 to 1.2,1961,81.3,0,0,0.064,0.501,0.562,-0.999,0.06,34153
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),capital at low end,0.8 to 1.2,1961,81.3,0,0,0.064,0.401,0.562,-0.899,0.066,30935
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),capital at high end,0.8 to 1.2,1961,81.3,0,0,0.064,0.601,0.562,-1.1,0.055,37371
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),3.1% discount rate,0.8 to 1.2,1961,81.3,0,0,0.173,0.729,1.53,-2.086,0.077,26665
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),60 years,0.8 to 1.2,1961,81.3,0,0,0.072,0.501,0.636,-1.065,0.063,32285
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),with weekends,0.8 to 1.2,1961,81.3,0,0,0.078,0.501,0.562,-0.985,0.074,27687
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),drivers low,0.8 to 1.2,1961,20.3,0,0,0.062,0.501,0.562,-1.001,0.058,34153
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),drivers high,0.8 to 1.2,1961,220.5,0,0,0.068,0.501,0.562,-0.995,0.064,34153
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),"favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",0.8 to 1.2,1961,220.5,0,0,0.319,0.729,2.142,-2.552,0.111,19624
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),built in 5 years (open 2037),0.8 to 1.2,1961,81.3,0,0,0.089,0.585,0.789,-1.284,0.065,31458

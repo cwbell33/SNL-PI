@@ -462,6 +462,32 @@ same base with trains split by demand:
   designated freight corridor, which this model does not slow; the buses the doubled service needs (as Ballard Link's trains
   are not counted); and the reliability of buses in their own lanes, beyond the light-traffic timetable.
 
+### At-grade light rail instead (2026-12-21)
+
+[atgrade_scenario.py](atgrade_scenario.py) adds the 2014 Ballard to Downtown study's Corridor C ("15th Avenue/At-Grade", Sound
+Transit and the City): light rail at grade in its own lane on 1st Ave, Elliott Ave W and 15th Ave W and NW, with a new movable
+bridge over Salmon Bay, from 1st & Stewart to NW 85th St (6.3 miles, nine stations at the study's locations). It takes the
+study's midpoint times (17 minutes from Market St to downtown, 4.5 more to NW 85th) and runs every 6 minutes at peak, 10
+off-peak, on the 2046 network with 2046 homes and jobs, against the base with trains split by demand. Capital is the study's
+$0.8 billion to $1.2 billion (its dollar year is not stated; Sound Transit's Hilltop Tacoma Link extension, $306.7 million for
+2.4 miles at grade, gives the low end per mile); running cost is taken as Ballard Link's $125 million a year, as no figure for
+the corridor exists.
+
+| Against base_split | Riders' net hours saved per weekday | New weekday transit trips | Weekday boardings on the new line | Benefit-cost ratio (7%, 30 years) |
+| --- | --- | --- | --- | --- |
+| Ballard Link (Sound Transit's plan) | 14,764 | 12,851 | 80,900 at its stations | 0.044 |
+| At-grade light rail (Corridor C) | 1,961 | 2,462 | 25,600 | 0.060 (0.055 to 0.066) |
+| Bus rapid transit (D Line) | 1,687 | 923 | 50,400 on the D Line | 0.38 |
+
+- **At-grade light rail does little better than Ballard Link per dollar, and far worse than bus rapid transit.** It draws
+  riders (25,600 boardings, many of them from the D Line, which falls from 28,000 to 16,800), but saves them little time over
+  the bus it duplicates, and it does not reach South Lake Union, Seattle Center's east side or a transfer inside the Link
+  tunnel. With every favourable setting it reaches 0.11; built in 5 years, 0.065.
+- **Its running cost outweighs its capital** in present value ($0.56 billion against $0.50 billion), and that running cost
+  is borrowed from Ballard Link. Halving it would raise the ratio to about 0.08.
+- **Not counted:** the study rated Corridor C the most disruptive to other modes, removing travel and transit lanes and limiting
+  freight access through Belltown and Uptown, which this model does not slow; bridge openings off-peak; and the trains.
+
 ### Comparison with other studies (2026-12-20)
 
 Economists who have valued urban transit put US rail well short of its cost, though usually not as far short as our 4 to 5
@@ -582,6 +608,8 @@ losses.
 
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
+| Corridor C: at-grade light rail on 1st Ave, Elliott Ave W and 15th Ave, 6.3 miles, nine station locations, 15 to 19 minutes Market St to downtown (+4 to 5 to NW 85th), $800 million to $1,200 million, 14,000 to 18,000 daily riders (2035), most disruptive to other modes | Sound Transit and City of Seattle, Ballard to Downtown Seattle Transit Expansion Study, Final Report (May 2014), https://www.seattle.gov/Documents/Departments/SDOT/About/DocumentLibrary/Reports/B2D_FinalReport%2005-16-14.pdf | Table 8-1; Level 2 evaluation results, pp. 61 to 62 | 2026-12-21 | TODO |
+| Hilltop Tacoma Link extension: 2.4 miles, $306.7 million authorized | Sound Transit, Resolution R2026-17, https://www.soundtransit.org/st_sharepoint/download/sites/PRDA/FinalRecords/2026/Resolution%20R2026-17.pdf; opening (16 September 2023), https://www.soundtransit.org/get-to-know-us/news-events/news-releases/hilltop-tacoma-link-extension-service-to-begin-sept-16 | Resolution text; release | 2026-12-21 | TODO |
 | RapidRide G Line: 2.3 miles, total project cost $133.4 million | Federal Transit Administration, "U.S. Department of Transportation Announces $59.9 Million Grant Award for Madison Street Bus Rapid Transit Project in Seattle, Washington" (9 August 2021), https://www.transit.dot.gov/about/news/us-department-transportation-announces-599-million-grant-award-madison-street-bus-rapid | page text | 2026-12-21 | TODO |
 | D Line run times by time of day; trips per hour | King County Metro timetable feed (GTFS), via the [tract travel-time dataset](../../datasets/puget-sound-tract-travel-times/README.md) | stop_times.txt, route "D Line", Wednesday 13 January 2027 | 2026-12-08 | TODO |
 | D Line travel time up to 5 minutes longer at the peak hour than at midday | Sound Transit and City of Seattle, Ballard to Downtown Seattle Transit Expansion Study, Final Report (May 2014), https://www.seattle.gov/Documents/Departments/SDOT/About/DocumentLibrary/Reports/B2D_FinalReport%2005-16-14.pdf | Section 3.6 | 2026-12-21 | TODO |
