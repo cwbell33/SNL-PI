@@ -433,6 +433,35 @@ networks carry the same zoning, so the difference is what Ballard Link is worth 
   and needs the spatial model, not this travel model.
 - **Smith Cove and Interbay stay job stations** under current policy; their station areas get no homes in either scenario.
 
+### Bus rapid transit instead (2026-12-21)
+
+What would a much cheaper project buy? [brt_scenario.py](brt_scenario.py) upgrades the RapidRide D Line, which already runs from
+Ballard down 15th Ave W and Elliott Ave W through Uptown to downtown, on the 2046 network with 2046 homes and jobs, against the
+same base with trains split by demand:
+- **Speed:** between NW Market St and downtown (5.8 miles), buses run all day at the speed they are scheduled at when traffic
+  is lightest (trips leaving 22:00 to 06:00), as dedicated lanes and signal priority would allow: 10% less riding time there at
+  the morning peak, 15% at midday and 18% in the afternoon peak (today's timetable).
+- **Frequency:** twice today's trips at every time of day (about every 4 minutes at peak).
+- **Costs** ([brt_costs.csv](brt_costs.csv)): capital $168 million to $337 million, the corridor's length at half to all of
+  the RapidRide G Line's cost per mile ($133.4 million for 2.3 miles, FTA); running cost $9.8 million a year more (weekday bus
+  hours from 174 to 319 at King County Metro's $271 an hour). Built 2028 to 2030 and open in 2031, as the G Line took three
+  years from funding to service.
+
+| 2046 homes and jobs, against base_split | Riders' net hours saved per weekday | New weekday transit trips | PV of benefits | PV of costs | Benefit-cost ratio (7%, 30 years) |
+| --- | --- | --- | --- | --- | --- |
+| Ballard Link (Sound Transit's plan) | 14,764 | 12,851 | $0.47 billion | $10.70 billion | 0.044 |
+| Bus rapid transit (D Line) | 1,687 | 923 | $0.11 billion | $0.30 billion | 0.38 (0.31 to 0.49 over the capital range) |
+
+- **Bus rapid transit returns about nine times as much per dollar,** but still not its cost in the main setting: 0.38, and
+  0.31 on Ballard Link's later timing. With every favourable setting (3.1%, 60 years, weekends, drivers' high case) it reaches
+  0.78; Ballard Link reaches 0.16.
+- **It buys about a ninth of Ballard Link's benefit for about 1% of its capital** (2% in present value). Its gains are smaller because the D
+  Line already exists: faster trips on one corridor and shorter waits, against Ballard Link's new connections to South Lake
+  Union, Seattle Center and the Chinatown-International District and the extra trains the second tunnel allows on all lines.
+- **Not counted:** dedicated lanes on 15th Ave W and Elliott Ave W would take road space from cars and freight on a
+  designated freight corridor, which this model does not slow; the buses the doubled service needs (as Ballard Link's trains
+  are not counted); and the reliability of buses in their own lanes, beyond the light-traffic timetable.
+
 ### Comparison with other studies (2026-12-20)
 
 Economists who have valued urban transit put US rail well short of its cost, though usually not as far short as our 4 to 5
@@ -553,6 +582,10 @@ losses.
 
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
+| RapidRide G Line: 2.3 miles, total project cost $133.4 million | Federal Transit Administration, "U.S. Department of Transportation Announces $59.9 Million Grant Award for Madison Street Bus Rapid Transit Project in Seattle, Washington" (9 August 2021), https://www.transit.dot.gov/about/news/us-department-transportation-announces-599-million-grant-award-madison-street-bus-rapid | page text | 2026-12-21 | TODO |
+| D Line run times by time of day; trips per hour | King County Metro timetable feed (GTFS), via the [tract travel-time dataset](../../datasets/puget-sound-tract-travel-times/README.md) | stop_times.txt, route "D Line", Wednesday 13 January 2027 | 2026-12-08 | TODO |
+| D Line travel time up to 5 minutes longer at the peak hour than at midday | Sound Transit and City of Seattle, Ballard to Downtown Seattle Transit Expansion Study, Final Report (May 2014), https://www.seattle.gov/Documents/Departments/SDOT/About/DocumentLibrary/Reports/B2D_FinalReport%2005-16-14.pdf | Section 3.6 | 2026-12-21 | TODO |
+| King County Metro cost per bus hour | [NTD cost-per-hour dataset](../../datasets/ntd-king-county-metro-cost-per-hour/README.md) | cost_per_hour.csv, MB DO | see dataset | TODO |
 | No station area planning for Ballard Link until station locations are final | City of Seattle, Office of Planning and Community Development, Station Area Planning, https://www.seattle.gov/opcd/station-area-planning | "Ballard Link Extension Station Areas" | 2026-12-21 | TODO |
 | Industry and Innovation zoning kept near the Smith Cove and Ballard stations; no housing in the II zone; Dravus uses; Armory industrial redevelopment; boundary changes with no net loss | City of Seattle, Ballard Interbay Northend Manufacturing and Industrial Center Subarea Plan (draft, June 2026), https://www.seattle.gov/documents/Departments/OPCD/OngoingInitiatives/IndustrialMaritimeStrategy/OPCDIndustrialMaritimeBallardInterbayNorthendMICSubareaPlan.pdf | Policies BLU 3.1 to 3.5 and their introduction; "Interbay Armory" | 2026-12-21 | TODO |
 | Ballard reclassified as a Regional Center; Uptown Regional Center expanded to half a mile of the planned station | City of Seattle, One Seattle Plan Growth Strategy Summary (2024), https://www.seattle.gov/documents/Departments/OPCD/SeattlePlan/OneSeattlePlanGrowthStrategySummary2024.pdf | Pages 2 and 5 | 2026-12-21 | TODO |

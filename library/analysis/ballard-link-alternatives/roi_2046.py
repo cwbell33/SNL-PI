@@ -24,7 +24,8 @@ Capital (billions; the dollar years differ slightly):
 
 "Sound Transit 2046 demand" scales benefits by Sound Transit's 2046 forecast at the stations the case has (fullday_stations_vs_
 sound_transit.csv) against our weekday boardings there on the 2046 network. The 2046 network is now in our model, so this ratio
-is the part of the gap left: growth, recovery and the model's own undercount. Writes roi_2046.csv.
+is the part of the gap left: growth, recovery and the model's own undercount. Bus rapid transit (brt_scenario.py) uses its own capital range and running cost (brt_costs.csv), is built 2028 to 2030 and
+opens in 2031 in the main setting, and is also given on Ballard Link's timing. Writes roi_2046.csv.
 """
 import sys
 from pathlib import Path
@@ -46,7 +47,9 @@ SUF = "" if AGAINST == "base" else f"_vs_{AGAINST}"
 STUB_COST = (17.4, 21.1)
 CASES = {"ballard": "Ballard Link, every 6 minutes (Sound Transit's plan)", "ballard_9min": "Ballard Link, every 9 minutes",
          "ballard_seattle_center": "to Seattle Center only, every 6 minutes", "ballard_stub": "stub from Westlake, every 6 minutes",
-         "ballard_stub_split": "stub from Westlake, other lines split by demand"}
+         "ballard_stub_split": "stub from Westlake, other lines split by demand",
+         "brt": "bus rapid transit: RapidRide D Line with dedicated lanes, twice as often"}
+BRT_TIMING = ((2028, 2030), 2031)  # built in three years, as the RapidRide G Line (funded 2021, opened 2024)
 
 
 def drivers_hours(case):
@@ -77,21 +80,32 @@ def main():
     for case, label in CASES.items():
         if case not in fb.index:
             continue
-        cost = {"ballard": eis, "ballard_9min": eis, "ballard_stub": STUB_COST, "ballard_stub_split": STUB_COST}.get(case)
+        brt = case == "brt"
+        if brt:  # brt_scenario.py's costs; its own running cost; no Ballard Link stations
+            bc = pd.read_csv(HERE / "brt_costs.csv").set_index("item").value
+            cost = (float(bc["capital_low_million"]) / 1e3, float(bc["capital_high_million"]) / 1e3)
+            om = float(bc["operating_change_per_year_million"]) * 1e6
+        else:
+            cost = {"ballard": eis, "ballard_9min": eis, "ballard_stub": STUB_COST, "ballard_stub_split": STUB_COST}.get(case)
+            om = roi.OM["main"]
         riders = float(fb.loc[case, "net_hours"])
         drv = drivers_hours(case)
-        scale, ours, st = station_scale(case)
+        scale, ours, st = (1.0, 0, 0) if brt else station_scale(case)
         settings = {"main": {}, "capital at low end": {"capital": 0}, "capital at high end": {"capital": 1},
                     "3.1% discount rate": {"rate": "low rate"}, "60 years": {"horizon": "long"},
                     "with weekends": {"days": "with weekends"}, "Sound Transit 2046 demand": {"scale": scale},
                     "drivers low": {"drivers": "low"}, "drivers high": {"drivers": "high"},
                     "favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)":
                         {"rate": "low rate", "horizon": "long", "days": "with weekends", "scale": scale, "drivers": "high"}}
+        if brt:
+            settings.pop("Sound Transit 2046 demand")
+            settings["same timing as Ballard Link (open 2042)"] = {"timing": "ballard"}
         for name, s in settings.items():
+            roi.BUILD, roi.OPEN = BRT_TIMING if brt and s.get("timing") != "ballard" else ((2032, 2041), 2042)
             cap = (cost[s["capital"]] if "capital" in s else sum(cost) / 2) * 1e9 if cost else 0.0
             hrs = riders + drv[s.get("drivers", "model")]
             pb, pc, po = roi.evaluate(cap, hrs, roi.RATES[s.get("rate", "main")], roi.HORIZON[s.get("horizon", "main")],
-                                      roi.YEAR_DAYS[s.get("days", "main")], s.get("scale", 1.0), roi.OM["main"])
+                                      roi.YEAR_DAYS[s.get("days", "main")], s.get("scale", 1.0), om)
             rows.append({"case": label, "setting": name, "capital_billion": f"{cost[0]} to {cost[1]}" if cost else "TODO (not published)",
                          "transit_riders_hours_per_weekday": round(riders), "drivers_hours_per_weekday": round(drv[s.get("drivers", "model")], 1),
                          "ballard_station_weekday_boardings": ours, "sound_transit_2046_at_those_stations": st,

@@ -53,8 +53,13 @@ def use_land(lu):
         core.set_land_use("2046" + (f":{HERE / 'raw' / f'zoning_{zoning}.csv'}" if zoning else ""))
 
 
-def net(case):
-    return ["--add-lines", HERE / "lines" / f"network_2046_{case}.csv", "--more-service", REMOVED]
+def net(case, p=None):
+    """The network's options; a case may have its own --more-service file (lines/network_2046_removed_<case>.csv) and, for each
+    part of the day, a --speed-up file (lines/speed_<case>_<period>.csv), as the bus rapid transit case does."""
+    own = HERE / "lines" / f"network_2046_removed_{case}.csv"
+    args = ["--add-lines", HERE / "lines" / f"network_2046_{case}.csv", "--more-service", own if own.exists() else REMOVED]
+    speed = HERE / "lines" / f"speed_{case}_{p}.csv"
+    return args + (["--speed-up", speed] if p and speed.exists() else [])
 
 
 def tags(case):
@@ -86,7 +91,7 @@ def network(job):
     case, p = job
     tag = tags(case)[p]
     window = [] if p == "peak" else ["--window", fullday.WINDOWS[p]]
-    run([TRANSIT / "transit_assign.py"] + net(case) + window + ["--skims", "--tag", tag])
+    run([TRANSIT / "transit_assign.py"] + net(case, p) + window + ["--skims", "--tag", tag])
     tidy(tag)
     return job
 
@@ -96,7 +101,7 @@ def route(job):
     case, p, lu = job
     tag = f"_n46{lu}_route_{case}_{p}"
     od = FD / "raw" / (f"od_{today_name(lu)}_{p}.csv" if case == "today" else f"od_{name(case, 'main', lu)}_{p}.csv")
-    run([TRANSIT / "transit_assign.py"] + ([] if case == "today" else net(case)) + ["--window", fullday.WINDOWS[p], "--demand", od,
+    run([TRANSIT / "transit_assign.py"] + ([] if case == "today" else net(case, p)) + ["--window", fullday.WINDOWS[p], "--demand", od,
                                                                                      "--tag", tag])
     t = pd.read_csv(TRANSIT / f"route_totals{tag}.csv").assign(network=case, period=p)
     s = pd.read_csv(TRANSIT / "raw" / f"stop_boardings{tag}.csv")

@@ -98,6 +98,9 @@ CASES_2046 = {
     # Valley allows), the 2 and 3 Lines every 12 (the second-tunnel analysis's plan G2). The even split above overfills the 1
     # Line south of SODO.
     "base_split": {"peak": 9.0, "line_peak": {"1 Line": 6.0, "2 Line": 12.0, "3 Line": 12.0}},
+    # Bus rapid transit instead of Ballard Link: the base with trains split by demand, plus a faster and twice as frequent
+    # RapidRide D Line (brt_scenario.py writes its --speed-up and --more-service files).
+    "brt": {"peak": 9.0, "line_peak": {"1 Line": 6.0, "2 Line": 12.0, "3 Line": 12.0}},
     # The stub with the same split (plan G2).
     "ballard_stub_split": {"peak": 9.0, "line_peak": {"1 Line": 6.0, "2 Line": 12.0, "3 Line": 12.0},
                            "stub_from": "Westlake (DT-3a)", "stub_peak": 6.0},
