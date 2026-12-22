@@ -14,6 +14,7 @@ import sys
 import warnings
 from collections import defaultdict
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 warnings.filterwarnings("ignore")
 import numpy as np  # noqa: E402
@@ -71,7 +72,7 @@ def main():
             if h.min() < 40 and (not track or t > track[-1][0]):
                 track.append((t, pts[h.argmin(), 0]))
         if len(track) > 5:
-            hour = datetime.datetime.fromtimestamp(statistics.median(t for t, _ in track))
+            hour = datetime.datetime.fromtimestamp(statistics.median(t for t, _ in track), ZoneInfo("America/Los_Angeles"))
             for part, (a, b) in HOURS.items():
                 if a <= hour.hour + hour.minute / 60 < b:
                     split(track, d, part, "real")

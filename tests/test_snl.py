@@ -1426,7 +1426,7 @@ class Checks(unittest.TestCase):
 
     def test_requirements_cover_every_package_the_library_imports(self):
         listed = set(cloud_setup.requirements())
-        heavy = {"geopandas", "r5py", "osmium"}  # named in requirements.txt's comment, installed by hand
+        heavy = {"geopandas", "r5py", "osmium", "sumo", "sumolib", "libsumo"}  # named in requirements.txt's comment, installed by hand
         self.assertEqual(heavy & listed, set())
         for name in heavy:
             self.assertIn(name, (REPO / "requirements.txt").read_text(encoding="utf-8"))

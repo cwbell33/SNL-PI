@@ -8,6 +8,8 @@
 #   geopandas  (maps and the travel-time grid)
 #   r5py       (transit travel times; also needs Java 21, and hours of computing)
 #   osmium     (reading OpenStreetMap files)
+#   sumo       (Route 62 street simulation: python -m pip install eclipse-sumo sumolib libsumo)
+numba
 numpy
 pandas
 scipy
