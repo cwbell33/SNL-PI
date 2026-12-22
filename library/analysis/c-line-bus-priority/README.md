@@ -19,18 +19,20 @@ code: [npv.py, counted_riders_check.py, diagrams.py]
 ## Bottom line
 
 - **Question:** Which small street fixes on the C Line's route are worth their cost?
-- **Answer so far:** Start with 3rd Ave. Signals and faster boarding there would cost about $3.4 million and be worth about $8 million more than they cost. Study a buses-first signal at the West Seattle Bridge before building it. Do the other three only at low cost.
+- **Answer so far:** Start with 3rd Ave. Signal changes there would cost about $3.4 million and be worth about $3.5 million more than they cost. Study a buses-first signal at the West Seattle Bridge before building it. The other three do not pay for themselves.
 - **How sure we are:** Low to medium. Costs are our estimates from similar projects, and how much time each fix would recover is an assumption.
 - **Still open:** How much time each fix really recovers, what an engineer says about the bridge signal, and what happens to West Seattle's buses after light rail opens.
 
 **This is a draft for review, not a position of the institute.**
 
+**Corrected 2026-12-21.** The first draft counted the time riders spend getting on and off as time these fixes could recover. They cannot. Taking it off lowers all five together from +$7.4 million to −$2.8 million, and 3rd Ave from +$8.2 million to +$3.5 million. The advice on Avalon Way, Westlake Ave and Blanchard and Lenora changed as a result.
+
 ## Recommendation
 
-1. **Fix 3rd Ave first.** The City and Metro should pay for signal changes and faster boarding between Columbia St and Virginia St. It helps 15 other Metro routes as well as the C Line, and pays off if it recovers about a sixth of the time lost there. At our high cost of $12.2 million it would lose about $2.7 million at half recovered, so scope it tightly.
-2. **Study a buses-first signal at the West Seattle Bridge exit to SR 99.** Build it only if the study finds it safe and able to recover about 40% of the time buses lose there northbound.
-3. **Keep Avalon Way, Westlake Ave and Blanchard and Lenora cheap.** With paint, signs and enforcement, Avalon Way and Westlake Ave come out slightly ahead at half the lost time recovered, and Blanchard and Lenora break even. At our middle cost, none of the three does.
-4. **Do not widen the ramp to SR 99.** It would return about 17 cents per dollar.
+1. **Fix 3rd Ave first.** The City and Metro should pay for signal changes and faster boarding between Columbia St and Virginia St. It helps 15 other Metro routes as well as the C Line, and pays off if it recovers a little over a quarter of the time lost there to traffic and signals. At our high cost of $12.2 million it would lose about $7.4 million at half recovered, so scope it tightly.
+2. **Study a buses-first signal at the West Seattle Bridge exit to SR 99.** Build it only if the study finds it safe and able to recover about 40% of the time buses lose there northbound. Little of that loss is boarding, so the correction barely changes it.
+3. **Do not build Avalon Way, Westlake Ave or Blanchard and Lenora for this reason alone.** At half the lost time recovered they cost more than they return, even at our low cost. Most of the time lost there is boarding. Blanchard and Lenora deserve a second look with Route 62, which uses those streets but is not counted here.
+4. **Do not widen the ramp to SR 99.** It would return about 16 cents per dollar.
 
 ## Finding
 
@@ -38,7 +40,7 @@ code: [npv.py, counted_riders_check.py, diagrams.py]
 
 ![Minutes the C Line loses on each stretch, by direction and time of day](where_time_is_lost.png)
 
-A northbound trip loses 5.6 minutes in the morning and 8.2 in the afternoon between Avalon Way and South Lake Union, compared with late-evening trips. In the morning, half of that is on the way from Avalon Way over the bridge and SR 99 to the waterfront.
+A northbound trip loses 5.6 minutes in the morning and 8.2 in the afternoon between Avalon Way and South Lake Union, compared with late-evening trips. This includes boarding. In the morning, half of that is on the way from Avalon Way over the bridge and SR 99 to the waterfront.
 
 ### What each fix is worth
 
@@ -46,15 +48,17 @@ A northbound trip loses 5.6 minutes in the morning and 8.2 in the afternoon betw
 
 | Fix | Cost to build: middle (low to high) | Net value, half recovered | Return per dollar | Pays off if it recovers |
 | --- | --- | --- | --- | --- |
-| 3rd Ave: signals and faster boarding | $3.4 million ($1.1 to $12.2 million) | +$8.2 million | $2.91 | 17% |
-| Bridge: buses-first signal, northbound | $3.5 million ($1.5 to $7.0 million) | +$1.2 million | $1.31 | 38% |
-| Avalon Way: queue jumps and short bus lanes | $2.3 million ($0.9 to $4.5 million) | −$0.3 million | $0.86 | 58% |
-| Westlake Ave: finish and enforce bus lanes | $3.0 million ($1.7 to $4.3 million) | −$0.6 million | $0.84 | 59% |
-| Blanchard and Lenora: bus priority | $2.5 million ($1.7 to $3.3 million) | −$1.1 million | $0.65 | 76% |
-| **All five** | **$14.7 million ($6.8 to $31.4 million)** | **+$7.4 million** | **$1.42** | **35%** |
-| Widen the ramp instead of the signal | $26 million ($18 to $38 million) | −$25 million | $0.17 | cannot |
+| 3rd Ave: signals and faster boarding | $3.4 million ($1.1 to $12.2 million) | +$3.5 million | $1.82 | 27% |
+| Bridge: buses-first signal, northbound | $3.5 million ($1.5 to $7.0 million) | +$0.9 million | $1.22 | 41% |
+| Avalon Way: queue jumps and short bus lanes | $2.3 million ($0.9 to $4.5 million) | −$1.9 million | $0.28 | cannot |
+| Westlake Ave: finish and enforce bus lanes | $3.0 million ($1.7 to $4.3 million) | −$3.2 million | $0.15 | cannot |
+| Blanchard and Lenora: bus priority | $2.5 million ($1.7 to $3.3 million) | −$2.2 million | $0.30 | cannot |
+| **All five** | **$14.7 million ($6.8 to $31.4 million)** | **−$2.8 million** | **$0.84** | **60%** |
+| Widen the ramp instead of the signal | $26 million ($18 to $38 million) | −$25 million | $0.16 | cannot |
 
-Net value is benefits minus building and upkeep costs, over 30 years at a 7% discount rate. It counts every bus that uses the street, not only the C Line. The other columns use the middle cost.
+Net value is benefits minus building and upkeep costs, over 30 years at a 7% discount rate. It counts every bus that uses the street, not only the C Line. The other columns use the middle cost. "Recovered" means a share of the lost time that is not boarding.
+
+Boarding is an estimated 6% of the riders' time lost at the bridge, 43% on 3rd Ave, 57% on Blanchard and Lenora, 69% on Avalon Way and 89% on Westlake Ave, counting all buses ([boarding_share.csv](boarding_share.csv)). Any gain from faster boarding on 3rd Ave itself is not counted.
 
 ### How the bridge signal would work
 
@@ -70,20 +74,22 @@ Net value of all five fixes and of the first two, at the middle cost with half t
 
 | Case | All five | 3rd Ave and bridge signal |
 | --- | --- | --- |
-| **Main case** | **+$7.4 million** | **+$9.4 million** |
-| Only a quarter of the lost time recovered | −$5.2 million | +$0.6 million |
-| High cost | −$12.8 million | −$5.5 million |
-| Low cost | +$16.9 million | +$14.6 million |
-| West Seattle buses change in 2035, when light rail is due | +$4.3 million | +$7.4 million |
-| Buses unchanged for 30 years | +$14.9 million | +$14.1 million |
-| Riders from our travel model instead of counts | +$14.7 million | +$14.5 million |
-| 3.1% discount rate | +$16.3 million | +$16.4 million |
+| **Main case** | **−$2.8 million** | **+$4.4 million** |
+| Only a quarter of the lost time recovered | −$10.3 million | −$1.9 million |
+| High cost | −$23.0 million | −$10.5 million |
+| Low cost | +$6.6 million | +$9.6 million |
+| West Seattle buses change in 2035, when light rail is due | −$4.6 million | +$2.9 million |
+| Buses unchanged for 30 years | +$1.5 million | +$8.0 million |
+| Riders from our travel model instead of counts | +$1.3 million | +$7.9 million |
+| 3.1% discount rate | +$1.8 million | +$9.1 million |
+| Boarding is quicker: 1.5 seconds a rider, not 3 | +$1.2 million | +$6.6 million |
+| Boarding not taken off (the first draft) | +$7.4 million | +$9.4 million |
 
 **Light rail matters most for the bridge.** Sound Transit now expects to open West Seattle Link in 2035. A county adviser said in 2024 that West Seattle's bus routes would not be changed until Ballard Link opens, then expected in 2039. We use 2039 and count nothing for the bridge or Avalon Way after it.
 
 ### Strongest counterargument
 
-3rd Ave already has bus lanes and boarding through all doors. Much of the time left may be riders getting on and off, which signals cannot fix. If so, less than a sixth might be recovered and the top recommendation would not pay. A trial on a few blocks, timed before and after, would settle this cheaply.
+3rd Ave already has bus lanes and boarding through all doors. The time left, after boarding, may be hard to recover. If signals give back only a quarter of it, the top recommendation falls just short of paying. A trial on a few blocks, timed before and after, would settle this cheaply.
 
 ## Local fit
 
@@ -93,7 +99,8 @@ Net value of all five fixes and of the first two, at the middle cost with half t
 
 ## Limitations
 
-- **The share of time recovered is assumed,** not predicted. "Lost" time includes time at stops, which these fixes only partly address.
+- **The share of time recovered is assumed,** not predicted. We take off boarding time first.
+- **Boarding time is estimated,** not measured: 3 seconds for each rider getting on or off and 10 seconds for each stop made. These are our assumptions, and the result is sensitive to them.
 - **Costs are ours,** from similar projects, not an engineer or agency. The method is in the [market share analysis](../puget-sound-bus-route-market-share/README.md) under "What would the fixes cost?".
 - **Other buses are assumed to lose as much time as the C Line** on the same street. The other routes' own timetables were not checked.
 - **Avalon Way's value includes a few blocks near the waterfront** that its fix would not touch, so it is somewhat too high.

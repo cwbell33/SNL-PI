@@ -109,17 +109,17 @@ def net():
         for q, c in zip((25, 50, 75), RAMP):
             ax.scatter(r[q], y, s=95, color=c, edgecolor="white", lw=1.5, zorder=3, label={25: "A quarter of lost time recovered", 50: "Half", 75: "Three quarters"}[q] if not i else None)
         f = lambda v: f"{'+' if v > 0 else '−'}${abs(v):.1f}M"
-        ax.text(r[75] + .5, y, f"{f(r[25])} / {f(r[50])} / {f(r[75])}", va="center", fontsize=9.5)
+        ax.text(max(r[75], 0) + .35, y, f"{f(r[25])} / {f(r[50])} / {f(r[75])}", va="center", fontsize=9.5)
     ax.axvline(0, color=INK, lw=1)
     ax.set_yticks(range(len(names)), list(names.values())[::-1])
-    ax.set(xlim=(-4, 20.5), ylim=(-.6, 4.6), xlabel="Net present value, $ million (right of the line: worth more than it costs)")
-    ax.set_xticks([0, 5, 10, 15])
+    ax.set(xlim=(-5, 11), ylim=(-.6, 4.6), xlabel="Net present value, $ million (right of the line: worth more than it costs)")
+    ax.set_xticks([-5, 0, 5, 10])
     ax.grid(axis="x", color="#e6e6e6", lw=.8)
     ax.set_axisbelow(True)
     clean(ax)
     fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.015, .925), ncol=3, frameon=False, fontsize=9.5)
-    fig.suptitle("3rd Ave pays off even if only a quarter of the lost time comes back", x=.02, ha="left", fontsize=14, fontweight="bold")
-    fig.text(.02, .02, "Middle cost estimate, 30 years at 7%, counted riders (spring and summer 2026), West Seattle buses changed in 2039. Our estimates, not an engineer's. Source: npv.csv.", fontsize=8, color=SOFT)
+    fig.suptitle("Only 3rd Ave and the bridge signal pay off if half the lost time comes back", x=.02, ha="left", fontsize=14, fontweight="bold")
+    fig.text(.02, .02, "Lost time leaves out boarding. Middle cost estimate, 30 years at 7%, counted riders (spring and summer 2026), West Seattle buses changed in 2039. Our estimates. Source: npv.csv.", fontsize=8, color=SOFT)
     fig.subplots_adjust(left=.19, right=.98, top=.85, bottom=.17)
     fig.savefig(HERE / "net_value.png")
 
