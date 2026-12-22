@@ -1,0 +1,67 @@
+name: Join the library
+description: Add yourself to the member list, say what you know, and get pointed to where to start. Easiest from the website's "Get involved" page.
+title: "[Join] "
+labels: [join]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome. Everything here is optional except the last box. **It is public:** your GitHub username and what you write below can be seen by anyone, and stay in the history.
+
+        Please don't include an email, phone number, link, employer contact or Discord username.
+  - type: input
+    id: name
+    attributes:
+      label: Name to show
+      description: How you want to appear on the member list. A first name or nickname is fine. Leave empty to use your GitHub username.
+  - type: input
+    id: expertise
+    attributes:
+      label: Areas of expertise
+      description: Up to 6 short phrases, separated by semicolons.
+      placeholder: "transit planning; GIS; housing finance"
+  - type: input
+    id: background
+    attributes:
+      label: Work or study background
+      description: One line, at most 200 characters. Say what you know, not who you work for, if you prefer.
+      placeholder: "Urban planning graduate student; five years in transportation consulting"
+  - type: checkboxes
+    id: interests
+    attributes:
+      label: Topics you care about
+      options:
+        - label: Housing
+        - label: Transportation and mobility
+        - label: Technology
+        - label: Economy and markets
+        - label: Government and institutions
+  - type: checkboxes
+    id: ways
+    attributes:
+      label: How you'd like to help
+      description: The ways are explained in GET-INVOLVED.md and on the website's Get involved page.
+      options:
+        - label: Check facts
+        - label: Add data or research
+        - label: Help with an open question
+        - label: Start a new question
+        - label: Write a policy brief
+        - label: Review others' work
+        - label: Improve the website and tools
+  - type: dropdown
+    id: setup
+    attributes:
+      label: How you'll work
+      options:
+        - Just my browser
+        - Claude Code in my browser
+        - An AI assistant on my computer
+        - Not sure yet
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: I understand my GitHub username and everything above will be public.
+          required: true

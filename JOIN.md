@@ -90,22 +90,24 @@ Never ask for, type or store a password or token. Confirm the account with `gh a
 
 ## Step 6 of 7: The member list
 
-1. If their username is already in `governance/contributors.json`, say so and go to Step 7.
-2. Tell them: "This adds your username and the name you chose to the public member list. A maintainer approves it. Shall I?" If not, go to Step 7.
-3. Get the latest (`git switch main`, then `git pull`, or `git pull upstream main` for their own copy), then `git switch -c join/<username>`.
-4. `python tools/snl.py join --handle <username> --name "<name>"`, then `python tools/snl.py index` and `python tools/snl.py check`.
-5. Save it ("Add <username> as a member"), upload it with `git push -u origin join/<username>`, and run `gh pr create --repo cwbell33/SNL-PI --title "Add <username> as a member" --body "New member."`.
-6. Give them the link, ask them to send it to whoever invited them, and say approval may take a few days. They can carry on meanwhile. Then `git switch main`.
+1. If their username is already in `governance/contributors.json`, say so, offer to add a profile (below), and otherwise go to Step 7.
+2. Offer an optional profile, one question at a time: areas of expertise (up to 6 short phrases), a one-line work or study background, the topics they care about, and which of the ways to help in `GET-INVOLVED.md` appeal to them (read them a sentence each). Say it is public; no employer contacts, links or usernames.
+3. Tell them: "This adds your username, the name you chose and your profile to the public member list. A maintainer approves it. Shall I?" Show what will be saved. If not, go to Step 7.
+4. Get the latest (`git switch main`, then `git pull`, or `git pull upstream main` for their own copy), then `git switch -c join/<username>`.
+5. `python tools/snl.py join --handle <username> --name "<name>"`, adding `--expertise "<a; b>" --background "<one line>" --interests <keys> --ways <keys>` for what they gave, then `python tools/snl.py index` and `python tools/snl.py check`.
+6. Save it ("Add <username> as a member"), upload it with `git push -u origin join/<username>`, and run `gh pr create --repo cwbell33/SNL-PI --title "Add <username> as a member" --body "New member."`.
+7. Give them the link, ask them to send it to whoever invited them, and say approval may take a few days. They can carry on meanwhile. Then `git switch main`.
 
 ## Step 7 of 7: The tour, and how to come back
 
-Open the website for them (https://cwbell33.github.io/SNL-PI/) and walk through it a part at a time, asking after each whether to go on:
+Open the website beside the chat: run `python tools/snl.py serve` and open http://127.0.0.1:8765 (in the Claude desktop app, start the `library-site` preview, which shows it in the browser pane). Say this is how they can see the library, and their own work, any time. Walk through it a part at a time, asking after each whether to go on:
 
 1. **Library:** each project is a question, dataset, analysis, chart or map. Open the pinned question and point out the "Bottom line" box.
 2. **The tags** such as "Owner hasn't checked": nothing is presented as verified until a person has done it. That is the heart of how this library works.
 3. **Check claims:** the quickest way to help, any time, from any device.
 4. **Skills:** sentences they can say to you.
 5. **To do** and **What's new:** what's waiting, and what changed.
+6. **Get involved:** the seven ways to help. Ask which appeals to them, and offer to start it now (the `get-involved` skill).
 
 Then ask which topic interests them most (housing, transportation, public safety, technology, economy or government), and show them what the library has on it, including what is still unanswered. If it has nothing, say so.
 
