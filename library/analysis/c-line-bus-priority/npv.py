@@ -8,7 +8,9 @@ the present value of 30 years of benefits at 7%, half the lost time recovered; h
 Three futures: 30 years of today's bus service; West Seattle buses restructured in 2039 (the main case) or in 2035, when West
 Seattle Link is due. After that year we count nothing for the bridge and Avalon Way, and drop the C Line's part of the other
 stretches. Riders' time is valued two ways: from counted riders on board (the main case; counted_riders_check.csv) and from the
-travel model. Bus hours saved are the same in both. No growth in riders is counted. Writes npv.csv (each fix) and npv_package.csv (all five).
+travel model. Bus hours saved are the same in both. Time riders spend getting on and off is taken off both riders' and bus time
+(boarding_share.csv; corrected 2026-12-21, before that it was counted as time the fixes could recover); two more cases assume quicker
+boarding, or take nothing off as before. No growth in riders is counted. Writes npv.csv (each fix) and npv_package.csv (all five).
 """
 from pathlib import Path
 
@@ -21,7 +23,7 @@ FUTURES = {"buses unchanged for 30 years": None, "West Seattle buses change in 2
 PACK = HERE.parent / "puget-sound-bus-route-market-share" / "cline_package.csv"
 COUNTS = HERE / "counted_riders_check.csv"
 STRETCH = {"Buses-first": "bridge_sr99", "Instead": "bridge_sr99", "3rd": "third_ave", "Avalon": "waterfront_avalon", "Westlake": "south_lake_union", "Blanchard": "denny_to_3rd"}
-HOUR, DAYS = 27.68, 250  # value of a rider hour, weekdays a year, as in cline_package.py
+HOUR, BUS_HOUR, DAYS = 27.68, 270.983, 250  # value of a rider hour, cost of a bus hour, weekdays a year, as in cline_package.py
 WEST = ("Buses-first", "Instead", "Avalon")  # fixes used only by West Seattle buses
 
 
@@ -29,19 +31,25 @@ def annuity(rate, years):
     return (1 - (1 + rate) ** -years) / rate
 
 
-def worth(d):
-    """Add worth at counted riders: swap the model's rider hours for the counted ones, keep the bus hours."""
+def worth(d, counted=True, boarding="main"):
+    """Worth at counted riders (or the model's), less the time spent boarding."""
     v = pd.read_csv(PACK)
     v = v[v.lost_time_recovered_pct == 50].set_index(["fix", "who_gains"])
     c = pd.read_csv(COUNTS, index_col="stretch")
+    b = pd.read_csv(HERE / "boarding_share.csv").set_index(["boarding", "stretch", "who_gains"]) / 100
+    a = DAYS * annuity(.07, YEARS) / 1e6
     out = []
     for who, col, n in (("all buses there", "worth_all_buses_million", "all_buses"), ("C Line only", "worth_c_line_only_million", "c_line")):
         new = []
         for r in d.itertuples():
             s = next(x for k, x in STRETCH.items() if r.fix.startswith(k))
             k = getattr(r, col) / v.breaks_even_7pct_million[(s, who)]  # the northbound part, for the bridge
-            less = c[f"model_{n}_hours"][s] - c[f"counted_{n}_hours"][s]
-            new.append(getattr(r, col) - k * less * HOUR * DAYS * annuity(.07, YEARS) / 1e6)
+            hours = c[f"{'counted' if counted else 'model'}_{n}_hours"][s]
+            less = c[f"model_{n}_hours"][s] - hours
+            if boarding:
+                cut = b.loc[(boarding, s, who)]
+                less += hours * cut.rider_time_pct + v.bus_hours_saved_per_weekday[(s, who)] * cut.bus_time_pct * BUS_HOUR / HOUR
+            new.append(getattr(r, col) - k * less * HOUR * a)
         out.append(new)
     return d.assign(worth_all_buses_million=out[0], worth_c_line_only_million=out[1])
 
@@ -58,7 +66,9 @@ def main():
     d = pd.read_csv(SRC)
     d = d[~d.fix.str.startswith("All five")]
     rows = []
-    for basis, r in [("counted riders", r) for r in worth(d).itertuples()] + [("travel model", r) for r in d.itertuples()]:
+    bases = {"counted riders": worth(d), "counted riders, quicker boarding": worth(d, boarding="quicker boarding"),
+             "counted riders, boarding not taken off": worth(d, boarding=None), "travel model": worth(d, counted=False)}
+    for basis, r in [(k, r) for k, x in bases.items() for r in x.itertuples()]:
         for f, end in FUTURES.items():
             for rec in (.25, .5, .75):
                 for level in ("low", "middle", "high"):

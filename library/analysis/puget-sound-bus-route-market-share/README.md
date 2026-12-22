@@ -27,7 +27,7 @@ code: [trip_tables.py, route_potential.py, ratio_check.py, market_share.py, diag
 - **Why the C Line, 40, 70 and H Line are low:** Partly that error, partly slow trips; not crowding or lateness. After the correction the 70 and H Line are close to typical, and the C Line and 40 carry about 20% to 25% fewer riders than expected.
 - **C Line test:** Faster buses between Avalon Way and South Lake Union would save riders about 290 hours a weekday and pay for themselves if they cost under about $35 million. A third more trips would return about a third of its running cost.
 - **Which C Line fixes:** Recovering half of the delay on five stretches would be worth about $15 million to $17 million to C Line riders and bus budgets, and about $49 million if every bus on those stretches gains too. The West Seattle Bridge to SR 99 approach and 3rd Ave are nearly three quarters of that larger figure.
-- **What they might cost:** Our rough estimate is $15 million for all five ($7 million to $31 million). Counting every bus that gains, that pays off if at least about a fifth of the lost time is recovered. Counting the C Line alone, it does not quite. A [later check](../c-line-bus-priority/README.md) with counted riders and West Seattle light rail is less favorable: about a third must be recovered, and most of the value is on 3rd Ave.
+- **What they might cost:** Our rough estimate is $15 million for all five ($7 million to $31 million). Counting every bus that gains, that pays off if at least about a fifth of the lost time is recovered. Counting the C Line alone, it does not quite. A [later check](../c-line-bus-priority/README.md) with counted riders and West Seattle light rail that also takes off boarding time is much less favorable: at half recovered, all five together cost more than they return, and only 3rd Ave and the bridge signal pay off.
 - **Still open:** How much time each fix really recovers. The same test on other routes, and what the 40 gains from the bus lanes finished in October 2026.
 
 ## Finding
@@ -140,7 +140,7 @@ Metro's busiest mostly-Seattle routes ([all 142 routes](route_market_share.csv))
 
 ([cline_package.csv](cline_package.csv), [cline_stretches.csv](cline_stretches.csv), [cline_load_check.csv](cline_load_check.csv))
 
-"Lost" time is the scheduled time beyond late-evening trips, in each part of the day. The test gives back a share of it on five stretches between Avalon Way and Valley St. **The shares are our assumptions, not engineering estimates.** "All buses" adds Metro routes that run between the same stops or cross from West Seattle to Alaskan Way & Jackson St.
+"Lost" time is the scheduled time beyond late-evening trips, in each part of the day. The test gives back a share of it on five stretches between Avalon Way and Valley St. **The shares are our assumptions, not engineering estimates.** Lost time here includes riders getting on and off, which these fixes cannot recover, so the values in this section and the next are too high (found 2026-12-21; [corrected values](../c-line-bus-priority/README.md)). "All buses" adds Metro routes that run between the same stops or cross from West Seattle to Alaskan Way & Jackson St.
 
 | Half the lost time recovered on | Hours saved per weekday, C Line only | All buses there | Breaks even at, C Line only | All buses there |
 | --- | --- | --- | --- | --- |
