@@ -1,0 +1,35 @@
+highway,commute,time_of_day,test,slow_minutes_now,peak_minutes_now,peak_minutes_priced,average_minutes_now,average_minutes_priced,lowest_mph_priced,highest_toll,average_toll,highest_toll_per_mile,hours_tolled,change_in_cars_pct,drivers_gain_before_revenue,toll_revenue,net_gain,pct_of_todays_drivers_worse_off_before_revenue,break_even_minutes_per_car_leaving,cars_per_lane,solver_error
+I-5,Federal Way to Seattle,Morning,Main case,300,60.99,27.00,44.03,23.81,51.11,19.26,11.31,0.84,8.00,-9.23,-0.68,10.27,9.59,63.37,203.88,13231.55,0.00
+I-5,Federal Way to Seattle,Morning,Queues cut what the road carries by 5%,300,60.99,26.93,44.10,23.76,51.24,18.97,11.09,0.82,8.00,-5.82,-0.32,10.45,10.13,61.96,341.82,12628.68,0.00
+I-5,Federal Way to Seattle,Morning,Queues cut what the road carries by 10%,300,60.99,26.91,44.12,23.70,51.28,18.64,10.87,0.81,8.00,-2.24,0.06,10.63,10.69,58.18,938.04,12022.20,0.00
+I-5,Federal Way to Seattle,Morning,Drivers half as ready to leave the highway,290,61.00,27.11,43.21,23.95,50.91,19.81,11.37,0.86,8.00,-8.38,-1.41,10.42,9.01,67.98,211.08,13100.28,0.00
+I-5,Federal Way to Seattle,Morning,Leaving as easy as changing departure slot,330,61.00,26.99,46.35,23.68,51.13,19.11,11.92,0.83,8.00,-8.35,0.07,10.92,10.99,69.00,258.22,13340.22,0.00
+I-5,Federal Way to Seattle,Morning,Being early or late costs twice as much,225,61.00,29.00,44.64,24.22,47.58,19.52,11.95,0.85,8.00,-8.52,-1.00,10.93,9.93,75.01,228.71,9534.36,0.00
+I-5,Federal Way to Seattle,Morning,Time worth USDOT's $20 an hour,240,61.01,27.80,43.67,24.04,49.64,12.94,7.41,0.56,7.50,-7.63,-0.66,6.85,6.18,69.40,243.51,10773.51,0.00
+I-5,Federal Way to Seattle,Morning,Time worth $40 an hour,360,60.99,25.76,47.22,23.62,53.57,24.93,16.06,1.08,8.00,-6.88,-0.25,14.96,14.71,63.97,320.79,13488.48,0.00
+I-5,Federal Way to Seattle,Morning,Ideal arrival times half as spread out,225,61.00,27.18,41.35,23.87,50.77,18.56,9.97,0.81,7.00,-10.99,-0.76,8.87,8.11,59.29,144.83,11592.95,0.00
+I-5,Federal Way to Seattle,Morning,30% of potential drivers use it today,310,61.00,26.99,44.45,23.78,51.13,19.49,11.51,0.85,8.00,-8.70,-0.64,10.50,9.86,63.45,222.41,13261.66,0.00
+I-5,Federal Way to Seattle,Morning,70% of potential drivers use it today,290,60.99,27.04,43.54,23.81,51.03,19.13,11.11,0.83,8.00,-9.79,-0.74,10.02,9.28,63.61,186.05,13145.81,0.00
+I-5,Federal Way to Seattle,Morning,No queue: delay rises steeply with traffic (4th power),315,61.00,31.70,46.66,27.69,43.54,18.29,12.34,0.80,8.00,-29.31,-2.65,8.73,6.07,88.53,40.66,11244.18,0.00
+I-5,Federal Way to Seattle,Morning,No queue: delay rises in step with traffic,360,61.00,45.91,51.38,40.04,30.06,11.74,9.19,0.51,8.00,-35.99,-3.24,5.88,2.64,100.00,14.38,8690.55,0.00
+I-5,Federal Way to Seattle,Morning,The alternative trip takes no time,270,61.00,27.22,43.14,24.02,50.70,17.35,9.92,0.75,7.50,-6.32,-1.48,9.30,7.82,78.93,242.58,12290.84,0.00
+I-5,Federal Way to Seattle,Morning,Drivers cover half the corridor,215,61.02,27.53,43.82,24.15,50.12,9.93,5.72,0.43,8.00,-6.70,-0.60,5.34,4.73,72.74,138.70,9646.53,0.00
+I-5,Federal Way to Seattle,Morning,"Bad day, tolls set for an average day",475,85.00,51.78,64.72,43.44,26.65,19.26,10.15,0.84,8.00,-1.03,-0.42,10.05,9.63,56.10,1837.50,13706.39,0.00
+I-5,Federal Way to Seattle,Morning,"Bad day, live tolls",475,85.00,27.30,64.72,24.76,50.55,29.60,20.39,1.29,8.00,-4.37,-0.56,19.50,18.94,66.60,850.03,13706.39,0.00
+I-90,Issaquah to Seattle,Morning,Main case,65,27.98,17.48,21.98,15.85,54.91,6.75,4.04,0.42,7.50,-9.15,-0.85,3.67,2.82,85.34,60.51,8276.44,0.00
+I-90,Issaquah to Seattle,Morning,Queues cut what the road carries by 5%,70,28.00,17.41,22.03,15.82,55.13,6.52,3.90,0.41,7.50,-6.57,-0.63,3.64,3.01,79.22,90.00,7932.67,0.00
+I-90,Issaquah to Seattle,Morning,Queues cut what the road carries by 10%,70,28.00,17.30,21.97,15.78,55.49,6.12,3.69,0.38,8.00,-3.82,-0.39,3.55,3.17,74.88,162.52,7558.49,0.00
+I-90,Issaquah to Seattle,Morning,Drivers half as ready to leave the highway,65,27.99,17.84,21.83,15.95,53.82,7.34,4.31,0.46,7.50,-7.23,-1.31,4.00,2.69,91.53,72.98,7925.00,0.00
+I-90,Issaquah to Seattle,Morning,Leaving as easy as changing departure slot,105,28.00,17.16,22.83,15.75,55.93,6.30,4.13,0.39,8.00,-10.16,-0.41,3.71,3.30,78.86,63.81,9232.18,0.00
+I-90,Issaquah to Seattle,Morning,Being early or late costs twice as much,55,28.00,17.55,21.60,15.83,54.69,6.58,4.01,0.41,7.50,-9.71,-0.96,3.62,2.65,85.50,53.63,7209.00,0.00
+I-90,Issaquah to Seattle,Morning,Time worth USDOT's $20 an hour,55,28.00,17.66,21.61,15.83,54.35,4.60,2.72,0.29,7.50,-8.34,-0.76,2.49,1.73,90.34,62.40,7437.15,0.00
+I-90,Issaquah to Seattle,Morning,Time worth $40 an hour,75,28.00,17.25,22.17,15.85,55.65,8.67,5.21,0.54,7.50,-9.65,-0.90,4.71,3.81,81.77,59.22,9011.81,0.00
+I-90,Issaquah to Seattle,Morning,Ideal arrival times half as spread out,45,28.00,18.47,22.08,16.10,51.97,6.65,3.95,0.42,4.50,-9.92,-0.88,3.56,2.68,86.71,53.01,5551.71,0.00
+I-90,Issaquah to Seattle,Morning,30% of potential drivers use it today,65,28.00,17.46,21.98,15.85,54.97,6.74,4.00,0.42,7.50,-9.30,-0.80,3.63,2.83,84.90,59.71,8400.00,0.00
+I-90,Issaquah to Seattle,Morning,70% of potential drivers use it today,65,28.00,17.53,21.98,15.85,54.75,6.81,4.13,0.43,7.50,-8.87,-0.95,3.76,2.81,89.04,62.19,8102.57,0.00
+I-90,Issaquah to Seattle,Morning,No queue: delay rises steeply with traffic (4th power),75,27.99,19.19,22.86,17.35,50.02,7.09,4.51,0.44,6.50,-20.99,-1.80,3.56,1.76,100.00,16.46,7437.87,0.00
+I-90,Issaquah to Seattle,Morning,No queue: delay rises in step with traffic,95,28.00,24.26,24.70,21.90,39.58,4.55,3.47,0.28,7.00,-23.60,-2.01,2.65,0.64,100.00,5.34,6379.65,0.00
+I-90,Issaquah to Seattle,Morning,The alternative trip takes no time,65,28.01,17.66,21.88,15.88,54.37,6.43,3.83,0.40,7.50,-8.28,-1.01,3.51,2.50,90.15,59.31,8075.00,0.00
+I-90,Issaquah to Seattle,Morning,Drivers cover half the corridor,50,28.00,17.65,21.41,15.80,54.38,3.72,2.15,0.23,6.50,-7.87,-0.71,1.98,1.27,92.28,31.70,7060.60,0.00
+I-90,Issaquah to Seattle,Morning,"Bad day, tolls set for an average day",275,46.00,33.87,32.18,26.52,28.35,6.75,3.03,0.42,7.50,-2.22,-0.30,2.97,2.67,65.58,235.55,11580.57,0.00
+I-90,Issaquah to Seattle,Morning,"Bad day, live tolls",275,46.00,19.24,32.18,16.84,49.90,15.03,8.64,0.94,7.00,-7.67,-0.86,7.98,7.13,71.74,182.45,11580.57,0.00

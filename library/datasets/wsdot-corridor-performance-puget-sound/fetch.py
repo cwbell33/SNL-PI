@@ -1,5 +1,5 @@
 """Download the figures behind WSDOT's Multimodal Mobility Dashboard charts
-for I-5, I-90 and I-405, and write three tidy CSV files.
+for I-5, I-90 and I-405, and write four tidy CSV files.
 
 Run from the repository folder:
     python library/datasets/wsdot-corridor-performance-puget-sound/fetch.py
@@ -13,6 +13,7 @@ import io
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -40,6 +41,9 @@ FLOW = {
     "I-405": ("CCR-CPS-I405-SBWBThroughputProductivity/CCR-CPS-I405-SBWBThroughput",
               ["Southbound I-405 at SR 169 (MP4)"]),
 }
+# Share of weekdays on which the trip averaged under 36 mph, by time of day.
+SEVERE = {hw: (f"CCR-CPS-{hw.replace('-', '')}-Severe/CCR-CPS-{hw.replace('-', '')}-Severe", commutes)
+          for hw, (_, commutes) in TIMES.items()}
 
 
 def download(view, **filters):
@@ -66,6 +70,7 @@ def main():
                  for hw, (v, cs) in TIMES.items() for c in cs]
         flow = [(hw, loc, pool.submit(download, v, LocName=loc))
                 for hw, (v, ls) in FLOW.items() for loc in ls]
+        severe = [(hw, c, pool.submit(download, v, Commute1=c)) for hw, (v, cs) in SEVERE.items() for c in cs]
         rel = pool.submit(download, RELIABILITY)
 
     rows = []
@@ -95,6 +100,17 @@ def main():
             raise SystemExit(f"No flow figures came back for {loc}.")
         rows += [(d["Year"], hw, loc, d["Minute of Time"], d["Graph"].rstrip("%")) for d in got]
     write("flow_in_congestion.csv", ["year", "highway", "location", "time", "pct_of_highest_flow"], rows)
+
+    rows = []
+    for hw, commute, job in severe:
+        got = [d for d in job.result() if d["Cong36"]]
+        if not got:
+            print(f"No slow-traffic figures came back for {commute}.")
+        for d in got:
+            clock = d["Minute of Tstamp"].split(" at ")[1].replace("\u202f", " ")
+            rows.append((d["Year"], hw, commute, datetime.strptime(clock, "%I:%M %p").strftime("%H:%M"),
+                         f"{100 * float(d['Cong36']):.1f}"))
+    write("severe_congestion.csv", ["year", "highway", "commute", "time", "pct_of_weekdays_under_36mph"], rows)
 
 
 if __name__ == "__main__":

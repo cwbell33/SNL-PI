@@ -41,6 +41,17 @@ One row per year, location and five-minute slot from 05:00 to 20:55 (1,920 rows)
 | time | Start of the five-minute slot | 24-hour clock |
 | pct_of_highest_flow | Vehicles carried as a share of the year's highest five-minute weekday flow there. 100 when traffic isn't congested, even if few cars are present | percent |
 
+## severe_congestion.csv
+
+One row per year, commute and five-minute slot (3,598 rows). Whole commutes, not single points.
+
+| Column | Meaning | Units |
+| --- | --- | --- |
+| year | 2023 or 2024 | year |
+| highway, commute | Highway, and start and end of the trip | name |
+| time | Five-minute slot, 05:00 to 19:55 | 24-hour clock |
+| pct_of_weekdays_under_36mph | Share of weekdays on which the trip averaged under 36 mph, which WSDOT calls severe congestion (60% of a 60 mph limit). The chart does not say which lanes; we take it to be the regular lanes | percent |
+
 ## Quirks
 
 - **100% does not mean full.** At 5 a.m. the road is nearly empty and shows 100. Read only the values below 100, as flow lost while congested.

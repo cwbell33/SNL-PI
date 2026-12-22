@@ -20,14 +20,15 @@ next_date:
 ## Bottom line
 
 - **Question:** If I-5 and I-90 had congestion tolls, on some lanes or all of them, how much time would drivers save, what would it be worth, and who would gain or lose?
-- **Answer so far:** No estimate yet for I-5 or I-90. The closest evidence is a study of I-405, which finds that turning its carpool lanes into toll lanes was worth about $121 per potential driver per year, with the lowest-income quarter gaining most. Turning regular lanes into toll lanes was worth much less, about $16.
-- **How sure we are:** Low for I-5 and I-90. The I-405 study is local and detailed, but it is a working paper that has not been published in a journal, and it covers southbound mornings only. Another working paper, on different express lanes, found they left drivers worse off.
+- **Answer so far:** [Our model of tolling every general lane](../../analysis/i5-i90-full-congestion-pricing/README.md) cuts the peak drive from Federal Way to Seattle from 61 to about 27 minutes, and from Issaquah to Seattle from 28 to about 17. Today's drivers gain about $10 and $3 a trip once toll revenue is counted, or as little as $2.60 and $0.60 if delay there isn't mostly queueing. Before the revenue is spent, most drivers lose. Neither figure counts delay on the roads diverted drivers would use.
+- **What tolling only some lanes does:** Far less. In our model, tolling a quarter of the lanes gets about a quarter of the gain. The closest published evidence is a study of I-405, which finds that turning its carpool lanes into toll lanes was worth about $121 per potential driver per year, with the lowest-income quarter gaining most. Turning regular lanes into toll lanes was worth much less, about $16.
+- **How sure we are:** Medium that tolls varying through the peak would clear most of the delay on fully priced highways. Low on the net gain and the dollar amounts. The I-405 study is local and detailed, but it is a working paper that has not been published in a journal, and it covers southbound mornings only. Another working paper, on different express lanes, found they left drivers worse off.
 - **What the traffic shows:** I-5's carpool lanes are already slow at rush hour, so converting only those lanes has little spare room to fill. I-90's carpool lanes run near full speed and carry far fewer people than its regular lanes, so they have more.
-- **Still open:** Whether I-5 and I-90 traffic behaves like I-405's, and what pricing every lane would do.
+- **Still open:** Whether I-5 and I-90 traffic behaves like I-405's, and how much delay diverted drivers would cause elsewhere.
 
 ## Scope
 
-Weekday peak traffic on I-5 and I-90 in the Seattle area. Three options, matched to the [legal findings](../interstate-congestion-pricing-legal-authority/README.md): convert the HOV lane; convert the HOV lane and one regular lane; price every lane. Outcomes are travel time, traffic volume, toll revenue, and gains and losses by income. A downtown cordon charge is out of scope for now.
+Weekday peak traffic on I-5 and I-90 in the Seattle area. Three options, matched to the [legal findings](../interstate-congestion-pricing-legal-authority/README.md): convert the HOV lane; convert the HOV lane and one regular lane; price every lane. **The focus is now on pricing every lane**, with the other two as comparisons. Outcomes are travel time, traffic volume, toll revenue, and gains and losses by income. A downtown cordon charge is out of scope for now.
 
 ## Local relevance
 
@@ -87,11 +88,11 @@ The state's standard is 45 mph for 90% of the peak hour. All four I-5 commutes m
 
 In this order, so that a poor fit shows up before we rely on the model:
 
-1. **Get sensor-level data for I-5 and I-90.** The published figures above are done. Speeds and volumes by lane need WSDOT's detector data, which generally requires a data use agreement. TODO: request one, or request reports from WSDOT's TRACFLOW site.
+1. **Get sensor-level data for I-5 and I-90.** Set aside for now: we modelled without it, using the published figures above. It is still what would narrow the answer most. Speeds and volumes by lane need WSDOT's detector data, which generally requires a data use agreement. TODO: request one, or request reports from WSDOT's TRACFLOW site.
 2. **Test the fit.** Estimate how speed falls as traffic thickens on I-5 and I-90, compare it with the I-405 curve, and check whether flow drops once queues form.
-3. **Reproduce I-405.** Build a simpler version of the model and see whether it comes close to Cook and Li's published results. If it doesn't, stop and find out why.
-4. **Run the three options** on I-5 and I-90, using low, middle and high values of time, and report the range.
-5. **Add diversion** to transit and other roads, using this library's [mode-choice](../../analysis/puget-sound-commute-mode-choice/README.md) and [road](../../maps/puget-sound-commute-road-volumes/README.md) models. The mode-choice model has no prices in it yet, so tolls would have to enter through the value of time.
+3. **Reproduce I-405.** Partly done. A simpler model using their driver preferences comes within 20 to 110 minutes of how long three of four I-405 commutes stay slow, and within 5 on the fourth. But it turns more of each toll dollar into gain than their results do, for reasons we haven't settled.
+4. **Run the options** on I-5 and I-90, using low, middle and high values of time. Done for [every lane and for a quarter of lanes](../../analysis/i5-i90-full-congestion-pricing/README.md). Converting the carpool lane is not modelled.
+5. **Add diversion.** Started: the same entry reroutes drivers on the road model and tests how much delay diverted cars would have to cause to cancel the gain. Next, let tolls move people to transit, using this library's [mode-choice](../../analysis/puget-sound-commute-mode-choice/README.md) and [road](../../maps/puget-sound-commute-road-volumes/README.md) models. The mode-choice model has no prices in it yet, so tolls would have to enter through the value of time.
 
 ## Sources
 
