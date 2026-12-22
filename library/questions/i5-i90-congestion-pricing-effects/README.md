@@ -22,6 +22,7 @@ next_date:
 - **Question:** If I-5 and I-90 had congestion tolls, on some lanes or all of them, how much time would drivers save, what would it be worth, and who would gain or lose?
 - **Answer so far:** No estimate yet for I-5 or I-90. The closest evidence is a study of I-405, which finds that turning its carpool lanes into toll lanes was worth about $121 per potential driver per year, with the lowest-income quarter gaining most. Turning regular lanes into toll lanes was worth much less, about $16.
 - **How sure we are:** Low for I-5 and I-90. The I-405 study is local and detailed, but it is a working paper that has not been published in a journal, and it covers southbound mornings only. Another working paper, on different express lanes, found they left drivers worse off.
+- **What the traffic shows:** I-5's carpool lanes are already slow at rush hour, so converting only those lanes has little spare room to fill. I-90's carpool lanes run near full speed and carry far fewer people than its regular lanes, so they have more.
 - **Still open:** Whether I-5 and I-90 traffic behaves like I-405's, and what pricing every lane would do.
 
 ## Scope
@@ -61,11 +62,32 @@ We read the main sections of Cook and Li but not its appendices, and only the ab
 - It does not test pricing every lane. That is an extension we would be adding, with no free lane left on the highway.
 - Its toll records came from WSDOT under a data agreement, so we can use its published results but can't re-estimate driver preferences.
 
+## What the traffic shows
+
+Figures are for 2024, from [WSDOT's dashboard](../../datasets/wsdot-corridor-performance-puget-sound/README.md). Times are averages at the slowest five minutes of the peak.
+
+| Commute | At the speed limit | Regular lanes | Carpool lane | Carpool lane at 45 mph or more |
+| --- | --- | --- | --- | --- |
+| I-5, Federal Way to Seattle, morning | 23 min | 61 min | 44 min | 26% of the peak hour |
+| I-5, Everett to Seattle, morning | 24 min | 50 min | 37 min | 58% |
+| I-5, Seattle to Everett, evening | 23 min | 46 min | 40 min | 31% |
+| I-5, Seattle to Federal Way, evening | 22 min | 44 min | 35 min | 34% |
+| I-90, Issaquah to Seattle, morning | 16 min (carpool 14) | 28 min | 15 min | 98% |
+| I-90, Seattle to Issaquah, evening | 16 min (carpool 14) | 20 min | 15 min | 95% |
+
+The state's standard is 45 mph for 90% of the peak hour. All four I-5 commutes miss it, and both I-90 commutes meet it.
+
+- **I-90 looks like the better place to convert only the carpool lane.** On the floating bridge, WSDOT's chart shows about 4,200 people in the carpool lane during the two peaks, against about 10,400 in an average regular lane. The chart is blank for that lane in 2021 and 2022, so its sensor may have had problems.
+- **On I-5, converting only the carpool lane adds little room.** The lane is already slow, so the room would have to come from somewhere else: a three-person carpool minimum, a second toll lane, or better enforcement. WSDOT put violations at about 30% of carpool lane users in 2023.
+- **Congested parts of I-5 carry fewer cars.** While congested in 2024, southbound I-5 averaged 61% of its highest flow at I-90, 87% at Northgate and 81% near Sea-Tac Airport. I-90 at Issaquah showed no loss.
+
+**What this doesn't settle.** The I-5 flow figures fit Hall's idea that queues cut what a road can carry, but they don't prove it. A sensor sitting inside a queue also reads low when the real bottleneck is farther ahead. The I-90 interchange figure also dropped sharply from 75% in 2023, which could be a sensor change. Telling these apart needs sensor-level data.
+
 ## Evidence that would answer it
 
 In this order, so that a poor fit shows up before we rely on the model:
 
-1. **Measure I-5 and I-90.** WSDOT posts 5-minute loop detector files from 2017 to today. Its December 2026 device list includes detectors on both highways. This gives speeds and volumes by lane type and time of day, and shows how much spare room the HOV lanes have.
+1. **Get sensor-level data for I-5 and I-90.** The published figures above are done. Speeds and volumes by lane need WSDOT's detector data, which generally requires a data use agreement. TODO: request one, or request reports from WSDOT's TRACFLOW site.
 2. **Test the fit.** Estimate how speed falls as traffic thickens on I-5 and I-90, compare it with the I-405 curve, and check whether flow drops once queues form.
 3. **Reproduce I-405.** Build a simpler version of the model and see whether it comes close to Cook and Li's published results. If it doesn't, stop and find out why.
 4. **Run the three options** on I-5 and I-90, using low, middle and high values of time, and report the range.
@@ -87,5 +109,8 @@ In this order, so that a poor fit shows up before we rely on the model:
 | On SR 167, a 10% higher toll cut use by 1.6%, and drivers mainly valued reliability over time savings | Brent and Gross, "Dynamic road pricing and the value of time and reliability", Journal of Regional Science 58(2), 2018, 330-349 (abstract read in the June 2017 working paper: https://www.danielbrent.com/assets/papers/brent_gross_dynamic_pricing_wp.pdf) | Abstract | 2026-12-22 | TODO |
 | Express lanes lowered welfare by $25.68 a year; the median value of time was $17.42 an hour | Mattia, "The Value of Time: Evidence from Traffic Congestion and Express Lanes", working paper: https://www.carloalberto.org/wp-content/uploads/2023/01/Mattia_JMP_VOT.pdf | Abstract | 2026-12-22 | TODO |
 | Three California highway bottlenecks showed no fall in capacity when queues formed, in contrast to most earlier studies | Anderson and Davis, "An empirical test of hypercongestion in highway bottlenecks", Journal of Public Economics 187, 2020, 104197: https://faculty.haas.berkeley.edu/ldavis/Anderson%20and%20Davis%20JPubec%202020.pdf | Abstract and introduction | 2026-12-22 | TODO |
-| WSDOT posts daily 5-minute freeway detector files from 2017 to 2026, and its device list includes detectors on I-5 and I-90 | WSDOT Northwest Region freeway data: http://data.wsdot.wa.gov/traffic/NW/FreewayData/5minute/ | Folder listing; RMDC_20261211.LST in DATA2026, Roadway column | 2026-12-22 | TODO |
+| In 2024 the I-5 carpool lanes held 45 mph for 26% to 58% of the peak hour and I-90's for 95% to 98%; travel times by lane; flow while congested | WSDOT Multimodal Mobility Dashboard, in our dataset [wsdot-corridor-performance-puget-sound](../../datasets/wsdot-corridor-performance-puget-sound/README.md) | hov_reliability.csv, travel_times.csv and flow_in_congestion.csv, 2024 | 2026-12-22 | TODO |
+| People carried on the I-90 floating bridge in the 2024 peaks: about 4,200 in the carpool lane and 10,400 in an average regular lane (read from the chart) | WSDOT, HOV person throughput: https://wsdot.wa.gov/about/data/multimodal-mobility-dashboard/dashboard/central-puget-sound/hov-performance-cps/throughput.htm | Yearly chart, corridor I-90 | 2026-12-22 | TODO |
+| About 30% of I-5 carpool lane users are violators, based on WSDOT observations | WSDOT, I-5 HOV Interim Report, June 2023: https://wsdot.wa.gov/sites/default/files/2023-06/I-5-HOV-Interim-Report-June2023.pdf | I-5 HOV Background Memo, page 11, Enforcement Challenges | 2026-12-22 | TODO |
+| Outside users will generally need an agreement for WSDOT's freeway detector files | WSDOT, Traffic Data Archive Folder Structure: https://data.wsdot.wa.gov/traffic/ | First paragraph | 2026-12-22 | TODO |
 | WSDOT's assessment is a revenue and feasibility screening of toll lanes | WSDOT, Statewide Strategic Long-Range Tolling Feasibility Assessment, October 1, 2026: https://wsdot.wa.gov/sites/default/files/2026-09/Tolling-Report-StatewideStrategicTollingFeasibilityAssessment-October2026.pdf | Pages 5 to 8 | 2026-12-22 | TODO |

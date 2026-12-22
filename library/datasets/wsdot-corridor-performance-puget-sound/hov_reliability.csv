@@ -1,0 +1,51 @@
+year,commute,time_of_day,pct_of_peak_hour_at_45mph,met_standard
+2020,I-405 Bellevue to Tukwila SB,Evening,82,no
+2020,"I-405, Tukwila to Bellevue NB",Morning,89,no
+2020,"I-5, Everett to Seattle SB",Morning,80,no
+2020,"I-5, Federal Way to Seattle NB",Morning,84,no
+2020,"I-5, Seattle to Everett NB",Evening,77,no
+2020,"I-5, Seattle to Federal Way SB",Evening,82,no
+2020,I-90 Issaquah to Seattle WB,Morning,97,yes
+2020,I-90 Seattle to Issaquah EB,Evening,69,no
+2020,SR 520 Bellevue to Redmond EB,Evening,98,yes
+2020,"SR 520, Redmond to Bellevue WB",Morning,93,yes
+2021,I-405 Bellevue to Tukwila SB,Evening,34,no
+2021,"I-405, Tukwila to Bellevue NB",Morning,93,yes
+2021,"I-5, Everett to Seattle SB",Morning,97,yes
+2021,"I-5, Federal Way to Seattle NB",Morning,78,no
+2021,"I-5, Seattle to Everett NB",Evening,61,no
+2021,"I-5, Seattle to Federal Way SB",Evening,71,no
+2021,I-90 Issaquah to Seattle WB,Morning,98,yes
+2021,I-90 Seattle to Issaquah EB,Evening,100,yes
+2021,SR 520 Bellevue to Redmond EB,Evening,100,yes
+2021,"SR 520, Redmond to Bellevue WB",Morning,88,no
+2022,I-405 Bellevue to Tukwila SB,Evening,14,no
+2022,"I-405, Tukwila to Bellevue NB",Morning,68,no
+2022,"I-5, Everett to Seattle SB",Morning,86,no
+2022,"I-5, Federal Way to Seattle NB",Morning,44,no
+2022,"I-5, Seattle to Everett NB",Evening,51,no
+2022,"I-5, Seattle to Federal Way SB",Evening,41,no
+2022,I-90 Issaquah to Seattle WB,Morning,100,yes
+2022,I-90 Seattle to Issaquah EB,Evening,99,yes
+2022,SR 520 Bellevue to Redmond EB,Evening,99,yes
+2022,"SR 520, Redmond to Bellevue WB",Morning,94,yes
+2023,I-405 Bellevue to Tukwila SB,Evening,8,no
+2023,"I-405, Tukwila to Bellevue NB",Morning,48,no
+2023,"I-5, Everett to Seattle SB",Morning,60,no
+2023,"I-5, Federal Way to Seattle NB",Morning,32,no
+2023,"I-5, Seattle to Everett NB",Evening,28,no
+2023,"I-5, Seattle to Federal Way SB",Evening,28,no
+2023,I-90 Issaquah to Seattle WB,Morning,95,yes
+2023,I-90 Seattle to Issaquah EB,Evening,100,yes
+2023,SR 520 Bellevue to Redmond EB,Evening,99,yes
+2023,"SR 520, Redmond to Bellevue WB",Morning,83,no
+2024,I-405 Bellevue to Tukwila SB,Evening,11,no
+2024,"I-405, Tukwila to Bellevue NB",Morning,35,no
+2024,"I-5, Everett to Seattle SB",Morning,58,no
+2024,"I-5, Federal Way to Seattle NB",Morning,26,no
+2024,"I-5, Seattle to Everett NB",Evening,31,no
+2024,"I-5, Seattle to Federal Way SB",Evening,34,no
+2024,I-90 Issaquah to Seattle WB,Morning,98,yes
+2024,I-90 Seattle to Issaquah EB,Evening,95,yes
+2024,SR 520 Bellevue to Redmond EB,Evening,98,yes
+2024,"SR 520, Redmond to Bellevue WB",Morning,73,no
