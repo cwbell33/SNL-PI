@@ -24,6 +24,7 @@ code: [build_lines.py, run_cases.py, compare.py, fullday_cases.py, fullday_compa
   - **Cost decides between alternatives.** The lowest-cost whole line, which merges the Denny and South Lake Union stations (DT-4), saves 11% fewer hours but costs $1.6 billion less. It returns the same 4.3 cents a dollar and loses $0.75 billion less in present value.
   - **Cheaper and faster is still far short.** A further 30% off capital, opening in 2039 instead of 2042, and denser zoning near the stations together raise DT-4 to 7.1 cents a dollar. It still loses $7.3 billion in present value.
   - **Buses do better per dollar.** Bus rapid transit on the RapidRide D Line (dedicated lanes from Market St to downtown, twice as often) returns 38 cents a dollar. It saves about a ninth of the preferred line's hours, for $0.17 to $0.34 billion, and could open around 2031. At-grade light rail on 15th Ave (the 2014 study's Corridor C) returns 6 cents.
+  - **A longer life and car savings (2026-12-22)** add little at 7%: 100 years of operation and savings on driving and owning cars together raise the preferred line to 6.3 cents a dollar, and the DT-4 package to 10 cents. USDOT's residual-value method gives more, 10 cents for the preferred line alone, but values the line's remaining life at what it cost (see "A 100-year life and car savings").
   - **What travel time leaves out.** One leading study (Tsivanidis 2026, on Bogotá) finds travel-time calculations capture about half of the full benefit, the rest coming from homes and jobs moving near stations. Here, land near Link stations rose 11% within five years of opening and 19% later, and new building shifted toward stations ([station land value analysis](../link-station-home-prices/README.md)). Ballard Link's land value uplift is at most $2.5 to $4.5 billion. Neither closes a gap of about $10 billion.
 - **How sure we are:** Medium on the size of the gap, low on choices between nearby station sites. The model carries 77% of Link's real riders and about half between Capitol Hill and Northgate, so benefits could be up to twice what we show; that is still far from break-even. Left out: car owners' money savings, safety, emissions, reliability, bus restructures, and the value of the housing itself.
 - **Earlier results:** on today's network (2026-12-17 and 18), the choice of Chinatown-International District station mattered most through transfers, and the Prospect Street and 15th Avenue routes bought 3 to 4% more time saved for over $1 billion more (see "Finding" and "The full day").
@@ -185,7 +186,7 @@ Hours are worth $27.68, constant in real terms. A year is 250 weekdays (weekends
 - **Operating:** $125 million a year from 2042 (the Draft EIS gives $120 to 130 million for the line, not by alternative).
 - **Not included:** light rail vehicles (not in the EIS capital costs), changes to bus service, construction disruption, and any residual value after the analysis period.
 
-**Discounting:** to 2026 at 7% real over 30 years of operation (main), with 3.1% and 60 years as settings. The 7% is what secondary sources report as USDOT's current rate; USDOT's site refused our reader, so it is not yet checked in the guidance itself.
+**Discounting:** to 2026 at 7% real over 30 years of operation (main), with 3.1% and 60 years as settings. The 7% is USDOT's current rate (Benefit-Cost Analysis Guidance, 2026 update, Section 4.3, read 2026-12-22); its 2025 update had used 3.1%.
 
 | Case | PV of benefits ($ billion) | PV of capital ($ billion) | PV of operating ($ billion) | NPV ($ billion) | Benefit-cost ratio | NPV vs preferred ($ billion) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -517,6 +518,50 @@ the corridor exists.
 - **Not counted:** the study rated Corridor C the most disruptive to other modes, removing travel and transit lanes and limiting
   freight access through Belltown and Uptown, which this model does not slow; bridge openings off-peak; and the trains.
 
+### A 100-year life and car savings (2026-12-22)
+
+Two benefits the main setting leaves out, tested in [roi_2046.py](roi_2046.py) with car miles and cars from
+[car_savings_2046.py](car_savings_2046.py) ([car_savings_2046_lu46_vs_base_split.csv](car_savings_2046_lu46_vs_base_split.csv)).
+
+**A longer life.** Tunnels and stations last far longer than 30 years. USDOT's current guidance (2026 update) still recommends
+no more than 30 years of operation, at 7%, and counts longer-lived assets through a "residual value": the capital cost
+depreciated in a straight line over the asset's life, added to benefits at the end of year 30. We test both that and simply
+running the appraisal for 100 years.
+
+**Car savings.** In the model, the preferred line takes 22,500 car trips a weekday off the road (trips moved to transit, and
+trips no longer made by households that give up a car), about 107,000 vehicle-miles, and leaves households with about 4,000
+fewer cars (1,560 more households without one). At USDOT's $0.56 a mile (fuel, maintenance, tires and mileage depreciation)
+the miles are worth $15.0 million a year; at AAA's 2024 insurance and finance costs ($3,047 a car a year) the cars are worth
+$12.1 million a year. License, registration and taxes ($815 a car) are payments to government and are left out.
+
+| Preferred line, against base_split | PV of benefits ($ billion) | NPV ($ billion) | Benefit-cost ratio |
+| --- | --- | --- | --- |
+| Main (30 years, 7%) | 0.47 | -10.23 | 0.044 |
+| 100 years of operation | 0.54 | -10.24 | 0.050 |
+| Residual value, 60-year life (USDOT method) | 0.92 | -9.78 | 0.086 |
+| Residual value, 100-year life (USDOT method) | 1.10 | -9.60 | 0.103 |
+| Car operating savings | 0.54 | -10.16 | 0.051 |
+| Car operating and ownership savings | 0.60 | -10.11 | 0.056 |
+| 100 years and car savings | 0.68 | -10.10 | 0.063 |
+| Every favourable setting, 100 years and car savings | 3.83 | -13.35 | 0.223 |
+| DT-4 with capital 30% lower, open 2039, zoning, 100 years and car savings | 0.81 | -7.15 | 0.102 |
+
+**Reading it.**
+- **Years after 30 add little at 7%.** A dollar of benefit in 2072 is worth 4.5 cents today, so 70 more years raise the
+  benefits by 15%, and the running costs rise with them. At 3.1% they matter more, which is part of why the favourable
+  setting reaches 0.22.
+- **USDOT's residual value doubles the ratio, but flatters a project like this.** It values the line's remaining life at what
+  the line cost, less wear. That is reasonable when benefits roughly match costs. Here the 100-year appraisal measures what
+  the remaining life actually delivers, about $0.07 billion in present value, against $0.63 billion for the residual value.
+  We treat the 100-year result as the better measure and the residual value as an upper bound.
+- **Car savings add about a quarter to the benefits**, and are generous. The mode-choice model already weighs whatever
+  drivers notice about the cost of driving when they choose transit, so part of these savings is already inside the
+  time benefit. The extra benefit is the part drivers don't notice, such as wear and depreciation, which is somewhere
+  between nothing and the full amount. Households giving up a car probably give up older cars than AAA's new-car figures.
+  The trip lengths are also uncertain: they come from the change in transit riders between each pair of tracts, which
+  varies between cases (6.4 miles for the preferred line, 3.2 for the 9-minute version).
+- **Together they raise the preferred line from 4.4 to 6.3 cents per dollar.** With every favourable setting, 22 cents.
+
 ### Comparison with other studies (2026-12-20)
 
 Economists who have valued urban transit put US rail well short of its cost, though usually not as far short as our 4 to 5
@@ -637,6 +682,8 @@ losses.
 
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
+| USDOT benefit-cost guidance (2026 update): real discount rate 7% (Section 4.3); no more than 30 years of full operations (4.4); residual value as straight-line depreciation over useful life, added to benefits (6.3); occupancy 1.34 weekday peak, 1.41 off-peak (Table A-3); light-duty vehicle operating cost $0.56 a mile, 2024 dollars, excluding insurance, license, registration, taxes and finance (Table A-4). The 2025 update (November 2024) used 3.1% (Section 4.3) | USDOT, Benefit-Cost Analysis Guidance for Discretionary Grant Programs, 2026 Update (December 2025), https://www.transportation.gov/sites/dot.gov/files/2025-12/Benefit%20Cost%20Analysis%20Guidance%202026%20Update%20(Final).pdf; 2025 Update, https://www.transportation.gov/sites/dot.gov/files/2024-11/Benefit%20Cost%20Analysis%20Guidance%202025%20Update%20%28Final%29.pdf | Sections 4.3, 4.4, 6.3; Tables A-3, A-4 (read in the browser; the server refuses automated downloads) | 2026-12-22 | TODO |
+| New-car ownership costs, 2024: insurance $1,715 a year, finance $1,332, license, registration and taxes $815, depreciation $4,680; fuel 14.90 cents a mile, maintenance, repair and tires 10.13 cents; five years and 75,000 miles | AAA, Your Driving Costs 2024 fact sheet, https://newsroom.aaa.com/wp-content/uploads/2024/09/YDC_Fact-Sheet-FINAL-9.2024.pdf | Category costs, page 1 | 2026-12-22 | TODO |
 | Ballard Link: $3 billion of cost savings identified; Seattle Center segment funded, opening 2042 (from 2039); Market Street by 2042 if about $1 billion of savings or capacity by 2030 and funding by 2033, otherwise around 2060; permitting reform and longer bond terms among the tools | Sound Transit, "Next steps on the Ballard Link Extension" (31 July 2026), https://www.soundtransit.org/blog/platform/next-steps-ballard-link-extension | Whole post | 2026-12-21 | TODO |
 | Proposed Board direction: a CEO report on delivery models, permitting reform, right-of-way, financing (including value capture) and technology such as automation; a plan with confirmed cost savings by 1 June 2027; a request for information on cost-saving or faster-delivery ideas before December 2026. These are proposed amendments; which were adopted is not checked | Sound Transit, Proposed Board member Amendments to Resolution No. R2026-11 (May 28, 2026 Board meeting), https://www.soundtransit.org/st_sharepoint/download/sites/PRDA/ActiveDocuments/Proposed%20Board%20member%20Amendments%20to%20Resolution%20No.%20R2026-11.pdf | Amendment 2 (Section 8); Amendment 9; Attachment C, Sections 1 and 2 | 2026-12-21 | TODO |
 | Station design recommendations: simple station boxes, stations as shallow as possible, cut-and-cover stations, standard designs, in-house staff; "expensive projects' costs are largely tied up in stations"; tolerating more surface disruption to build faster | Transit Costs Project, Transit Costs Project Final Report (NYU Marron Institute, updated 11 February 2023), https://transitcosts.com/Final-Report/ | Sections 2.3, 2.7 and 2.8 (HTML version) | 2026-12-21 | TODO |

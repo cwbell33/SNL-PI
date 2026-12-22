@@ -55,6 +55,10 @@ CASES = {"ballard": "Ballard Link, every 6 minutes (Sound Transit's plan)", "bal
 # Transit's date before the May 2026 plan moved it to 2042, built 2032 to 2038), and the zoning "added" scenario's gain in riders'
 # hours for the preferred line (fullday_2046_lu46_added_vs_base_split_benefits.csv), applied to all hours as an approximation.
 LEVER_CASES = ("ballard", "ballard_dt4")
+# Long life and car savings (2026-12-22): 100 years of operation instead of 30; or USDOT's residual value at the end of 30 years
+# (capital times the share of its life left, straight-line, discounted from then; Benefit-Cost Analysis Guidance, 2026 update,
+# Section 6.3); and car operating and ownership savings from car_savings_2046.py.
+LIFE_YEARS = (60, 100)
 ATGRADE_COST = (0.8, 1.2)  # Ballard to Downtown study (2014), Corridor C; matches Hilltop Tacoma Link per mile at the low end
 BRT_TIMING = ((2028, 2030), 2031)  # built in three years, as the RapidRide G Line (funded 2021, opened 2024)
 
@@ -88,6 +92,8 @@ def main():
     zon = HERE / f"fullday_2046{LU}_added{SUF}_benefits.csv"
     zoning = (float(pd.read_csv(zon).set_index("network").loc["ballard", "net_hours"]) / float(fb.loc["ballard", "net_hours"])
               if LU == "_lu46" and zon.exists() else None)
+    cs_file = HERE / f"car_savings_2046{LU}{SUF}.csv"
+    cs = pd.read_csv(cs_file).set_index("case") if cs_file.exists() else None
     rows = []
     for case, label in CASES.items():
         if case not in fb.index:
@@ -121,6 +127,20 @@ def main():
         if atgrade:
             settings.pop("Sound Transit 2046 demand")
             settings["built in 5 years (open 2037)"] = {"timing": "five"}
+        if cs is not None and case in cs.index:
+            if not brt:  # rail structures; bus lanes and buses do not last this long
+                settings["100 years of operation"] = {"years": 100}
+                for life in LIFE_YEARS:
+                    settings[f"residual value after 30 years, {life}-year life (USDOT method)"] = {"life": life}
+            settings["car operating savings (USDOT $0.56 a mile)"] = {"car": "operating"}
+            settings["car operating and ownership savings"] = {"car": "all"}
+            if not brt:
+                settings["100 years, car operating and ownership savings"] = {"years": 100, "car": "all"}
+            fav = {"rate": "low rate", "days": "with weekends", "scale": scale, "drivers": "high", "car": "all"}
+            if brt:
+                settings["favourable (60 years), car operating and ownership savings"] = dict(fav, horizon="long")
+            else:
+                settings["favourable, 100 years, car operating and ownership savings"] = dict(fav, years=100)
         if case in LEVER_CASES:
             settings["capital 15% lower"] = {"cut": 0.15}
             settings["capital 30% lower"] = {"cut": 0.30}
@@ -128,14 +148,25 @@ def main():
             if zoning:
                 settings[f"zoning near stations (riders' hours x{zoning:.3f})"] = {"zoning": zoning}
                 settings["package: capital 30% lower, open 2039, zoning"] = {"cut": 0.30, "timing": "2039", "zoning": zoning}
+                if cs is not None and case in cs.index:
+                    settings["package, 100 years, car operating and ownership savings"] = {
+                        "cut": 0.30, "timing": "2039", "zoning": zoning, "years": 100, "car": "all"}
         for name, s in settings.items():
             roi.BUILD, roi.OPEN = (BRT_TIMING if brt and s.get("timing") != "ballard"
                                    else ((2032, 2036), 2037) if s.get("timing") == "five"
                                    else ((2032, 2038), 2039) if s.get("timing") == "2039" else ((2032, 2041), 2042))
             cap = (cost[s["capital"]] if "capital" in s else sum(cost) / 2) * 1e9 * (1 - s.get("cut", 0.0)) if cost else 0.0
             hrs = riders + drv[s.get("drivers", "model")]
-            pb, pc, po = roi.evaluate(cap, hrs, roi.RATES[s.get("rate", "main")], s.get("years", roi.HORIZON[s.get("horizon", "main")]),
-                                      roi.YEAR_DAYS[s.get("days", "main")], s.get("scale", 1.0) * s.get("zoning", 1.0), om)
+            rate, years = roi.RATES[s.get("rate", "main")], s.get("years", roi.HORIZON[s.get("horizon", "main")])
+            mult = s.get("scale", 1.0) * s.get("zoning", 1.0)
+            pb, pc, po = roi.evaluate(cap, hrs, rate, years, roi.YEAR_DAYS[s.get("days", "main")], mult, om)
+            if s.get("car"):  # car savings scale with riders, as the time benefits do
+                c = cs.loc[case]
+                per_year = (float(c.operating_savings_per_weekday_dollars) * roi.YEAR_DAYS[s.get("days", "main")]
+                            + (float(c.ownership_savings_per_year_dollars) if s["car"] == "all" else 0.0)) * mult
+                pb += roi.pv({y: per_year for y in range(roi.OPEN, roi.OPEN + years)}, rate)
+            if s.get("life"):  # USDOT residual value, added to benefits
+                pb += roi.pv({roi.OPEN + years: cap * (s["life"] - years) / s["life"]}, rate)
             rows.append({"case": label, "setting": name, "capital_billion": f"{cost[0]} to {cost[1]}" if cost else "TODO (not published)",
                          "transit_riders_hours_per_weekday": round(riders), "drivers_hours_per_weekday": round(drv[s.get("drivers", "model")], 1),
                          "ballard_station_weekday_boardings": ours, "sound_transit_2046_at_those_stations": st,
