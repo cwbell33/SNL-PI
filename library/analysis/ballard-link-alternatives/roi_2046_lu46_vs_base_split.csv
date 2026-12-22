@@ -16,6 +16,7 @@ case,setting,capital_billion,transit_riders_hours_per_weekday,drivers_hours_per_
 "Ballard Link, every 6 minutes (Sound Transit's plan)",car operating and ownership savings,19.0 to 21.5,14764,446.8,80905,95400,0.595,10.141,0.562,-10.108,0.056,273608
 "Ballard Link, every 6 minutes (Sound Transit's plan)","100 years, car operating and ownership savings",19.0 to 21.5,14764,446.8,80905,95400,0.684,10.141,0.646,-10.103,0.063,239813
 "Ballard Link, every 6 minutes (Sound Transit's plan)","favourable, 100 years, car operating and ownership savings",19.0 to 21.5,14764,1228.8,80905,95400,3.83,14.753,2.43,-13.353,0.223,71757
+"Ballard Link, every 6 minutes (Sound Transit's plan)",3.5% over 60 years (the Ontario Line business case's settings),19.0 to 21.5,14764,446.8,80905,95400,1.567,14.18,1.861,-14.474,0.098,155686
 "Ballard Link, every 6 minutes (Sound Transit's plan)",capital 15% lower,19.0 to 21.5,14764,446.8,80905,95400,0.473,8.62,0.562,-8.708,0.052,295010
 "Ballard Link, every 6 minutes (Sound Transit's plan)",capital 30% lower,19.0 to 21.5,14764,446.8,80905,95400,0.473,7.098,0.562,-7.187,0.062,246137
 "Ballard Link, every 6 minutes (Sound Transit's plan)",open 2039 (built 2032 to 2038),19.0 to 21.5,14764,446.8,80905,95400,0.58,11.116,0.689,-11.225,0.049,309605
@@ -138,6 +139,7 @@ at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),"favourabl
 "Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",car operating and ownership savings,17.4 to 19.9,13125,402.4,71190,87300,0.528,9.339,0.562,-9.374,0.053,253750
 "Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)","100 years, car operating and ownership savings",17.4 to 19.9,13125,402.4,71190,87300,0.607,9.339,0.646,-9.379,0.061,222548
 "Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)","favourable, 100 years, car operating and ownership savings",17.4 to 19.9,13125,1118.9,71190,87300,3.536,13.587,2.43,-12.482,0.221,64530
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",3.5% over 60 years (the Ontario Line business case's settings),17.4 to 19.9,13125,402.4,71190,87300,1.394,13.059,1.861,-13.527,0.093,144812
 "Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",capital 15% lower,17.4 to 19.9,13125,402.4,71190,87300,0.421,7.938,0.562,-8.08,0.05,273128
 "Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",capital 30% lower,17.4 to 19.9,13125,402.4,71190,87300,0.421,6.538,0.562,-6.679,0.059,228117
 "Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",open 2039 (built 2032 to 2038),17.4 to 19.9,13125,402.4,71190,87300,0.516,10.237,0.689,-10.41,0.047,286570

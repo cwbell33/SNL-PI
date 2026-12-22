@@ -142,6 +142,7 @@ def main():
             else:
                 settings["favourable, 100 years, car operating and ownership savings"] = dict(fav, years=100)
         if case in LEVER_CASES:
+            settings["3.5% over 60 years (the Ontario Line business case's settings)"] = {"rate_v": 0.035, "horizon": "long"}
             settings["capital 15% lower"] = {"cut": 0.15}
             settings["capital 30% lower"] = {"cut": 0.30}
             settings["open 2039 (built 2032 to 2038)"] = {"timing": "2039"}
@@ -157,7 +158,8 @@ def main():
                                    else ((2032, 2038), 2039) if s.get("timing") == "2039" else ((2032, 2041), 2042))
             cap = (cost[s["capital"]] if "capital" in s else sum(cost) / 2) * 1e9 * (1 - s.get("cut", 0.0)) if cost else 0.0
             hrs = riders + drv[s.get("drivers", "model")]
-            rate, years = roi.RATES[s.get("rate", "main")], s.get("years", roi.HORIZON[s.get("horizon", "main")])
+            rate = s.get("rate_v", roi.RATES[s.get("rate", "main")])
+            years = s.get("years", roi.HORIZON[s.get("horizon", "main")])
             mult = s.get("scale", 1.0) * s.get("zoning", 1.0)
             pb, pc, po = roi.evaluate(cap, hrs, rate, years, roi.YEAR_DAYS[s.get("days", "main")], mult, om)
             if s.get("car"):  # car savings scale with riders, as the time benefits do
