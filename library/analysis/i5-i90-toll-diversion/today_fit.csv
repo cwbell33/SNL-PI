@@ -1,0 +1,32 @@
+what,unit,wsdot,model
+I-405 Bellevue to Lynnwood,minutes in the slowest half hour,16.5,16.8
+I-405 Bellevue to Tukwila,minutes in the slowest half hour,17.6,19.2
+I-405 Lynnwood to Bellevue,minutes in the slowest half hour,42.2,43.8
+I-405 Tukwila to Bellevue,minutes in the slowest half hour,39.7,39.0
+I-5 Everett to Seattle,minutes in the slowest half hour,55.6,57.2
+I-5 Federal Way to Seattle,minutes in the slowest half hour,58.3,57.9
+I-5 Seattle to Everett,minutes in the slowest half hour,30.7,32.3
+I-5 Seattle to Federal Way,minutes in the slowest half hour,22.0,22.3
+I-90 Issaquah to Seattle,minutes in the slowest half hour,24.1,23.9
+I-90 Seattle to Issaquah,minutes in the slowest half hour,16.7,16.6
+SR 520 bridge,"vehicles, 5 to 10 a.m., both ways",20540,18602
+I-90 bridge,"vehicles, 5 to 10 a.m., both ways",39407,37321
+SR 522 at Kenmore,"vehicles, 5 to 10 a.m., both ways",11907,11228
+I-405 in Bellevue,"vehicles, 5 to 10 a.m., both ways",52448,52252
+I-405 at Renton,"vehicles, 5 to 10 a.m., both ways",40257,39227
+I-5 at the Ship Canal,"vehicles, 5 to 10 a.m., both ways",55283,56189
+I-5 south of downtown,"vehicles, 5 to 10 a.m., both ways",69458,69570
+SR 99 at the Ship Canal,"vehicles, 5 to 10 a.m., both ways",18144,17679
+SR 99 south of downtown,"vehicles, 5 to 10 a.m., both ways",13325,13271
+SR 167 at Kent,"vehicles, 5 to 10 a.m., both ways",33736,32916
+SR 509 at Burien,"vehicles, 5 to 10 a.m., both ways",13325,13224
+I-405 Bellevue to Lynnwood,"hours under 36 mph, 5 to 10 a.m. (not fitted)",0.0,0.0
+I-405 Bellevue to Tukwila,"hours under 36 mph, 5 to 10 a.m. (not fitted)",0.2,0.0
+I-405 Lynnwood to Bellevue,"hours under 36 mph, 5 to 10 a.m. (not fitted)",2.2,3.0
+I-405 Tukwila to Bellevue,"hours under 36 mph, 5 to 10 a.m. (not fitted)",3.2,5.0
+I-5 Everett to Seattle,"hours under 36 mph, 5 to 10 a.m. (not fitted)",1.7,3.0
+I-5 Federal Way to Seattle,"hours under 36 mph, 5 to 10 a.m. (not fitted)",3.1,3.0
+I-5 Seattle to Everett,"hours under 36 mph, 5 to 10 a.m. (not fitted)",0.0,0.0
+I-5 Seattle to Federal Way,"hours under 36 mph, 5 to 10 a.m. (not fitted)",0.0,0.0
+I-90 Issaquah to Seattle,"hours under 36 mph, 5 to 10 a.m. (not fitted)",0.8,1.0
+I-90 Seattle to Issaquah,"hours under 36 mph, 5 to 10 a.m. (not fitted)",0.1,0.0

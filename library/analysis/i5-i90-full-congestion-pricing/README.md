@@ -19,11 +19,11 @@ code: [model.py, chart.py, rerouting.py]
 ## Bottom line
 
 - **Question:** If every general lane of I-5 and I-90 had a toll that rose and fell through the peak, how fast would trips be, what would the toll be, and who would gain?
-- **Answer so far:** In the model, the peak drive from Federal Way to Seattle falls from 61 minutes to about 27, with tolls that top out near $19 for the whole trip and average $11. Issaquah to Seattle falls from 28 minutes to about 17, with a top toll near $7. Counting the toll money as a benefit, today's drivers come out ahead by about $10 a trip on that I-5 commute and $3 on I-90. If delay on these roads isn't mostly queueing, the gains are much smaller, as low as $2.60 and $0.60, and the I-5 peak only falls to about 46 minutes. None of this counts delay on the roads diverted drivers would use.
+- **Answer so far:** In the model, the peak drive from Federal Way to Seattle falls from 61 minutes to about 27, with tolls that top out near $19 for the whole trip and average $11. Issaquah to Seattle falls from 28 minutes to about 17, with a top toll near $7. Counting the toll money as a benefit, today's drivers come out ahead by about $10 a trip on that I-5 commute and $3 on I-90. If delay on these roads isn't mostly queueing, the gains are much smaller, as low as $2.60 and $0.60, and the I-5 peak only falls to about 46 minutes. None of this counts delay on the roads diverted drivers would use. [A later model does](../i5-i90-toll-diversion/README.md), and finds that driving time added on other roads is only about a sixth of what comes off the tolled ones.
 - **Who gains:** Before the money is spent, most drivers lose: 63% on that I-5 commute and 85% on I-90. If the money were shared equally among today's drivers, every group gains in the main case, including those who value time least. What happens to the revenue decides whether this is fair.
-- **How sure we are:** Medium that varying tolls would clear most of the delay on the highways themselves. Low on the net gain, because of diversion, and on the dollar amounts. The model matches 2024 travel times because we fitted it to them. It misses how long the slow period lasts by 43 minutes on average, which we did not fit.
-- **Biggest risk:** Traffic moving to other roads. If drivers changed only their route, a flat $0.49 a mile would cut I-5 traffic by 61% and raise SR 99's by 87%. That is a worst case, but it shows why tolls would need to vary by time and stay off uncongested stretches.
-- **Still open:** How many drivers would really divert, and the delay they would cause; how speeds on I-5 respond to traffic, which needs WSDOT's sensor data.
+- **How sure we are:** Medium that varying tolls would clear most of the delay on the highways themselves. Low on the net gain and the dollar amounts. The model matches 2024 travel times because we fitted it to them. It misses how long the slow period lasts by 43 minutes on average, which we did not fit.
+- **Biggest risk:** Traffic moving to other roads if tolls are badly designed. If drivers changed only their route, a flat $0.49 a mile would cut I-5 traffic by 61% and raise SR 99's by 87%. That is a worst case. With these time-varying tolls, the later model has about 10% of drivers moving to other roads.
+- **Still open:** How speeds on I-5 respond to traffic, which needs WSDOT's sensor data.
 
 ![Trip times and tolls by departure time](figure-profiles.png)
 
@@ -100,6 +100,8 @@ That favours the queue and leans against the gradual version. It can't separate 
 
 ## Where diverted drivers go
 
+**This section came first, and is now a set of bounds.** Our [diversion model](../i5-i90-toll-diversion/README.md) puts tolls, departure times, transit and every road together. It has about 15% of drivers leaving I-5 and I-90 on weekday mornings, two thirds of them for other roads.
+
 **The worst case is severe.** Our regional [road model](../../maps/puget-sound-commute-road-volumes/README.md) can show what happens if everyone still drives at the same hour and changes only their route. With a flat toll of $0.49 a mile on all of I-5 and I-90 in the three counties, from 7 to 8 a.m. ([rerouting.csv](rerouting.csv)):
 
 | Road | Change in traffic (vehicle-kilometres) |
@@ -134,7 +136,7 @@ For scale, our [commute model](../puget-sound-commute-mode-choice/README.md) put
 
 1. **The road.** Each commute is one stretch with a bottleneck. Below capacity (1,658 cars per lane an hour), speed follows the curve Cook and Li measured on I-405. Above it, a queue forms.
 2. **Drivers.** Each has an ideal arrival time and a value of time, and picks a five-minute departure slot or stays off the highway. They weigh driving time, arriving early or late, and the toll. The weights are Cook and Li's I-405 estimates, converted from 2019 to 2024 dollars.
-3. **How readily drivers leave.** Set so that a toll like SR 520's first-year average ($2.59) cuts traffic by the 36% seen there. SR 520 has I-90 as a free alternative, and I-5 has nothing as close, so this probably overstates how many would leave I-5.
+3. **How readily drivers leave.** Set so that a toll like SR 520's first-year average ($2.59) cuts traffic by the 36% seen there. SR 520 has I-90 as a free alternative, and I-5 has nothing as close, so this probably overstates how many would leave I-5. The 36% is for the whole day. [WSDOT's charts](../../datasets/sr-520-tolling-before-after/README.md) show about 26% from 5 to 10 a.m., another reason to think this overstates leaving. Making drivers half as ready to leave changes the gain little ($9.01 against $9.59).
 4. **Fitting.** For each commute we set the number of potential drivers and the average ideal arrival time to match WSDOT's 2024 peak travel time and the middle of the slow period ([baseline_fit.csv](baseline_fit.csv)).
 5. **Tolls.** Chosen to maximize drivers' gains plus toll revenue.
 
