@@ -1,0 +1,13 @@
+discount_rate,cost,c_line_basis,c_line_and_others_benefits_million,route_62_benefits_million,costs_million,npv_million,benefit_cost
+0.07,low,as published,2.04,2.11,2.07,2.08,2.0
+0.07,low,less boarding,1.41,2.11,2.07,1.44,1.7
+0.07,middle,as published,2.04,2.11,3.33,0.82,1.24
+0.07,middle,less boarding,1.41,2.11,3.33,0.18,1.05
+0.07,high,as published,2.04,2.11,4.6,-0.45,0.9
+0.07,high,less boarding,1.41,2.11,4.6,-1.08,0.76
+0.03,low,as published,2.93,3.29,2.3,3.92,2.7
+0.03,low,less boarding,2.02,3.29,2.3,3.01,2.31
+0.03,middle,as published,2.93,3.29,3.7,2.51,1.68
+0.03,middle,less boarding,2.02,3.29,3.7,1.6,1.43
+0.03,high,as published,2.93,3.29,5.11,1.11,1.22
+0.03,high,less boarding,2.02,3.29,5.11,0.2,1.04

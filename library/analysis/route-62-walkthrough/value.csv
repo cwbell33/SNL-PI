@@ -1,0 +1,6 @@
+fix,routes,rider_hours_lost,rider_hours_lost_not_boarding,route_62_share_pct,recovered_pct,cost_low_million,cost_middle_million,cost_high_million,benefits_million,costs_with_upkeep_million,npv_million,benefit_cost,pays_off_if_recovers_pct,cost_basis
+Downtown: 3rd Ave to Denny Way,62,42.95,29.62,100.0,50.0,1.66,2.67,3.68,2.11,3.33,-1.22,0.63,79.02,SDOT's corridor budget; midpoint; Rainier per mile over 0.73 miles
+Dexter Ave: Denny Way to Mercer St,62,43.13,29.48,100.0,50.0,0.94,2.25,3.56,1.88,2.81,-0.92,0.67,74.52,Aurora per mile over 0.47 miles; midpoint; Rainier per mile plus half
+Dexter Ave: Mercer St to the bridge,62,80.08,44.28,100.0,25.0,0.4,1.03,1.66,1.41,1.28,0.13,1.1,22.7,4 signals at $0.1 million; midpoint; SDOT's corridor budget
+Fremont Bridge: bus lanes on both approaches,"31, 32, 40, 62",53.48,31.11,43.61,50.0,0.75,1.66,3.31,2.23,2.07,0.16,1.08,46.34,Aurora per mile over 990 feet each way; SDOT's corridor budget; twice that
+Fremont and Stone Way: signals and stops,"31, 32, 62",92.12,55.96,85.14,25.0,0.6,1.66,3.31,2.07,2.07,-0.0,1.0,25.0,6 signals at $0.1 million; SDOT's corridor budget; twice that

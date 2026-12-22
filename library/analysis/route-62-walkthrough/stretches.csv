@@ -1,0 +1,7 @@
+direction,stretch,from_stop,to_stop,miles,stops,signals,lost_am,boarding_am,lost_midday,boarding_midday,lost_pm,boarding_pm,lost_evening,boarding_evening,rider_hours_lost,bus_hours_lost
+0,Downtown to Mercer St,3rd Ave & Union St,Dexter Ave N & Roy St,1.38,6,18,1.33,0.44,2.37,0.59,3.9,1.35,1.83,0.61,47.04,3.0
+0,Dexter Ave and Fremont Bridge,Dexter Ave N & Roy St,N 35th St & Fremont Ave N,1.88,8,4,1.5,0.41,2.0,0.51,3.75,1.46,2.08,0.77,57.73,2.9
+0,Fremont to N 45th St,N 35th St & Fremont Ave N,N 45th St & Stone Way N,1.15,7,6,1.83,0.63,2.56,0.68,3.8,1.42,2.33,0.73,47.82,3.3
+1,N 45th St to Fremont,Stone Way N & N 45th St,Fremont Ave N & N 34th St,1.21,6,6,1.52,0.99,2.12,0.89,2.86,0.99,0.75,0.57,31.04,2.23
+1,Fremont Bridge and Dexter Ave,Fremont Ave N & N 34th St,Dexter Ave N & Republican St,1.96,9,6,2.48,1.29,2.2,1.29,2.71,1.26,0.67,0.6,50.01,2.55
+1,Mercer St to downtown,Dexter Ave N & Republican St,3rd Ave & Union St,1.24,5,15,2.71,0.86,3.24,1.18,4.43,1.08,1.92,0.44,54.14,3.73
