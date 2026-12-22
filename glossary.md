@@ -47,3 +47,7 @@ Plain-word meanings of terms used in the library. On the website, the first use 
 | logit model | A standard formula for the chance of choosing one option over another, which rises smoothly from 0 to 1 as that option becomes more attractive. |
 | headway adherence | How closely buses keep their scheduled spacing; Metro uses it instead of on-time arrival to judge frequent RapidRide lines. |
 | trip delivery | The share of scheduled transit trips that actually ran. |
+| congestion pricing | Charging drivers more to use a road when it is busy, so that enough of them travel at another time, by another route or another way to keep traffic moving. |
+| express toll lane | A lane beside regular free lanes that solo drivers can pay to use. The price rises with traffic to keep the lane moving. |
+| HOV | High-occupancy vehicle: a car carrying at least the posted number of people, usually two or three. HOV lanes are reserved for them and for buses. |
+| cordon pricing | Charging drivers to enter or drive within a zone, such as a downtown, rather than to use one road. |
