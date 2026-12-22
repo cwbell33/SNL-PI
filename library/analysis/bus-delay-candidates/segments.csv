@@ -1,0 +1,225 @@
+route,direction,order,from_stop,to_stop,miles,min_lost_am,min_lost_midday,min_lost_pm,rider_hours_lost,all_routes_rider_hours_lost,share_of_route_pct
+106,1,0,Renton Transit Center - Bay 9,Renton Ave S & S 126th St,1.8,0.9,1.2,2.0,10.4,10.4,3.5
+106,1,9,Renton Ave S & S 126th St,S Henderson St & Rainier Ave S,2.8,2.3,1.4,1.6,15.0,16.4,5.0
+106,1,27,S Henderson St & Rainier Ave S,Martin L King Jr Way S & S Othello St,1.3,1.7,2.0,1.9,20.3,20.5,6.8
+106,1,33,Martin L King Jr Way S & S Othello St,Martin L King Jr Way S & S Alaska St,1.7,2.5,2.9,2.8,30.8,30.8,10.4
+106,1,41,Martin L King Jr Way S & S Alaska St,Rainier Ave S & Mount Baker Transit Center - Bay 1,1.2,1.6,1.4,1.8,16.1,16.1,5.4
+106,1,47,Rainier Ave S & Mount Baker Transit Center - Bay 1,S Jackson St & 12th Ave S,1.8,3.1,4.0,3.5,31.9,113.8,10.7
+106,1,56,S Jackson St & 12th Ave S,5th Ave S & S Weller St,0.5,0.9,1.0,1.0,5.6,32.3,1.9
+D Line,0,0,Prefontaine Pl S & Yesler Way,3rd Ave & Pike St,0.7,0.0,0.1,1.0,6.3,67.7,1.7
+D Line,0,3,3rd Ave & Pike St,Mercer St & Queen Anne Ave N,1.5,0.6,1.8,2.0,63.0,151.5,17.0
+D Line,0,9,Mercer St & Queen Anne Ave N,15th Ave NW & NW Market St,3.6,1.0,2.8,4.6,104.4,110.5,28.2
+D Line,0,19,15th Ave NW & NW Market St,15th Ave NW & NW 85th St,1.6,0.7,1.9,3.0,33.1,33.1,8.9
+D Line,0,25,15th Ave NW & NW 85th St,NW 100th Pl & 7th Ave NW,1.0,0.0,0.7,1.0,3.0,5.5,0.8
+36,1,0,Martin L King Jr Way S & S Myrtle St,Beacon Ave S & S Myrtle St,0.8,0.9,1.1,1.8,7.9,7.9,2.6
+36,1,4,Beacon Ave S & S Myrtle St,Beacon Ave S & S Columbian Way,1.4,1.9,1.2,1.8,17.1,17.1,5.6
+36,1,11,Beacon Ave S & S Columbian Way,Beacon Ave S & S Spokane St,0.9,0.0,0.1,0.8,3.7,3.7,1.2
+36,1,15,Beacon Ave S & S Spokane St,Beacon Ave S & S Lander St,0.5,0.3,0.1,0.8,6.0,6.0,2.0
+36,1,17,Beacon Ave S & S Lander St,Beacon Ave S & 15th Ave S,0.1,0.6,1.0,1.0,15.3,24.9,5.0
+36,1,18,Beacon Ave S & 15th Ave S,S Jackson St & 12th Ave S,1.4,1.3,2.0,1.5,37.1,52.3,12.1
+36,1,27,S Jackson St & 12th Ave S,S Jackson St & 5th Ave S,0.5,1.3,1.0,0.7,25.1,40.4,8.2
+36,1,30,S Jackson St & 5th Ave S,3rd Ave & Pike St,0.8,1.0,1.0,1.0,14.8,76.3,4.8
+36,0,0,3rd Ave & Pine St,S Jackson St & 5th Ave S,1.0,0.7,1.5,2.0,24.9,116.3,8.1
+36,0,5,S Jackson St & 5th Ave S,12th Ave S & S Jackson St,0.5,1.1,1.9,1.4,43.8,57.3,14.3
+36,0,8,12th Ave S & S Jackson St,Beacon Ave S & S Bayview St,1.2,0.4,1.6,3.0,48.9,73.3,16.0
+36,0,14,Beacon Ave S & S Bayview St,Beacon Ave S & S Lander St,0.2,0.0,0.1,1.0,7.4,18.4,2.4
+36,0,15,Beacon Ave S & S Lander St,Beacon Ave S & S Spokane St,0.6,0.3,1.0,1.0,18.6,18.6,6.1
+36,0,17,Beacon Ave S & S Spokane St,Beacon Ave S & S Columbian Way,0.9,0.7,1.0,1.0,16.1,16.1,5.3
+36,0,21,Beacon Ave S & S Columbian Way,S Myrtle St & Beacon Ave S,1.5,0.0,1.2,2.5,19.6,19.6,6.4
+36,0,29,S Myrtle St & Beacon Ave S,S Myrtle St & 39th Ave S,0.6,0.0,0.0,0.0,0.0,0.0,0.0
+160,0,0,Renton Transit Center - Bay 8,South Renton Park & Ride - Bay 1,1.0,0.6,1.0,1.0,7.1,13.2,2.3
+160,0,4,South Renton Park & Ride - Bay 1,SE Carr Rd & 106th Pl SE,3.1,1.1,2.2,4.7,29.3,30.7,9.6
+160,0,18,SE Carr Rd & 106th Pl SE,108th Ave SE & SE 208th St,2.2,0.9,1.3,3.2,18.0,18.0,5.9
+160,0,26,108th Ave SE & SE 208th St,SE 256th St & 101st Ave SE,3.1,0.7,1.8,3.4,19.9,19.9,6.5
+160,0,38,SE 256th St & 101st Ave SE,Kent Sounder Station - Bay 1,1.6,0.5,1.5,1.8,14.2,22.2,4.7
+160,0,44,Kent Sounder Station - Bay 1,Auburn Way N & 15th St NE,4.6,2.6,3.8,4.7,39.9,39.9,13.1
+160,0,59,Auburn Way N & 15th St NE,2nd St SW & A St SW,1.1,1.6,3.4,3.3,26.2,26.2,8.6
+160,1,0,Auburn Transit Center - Bay 2,Auburn Way N & 15th St NE,1.3,1.5,2.1,2.9,20.5,20.5,6.7
+160,1,4,Auburn Way N & 15th St NE,Kent Sounder Station - Bay 3,4.5,1.8,2.8,3.5,30.8,30.8,10.1
+160,1,21,Kent Sounder Station - Bay 3,SE 256th St & 101st Ave SE,1.5,1.0,0.7,1.6,12.3,19.9,4.0
+160,1,26,SE 256th St & 101st Ave SE,108th Ave SE & SE 208th St,3.2,1.4,2.9,3.5,28.6,28.6,9.4
+160,1,40,108th Ave SE & SE 208th St,SE Carr Rd & 108th Ave SE,2.0,2.7,2.6,4.3,28.9,28.9,9.5
+160,1,47,SE Carr Rd & 108th Ave SE,South Renton Park & Ride - Bay 2,3.2,2.7,2.3,2.2,22.9,24.7,7.5
+160,1,61,South Renton Park & Ride - Bay 2,Renton Transit Center - Bay 8,0.9,0.7,1.2,0.7,6.0,18.9,2.0
+150,1,0,Kent Sounder Station - Bay 8,68th Ave S & S 228th St,2.1,0.7,0.0,0.6,3.4,4.3,1.4
+150,1,9,68th Ave S & S 228th St,S 180th St & Sperry Dr,3.0,0.7,0.2,1.0,6.0,6.0,2.5
+150,1,18,S 180th St & Sperry Dr,Andover Park W & Baker Blvd - Bay 4,1.5,0.3,1.6,2.9,28.4,28.4,11.8
+150,1,24,Andover Park W & Baker Blvd - Bay 4,Interurban Ave S & 52nd Ave S - Bay 1,2.2,0.0,1.0,2.0,20.9,23.4,8.7
+150,1,30,Interurban Ave S & 52nd Ave S - Bay 1,SODO Busway & S Spokane St,6.8,4.1,1.5,0.6,26.8,26.8,11.1
+150,1,31,SODO Busway & S Spokane St,4th Ave S & S Jackson St,1.9,0.6,1.1,1.3,18.5,25.8,7.7
+150,1,36,4th Ave S & S Jackson St,4th Ave & Union St,0.8,0.8,0.2,0.4,3.7,14.7,1.5
+150,1,39,4th Ave & Union St,Howell St & 9th Ave,0.5,1.2,1.3,1.6,3.0,6.1,1.2
+H Line,0,0,3rd Ave & Virginia St,3rd Ave & Pike St,0.3,0.0,0.0,0.0,0.0,2.3,0.0
+H Line,0,1,3rd Ave & Pike St,3rd Ave & Columbia St,0.4,0.0,0.1,1.0,10.2,21.5,3.2
+H Line,0,3,3rd Ave & Columbia St,Delridge Way SW & SW Myrtle St,5.0,0.8,0.9,2.7,50.4,68.7,15.8
+H Line,0,12,Delridge Way SW & SW Myrtle St,SW Barton St & 25th Ave SW - Bay 3,1.3,0.7,0.8,1.7,31.1,31.2,9.7
+H Line,0,16,SW Barton St & 25th Ave SW - Bay 3,15th Ave SW & SW Roxbury St - Bay 1,0.8,0.6,1.3,1.2,23.7,23.7,7.4
+H Line,0,19,15th Ave SW & SW Roxbury St - Bay 1,Ambaum Blvd SW & SW 128th St,2.1,0.0,0.8,1.3,16.3,16.3,5.1
+H Line,0,25,Ambaum Blvd SW & SW 128th St,Burien Transit Center - Bay 4,1.7,0.0,0.8,1.5,12.6,12.6,3.9
+H Line,1,0,Burien Transit Center - Bay 3,Ambaum Blvd SW & SW 128th St,1.8,0.0,0.2,1.0,5.5,5.5,1.7
+H Line,1,5,Ambaum Blvd SW & SW 128th St,15th Ave SW & SW Roxbury St - Bay 2,2.0,1.0,1.1,1.8,22.3,22.3,7.0
+H Line,1,11,15th Ave SW & SW Roxbury St - Bay 2,26th Ave SW & SW Barton St - Bay 2,0.8,0.0,0.1,1.0,5.8,5.8,1.8
+H Line,1,14,26th Ave SW & SW Barton St - Bay 2,Delridge Way SW & SW Myrtle St,1.4,1.9,1.1,1.7,37.0,37.0,11.6
+H Line,1,18,Delridge Way SW & SW Myrtle St,3rd Ave & Madison St,5.0,3.8,3.1,3.5,103.9,113.0,32.6
+H Line,1,27,3rd Ave & Madison St,3rd Ave & Virginia St,0.6,0.0,0.0,0.0,0.0,41.8,0.0
+62,0,0,S Jackson St & 5th Ave S,3rd Ave & Union St,0.8,0.0,0.2,1.0,2.3,8.9,0.5
+62,0,3,3rd Ave & Union St,Dexter Ave N & Roy St,1.3,1.3,2.4,3.9,47.0,74.2,11.0
+62,0,9,Dexter Ave N & Roy St,N 35th St & Fremont Ave N,1.8,1.5,2.0,3.8,57.7,57.7,13.5
+62,0,17,N 35th St & Fremont Ave N,N 45th St & Stone Way N,1.1,1.8,2.6,3.8,47.8,53.5,11.2
+62,0,24,N 45th St & Stone Way N,NE Ravenna Blvd & Woodlawn Ave NE,1.8,1.3,2.0,3.4,28.6,42.9,6.7
+62,0,34,NE Ravenna Blvd & Woodlawn Ave NE,Roosevelt Station - Bay 1,0.5,1.4,1.2,1.9,14.5,22.6,3.4
+62,0,37,Roosevelt Station - Bay 1,NE 65th St & 35th Ave NE,1.2,0.5,1.7,2.7,20.3,21.3,4.8
+62,0,47,NE 65th St & 35th Ave NE,Sand Point Way NE & NE 74th St,1.7,0.1,0.3,1.4,2.9,4.7,0.7
+62,0,57,Sand Point Way NE & NE 74th St,NOAA & Building 3,0.6,0.7,0.7,0.7,0.9,1.4,0.2
+62,0,60,NOAA & Building 3,NOAA & Building 1,0.1,0.0,0.0,0.0,0.0,0.0,0.0
+106,0,0,S Jackson St & 5th Ave S,S Jackson St & 12th Ave S,0.5,0.5,1.0,1.0,6.5,44.3,2.2
+106,0,3,S Jackson St & 12th Ave S,Rainier Ave S & S Forest St - Bay 4,1.9,1.2,2.8,5.1,30.9,122.2,10.4
+106,0,10,Rainier Ave S & S Forest St - Bay 4,Martin L King Jr Way S & S Alaska St,1.2,0.2,1.5,1.7,17.4,17.4,5.8
+106,0,16,Martin L King Jr Way S & S Alaska St,Martin L King Jr Way S & S Othello St,1.7,1.4,2.8,4.3,38.6,38.6,13.0
+106,0,24,Martin L King Jr Way S & S Othello St,Rainier Ave S & S Henderson St,1.3,2.0,3.4,3.8,38.3,44.0,12.9
+106,0,30,Rainier Ave S & S Henderson St,Renton Ave S & S 126th St,2.7,0.2,0.9,2.1,12.2,15.2,4.1
+106,0,48,Renton Ave S & S 126th St,Renton Transit Center - Bay 9,1.9,2.0,3.2,4.0,23.3,29.1,7.8
+D Line,1,0,NW 100th Pl & 7th Ave NW,15th Ave NW & NW 85th St,1.1,1.6,2.0,2.0,9.8,9.8,2.7
+D Line,1,2,15th Ave NW & NW 85th St,15th Ave NW & NW Market St,1.5,1.2,2.2,1.9,26.1,26.1,7.0
+D Line,1,8,15th Ave NW & NW Market St,Queen Anne Ave N & W Mercer St,3.6,1.5,3.0,3.0,86.7,96.0,23.4
+D Line,1,18,Queen Anne Ave N & W Mercer St,3rd Ave & Pike St,1.4,0.2,1.0,1.0,28.2,84.1,7.6
+D Line,1,23,3rd Ave & Pike St,Terrace St & 5th Ave,0.7,0.7,0.7,0.7,9.4,36.0,2.5
+E Line,0,0,Prefontaine Pl S & Yesler Way,3rd Ave & Pike St,0.7,0.0,0.1,1.0,6.9,67.7,1.7
+E Line,0,3,3rd Ave & Pike St,Aurora Ave N & N 46th St,3.8,0.0,0.0,0.7,13.4,118.2,3.2
+E Line,0,10,Aurora Ave N & N 46th St,Aurora Ave N & N 85th St,2.1,0.4,1.0,1.8,49.0,49.0,11.9
+E Line,0,15,Aurora Ave N & N 85th St,Aurora Ave N & N 145th St,3.0,0.5,1.3,2.0,45.5,45.5,11.0
+E Line,0,24,Aurora Ave N & N 145th St,Aurora Ave N & N 200th St,2.7,1.6,2.9,3.1,48.4,48.4,11.7
+E Line,0,34,Aurora Ave N & N 200th St,Aurora Village Transit Center - Bay 3,0.2,0.0,0.9,1.0,7.2,7.2,1.8
+132,1,0,Burien Transit Center - Bay 3,S 128th St & Roseberg Ave S,2.2,0.7,1.0,1.0,2.8,3.8,2.1
+132,1,13,S 128th St & Roseberg Ave S,Military Rd S & S 128th St,0.6,0.0,0.2,0.6,0.6,0.6,0.5
+132,1,18,Military Rd S & S 128th St,8th Ave S & S Kenyon St,3.9,3.2,2.7,3.9,13.9,16.9,10.5
+132,1,39,8th Ave S & S Kenyon St,4th Ave S & S Front St,1.5,2.9,1.2,1.3,11.9,12.4,9.0
+132,1,44,4th Ave S & S Front St,4th Ave S & S Spokane St,1.6,1.1,2.2,2.3,15.3,24.5,11.6
+132,1,51,4th Ave S & S Spokane St,4th Ave S & S Royal Brougham Way,1.5,1.4,2.0,1.6,14.5,18.7,11.0
+132,1,56,4th Ave S & S Royal Brougham Way,4th Ave S & S Jackson St,0.4,0.0,0.0,0.0,0.0,2.0,0.0
+132,1,57,4th Ave S & S Jackson St,3rd Ave & Union St,0.7,0.0,0.0,0.0,0.0,9.8,0.0
+132,1,60,3rd Ave & Union St,3rd Ave & Bell St,0.6,0.4,1.0,1.0,1.9,75.4,1.4
+60,1,0,25th Ave SW & SW Henderson St,SW Roxbury St & 15th Ave SW - Bay 3,0.8,0.0,0.2,1.0,1.4,1.9,0.5
+60,1,5,SW Roxbury St & 15th Ave SW - Bay 3,Olson-Myers Way Park And Ride,0.9,1.4,1.2,1.0,7.5,8.3,2.8
+60,1,10,Olson-Myers Way Park And Ride,14th Ave S & S Cloverdale St,1.2,1.0,1.1,1.1,7.0,7.8,2.6
+60,1,14,14th Ave S & S Cloverdale St,13th Ave S & S Bailey St,1.8,0.6,1.0,1.0,6.2,10.0,2.3
+60,1,22,13th Ave S & S Bailey St,15th Ave S & S Oregon St,1.2,2.1,2.2,1.2,15.4,19.5,5.7
+60,1,29,15th Ave S & S Oregon St,Beacon Ave S & S Lander St,1.1,1.3,1.1,1.6,14.9,17.6,5.5
+60,1,34,Beacon Ave S & S Lander St,Beacon Ave S & 15th Ave S,0.1,1.0,1.0,0.6,9.6,24.9,3.6
+60,1,35,Beacon Ave S & 15th Ave S,12th Ave S & S Jackson St,1.4,1.0,1.3,1.8,16.8,49.7,6.2
+60,1,44,12th Ave S & S Jackson St,9th Ave & Alder St,0.4,0.8,1.0,1.0,14.3,14.3,5.3
+60,1,46,9th Ave & Alder St,Broadway & Pike-Pine,0.9,1.5,2.0,2.0,22.5,23.0,8.3
+60,1,51,Broadway & Pike-Pine,Broadway  E & E Harrison St,0.5,0.0,0.0,0.0,0.0,2.8,0.0
+5,1,0,Shoreline Community College,Greenwood Ave N & N 145th St,1.1,0.0,0.0,0.0,0.0,1.7,0.0
+5,1,5,Greenwood Ave N & N 145th St,Greenwood Ave N & Holman Rd N,2.0,1.9,1.0,1.0,5.5,6.5,2.7
+5,1,15,Greenwood Ave N & Holman Rd N,Greenwood Ave N & N 85th St,1.0,0.9,0.6,1.2,5.6,5.6,2.7
+5,1,21,Greenwood Ave N & N 85th St,Phinney Ave N & N 46th St,2.0,3.4,2.5,3.3,25.0,25.0,12.2
+5,1,33,Phinney Ave N & N 46th St,Aurora Ave N & N 38th St,0.9,1.6,0.5,1.3,8.6,8.6,4.2
+5,1,38,Aurora Ave N & N 38th St,7th Ave N & Thomas St,2.2,1.9,1.1,1.4,12.5,12.5,6.1
+5,1,44,7th Ave N & Thomas St,Wall St & 5th Ave,0.3,0.0,0.0,0.0,0.0,5.6,0.0
+5,0,0,4th Ave S & S Royal Brougham Way,4th Ave S & S Jackson St,0.4,0.5,1.0,1.2,1.6,2.0,0.8
+5,0,1,4th Ave S & S Jackson St,3rd Ave & Pine St,0.9,0.0,0.3,1.4,3.9,24.4,1.9
+5,0,5,3rd Ave & Pine St,7th Ave N & Harrison St,0.9,2.2,2.5,2.9,34.9,85.6,17.0
+5,0,9,7th Ave N & Harrison St,Aurora Ave N & N 38th St,2.1,0.5,0.2,1.9,18.6,18.6,9.1
+5,0,15,Aurora Ave N & N 38th St,Phinney Ave N & N 46th St,0.9,0.0,0.5,2.0,18.8,18.8,9.2
+5,0,20,Phinney Ave N & N 46th St,Greenwood Ave N & N 85th St,2.0,0.6,2.4,5.1,43.0,43.0,20.9
+5,0,32,Greenwood Ave N & N 85th St,Greenwood Ave N & N 103rd St,0.9,0.5,2.0,2.6,16.9,16.9,8.2
+5,0,38,Greenwood Ave N & N 103rd St,Greenwood Ave N & N 145th St,2.0,0.0,0.8,2.4,7.4,9.5,3.6
+5,0,49,Greenwood Ave N & N 145th St,Shoreline Community College,1.1,1.1,1.4,1.1,3.2,4.6,1.6
+40,1,0,Northgate Station - Bay 4,N 105th St & Aurora Ave N,2.0,0.5,1.1,2.0,13.4,22.5,2.5
+40,1,8,N 105th St & Aurora Ave N,NW 85th St & 15th Ave NW,1.9,1.5,2.7,3.5,27.6,27.6,5.2
+40,1,17,NW 85th St & 15th Ave NW,NW Market St & Ballard Ave NW,2.0,3.6,3.4,3.0,39.5,41.3,7.4
+40,1,29,NW Market St & Ballard Ave NW,Fremont Ave N & N 34th St,2.2,1.1,2.3,3.8,48.5,48.5,9.1
+40,1,39,Fremont Ave N & N 34th St,Westlake & Thomas,2.1,2.5,2.4,3.2,69.3,72.9,13.1
+40,1,47,Westlake & Thomas,3rd Ave & Union St,1.0,0.9,2.3,3.2,43.8,104.6,8.3
+40,1,51,3rd Ave & Union St,3rd Ave S & S Main St,0.6,0.9,1.0,1.0,5.9,72.8,1.1
+40,0,0,4th Ave S & S Jackson St,3rd Ave & Union St,0.7,0.0,0.1,1.0,2.9,9.8,0.5
+40,0,3,3rd Ave & Union St,Westlake Ave N & Mercer St,1.3,1.8,2.5,3.7,62.0,92.7,11.7
+40,0,9,Westlake Ave N & Mercer St,Fremont Pl N & N 36th St,1.9,0.7,1.0,2.0,39.4,39.4,7.4
+40,0,16,Fremont Pl N & N 36th St,NW Market St & Ballard Ave NW,2.1,2.6,3.8,6.0,98.8,98.8,18.6
+40,0,25,NW Market St & Ballard Ave NW,15th Ave NW & NW 85th St,1.9,0.5,1.8,5.1,33.7,33.9,6.4
+40,0,36,15th Ave NW & NW 85th St,N Northgate Way & Aurora Ave N,2.0,0.6,1.8,2.8,19.3,20.3,3.6
+40,0,44,N Northgate Way & Aurora Ave N,Northgate Station - Bay 1,2.0,1.9,3.2,3.2,25.9,38.3,4.9
+150,0,0,Stewart St & Yale Ave N,2nd Ave & University St,1.1,0.3,1.0,1.8,2.3,10.9,1.0
+150,0,5,2nd Ave & University St,2nd Ave & Marion St,0.2,0.4,0.7,0.9,0.0,0.0,0.0
+150,0,6,2nd Ave & Marion St,2nd Ave Ext S & S Jackson St,0.4,0.0,0.0,0.0,0.0,0.0,0.0
+150,0,8,2nd Ave Ext S & S Jackson St,SODO Busway & S Spokane St,1.9,0.0,0.7,0.9,8.4,20.8,3.5
+150,0,12,SODO Busway & S Spokane St,Interurban Ave S & 52nd Ave S - Bay 2,6.8,0.0,0.4,2.0,14.1,14.1,5.9
+150,0,13,Interurban Ave S & 52nd Ave S - Bay 2,Andover Park W & Baker Blvd - Bay 1,2.2,0.2,1.7,2.7,24.2,25.9,10.0
+150,0,19,Andover Park W & Baker Blvd - Bay 1,S 180th St & Sperry Dr,1.4,2.0,3.2,3.8,37.5,37.5,15.6
+150,0,25,S 180th St & Sperry Dr,S 228th St & 68th Ave S,3.0,2.1,1.8,3.1,22.4,22.4,9.3
+150,0,35,S 228th St & 68th Ave S,Kent Sounder Station - Bay 5,2.0,2.0,2.5,3.4,20.9,21.3,8.7
+62,1,0,NOAA & Building 3,Sand Point Way NE & NE 74th St,0.6,0.2,0.2,0.2,0.2,0.4,0.0
+62,1,4,Sand Point Way NE & NE 74th St,NE 65th St & 35th Ave NE,1.7,1.6,0.9,1.8,6.4,7.4,1.5
+62,1,16,NE 65th St & 35th Ave NE,Roosevelt Station - Bay 2,1.2,2.2,2.1,3.0,26.3,29.3,6.2
+62,1,24,Roosevelt Station - Bay 2,NE Ravenna Blvd & Woodlawn Ave NE,0.5,0.7,1.0,1.0,7.6,26.1,1.8
+62,1,27,NE Ravenna Blvd & Woodlawn Ave NE,Stone Way N & N 45th St,1.8,2.3,2.2,3.0,26.4,37.5,6.2
+62,1,38,Stone Way N & N 45th St,Fremont Ave N & N 34th St,1.1,1.5,2.1,2.9,31.0,39.0,7.3
+62,1,44,Fremont Ave N & N 34th St,Dexter Ave N & Republican St,2.0,2.5,2.2,2.7,50.0,50.0,11.7
+62,1,53,Dexter Ave N & Republican St,3rd Ave & Union St,1.1,2.7,3.2,4.4,54.1,99.8,12.7
+62,1,58,3rd Ave & Union St,S Washington St & 3rd Ave S,0.6,0.9,1.0,0.8,3.1,55.9,0.7
+65,1,0,Shoreline South/148th Station - Bay 2,30th Ave NE & NE 143rd St,1.9,0.4,1.0,1.7,1.5,2.2,1.4
+65,1,10,30th Ave NE & NE 143rd St,NE 125th St & 35th Ave NE,1.1,0.9,1.0,2.0,4.7,5.1,4.2
+65,1,18,NE 125th St & 35th Ave NE,35th Ave NE & NE 94th St,1.6,1.7,2.0,1.7,5.7,5.7,5.0
+65,1,26,35th Ave NE & NE 94th St,35th Ave NE & NE 65th St,1.5,2.6,2.0,2.5,7.6,7.6,6.7
+65,1,34,35th Ave NE & NE 65th St,Sand Point Way NE & 40th Ave NE,1.1,1.6,1.9,2.2,3.5,3.5,3.1
+E Line,1,0,Aurora Village Transit Center - Bay 10,Aurora Ave N & N 145th St,3.0,1.3,3.2,4.4,53.6,53.6,13.0
+E Line,1,11,Aurora Ave N & N 145th St,Aurora Ave N & N 85th St,3.0,1.8,3.1,3.5,83.4,83.4,20.2
+E Line,1,20,Aurora Ave N & N 85th St,Aurora Ave N & N 65th St,1.0,0.3,0.2,1.0,15.5,15.5,3.7
+E Line,1,23,Aurora Ave N & N 65th St,Aurora Ave N & N 46th St,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+E Line,1,24,Aurora Ave N & N 46th St,3rd Ave & Pike St,3.7,2.1,1.4,3.3,76.9,117.0,18.6
+E Line,1,31,3rd Ave & Pike St,S Washington St & 4th Ave S,0.7,0.6,0.9,1.6,12.6,36.8,3.1
+65,0,0,Roosevelt Way NE & NE 45th St,NE Campus Pkwy & University Way NE - Bay 2,0.4,0.2,1.2,2.0,2.4,4.9,2.1
+65,0,2,NE Campus Pkwy & University Way NE - Bay 2,NE Pacific Pl & NE Pacific St,0.5,0.7,1.1,2.6,7.7,13.7,6.8
+65,0,5,NE Pacific Pl & NE Pacific St,40th Ave NE & NE 46th St,1.5,1.5,2.1,3.8,18.9,28.1,16.5
+65,0,12,40th Ave NE & NE 46th St,35th Ave NE & NE 65th St,1.2,1.3,2.4,3.8,24.9,25.0,21.9
+65,0,18,35th Ave NE & NE 65th St,35th Ave NE & NE 95th St,1.5,0.8,1.5,2.7,12.8,12.8,11.2
+65,0,26,35th Ave NE & NE 95th St,NE 125th St & 35th Ave NE,1.5,1.1,2.2,2.8,10.2,10.2,8.9
+65,0,34,NE 125th St & 35th Ave NE,30th Ave NE & NE 143rd St,1.1,0.6,2.3,3.1,11.0,13.2,9.6
+65,0,41,30th Ave NE & NE 143rd St,Shoreline South/148th Station - Bay 2,2.1,1.0,3.4,3.7,3.1,5.0,2.7
+45,0,0,Montlake Blvd NE & NE Pacific Pl - Bay 3,U District Station - Bay 5,0.9,0.5,1.5,2.8,4.4,13.3,2.1
+45,0,5,U District Station - Bay 5,Roosevelt Station - Bay 2,1.2,0.7,2.8,4.0,38.3,41.2,18.7
+45,0,11,Roosevelt Station - Bay 2,NE Ravenna Blvd & Woodlawn Ave NE,0.5,0.8,1.0,1.9,18.5,26.1,9.1
+45,0,14,NE Ravenna Blvd & Woodlawn Ave NE,N 85th St & Wallingford Ave N,1.1,1.2,2.1,3.6,30.4,30.4,14.9
+45,0,20,N 85th St & Wallingford Ave N,N 85th St & Greenwood Ave N,0.9,1.2,2.7,5.7,38.7,44.6,19.0
+45,0,24,N 85th St & Greenwood Ave N,NW 85th St & 15th Ave NW,1.0,0.6,2.5,3.9,19.2,19.2,9.4
+45,0,29,NW 85th St & 15th Ave NW,Loyal Way NW & NW 85th St,0.9,0.2,1.1,2.6,5.0,10.2,2.4
+45,1,0,Loyal Way NW & NW 85th St,NW 85th St & 15th Ave NW,1.0,0.2,0.2,1.0,1.3,3.0,0.6
+45,1,7,NW 85th St & 15th Ave NW,N 85th St & Greenwood Ave N,1.0,1.0,1.8,3.0,12.4,13.1,6.1
+45,1,12,N 85th St & Greenwood Ave N,N 85th St & Wallingford Ave N,0.9,1.9,2.4,3.0,17.9,23.3,8.7
+45,1,16,N 85th St & Wallingford Ave N,NE Ravenna Blvd & Woodlawn Ave NE,1.1,1.0,0.1,0.9,4.4,4.4,2.2
+45,1,22,NE Ravenna Blvd & Woodlawn Ave NE,Roosevelt Station - Bay 1,0.5,0.4,1.0,1.0,8.1,22.6,3.9
+45,1,25,Roosevelt Station - Bay 1,University Way NE & NE 50th St,1.0,1.6,1.3,2.8,5.8,8.9,2.8
+45,1,29,University Way NE & NE 50th St,U District Station - Bay 4,0.3,0.0,0.5,1.0,0.0,1.9,0.0
+45,1,31,U District Station - Bay 4,NE Pacific Pl & NE Pacific St,0.8,0.1,1.0,0.9,0.0,7.7,0.0
+132,0,0,Wall St & 5th Ave,3rd Ave & Pike St,0.7,0.0,0.1,1.0,0.8,37.8,0.6
+132,0,3,3rd Ave & Pike St,3rd Ave S & S Main St,0.7,0.6,1.0,1.0,3.5,27.6,2.6
+132,0,6,3rd Ave S & S Main St,4th Ave S & S Holgate St,1.0,0.5,1.3,1.4,8.2,22.1,6.2
+132,0,8,4th Ave S & S Holgate St,4th Ave S & S Spokane St,1.0,1.0,1.9,1.9,12.0,24.3,9.1
+132,0,12,4th Ave S & S Spokane St,4th Ave S & S Front St,1.6,1.7,2.7,2.6,15.4,34.6,11.7
+132,0,18,4th Ave S & S Front St,8th Ave S & S Monroe St,1.5,1.6,2.0,1.7,7.8,8.6,5.9
+132,0,23,8th Ave S & S Monroe St,S 128th St & Military Rd S,3.8,2.6,3.5,4.3,13.3,16.5,10.1
+132,0,43,S 128th St & Military Rd S,Des Moines Memorial Dr S & S 128th St,0.7,0.7,1.0,0.7,2.4,2.4,1.8
+132,0,49,Des Moines Memorial Dr S & S 128th St,Burien Transit Center - Bay 6,2.1,1.9,2.5,2.7,7.6,9.0,5.8
+75,0,0,University Way NE & NE 50th St,U District Station - Bay 4,0.3,0.0,0.4,1.0,1.9,1.9,1.8
+75,0,2,U District Station - Bay 4,Stevens Way & Benton Ln,0.9,1.5,3.0,2.8,15.0,16.1,14.9
+75,0,7,Stevens Way & Benton Ln,Sand Point Way NE & 40th Ave NE,1.3,1.3,1.6,4.0,22.1,32.4,22.0
+75,0,14,Sand Point Way NE & 40th Ave NE,Sand Point Way NE & NE 74th St,1.8,1.0,1.3,1.9,10.0,10.7,9.9
+75,0,22,Sand Point Way NE & NE 74th St,NE 125th St & 35th Ave NE,3.1,2.0,1.5,2.5,8.1,9.0,8.1
+75,0,36,NE 125th St & 35th Ave NE,NE 125th St & 15th Ave NE,1.0,2.0,2.1,3.2,16.8,18.8,16.7
+75,0,42,NE 125th St & 15th Ave NE,Northgate Station - Bay 1,1.9,1.0,1.1,2.0,3.7,8.7,3.7
+75,1,0,Northgate Station - Bay 1,NE 125th St & 15th Ave NE,1.8,0.0,0.0,0.6,0.9,10.8,0.9
+75,1,8,NE 125th St & 15th Ave NE,NE 125th St & Lake City Way NE,0.8,0.9,1.1,2.0,10.8,10.8,10.8
+75,1,12,NE 125th St & Lake City Way NE,Sand Point Way NE & NE 74th St,3.3,1.9,2.0,2.0,4.8,5.6,4.8
+75,1,28,Sand Point Way NE & NE 74th St,Sand Point Way NE & 40th Ave NE,1.8,3.1,3.0,2.9,6.4,7.8,6.4
+60,0,0,10th Ave E & E Mercer St,Broadway & E Pine St,0.6,0.0,0.5,1.0,3.2,13.6,1.2
+60,0,4,Broadway & E Pine St,9th Ave & Jefferson St,0.9,1.5,2.6,4.2,42.4,42.8,15.6
+60,0,11,9th Ave & Jefferson St,12th Ave S & S Jackson St,0.5,0.0,0.9,1.6,14.2,14.2,5.2
+60,0,14,12th Ave S & S Jackson St,Beacon Ave S & S Bayview St,1.2,0.6,1.8,2.3,24.4,73.3,9.0
+60,0,20,Beacon Ave S & S Bayview St,Beacon Ave S & S Lander St,0.2,0.6,1.0,1.0,11.0,18.4,4.0
+60,0,21,Beacon Ave S & S Lander St,15th Ave S & S Oregon St,1.1,1.0,1.0,1.8,15.7,17.8,5.8
+60,0,27,15th Ave S & S Oregon St,13th Ave S & S Bailey St,1.1,0.6,1.0,0.9,7.8,10.0,2.9
+60,0,33,13th Ave S & S Bailey St,14th Ave S & S Cloverdale St,1.6,2.0,2.0,1.6,14.8,19.6,5.5
+60,0,38,14th Ave S & S Cloverdale St,Olson-Myers Way Park And Ride,1.2,1.0,1.0,1.0,7.4,7.4,2.7
+60,0,42,Olson-Myers Way Park And Ride,SW Roxbury St & 15th Ave SW - Bay 4,0.9,1.0,1.1,1.8,10.4,13.4,3.8
+60,0,47,SW Roxbury St & 15th Ave SW - Bay 4,25th Ave SW & SW Trenton St,0.7,1.0,1.0,1.0,4.2,4.5,1.6
