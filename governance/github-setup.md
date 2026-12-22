@@ -97,11 +97,37 @@ The website's "Check claims" page opens the `claim-check.yml` issue form. The `c
 - **No extra setting is needed.** The workflow saves to a branch; it doesn't open or approve pull requests.
 - **If spam appears:** the handler stops at 50 waiting checks. Turn the `claim check` workflow off under **Actions**, and delete the branch.
 
+## Join forms
+
+The website's "Get involved" page opens a filled-in GitHub issue titled `[Join] …` (or the `join.yml` form). The `join form` workflow (`tools/join_form.py`) adds the sender to `governance/contributors.json` with their profile, or updates it, on the `new-members` branch, and replies with where to start for the ways they ticked. It works like the claim forms:
+
+- **Label:** create a `join` label once (**Issues > Labels**).
+- **Merging:** open the link in the reply, **Create pull request**, read each entry, merge. The checker has already refused contact details, links and anything that isn't a plain profile; look for anything else that shouldn't be public.
+- **Levels, topics and reviews** are never set by the form. Change them by hand.
+- **If spam appears:** turn the `join form` workflow off under **Actions**, and delete the branch.
+
 ## Monitoring
 
 - **Watch the repository** (**Watch > All Activity**), so GitHub tells you about forms and pull requests.
 - **Instant alerts in Discord (optional):** make a webhook in a private maintainers' channel, then add it under **Settings > Webhooks** with `/github` on the end, content type `application/json`, for issues, issue comments, pull requests and pushes. The webhook address works like a password: keep it out of the repository and out of chats.
 - **A daily summary from an agent:** give it `governance/monitoring-brief.md`. It reads public pages only, with no token. Keep it read-only: strangers write what it reads.
+
+## Maintaining from a phone or browser
+
+Everything a maintainer does works without their own computer switched on.
+
+1. **Set up Claude Code in the cloud once:** at https://claude.ai/code, connect GitHub and allow the repository. Under the environment's settings:
+   - **Network access:** the default allows package installs but blocks most government sites. To download data, choose a custom list (the agencies' domains, such as `census.gov`, `psrc.org`, `soundtransit.org`, `seattle.gov`, `kingcounty.gov`, `wsdot.wa.gov`) or full access.
+   - **Keys,** never in a file. Two places:
+     - **Network secrets** (the safer one): the key is added to matching requests after they leave the session, so it never enters it. Give the API's host under **Allowed websites** and the header that carries the key. A script then has to work without seeing the key.
+     - **Environment variables:** the session can read the key. The CTPP scripts need this one for now: they stop unless `CTPP_API_KEY` is set.
+2. **Each session** starts from GitHub on a fresh cloud computer: 4 processors, 16 GB of memory and 30 GB of disk, with Python, Java 21, git and `gh` installed. `.claude/settings.json` runs `tools/cloud_setup.py` there, which installs `requirements.txt` and tells the assistant what the cloud lacks. Only what is pushed to GitHub exists there, and the ignored `raw/` folders are empty. Each model's README says where it stands.
+3. **Running the big models in the cloud (owner only):** the full-day model and the Ballard Link cases need about 1 GB of inputs that can't be published: travel times derived from the agencies' feeds, road times, and the base transit tables. They are in the private repository `cwbell33/SNL-PI-data`. Allow that repository for the Claude GitHub app, and `services6.arcgis.com` in the environment's network list. Then ask the session to follow that repository's README: it clones it, runs `restore.py`, and downloads the PSRC survey again (about 20 minutes), which is never cached because it states no license.
+   - **Keep the cache current:** when transit feeds, travel times or the base transit tables change, run its `refresh.py` from a computer that has the new files, then commit and push it.
+   - **Long steps** (`jurisdiction_fit.py`, `commute_by_vehicles.py` and `fullday.py` take 8 to 16 minutes each on a 16-thread computer, so longer in the cloud) must run in the background with the session kept busy; a quiet session pauses and can lose them. Never rebuild the r5py travel times in the cloud.
+4. **Merging:** the cloud session pushes a branch; open the pull request on GitHub (the website or the GitHub app). Merge your own with **Merge without waiting for requirements to be met (bypass rules)**; that box appears only for the admin. Another code owner can approve the rest.
+5. **Forms, labels, issues and the waiting `claim-checks` and `new-members` branches** are all on GitHub's pages, and work the same from a phone.
+6. **Before switching your computer off,** push every branch you want to keep. Unpushed commits and ignored data stay on that computer.
 
 ## Welcoming a new member
 
@@ -111,11 +137,11 @@ The website's "Check claims" page opens the `claim-check.yml` issue form. The `c
    > Welcome! GitHub just emailed you an invitation to our research repository; accept it first. Then open https://github.com/cwbell33/SNL-PI/blob/main/START-HERE.md and pick your way in. The quickest, checking a claim, is free and needs nothing installed. The repository is public, so your contact details stay off it. Ask here if you get stuck.
 
 3. **If they added themselves,** approve their "Add … as a member" pull request when they post it. It changes only `governance/contributors.json` and gives them the `member` level.
-4. **To make someone a reviewer,** do both in one pull request:
-   - in `governance/contributors.json`, set their `reviews` to `["data"]`, `["claims"]` or both
-   - in `.github/CODEOWNERS`, add their username to the matching lines: `library/datasets/` for data, `library/questions/` for claims, and both for analysis, visualizations and maps
+4. **To make someone a reviewer,** use two pull requests, in this order:
+   - first, in `governance/contributors.json`, set their `reviews` to `["data"]`, `["claims"]` or both (and their `level`, if it changes), and merge it
+   - then, in `.github/CODEOWNERS`, add their username to the matching lines: `library/datasets/` for data, `library/questions/` for claims, and both for analysis, visualizations and maps
 
-   The checker refuses a code owner who isn't a registered reviewer of that kind.
+   The checker refuses a code owner who isn't a registered reviewer of that kind. On GitHub it reads reviewers from `main`, not from the pull request, so that no pull request can make its own reviewers: the code owners change fails until the first one has merged.
 
 ## Later: an organization
 
