@@ -2,9 +2,9 @@
   "_levels": "member | trusted | domain-reviewer | editor | maintainer",
   "_topics": "housing | mobility | technology | markets | institutions",
   "_reviews": "data | claims: which reviews a member may do. Data reviewers check numbers, files and scripts; claims reviewers check what the text says against its sources.",
-  "_public": "This file is public. Entries hold only a GitHub username, the name a member chose to show, a level, topics and reviews.",
+  "_public": "This file is public. Entries hold only a GitHub username, the name a member chose to show, a level, topics and reviews, and an optional profile the member writes: expertise, background, interests and ways (see GET-INVOLVED.md). Never contact details.",
   "contributors": [
     {"handle": "cwbell33", "name": "Christopher Bell", "level": "maintainer", "topics": [], "reviews": ["data", "claims"]},
-    {"handle": "gdonnelly16", "name": "gdonnelly16", "level": "member", "topics": [], "reviews": []}
+    {"handle": "gdonnelly16", "name": "gdonnelly16", "level": "maintainer", "topics": [], "reviews": ["data", "claims"]}
   ]
 }

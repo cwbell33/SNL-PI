@@ -37,7 +37,7 @@ This repository is public. Everything committed, and every comment on GitHub, is
 - **May be named:** public officials acting in their role, organizations, and people speaking for an organization in public.
 - **Small numbers can identify people.** When a table counts people or households in a small area or group, show counts under 10 as "<10".
 - **Voter files: never,** not even extracts.
-- **Members:** `governance/contributors.json` holds only a GitHub username, the name the member chose to show, a level, topics and reviews. No member's contact details go anywhere in the repository.
+- **Members:** `governance/contributors.json` holds only a GitHub username, the name the member chose to show, a level, topics and reviews, and, if the member chooses, a public profile they write themselves: up to 6 short areas of expertise, a one-line background, the topics they care about and the ways they'd like to help. No member's contact details go anywhere in the repository; the checker refuses emails, phone numbers, links and @usernames in a profile.
 
 ## Discord, email and private conversations
 

@@ -16,7 +16,7 @@ Open research on housing, transportation and public institutions in the Puget So
 
 ## Joining as a member
 
-New here? Start with **[START-HERE.md](START-HERE.md)**: your AI assistant sets everything up. Otherwise do **Setup by hand** once, then follow **Your first contribution**. Ask on Discord if you get stuck. Words like *handle*, *slug* and *clean* are explained in `CONTRIBUTING.md`.
+New here? Start with **[START-HERE.md](START-HERE.md)**: your AI assistant sets everything up. To see how you can help, open the website's [Get involved](https://cwbell33.github.io/SNL-PI/join.html) page or [GET-INVOLVED.md](GET-INVOLVED.md). Otherwise do **Setup by hand** once, then follow **Your first contribution**. Ask on Discord if you get stuck. Words like *handle*, *slug* and *clean* are explained in `CONTRIBUTING.md`.
 
 **Everything you commit is public,** including your GitHub username, the name you choose to show, and your words. Use GitHub's private "noreply" email (the setup does this for you).
 
@@ -83,7 +83,7 @@ Or ask your agent: "help me add a new contribution". See `CONTRIBUTING.md`.
 
 - **On GitHub, nothing to install:** open `INDEX.md` in the repository. It lists pinned work first, then every topic, and each title links to the project.
 - **As a website:** https://cwbell33.github.io/SNL-PI/ has search, topic and type filters, project pages with charts, data previews and downloads. It is rebuilt from `main` a minute or two after each change merges.
-- **The website on your own computer,** for example to preview your work before it merges: run `python tools/snl.py site` and open the `site/index.html` file it prints. The `site/` folder is rebuilt each time and never committed.
+- **The website on your own computer,** for example to preview your work before it merges: run `python tools/snl.py serve` and open http://127.0.0.1:8765. It rebuilds a few seconds after any file is saved, and open pages reload themselves, so it works well beside an AI assistant. `python tools/snl.py site` builds it once into `site/` instead. The `site/` folder is never committed.
 - **Website pages:**
   - **Library:** "Coming up" lists the next council decisions, with an "Add to calendar" file for each, then pinned work and every topic. Search covers the full text.
   - **Check claims:** one claim at a time, with its source and a short form to record what you found.
@@ -106,12 +106,13 @@ Topics, in order: Housing, Transportation, Public safety & justice, Technology, 
 ## Commands
 
     python tools/snl.py doctor     check your setup
-    python tools/snl.py join       add yourself as a member (first time only)
+    python tools/snl.py join       add yourself as a member, or update your profile (--expertise, --ways ...)
     python tools/snl.py search     look for existing work first
     python tools/snl.py queue      open questions, most urgent first
     python tools/snl.py new        start a question, dataset, analysis, visualization or map
     python tools/snl.py index      rebuild INDEX.md after adding or renaming work
     python tools/snl.py site       build the website into site/ and print where to open it
+    python tools/snl.py serve      run the website at http://127.0.0.1:8765; it rebuilds as you save
     python tools/snl.py check      list what is missing before a pull request
     python tools/snl.py claims     start a claims ledger, so any member can check claims against sources
     python tools/snl.py review     start a data or claims review of someone else's work

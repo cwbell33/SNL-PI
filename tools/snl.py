@@ -2,13 +2,14 @@
 """Institute repository tool. Standard library only (Python 3.8+).
 
   python tools/snl.py doctor             check your setup, with plain fixes
-  python tools/snl.py join --handle GITHUB_USERNAME --name "Your Name"
+  python tools/snl.py join --handle GITHUB_USERNAME --name "Your Name" [--expertise ... --ways ...]
   python tools/snl.py new <type> <slug> --owner HANDLE --priority KEY
   python tools/snl.py check              validate every contribution and every file
   python tools/snl.py search WORDS...    look for existing work first
   python tools/snl.py queue              open questions, most urgent first
   python tools/snl.py index              rebuild INDEX.md
   python tools/snl.py site               build the browsable website into site/
+  python tools/snl.py serve              run the website on this computer; it rebuilds as you save
   python tools/snl.py review PATH data|claims   start a data or claims review of a contribution
   python tools/snl.py promote PATH       move internal work into promotion review
   python tools/snl.py publish SLUG --editor HANDLE
@@ -310,7 +311,78 @@ def need_sources(body, where, errors, people, gaps=None):
 
 PEOPLE_FILE = Path("governance") / "contributors.json"
 # The repository is public: a member entry holds only these. Contact details stay off it.
-MEMBER_KEYS = {"handle", "name", "level", "topics", "reviews"}
+# The profile keys are optional and written by the member: what they know and how they'd like to help.
+PROFILE_KEYS = ("expertise", "background", "interests", "ways")
+MEMBER_KEYS = {"handle", "name", "level", "topics", "reviews"} | set(PROFILE_KEYS)
+MAX_EXPERTISE, EXPERTISE_CHARS, BACKGROUND_CHARS = 6, 40, 200
+CONTACT = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"   # email
+                     r"|(?<!\d)\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?!\d)"     # phone
+                     r"|https?://|www\.|@\w")                             # links and mentions
+WAYS_FILE = "GET-INVOLVED.md"
+WAY_MARK = re.compile(r"<!--\s*way:\s*([a-z][a-z-]*)\s*-->")
+WAY_FIELDS = ("in short", "good for", "time", "you need", "start here", "ask your assistant", "starter tasks")
+
+
+def read_ways(root):
+    """The ways to help in GET-INVOLVED.md, in order: [{key, title, <field>: text, steps}].
+    Fields are the bold-labelled lines under each way; steps is the rest, as Markdown."""
+    path = Path(root) / WAYS_FILE
+    if not path.is_file():
+        return []
+    found = []
+    for part in re.split(r"(?m)^## ", read(path).replace("\r\n", "\n"))[1:]:
+        title, _, body = part.partition("\n")
+        mark = WAY_MARK.search(body)
+        if not mark:
+            continue
+        way = {"key": mark.group(1), "title": title.strip()}
+        rest = []
+        for line in WAY_MARK.sub("", body).strip().split("\n"):
+            field = re.match(r"\*\*([^*]+):\*\*\s*(.*)$", line)
+            if field and field.group(1).lower() in WAY_FIELDS:
+                way[field.group(1).lower()] = field.group(2).strip()
+            else:
+                rest.append(line)
+        way["steps"] = "\n".join(rest).strip()
+        found.append(way)
+    return found
+
+
+def way_problems(root):
+    problems, keys = [], set()
+    for way in read_ways(root):
+        missing = [f for f in WAY_FIELDS if not way.get(f)]
+        if missing:
+            problems.append(f"{WAYS_FILE}: '{way['title']}' is missing {', '.join(missing)}")
+        if way["key"] in keys:
+            problems.append(f"{WAYS_FILE}: the way '{way['key']}' appears twice")
+        keys.add(way["key"])
+    return problems
+
+
+def profile_problems(person, way_keys):
+    """Why a member's profile can't be published, in plain words. Empty if it's fine."""
+    problems = []
+    expertise = person.get("expertise", [])
+    if not isinstance(expertise, list) or not all(isinstance(e, str) and e.strip() for e in expertise):
+        problems.append("expertise must be a list of short phrases")
+        expertise = []
+    if len(expertise) > MAX_EXPERTISE or any(len(e) > EXPERTISE_CHARS for e in expertise):
+        problems.append(f"expertise is at most {MAX_EXPERTISE} phrases of {EXPERTISE_CHARS} characters")
+    background = person.get("background", "")
+    if not isinstance(background, str) or len(background) > BACKGROUND_CHARS or "\n" in background:
+        problems.append(f"background is one line of at most {BACKGROUND_CHARS} characters")
+        background = ""
+    if any(CONTACT.search(text) for text in expertise + [background, str(person.get("name", ""))]):
+        problems.append("the profile holds an email, phone number, link or username. The library is public, "
+                        "so contact details and links stay off it")
+    interests = person.get("interests", [])
+    if not isinstance(interests, list) or any(i not in PRIORITIES for i in interests):
+        problems.append(f"interests must be some of {', '.join(PRIORITIES)}")
+    ways = person.get("ways", [])
+    if not isinstance(ways, list) or (way_keys and any(w not in way_keys for w in ways)):
+        problems.append(f"ways must be some of {', '.join(sorted(way_keys))} (see {WAYS_FILE})")
+    return problems
 
 
 def read_people_safely(root):
@@ -1008,6 +1080,7 @@ def check(root, trusted_people=None, gaps=None):
     errors = []
     gaps = [] if gaps is None else gaps
     people = load_people(root, errors, trusted_people)
+    way_keys = {way["key"] for way in read_ways(root)}
     for handle, person in (read_people_safely(root) or {}).items():
         extra = sorted(set(person) - MEMBER_KEYS)
         if extra:
@@ -1017,6 +1090,9 @@ def check(root, trusted_people=None, gaps=None):
         if wrong:
             errors.append(f"governance/contributors.json: '{handle}' reviews must be data and/or claims, "
                           f"not {', '.join(map(str, wrong))}")
+        for problem in profile_problems(person, way_keys):
+            errors.append(f"governance/contributors.json: '{handle}': {problem}")
+    errors.extend(way_problems(root))
     check_codeowners(root, people, errors)
     for stage, folder in entries(root):
         if folder.is_symlink():
@@ -1347,9 +1423,17 @@ def people_json(data):
     return "\n".join(lines) + "\n"
 
 
-def join(root, handle, name):
-    """Add a new member at the 'member' level. Maintainers change levels by hand.
-    The repository is public: only the GitHub username and the name a member chooses are stored."""
+def split_list(text):
+    """'a; b, c' -> ['a', 'b', 'c']; a list is cleaned as it is."""
+    parts = text if isinstance(text, list) else re.split(r"[;,\n]", str(text or ""))
+    return [" ".join(str(p).split()) for p in parts if str(p).strip()]
+
+
+def join(root, handle, name, profile=None):
+    """Add a new member at the 'member' level, or, given a profile, update an existing member's name and
+    profile. Maintainers change levels, topics and reviews by hand. Returns 'added' or 'updated'.
+    The repository is public: only the GitHub username, the chosen name and the member's own profile
+    (expertise, background, interests, ways) are stored."""
     if not GITHUB_HANDLE.fullmatch(handle):
         sys.exit("--handle must be your GitHub username: letters, numbers and single hyphens")
     if not name.strip():
@@ -1360,10 +1444,30 @@ def join(root, handle, name):
         people = data["contributors"]
     except (OSError, ValueError, KeyError, TypeError) as exc:
         sys.exit(f"governance/contributors.json {people_problem(exc)}. Ask a maintainer to fix it first.")
-    if any(str(p.get("handle", "")).lower() == handle.lower() for p in people):
-        sys.exit(f"'{handle}' is already in governance/contributors.json")
-    people.append({"handle": handle, "name": name.strip(), "level": "member", "topics": [], "reviews": []})
+    profile = {k: v for k, v in (profile or {}).items() if k in PROFILE_KEYS and v not in (None, "", [])}
+    for key in ("expertise", "interests", "ways"):
+        if key in profile:
+            profile[key] = split_list(profile[key])
+    if "interests" in profile:
+        profile["interests"] = [i.lower() for i in profile["interests"]]
+    if "background" in profile:
+        profile["background"] = " ".join(str(profile["background"]).split())
+    problems = profile_problems(dict(profile, name=name), {w["key"] for w in read_ways(root)})
+    if problems:
+        sys.exit("The profile can't be saved: " + "; ".join(problems) + ".")
+    existing = next((p for p in people if str(p.get("handle", "")).lower() == handle.lower()), None)
+    if existing is not None:
+        if not profile:
+            sys.exit(f"'{handle}' is already in governance/contributors.json")
+        existing["name"] = name.strip()
+        existing.update(profile)
+        status = "updated"
+    else:
+        people.append(dict({"handle": handle, "name": name.strip(), "level": "member", "topics": [],
+                            "reviews": []}, **profile))
+        status = "added"
     write(path, people_json(data))
+    return status
 
 
 def git(root, *args):
@@ -1425,9 +1529,13 @@ def doctor(root, cwd):
 
 
 def cmd_join(args):
-    join(DEFAULT_ROOT, args.handle, args.name)
-    print(f"Added {args.handle} to governance/contributors.json as a member.")
-    print("Commit it on your branch and include it in your first pull request; a maintainer reviews it.")
+    profile = {key: getattr(args, key) for key in PROFILE_KEYS}
+    status = join(DEFAULT_ROOT, args.handle, args.name, profile)
+    if status == "updated":
+        print(f"Updated {args.handle}'s name and profile in governance/contributors.json.")
+    else:
+        print(f"Added {args.handle} to governance/contributors.json as a member.")
+    print("It is public. Commit it on your branch and include it in a pull request; a maintainer reviews it.")
 
 
 def cmd_doctor(_):
@@ -1445,6 +1553,82 @@ def cmd_site(args):
     out = Path(args.out).resolve() if args.out else DEFAULT_ROOT / "site"
     page = website.build(Path(args.root).resolve(), out)
     print(f"Built the website. Open this file in your browser:\n  {page}")
+
+
+SKIP_WATCHING = {".git", "site", "raw", "__pycache__", "node_modules", "worktrees"}
+
+
+def site_stamp(root):
+    """Changes whenever a file the website is built from is added, removed or saved."""
+    newest, count = 0.0, 0
+    for folder, dirs, files in os.walk(str(root)):
+        dirs[:] = [d for d in dirs if d not in SKIP_WATCHING]
+        for name in files:
+            try:
+                newest = max(newest, os.stat(os.path.join(folder, name)).st_mtime)
+            except OSError:
+                continue
+            count += 1
+    return newest, count
+
+
+def cmd_serve(args):
+    """Build the website, serve it on this computer, and rebuild it a few seconds after any file is saved.
+    Pages open in a browser reload themselves after each rebuild."""
+    import functools
+    import http.server
+    import importlib
+    import threading
+    import time
+    import webbrowser
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import website  # tools/website.py, next to this file
+    root, out = Path(args.root).resolve(), Path(args.root).resolve() / "site"
+
+    def rebuild():
+        # Reloaded each time, so a change to the website's code shows too. A change to this file needs a restart.
+        importlib.reload(website).build(root, out)
+        (out / "build.txt").write_text(f"{time.time()}\n", encoding="utf-8")
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def end_headers(self):
+            self.send_header("Cache-Control", "no-store")
+            super().end_headers()
+
+        def log_message(self, *_):
+            pass
+
+    rebuild()
+    try:
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", args.port),
+                                                 functools.partial(Quiet, directory=str(out)))
+    except OSError:
+        sys.exit(f"Port {args.port} is busy: the library may already be running there. Open "
+                 f"http://127.0.0.1:{args.port}/ or choose another port with --port.")
+    url = f"http://127.0.0.1:{args.port}/"
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    print(f"The library is running at {url}\nIt rebuilds a few seconds after any file is saved. "
+          "Press Ctrl+C to stop.", flush=True)
+    if args.open:
+        webbrowser.open(url)
+    stamp = site_stamp(root)
+    try:
+        while True:
+            time.sleep(2)
+            now = site_stamp(root)
+            if now == stamp:
+                continue
+            try:
+                rebuild()
+                stamp = now
+                print(f"{time.strftime('%H:%M:%S')} rebuilt", flush=True)
+            except (OSError, SystemExit, ValueError) as exc:
+                print(f"{time.strftime('%H:%M:%S')} couldn't rebuild ({exc}); trying again after the next save",
+                      flush=True)
+                stamp = now
+    except KeyboardInterrupt:
+        server.shutdown()
+        print("Stopped.")
 
 
 def cmd_check(args):
@@ -1491,10 +1675,18 @@ def main(argv=None):
     sub.add_parser("sync-skills").set_defaults(func=cmd_sync)
     p = sub.add_parser("join"); p.add_argument("--handle", required=True, help="your GitHub username")
     p.add_argument("--name", required=True, help="the name to show publicly")
+    p.add_argument("--expertise", help="optional, public: up to 6 short phrases, separated by ';'")
+    p.add_argument("--background", help="optional, public: one line on your work or study, no contact details")
+    p.add_argument("--interests", help=f"optional: some of {', '.join(PRIORITIES)}, separated by ','")
+    p.add_argument("--ways", help=f"optional: ways you'd like to help, from {WAYS_FILE}, separated by ','")
     p.set_defaults(func=cmd_join)
     sub.add_parser("doctor").set_defaults(func=cmd_doctor)
     p = sub.add_parser("site"); p.add_argument("--root", default=str(DEFAULT_ROOT))
     p.add_argument("--out", help="folder to write the website to (default: site/)"); p.set_defaults(func=cmd_site)
+    p = sub.add_parser("serve", help="run the website on this computer and rebuild it as files change")
+    p.add_argument("--root", default=str(DEFAULT_ROOT)); p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--open", action="store_true", help="open it in your browser")
+    p.set_defaults(func=cmd_serve)
     args = parser.parse_args(argv)
     args.func(args)
 
