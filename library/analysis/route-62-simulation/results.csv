@@ -1,0 +1,547 @@
+option,route,direction,part,runs,minutes_today,minutes_saved,standard_error,spread_today,spread_after
+faster boarding,31,west,AM,12,3.78,-0.05,0.15,0.56,0.77
+faster boarding,31,west,MID,12,3.64,0.18,0.08,0.47,0.47
+faster boarding,31,west,PM,12,4.64,0.14,0.08,0.81,0.68
+faster boarding,31,east,AM,12,3.72,0.04,0.08,0.53,0.61
+faster boarding,31,east,MID,12,3.29,-0.01,0.04,0.38,0.41
+faster boarding,31,east,PM,12,4.27,0.17,0.13,0.76,0.58
+faster boarding,32,west,AM,12,3.66,0.09,0.05,0.57,0.49
+faster boarding,32,west,MID,12,3.58,-0.02,0.06,0.52,0.5
+faster boarding,32,west,PM,12,4.62,0.24,0.12,0.78,0.8
+faster boarding,32,east,AM,12,3.69,0.31,0.08,0.51,0.65
+faster boarding,32,east,MID,12,3.47,0.1,0.09,0.53,0.5
+faster boarding,32,east,PM,12,4.38,0.21,0.11,0.84,0.79
+faster boarding,40,south,AM,12,1.54,0.12,0.03,0.39,0.34
+faster boarding,40,south,MID,12,1.48,0.06,0.02,0.32,0.34
+faster boarding,40,south,PM,12,1.92,0.03,0.03,0.57,0.57
+faster boarding,62,north,AM,12,16.72,0.0,0.19,1.23,1.47
+faster boarding,62,north,MID,12,16.9,0.54,0.23,1.8,1.81
+faster boarding,62,north,PM,12,20.79,0.56,0.14,1.64,1.68
+faster boarding,62,south,AM,12,20.77,0.62,0.22,1.86,1.92
+faster boarding,62,south,MID,12,17.97,0.85,0.16,0.98,0.95
+faster boarding,62,south,PM,12,19.6,-0.12,0.28,1.78,2.02
+"hold only, ordinary detection",31,west,AM,12,3.78,0.04,0.04,0.56,0.56
+"hold only, ordinary detection",31,west,MID,12,3.64,0.2,0.08,0.47,0.44
+"hold only, ordinary detection",31,west,PM,12,4.64,0.24,0.18,0.81,0.68
+"hold only, ordinary detection",31,east,AM,12,3.72,0.24,0.08,0.53,0.49
+"hold only, ordinary detection",31,east,MID,12,3.29,0.07,0.04,0.38,0.34
+"hold only, ordinary detection",31,east,PM,12,4.27,0.14,0.14,0.76,0.59
+"hold only, ordinary detection",32,west,AM,12,3.66,0.02,0.07,0.57,0.49
+"hold only, ordinary detection",32,west,MID,12,3.58,-0.03,0.09,0.52,0.51
+"hold only, ordinary detection",32,west,PM,12,4.62,0.12,0.08,0.78,0.66
+"hold only, ordinary detection",32,east,AM,12,3.69,0.08,0.1,0.51,0.45
+"hold only, ordinary detection",32,east,MID,12,3.47,0.14,0.06,0.53,0.5
+"hold only, ordinary detection",32,east,PM,12,4.38,0.04,0.1,0.84,0.83
+"hold only, ordinary detection",40,south,AM,12,1.54,-0.0,0.02,0.39,0.39
+"hold only, ordinary detection",40,south,MID,12,1.48,-0.06,0.03,0.32,0.33
+"hold only, ordinary detection",40,south,PM,12,1.92,-0.02,0.02,0.57,0.54
+"hold only, ordinary detection",62,north,AM,12,16.72,-0.13,0.12,1.23,1.64
+"hold only, ordinary detection",62,north,MID,12,16.9,0.9,0.19,1.8,1.32
+"hold only, ordinary detection",62,north,PM,12,20.79,0.8,0.26,1.64,1.59
+"hold only, ordinary detection",62,south,AM,12,20.77,1.13,0.17,1.86,1.67
+"hold only, ordinary detection",62,south,MID,12,17.97,0.78,0.15,0.98,1.11
+"hold only, ordinary detection",62,south,PM,12,19.6,0.3,0.14,1.78,1.83
+"hold only, stops moved, faster boarding",31,west,AM,12,3.78,0.21,0.16,0.56,0.65
+"hold only, stops moved, faster boarding",31,west,MID,12,3.64,0.21,0.1,0.47,0.48
+"hold only, stops moved, faster boarding",31,west,PM,12,4.64,0.4,0.2,0.81,0.71
+"hold only, stops moved, faster boarding",31,east,AM,12,3.72,0.3,0.09,0.53,0.57
+"hold only, stops moved, faster boarding",31,east,MID,12,3.29,0.07,0.08,0.38,0.49
+"hold only, stops moved, faster boarding",31,east,PM,12,4.27,0.4,0.12,0.76,0.59
+"hold only, stops moved, faster boarding",32,west,AM,12,3.66,-0.05,0.12,0.57,0.61
+"hold only, stops moved, faster boarding",32,west,MID,12,3.58,0.26,0.14,0.52,0.41
+"hold only, stops moved, faster boarding",32,west,PM,12,4.62,0.22,0.14,0.78,0.91
+"hold only, stops moved, faster boarding",32,east,AM,12,3.69,0.49,0.11,0.51,0.42
+"hold only, stops moved, faster boarding",32,east,MID,12,3.47,0.21,0.06,0.53,0.42
+"hold only, stops moved, faster boarding",32,east,PM,12,4.38,0.45,0.13,0.84,0.58
+"hold only, stops moved, faster boarding",40,south,AM,12,1.54,0.11,0.03,0.39,0.36
+"hold only, stops moved, faster boarding",40,south,MID,12,1.48,0.03,0.03,0.32,0.34
+"hold only, stops moved, faster boarding",40,south,PM,12,1.92,0.07,0.02,0.57,0.58
+"hold only, stops moved, faster boarding",62,north,AM,12,16.72,1.09,0.24,1.23,1.16
+"hold only, stops moved, faster boarding",62,north,MID,12,16.9,1.56,0.23,1.8,1.05
+"hold only, stops moved, faster boarding",62,north,PM,12,20.79,2.29,0.2,1.64,1.27
+"hold only, stops moved, faster boarding",62,south,AM,12,20.77,2.15,0.26,1.86,1.76
+"hold only, stops moved, faster boarding",62,south,MID,12,17.97,1.65,0.14,0.98,1.18
+"hold only, stops moved, faster boarding",62,south,PM,12,19.6,1.11,0.23,1.78,1.66
+"hold only, stops moved",31,west,AM,12,3.78,-0.1,0.12,0.56,0.54
+"hold only, stops moved",31,west,MID,12,3.64,0.18,0.08,0.47,0.43
+"hold only, stops moved",31,west,PM,12,4.64,0.25,0.18,0.81,0.69
+"hold only, stops moved",31,east,AM,12,3.72,0.24,0.1,0.53,0.56
+"hold only, stops moved",31,east,MID,12,3.29,0.03,0.03,0.38,0.38
+"hold only, stops moved",31,east,PM,12,4.27,0.16,0.09,0.76,0.6
+"hold only, stops moved",32,west,AM,12,3.66,-0.06,0.11,0.57,0.57
+"hold only, stops moved",32,west,MID,12,3.58,0.16,0.12,0.52,0.42
+"hold only, stops moved",32,west,PM,12,4.62,0.08,0.11,0.78,0.83
+"hold only, stops moved",32,east,AM,12,3.69,0.17,0.07,0.51,0.67
+"hold only, stops moved",32,east,MID,12,3.47,0.11,0.05,0.53,0.51
+"hold only, stops moved",32,east,PM,12,4.38,0.14,0.11,0.84,0.67
+"hold only, stops moved",40,south,AM,12,1.54,-0.0,0.02,0.39,0.4
+"hold only, stops moved",40,south,MID,12,1.48,-0.0,0.01,0.32,0.32
+"hold only, stops moved",40,south,PM,12,1.92,-0.06,0.04,0.57,0.6
+"hold only, stops moved",62,north,AM,12,16.72,0.73,0.19,1.23,1.29
+"hold only, stops moved",62,north,MID,12,16.9,1.26,0.27,1.8,1.06
+"hold only, stops moved",62,north,PM,12,20.79,1.47,0.16,1.64,1.23
+"hold only, stops moved",62,south,AM,12,20.77,1.47,0.17,1.86,1.59
+"hold only, stops moved",62,south,MID,12,17.97,0.94,0.15,0.98,1.05
+"hold only, stops moved",62,south,PM,12,19.6,0.67,0.24,1.78,1.5
+hold only,31,west,AM,12,3.78,-0.09,0.07,0.56,0.67
+hold only,31,west,MID,12,3.64,0.02,0.13,0.47,0.51
+hold only,31,west,PM,12,4.64,0.27,0.17,0.81,0.65
+hold only,31,east,AM,12,3.72,0.2,0.08,0.53,0.58
+hold only,31,east,MID,12,3.29,0.09,0.04,0.38,0.35
+hold only,31,east,PM,12,4.27,0.2,0.13,0.76,0.6
+hold only,32,west,AM,12,3.66,-0.04,0.11,0.57,0.55
+hold only,32,west,MID,12,3.58,-0.0,0.1,0.52,0.56
+hold only,32,west,PM,12,4.62,0.12,0.12,0.78,0.86
+hold only,32,east,AM,12,3.69,0.22,0.09,0.51,0.57
+hold only,32,east,MID,12,3.47,0.16,0.08,0.53,0.42
+hold only,32,east,PM,12,4.38,0.19,0.09,0.84,0.78
+hold only,40,south,AM,12,1.54,0.0,0.02,0.39,0.4
+hold only,40,south,MID,12,1.48,-0.01,0.01,0.32,0.32
+hold only,40,south,PM,12,1.92,-0.02,0.02,0.57,0.56
+hold only,62,north,AM,12,16.72,0.31,0.21,1.23,1.52
+hold only,62,north,MID,12,16.9,0.72,0.24,1.8,1.81
+hold only,62,north,PM,12,20.79,1.0,0.28,1.64,1.71
+hold only,62,south,AM,12,20.77,1.37,0.23,1.86,1.68
+hold only,62,south,MID,12,17.97,1.01,0.14,0.98,1.04
+hold only,62,south,PM,12,19.6,0.71,0.2,1.78,1.39
+"longer cycles, hold only",31,west,AM,12,4.35,0.15,0.08,0.93,0.68
+"longer cycles, hold only",31,west,MID,12,3.93,0.12,0.08,0.45,0.42
+"longer cycles, hold only",31,west,PM,12,4.74,0.31,0.12,0.86,0.76
+"longer cycles, hold only",31,east,AM,12,3.98,-0.01,0.07,0.68,0.82
+"longer cycles, hold only",31,east,MID,12,3.47,0.11,0.06,0.52,0.54
+"longer cycles, hold only",31,east,PM,12,4.37,0.42,0.11,0.9,0.68
+"longer cycles, hold only",32,west,AM,12,4.39,0.16,0.23,1.05,1.03
+"longer cycles, hold only",32,west,MID,12,3.98,0.13,0.13,0.69,0.72
+"longer cycles, hold only",32,west,PM,12,4.68,0.13,0.09,0.76,0.86
+"longer cycles, hold only",32,east,AM,12,3.62,-0.02,0.14,0.63,0.78
+"longer cycles, hold only",32,east,MID,12,3.49,0.07,0.08,0.69,0.55
+"longer cycles, hold only",32,east,PM,12,4.4,0.17,0.09,0.81,0.67
+"longer cycles, hold only",40,south,AM,12,2.03,0.17,0.05,0.82,0.64
+"longer cycles, hold only",40,south,MID,12,1.59,0.0,0.0,0.38,0.37
+"longer cycles, hold only",40,south,PM,12,1.98,0.07,0.1,0.69,0.56
+"longer cycles, hold only",62,north,AM,12,17.41,1.1,0.21,1.62,1.33
+"longer cycles, hold only",62,north,MID,12,17.45,0.94,0.31,1.67,1.81
+"longer cycles, hold only",62,north,PM,12,21.29,1.38,0.19,1.82,1.74
+"longer cycles, hold only",62,south,AM,12,22.03,1.16,0.37,2.14,2.06
+"longer cycles, hold only",62,south,MID,12,18.34,0.89,0.2,1.31,1.04
+"longer cycles, hold only",62,south,PM,12,20.13,1.16,0.23,1.82,1.34
+"longer cycles, nine signals, stops moved",31,west,AM,12,4.35,-0.05,0.16,0.93,1.14
+"longer cycles, nine signals, stops moved",31,west,MID,12,3.93,0.18,0.1,0.45,0.39
+"longer cycles, nine signals, stops moved",31,west,PM,12,4.74,0.26,0.15,0.86,0.82
+"longer cycles, nine signals, stops moved",31,east,AM,12,3.98,0.05,0.09,0.68,0.65
+"longer cycles, nine signals, stops moved",31,east,MID,12,3.47,0.13,0.04,0.52,0.54
+"longer cycles, nine signals, stops moved",31,east,PM,12,4.37,0.4,0.15,0.9,0.69
+"longer cycles, nine signals, stops moved",32,west,AM,12,4.39,-0.12,0.29,1.05,1.34
+"longer cycles, nine signals, stops moved",32,west,MID,12,3.98,0.07,0.11,0.69,0.56
+"longer cycles, nine signals, stops moved",32,west,PM,12,4.68,0.31,0.15,0.76,0.85
+"longer cycles, nine signals, stops moved",32,east,AM,12,3.62,0.09,0.15,0.63,0.76
+"longer cycles, nine signals, stops moved",32,east,MID,12,3.49,0.04,0.09,0.69,0.45
+"longer cycles, nine signals, stops moved",32,east,PM,12,4.4,0.07,0.07,0.81,0.8
+"longer cycles, nine signals, stops moved",40,south,AM,12,2.03,-0.15,0.1,0.82,0.83
+"longer cycles, nine signals, stops moved",40,south,MID,12,1.59,-0.0,0.01,0.38,0.38
+"longer cycles, nine signals, stops moved",40,south,PM,12,1.98,-0.1,0.07,0.69,0.86
+"longer cycles, nine signals, stops moved",62,north,AM,12,17.41,1.26,0.21,1.62,1.2
+"longer cycles, nine signals, stops moved",62,north,MID,12,17.45,1.55,0.28,1.67,1.4
+"longer cycles, nine signals, stops moved",62,north,PM,12,21.29,1.98,0.28,1.82,1.47
+"longer cycles, nine signals, stops moved",62,south,AM,12,22.03,1.43,0.38,2.14,1.95
+"longer cycles, nine signals, stops moved",62,south,MID,12,18.34,1.33,0.22,1.31,0.82
+"longer cycles, nine signals, stops moved",62,south,PM,12,20.13,0.98,0.34,1.82,1.67
+nine signals ordinary,31,west,AM,12,3.78,-0.13,0.11,0.56,0.65
+nine signals ordinary,31,west,MID,12,3.64,0.16,0.1,0.47,0.38
+nine signals ordinary,31,west,PM,12,4.64,0.26,0.19,0.81,0.71
+nine signals ordinary,31,east,AM,12,3.72,0.05,0.11,0.53,0.62
+nine signals ordinary,31,east,MID,12,3.29,-0.03,0.06,0.38,0.45
+nine signals ordinary,31,east,PM,12,4.27,0.12,0.11,0.76,0.59
+nine signals ordinary,32,west,AM,12,3.66,-0.15,0.17,0.57,0.67
+nine signals ordinary,32,west,MID,12,3.58,0.02,0.08,0.52,0.54
+nine signals ordinary,32,west,PM,12,4.62,-0.1,0.1,0.78,0.93
+nine signals ordinary,32,east,AM,12,3.69,-0.0,0.12,0.51,0.62
+nine signals ordinary,32,east,MID,12,3.47,0.06,0.06,0.53,0.51
+nine signals ordinary,32,east,PM,12,4.38,0.12,0.14,0.84,0.77
+nine signals ordinary,40,south,AM,12,1.54,0.0,0.02,0.39,0.4
+nine signals ordinary,40,south,MID,12,1.48,-0.0,0.0,0.32,0.32
+nine signals ordinary,40,south,PM,12,1.92,-0.01,0.02,0.57,0.55
+nine signals ordinary,62,north,AM,12,16.72,0.28,0.15,1.23,1.37
+nine signals ordinary,62,north,MID,12,16.9,0.71,0.26,1.8,1.68
+nine signals ordinary,62,north,PM,12,20.79,0.8,0.19,1.64,1.45
+nine signals ordinary,62,south,AM,12,20.77,1.28,0.18,1.86,1.52
+nine signals ordinary,62,south,MID,12,17.97,0.77,0.15,0.98,1.06
+nine signals ordinary,62,south,PM,12,19.6,0.53,0.17,1.78,1.44
+"nine signals, stops moved, faster boarding",31,west,AM,12,3.78,0.27,0.14,0.56,0.62
+"nine signals, stops moved, faster boarding",31,west,MID,12,3.64,0.33,0.08,0.47,0.42
+"nine signals, stops moved, faster boarding",31,west,PM,12,4.64,0.49,0.19,0.81,0.64
+"nine signals, stops moved, faster boarding",31,east,AM,12,3.72,0.25,0.15,0.53,0.6
+"nine signals, stops moved, faster boarding",31,east,MID,12,3.29,0.0,0.09,0.38,0.52
+"nine signals, stops moved, faster boarding",31,east,PM,12,4.27,0.36,0.12,0.76,0.65
+"nine signals, stops moved, faster boarding",32,west,AM,12,3.66,0.14,0.07,0.57,0.43
+"nine signals, stops moved, faster boarding",32,west,MID,12,3.58,0.16,0.11,0.52,0.43
+"nine signals, stops moved, faster boarding",32,west,PM,12,4.62,0.46,0.12,0.78,0.74
+"nine signals, stops moved, faster boarding",32,east,AM,12,3.69,0.52,0.16,0.51,0.54
+"nine signals, stops moved, faster boarding",32,east,MID,12,3.47,0.21,0.1,0.53,0.47
+"nine signals, stops moved, faster boarding",32,east,PM,12,4.38,0.34,0.13,0.84,0.7
+"nine signals, stops moved, faster boarding",40,south,AM,12,1.54,0.08,0.03,0.39,0.38
+"nine signals, stops moved, faster boarding",40,south,MID,12,1.48,0.03,0.03,0.32,0.34
+"nine signals, stops moved, faster boarding",40,south,PM,12,1.92,-0.12,0.06,0.57,0.78
+"nine signals, stops moved, faster boarding",62,north,AM,12,16.72,1.17,0.2,1.23,1.46
+"nine signals, stops moved, faster boarding",62,north,MID,12,16.9,1.77,0.25,1.8,1.03
+"nine signals, stops moved, faster boarding",62,north,PM,12,20.79,2.52,0.2,1.64,1.16
+"nine signals, stops moved, faster boarding",62,south,AM,12,20.77,2.44,0.22,1.86,1.47
+"nine signals, stops moved, faster boarding",62,south,MID,12,17.97,1.77,0.13,0.98,1.04
+"nine signals, stops moved, faster boarding",62,south,PM,12,19.6,1.31,0.28,1.78,1.74
+"nine signals, stops moved",31,west,AM,12,3.78,-0.01,0.13,0.56,0.5
+"nine signals, stops moved",31,west,MID,12,3.64,0.12,0.13,0.47,0.45
+"nine signals, stops moved",31,west,PM,12,4.64,0.43,0.19,0.81,0.67
+"nine signals, stops moved",31,east,AM,12,3.72,0.13,0.07,0.53,0.62
+"nine signals, stops moved",31,east,MID,12,3.29,0.02,0.05,0.38,0.37
+"nine signals, stops moved",31,east,PM,12,4.27,0.21,0.11,0.76,0.72
+"nine signals, stops moved",32,west,AM,12,3.66,-0.01,0.12,0.57,0.47
+"nine signals, stops moved",32,west,MID,12,3.58,0.05,0.12,0.52,0.5
+"nine signals, stops moved",32,west,PM,12,4.62,0.08,0.12,0.78,0.87
+"nine signals, stops moved",32,east,AM,12,3.69,0.31,0.16,0.51,0.58
+"nine signals, stops moved",32,east,MID,12,3.47,0.16,0.08,0.53,0.4
+"nine signals, stops moved",32,east,PM,12,4.38,0.16,0.12,0.84,0.78
+"nine signals, stops moved",40,south,AM,12,1.54,-0.03,0.02,0.39,0.42
+"nine signals, stops moved",40,south,MID,12,1.48,-0.04,0.02,0.32,0.32
+"nine signals, stops moved",40,south,PM,12,1.92,-0.18,0.04,0.57,0.84
+"nine signals, stops moved",62,north,AM,12,16.72,0.75,0.19,1.23,1.35
+"nine signals, stops moved",62,north,MID,12,16.9,1.38,0.25,1.8,1.08
+"nine signals, stops moved",62,north,PM,12,20.79,1.74,0.17,1.64,1.3
+"nine signals, stops moved",62,south,AM,12,20.77,1.46,0.21,1.86,1.6
+"nine signals, stops moved",62,south,MID,12,17.97,1.13,0.15,0.98,0.96
+"nine signals, stops moved",62,south,PM,12,19.6,0.74,0.23,1.78,1.81
+nine signals,31,west,AM,12,3.78,-0.05,0.1,0.56,0.51
+nine signals,31,west,MID,12,3.64,0.18,0.11,0.47,0.39
+nine signals,31,west,PM,12,4.64,0.22,0.18,0.81,0.72
+nine signals,31,east,AM,12,3.72,0.28,0.08,0.53,0.58
+nine signals,31,east,MID,12,3.29,0.05,0.04,0.38,0.36
+nine signals,31,east,PM,12,4.27,0.14,0.11,0.76,0.8
+nine signals,32,west,AM,12,3.66,-0.07,0.12,0.57,0.44
+nine signals,32,west,MID,12,3.58,0.14,0.13,0.52,0.43
+nine signals,32,west,PM,12,4.62,0.22,0.14,0.78,0.78
+nine signals,32,east,AM,12,3.69,0.28,0.17,0.51,0.64
+nine signals,32,east,MID,12,3.47,0.13,0.09,0.53,0.4
+nine signals,32,east,PM,12,4.38,0.15,0.1,0.84,0.61
+nine signals,40,south,AM,12,1.54,-0.02,0.02,0.39,0.4
+nine signals,40,south,MID,12,1.48,-0.01,0.01,0.32,0.32
+nine signals,40,south,PM,12,1.92,-0.24,0.06,0.57,0.88
+nine signals,62,north,AM,12,16.72,0.19,0.23,1.23,1.99
+nine signals,62,north,MID,12,16.9,1.11,0.29,1.8,1.33
+nine signals,62,north,PM,12,20.79,1.26,0.24,1.64,1.96
+nine signals,62,south,AM,12,20.77,1.53,0.19,1.86,1.53
+nine signals,62,south,MID,12,17.97,1.07,0.18,0.98,1.11
+nine signals,62,south,PM,12,19.6,0.28,0.21,1.78,1.84
+one stop fewer,31,west,AM,12,3.78,0.0,0.11,0.56,0.6
+one stop fewer,31,west,MID,12,3.64,0.02,0.1,0.47,0.59
+one stop fewer,31,west,PM,12,4.64,0.04,0.13,0.81,0.8
+one stop fewer,31,east,AM,12,3.72,0.05,0.07,0.53,0.58
+one stop fewer,31,east,MID,12,3.29,-0.11,0.05,0.38,0.4
+one stop fewer,31,east,PM,12,4.27,0.15,0.15,0.76,0.71
+one stop fewer,32,west,AM,12,3.66,0.02,0.07,0.57,0.55
+one stop fewer,32,west,MID,12,3.58,-0.01,0.06,0.52,0.51
+one stop fewer,32,west,PM,12,4.62,-0.06,0.11,0.78,0.76
+one stop fewer,32,east,AM,12,3.69,-0.03,0.11,0.51,0.55
+one stop fewer,32,east,MID,12,3.47,0.12,0.05,0.53,0.49
+one stop fewer,32,east,PM,12,4.38,0.04,0.14,0.84,0.81
+one stop fewer,40,south,AM,12,1.54,0.0,0.05,0.39,0.39
+one stop fewer,40,south,MID,12,1.48,-0.01,0.05,0.32,0.29
+one stop fewer,40,south,PM,12,1.92,0.04,0.08,0.57,0.6
+one stop fewer,62,north,AM,12,16.72,-0.52,0.16,1.23,1.58
+one stop fewer,62,north,MID,12,16.9,0.2,0.31,1.8,1.71
+one stop fewer,62,north,PM,12,20.79,-0.02,0.17,1.64,1.56
+one stop fewer,62,south,AM,12,20.77,0.41,0.14,1.86,1.73
+one stop fewer,62,south,MID,12,17.97,0.35,0.2,0.98,1.08
+one stop fewer,62,south,PM,12,19.6,-0.55,0.39,1.78,1.91
+"sensors, hold only, stops moved, faster boarding",31,west,AM,12,3.78,0.17,0.17,0.56,0.68
+"sensors, hold only, stops moved, faster boarding",31,west,MID,12,3.64,0.29,0.09,0.47,0.32
+"sensors, hold only, stops moved, faster boarding",31,west,PM,12,4.64,0.59,0.2,0.81,0.66
+"sensors, hold only, stops moved, faster boarding",31,east,AM,12,3.72,0.29,0.08,0.53,0.54
+"sensors, hold only, stops moved, faster boarding",31,east,MID,12,3.29,0.03,0.06,0.38,0.38
+"sensors, hold only, stops moved, faster boarding",31,east,PM,12,4.27,0.16,0.11,0.76,0.68
+"sensors, hold only, stops moved, faster boarding",32,west,AM,12,3.66,0.02,0.13,0.57,0.53
+"sensors, hold only, stops moved, faster boarding",32,west,MID,12,3.58,0.11,0.09,0.52,0.6
+"sensors, hold only, stops moved, faster boarding",32,west,PM,12,4.62,0.29,0.13,0.78,0.86
+"sensors, hold only, stops moved, faster boarding",32,east,AM,12,3.69,0.32,0.18,0.51,0.62
+"sensors, hold only, stops moved, faster boarding",32,east,MID,12,3.47,0.12,0.08,0.53,0.54
+"sensors, hold only, stops moved, faster boarding",32,east,PM,12,4.38,0.16,0.19,0.84,0.72
+"sensors, hold only, stops moved, faster boarding",40,south,AM,12,1.54,0.13,0.04,0.39,0.36
+"sensors, hold only, stops moved, faster boarding",40,south,MID,12,1.48,0.02,0.03,0.32,0.34
+"sensors, hold only, stops moved, faster boarding",40,south,PM,12,1.92,0.09,0.05,0.57,0.58
+"sensors, hold only, stops moved, faster boarding",62,north,AM,12,16.72,1.19,0.21,1.23,1.35
+"sensors, hold only, stops moved, faster boarding",62,north,MID,12,16.9,1.69,0.25,1.8,1.02
+"sensors, hold only, stops moved, faster boarding",62,north,PM,12,20.79,2.11,0.17,1.64,1.34
+"sensors, hold only, stops moved, faster boarding",62,south,AM,12,20.77,2.51,0.18,1.86,1.48
+"sensors, hold only, stops moved, faster boarding",62,south,MID,12,17.97,1.77,0.19,0.98,1.01
+"sensors, hold only, stops moved, faster boarding",62,south,PM,12,19.6,1.42,0.29,1.78,1.34
+"sensors, hold only, stops moved",31,west,AM,12,3.78,0.04,0.12,0.56,0.52
+"sensors, hold only, stops moved",31,west,MID,12,3.64,0.16,0.09,0.47,0.37
+"sensors, hold only, stops moved",31,west,PM,12,4.64,0.27,0.19,0.81,0.68
+"sensors, hold only, stops moved",31,east,AM,12,3.72,0.19,0.08,0.53,0.52
+"sensors, hold only, stops moved",31,east,MID,12,3.29,-0.01,0.05,0.38,0.35
+"sensors, hold only, stops moved",31,east,PM,12,4.27,-0.02,0.12,0.76,0.79
+"sensors, hold only, stops moved",32,west,AM,12,3.66,0.08,0.07,0.57,0.44
+"sensors, hold only, stops moved",32,west,MID,12,3.58,0.1,0.13,0.52,0.45
+"sensors, hold only, stops moved",32,west,PM,12,4.62,0.12,0.09,0.78,0.73
+"sensors, hold only, stops moved",32,east,AM,12,3.69,0.23,0.13,0.51,0.47
+"sensors, hold only, stops moved",32,east,MID,12,3.47,0.0,0.08,0.53,0.46
+"sensors, hold only, stops moved",32,east,PM,12,4.38,-0.08,0.17,0.84,0.87
+"sensors, hold only, stops moved",40,south,AM,12,1.54,-0.0,0.03,0.39,0.42
+"sensors, hold only, stops moved",40,south,MID,12,1.48,-0.05,0.03,0.32,0.33
+"sensors, hold only, stops moved",40,south,PM,12,1.92,-0.01,0.02,0.57,0.55
+"sensors, hold only, stops moved",62,north,AM,12,16.72,0.87,0.19,1.23,1.24
+"sensors, hold only, stops moved",62,north,MID,12,16.9,1.38,0.25,1.8,1.05
+"sensors, hold only, stops moved",62,north,PM,12,20.79,1.53,0.14,1.64,1.23
+"sensors, hold only, stops moved",62,south,AM,12,20.77,1.64,0.18,1.86,1.55
+"sensors, hold only, stops moved",62,south,MID,12,17.97,0.96,0.15,0.98,0.91
+"sensors, hold only, stops moved",62,south,PM,12,19.6,0.99,0.25,1.78,1.44
+sensors,31,west,AM,12,3.78,-0.11,0.06,0.56,0.57
+sensors,31,west,MID,12,3.64,0.07,0.05,0.47,0.47
+sensors,31,west,PM,12,4.64,0.1,0.08,0.81,0.61
+sensors,31,east,AM,12,3.72,0.01,0.06,0.53,0.55
+sensors,31,east,MID,12,3.29,-0.06,0.04,0.38,0.35
+sensors,31,east,PM,12,4.27,-0.3,0.12,0.76,0.87
+sensors,32,west,AM,12,3.66,0.04,0.06,0.57,0.49
+sensors,32,west,MID,12,3.58,-0.07,0.06,0.52,0.49
+sensors,32,west,PM,12,4.62,-0.07,0.14,0.78,0.92
+sensors,32,east,AM,12,3.69,-0.02,0.09,0.51,0.59
+sensors,32,east,MID,12,3.47,-0.05,0.09,0.53,0.53
+sensors,32,east,PM,12,4.38,-0.22,0.12,0.84,0.87
+sensors,40,south,AM,12,1.54,-0.01,0.02,0.39,0.4
+sensors,40,south,MID,12,1.48,-0.03,0.03,0.32,0.33
+sensors,40,south,PM,12,1.92,0.0,0.05,0.57,0.64
+sensors,62,north,AM,12,16.72,-0.16,0.19,1.23,1.52
+sensors,62,north,MID,12,16.9,0.18,0.31,1.8,1.52
+sensors,62,north,PM,12,20.79,-0.54,0.17,1.64,1.78
+sensors,62,south,AM,12,20.77,0.21,0.17,1.86,2.0
+sensors,62,south,MID,12,17.97,-0.1,0.11,0.98,1.11
+sensors,62,south,PM,12,19.6,-0.13,0.21,1.78,1.69
+stops moved,31,west,AM,12,3.78,-0.12,0.1,0.56,0.5
+stops moved,31,west,MID,12,3.64,0.09,0.06,0.47,0.44
+stops moved,31,west,PM,12,4.64,0.04,0.06,0.81,0.66
+stops moved,31,east,AM,12,3.72,-0.05,0.04,0.53,0.53
+stops moved,31,east,MID,12,3.29,0.02,0.01,0.38,0.36
+stops moved,31,east,PM,12,4.27,0.19,0.11,0.76,0.62
+stops moved,32,west,AM,12,3.66,-0.13,0.13,0.57,0.69
+stops moved,32,west,MID,12,3.58,-0.09,0.06,0.52,0.53
+stops moved,32,west,PM,12,4.62,-0.04,0.08,0.78,0.78
+stops moved,32,east,AM,12,3.69,0.09,0.13,0.51,0.54
+stops moved,32,east,MID,12,3.47,0.07,0.05,0.53,0.53
+stops moved,32,east,PM,12,4.38,-0.24,0.1,0.84,0.79
+stops moved,40,south,AM,12,1.54,-0.01,0.01,0.39,0.4
+stops moved,40,south,MID,12,1.48,-0.01,0.01,0.32,0.32
+stops moved,40,south,PM,12,1.92,-0.01,0.01,0.57,0.55
+stops moved,62,north,AM,12,16.72,0.02,0.16,1.23,1.01
+stops moved,62,north,MID,12,16.9,0.6,0.21,1.8,1.12
+stops moved,62,north,PM,12,20.79,0.41,0.15,1.64,1.62
+stops moved,62,south,AM,12,20.77,-0.09,0.16,1.86,1.85
+stops moved,62,south,MID,12,17.97,0.11,0.13,0.98,1.12
+stops moved,62,south,PM,12,19.6,0.04,0.16,1.78,1.72
+all but boarding,31,west,AM,4,3.78,0.67,0.12,0.56,0.4
+all but boarding,31,west,MID,4,3.64,0.9,0.16,0.47,0.37
+all but boarding,31,west,PM,4,4.64,0.42,0.18,0.81,0.8
+all but boarding,31,east,AM,4,3.72,0.26,0.22,0.53,0.48
+all but boarding,31,east,MID,4,3.29,0.11,0.08,0.38,0.69
+all but boarding,31,east,PM,4,4.27,0.5,0.25,0.76,0.87
+all but boarding,32,west,AM,4,3.66,0.74,0.31,0.57,0.56
+all but boarding,32,west,MID,4,3.58,0.45,0.23,0.52,0.27
+all but boarding,32,west,PM,4,4.62,1.01,0.21,0.78,0.94
+all but boarding,32,east,AM,4,3.69,0.52,0.35,0.51,0.68
+all but boarding,32,east,MID,4,3.47,0.22,0.24,0.53,0.4
+all but boarding,32,east,PM,4,4.38,0.39,0.41,0.84,0.79
+all but boarding,40,south,AM,4,1.54,0.03,0.09,0.39,0.32
+all but boarding,40,south,MID,4,1.48,-0.05,0.15,0.32,0.37
+all but boarding,40,south,PM,4,1.92,-0.17,0.21,0.57,0.71
+all but boarding,62,north,AM,4,16.72,0.47,0.25,1.23,0.87
+all but boarding,62,north,MID,4,16.9,2.02,0.38,1.8,0.89
+all but boarding,62,north,PM,4,20.79,2.0,0.22,1.64,1.32
+all but boarding,62,south,AM,4,20.77,2.56,0.4,1.86,1.67
+all but boarding,62,south,MID,4,17.97,2.12,0.2,0.98,0.76
+all but boarding,62,south,PM,4,19.6,0.85,0.55,1.78,1.92
+all,31,west,AM,4,3.78,0.79,0.11,0.56,0.36
+all,31,west,MID,4,3.64,1.06,0.06,0.47,0.28
+all,31,west,PM,4,4.64,0.61,0.09,0.81,0.87
+all,31,east,AM,4,3.72,0.3,0.21,0.53,0.61
+all,31,east,MID,4,3.29,0.47,0.03,0.38,0.41
+all,31,east,PM,4,4.27,0.42,0.4,0.76,0.49
+all,32,west,AM,4,3.66,0.97,0.38,0.57,0.54
+all,32,west,MID,4,3.58,0.62,0.24,0.52,0.39
+all,32,west,PM,4,4.62,1.03,0.18,0.78,0.87
+all,32,east,AM,4,3.69,0.25,0.2,0.51,0.45
+all,32,east,MID,4,3.47,0.41,0.26,0.53,0.48
+all,32,east,PM,4,4.38,-0.01,0.27,0.84,0.97
+all,40,south,AM,4,1.54,0.09,0.12,0.39,0.35
+all,40,south,MID,4,1.48,0.11,0.15,0.32,0.21
+all,40,south,PM,4,1.92,-0.16,0.23,0.57,0.79
+all,62,north,AM,4,16.72,0.73,0.47,1.23,1.04
+all,62,north,MID,4,16.9,2.41,0.38,1.8,0.88
+all,62,north,PM,4,20.79,2.14,0.47,1.64,1.49
+all,62,south,AM,4,20.77,3.14,0.43,1.86,1.68
+all,62,south,MID,4,17.97,2.64,0.41,0.98,0.79
+all,62,south,PM,4,19.6,1.12,0.49,1.78,1.85
+early priority at bridge south end,31,west,AM,5,3.78,-0.02,0.02,0.56,0.59
+early priority at bridge south end,31,west,MID,5,3.64,0.03,0.19,0.47,0.69
+early priority at bridge south end,31,west,PM,5,4.64,-0.04,0.05,0.81,0.56
+early priority at bridge south end,31,east,AM,5,3.72,0.03,0.05,0.53,0.44
+early priority at bridge south end,31,east,MID,5,3.29,-0.15,0.11,0.38,0.55
+early priority at bridge south end,31,east,PM,5,4.27,0.15,0.2,0.76,0.71
+early priority at bridge south end,32,west,AM,5,3.66,-0.12,0.28,0.57,0.84
+early priority at bridge south end,32,west,MID,5,3.58,0.06,0.12,0.52,0.52
+early priority at bridge south end,32,west,PM,5,4.62,-0.0,0.01,0.78,0.97
+early priority at bridge south end,32,east,AM,5,3.69,0.04,0.14,0.51,0.49
+early priority at bridge south end,32,east,MID,5,3.47,0.08,0.07,0.53,0.42
+early priority at bridge south end,32,east,PM,5,4.38,-0.2,0.37,0.84,0.83
+early priority at bridge south end,40,south,AM,5,1.54,-0.01,0.01,0.39,0.38
+early priority at bridge south end,40,south,MID,5,1.48,-0.02,0.03,0.32,0.3
+early priority at bridge south end,40,south,PM,5,1.92,-0.06,0.05,0.57,0.6
+early priority at bridge south end,62,north,AM,5,16.72,-0.2,0.15,1.23,1.51
+early priority at bridge south end,62,north,MID,5,16.9,0.75,0.18,1.8,1.35
+early priority at bridge south end,62,north,PM,5,20.79,0.11,0.29,1.64,1.52
+early priority at bridge south end,62,south,AM,5,20.77,0.72,0.12,1.86,1.94
+early priority at bridge south end,62,south,MID,5,17.97,0.21,0.32,0.98,1.17
+early priority at bridge south end,62,south,PM,5,19.6,-0.05,0.23,1.78,1.96
+early priority at Dexter,31,west,AM,5,3.78,-0.0,0.0,0.56,0.55
+early priority at Dexter,31,west,MID,5,3.64,0.02,0.02,0.47,0.42
+early priority at Dexter,31,west,PM,5,4.64,-0.0,0.0,0.81,0.62
+early priority at Dexter,31,east,AM,5,3.72,-0.04,0.1,0.53,0.5
+early priority at Dexter,31,east,MID,5,3.29,0.08,0.07,0.38,0.3
+early priority at Dexter,31,east,PM,5,4.27,0.26,0.12,0.76,0.62
+early priority at Dexter,32,west,AM,5,3.66,-0.14,0.1,0.57,0.75
+early priority at Dexter,32,west,MID,5,3.58,0.11,0.11,0.52,0.55
+early priority at Dexter,32,west,PM,5,4.62,-0.04,0.03,0.78,0.93
+early priority at Dexter,32,east,AM,5,3.69,0.12,0.11,0.51,0.47
+early priority at Dexter,32,east,MID,5,3.47,0.04,0.09,0.53,0.5
+early priority at Dexter,32,east,PM,5,4.38,0.1,0.12,0.84,0.73
+early priority at Dexter,40,south,AM,5,1.54,-0.01,0.01,0.39,0.38
+early priority at Dexter,40,south,MID,5,1.48,-0.0,0.01,0.32,0.3
+early priority at Dexter,40,south,PM,5,1.92,0.01,0.02,0.57,0.49
+early priority at Dexter,62,north,AM,5,16.72,-0.18,0.19,1.23,1.55
+early priority at Dexter,62,north,MID,5,16.9,0.39,0.44,1.8,1.88
+early priority at Dexter,62,north,PM,5,20.79,0.29,0.22,1.64,1.81
+early priority at Dexter,62,south,AM,5,20.77,0.63,0.14,1.86,1.61
+early priority at Dexter,62,south,MID,5,17.97,0.2,0.22,0.98,1.08
+early priority at Dexter,62,south,PM,5,19.6,0.35,0.17,1.78,1.71
+early priority at Fremont,31,west,AM,5,3.78,0.54,0.07,0.56,0.25
+early priority at Fremont,31,west,MID,5,3.64,0.56,0.15,0.47,0.29
+early priority at Fremont,31,west,PM,5,4.64,0.09,0.05,0.81,0.66
+early priority at Fremont,31,east,AM,5,3.72,0.03,0.06,0.53,0.54
+early priority at Fremont,31,east,MID,5,3.29,0.01,0.05,0.38,0.71
+early priority at Fremont,31,east,PM,5,4.27,0.51,0.11,0.76,1.0
+early priority at Fremont,32,west,AM,5,3.66,0.44,0.21,0.57,0.37
+early priority at Fremont,32,west,MID,5,3.58,0.34,0.13,0.52,0.33
+early priority at Fremont,32,west,PM,5,4.62,0.39,0.14,0.78,0.74
+early priority at Fremont,32,east,AM,5,3.69,0.41,0.19,0.51,0.77
+early priority at Fremont,32,east,MID,5,3.47,0.09,0.31,0.53,0.59
+early priority at Fremont,32,east,PM,5,4.38,0.04,0.21,0.84,0.6
+early priority at Fremont,40,south,AM,5,1.54,0.06,0.1,0.39,0.35
+early priority at Fremont,40,south,MID,5,1.48,-0.11,0.09,0.32,0.37
+early priority at Fremont,40,south,PM,5,1.92,0.02,0.03,0.57,0.51
+early priority at Fremont,62,north,AM,5,16.72,-0.61,0.37,1.23,2.27
+early priority at Fremont,62,north,MID,5,16.9,-0.01,0.48,1.8,1.65
+early priority at Fremont,62,north,PM,5,20.79,-0.04,0.28,1.64,1.44
+early priority at Fremont,62,south,AM,5,20.77,0.72,0.27,1.86,1.74
+early priority at Fremont,62,south,MID,5,17.97,0.45,0.25,0.98,1.36
+early priority at Fremont,62,south,PM,5,19.6,-0.08,0.17,1.78,1.98
+early priority at Mercer and Denny,31,west,AM,5,3.78,-0.0,0.0,0.56,0.55
+early priority at Mercer and Denny,31,west,MID,5,3.64,0.23,0.15,0.47,0.44
+early priority at Mercer and Denny,31,west,PM,5,4.64,0.0,0.0,0.81,0.62
+early priority at Mercer and Denny,31,east,AM,5,3.72,-0.19,0.08,0.53,0.64
+early priority at Mercer and Denny,31,east,MID,5,3.29,-0.0,0.02,0.38,0.38
+early priority at Mercer and Denny,31,east,PM,5,4.27,0.29,0.16,0.76,0.61
+early priority at Mercer and Denny,32,west,AM,5,3.66,0.02,0.18,0.57,0.59
+early priority at Mercer and Denny,32,west,MID,5,3.58,0.08,0.1,0.52,0.54
+early priority at Mercer and Denny,32,west,PM,5,4.62,0.11,0.12,0.78,0.68
+early priority at Mercer and Denny,32,east,AM,5,3.69,0.12,0.2,0.51,0.63
+early priority at Mercer and Denny,32,east,MID,5,3.47,0.08,0.08,0.53,0.49
+early priority at Mercer and Denny,32,east,PM,5,4.38,0.08,0.17,0.84,0.56
+early priority at Mercer and Denny,40,south,AM,5,1.54,-0.0,0.01,0.39,0.39
+early priority at Mercer and Denny,40,south,MID,5,1.48,0.0,0.0,0.32,0.3
+early priority at Mercer and Denny,40,south,PM,5,1.92,0.0,0.02,0.57,0.5
+early priority at Mercer and Denny,62,north,AM,5,16.72,-0.61,0.24,1.23,1.69
+early priority at Mercer and Denny,62,north,MID,5,16.9,-0.32,0.44,1.8,1.63
+early priority at Mercer and Denny,62,north,PM,5,20.79,-0.14,0.48,1.64,1.8
+early priority at Mercer and Denny,62,south,AM,5,20.77,0.32,0.23,1.86,1.82
+early priority at Mercer and Denny,62,south,MID,5,17.97,0.09,0.25,0.98,1.09
+early priority at Mercer and Denny,62,south,PM,5,19.6,0.19,0.14,1.78,1.49
+early priority at Stone Way,31,west,AM,5,3.78,0.0,0.01,0.56,0.56
+early priority at Stone Way,31,west,MID,5,3.64,0.43,0.11,0.47,0.37
+early priority at Stone Way,31,west,PM,5,4.64,0.16,0.17,0.81,0.63
+early priority at Stone Way,31,east,AM,5,3.72,0.11,0.1,0.53,0.47
+early priority at Stone Way,31,east,MID,5,3.29,0.06,0.05,0.38,0.35
+early priority at Stone Way,31,east,PM,5,4.27,0.4,0.17,0.76,0.47
+early priority at Stone Way,32,west,AM,5,3.66,-0.14,0.35,0.57,0.77
+early priority at Stone Way,32,west,MID,5,3.58,0.14,0.1,0.52,0.46
+early priority at Stone Way,32,west,PM,5,4.62,0.37,0.28,0.78,0.79
+early priority at Stone Way,32,east,AM,5,3.69,0.42,0.15,0.51,0.67
+early priority at Stone Way,32,east,MID,5,3.47,0.24,0.18,0.53,0.51
+early priority at Stone Way,32,east,PM,5,4.38,0.34,0.17,0.84,0.41
+early priority at Stone Way,40,south,AM,5,1.54,-0.0,0.01,0.39,0.38
+early priority at Stone Way,40,south,MID,5,1.48,0.0,0.01,0.32,0.3
+early priority at Stone Way,40,south,PM,5,1.92,-0.01,0.03,0.57,0.5
+early priority at Stone Way,62,north,AM,5,16.72,-0.16,0.27,1.23,0.88
+early priority at Stone Way,62,north,MID,5,16.9,0.72,0.34,1.8,1.26
+early priority at Stone Way,62,north,PM,5,20.79,0.35,0.26,1.64,1.75
+early priority at Stone Way,62,south,AM,5,20.77,0.7,0.21,1.86,1.7
+early priority at Stone Way,62,south,MID,5,17.97,0.39,0.29,0.98,1.25
+early priority at Stone Way,62,south,PM,5,19.6,0.28,0.17,1.78,2.03
+"early priority, stops moved",31,west,AM,4,3.78,0.55,0.09,0.56,0.28
+"early priority, stops moved",31,west,MID,4,3.64,0.79,0.12,0.47,0.36
+"early priority, stops moved",31,west,PM,4,4.64,0.11,0.07,0.81,0.62
+"early priority, stops moved",31,east,AM,4,3.72,0.13,0.15,0.53,0.7
+"early priority, stops moved",31,east,MID,4,3.29,0.1,0.3,0.38,1.04
+"early priority, stops moved",31,east,PM,4,4.27,0.5,0.14,0.76,0.72
+"early priority, stops moved",32,west,AM,4,3.66,0.61,0.25,0.57,0.24
+"early priority, stops moved",32,west,MID,4,3.58,0.46,0.16,0.52,0.3
+"early priority, stops moved",32,west,PM,4,4.62,0.71,0.27,0.78,0.99
+"early priority, stops moved",32,east,AM,4,3.69,0.14,0.36,0.51,0.66
+"early priority, stops moved",32,east,MID,4,3.47,0.16,0.22,0.53,0.3
+"early priority, stops moved",32,east,PM,4,4.38,0.13,0.15,0.84,0.54
+"early priority, stops moved",40,south,AM,4,1.54,0.07,0.09,0.39,0.38
+"early priority, stops moved",40,south,MID,4,1.48,0.02,0.02,0.32,0.25
+"early priority, stops moved",40,south,PM,4,1.92,-0.05,0.05,0.57,0.47
+"early priority, stops moved",62,north,AM,4,16.72,0.65,0.05,1.23,1.04
+"early priority, stops moved",62,north,MID,4,16.9,1.92,0.46,1.8,0.83
+"early priority, stops moved",62,north,PM,4,20.79,1.45,0.62,1.64,1.36
+"early priority, stops moved",62,south,AM,4,20.77,2.77,0.36,1.86,1.89
+"early priority, stops moved",62,south,MID,4,17.97,1.47,0.3,0.98,1.08
+"early priority, stops moved",62,south,PM,4,19.6,1.14,0.55,1.78,1.97
+early priority,31,west,AM,4,3.78,0.68,0.13,0.56,0.4
+early priority,31,west,MID,4,3.64,0.8,0.11,0.47,0.36
+early priority,31,west,PM,4,4.64,0.08,0.04,0.81,0.57
+early priority,31,east,AM,4,3.72,0.03,0.25,0.53,0.7
+early priority,31,east,MID,4,3.29,0.16,0.17,0.38,0.77
+early priority,31,east,PM,4,4.27,0.33,0.17,0.76,0.79
+early priority,32,west,AM,4,3.66,0.58,0.25,0.57,0.3
+early priority,32,west,MID,4,3.58,0.46,0.15,0.52,0.3
+early priority,32,west,PM,4,4.62,0.6,0.24,0.78,0.92
+early priority,32,east,AM,4,3.69,0.45,0.27,0.51,0.52
+early priority,32,east,MID,4,3.47,0.12,0.24,0.53,0.35
+early priority,32,east,PM,4,4.38,-0.05,0.1,0.84,0.81
+early priority,40,south,AM,4,1.54,0.09,0.09,0.39,0.32
+early priority,40,south,MID,4,1.48,0.04,0.04,0.32,0.22
+early priority,40,south,PM,4,1.92,-0.17,0.1,0.57,0.59
+early priority,62,north,AM,4,16.72,0.01,0.04,1.23,1.5
+early priority,62,north,MID,4,16.9,1.54,0.41,1.8,1.08
+early priority,62,north,PM,4,20.79,0.75,0.2,1.64,1.83
+early priority,62,south,AM,4,20.77,2.59,0.58,1.86,1.81
+early priority,62,south,MID,4,17.97,1.62,0.28,0.98,0.98
+early priority,62,south,PM,4,19.6,1.0,0.64,1.78,1.74
+ordinary priority,31,west,AM,4,3.78,0.32,0.08,0.56,0.45
+ordinary priority,31,west,MID,4,3.64,0.64,0.11,0.47,0.23
+ordinary priority,31,west,PM,4,4.64,0.13,0.11,0.81,0.68
+ordinary priority,31,east,AM,4,3.72,0.05,0.13,0.53,0.56
+ordinary priority,31,east,MID,4,3.29,0.06,0.13,0.38,0.67
+ordinary priority,31,east,PM,4,4.27,0.42,0.19,0.76,0.69
+ordinary priority,32,west,AM,4,3.66,0.19,0.19,0.57,0.57
+ordinary priority,32,west,MID,4,3.58,0.35,0.16,0.52,0.44
+ordinary priority,32,west,PM,4,4.62,0.66,0.27,0.78,0.85
+ordinary priority,32,east,AM,4,3.69,0.31,0.13,0.51,0.46
+ordinary priority,32,east,MID,4,3.47,0.19,0.21,0.53,0.33
+ordinary priority,32,east,PM,4,4.38,0.13,0.57,0.84,1.19
+ordinary priority,40,south,AM,4,1.54,0.01,0.08,0.39,0.32
+ordinary priority,40,south,MID,4,1.48,0.01,0.05,0.32,0.3
+ordinary priority,40,south,PM,4,1.92,-0.06,0.08,0.57,0.44
+ordinary priority,62,north,AM,4,16.72,-0.19,0.21,1.23,1.57
+ordinary priority,62,north,MID,4,16.9,0.67,0.73,1.8,1.97
+ordinary priority,62,north,PM,4,20.79,0.83,0.27,1.64,1.7
+ordinary priority,62,south,AM,4,20.77,1.9,0.4,1.86,1.83
+ordinary priority,62,south,MID,4,17.97,1.39,0.22,0.98,0.89
+ordinary priority,62,south,PM,4,19.6,0.62,0.36,1.78,1.31
