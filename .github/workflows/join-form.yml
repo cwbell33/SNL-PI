@@ -1,0 +1,39 @@
+name: join form
+# Records a "Join the library" form in the member list, on the new-members branch, for the maintainer to
+# review (tools/join_form.py), and replies with where to start. Anyone can send the form, so nothing from
+# it is ever placed in a command here, and nothing reaches main without a person merging it.
+on:
+  issues:
+    types: [opened, edited, reopened]
+permissions:
+  contents: write   # save the entry on the new-members branch; main stays protected
+  issues: write     # reply to the sender
+  actions: write    # start the usual checks on that branch
+jobs:
+  record:
+    if: >-
+      github.event.issue.user.type != 'Bot' &&
+      (startsWith(github.event.issue.title, '[Join]') || contains(github.event.issue.labels.*.name, 'join'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - id: record
+        run: python -I tools/join_form.py --reply "$RUNNER_TEMP/reply.md"
+      - if: steps.record.outputs.recorded == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run checks.yml --repo "$GITHUB_REPOSITORY" --ref new-members
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/reply.md" ]; then
+            echo "Something went wrong recording this. The maintainer can see why under the Actions tab." > "$RUNNER_TEMP/reply.md"
+          fi
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"
