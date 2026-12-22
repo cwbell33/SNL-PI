@@ -27,7 +27,7 @@ code: [trip_tables.py, route_potential.py, ratio_check.py, market_share.py, diag
 - **Why the C Line, 40, 70 and H Line are low:** Partly that error, partly slow trips; not crowding or lateness. After the correction the 70 and H Line are close to typical, and the C Line and 40 carry about 20% to 25% fewer riders than expected.
 - **C Line test:** Faster buses between Avalon Way and South Lake Union would save riders about 290 hours a weekday and pay for themselves if they cost under about $35 million. A third more trips would return about a third of its running cost.
 - **Which C Line fixes:** Recovering half of the delay on five stretches would be worth about $15 million to $17 million to C Line riders and bus budgets, and about $49 million if every bus on those stretches gains too. The West Seattle Bridge to SR 99 approach and 3rd Ave are nearly three quarters of that larger figure.
-- **What they might cost:** Our rough estimate is $15 million for all five ($7 million to $31 million). Counting every bus that gains, that pays off if at least about a fifth of the lost time is recovered. Counting the C Line alone, it does not quite.
+- **What they might cost:** Our rough estimate is $15 million for all five ($7 million to $31 million). Counting every bus that gains, that pays off if at least about a fifth of the lost time is recovered. Counting the C Line alone, it does not quite. A [later check](../c-line-bus-priority/README.md) with counted riders and West Seattle light rail is less favorable: about a third must be recovered, and most of the value is on 3rd Ave.
 - **Still open:** How much time each fix really recovers. The same test on other routes, and what the 40 gains from the bus lanes finished in October 2026.
 
 ## Finding

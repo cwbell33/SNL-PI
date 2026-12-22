@@ -1,0 +1,649 @@
+riders_from,fix,future,lost_time_recovered_pct,cost,discount_rate,benefits_million,costs_million,npv_million,benefit_cost
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,25,low,0.07,4.62,1.87,2.74,2.47
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,25,low,0.03,7.2,2.08,5.12,3.46
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,25,middle,0.07,4.62,4.37,0.25,1.06
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,25,middle,0.03,7.2,4.85,2.34,1.48
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,25,high,0.07,4.62,8.74,-4.12,0.53
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,25,high,0.03,7.2,9.71,-2.51,0.74
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,50,low,0.07,9.23,1.87,7.36,4.93
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,50,low,0.03,14.39,2.08,12.31,6.92
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,50,middle,0.07,9.23,4.37,4.86,2.11
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,50,middle,0.03,14.39,4.85,9.54,2.97
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,50,high,0.07,9.23,8.74,0.49,1.06
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,50,high,0.03,14.39,9.71,4.69,1.48
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,75,low,0.07,13.85,1.87,11.97,7.4
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,75,low,0.03,21.59,2.08,19.51,10.38
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,75,middle,0.07,13.85,4.37,9.48,3.17
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,75,middle,0.03,21.59,4.85,16.74,4.45
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,75,high,0.07,13.85,8.74,5.11,1.58
+counted riders,Buses-first signal at the split (northbound),buses unchanged for 30 years,75,high,0.03,21.59,9.71,11.88,2.22
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,25,low,0.07,2.61,1.71,0.9,1.53
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,25,low,0.03,3.16,1.75,1.4,1.8
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,25,middle,0.07,2.61,3.99,-1.38,0.65
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,25,middle,0.03,3.16,4.09,-0.94,0.77
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,25,high,0.07,2.61,7.98,-5.37,0.33
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,25,high,0.03,3.16,8.19,-5.03,0.39
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,50,low,0.07,5.22,1.71,3.51,3.05
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,50,low,0.03,6.31,1.75,4.56,3.6
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,50,middle,0.07,5.22,3.99,1.23,1.31
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,50,middle,0.03,6.31,4.09,2.22,1.54
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,50,high,0.07,5.22,7.98,-2.76,0.65
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,50,high,0.03,6.31,8.19,-1.87,0.77
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,75,low,0.07,7.84,1.71,6.13,4.58
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,75,low,0.03,9.47,1.75,7.72,5.4
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,75,middle,0.07,7.84,3.99,3.85,1.96
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,75,middle,0.03,9.47,4.09,5.38,2.31
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,75,high,0.07,7.84,7.98,-0.15,0.98
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2039,75,high,0.03,9.47,8.19,1.28,1.16
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,25,low,0.07,1.77,1.64,0.13,1.08
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,25,low,0.03,2.01,1.66,0.35,1.21
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,25,middle,0.07,1.77,3.83,-2.06,0.46
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,25,middle,0.03,2.01,3.88,-1.87,0.52
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,25,high,0.07,1.77,7.67,-5.89,0.23
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,25,high,0.03,2.01,7.76,-5.75,0.26
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,50,low,0.07,3.55,1.64,1.9,2.16
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,50,low,0.03,4.02,1.66,2.35,2.42
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,50,middle,0.07,3.55,3.83,-0.29,0.92
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,50,middle,0.03,4.02,3.88,0.14,1.04
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,50,high,0.07,3.55,7.67,-4.12,0.46
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,50,high,0.03,4.02,7.76,-3.74,0.52
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,75,low,0.07,5.32,1.64,3.68,3.24
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,75,low,0.03,6.02,1.66,4.36,3.63
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,75,middle,0.07,5.32,3.83,1.49,1.39
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,75,middle,0.03,6.02,3.88,2.15,1.55
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,75,high,0.07,5.32,7.67,-2.35,0.69
+counted riders,Buses-first signal at the split (northbound),West Seattle buses change in 2035,75,high,0.03,6.02,7.76,-1.73,0.78
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,25,low,0.07,4.62,22.5,-17.89,0.21
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,25,low,0.03,7.2,25.01,-17.81,0.29
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,25,middle,0.07,4.62,32.83,-28.21,0.14
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,25,middle,0.03,7.2,36.48,-29.28,0.2
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,25,high,0.07,4.62,47.81,-43.19,0.1
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,25,high,0.03,7.2,53.12,-45.92,0.14
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,50,low,0.07,9.23,22.5,-13.27,0.41
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,50,low,0.03,14.39,25.01,-10.61,0.58
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,50,middle,0.07,9.23,32.83,-23.6,0.28
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,50,middle,0.03,14.39,36.48,-22.08,0.39
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,50,high,0.07,9.23,47.81,-38.57,0.19
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,50,high,0.03,14.39,53.12,-38.73,0.27
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,75,low,0.07,13.85,22.5,-8.66,0.62
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,75,low,0.03,21.59,25.01,-3.42,0.86
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,75,middle,0.07,13.85,32.83,-18.98,0.42
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,75,middle,0.03,21.59,36.48,-14.89,0.59
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,75,high,0.07,13.85,47.81,-33.96,0.29
+counted riders,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,75,high,0.03,21.59,53.12,-31.53,0.41
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,25,low,0.07,2.61,20.56,-17.95,0.13
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,25,low,0.03,3.16,21.09,-17.93,0.15
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,25,middle,0.07,2.61,29.99,-27.38,0.09
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,25,middle,0.03,3.16,30.76,-27.61,0.1
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,25,high,0.07,2.61,43.68,-41.07,0.06
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,25,high,0.03,3.16,44.8,-41.64,0.07
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,50,low,0.07,5.22,20.56,-15.34,0.25
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,50,low,0.03,6.31,21.09,-14.78,0.3
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,50,middle,0.07,5.22,29.99,-24.77,0.17
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,50,middle,0.03,6.31,30.76,-24.45,0.21
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,50,high,0.07,5.22,43.68,-38.46,0.12
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,50,high,0.03,6.31,44.8,-38.49,0.14
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,75,low,0.07,7.84,20.56,-12.73,0.38
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,75,low,0.03,9.47,21.09,-11.62,0.45
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,75,middle,0.07,7.84,29.99,-22.16,0.26
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,75,middle,0.03,9.47,30.76,-21.29,0.31
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,75,high,0.07,7.84,43.68,-35.84,0.18
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,75,high,0.03,9.47,44.8,-35.33,0.21
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,25,low,0.07,1.77,19.75,-17.98,0.09
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,25,low,0.03,2.01,19.98,-17.97,0.1
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,25,middle,0.07,1.77,28.81,-27.03,0.06
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,25,middle,0.03,2.01,29.14,-27.13,0.07
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,25,high,0.07,1.77,41.95,-40.18,0.04
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,25,high,0.03,2.01,42.44,-40.43,0.05
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,50,low,0.07,3.55,19.75,-16.2,0.18
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,50,low,0.03,4.02,19.98,-15.96,0.2
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,50,middle,0.07,3.55,28.81,-25.26,0.12
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,50,middle,0.03,4.02,29.14,-25.12,0.14
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,50,high,0.07,3.55,41.95,-38.41,0.08
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,50,high,0.03,4.02,42.44,-38.42,0.09
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,75,low,0.07,5.32,19.75,-14.43,0.27
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,75,low,0.03,6.02,19.98,-13.95,0.3
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,75,middle,0.07,5.32,28.81,-23.49,0.18
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,75,middle,0.03,6.02,29.14,-23.12,0.21
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,75,high,0.07,5.32,41.95,-36.63,0.13
+counted riders,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,75,high,0.03,6.02,42.44,-36.41,0.14
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,25,low,0.07,6.76,1.37,5.39,4.92
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,25,low,0.03,10.54,1.53,9.02,6.91
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,25,middle,0.07,6.76,4.28,2.48,1.58
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,25,middle,0.03,10.54,4.76,5.79,2.22
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,25,high,0.07,6.76,15.17,-8.4,0.45
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,25,high,0.03,10.54,16.85,-6.31,0.63
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,50,low,0.07,13.52,1.37,12.15,9.85
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,50,low,0.03,21.09,1.53,19.56,13.82
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,50,middle,0.07,13.52,4.28,9.24,3.16
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,50,middle,0.03,21.09,4.76,16.33,4.43
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,50,high,0.07,13.52,15.17,-1.64,0.89
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,50,high,0.03,21.09,16.85,4.23,1.25
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,75,low,0.07,20.28,1.37,18.91,14.77
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,75,low,0.03,31.63,1.53,30.1,20.73
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,75,middle,0.07,20.28,4.28,16.0,4.74
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,75,middle,0.03,31.63,4.76,26.87,6.65
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,75,high,0.07,20.28,15.17,5.12,1.34
+counted riders,3rd Ave: signals and faster boarding,buses unchanged for 30 years,75,high,0.03,31.63,16.85,14.78,1.88
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,25,low,0.07,6.23,1.37,4.86,4.54
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,25,low,0.03,9.47,1.53,7.94,6.21
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,25,middle,0.07,6.23,4.28,1.95,1.45
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,25,middle,0.03,9.47,4.76,4.71,1.99
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,25,high,0.07,6.23,15.17,-8.94,0.41
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,25,high,0.03,9.47,16.85,-7.38,0.56
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,50,low,0.07,12.46,1.37,11.09,9.07
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,50,low,0.03,18.94,1.53,17.41,12.41
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,50,middle,0.07,12.46,4.28,8.18,2.91
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,50,middle,0.03,18.94,4.76,14.18,3.98
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,50,high,0.07,12.46,15.17,-2.71,0.82
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,50,high,0.03,18.94,16.85,2.09,1.12
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,75,low,0.07,18.69,1.37,17.31,13.61
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,75,low,0.03,28.41,1.53,26.88,18.62
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,75,middle,0.07,18.69,4.28,14.41,4.36
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,75,middle,0.03,28.41,4.76,23.65,5.97
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,75,high,0.07,18.69,15.17,3.52,1.23
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,75,high,0.03,28.41,16.85,11.56,1.69
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,25,low,0.07,6.01,1.37,4.63,4.37
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,25,low,0.03,9.16,1.53,7.64,6.01
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,25,middle,0.07,6.01,4.28,1.72,1.4
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,25,middle,0.03,9.16,4.76,4.41,1.93
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,25,high,0.07,6.01,15.17,-9.16,0.4
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,25,high,0.03,9.16,16.85,-7.69,0.54
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,50,low,0.07,12.01,1.37,10.64,8.75
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,50,low,0.03,18.33,1.53,16.8,12.01
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,50,middle,0.07,12.01,4.28,7.73,2.81
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,50,middle,0.03,18.33,4.76,13.57,3.85
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,50,high,0.07,12.01,15.17,-3.15,0.79
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,50,high,0.03,18.33,16.85,1.48,1.09
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,75,low,0.07,18.02,1.37,16.65,13.12
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,75,low,0.03,27.49,1.53,25.97,18.02
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,75,middle,0.07,18.02,4.28,13.74,4.21
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,75,middle,0.03,27.49,4.76,22.74,5.78
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,75,high,0.07,18.02,15.17,2.85,1.19
+counted riders,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,75,high,0.03,27.49,16.85,10.64,1.63
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,25,low,0.07,1.98,1.12,0.85,1.76
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,25,low,0.03,3.08,1.25,1.84,2.47
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,25,middle,0.07,1.98,2.83,-0.86,0.7
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,25,middle,0.03,3.08,3.15,-0.06,0.98
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,25,high,0.07,1.98,5.67,-3.69,0.35
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,25,high,0.03,3.08,6.3,-3.21,0.49
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,50,low,0.07,3.96,1.12,2.83,3.52
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,50,low,0.03,6.17,1.25,4.92,4.94
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,50,middle,0.07,3.96,2.83,1.12,1.4
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,50,middle,0.03,6.17,3.15,3.02,1.96
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,50,high,0.07,3.96,5.67,-1.71,0.7
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,50,high,0.03,6.17,6.3,-0.13,0.98
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,75,low,0.07,5.93,1.12,4.81,5.28
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,75,low,0.03,9.25,1.25,8.0,7.41
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,75,middle,0.07,5.93,2.83,3.1,2.09
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,75,middle,0.03,9.25,3.15,6.1,2.94
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,75,high,0.07,5.93,5.67,0.27,1.05
+counted riders,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,75,high,0.03,9.25,6.3,2.96,1.47
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,25,low,0.07,1.12,1.03,0.09,1.09
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,25,low,0.03,1.35,1.05,0.3,1.28
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,25,middle,0.07,1.12,2.59,-1.47,0.43
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,25,middle,0.03,1.35,2.66,-1.3,0.51
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,25,high,0.07,1.12,5.18,-4.06,0.22
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,25,high,0.03,1.35,5.31,-3.96,0.25
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,50,low,0.07,2.24,1.03,1.21,2.18
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,50,low,0.03,2.71,1.05,1.65,2.57
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,50,middle,0.07,2.24,2.59,-0.35,0.86
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,50,middle,0.03,2.71,2.66,0.05,1.02
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,50,high,0.07,2.24,5.18,-2.94,0.43
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,50,high,0.03,2.71,5.31,-2.61,0.51
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,75,low,0.07,3.36,1.03,2.33,3.27
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,75,low,0.03,4.06,1.05,3.01,3.85
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,75,middle,0.07,3.36,2.59,0.77,1.3
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,75,middle,0.03,4.06,2.66,1.4,1.53
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,75,high,0.07,3.36,5.18,-1.82,0.65
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,75,high,0.03,4.06,5.31,-1.25,0.76
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,25,low,0.07,0.76,0.99,-0.23,0.77
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,25,low,0.03,0.86,1.0,-0.14,0.86
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,25,middle,0.07,0.76,2.49,-1.73,0.31
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,25,middle,0.03,0.86,2.52,-1.65,0.34
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,25,high,0.07,0.76,4.97,-4.21,0.15
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,25,high,0.03,0.86,5.03,-4.17,0.17
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,50,low,0.07,1.52,0.99,0.53,1.54
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,50,low,0.03,1.72,1.0,0.72,1.73
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,50,middle,0.07,1.52,2.49,-0.97,0.61
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,50,middle,0.03,1.72,2.52,-0.79,0.68
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,50,high,0.07,1.52,4.97,-3.45,0.31
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,50,high,0.03,1.72,5.03,-3.31,0.34
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,75,low,0.07,2.28,0.99,1.29,2.31
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,75,low,0.03,2.58,1.0,1.58,2.59
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,75,middle,0.07,2.28,2.49,-0.21,0.92
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,75,middle,0.03,2.58,2.52,0.07,1.03
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,75,high,0.07,2.28,4.97,-2.69,0.46
+counted riders,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,75,high,0.03,2.58,5.03,-2.45,0.51
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,25,low,0.07,1.99,2.07,-0.08,0.96
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,25,low,0.03,3.1,2.3,0.8,1.35
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,25,middle,0.07,1.99,3.74,-1.76,0.53
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,25,middle,0.03,3.1,4.16,-1.06,0.75
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,25,high,0.07,1.99,5.42,-3.43,0.37
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,25,high,0.03,3.1,6.02,-2.92,0.52
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,50,low,0.07,3.98,2.07,1.91,1.92
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,50,low,0.03,6.2,2.3,3.9,2.69
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,50,middle,0.07,3.98,3.74,0.23,1.06
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,50,middle,0.03,6.2,4.16,2.04,1.49
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,50,high,0.07,3.98,5.42,-1.44,0.73
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,50,high,0.03,6.2,6.02,0.18,1.03
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,75,low,0.07,5.97,2.07,3.89,2.88
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,75,low,0.03,9.3,2.3,7.0,4.04
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,75,middle,0.07,5.97,3.74,2.22,1.59
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,75,middle,0.03,9.3,4.16,5.14,2.24
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,75,high,0.07,5.97,5.42,0.55,1.1
+counted riders,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,75,high,0.03,9.3,6.02,3.28,1.55
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,25,low,0.07,1.58,2.07,-0.49,0.76
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,25,low,0.03,2.28,2.3,-0.02,0.99
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,25,middle,0.07,1.58,3.74,-2.16,0.42
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,25,middle,0.03,2.28,4.16,-1.88,0.55
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,25,high,0.07,1.58,5.42,-3.84,0.29
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,25,high,0.03,2.28,6.02,-3.74,0.38
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,50,low,0.07,3.16,2.07,1.09,1.53
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,50,low,0.03,4.56,2.3,2.26,1.98
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,50,middle,0.07,3.16,3.74,-0.58,0.84
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,50,middle,0.03,4.56,4.16,0.4,1.1
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,50,high,0.07,3.16,5.42,-2.25,0.58
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,50,high,0.03,4.56,6.02,-1.46,0.76
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,75,low,0.07,4.74,2.07,2.67,2.29
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,75,low,0.03,6.84,2.3,4.53,2.97
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,75,middle,0.07,4.74,3.74,1.0,1.27
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,75,middle,0.03,6.84,4.16,2.68,1.64
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,75,high,0.07,4.74,5.42,-0.67,0.88
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,75,high,0.03,6.84,6.02,0.82,1.14
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,25,low,0.07,1.41,2.07,-0.66,0.68
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,25,low,0.03,2.05,2.3,-0.26,0.89
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,25,middle,0.07,1.41,3.74,-2.33,0.38
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,25,middle,0.03,2.05,4.16,-2.12,0.49
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,25,high,0.07,1.41,5.42,-4.01,0.26
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,25,high,0.03,2.05,6.02,-3.97,0.34
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,50,low,0.07,2.82,2.07,0.75,1.36
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,50,low,0.03,4.09,2.3,1.79,1.78
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,50,middle,0.07,2.82,3.74,-0.92,0.75
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,50,middle,0.03,4.09,4.16,-0.07,0.98
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,50,high,0.07,2.82,5.42,-2.6,0.52
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,50,high,0.03,4.09,6.02,-1.93,0.68
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,75,low,0.07,4.23,2.07,2.16,2.04
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,75,low,0.03,6.14,2.3,3.83,2.67
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,75,middle,0.07,4.23,3.74,0.49,1.13
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,75,middle,0.03,6.14,4.16,1.98,1.47
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,75,high,0.07,4.23,5.42,-1.19,0.78
+counted riders,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,75,high,0.03,6.14,6.02,0.12,1.02
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,25,low,0.07,1.28,2.07,-0.79,0.62
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,25,low,0.03,2.0,2.3,-0.3,0.87
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,25,middle,0.07,1.28,3.11,-1.83,0.41
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,25,middle,0.03,2.0,3.45,-1.45,0.58
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,25,high,0.07,1.28,4.16,-2.87,0.31
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,25,high,0.03,2.0,4.62,-2.62,0.43
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,50,low,0.07,2.57,2.07,0.49,1.24
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,50,low,0.03,4.0,2.3,1.7,1.74
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,50,middle,0.07,2.57,3.11,-0.54,0.83
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,50,middle,0.03,4.0,3.45,0.55,1.16
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,50,high,0.07,2.57,4.16,-1.59,0.62
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,50,high,0.03,4.0,4.62,-0.62,0.87
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,75,low,0.07,3.85,2.07,1.78,1.86
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,75,low,0.03,6.0,2.3,3.7,2.61
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,75,middle,0.07,3.85,3.11,0.74,1.24
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,75,middle,0.03,6.0,3.45,2.55,1.74
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,75,high,0.07,3.85,4.16,-0.31,0.93
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,75,high,0.03,6.0,4.62,1.38,1.3
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,25,low,0.07,1.02,2.07,-1.05,0.49
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,25,low,0.03,1.47,2.3,-0.84,0.64
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,25,middle,0.07,1.02,3.11,-2.09,0.33
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,25,middle,0.03,1.47,3.45,-1.99,0.42
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,25,high,0.07,1.02,4.16,-3.14,0.24
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,25,high,0.03,1.47,4.62,-3.15,0.32
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,50,low,0.07,2.04,2.07,-0.04,0.98
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,50,low,0.03,2.93,2.3,0.63,1.27
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,50,middle,0.07,2.04,3.11,-1.07,0.65
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,50,middle,0.03,2.93,3.45,-0.52,0.85
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,50,high,0.07,2.04,4.16,-2.12,0.49
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,50,high,0.03,2.93,4.62,-1.69,0.63
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,75,low,0.07,3.05,2.07,0.98,1.47
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,75,low,0.03,4.4,2.3,2.09,1.91
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,75,middle,0.07,3.05,3.11,-0.05,0.98
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,75,middle,0.03,4.4,3.45,0.94,1.27
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,75,high,0.07,3.05,4.16,-1.1,0.73
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,75,high,0.03,4.4,4.62,-0.22,0.95
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,25,low,0.07,0.91,2.07,-1.17,0.44
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,25,low,0.03,1.31,2.3,-0.99,0.57
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,25,middle,0.07,0.91,3.11,-2.2,0.29
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,25,middle,0.03,1.31,3.45,-2.14,0.38
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,25,high,0.07,0.91,4.16,-3.25,0.22
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,25,high,0.03,1.31,4.62,-3.3,0.28
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,50,low,0.07,1.81,2.07,-0.26,0.88
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,50,low,0.03,2.63,2.3,0.32,1.14
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,50,middle,0.07,1.81,3.11,-1.29,0.58
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,50,middle,0.03,2.63,3.45,-0.83,0.76
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,50,high,0.07,1.81,4.16,-2.34,0.44
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,50,high,0.03,2.63,4.62,-1.99,0.57
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,75,low,0.07,2.72,2.07,0.65,1.31
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,75,low,0.03,3.94,2.3,1.64,1.71
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,75,middle,0.07,2.72,3.11,-0.39,0.88
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,75,middle,0.03,3.94,3.45,0.49,1.14
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,75,high,0.07,2.72,4.16,-1.44,0.65
+counted riders,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,75,high,0.03,3.94,4.62,-0.68,0.85
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,25,low,0.07,5.98,1.87,4.11,3.19
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,25,low,0.03,9.32,2.08,7.24,4.48
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,25,middle,0.07,5.98,4.37,1.61,1.37
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,25,middle,0.03,9.32,4.85,4.47,1.92
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,25,high,0.07,5.98,8.74,-2.76,0.68
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,25,high,0.03,9.32,9.71,-0.38,0.96
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,50,low,0.07,11.96,1.87,10.09,6.39
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,50,low,0.03,18.65,2.08,16.57,8.96
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,50,middle,0.07,11.96,4.37,7.59,2.74
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,50,middle,0.03,18.65,4.85,13.79,3.84
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,50,high,0.07,11.96,8.74,3.22,1.37
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,50,high,0.03,18.65,9.71,8.94,1.92
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,75,low,0.07,17.94,1.87,16.07,9.58
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,75,low,0.03,27.97,2.08,25.89,13.45
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,75,middle,0.07,17.94,4.37,13.57,4.11
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,75,middle,0.03,27.97,4.85,23.12,5.76
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,75,high,0.07,17.94,8.74,9.2,2.05
+travel model,Buses-first signal at the split (northbound),buses unchanged for 30 years,75,high,0.03,27.97,9.71,18.27,2.88
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,25,low,0.07,3.38,1.71,1.67,1.98
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,25,low,0.03,4.09,1.75,2.34,2.33
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,25,middle,0.07,3.38,3.99,-0.61,0.85
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,25,middle,0.03,4.09,4.09,-0.0,1.0
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,25,high,0.07,3.38,7.98,-4.6,0.42
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,25,high,0.03,4.09,8.19,-4.1,0.5
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,50,low,0.07,6.77,1.71,5.06,3.96
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,50,low,0.03,8.18,1.75,6.43,4.66
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,50,middle,0.07,6.77,3.99,2.78,1.7
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,50,middle,0.03,8.18,4.09,4.09,2.0
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,50,high,0.07,6.77,7.98,-1.21,0.85
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,50,high,0.03,8.18,8.19,-0.01,1.0
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,75,low,0.07,10.15,1.71,8.44,5.94
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,75,low,0.03,12.27,1.75,10.51,6.99
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,75,middle,0.07,10.15,3.99,6.16,2.54
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,75,middle,0.03,12.27,4.09,8.18,3.0
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,75,high,0.07,10.15,7.98,2.17,1.27
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2039,75,high,0.03,12.27,8.19,4.08,1.5
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,25,low,0.07,2.3,1.64,0.65,1.4
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,25,low,0.03,2.6,1.66,0.94,1.57
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,25,middle,0.07,2.3,3.83,-1.54,0.6
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,25,middle,0.03,2.6,3.88,-1.28,0.67
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,25,high,0.07,2.3,7.67,-5.37,0.3
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,25,high,0.03,2.6,7.76,-5.15,0.34
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,50,low,0.07,4.59,1.64,2.95,2.8
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,50,low,0.03,5.2,1.66,3.54,3.13
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,50,middle,0.07,4.59,3.83,0.76,1.2
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,50,middle,0.03,5.2,3.88,1.33,1.34
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,50,high,0.07,4.59,7.67,-3.07,0.6
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,50,high,0.03,5.2,7.76,-2.55,0.67
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,75,low,0.07,6.89,1.64,5.25,4.19
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,75,low,0.03,7.81,1.66,6.14,4.7
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,75,middle,0.07,6.89,3.83,3.06,1.8
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,75,middle,0.03,7.81,3.88,3.93,2.01
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,75,high,0.07,6.89,7.67,-0.78,0.9
+travel model,Buses-first signal at the split (northbound),West Seattle buses change in 2035,75,high,0.03,7.81,7.76,0.05,1.01
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,25,low,0.07,5.98,22.5,-16.52,0.27
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,25,low,0.03,9.32,25.01,-15.68,0.37
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,25,middle,0.07,5.98,32.83,-26.85,0.18
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,25,middle,0.03,9.32,36.48,-27.15,0.26
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,25,high,0.07,5.98,47.81,-41.83,0.13
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,25,high,0.03,9.32,53.12,-43.8,0.18
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,50,low,0.07,11.96,22.5,-10.54,0.53
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,50,low,0.03,18.65,25.01,-6.36,0.75
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,50,middle,0.07,11.96,32.83,-20.87,0.36
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,50,middle,0.03,18.65,36.48,-17.83,0.51
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,50,high,0.07,11.96,47.81,-35.85,0.25
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,50,high,0.03,18.65,53.12,-34.47,0.35
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,75,low,0.07,17.94,22.5,-4.56,0.8
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,75,low,0.03,27.97,25.01,2.97,1.12
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,75,middle,0.07,17.94,32.83,-14.89,0.55
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,75,middle,0.03,27.97,36.48,-8.5,0.77
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,75,high,0.07,17.94,47.81,-29.87,0.38
+travel model,Instead: widen the ramp for a bus lane (northbound),buses unchanged for 30 years,75,high,0.03,27.97,53.12,-25.15,0.53
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,25,low,0.07,3.38,20.56,-17.18,0.16
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,25,low,0.03,4.09,21.09,-17.0,0.19
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,25,middle,0.07,3.38,29.99,-26.61,0.11
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,25,middle,0.03,4.09,30.76,-26.67,0.13
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,25,high,0.07,3.38,43.68,-40.3,0.08
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,25,high,0.03,4.09,44.8,-40.71,0.09
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,50,low,0.07,6.77,20.56,-13.79,0.33
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,50,low,0.03,8.18,21.09,-12.91,0.39
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,50,middle,0.07,6.77,29.99,-23.22,0.23
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,50,middle,0.03,8.18,30.76,-22.58,0.27
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,50,high,0.07,6.77,43.68,-36.91,0.15
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,50,high,0.03,8.18,44.8,-36.62,0.18
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,75,low,0.07,10.15,20.56,-10.41,0.49
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,75,low,0.03,12.27,21.09,-8.82,0.58
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,75,middle,0.07,10.15,29.99,-19.84,0.34
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,75,middle,0.03,12.27,30.76,-18.49,0.4
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,75,high,0.07,10.15,43.68,-33.53,0.23
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2039,75,high,0.03,12.27,44.8,-32.53,0.27
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,25,low,0.07,2.3,19.75,-17.45,0.12
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,25,low,0.03,2.6,19.98,-17.38,0.13
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,25,middle,0.07,2.3,28.81,-26.51,0.08
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,25,middle,0.03,2.6,29.14,-26.54,0.09
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,25,high,0.07,2.3,41.95,-39.65,0.05
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,25,high,0.03,2.6,42.44,-39.83,0.06
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,50,low,0.07,4.59,19.75,-15.15,0.23
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,50,low,0.03,5.2,19.98,-14.77,0.26
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,50,middle,0.07,4.59,28.81,-24.21,0.16
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,50,middle,0.03,5.2,29.14,-23.94,0.18
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,50,high,0.07,4.59,41.95,-37.36,0.11
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,50,high,0.03,5.2,42.44,-37.23,0.12
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,75,low,0.07,6.89,19.75,-12.86,0.35
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,75,low,0.03,7.81,19.98,-12.17,0.39
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,75,middle,0.07,6.89,28.81,-21.92,0.24
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,75,middle,0.03,7.81,29.14,-21.33,0.27
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,75,high,0.07,6.89,41.95,-35.06,0.16
+travel model,Instead: widen the ramp for a bus lane (northbound),West Seattle buses change in 2035,75,high,0.03,7.81,42.44,-34.63,0.18
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,25,low,0.07,8.55,1.37,7.18,6.23
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,25,low,0.03,13.33,1.53,11.81,8.74
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,25,middle,0.07,8.55,4.28,4.27,2.0
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,25,middle,0.03,13.33,4.76,8.57,2.8
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,25,high,0.07,8.55,15.17,-6.62,0.56
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,25,high,0.03,13.33,16.85,-3.52,0.79
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,50,low,0.07,17.1,1.37,15.73,12.45
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,50,low,0.03,26.66,1.53,25.14,17.48
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,50,middle,0.07,17.1,4.28,12.82,3.99
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,50,middle,0.03,26.66,4.76,21.91,5.6
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,50,high,0.07,17.1,15.17,1.93,1.13
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,50,high,0.03,26.66,16.85,9.81,1.58
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,75,low,0.07,25.65,1.37,24.28,18.68
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,75,low,0.03,40.0,1.53,38.47,26.22
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,75,middle,0.07,25.65,4.28,21.37,5.99
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,75,middle,0.03,40.0,4.76,35.24,8.41
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,75,high,0.07,25.65,15.17,10.48,1.69
+travel model,3rd Ave: signals and faster boarding,buses unchanged for 30 years,75,high,0.03,40.0,16.85,23.14,2.37
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,25,low,0.07,8.01,1.37,6.63,5.83
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,25,low,0.03,12.24,1.53,10.71,8.02
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,25,middle,0.07,8.01,4.28,3.73,1.87
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,25,middle,0.03,12.24,4.76,7.48,2.57
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,25,high,0.07,8.01,15.17,-7.16,0.53
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,25,high,0.03,12.24,16.85,-4.61,0.73
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,50,low,0.07,16.02,1.37,14.64,11.66
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,50,low,0.03,24.48,1.53,22.95,16.04
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,50,middle,0.07,16.02,4.28,11.73,3.74
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,50,middle,0.03,24.48,4.76,19.72,5.14
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,50,high,0.07,16.02,15.17,0.85,1.06
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,50,high,0.03,24.48,16.85,7.62,1.45
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,75,low,0.07,24.02,1.37,22.65,17.5
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,75,low,0.03,36.71,1.53,35.19,24.06
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,75,middle,0.07,24.02,4.28,19.74,5.61
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,75,middle,0.03,36.71,4.76,31.96,7.72
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,75,high,0.07,24.02,15.17,8.86,1.58
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2039,75,high,0.03,36.71,16.85,19.86,2.18
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,25,low,0.07,7.78,1.37,6.41,5.67
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,25,low,0.03,11.93,1.53,10.4,7.82
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,25,middle,0.07,7.78,4.28,3.5,1.82
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,25,middle,0.03,11.93,4.76,7.17,2.51
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,25,high,0.07,7.78,15.17,-7.39,0.51
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,25,high,0.03,11.93,16.85,-4.93,0.71
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,50,low,0.07,15.56,1.37,14.19,11.33
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,50,low,0.03,23.85,1.53,22.33,15.63
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,50,middle,0.07,15.56,4.28,11.28,3.63
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,50,middle,0.03,23.85,4.76,19.1,5.01
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,50,high,0.07,15.56,15.17,0.39,1.03
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,50,high,0.03,23.85,16.85,7.0,1.42
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,75,low,0.07,23.34,1.37,21.97,17.0
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,75,low,0.03,35.78,1.53,34.25,23.45
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,75,middle,0.07,23.34,4.28,19.06,5.45
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,75,middle,0.03,35.78,4.76,31.02,7.52
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,75,high,0.07,23.34,15.17,8.18,1.54
+travel model,3rd Ave: signals and faster boarding,West Seattle buses change in 2035,75,high,0.03,35.78,16.85,18.93,2.12
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,25,low,0.07,2.5,1.12,1.38,2.23
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,25,low,0.03,3.9,1.25,2.65,3.12
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,25,middle,0.07,2.5,2.83,-0.33,0.88
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,25,middle,0.03,3.9,3.15,0.75,1.24
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,25,high,0.07,2.5,5.67,-3.17,0.44
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,25,high,0.03,3.9,6.3,-2.4,0.62
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,50,low,0.07,5.0,1.12,3.88,4.45
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,50,low,0.03,7.8,1.25,6.55,6.25
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,50,middle,0.07,5.0,2.83,2.17,1.76
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,50,middle,0.03,7.8,3.15,4.65,2.48
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,50,high,0.07,5.0,5.67,-0.67,0.88
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,50,high,0.03,7.8,6.3,1.5,1.24
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,75,low,0.07,7.5,1.12,6.38,6.68
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,75,low,0.03,11.69,1.25,10.45,9.37
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,75,middle,0.07,7.5,2.83,4.67,2.65
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,75,middle,0.03,11.69,3.15,8.55,3.71
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,75,high,0.07,7.5,5.67,1.83,1.32
+travel model,Avalon Way: queue jumps and short bus lanes,buses unchanged for 30 years,75,high,0.03,11.69,6.3,5.4,1.86
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,25,low,0.07,1.42,1.03,0.39,1.38
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,25,low,0.03,1.71,1.05,0.66,1.62
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,25,middle,0.07,1.42,2.59,-1.17,0.55
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,25,middle,0.03,1.71,2.66,-0.95,0.64
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,25,high,0.07,1.42,5.18,-3.76,0.27
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,25,high,0.03,1.71,5.31,-3.6,0.32
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,50,low,0.07,2.83,1.03,1.8,2.76
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,50,low,0.03,3.42,1.05,2.37,3.25
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,50,middle,0.07,2.83,2.59,0.24,1.09
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,50,middle,0.03,3.42,2.66,0.76,1.29
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,50,high,0.07,2.83,5.18,-2.35,0.55
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,50,high,0.03,3.42,5.31,-1.89,0.64
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,75,low,0.07,4.25,1.03,3.22,4.14
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,75,low,0.03,5.13,1.05,4.08,4.87
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,75,middle,0.07,4.25,2.59,1.66,1.64
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,75,middle,0.03,5.13,2.66,2.47,1.93
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,75,high,0.07,4.25,5.18,-0.93,0.82
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2039,75,high,0.03,5.13,5.31,-0.18,0.97
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,25,low,0.07,0.96,0.99,-0.03,0.97
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,25,low,0.03,1.09,1.0,0.09,1.09
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,25,middle,0.07,0.96,2.49,-1.53,0.39
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,25,middle,0.03,1.09,2.52,-1.43,0.43
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,25,high,0.07,0.96,4.97,-4.01,0.19
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,25,high,0.03,1.09,5.03,-3.94,0.22
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,50,low,0.07,1.92,0.99,0.93,1.95
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,50,low,0.03,2.18,1.0,1.18,2.18
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,50,middle,0.07,1.92,2.49,-0.57,0.77
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,50,middle,0.03,2.18,2.52,-0.34,0.86
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,50,high,0.07,1.92,4.97,-3.05,0.39
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,50,high,0.03,2.18,5.03,-2.85,0.43
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,75,low,0.07,2.88,0.99,1.9,2.92
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,75,low,0.03,3.26,1.0,2.27,3.27
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,75,middle,0.07,2.88,2.49,0.39,1.16
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,75,middle,0.03,3.26,2.52,0.75,1.3
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,75,high,0.07,2.88,4.97,-2.09,0.58
+travel model,Avalon Way: queue jumps and short bus lanes,West Seattle buses change in 2035,75,high,0.03,3.26,5.03,-1.77,0.65
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,25,low,0.07,2.25,2.07,0.18,1.09
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,25,low,0.03,3.51,2.3,1.21,1.52
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,25,middle,0.07,2.25,3.74,-1.49,0.6
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,25,middle,0.03,3.51,4.16,-0.65,0.84
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,25,high,0.07,2.25,5.42,-3.17,0.42
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,25,high,0.03,3.51,6.02,-2.51,0.58
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,50,low,0.07,4.5,2.07,2.43,2.17
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,50,low,0.03,7.02,2.3,4.71,3.05
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,50,middle,0.07,4.5,3.74,0.76,1.2
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,50,middle,0.03,7.02,4.16,2.86,1.69
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,50,high,0.07,4.5,5.42,-0.92,0.83
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,50,high,0.03,7.02,6.02,1.0,1.17
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,75,low,0.07,6.75,2.07,4.68,3.26
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,75,low,0.03,10.53,2.3,8.22,4.57
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,75,middle,0.07,6.75,3.74,3.01,1.8
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,75,middle,0.03,10.53,4.16,6.36,2.53
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,75,high,0.07,6.75,5.42,1.33,1.25
+travel model,Westlake Ave: finish and enforce bus lanes,buses unchanged for 30 years,75,high,0.03,10.53,6.02,4.51,1.75
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,25,low,0.07,1.9,2.07,-0.17,0.92
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,25,low,0.03,2.81,2.3,0.51,1.22
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,25,middle,0.07,1.9,3.74,-1.84,0.51
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,25,middle,0.03,2.81,4.16,-1.35,0.67
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,25,high,0.07,1.9,5.42,-3.51,0.35
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,25,high,0.03,2.81,6.02,-3.21,0.47
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,50,low,0.07,3.81,2.07,1.73,1.84
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,50,low,0.03,5.62,2.3,3.31,2.44
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,50,middle,0.07,3.81,3.74,0.06,1.02
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,50,middle,0.03,5.62,4.16,1.46,1.35
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,50,high,0.07,3.81,5.42,-1.61,0.7
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,50,high,0.03,5.62,6.02,-0.4,0.93
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,75,low,0.07,5.71,2.07,3.64,2.76
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,75,low,0.03,8.42,2.3,6.12,3.66
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,75,middle,0.07,5.71,3.74,1.96,1.52
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,75,middle,0.03,8.42,4.16,4.26,2.02
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,75,high,0.07,5.71,5.42,0.29,1.05
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2039,75,high,0.03,8.42,6.02,2.4,1.4
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,25,low,0.07,1.76,2.07,-0.31,0.85
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,25,low,0.03,2.61,2.3,0.31,1.13
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,25,middle,0.07,1.76,3.74,-1.99,0.47
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,25,middle,0.03,2.61,4.16,-1.55,0.63
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,25,high,0.07,1.76,5.42,-3.66,0.32
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,25,high,0.03,2.61,6.02,-3.41,0.43
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,50,low,0.07,3.51,2.07,1.44,1.7
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,50,low,0.03,5.22,2.3,2.92,2.27
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,50,middle,0.07,3.51,3.74,-0.23,0.94
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,50,middle,0.03,5.22,4.16,1.06,1.25
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,50,high,0.07,3.51,5.42,-1.9,0.65
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,50,high,0.03,5.22,6.02,-0.8,0.87
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,75,low,0.07,5.27,2.07,3.2,2.54
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,75,low,0.03,7.83,2.3,5.52,3.4
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,75,middle,0.07,5.27,3.74,1.53,1.41
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,75,middle,0.03,7.83,4.16,3.67,1.88
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,75,high,0.07,5.27,5.42,-0.15,0.97
+travel model,Westlake Ave: finish and enforce bus lanes,West Seattle buses change in 2035,75,high,0.03,7.83,6.02,1.81,1.3
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,25,low,0.07,1.8,2.07,-0.27,0.87
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,25,low,0.03,2.81,2.3,0.5,1.22
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,25,middle,0.07,1.8,3.11,-1.31,0.58
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,25,middle,0.03,2.81,3.45,-0.65,0.81
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,25,high,0.07,1.8,4.16,-2.36,0.43
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,25,high,0.03,2.81,4.62,-1.81,0.61
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,50,low,0.07,3.6,2.07,1.53,1.74
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,50,low,0.03,5.61,2.3,3.31,2.44
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,50,middle,0.07,3.6,3.11,0.49,1.16
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,50,middle,0.03,5.61,3.45,2.16,1.63
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,50,high,0.07,3.6,4.16,-0.56,0.87
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,50,high,0.03,5.61,4.62,0.99,1.22
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,75,low,0.07,5.4,2.07,3.33,2.61
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,75,low,0.03,8.42,2.3,6.12,3.66
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,75,middle,0.07,5.4,3.11,2.29,1.74
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,75,middle,0.03,8.42,3.45,4.97,2.44
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,75,high,0.07,5.4,4.16,1.24,1.3
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",buses unchanged for 30 years,75,high,0.03,8.42,4.62,3.8,1.82
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,25,low,0.07,1.52,2.07,-0.55,0.73
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,25,low,0.03,2.24,2.3,-0.06,0.97
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,25,middle,0.07,1.52,3.11,-1.59,0.49
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,25,middle,0.03,2.24,3.45,-1.22,0.65
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,25,high,0.07,1.52,4.16,-2.64,0.37
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,25,high,0.03,2.24,4.62,-2.38,0.48
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,50,low,0.07,3.04,2.07,0.96,1.47
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,50,low,0.03,4.48,2.3,2.17,1.94
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,50,middle,0.07,3.04,3.11,-0.07,0.98
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,50,middle,0.03,4.48,3.45,1.02,1.3
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,50,high,0.07,3.04,4.16,-1.12,0.73
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,50,high,0.03,4.48,4.62,-0.14,0.97
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,75,low,0.07,4.55,2.07,2.48,2.2
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,75,low,0.03,6.71,2.3,4.41,2.92
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,75,middle,0.07,4.55,3.11,1.45,1.47
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,75,middle,0.03,6.71,3.45,3.26,1.94
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,75,high,0.07,4.55,4.16,0.4,1.1
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2039,75,high,0.03,6.71,4.62,2.09,1.45
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,25,low,0.07,1.4,2.07,-0.67,0.68
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,25,low,0.03,2.08,2.3,-0.23,0.9
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,25,middle,0.07,1.4,3.11,-1.71,0.45
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,25,middle,0.03,2.08,3.45,-1.38,0.6
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,25,high,0.07,1.4,4.16,-2.76,0.34
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,25,high,0.03,2.08,4.62,-2.54,0.45
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,50,low,0.07,2.8,2.07,0.73,1.35
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,50,low,0.03,4.15,2.3,1.85,1.8
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,50,middle,0.07,2.8,3.11,-0.31,0.9
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,50,middle,0.03,4.15,3.45,0.7,1.2
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,50,high,0.07,2.8,4.16,-1.36,0.67
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,50,high,0.03,4.15,4.62,-0.47,0.9
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,75,low,0.07,4.2,2.07,2.13,2.03
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,75,low,0.03,6.23,2.3,3.93,2.71
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,75,middle,0.07,4.2,3.11,1.09,1.35
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,75,middle,0.03,6.23,3.45,2.77,1.8
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,75,high,0.07,4.2,4.16,0.04,1.01
+travel model,"Blanchard and Lenora: bus priority, Denny to 3rd",West Seattle buses change in 2035,75,high,0.03,6.23,4.62,1.61,1.35
