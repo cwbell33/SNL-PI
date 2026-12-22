@@ -27,11 +27,13 @@ code: [npv.py, counted_riders_check.py, diagrams.py]
 
 **Corrected 2026-12-21.** The first draft counted the time riders spend getting on and off as time these fixes could recover. They cannot. Taking it off lowers all five together from +$7.4 million to −$2.8 million, and 3rd Ave from +$8.2 million to +$3.5 million. The advice on Avalon Way, Westlake Ave and Blanchard and Lenora changed as a result.
 
+**Also corrected 2026-12-21.** We had missed that most of Blanchard and Lenora already has bus and turn lanes from 6 to 9 a.m. and 3 to 7 p.m., by [City records](../../datasets/seattle-signals-bus-lanes-counts-route-62/README.md). Our value for that fix is therefore too high. It already cost more than it returned, so the advice stands.
+
 ## Recommendation
 
 1. **Fix 3rd Ave first.** The City and Metro should pay for signal changes and faster boarding between Columbia St and Virginia St. It helps 15 other Metro routes as well as the C Line, and pays off if it recovers a little over a quarter of the time lost there to traffic and signals. At our high cost of $12.2 million it would lose about $7.4 million at half recovered, so scope it tightly.
 2. **Study a buses-first signal at the West Seattle Bridge exit to SR 99.** Build it only if the study finds it safe and able to recover about 40% of the time buses lose there northbound. Little of that loss is boarding, so the correction barely changes it.
-3. **Do not build Avalon Way, Westlake Ave or Blanchard and Lenora for this reason alone.** At half the lost time recovered they cost more than they return, even at our low cost. Most of the time lost there is boarding. Blanchard and Lenora deserve a second look with Route 62, which uses those streets but is not counted here.
+3. **Do not build Avalon Way, Westlake Ave or Blanchard and Lenora for this reason alone.** At half the lost time recovered they cost more than they return, even at our low cost. Most of the time lost there is boarding. Blanchard and Lenora already have rush-hour bus lanes, so the open question there is longer hours, not new lanes.
 4. **Do not widen the ramp to SR 99.** It would return about 16 cents per dollar.
 
 ## Finding

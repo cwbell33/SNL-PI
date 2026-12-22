@@ -14,8 +14,9 @@ code: [street_inventory.py, value.py, diagram.py]
 ## Bottom line
 
 - **Question:** Why is Route 62 slow and late between downtown and Wallingford, and what is worth fixing?
-- **Answer so far:** No single choke point explains it. Three modest fixes about pay for themselves: bus lanes up to the Fremont Bridge, signal priority on Dexter Ave, and signals and stops on Stone Way. Bus lanes on Blanchard and Lenora streets come close to paying off only as one low-cost project that also serves the C Line and Route 40.
+- **Answer so far:** No single choke point explains it. The best cheap fix is having nine signals on Dexter Ave, at the Fremont Bridge and on Stone Way hold a green for buses. We tested that in a [street simulation](../route-62-simulation/README.md), which replaces the signal estimates on this page. The case for new bus lanes here is weaker than we first said.
 - **How sure we are:** Low. Benefits and costs are so close that a modest error in either flips the answer.
+- **Corrected 2026-12-21:** City records show bus lanes already on parts of Blanchard, Lenora and the way to the Fremont Bridge from the north. We had missed them. Details are under "What each fix is worth".
 - **Still open:** Where exactly buses wait. That needs Metro's bus location records or time on the street.
 
 ## Finding
@@ -28,9 +29,9 @@ code: [street_inventory.py, value.py, diagram.py]
 
 | Stretch | Minutes lost | Of that, boarding | Signals | Bus lane today |
 | --- | --- | --- | --- | --- |
-| 3rd Ave & Union St to Dexter & Roy | 3.9 | 1.4 | 18 | Short pieces |
+| 3rd Ave & Union St to Dexter & Roy | 3.9 | 1.4 | 18 | Rush hours on most of Blanchard and Lenora; a short piece on Dexter |
 | Dexter & Roy to N 35th & Fremont | 3.8 | 1.5 | 4 | Short pieces near the bridge |
-| N 35th & Fremont to N 45th & Stone Way | 3.8 | 1.4 | 6 | None |
+| N 35th & Fremont to N 45th & Stone Way | 3.8 | 1.4 | 6 | None northbound; about 160 feet westbound on N 35th St |
 
 - **About a third is people getting on and off,** by our estimate. Bus lanes do not fix that. Traffic and signals are the likely cause of the rest.
 - **Bridge openings are not the main daily slowdown.** The timetable's slowest hours from Dexter to Fremont are 4 to 6 p.m., reported to be when the bridge stays closed to boats. That points to queues of cars. Openings probably still make buses late at other times.
@@ -39,7 +40,14 @@ code: [street_inventory.py, value.py, diagram.py]
 
 ### What each fix is worth
 
-**Corrected 2026-12-21:** the shared project first showed $1.05 per dollar. That borrowed Route 62's boarding share for the C Line and Route 40; their own is higher.
+**Corrected 2026-12-21, existing bus lanes:** the table's bus lane rows assume there are none today. [City records](../../datasets/seattle-signals-bus-lanes-counts-route-62/README.md) show otherwise, so treat these values as too high until they are redone:
+
+- **Blanchard St, 3rd Ave to about 8th Ave, and Lenora St, 4th to 6th Ave:** bus and turn lanes from 6 to 9 a.m. and 3 to 7 p.m. Parts of Lenora have them all day. What is left to add is mostly midday hours.
+- **Toward the Fremont Bridge from the north:** bus and turn lanes at all hours on Fremont Pl and the 3400 block of Fremont Ave, installed in August 2025. N 35th St has a short one too.
+
+**Signal rows:** these assumed a quarter of the lost time is recovered. The [simulation](../route-62-simulation/README.md) tests signals directly; use it instead.
+
+**Corrected 2026-12-21, boarding:** the shared project first showed $1.05 per dollar. That borrowed Route 62's boarding share for the C Line and Route 40; their own is higher.
 
 | Fix | Cost to build (range) | Value less cost, 30 years at 7% | Value per $1 |
 | --- | --- | --- | --- |
@@ -56,9 +64,9 @@ code: [street_inventory.py, value.py, diagram.py]
 
 ### What to do
 
-1. **Extend the bus lanes to the Fremont Bridge.** It helps four routes. Start with paint, which is the low end of the cost.
-2. **Add signal priority to work already planned for Dexter Ave.** The City's 2026 draft levy plan has a signal at Dexter & John in advance design and lists Dexter for safety work. Sharing that work should cost less than a separate project.
-3. **Treat Blanchard and Lenora as one project, and only at low cost.** At our low cost of $1.7 million it returns $1.46 per dollar across all three routes; at the middle cost it falls short ([joint_blanchard_lenora.csv](joint_blanchard_lenora.csv)). The City already lists this corridor as a candidate.
+1. **Have nine signals hold a green for buses.** The [simulation](../route-62-simulation/README.md) names them and gives the cost and value.
+2. **Fit that into work already planned for Dexter Ave.** The City's 2026 draft levy plan has a signal at Dexter & John in advance design and lists Dexter for safety work. Sharing that work should cost less than a separate project.
+3. **Do not lead with bus lanes at the Fremont Bridge, or on Blanchard and Lenora, until their value is redone.** Part of each is already built. Longer hours on Blanchard and Lenora would be the cheap version, since it needs mainly signs. The figures in [joint_blanchard_lenora.csv](joint_blanchard_lenora.csv) also assume no lanes today.
 4. **Do not lead with bus lanes on Dexter from Denny Way to Mercer St.** They lose money unless about 75% of the time is recovered.
 
 ## Limitations
@@ -69,6 +77,7 @@ code: [street_inventory.py, value.py, diagram.py]
 - **Not counted:** fewer late buses, new riders, longer walks if stops are removed, delay to drivers, lost parking.
 - **Bus-hour savings are real only if Metro shortens its timetable.**
 - **Signals and lanes come from OpenStreetMap,** which volunteers edit. Its bus-lane data may be out of date after the Route 40 project.
+- **The map and value tables have not been redrawn** since the bus lane correction.
 - **Ballard Link and later route changes** could change who uses these streets.
 
 **To rerun:** the scripts in [bus-delay-candidates](../bus-delay-candidates/README.md), then `street_inventory.py`, `value.py` and `diagram.py` (under a minute).
