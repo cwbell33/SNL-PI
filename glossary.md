@@ -51,3 +51,5 @@ Plain-word meanings of terms used in the library. On the website, the first use 
 | express toll lane | A lane beside regular free lanes that solo drivers can pay to use. The price rises with traffic to keep the lane moving. |
 | HOV | High-occupancy vehicle: a car carrying at least the posted number of people, usually two or three. HOV lanes are reserved for them and for buses. |
 | cordon pricing | Charging drivers to enter or drive within a zone, such as a downtown, rather than to use one road. |
+| value of time | What a traveler would pay to save an hour of travel. Studies estimate it from choices such as paying a toll to skip traffic. |
+| loop detector | A wire loop buried in the road that senses vehicles passing over it. WSDOT uses them to record traffic volumes and speeds. |

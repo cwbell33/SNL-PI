@@ -89,7 +89,7 @@ The I-90 Issaquah page contradicts itself: it describes adding a lane, and also 
 
 ## Existing work
 
-No earlier work on tolling was found in this library. The commute and mode-choice models under `library/analysis/` could later test how prices change travel. TODO: choose an established framework for the economics before estimating anything.
+No earlier work on tolling was found in this library. The commute and mode-choice models under `library/analysis/` could later test how prices change travel. The framework for the economics is chosen in [What would congestion pricing on I-5 and I-90 do](../i5-i90-congestion-pricing-effects/README.md).
 
 ## Evidence that would answer it
 
