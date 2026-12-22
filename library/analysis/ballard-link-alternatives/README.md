@@ -24,6 +24,7 @@ code: [build_lines.py, run_cases.py, compare.py, fullday_cases.py, fullday_compa
   - **Cost decides between alternatives.** The lowest-cost whole line, which merges the Denny and South Lake Union stations (DT-4), saves 11% fewer hours but costs $1.6 billion less. It returns the same 4.3 cents a dollar and loses $0.75 billion less in present value.
   - **Cheaper and faster is still far short.** A further 30% off capital, opening in 2039 instead of 2042, and denser zoning near the stations together raise DT-4 to 7.1 cents a dollar. It still loses $7.3 billion in present value.
   - **Buses do better per dollar.** Bus rapid transit on the RapidRide D Line (dedicated lanes from Market St to downtown, twice as often) returns 38 cents a dollar. It saves about a ninth of the preferred line's hours, for $0.17 to $0.34 billion, and could open around 2031. At-grade light rail on 15th Ave (the 2014 study's Corridor C) returns 6 cents.
+  - **A longer life and car savings (2026-12-22)** add little at 7%: 100 years of operation and savings on driving and owning cars together raise the preferred line to 6.3 cents a dollar, and the DT-4 package to 10 cents. USDOT's residual-value method gives more, 10 cents for the preferred line alone, but values the line's remaining life at what it cost (see "A 100-year life and car savings").
   - **What travel time leaves out.** One leading study (Tsivanidis 2026, on Bogotá) finds travel-time calculations capture about half of the full benefit, the rest coming from homes and jobs moving near stations. Here, land near Link stations rose 11% within five years of opening and 19% later, and new building shifted toward stations ([station land value analysis](../link-station-home-prices/README.md)). Ballard Link's land value uplift is at most $2.5 to $4.5 billion. Neither closes a gap of about $10 billion.
 - **How sure we are:** Medium on the size of the gap, low on choices between nearby station sites. The model carries 77% of Link's real riders and about half between Capitol Hill and Northgate, so benefits could be up to twice what we show; that is still far from break-even. Left out: car owners' money savings, safety, emissions, reliability, bus restructures, and the value of the housing itself.
 - **Earlier results:** on today's network (2026-12-17 and 18), the choice of Chinatown-International District station mattered most through transfers, and the Prospect Street and 15th Avenue routes bought 3 to 4% more time saved for over $1 billion more (see "Finding" and "The full day").
@@ -185,7 +186,7 @@ Hours are worth $27.68, constant in real terms. A year is 250 weekdays (weekends
 - **Operating:** $125 million a year from 2042 (the Draft EIS gives $120 to 130 million for the line, not by alternative).
 - **Not included:** light rail vehicles (not in the EIS capital costs), changes to bus service, construction disruption, and any residual value after the analysis period.
 
-**Discounting:** to 2026 at 7% real over 30 years of operation (main), with 3.1% and 60 years as settings. The 7% is what secondary sources report as USDOT's current rate; USDOT's site refused our reader, so it is not yet checked in the guidance itself.
+**Discounting:** to 2026 at 7% real over 30 years of operation (main), with 3.1% and 60 years as settings. The 7% is USDOT's current rate (Benefit-Cost Analysis Guidance, 2026 update, Section 4.3, read 2026-12-22); its 2025 update had used 3.1%.
 
 | Case | PV of benefits ($ billion) | PV of capital ($ billion) | PV of operating ($ billion) | NPV ($ billion) | Benefit-cost ratio | NPV vs preferred ($ billion) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -517,6 +518,50 @@ the corridor exists.
 - **Not counted:** the study rated Corridor C the most disruptive to other modes, removing travel and transit lanes and limiting
   freight access through Belltown and Uptown, which this model does not slow; bridge openings off-peak; and the trains.
 
+### A 100-year life and car savings (2026-12-22)
+
+Two benefits the main setting leaves out, tested in [roi_2046.py](roi_2046.py) with car miles and cars from
+[car_savings_2046.py](car_savings_2046.py) ([car_savings_2046_lu46_vs_base_split.csv](car_savings_2046_lu46_vs_base_split.csv)).
+
+**A longer life.** Tunnels and stations last far longer than 30 years. USDOT's current guidance (2026 update) still recommends
+no more than 30 years of operation, at 7%, and counts longer-lived assets through a "residual value": the capital cost
+depreciated in a straight line over the asset's life, added to benefits at the end of year 30. We test both that and simply
+running the appraisal for 100 years.
+
+**Car savings.** In the model, the preferred line takes 22,500 car trips a weekday off the road (trips moved to transit, and
+trips no longer made by households that give up a car), about 107,000 vehicle-miles, and leaves households with about 4,000
+fewer cars (1,560 more households without one). At USDOT's $0.56 a mile (fuel, maintenance, tires and mileage depreciation)
+the miles are worth $15.0 million a year; at AAA's 2024 insurance and finance costs ($3,047 a car a year) the cars are worth
+$12.1 million a year. License, registration and taxes ($815 a car) are payments to government and are left out.
+
+| Preferred line, against base_split | PV of benefits ($ billion) | NPV ($ billion) | Benefit-cost ratio |
+| --- | --- | --- | --- |
+| Main (30 years, 7%) | 0.47 | -10.23 | 0.044 |
+| 100 years of operation | 0.54 | -10.24 | 0.050 |
+| Residual value, 60-year life (USDOT method) | 0.92 | -9.78 | 0.086 |
+| Residual value, 100-year life (USDOT method) | 1.10 | -9.60 | 0.103 |
+| Car operating savings | 0.54 | -10.16 | 0.051 |
+| Car operating and ownership savings | 0.60 | -10.11 | 0.056 |
+| 100 years and car savings | 0.68 | -10.10 | 0.063 |
+| Every favourable setting, 100 years and car savings | 3.83 | -13.35 | 0.223 |
+| DT-4 with capital 30% lower, open 2039, zoning, 100 years and car savings | 0.81 | -7.15 | 0.102 |
+
+**Reading it.**
+- **Years after 30 add little at 7%.** A dollar of benefit in 2072 is worth 4.5 cents today, so 70 more years raise the
+  benefits by 15%, and the running costs rise with them. At 3.1% they matter more, which is part of why the favourable
+  setting reaches 0.22.
+- **USDOT's residual value doubles the ratio, but flatters a project like this.** It values the line's remaining life at what
+  the line cost, less wear. That is reasonable when benefits roughly match costs. Here the 100-year appraisal measures what
+  the remaining life actually delivers, about $0.07 billion in present value, against $0.63 billion for the residual value.
+  We treat the 100-year result as the better measure and the residual value as an upper bound.
+- **Car savings add about a quarter to the benefits**, and are generous. The mode-choice model already weighs whatever
+  drivers notice about the cost of driving when they choose transit, so part of these savings is already inside the
+  time benefit. The extra benefit is the part drivers don't notice, such as wear and depreciation, which is somewhere
+  between nothing and the full amount. Households giving up a car probably give up older cars than AAA's new-car figures.
+  The trip lengths are also uncertain: they come from the change in transit riders between each pair of tracts, which
+  varies between cases (6.4 miles for the preferred line, 3.2 for the 9-minute version).
+- **Together they raise the preferred line from 4.4 to 6.3 cents per dollar.** With every favourable setting, 22 cents.
+
 ### Comparison with other studies (2026-12-20)
 
 Economists who have valued urban transit put US rail well short of its cost, though usually not as far short as our 4 to 5
@@ -566,6 +611,51 @@ is one extension, at about $20 billion, where Link and frequent buses already ru
 **Where it is generous:** it adds no cost of raising taxes. Fares are left out on both sides (the running cost is gross of
 fares, and riders' benefits are not net of them), where Severen nets fares out of the operating cost. Winston and Maheshri also leave out construction already paid for, which favours rail, and still find
 losses.
+
+### Metro appraisals in other countries (2026-12-22)
+
+How do appraisals of metro lines elsewhere come out, and what do they do differently? Official business cases often come out
+slightly positive. They don't measure travel time differently from us; they have cheaper construction, more riders, value
+for crowding relief and gentler accounting. Studies made after opening find benefits lower than forecast.
+
+| Project | Before or after building | Benefit-cost ratio | Discount rate, years | Riders | Cost |
+| --- | --- | --- | --- | --- | --- |
+| Ontario Line, Toronto (2019 business case) | Before | 0.76 to 0.88; 0.90 to 0.96 with private delivery | 3.5%, 60 | 389,000 boardings a day | C$9.5 to 11.4 billion, 15.5 km, 15 stations |
+| Surrey Langley SkyTrain, Vancouver (2020 business case) | Before | 1.24 (Canada Line 1.25, Evergreen 1.27) | Not stated in the summary; 30 years | 62,000 weekday boardings | C$3.1 billion |
+| Elizabeth line, London (sponsors' March 2020 estimate) | Before | 1.37 for transport; 1.88 with wider economic benefits | Not checked | Not checked | £18.8 billion funding package |
+| Stockholm Metro, built in the 1950s (Börjesson, Jonsson and Lundberg 2014) | After | 6.5, against keeping trams | 4%, 50 | Not checked | About €0.1 billion per km (2009 prices) |
+| Amsterdam North-South line (Brands, Dixit and van Oort 2020) | After | No ratio; about €22 million a year of travel benefits | None | 4% more transit riders network-wide | Not given in the paper |
+| **Ballard Link, preferred line (this analysis)** | Before | **0.044** | 7%, 30 | 80,900 boardings at its stations | $19.0 to 21.5 billion, 9 new stations |
+
+**How common is a positive result?** A review citing Chapman (2024) reports that 63% of 40 Swedish rail projects had a
+positive net present value at completion or five years after opening, against 86% of road projects (we have read the review,
+not Chapman's paper). Across 2,062 public projects, rail among them, Flyvbjerg and Bester (2021) find that appraisals
+overstate benefit-cost ratios by 50 to 200%.
+
+**What they do differently, roughly in order of how much it matters:**
+1. **Cost.** The Ontario Line costs about C$0.6 to 0.8 billion a station; Ballard Link about $2.1 to 2.4 billion. Stockholm
+   built for about €0.1 billion a km.
+2. **Riders.** The Ontario Line forecasts nearly five times Ballard Link's boardings for about half its cost.
+3. **Crowding and capacity.** Stockholm puts 80% of its benefits on capacity: the metro carried people the trams could not.
+   The Ontario Line counts C$2.25 billion of crowding relief, 30% of its benefits. This analysis does not value crowding. For
+   Ballard Link the gap is smaller than it might be, because splitting today's tunnel's trains by demand handles the 2046
+   riders about as well as the second tunnel (see "Does the second tunnel add train capacity?"), but it is a real gap.
+4. **Accounting.** At the Ontario Line's 3.5% over 60 years, Ballard Link's ratio is 0.098 instead of 0.044
+   ([roi_2046_lu46_vs_base_split.csv](roi_2046_lu46_vs_base_split.csv)). Like us, the Ontario Line keeps the value of time
+   flat and counts no value after its 60 years.
+5. **Wider economic benefits.** They raise the Elizabeth line from 1.37 to 1.88 and Stockholm's traveller benefits by 48%.
+   This analysis counts none (see "What each counts as a benefit" above).
+6. **The comparison.** Stockholm was a city's first rapid transit, against trams. Ballard Link is measured against a 2046
+   network where Link and frequent buses already run.
+
+**The closest method to ours is Amsterdam's**, which measured the North-South line's direct travel benefits after it opened:
+about 6,000 hours saved on a working day from 7am to 7pm, the same order as Ballard Link's 14,764 a weekday. Valued at Dutch
+guidance's €7.62 an hour (against our $27.68), that is about €22 million a year. A new metro line in a city already well
+served by transit yields modest travel-time benefits; our result is not an outlier in that respect.
+
+**Not checked:** Infrastructure Australia's evaluation of Melbourne's Metro Tunnel refused our reader, and Sydney Metro's
+business case summary was not opened. Search summaries give Melbourne 1.1 at 7% before wider economic benefits and 1.5 with
+them, and Sydney 1.53. The UK appraisal rules behind the Elizabeth line figures were not read.
 
 ## Local fit
 
@@ -637,6 +727,15 @@ losses.
 
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
+| Ontario Line: 15.5 km, 15 stations, 389,000 daily boardings; benefit-cost ratio 0.76 to 0.88 (0.90 to 0.96 with P3 delivery); 3.5% discount rate, 60 years, value of time $18.06 (2017) with no growth, no terminal value; crowding benefits $2,253.0 million of $7.4 billion; capital $9.5 to 11.4 billion | Metrolinx, Ontario Line Initial Business Case (July 2019), https://assets.metrolinx.com/image/upload/v1661253822/Documents/Metrolinx/click-here-to-view-the-ontario-line-initial-business-case.pdf | Summary table; Tables 21, 23 and 25 | 2026-12-22 | TODO |
+| Surrey Langley SkyTrain: benefit-cost ratio 1.24 over 30 years (Canada Line 1.25, Evergreen 1.27); $3.1 billion; 62,000 average weekday boardings | TransLink, Surrey Langley SkyTrain Business Case Summary (January 2020), https://surreylangleyskytrain.gov.bc.ca/app/uploads/sites/938/2023/11/2020-01-surrey-langley-skytrain-business-case-summary.pdf | Benefit-Cost Analysis, p. 13; project description (62,000 boardings) | 2026-12-22 | TODO |
+| Elizabeth line: transport benefit-cost ratio 1.37 (March 2020), 1.88 with wider economic benefits; £18.8 billion funding package | UK National Audit Office, Crossrail: a progress update, Summary (July 2021), https://www.nao.org.uk/wp-content/uploads/2021/07/Crossrail-a-progress-update-Summary.pdf | Key facts | 2026-12-22 | TODO |
+| Stockholm Metro, ex-post: benefit-cost ratio 6.5 against a tram alternative; 80% of consumer surplus from capacity; 4%, 50 years; wider economic impacts add 48% to consumer surplus; cost 11 billion (2009) as an expert estimate, 0.1 billion a km | Börjesson, Jonsson and Lundberg, An ex-post CBA for the Stockholm Metro, CTS Working Paper 2013:34 (published in Transportation Research Part A 70, 2014), https://www.transportportal.se/swopec/CTS2013-34.pdf | Abstract; Section 3.2; Section 5.2, Table 3 | 2026-12-22 | TODO |
+| Amsterdam North-South line, ex-post: 6,045 hours saved on a working day 7am to 7pm, at 7.62 an hour; 54,200 a day; about 22 million a year; 4% more ridership | Brands, Dixit and van Oort (2020), EJTIR 20(4), 335-353, https://journals.open.tudelft.nl/ejtir/article/view/4084 | Section 4.5, Table 1; Section 5 | 2026-12-22 | TODO |
+| 63% of 40 Swedish rail projects and 86% of 98 road projects with positive NPV after opening (Chapman 2024b) | Review of project-level and aggregate evidence on transport infrastructure (2025), https://www.sciencedirect.com/org/science/article/pii/S014416472500008X | Search summary only; Chapman's paper not read | 2026-12-22 | TODO |
+| Benefit-cost ratios overestimated by 50 to 200% across 2,062 projects | Flyvbjerg and Bester (2021), The Cost-Benefit Fallacy, Journal of Benefit-Cost Analysis, https://cambridge.org/core/journals/journal-of-benefit-cost-analysis/article/costbenefit-fallacy-why-costbenefit-analysis-is-broken-and-how-to-fix-it/608C8A0D37D38653846B9CF9DBC1DB49 | Abstract (search summary) | 2026-12-22 | TODO |
+| USDOT benefit-cost guidance (2026 update): real discount rate 7% (Section 4.3); no more than 30 years of full operations (4.4); residual value as straight-line depreciation over useful life, added to benefits (6.3); occupancy 1.34 weekday peak, 1.41 off-peak (Table A-3); light-duty vehicle operating cost $0.56 a mile, 2024 dollars, excluding insurance, license, registration, taxes and finance (Table A-4). The 2025 update (November 2024) used 3.1% (Section 4.3) | USDOT, Benefit-Cost Analysis Guidance for Discretionary Grant Programs, 2026 Update (December 2025), https://www.transportation.gov/sites/dot.gov/files/2025-12/Benefit%20Cost%20Analysis%20Guidance%202026%20Update%20(Final).pdf; 2025 Update, https://www.transportation.gov/sites/dot.gov/files/2024-11/Benefit%20Cost%20Analysis%20Guidance%202025%20Update%20%28Final%29.pdf | Sections 4.3, 4.4, 6.3; Tables A-3, A-4 (read in the browser; the server refuses automated downloads) | 2026-12-22 | TODO |
+| New-car ownership costs, 2024: insurance $1,715 a year, finance $1,332, license, registration and taxes $815, depreciation $4,680; fuel 14.90 cents a mile, maintenance, repair and tires 10.13 cents; five years and 75,000 miles | AAA, Your Driving Costs 2024 fact sheet, https://newsroom.aaa.com/wp-content/uploads/2024/09/YDC_Fact-Sheet-FINAL-9.2024.pdf | Category costs, page 1 | 2026-12-22 | TODO |
 | Ballard Link: $3 billion of cost savings identified; Seattle Center segment funded, opening 2042 (from 2039); Market Street by 2042 if about $1 billion of savings or capacity by 2030 and funding by 2033, otherwise around 2060; permitting reform and longer bond terms among the tools | Sound Transit, "Next steps on the Ballard Link Extension" (31 July 2026), https://www.soundtransit.org/blog/platform/next-steps-ballard-link-extension | Whole post | 2026-12-21 | TODO |
 | Proposed Board direction: a CEO report on delivery models, permitting reform, right-of-way, financing (including value capture) and technology such as automation; a plan with confirmed cost savings by 1 June 2027; a request for information on cost-saving or faster-delivery ideas before December 2026. These are proposed amendments; which were adopted is not checked | Sound Transit, Proposed Board member Amendments to Resolution No. R2026-11 (May 28, 2026 Board meeting), https://www.soundtransit.org/st_sharepoint/download/sites/PRDA/ActiveDocuments/Proposed%20Board%20member%20Amendments%20to%20Resolution%20No.%20R2026-11.pdf | Amendment 2 (Section 8); Amendment 9; Attachment C, Sections 1 and 2 | 2026-12-21 | TODO |
 | Station design recommendations: simple station boxes, stations as shallow as possible, cut-and-cover stations, standard designs, in-house staff; "expensive projects' costs are largely tied up in stations"; tolerating more surface disruption to build faster | Transit Costs Project, Transit Costs Project Final Report (NYU Marron Institute, updated 11 February 2023), https://transitcosts.com/Final-Report/ | Sections 2.3, 2.7 and 2.8 (HTML version) | 2026-12-21 | TODO |
