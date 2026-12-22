@@ -27,11 +27,13 @@ code: [npv.py, counted_riders_check.py, diagrams.py]
 
 **Corrected 2026-12-21.** The first draft counted the time riders spend getting on and off as time these fixes could recover. They cannot. Taking it off lowers all five together from +$7.4 million to −$2.8 million, and 3rd Ave from +$8.2 million to +$3.5 million. The advice on Avalon Way, Westlake Ave and Blanchard and Lenora changed as a result.
 
+**Also corrected 2026-12-21.** We had missed that most of Blanchard and Lenora already has bus and turn lanes from 6 to 9 a.m. and 3 to 7 p.m., by City records. Our value for that fix, and so for all five together, is too high; we have not recalculated it. That fix already cost more than it returned, so the advice stands.
+
 ## Recommendation
 
 1. **Fix 3rd Ave first.** The City and Metro should pay for signal changes and faster boarding between Columbia St and Virginia St. It helps 15 other Metro routes as well as the C Line, and pays off if it recovers a little over a quarter of the time lost there to traffic and signals. At our high cost of $12.2 million it would lose about $7.4 million at half recovered, so scope it tightly.
 2. **Study a buses-first signal at the West Seattle Bridge exit to SR 99.** Build it only if the study finds it safe and able to recover about 40% of the time buses lose there northbound. Little of that loss is boarding, so the correction barely changes it.
-3. **Do not build Avalon Way, Westlake Ave or Blanchard and Lenora for this reason alone.** At half the lost time recovered they cost more than they return, even at our low cost. Most of the time lost there is boarding. Blanchard and Lenora deserve a second look with Route 62, which uses those streets but is not counted here.
+3. **Do not build Avalon Way, Westlake Ave or Blanchard and Lenora for this reason alone.** At half the lost time recovered they cost more than they return, even at our low cost. Most of the time lost there is boarding. Blanchard and Lenora already have rush-hour bus lanes, so the open question there is longer hours, not new lanes.
 4. **Do not widen the ramp to SR 99.** It would return about 16 cents per dollar.
 
 ## Finding
@@ -120,6 +122,7 @@ Net value of all five fixes and of the first two, at the middle cost with half t
 | Denny Way bus lane results | Seattle Department of Transportation, 9 December 2026, https://sdotblog.seattle.gov/2026/12/09/denny-way-bus-lane-travel-data/ | Travel times | 2026-12-21 | TODO |
 | West Seattle Link due to open in 2035, not 2032 | Sound Transit, 13 August 2026, https://content.govdelivery.com/accounts/WASOUND/bulletins/424e15a | Opening date | 2026-12-21 | TODO |
 | West Seattle bus routes not changed until Ballard Link opens in 2039 | Seattle Transit Blog, 17 December 2024, https://seattletransitblog.com/2024/12/17/ridership-patterns-for-rapidride-h-line/ | July 2024 town hall | 2026-12-21 | TODO |
+| Bus lanes already on Blanchard and Lenora, and their hours | Seattle Department of Transportation, Transit Lanes, https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Transit_Lanes/FeatureServer/1 | BlockName, ClassAndTiming, GPRestrictedTimes | 2026-12-21 | TODO |
 | Ramp and exit lane lengths | OpenStreetMap contributors (ODbL), https://www.openstreetmap.org | ramp_sketch.py in the market share analysis | 2026-12-21 | TODO |
 | 3rd Ave has boarding through all doors | TODO: from a search summary, not opened | TODO | 2026-12-21 | TODO |
 | Optimal strategies assignment | Spiess and Florian (1989), https://doi.org/10.1016/0191-2615(89)90034-9 | TODO page (paper not opened) | 2026-12-21 | TODO |
