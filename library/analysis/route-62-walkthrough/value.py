@@ -10,8 +10,8 @@ yardstick. Costs are paid in 2028, benefits run 30 years from 2029, all discount
 growth in riders, no value for reliability, and no cost to drivers is counted. Writes value.csv and value_cases.csv.
 
 The C Line and Route 40 use Blanchard and Lenora too. joint_blanchard_lenora.csv adds the C Line work's benefits there (npv.csv, counted
-riders, half recovered, West Seattle buses changing in 2039) to Route 62's, for one project at the dearer of the two costs. The C Line
-work did not take off boarding, so it is shown as published and with Route 62's boarding share taken off.
+riders, half recovered, West Seattle buses changing in 2039) to Route 62's, for one project at the dearer of the two costs. Both leave out
+boarding, each with its own estimate; "quicker boarding" uses the C Line work's case of 1.5 seconds a rider for its part only.
 """
 from pathlib import Path
 
@@ -99,17 +99,16 @@ def main():
     o.round(2).to_csv(HERE / "value.csv", index=False, lineterminator="\n")
     c.round(2).to_csv(HERE / "value_cases.csv", index=False, lineterminator="\n")
     v = pd.read_csv(CLINE)
-    v = v[v.fix.str.startswith("Blanchard") & (v.riders_from == "counted riders") & v.future.str.contains("2039") & (v.lost_time_recovered_pct == 50)]
-    keep = o.rider_hours_lost_not_boarding[0] / o.rider_hours_lost[0]
+    v = v[v.fix.str.startswith("Blanchard") & v.riders_from.isin(["counted riders", "counted riders, quicker boarding"]) & v.future.str.contains("2039") & (v.lost_time_recovered_pct == 50)]
     rows = []
     for rate in (.07, .031):
         for level in ("low", "middle", "high"):
-            q = v[(v.cost == level) & ((v.discount_rate - rate).abs() < .002)].iloc[0]
             w = c[(c.fix == o.fix[0]) & (c.recovery == "main") & (c.cost == level) & (c.discount_rate == rate)].iloc[0]
-            tot = max(q.costs_million, w.costs_million)
-            for how, k in (("as published", 1), ("less boarding", keep)):
-                rows.append([rate, level, how, q.benefits_million * k, w.benefits_million, tot, q.benefits_million * k + w.benefits_million - tot, (q.benefits_million * k + w.benefits_million) / tot])
-    j = pd.DataFrame(rows, columns=["discount_rate", "cost", "c_line_basis", "c_line_and_others_benefits_million", "route_62_benefits_million", "costs_million", "npv_million", "benefit_cost"])
+            for how, basis in (("main", "counted riders"), ("quicker boarding", "counted riders, quicker boarding")):
+                q = v[(v.cost == level) & ((v.discount_rate - rate).abs() < .002) & (v.riders_from == basis)].iloc[0]
+                tot, ben = max(q.costs_million, w.costs_million), q.benefits_million + w.benefits_million
+                rows.append([rate, level, how, q.benefits_million, w.benefits_million, tot, ben - tot, ben / tot])
+    j = pd.DataFrame(rows, columns=["discount_rate", "cost", "c_line_boarding", "c_line_and_others_benefits_million", "route_62_benefits_million", "costs_million", "npv_million", "benefit_cost"])
     j.round(2).to_csv(HERE / "joint_blanchard_lenora.csv", index=False, lineterminator="\n")
     print(j.round(2).to_string())
     print(o.drop(columns="cost_basis").round(2).T.to_string())

@@ -14,7 +14,7 @@ code: [street_inventory.py, value.py, diagram.py]
 ## Bottom line
 
 - **Question:** Why is Route 62 slow and late between downtown and Wallingford, and what is worth fixing?
-- **Answer so far:** No single choke point explains it. Three modest fixes about pay for themselves: bus lanes up to the Fremont Bridge, signal priority on Dexter Ave, and signals and stops on Stone Way. Bus lanes on Blanchard and Lenora streets pay off only as one project that also serves the C Line and Route 40.
+- **Answer so far:** No single choke point explains it. Three modest fixes about pay for themselves: bus lanes up to the Fremont Bridge, signal priority on Dexter Ave, and signals and stops on Stone Way. Bus lanes on Blanchard and Lenora streets come close to paying off only as one low-cost project that also serves the C Line and Route 40.
 - **How sure we are:** Low. Benefits and costs are so close that a modest error in either flips the answer.
 - **Still open:** Where exactly buses wait. That needs Metro's bus location records or time on the street.
 
@@ -39,6 +39,8 @@ code: [street_inventory.py, value.py, diagram.py]
 
 ### What each fix is worth
 
+**Corrected 2026-12-21:** the shared project first showed $1.05 per dollar. That borrowed Route 62's boarding share for the C Line and Route 40; their own is higher.
+
 | Fix | Cost to build (range) | Value less cost, 30 years at 7% | Value per $1 |
 | --- | --- | --- | --- |
 | Dexter Ave, Mercer St to the bridge: signal priority | $1.0 million ($0.4 to $1.7 million) | +$0.1 million | $1.10 |
@@ -46,7 +48,7 @@ code: [street_inventory.py, value.py, diagram.py]
 | Fremont and Stone Way: signal priority, fewer stops | $1.7 million ($0.6 to $3.3 million) | $0 | $1.00 |
 | Dexter Ave, Denny Way to Mercer St: bus lanes | $2.2 million ($0.9 to $3.6 million) | −$0.9 million | $0.67 |
 | Blanchard and Lenora: bus lanes, counting Route 62 only | $2.7 million ($1.7 to $3.7 million) | −$1.2 million | $0.63 |
-| **Blanchard and Lenora: one project for Routes 62 and 40 and the C Line** | same | **+$0.2 million** | **$1.05** |
+| **Blanchard and Lenora: one project for Routes 62 and 40 and the C Line** | same | **−$0.3 million** | **$0.91** |
 
 - We assume bus lanes recover half of the lost time that is not boarding, and signals and stops a quarter.
 - All five, without sharing: $9.3 million to build, and $1.9 million more than they return. If we recover half again as much time, they come out $3.0 million ahead; if half as much, $6.7 million behind. [value_cases.csv](value_cases.csv) has the range.
@@ -54,16 +56,15 @@ code: [street_inventory.py, value.py, diagram.py]
 
 ### What to do
 
-1. **Join Blanchard and Lenora into one project.** We found it did not pay for the C Line alone. The [C Line work](../c-line-bus-priority/README.md) left Route 62 out because it stops at different stops on the same streets. The City already lists this corridor as a candidate.
-2. **Extend the bus lanes to the Fremont Bridge.** It helps four routes. Start with paint, which is the low end of the cost.
-3. **Add signal priority to work already planned for Dexter Ave.** The City's 2026 draft levy plan has a signal at Dexter & John in advance design and lists Dexter for safety work. Sharing that work should cost less than a separate project.
+1. **Extend the bus lanes to the Fremont Bridge.** It helps four routes. Start with paint, which is the low end of the cost.
+2. **Add signal priority to work already planned for Dexter Ave.** The City's 2026 draft levy plan has a signal at Dexter & John in advance design and lists Dexter for safety work. Sharing that work should cost less than a separate project.
+3. **Treat Blanchard and Lenora as one project, and only at low cost.** At our low cost of $1.7 million it returns $1.46 per dollar across all three routes; at the middle cost it falls short ([joint_blanchard_lenora.csv](joint_blanchard_lenora.csv)). The City already lists this corridor as a candidate.
 4. **Do not lead with bus lanes on Dexter from Denny Way to Mercer St.** They lose money unless about 75% of the time is recovered.
 
 ## Limitations
 
-- **The C Line figures did not take off boarding time; these do.** So the two are not directly comparable, and the C Line's published value is probably too high. The $1.05 above takes boarding off both, using Route 62's share.
 - **Delay is only known between timetable checkpoints.** Metro spreads scheduled time evenly between them, so the split between the bridge and the rest of Dexter is approximate.
-- **Boarding is estimated,** at 3 seconds a rider and 10 seconds a stop. These are our assumptions.
+- **Boarding is estimated,** at 3 seconds a rider and 10 seconds a stop. These are our assumptions. With quicker boarding on the C Line and Route 40, the shared project returns $1.04 per dollar.
 - **Costs are ours,** from a few Seattle projects, not from engineers.
 - **Not counted:** fewer late buses, new riders, longer walks if stops are removed, delay to drivers, lost parking.
 - **Bus-hour savings are real only if Metro shortens its timetable.**

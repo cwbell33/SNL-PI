@@ -26,7 +26,7 @@ def main():
     shape = [p for p in json.loads((HERE / "raw" / "shapes.json").read_text())["0"] if p[0] < 47.665]
     v = pd.read_csv(HERE / "value.csv")
     j = pd.read_csv(HERE / "joint_blanchard_lenora.csv")
-    j = j[(j.discount_rate == .07) & (j.cost == "middle") & (j.c_line_basis == "less boarding")].iloc[0]
+    j = j[(j.discount_rate == .07) & (j.cost == "middle") & (j.c_line_boarding == "main")].iloc[0]
     fig, ax = plt.subplots(figsize=(11, 8), dpi=150)
     k = .672  # a degree east over a degree north here
     X = lambda b: (b + 122.35) * k
@@ -57,7 +57,7 @@ def main():
     ax.set(xlim=(-.0055, .0580), ylim=(47.6070, 47.6655))
     ax.set_aspect("equal")
     ax.axis("off")
-    fig.suptitle("Route 62: three of five fixes about break even; Blanchard and Lenora only if shared", x=.03, y=.975, ha="left", fontsize=13.5, fontweight="bold")
+    fig.suptitle("Route 62: three of five fixes about break even; Blanchard and Lenora fall short even if shared", x=.03, y=.975, ha="left", fontsize=13.5, fontweight="bold")
     fig.text(.03, .02, "Thicker line: more rider hours lost. Value uses 30 years at 7%; middle cost estimates by the institute, not engineers. Blue: about even or better; red: costs more than it returns.\n"
              "January 2027 timetable; riders counted March to August 2026. North is up; simplified, to scale. Sources: King County Metro, Seattle Transit Blog, value.csv.", fontsize=8, color="#666666")
     fig.subplots_adjust(left=.02, right=.985, top=.94, bottom=.07)

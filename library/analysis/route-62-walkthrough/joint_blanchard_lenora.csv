@@ -1,13 +1,13 @@
-discount_rate,cost,c_line_basis,c_line_and_others_benefits_million,route_62_benefits_million,costs_million,npv_million,benefit_cost
-0.07,low,as published,2.04,2.11,2.07,2.08,2.0
-0.07,low,less boarding,1.41,2.11,2.07,1.44,1.7
-0.07,middle,as published,2.04,2.11,3.33,0.82,1.24
-0.07,middle,less boarding,1.41,2.11,3.33,0.18,1.05
-0.07,high,as published,2.04,2.11,4.6,-0.45,0.9
-0.07,high,less boarding,1.41,2.11,4.6,-1.08,0.76
-0.03,low,as published,2.93,3.29,2.3,3.92,2.7
-0.03,low,less boarding,2.02,3.29,2.3,3.01,2.31
-0.03,middle,as published,2.93,3.29,3.7,2.51,1.68
-0.03,middle,less boarding,2.02,3.29,3.7,1.6,1.43
-0.03,high,as published,2.93,3.29,5.11,1.11,1.22
-0.03,high,less boarding,2.02,3.29,5.11,0.2,1.04
+discount_rate,cost,c_line_boarding,c_line_and_others_benefits_million,route_62_benefits_million,costs_million,npv_million,benefit_cost
+0.07,low,main,0.92,2.11,2.07,0.96,1.46
+0.07,low,quicker boarding,1.36,2.11,2.07,1.4,1.68
+0.07,middle,main,0.92,2.11,3.33,-0.3,0.91
+0.07,middle,quicker boarding,1.36,2.11,3.33,0.14,1.04
+0.07,high,main,0.92,2.11,4.6,-1.57,0.66
+0.07,high,quicker boarding,1.36,2.11,4.6,-1.13,0.75
+0.03,low,main,1.34,3.29,2.3,2.33,2.01
+0.03,low,quicker boarding,1.98,3.29,2.3,2.97,2.29
+0.03,middle,main,1.34,3.29,3.7,0.92,1.25
+0.03,middle,quicker boarding,1.98,3.29,3.7,1.56,1.42
+0.03,high,main,1.34,3.29,5.11,-0.48,0.91
+0.03,high,quicker boarding,1.98,3.29,5.11,0.16,1.03
