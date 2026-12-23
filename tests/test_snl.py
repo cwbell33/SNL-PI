@@ -388,6 +388,20 @@ class Checks(unittest.TestCase):
         rules = (Path(__file__).resolve().parent.parent / ".gitignore").read_text(encoding="utf-8")
         self.assertIn("\nraw/", rules)
 
+    def test_folders_with_only_restored_data_are_skipped(self):
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        self.put(".gitignore", "raw/\n__pycache__/\n")
+        self.put("library/datasets/elsewhere/raw/full.csv", "route,riders\n7,1\n")
+        self.put("library/datasets/elsewhere/__pycache__/fetch.pyc", "x")
+        self.assertEqual(self.errors(), "")
+        # Anything that could be committed makes it a contribution again.
+        self.put("library/datasets/elsewhere/riders.csv", "route,riders\n7,1\n")
+        self.assertIn("library/datasets/elsewhere: missing README.md", self.errors())
+        (self.root / "library/datasets/elsewhere/riders.csv").unlink()
+        subprocess.run(["git", "-C", str(self.root), "add", "-f", "library/datasets/elsewhere/raw/full.csv"],
+                       check=True)
+        self.assertIn("library/datasets/elsewhere: missing README.md", self.errors())
+
     # Agent setup for new members
 
     def test_setup_prompt_points_to_a_real_skill(self):
