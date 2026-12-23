@@ -978,6 +978,13 @@ def entries(root):
                 yield stage, folder
 
 
+def only_restored_data(root, folder, files):
+    """True if a folder holds a raw/ folder and nothing that could be committed. Restoring the big
+    inputs, or switching branches, leaves such folders behind for work on other branches."""
+    inside = folder.relative_to(root).as_posix() + "/"
+    return (folder / "raw").is_dir() and not any(name.startswith(inside) for name in files)
+
+
 def skill_files(root, top):
     base = root / top / "skills"
     return {p.relative_to(base).as_posix(): read(p).replace("\r\n", "\n")
@@ -1094,9 +1101,12 @@ def check(root, trusted_people=None, gaps=None):
             errors.append(f"governance/contributors.json: '{handle}': {problem}")
     errors.extend(way_problems(root))
     check_codeowners(root, people, errors)
+    files = repo_files(root)
     for stage, folder in entries(root):
         if folder.is_symlink():
             errors.append(f"{folder.name}: links are not allowed")
+        elif only_restored_data(root, folder, files):
+            continue
         elif stage == "public":
             check_publication(root, folder, people, errors)
         else:
@@ -1113,7 +1123,6 @@ def check(root, trusted_people=None, gaps=None):
             errors.append(f"library/{path.name}: unknown folder; use one of {', '.join(TYPES.values())}")
     if skill_files(root, ".claude") != skill_files(root, ".agents"):
         errors.append(".agents/skills: differs from .claude/skills; run 'python tools/snl.py sync-skills'")
-    files = repo_files(root)
     check_names(files, errors)
     for rel in files:
         scan_file(root, rel, errors)
