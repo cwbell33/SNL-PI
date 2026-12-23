@@ -1,0 +1,148 @@
+case,setting,capital_billion,transit_riders_hours_per_weekday,drivers_hours_per_weekday,ballard_station_weekday_boardings,sound_transit_2046_at_those_stations,pv_benefits_billion,pv_capital_billion,pv_operating_billion,npv_billion,benefit_cost_ratio,break_even_hours_per_weekday
+"Ballard Link, every 6 minutes (Sound Transit's plan)",main,19.0 to 21.5,14764,446.8,80905,95400,0.473,10.141,0.562,-10.229,0.044,343883
+"Ballard Link, every 6 minutes (Sound Transit's plan)",capital at low end,19.0 to 21.5,14764,446.8,80905,95400,0.473,9.515,0.562,-9.603,0.047,323771
+"Ballard Link, every 6 minutes (Sound Transit's plan)",capital at high end,19.0 to 21.5,14764,446.8,80905,95400,0.473,10.767,0.562,-10.855,0.042,363995
+"Ballard Link, every 6 minutes (Sound Transit's plan)",3.1% discount rate,19.0 to 21.5,14764,446.8,80905,95400,1.288,14.753,1.53,-14.995,0.079,192237
+"Ballard Link, every 6 minutes (Sound Transit's plan)",60 years,19.0 to 21.5,14764,446.8,80905,95400,0.536,10.141,0.636,-10.241,0.05,306051
+"Ballard Link, every 6 minutes (Sound Transit's plan)",with weekends,19.0 to 21.5,14764,446.8,80905,95400,0.584,10.141,0.562,-10.119,0.055,278776
+"Ballard Link, every 6 minutes (Sound Transit's plan)",Sound Transit 2046 demand,19.0 to 21.5,14764,446.8,80905,95400,0.558,10.141,0.562,-10.145,0.052,291633
+"Ballard Link, every 6 minutes (Sound Transit's plan)",drivers low,19.0 to 21.5,14764,111.7,80905,95400,0.463,10.141,0.562,-10.24,0.043,343883
+"Ballard Link, every 6 minutes (Sound Transit's plan)",drivers high,19.0 to 21.5,14764,1228.8,80905,95400,0.498,10.141,0.562,-10.205,0.047,343883
+"Ballard Link, every 6 minutes (Sound Transit's plan)","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",19.0 to 21.5,14764,1228.8,80905,95400,2.759,14.753,2.142,-14.136,0.163,97940
+"Ballard Link, every 6 minutes (Sound Transit's plan)",100 years of operation,19.0 to 21.5,14764,446.8,80905,95400,0.544,10.141,0.646,-10.243,0.05,301408
+"Ballard Link, every 6 minutes (Sound Transit's plan)","residual value after 30 years, 60-year life (USDOT method)",19.0 to 21.5,14764,446.8,80905,95400,0.924,10.141,0.562,-9.779,0.086,176196
+"Ballard Link, every 6 minutes (Sound Transit's plan)","residual value after 30 years, 100-year life (USDOT method)",19.0 to 21.5,14764,446.8,80905,95400,1.104,10.141,0.562,-9.599,0.103,147438
+"Ballard Link, every 6 minutes (Sound Transit's plan)",car operating savings (USDOT $0.56 a mile),19.0 to 21.5,14764,446.8,80905,95400,0.541,10.141,0.562,-10.162,0.051,301061
+"Ballard Link, every 6 minutes (Sound Transit's plan)",car operating and ownership savings,19.0 to 21.5,14764,446.8,80905,95400,0.595,10.141,0.562,-10.108,0.056,273608
+"Ballard Link, every 6 minutes (Sound Transit's plan)","100 years, car operating and ownership savings",19.0 to 21.5,14764,446.8,80905,95400,0.684,10.141,0.646,-10.103,0.063,239813
+"Ballard Link, every 6 minutes (Sound Transit's plan)","favourable, 100 years, car operating and ownership savings",19.0 to 21.5,14764,1228.8,80905,95400,3.83,14.753,2.43,-13.353,0.223,71757
+"Ballard Link, every 6 minutes (Sound Transit's plan)",3.5% over 60 years (the Ontario Line business case's settings),19.0 to 21.5,14764,446.8,80905,95400,1.567,14.18,1.861,-14.474,0.098,155686
+"Ballard Link, every 6 minutes (Sound Transit's plan)",capital 15% lower,19.0 to 21.5,14764,446.8,80905,95400,0.473,8.62,0.562,-8.708,0.052,295010
+"Ballard Link, every 6 minutes (Sound Transit's plan)",capital 30% lower,19.0 to 21.5,14764,446.8,80905,95400,0.473,7.098,0.562,-7.187,0.062,246137
+"Ballard Link, every 6 minutes (Sound Transit's plan)",open 2039 (built 2032 to 2038),19.0 to 21.5,14764,446.8,80905,95400,0.58,11.116,0.689,-11.225,0.049,309605
+"Ballard Link, every 6 minutes (Sound Transit's plan)",zoning near stations (riders' hours x1.087),19.0 to 21.5,14764,446.8,80905,95400,0.515,10.141,0.562,-10.188,0.048,316349
+"Ballard Link, every 6 minutes (Sound Transit's plan)","package: capital 30% lower, open 2039, zoning",19.0 to 21.5,14764,446.8,80905,95400,0.63,7.781,0.689,-7.839,0.074,204356
+"Ballard Link, every 6 minutes (Sound Transit's plan)","package, 100 years, car operating and ownership savings",19.0 to 21.5,14764,446.8,80905,95400,0.911,7.781,0.792,-7.662,0.106,143121
+"Ballard Link, every 9 minutes",main,19.0 to 21.5,9042,287.6,74464,95400,0.29,10.141,0.562,-10.412,0.027,343883
+"Ballard Link, every 9 minutes",capital at low end,19.0 to 21.5,9042,287.6,74464,95400,0.29,9.515,0.562,-9.786,0.029,323771
+"Ballard Link, every 9 minutes",capital at high end,19.0 to 21.5,9042,287.6,74464,95400,0.29,10.767,0.562,-11.038,0.026,363995
+"Ballard Link, every 9 minutes",3.1% discount rate,19.0 to 21.5,9042,287.6,74464,95400,0.79,14.753,1.53,-15.493,0.049,192237
+"Ballard Link, every 9 minutes",60 years,19.0 to 21.5,9042,287.6,74464,95400,0.329,10.141,0.636,-10.448,0.03,306051
+"Ballard Link, every 9 minutes",with weekends,19.0 to 21.5,9042,287.6,74464,95400,0.358,10.141,0.562,-10.345,0.033,278776
+"Ballard Link, every 9 minutes",Sound Transit 2046 demand,19.0 to 21.5,9042,287.6,74464,95400,0.372,10.141,0.562,-10.331,0.035,268418
+"Ballard Link, every 9 minutes",drivers low,19.0 to 21.5,9042,71.9,74464,95400,0.284,10.141,0.562,-10.419,0.027,343883
+"Ballard Link, every 9 minutes",drivers high,19.0 to 21.5,9042,787.2,74464,95400,0.306,10.141,0.562,-10.397,0.029,343883
+"Ballard Link, every 9 minutes","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",19.0 to 21.5,9042,787.2,74464,95400,1.842,14.753,2.142,-15.053,0.109,90143
+"Ballard Link, every 9 minutes",100 years of operation,19.0 to 21.5,9042,287.6,74464,95400,0.334,10.141,0.646,-10.453,0.031,301408
+"Ballard Link, every 9 minutes","residual value after 30 years, 60-year life (USDOT method)",19.0 to 21.5,9042,287.6,74464,95400,0.741,10.141,0.562,-9.962,0.069,134770
+"Ballard Link, every 9 minutes","residual value after 30 years, 100-year life (USDOT method)",19.0 to 21.5,9042,287.6,74464,95400,0.921,10.141,0.562,-9.782,0.086,108402
+"Ballard Link, every 9 minutes",car operating savings (USDOT $0.56 a mile),19.0 to 21.5,9042,287.6,74464,95400,0.306,10.141,0.562,-10.397,0.029,326145
+"Ballard Link, every 9 minutes",car operating and ownership savings,19.0 to 21.5,9042,287.6,74464,95400,0.317,10.141,0.562,-10.386,0.03,315076
+"Ballard Link, every 9 minutes","100 years, car operating and ownership savings",19.0 to 21.5,9042,287.6,74464,95400,0.364,10.141,0.646,-10.423,0.034,276158
+"Ballard Link, every 9 minutes","favourable, 100 years, car operating and ownership savings",19.0 to 21.5,9042,787.2,74464,95400,2.257,14.753,2.43,-14.926,0.131,74820
+"to Seattle Center only, every 6 minutes",main,TODO (not published),10787,348.1,67160,75600,0.347,,0.562,,,
+"to Seattle Center only, every 6 minutes",capital at low end,TODO (not published),10787,348.1,67160,75600,0.347,,0.562,,,
+"to Seattle Center only, every 6 minutes",capital at high end,TODO (not published),10787,348.1,67160,75600,0.347,,0.562,,,
+"to Seattle Center only, every 6 minutes",3.1% discount rate,TODO (not published),10787,348.1,67160,75600,0.943,,1.53,,,
+"to Seattle Center only, every 6 minutes",60 years,TODO (not published),10787,348.1,67160,75600,0.392,,0.636,,,
+"to Seattle Center only, every 6 minutes",with weekends,TODO (not published),10787,348.1,67160,75600,0.428,,0.562,,,
+"to Seattle Center only, every 6 minutes",Sound Transit 2046 demand,TODO (not published),10787,348.1,67160,75600,0.39,,0.562,,,
+"to Seattle Center only, every 6 minutes",drivers low,TODO (not published),10787,87.1,67160,75600,0.338,,0.562,,,
+"to Seattle Center only, every 6 minutes",drivers high,TODO (not published),10787,955.3,67160,75600,0.365,,0.562,,,
+"to Seattle Center only, every 6 minutes","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",TODO (not published),10787,955.3,67160,75600,1.934,,2.142,,,
+"to Seattle Center only, every 6 minutes",100 years of operation,TODO (not published),10787,348.1,67160,75600,0.399,,0.646,,,
+"to Seattle Center only, every 6 minutes","residual value after 30 years, 60-year life (USDOT method)",TODO (not published),10787,348.1,67160,75600,0.347,,0.562,,,
+"to Seattle Center only, every 6 minutes","residual value after 30 years, 100-year life (USDOT method)",TODO (not published),10787,348.1,67160,75600,0.347,,0.562,,,
+"to Seattle Center only, every 6 minutes",car operating savings (USDOT $0.56 a mile),TODO (not published),10787,348.1,67160,75600,0.4,,0.562,,,
+"to Seattle Center only, every 6 minutes",car operating and ownership savings,TODO (not published),10787,348.1,67160,75600,0.446,,0.562,,,
+"to Seattle Center only, every 6 minutes","100 years, car operating and ownership savings",TODO (not published),10787,348.1,67160,75600,0.513,,0.646,,,
+"to Seattle Center only, every 6 minutes","favourable, 100 years, car operating and ownership savings",TODO (not published),10787,955.3,67160,75600,2.74,,2.43,,,
+"stub from Westlake, every 6 minutes",main,17.4 to 21.1,7520,250.8,69981,72000,0.242,9.64,0.562,-9.96,0.024,327793
+"stub from Westlake, every 6 minutes",capital at low end,17.4 to 21.1,7520,250.8,69981,72000,0.242,8.713,0.562,-9.034,0.026,298027
+"stub from Westlake, every 6 minutes",capital at high end,17.4 to 21.1,7520,250.8,69981,72000,0.242,10.566,0.562,-10.887,0.022,357559
+"stub from Westlake, every 6 minutes",3.1% discount rate,17.4 to 21.1,7520,250.8,69981,72000,0.658,14.024,1.53,-14.896,0.042,183636
+"stub from Westlake, every 6 minutes",60 years,17.4 to 21.1,7520,250.8,69981,72000,0.274,9.64,0.636,-10.002,0.027,291829
+"stub from Westlake, every 6 minutes",with weekends,17.4 to 21.1,7520,250.8,69981,72000,0.298,9.64,0.562,-9.904,0.029,265733
+"stub from Westlake, every 6 minutes",Sound Transit 2046 demand,17.4 to 21.1,7520,250.8,69981,72000,0.249,9.64,0.562,-9.953,0.024,318601
+"stub from Westlake, every 6 minutes",drivers low,17.4 to 21.1,7520,62.7,69981,72000,0.236,9.64,0.562,-9.966,0.023,327793
+"stub from Westlake, every 6 minutes",drivers high,17.4 to 21.1,7520,685.8,69981,72000,0.255,9.64,0.562,-9.947,0.025,327793
+"stub from Westlake, every 6 minutes","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",17.4 to 21.1,7520,685.8,69981,72000,1.235,14.024,2.142,-14.932,0.076,107408
+"stub from Westlake, every 6 minutes",100 years of operation,17.4 to 21.1,7520,250.8,69981,72000,0.278,9.64,0.646,-10.008,0.027,287415
+"stub from Westlake, every 6 minutes","residual value after 30 years, 60-year life (USDOT method)",17.4 to 21.1,7520,250.8,69981,72000,0.67,9.64,0.562,-9.532,0.066,118299
+"stub from Westlake, every 6 minutes","residual value after 30 years, 100-year life (USDOT method)",17.4 to 21.1,7520,250.8,69981,72000,0.841,9.64,0.562,-9.361,0.082,94214
+"stub from Westlake, every 6 minutes",car operating savings (USDOT $0.56 a mile),17.4 to 21.1,7520,250.8,69981,72000,0.26,9.64,0.562,-9.942,0.025,305176
+"stub from Westlake, every 6 minutes",car operating and ownership savings,17.4 to 21.1,7520,250.8,69981,72000,0.282,9.64,0.562,-9.92,0.028,280683
+"stub from Westlake, every 6 minutes","100 years, car operating and ownership savings",17.4 to 21.1,7520,250.8,69981,72000,0.325,9.64,0.646,-9.962,0.032,246108
+"stub from Westlake, every 6 minutes","favourable, 100 years, car operating and ownership savings",17.4 to 21.1,7520,685.8,69981,72000,1.6,14.024,2.43,-14.854,0.097,84373
+"stub from Westlake, other lines split by demand",main,17.4 to 21.1,8496,259.7,69819,72000,0.273,9.64,0.562,-9.93,0.027,327793
+"stub from Westlake, other lines split by demand",capital at low end,17.4 to 21.1,8496,259.7,69819,72000,0.273,8.713,0.562,-9.003,0.029,298027
+"stub from Westlake, other lines split by demand",capital at high end,17.4 to 21.1,8496,259.7,69819,72000,0.273,10.566,0.562,-10.856,0.024,357559
+"stub from Westlake, other lines split by demand",3.1% discount rate,17.4 to 21.1,8496,259.7,69819,72000,0.742,14.024,1.53,-14.813,0.048,183636
+"stub from Westlake, other lines split by demand",60 years,17.4 to 21.1,8496,259.7,69819,72000,0.308,9.64,0.636,-9.968,0.03,291829
+"stub from Westlake, other lines split by demand",with weekends,17.4 to 21.1,8496,259.7,69819,72000,0.336,9.64,0.562,-9.866,0.033,265733
+"stub from Westlake, other lines split by demand",Sound Transit 2046 demand,17.4 to 21.1,8496,259.7,69819,72000,0.281,9.64,0.562,-9.921,0.028,317863
+"stub from Westlake, other lines split by demand",drivers low,17.4 to 21.1,8496,65.0,69819,72000,0.266,9.64,0.562,-9.936,0.026,327793
+"stub from Westlake, other lines split by demand",drivers high,17.4 to 21.1,8496,707.1,69819,72000,0.286,9.64,0.562,-9.916,0.028,327793
+"stub from Westlake, other lines split by demand","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",17.4 to 21.1,8496,707.1,69819,72000,1.388,14.024,2.142,-14.778,0.086,107159
+"stub from Westlake, other lines split by demand",100 years of operation,17.4 to 21.1,8496,259.7,69819,72000,0.313,9.64,0.646,-9.973,0.03,287415
+"stub from Westlake, other lines split by demand","residual value after 30 years, 60-year life (USDOT method)",17.4 to 21.1,8496,259.7,69819,72000,0.701,9.64,0.562,-9.501,0.069,127462
+"stub from Westlake, other lines split by demand","residual value after 30 years, 100-year life (USDOT method)",17.4 to 21.1,8496,259.7,69819,72000,0.872,9.64,0.562,-9.33,0.085,102424
+"stub from Westlake, other lines split by demand",car operating savings (USDOT $0.56 a mile),17.4 to 21.1,8496,259.7,69819,72000,0.3,9.64,0.562,-9.902,0.029,297961
+"stub from Westlake, other lines split by demand",car operating and ownership savings,17.4 to 21.1,8496,259.7,69819,72000,0.325,9.64,0.562,-9.877,0.032,275063
+"stub from Westlake, other lines split by demand","100 years, car operating and ownership savings",17.4 to 21.1,8496,259.7,69819,72000,0.373,9.64,0.646,-9.913,0.036,241181
+"stub from Westlake, other lines split by demand","favourable, 100 years, car operating and ownership savings",17.4 to 21.1,8496,707.1,69819,72000,1.836,14.024,2.43,-14.618,0.112,82463
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",main,0.1683 to 0.3367,1687,30.3,0,0,0.112,0.206,0.092,-0.186,0.376,4563
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",capital at low end,0.1683 to 0.3367,1687,30.3,0,0,0.112,0.138,0.092,-0.118,0.489,3512
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",capital at high end,0.1683 to 0.3367,1687,30.3,0,0,0.112,0.275,0.092,-0.255,0.306,5614
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",3.1% discount rate,0.1683 to 0.3367,1687,30.3,0,0,0.204,0.23,0.167,-0.194,0.512,3357
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",60 years,0.1683 to 0.3367,1687,30.3,0,0,0.127,0.206,0.105,-0.184,0.409,4197
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",with weekends,0.1683 to 0.3367,1687,30.3,0,0,0.139,0.206,0.092,-0.16,0.464,3699
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",drivers low,0.1683 to 0.3367,1687,7.6,0,0,0.111,0.206,0.092,-0.188,0.371,4563
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",drivers high,0.1683 to 0.3367,1687,76.5,0,0,0.116,0.206,0.092,-0.183,0.386,4563
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",0.1683 to 0.3367,1687,76.5,0,0,0.361,0.23,0.234,-0.104,0.777,2271
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",same timing as Ballard Link (open 2042),0.1683 to 0.3367,1687,30.3,0,0,0.053,0.126,0.044,-0.117,0.314,5475
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",only until Ballard Link opens (2031 to 2041),0.1683 to 0.3367,1687,30.3,0,0,0.068,0.206,0.056,-0.194,0.259,6626
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",car operating savings (USDOT $0.56 a mile),0.1683 to 0.3367,1687,30.3,0,0,0.132,0.206,0.092,-0.167,0.441,3891
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often",car operating and ownership savings,0.1683 to 0.3367,1687,30.3,0,0,0.141,0.206,0.092,-0.157,0.473,3629
+"bus rapid transit: RapidRide D Line with dedicated lanes, twice as often","favourable (60 years), car operating and ownership savings",0.1683 to 0.3367,1687,76.5,0,0,0.446,0.23,0.234,-0.019,0.959,1839
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),main,0.8 to 1.2,1961,81.3,0,0,0.064,0.501,0.562,-0.999,0.06,34153
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),capital at low end,0.8 to 1.2,1961,81.3,0,0,0.064,0.401,0.562,-0.899,0.066,30935
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),capital at high end,0.8 to 1.2,1961,81.3,0,0,0.064,0.601,0.562,-1.1,0.055,37371
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),3.1% discount rate,0.8 to 1.2,1961,81.3,0,0,0.173,0.729,1.53,-2.086,0.077,26665
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),60 years,0.8 to 1.2,1961,81.3,0,0,0.072,0.501,0.636,-1.065,0.063,32285
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),with weekends,0.8 to 1.2,1961,81.3,0,0,0.078,0.501,0.562,-0.985,0.074,27687
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),drivers low,0.8 to 1.2,1961,20.3,0,0,0.062,0.501,0.562,-1.001,0.058,34153
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),drivers high,0.8 to 1.2,1961,220.5,0,0,0.068,0.501,0.562,-0.995,0.064,34153
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),"favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",0.8 to 1.2,1961,220.5,0,0,0.319,0.729,2.142,-2.552,0.111,19624
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),built in 5 years (open 2037),0.8 to 1.2,1961,81.3,0,0,0.089,0.585,0.789,-1.284,0.065,31458
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),100 years of operation,0.8 to 1.2,1961,81.3,0,0,0.073,0.501,0.646,-1.074,0.064,32056
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),"residual value after 30 years, 60-year life (USDOT method)",0.8 to 1.2,1961,81.3,0,0,0.086,0.501,0.562,-0.977,0.081,25298
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),"residual value after 30 years, 100-year life (USDOT method)",0.8 to 1.2,1961,81.3,0,0,0.095,0.501,0.562,-0.968,0.089,22921
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),car operating savings (USDOT $0.56 a mile),0.8 to 1.2,1961,81.3,0,0,0.068,0.501,0.562,-0.995,0.064,32018
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),car operating and ownership savings,0.8 to 1.2,1961,81.3,0,0,0.076,0.501,0.562,-0.987,0.072,28513
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),"100 years, car operating and ownership savings",0.8 to 1.2,1961,81.3,0,0,0.088,0.501,0.646,-1.06,0.076,26762
+at-grade light rail on 15th Ave and 1st Ave (2014 study's Corridor C),"favourable, 100 years, car operating and ownership savings",0.8 to 1.2,1961,220.5,0,0,0.421,0.729,2.43,-2.738,0.133,16381
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",main,17.4 to 19.9,13125,402.4,71190,87300,0.421,9.339,0.562,-9.481,0.043,318139
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",capital at low end,17.4 to 19.9,13125,402.4,71190,87300,0.421,8.713,0.562,-8.855,0.045,298027
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",capital at high end,17.4 to 19.9,13125,402.4,71190,87300,0.421,9.965,0.562,-10.107,0.04,338252
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",3.1% discount rate,17.4 to 19.9,13125,402.4,71190,87300,1.146,13.587,1.53,-13.971,0.076,178475
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",60 years,17.4 to 19.9,13125,402.4,71190,87300,0.476,9.339,0.636,-9.499,0.048,283296
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",with weekends,17.4 to 19.9,13125,402.4,71190,87300,0.519,9.339,0.562,-9.382,0.052,257906
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",Sound Transit 2046 demand,17.4 to 19.9,13125,402.4,71190,87300,0.516,9.339,0.562,-9.385,0.052,259430
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",drivers low,17.4 to 19.9,13125,100.6,71190,87300,0.412,9.339,0.562,-9.49,0.042,318139
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",drivers high,17.4 to 19.9,13125,1118.9,71190,87300,0.443,9.339,0.562,-9.458,0.045,318139
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",17.4 to 19.9,13125,1118.9,71190,87300,2.555,13.587,2.142,-13.174,0.162,87677
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",100 years of operation,17.4 to 19.9,13125,402.4,71190,87300,0.484,9.339,0.646,-9.502,0.048,279020
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)","residual value after 30 years, 60-year life (USDOT method)",17.4 to 19.9,13125,402.4,71190,87300,0.836,9.339,0.562,-9.066,0.084,160225
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)","residual value after 30 years, 100-year life (USDOT method)",17.4 to 19.9,13125,402.4,71190,87300,1.002,9.339,0.562,-8.9,0.101,133683
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",car operating savings (USDOT $0.56 a mile),17.4 to 19.9,13125,402.4,71190,87300,0.478,9.339,0.562,-9.424,0.048,280322
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",car operating and ownership savings,17.4 to 19.9,13125,402.4,71190,87300,0.528,9.339,0.562,-9.374,0.053,253750
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)","100 years, car operating and ownership savings",17.4 to 19.9,13125,402.4,71190,87300,0.607,9.339,0.646,-9.379,0.061,222548
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)","favourable, 100 years, car operating and ownership savings",17.4 to 19.9,13125,1118.9,71190,87300,3.536,13.587,2.43,-12.482,0.221,64530
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",3.5% over 60 years (the Ontario Line business case's settings),17.4 to 19.9,13125,402.4,71190,87300,1.394,13.059,1.861,-13.527,0.093,144812
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",capital 15% lower,17.4 to 19.9,13125,402.4,71190,87300,0.421,7.938,0.562,-8.08,0.05,273128
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",capital 30% lower,17.4 to 19.9,13125,402.4,71190,87300,0.421,6.538,0.562,-6.679,0.059,228117
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",open 2039 (built 2032 to 2038),17.4 to 19.9,13125,402.4,71190,87300,0.516,10.237,0.689,-10.41,0.047,286570
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)",zoning near stations (riders' hours x1.087),17.4 to 19.9,13125,402.4,71190,87300,0.458,9.339,0.562,-9.444,0.046,292667
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)","package: capital 30% lower, open 2039, zoning",17.4 to 19.9,13125,402.4,71190,87300,0.561,7.166,0.689,-7.294,0.071,189523
+"Ballard Link with Denny and South Lake Union merged (DT-4, lowest-cost whole line)","package, 100 years, car operating and ownership savings",17.4 to 19.9,13125,402.4,71190,87300,0.808,7.166,0.792,-7.15,0.102,133186

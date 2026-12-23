@@ -1,0 +1,8 @@
+plan,line,from_station,to_station,downtown_tunnel,peak_headway_min,offpeak_headway_min,document,printed_page,pdf_page,check_text
+"2026, after the cross-lake connection opens","1 Line","Federal Way","Lynnwood City Center",existing,8,10,deck_2025_12,6,6,"Federal Way-Lynnwood"
+"2026, after the cross-lake connection opens","2 Line","Redmond","Lynnwood City Center",existing,8,10,deck_2025_12,6,6,"Redmond-Lynnwood"
+"ST3 spine segmentation (2039 in the December 2025 deck)","1 Line","Tacoma Dome","Ballard",new,6,10,deck_2025_08,12,13,"1 Line running Tacoma"
+"ST3 spine segmentation (2039 in the December 2025 deck)","2 Line","Redmond","Mariner",existing,6,10,deck_2025_08,12,13,"2 Line running Redmond"
+"ST3 spine segmentation (2039 in the December 2025 deck)","3 Line","West Seattle","Everett",existing,6,10,deck_2025_08,12,13,"3 Line running West Seattle"
+"Stub end (Alternative 2)","1 Line","Tacoma Dome","Northgate (pocket track, interim terminus)",existing,,,report,29,29,"Northgate"
+"Stub end (Alternative 2)","5 Line","Westlake (new station)","Ballard",stub,6,,report,"Appendix C, OMF-Interbay fit test p. 4",75,"Based on planned 6 min headways"

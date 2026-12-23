@@ -1,0 +1,10 @@
+term,coefficient,robust_se,tracts,fitted_vs_observed_correlation
+const,-8.6232,1.1746,860,0.912
+pct_households_under_50k,0.0329,0.0028,860,0.912
+pct_households_150k_or_more,0.0004,0.0026,860,0.912
+average_household_size,-0.6931,0.0603,860,0.912
+ln_pop_density,0.1244,0.0392,860,0.912
+access_transit,0.2659,0.072,860,0.912
+no_transit,2.7238,0.6764,860,0.912
+access_car,0.1972,0.1575,860,0.912
+access_walk,0.1466,0.0276,860,0.912

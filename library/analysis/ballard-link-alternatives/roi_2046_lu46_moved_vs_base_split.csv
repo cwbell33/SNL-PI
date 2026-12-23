@@ -1,0 +1,11 @@
+case,setting,capital_billion,transit_riders_hours_per_weekday,drivers_hours_per_weekday,ballard_station_weekday_boardings,sound_transit_2046_at_those_stations,pv_benefits_billion,pv_capital_billion,pv_operating_billion,npv_billion,benefit_cost_ratio,break_even_hours_per_weekday
+"Ballard Link, every 6 minutes (Sound Transit's plan)",main,19.0 to 21.5,15735,472.9,84838,95400,0.504,10.141,0.562,-10.198,0.047,343883
+"Ballard Link, every 6 minutes (Sound Transit's plan)",capital at low end,19.0 to 21.5,15735,472.9,84838,95400,0.504,9.515,0.562,-9.572,0.05,323771
+"Ballard Link, every 6 minutes (Sound Transit's plan)",capital at high end,19.0 to 21.5,15735,472.9,84838,95400,0.504,10.767,0.562,-10.824,0.045,363995
+"Ballard Link, every 6 minutes (Sound Transit's plan)",3.1% discount rate,19.0 to 21.5,15735,472.9,84838,95400,1.373,14.753,1.53,-14.91,0.084,192237
+"Ballard Link, every 6 minutes (Sound Transit's plan)",60 years,19.0 to 21.5,15735,472.9,84838,95400,0.571,10.141,0.636,-10.206,0.053,306051
+"Ballard Link, every 6 minutes (Sound Transit's plan)",with weekends,19.0 to 21.5,15735,472.9,84838,95400,0.622,10.141,0.562,-10.081,0.058,278776
+"Ballard Link, every 6 minutes (Sound Transit's plan)",Sound Transit 2046 demand,19.0 to 21.5,15735,472.9,84838,95400,0.567,10.141,0.562,-10.136,0.053,305809
+"Ballard Link, every 6 minutes (Sound Transit's plan)",drivers low,19.0 to 21.5,15735,118.3,84838,95400,0.493,10.141,0.562,-10.209,0.046,343883
+"Ballard Link, every 6 minutes (Sound Transit's plan)",drivers high,19.0 to 21.5,15735,1299.4,84838,95400,0.53,10.141,0.562,-10.173,0.05,343883
+"Ballard Link, every 6 minutes (Sound Transit's plan)","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",19.0 to 21.5,15735,1299.4,84838,95400,2.802,14.753,2.142,-14.093,0.166,102700

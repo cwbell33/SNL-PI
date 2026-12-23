@@ -1,0 +1,6 @@
+agency,route,trips_change
+sound_transit,1 Line,-1
+sound_transit,2 Line,-1
+sound_transit,N Line,-1
+sound_transit,Shuttle,-1
+king_county_metro,D Line,1.0

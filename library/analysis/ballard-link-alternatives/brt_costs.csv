@@ -1,0 +1,8 @@
+item,value,note
+corridor_miles,5.81,"D Line, NW Market St to downtown, along its stops"
+capital_high_million,336.7,"RapidRide G Line cost per mile (FTA: $133.4 million, 2.3 miles)"
+capital_low_million,168.3,half the G Line's cost per mile
+weekday_bus_hours_today,174.4,"D Line, whole route, Wednesday timetable"
+weekday_bus_hours_brt,318.6,"twice the trips, each shorter by the time saved on the corridor"
+cost_per_bus_hour,270.983,"King County Metro, directly operated bus, NTD"
+operating_change_per_year_million,9.77,250 weekdays

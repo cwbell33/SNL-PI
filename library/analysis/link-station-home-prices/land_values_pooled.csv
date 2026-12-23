@@ -1,0 +1,19 @@
+parcels,term,coefficient,se,percent,percent_low,percent_high,parcel_years
+all parcels,near|construction,0.0629,0.0317,6.4879,0.0814,13.3044,5014415
+all parcels,near|first_5_years,0.1007,0.0356,10.5979,3.1355,18.6001,5014415
+all parcels,near|later,0.1753,0.0424,19.1617,9.6692,29.4757,5014415
+all parcels,middle|construction,0.0129,0.0131,1.2978,-1.2629,3.9249,5014415
+all parcels,middle|first_5_years,-0.0003,0.0179,-0.0328,-3.4721,3.529,5014415
+all parcels,middle|later,0.0558,0.0291,5.737,-0.1314,11.9503,5014415
+single-family use,near|construction,0.0533,0.0407,5.4797,-2.6172,14.2498,4105841
+single-family use,near|first_5_years,0.093,0.0447,9.7456,0.542,19.7917,4105841
+single-family use,near|later,0.1711,0.0499,18.6598,7.596,30.8613,4105841
+single-family use,middle|construction,0.0031,0.014,0.3059,-2.4157,3.1034,4105841
+single-family use,middle|first_5_years,-0.012,0.0179,-1.1947,-4.6,2.3322,4105841
+single-family use,middle|later,0.0252,0.0275,2.5546,-2.8338,8.2418,4105841
+other uses,near|construction,0.0979,0.0464,10.2897,0.7045,20.7872,908574
+other uses,near|first_5_years,0.1352,0.0403,14.4734,5.7701,23.8928,908574
+other uses,near|later,0.2192,0.0625,24.5028,10.152,40.7231,908574
+other uses,middle|construction,0.0643,0.0202,6.6408,2.5029,10.9457,908574
+other uses,middle|first_5_years,0.08,0.0249,8.3324,3.1768,13.7457,908574
+other uses,middle|later,0.211,0.0559,23.4866,10.6639,37.7951,908574

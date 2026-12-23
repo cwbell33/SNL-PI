@@ -1,0 +1,9 @@
+case,against,car_person_trips_saved_per_weekday,mean_trip_miles,car_vehicle_miles_saved_per_weekday,operating_savings_per_weekday_dollars,households_no_car_change,cars_fewer,ownership_savings_per_year_dollars,registration_and_taxes_per_year_dollars_not_counted
+ballard,base_split,22545,6.42,106942,59887,1559,3959,12063682,3226748
+ballard_dt4,base_split,20480,5.95,90205,50515,1398,3651,11124902,2975646
+ballard_9min,base_split,10672,3.22,25081,14045,451,785,2391590,639693
+ballard_seattle_center,base_split,18255,6.25,84549,47347,1360,3406,10379606,2776298
+ballard_stub,base_split,11446,3.39,28466,15941,825,1654,5040347,1348173
+ballard_stub_split,base_split,12084,4.86,43331,24265,890,1821,5548892,1484196
+brt,base_split,1734,11.6,14666,8213,120,330,1004291,268624
+atgrade,base_split,3926,2.35,6732,3770,304,608,1853185,495683

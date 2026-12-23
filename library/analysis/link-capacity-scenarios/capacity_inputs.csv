@@ -1,0 +1,8 @@
+input,value,note
+peak_hour_factor,1.074,busiest hour of departures to work over the 6:45-8:45 average (ACS B08302)
+commute_to_all_trips_scale,1.129,"full-day morning against commute-only morning, Roosevelt to U District"
+cars_per_train,4,2026 service
+passengers_per_car,194,TODO source
+crush_passengers_per_car,250,TODO source
+rainier_valley_trains_per_hour,10,TODO primary source
+turnback_minutes_each_end,5.0,assumption

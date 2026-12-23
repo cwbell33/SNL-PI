@@ -1,0 +1,13 @@
+case,accounting,capital_billion,benefit_per_year_million,cost_per_year_million,benefit_to_cost
+"Ballard Link, every 6 minutes (Sound Transit's plan)",7% over 30 years (roi.py's rate),20.25,105.3,1756.9,0.06
+"Ballard Link, every 6 minutes (Sound Transit's plan)",6% over 30 years (Severen's high cost),20.25,105.3,1596.1,0.066
+"Ballard Link, every 6 minutes (Sound Transit's plan)",2.5% for ever (Severen's low cost),20.25,105.3,631.2,0.167
+"Ballard Link, every 9 minutes",7% over 30 years (roi.py's rate),20.25,64.6,1756.9,0.037
+"Ballard Link, every 9 minutes",6% over 30 years (Severen's high cost),20.25,64.6,1596.1,0.04
+"Ballard Link, every 9 minutes",2.5% for ever (Severen's low cost),20.25,64.6,631.2,0.102
+"stub from Westlake, every 6 minutes",7% over 30 years (roi.py's rate),19.25,53.8,1676.3,0.032
+"stub from Westlake, every 6 minutes",6% over 30 years (Severen's high cost),19.25,53.8,1523.5,0.035
+"stub from Westlake, every 6 minutes",2.5% for ever (Severen's low cost),19.25,53.8,606.2,0.089
+"stub from Westlake, other lines split by demand",7% over 30 years (roi.py's rate),19.25,60.6,1676.3,0.036
+"stub from Westlake, other lines split by demand",6% over 30 years (Severen's high cost),19.25,60.6,1523.5,0.04
+"stub from Westlake, other lines split by demand",2.5% for ever (Severen's low cost),19.25,60.6,606.2,0.1

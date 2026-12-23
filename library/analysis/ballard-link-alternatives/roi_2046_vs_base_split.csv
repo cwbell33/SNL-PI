@@ -1,0 +1,51 @@
+case,setting,capital_billion,transit_riders_hours_per_weekday,drivers_hours_per_weekday,ballard_station_weekday_boardings,sound_transit_2046_at_those_stations,pv_benefits_billion,pv_capital_billion,pv_operating_billion,npv_billion,benefit_cost_ratio,break_even_hours_per_weekday
+"Ballard Link, every 6 minutes (Sound Transit's plan)",main,19.0 to 21.5,9821,301.5,54956,95400,0.315,10.141,0.562,-10.388,0.029,343883
+"Ballard Link, every 6 minutes (Sound Transit's plan)",capital at low end,19.0 to 21.5,9821,301.5,54956,95400,0.315,9.515,0.562,-9.762,0.031,323771
+"Ballard Link, every 6 minutes (Sound Transit's plan)",capital at high end,19.0 to 21.5,9821,301.5,54956,95400,0.315,10.767,0.562,-11.014,0.028,363995
+"Ballard Link, every 6 minutes (Sound Transit's plan)",3.1% discount rate,19.0 to 21.5,9821,301.5,54956,95400,0.857,14.753,1.53,-15.426,0.053,192237
+"Ballard Link, every 6 minutes (Sound Transit's plan)",60 years,19.0 to 21.5,9821,301.5,54956,95400,0.356,10.141,0.636,-10.42,0.033,306051
+"Ballard Link, every 6 minutes (Sound Transit's plan)",with weekends,19.0 to 21.5,9821,301.5,54956,95400,0.389,10.141,0.562,-10.314,0.036,278776
+"Ballard Link, every 6 minutes (Sound Transit's plan)",Sound Transit 2046 demand,19.0 to 21.5,9821,301.5,54956,95400,0.547,10.141,0.562,-10.156,0.051,198096
+"Ballard Link, every 6 minutes (Sound Transit's plan)",drivers low,19.0 to 21.5,9821,75.4,54956,95400,0.308,10.141,0.562,-10.395,0.029,343883
+"Ballard Link, every 6 minutes (Sound Transit's plan)",drivers high,19.0 to 21.5,9821,828.3,54956,95400,0.331,10.141,0.562,-10.371,0.031,343883
+"Ballard Link, every 6 minutes (Sound Transit's plan)","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",19.0 to 21.5,9821,828.3,54956,95400,2.704,14.753,2.142,-14.191,0.16,66527
+"Ballard Link, every 9 minutes",main,19.0 to 21.5,5427,179.2,50445,95400,0.174,10.141,0.562,-10.528,0.016,343883
+"Ballard Link, every 9 minutes",capital at low end,19.0 to 21.5,5427,179.2,50445,95400,0.174,9.515,0.562,-9.902,0.017,323771
+"Ballard Link, every 9 minutes",capital at high end,19.0 to 21.5,5427,179.2,50445,95400,0.174,10.767,0.562,-11.154,0.015,363995
+"Ballard Link, every 9 minutes",3.1% discount rate,19.0 to 21.5,5427,179.2,50445,95400,0.475,14.753,1.53,-15.808,0.029,192237
+"Ballard Link, every 9 minutes",60 years,19.0 to 21.5,5427,179.2,50445,95400,0.197,10.141,0.636,-10.579,0.018,306051
+"Ballard Link, every 9 minutes",with weekends,19.0 to 21.5,5427,179.2,50445,95400,0.215,10.141,0.562,-10.488,0.02,278776
+"Ballard Link, every 9 minutes",Sound Transit 2046 demand,19.0 to 21.5,5427,179.2,50445,95400,0.33,10.141,0.562,-10.373,0.031,181837
+"Ballard Link, every 9 minutes",drivers low,19.0 to 21.5,5427,44.8,50445,95400,0.17,10.141,0.562,-10.533,0.016,343883
+"Ballard Link, every 9 minutes",drivers high,19.0 to 21.5,5427,490.5,50445,95400,0.184,10.141,0.562,-10.519,0.017,343883
+"Ballard Link, every 9 minutes","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",19.0 to 21.5,5427,490.5,50445,95400,1.637,14.753,2.142,-15.258,0.097,61067
+"to Seattle Center only, every 6 minutes",main,TODO (not published),6854,225.8,44322,75600,0.22,,0.562,,,
+"to Seattle Center only, every 6 minutes",capital at low end,TODO (not published),6854,225.8,44322,75600,0.22,,0.562,,,
+"to Seattle Center only, every 6 minutes",capital at high end,TODO (not published),6854,225.8,44322,75600,0.22,,0.562,,,
+"to Seattle Center only, every 6 minutes",3.1% discount rate,TODO (not published),6854,225.8,44322,75600,0.6,,1.53,,,
+"to Seattle Center only, every 6 minutes",60 years,TODO (not published),6854,225.8,44322,75600,0.249,,0.636,,,
+"to Seattle Center only, every 6 minutes",with weekends,TODO (not published),6854,225.8,44322,75600,0.272,,0.562,,,
+"to Seattle Center only, every 6 minutes",Sound Transit 2046 demand,TODO (not published),6854,225.8,44322,75600,0.376,,0.562,,,
+"to Seattle Center only, every 6 minutes",drivers low,TODO (not published),6854,56.5,44322,75600,0.215,,0.562,,,
+"to Seattle Center only, every 6 minutes",drivers high,TODO (not published),6854,618.5,44322,75600,0.233,,0.562,,,
+"to Seattle Center only, every 6 minutes","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",TODO (not published),6854,618.5,44322,75600,1.865,,2.142,,,
+"stub from Westlake, every 6 minutes",main,17.4 to 21.1,4548,162.4,48111,72000,0.147,9.64,0.562,-10.055,0.014,327793
+"stub from Westlake, every 6 minutes",capital at low end,17.4 to 21.1,4548,162.4,48111,72000,0.147,8.713,0.562,-9.129,0.016,298027
+"stub from Westlake, every 6 minutes",capital at high end,17.4 to 21.1,4548,162.4,48111,72000,0.147,10.566,0.562,-10.982,0.013,357559
+"stub from Westlake, every 6 minutes",3.1% discount rate,17.4 to 21.1,4548,162.4,48111,72000,0.399,14.024,1.53,-15.155,0.026,183636
+"stub from Westlake, every 6 minutes",60 years,17.4 to 21.1,4548,162.4,48111,72000,0.166,9.64,0.636,-10.11,0.016,291829
+"stub from Westlake, every 6 minutes",with weekends,17.4 to 21.1,4548,162.4,48111,72000,0.181,9.64,0.562,-10.021,0.018,265733
+"stub from Westlake, every 6 minutes",Sound Transit 2046 demand,17.4 to 21.1,4548,162.4,48111,72000,0.219,9.64,0.562,-9.983,0.022,219034
+"stub from Westlake, every 6 minutes",drivers low,17.4 to 21.1,4548,40.6,48111,72000,0.143,9.64,0.562,-10.059,0.014,327793
+"stub from Westlake, every 6 minutes",drivers high,17.4 to 21.1,4548,441.5,48111,72000,0.155,9.64,0.562,-10.047,0.015,327793
+"stub from Westlake, every 6 minutes","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",17.4 to 21.1,4548,441.5,48111,72000,1.092,14.024,2.142,-15.074,0.068,73842
+"stub from Westlake, other lines split by demand",main,17.4 to 21.1,5527,173.9,48011,72000,0.177,9.64,0.562,-10.025,0.017,327793
+"stub from Westlake, other lines split by demand",capital at low end,17.4 to 21.1,5527,173.9,48011,72000,0.177,8.713,0.562,-9.098,0.019,298027
+"stub from Westlake, other lines split by demand",capital at high end,17.4 to 21.1,5527,173.9,48011,72000,0.177,10.566,0.562,-10.951,0.016,357559
+"stub from Westlake, other lines split by demand",3.1% discount rate,17.4 to 21.1,5527,173.9,48011,72000,0.483,14.024,1.53,-15.072,0.031,183636
+"stub from Westlake, other lines split by demand",60 years,17.4 to 21.1,5527,173.9,48011,72000,0.201,9.64,0.636,-10.075,0.02,291829
+"stub from Westlake, other lines split by demand",with weekends,17.4 to 21.1,5527,173.9,48011,72000,0.219,9.64,0.562,-9.983,0.021,265733
+"stub from Westlake, other lines split by demand",Sound Transit 2046 demand,17.4 to 21.1,5527,173.9,48011,72000,0.266,9.64,0.562,-9.936,0.026,218578
+"stub from Westlake, other lines split by demand",drivers low,17.4 to 21.1,5527,43.5,48011,72000,0.173,9.64,0.562,-10.029,0.017,327793
+"stub from Westlake, other lines split by demand",drivers high,17.4 to 21.1,5527,470.9,48011,72000,0.187,9.64,0.562,-10.015,0.018,327793
+"stub from Westlake, other lines split by demand","favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high)",17.4 to 21.1,5527,470.9,48011,72000,1.316,14.024,2.142,-14.851,0.081,73688

@@ -1,0 +1,3 @@
+model,link_weekday_boardings,station_shape_error_no_airport,station_rank_correlation_no_airport,metro_rank_correlation,metro_ratio,ratio_Lynnwood City Center,ratio_Mercer Island,ratio_South Bellevue,ratio_Capitol Hill,ratio_U District,ratio_Westlake/Seattle
+published,122713,0.543,0.753,0.83,1.278,2.26,2.79,1.67,0.62,0.5,0.72
+jurisdiction dummies,122683,0.496,0.771,0.834,1.32,1.73,2.78,1.41,0.63,0.51,0.71

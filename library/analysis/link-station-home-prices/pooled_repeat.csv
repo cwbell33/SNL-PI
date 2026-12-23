@@ -1,0 +1,7 @@
+term,coefficient,se,percent,percent_low,percent_high
+near|construction,0.0138,0.0093,1.3853,-0.4461,3.2503
+near|first_5_years,-0.0122,0.0167,-1.2135,-4.3921,2.0708
+near|later,0.016,0.0344,1.6133,-5.0093,8.6975
+middle|construction,0.0101,0.0072,1.0115,-0.3994,2.4425
+middle|first_5_years,0.0005,0.0114,0.0509,-2.1548,2.3064
+middle|later,0.0086,0.0133,0.8602,-1.7365,3.5255

@@ -1,0 +1,26 @@
+measure,base,scenario,change
+commute pairs whose quickest transit trip got faster,,30253,
+"commuters on those pairs (car and transit, ACS shares)",,81524,
+"average riding minutes saved on those pairs, weighted by commuters",,8.04,
+transit commuters between tracts,80118,81220,+1101
+transit share of car and transit commuters between tracts,0.06861,0.06955,+0.00094
+"peak-hour (7-8 a.m.) car trips, change",,,-271.3
+"user benefit, hours of riding time saved per weekday commute (log-sum)",,,+2168.43
+hours of loss dropped (not counted),,,-761.37
+commuters on pairs where a transit trip first appears (not counted in the benefit),,137,6
+median riding minutes of the base's transit commuters,35.8,,
+transit commuters from home tract 53033007002,351,461,+109.8
+transit commuters from home tract 53033005801,347,425,+78.0
+transit commuters from home tract 53033007102,249,299,+50.3
+transit commuters from home tract 53033004702,386,431,+45.1
+transit commuters from home tract 53033006900,168,207,+38.9
+transit commuters from home tract 53033007101,218,252,+34.4
+transit commuters from home tract 53033005803,187,220,+33.3
+transit commuters from home tract 53033007001,172,200,+27.6
+transit commuters from home tract 53033010002,248,264,+16.5
+transit commuters from home tract 53033009500,370,386,+16.4
+transit commuters from home tract 53033004703,224,239,+14.9
+transit commuters from home tract 53033009100,338,352,+14.3
+transit commuters from home tract 53033003201,204,217,+13.0
+transit commuters from home tract 53033011102,160,172,+12.4
+transit commuters from home tract 53033004701,227,239,+12.2

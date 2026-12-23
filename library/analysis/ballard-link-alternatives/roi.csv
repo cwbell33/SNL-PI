@@ -1,0 +1,67 @@
+case,setting,transit_riders_hours_per_weekday,drivers_hours_per_weekday,induced_trips_per_weekday,induced_trip_hours_per_weekday,pv_benefits_billion,pv_capital_billion,pv_operating_billion,npv_billion,benefit_cost_ratio,break_even_hours_per_weekday
+preferred,main,3865,135.7,0,0,0.125,10.141,0.562,-10.578,0.012,343883
+preferred,capital at low end,3865,135.7,0,0,0.125,9.515,0.562,-9.952,0.012,323771
+preferred,capital at high end,3865,135.7,0,0,0.125,10.767,0.562,-11.204,0.011,363995
+preferred,3.1% discount rate,3865,135.7,0,0,0.339,14.753,1.53,-15.944,0.021,192237
+preferred,60 years,3865,135.7,0,0,0.141,10.141,0.636,-10.636,0.013,306051
+preferred,with weekends,3865,135.7,0,0,0.154,10.141,0.562,-10.549,0.014,278776
+preferred,Sound Transit 2046 demand,3865,135.7,0,0,0.41,10.141,0.562,-10.293,0.038,104549
+preferred,drivers low,3865,33.9,0,0,0.121,10.141,0.562,-10.581,0.011,343883
+preferred,drivers high,3865,382.9,0,0,0.132,10.141,0.562,-10.571,0.012,343883
+preferred,induced trips high,3865,135.7,-400,-441,0.111,10.141,0.562,-10.592,0.01,343883
+preferred,"favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high, induced high)",3865,382.9,-400,-441,1.832,14.753,2.142,-15.063,0.108,35111
+DT-4 (lowest cost),main,3630,129.7,0,0,0.117,9.339,0.562,-9.785,0.012,318139
+DT-4 (lowest cost),capital at low end,3630,129.7,0,0,0.117,8.713,0.562,-9.159,0.013,298027
+DT-4 (lowest cost),capital at high end,3630,129.7,0,0,0.117,9.965,0.562,-10.411,0.011,338252
+DT-4 (lowest cost),3.1% discount rate,3630,129.7,0,0,0.318,13.587,1.53,-14.799,0.021,178475
+DT-4 (lowest cost),60 years,3630,129.7,0,0,0.132,9.339,0.636,-9.843,0.013,283296
+DT-4 (lowest cost),with weekends,3630,129.7,0,0,0.144,9.339,0.562,-9.757,0.015,257906
+DT-4 (lowest cost),Sound Transit 2046 demand,3630,129.7,0,0,0.385,9.339,0.562,-9.517,0.039,96722
+DT-4 (lowest cost),drivers low,3630,32.4,0,0,0.114,9.339,0.562,-9.788,0.012,318139
+DT-4 (lowest cost),drivers high,3630,362.7,0,0,0.124,9.339,0.562,-9.777,0.013,318139
+DT-4 (lowest cost),induced trips high,3630,129.7,-489,-539,0.1,9.339,0.562,-9.801,0.01,318139
+DT-4 (lowest cost),"favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high, induced high)",3630,362.7,-489,-539,1.662,13.587,2.142,-14.068,0.106,32689
+SIB-2+IBB-3,main,3967,141.2,0,0,0.128,10.717,0.562,-11.151,0.011,362386
+SIB-2+IBB-3,capital at low end,3967,141.2,0,0,0.128,10.015,0.562,-10.45,0.012,339861
+SIB-2+IBB-3,capital at high end,3967,141.2,0,0,0.128,11.418,0.562,-11.852,0.011,384912
+SIB-2+IBB-3,3.1% discount rate,3967,141.2,0,0,0.348,15.591,1.53,-16.773,0.02,202128
+SIB-2+IBB-3,60 years,3967,141.2,0,0,0.145,10.717,0.636,-11.208,0.013,322406
+SIB-2+IBB-3,with weekends,3967,141.2,0,0,0.158,10.717,0.562,-11.121,0.014,293776
+SIB-2+IBB-3,Sound Transit 2046 demand,3967,141.2,0,0,0.421,10.717,0.562,-10.858,0.037,110175
+SIB-2+IBB-3,drivers low,3967,35.3,0,0,0.125,10.717,0.562,-11.154,0.011,362386
+SIB-2+IBB-3,drivers high,3967,397.1,0,0,0.136,10.717,0.562,-11.143,0.012,362386
+SIB-2+IBB-3,induced trips high,3967,141.2,-290,-319,0.118,10.717,0.562,-11.161,0.01,362386
+SIB-2+IBB-3,"favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high, induced high)",3967,397.1,-290,-319,1.946,15.591,2.142,-15.787,0.11,36852
+CID-2a+DT-3b,main,4968,168.2,0,0,0.16,10.541,0.562,-10.944,0.014,356755
+CID-2a+DT-3b,capital at low end,4968,168.2,0,0,0.16,9.815,0.562,-10.217,0.015,333425
+CID-2a+DT-3b,capital at high end,4968,168.2,0,0,0.16,11.267,0.562,-11.67,0.014,380085
+CID-2a+DT-3b,3.1% discount rate,4968,168.2,0,0,0.435,15.336,1.53,-16.431,0.026,199118
+CID-2a+DT-3b,60 years,4968,168.2,0,0,0.181,10.541,0.636,-10.996,0.016,317428
+CID-2a+DT-3b,with weekends,4968,168.2,0,0,0.197,10.541,0.562,-10.906,0.018,289211
+CID-2a+DT-3b,Sound Transit 2046 demand,4968,168.2,0,0,0.526,10.541,0.562,-10.578,0.047,108462
+CID-2a+DT-3b,drivers low,4968,42.1,0,0,0.156,10.541,0.562,-10.948,0.014,356755
+CID-2a+DT-3b,drivers high,4968,475.8,0,0,0.169,10.541,0.562,-10.934,0.015,356755
+CID-2a+DT-3b,induced trips high,4968,168.2,258,285,0.169,10.541,0.562,-10.935,0.015,356755
+CID-2a+DT-3b,"favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high, induced high)",4968,475.8,258,285,2.756,15.336,2.142,-14.722,0.158,36322
+CID-2b+DT-3b,main,4680,160.4,0,0,0.151,10.641,0.562,-11.053,0.013,359973
+CID-2b+DT-3b,capital at low end,4680,160.4,0,0,0.151,9.915,0.562,-10.327,0.014,336643
+CID-2b+DT-3b,capital at high end,4680,160.4,0,0,0.151,11.368,0.562,-11.779,0.013,383303
+CID-2b+DT-3b,3.1% discount rate,4680,160.4,0,0,0.41,15.481,1.53,-16.601,0.024,200838
+CID-2b+DT-3b,60 years,4680,160.4,0,0,0.17,10.641,0.636,-11.107,0.015,320273
+CID-2b+DT-3b,with weekends,4680,160.4,0,0,0.186,10.641,0.562,-11.018,0.017,291820
+CID-2b+DT-3b,Sound Transit 2046 demand,4680,160.4,0,0,0.496,10.641,0.562,-10.708,0.044,109441
+CID-2b+DT-3b,drivers low,4680,40.1,0,0,0.147,10.641,0.562,-11.057,0.013,359973
+CID-2b+DT-3b,drivers high,4680,450.8,0,0,0.16,10.641,0.562,-11.044,0.014,359973
+CID-2b+DT-3b,induced trips high,4680,160.4,80,89,0.153,10.641,0.562,-11.05,0.014,359973
+CID-2b+DT-3b,"favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high, induced high)",4680,450.8,80,89,2.512,15.481,2.142,-15.112,0.143,36625
+highest cost,main,4400,159.0,0,0,0.142,12.77,0.562,-13.19,0.011,428355
+highest cost,capital at low end,4400,159.0,0,0,0.142,11.868,0.562,-12.289,0.011,399393
+highest cost,capital at high end,4400,159.0,0,0,0.142,13.671,0.562,-14.091,0.01,457317
+highest cost,3.1% discount rate,4400,159.0,0,0,0.386,18.578,1.53,-19.722,0.019,237393
+highest cost,60 years,4400,159.0,0,0,0.161,12.77,0.636,-13.245,0.012,380714
+highest cost,with weekends,4400,159.0,0,0,0.175,12.77,0.562,-13.157,0.013,347255
+highest cost,Sound Transit 2046 demand,4400,159.0,0,0,0.467,12.77,0.562,-12.865,0.035,130231
+highest cost,drivers low,4400,39.8,0,0,0.138,12.77,0.562,-13.194,0.01,428355
+highest cost,drivers high,4400,452.8,0,0,0.151,12.77,0.562,-13.181,0.011,428355
+highest cost,induced trips high,4400,159.0,55,61,0.144,12.77,0.562,-13.188,0.011,428355
+highest cost,"favourable (all of: low rate, 60 years, weekends, 2046 demand, drivers high, induced high)",4400,452.8,55,61,2.364,18.578,2.142,-18.356,0.114,43060

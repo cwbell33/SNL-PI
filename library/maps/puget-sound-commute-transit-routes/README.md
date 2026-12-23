@@ -88,7 +88,28 @@ Run with `transit_assign.py --speed-up scenarios/route48_bus_lanes.csv --skims -
 - **Route 48 gains riders, mostly from other routes:** its morning commuter boardings rise from 640 to 811 (+27%; [route_totals_route48_mode_choice.csv](route_totals_route48_mode_choice.csv) against [route_totals_mode_choice.csv](route_totals_mode_choice.csv)), while the 45 loses 51, the 8 loses 38 and the 2 and 1 Lines lose 20 and 15. All-or-nothing routing sends every rider to the quickest path, so it likely overstates this switching.
 - **What this leaves out:** trips other than morning commutes between tracts, which Metro's all-day ridership counts; a bus lane taking a general lane, which would slow cars on 23rd Ave and Montlake; reliability beyond late arrivals (the spread of travel times, missed transfers); and the 28% is Route 8's best case ("up to").
 
+**A new rail line (2026-12-17).** `transit_assign.py --new-line FILE` adds a line as a branch of an existing route: by default the 1 Line's trains from the south continue at SODO onto the new stations, and the rest of the 1 Line keeps running north from SODO with its own headway. Each station can carry extra minutes for depth and for particular transfers. It was added to compare the [Ballard Link alternatives](../../analysis/ballard-link-alternatives/README.md); built without the line, the network reproduces the base trips exactly.
+
+**Whole lines for a future network (2026-12-20).** `transit_assign.py --add-lines FILE` adds whole lines, run both ways, from a table of their stations, ride times and headways (peak, off-peak and night; each window takes the headway of the part of the day its midpoint falls in). A station named by several lines is one stop, so changing lines there costs only the wait. Where added light rail lines run from the same station to the same next one, the wait pools all their trains (a rider takes whichever comes first), as do the departures counted for other times of day. The lines replace nothing by themselves: take today's routes off with `--more-service` and `trips_change` -1. It was added for the [2046 Sound Transit network](../../analysis/ballard-link-alternatives/README.md) (`network_2046.py` writes the table).
+
 **To rerun,** from the repository folder: the fetch scripts of the LODES, travel-mode and travel-time datasets, then `python library/maps/puget-sound-commute-transit-routes/transit_assign.py` (about 15 seconds) and `map.py` (it also needs the road map's `assign.py` output for the grey roads); for the ridership check, the Metro ridership dataset's fetch.py and then `compare_ridership.py`. For park-and-ride, the PSRC lot dataset's fetch.py and the road map's `equilibrium.py --skims-only --lots-only` first; for the lot check, `compare_lots.py _mode_choice` after the mode-choice model's `--demand` run. The stop-by-stop loads stay in `raw/`.
+
+## Where this stands (2026-12-18)
+
+`transit_assign.py` is shared by the commute, non-commute, full-day and Ballard Link work.
+
+**Added on this branch:**
+- `--new-line`: a new rail line as a branch of an existing one.
+- `--add-lines`: whole lines for a future network (the 2046 Sound Transit network).
+- `--station-minutes`: a test option.
+- `--access-points`, with `access_points.py`: block-group start and end points. This is an option and isn't used by the adopted models; it doesn't write skims yet.
+- On every run, boardings by stop, split by how riders reached the platform (`raw/stop_boardings<tag>.csv`).
+
+**Timings:** one part of the day without skims takes about 15 seconds, or about 75 seconds with access points.
+
+**Inputs:** the raw inputs are listed under "Where this stands" in the full-day model's README. None of the map's `raw/` outputs are committed.
+
+**Open:** routing over several paths, a transfer cost, and skims from access points.
 
 ## Limits
 
@@ -100,6 +121,11 @@ Run with `transit_assign.py --speed-up scenarios/route48_bus_lanes.csv --skims -
 - **Straight lines.** Stretches between stops are drawn straight, so long express runs and ferries cut across the map instead of following roads or water.
 - **Same-tract commutes are left out,** as are commutes from or to outside the three counties.
 - **Terms.** The network comes from the agencies' feeds. King County's terms allow derived works with the credit line below; Sound Transit's terms (also covering the Community Transit and Pierce Transit files) don't say whether derived data may be republished (`TODO` a maintainer, as for the [travel-time dataset](../../datasets/puget-sound-tract-travel-times/README.md)). So the stop-by-stop loads stay in `raw/`; the maps and route totals here are summaries.
+
+
+**Access points option (2026-12-18).** `access_points.py` writes [access_points.csv](access_points.csv): one point per census block group, placed and weighted by its workers and jobs (LODES 2024). `transit_assign.py --access-points access_points.csv` then starts and ends each tract's trips at those points, split by weight, instead of at the tract's single point. It doesn't yet write skims.
+
+**Station-type test option (2026-12-18).** `transit_assign.py --station-minutes FILE` adds minutes to (or takes them off) each light rail boarding at the named stops, in route choice only. It's used by the full-day model's link_station_fit.py, which found these terms don't improve the fit to Sound Transit's station counts. Every run also writes `raw/stop_boardings<tag>.csv`, boardings by route and stop.
 
 ## Sources
 

@@ -1,0 +1,3 @@
+scenario,service,trains_per_hour,minutes_one_way,minutes_back,turnback_minutes_each_end,round_trip_minutes,trains_in_service,vehicles_in_service
+B. 2026 plus a core short-turn line,Core short-turn line,5.0,23.0,24.0,5.0,57.0,5,20
+D. ST3 plus a core short-turn line,Core short-turn line,5.0,23.0,24.0,5.0,57.0,5,20

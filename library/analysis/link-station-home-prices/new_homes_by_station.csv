@@ -1,0 +1,131 @@
+station,period,comparison,middle,near
+Angle Lake,before,573,348,<10
+Angle Lake,construction,16,143,<10
+Angle Lake,first_5_years,420,216,293
+Angle Lake,later,51,<10,887
+Beacon Hill,before,<10,<10,47
+Beacon Hill,construction,<10,18,89
+Beacon Hill,first_5_years,<10,17,33
+Beacon Hill,later,<10,122,833
+BelRed,before,23,67,13
+BelRed,construction,23,53,748
+BelRed,first_5_years,30,22,437
+Bellevue Downtown,before,176,390,1523
+Bellevue Downtown,construction,120,157,174
+Bellevue Downtown,first_5_years,59,661,403
+Capitol Hill,before,457,1347,1316
+Capitol Hill,construction,232,1903,3201
+Capitol Hill,first_5_years,1361,4339,3045
+Capitol Hill,later,788,1602,1313
+Columbia City,before,104,236,36
+Columbia City,construction,87,146,518
+Columbia City,first_5_years,39,90,551
+Columbia City,later,499,806,2033
+Downtown Redmond,before,37,939,1758
+Downtown Redmond,construction,37,889,327
+Downtown Redmond,first_5_years,25,15,1574
+East Main,before,<10,863,461
+East Main,construction,17,173,635
+East Main,first_5_years,<10,173,23
+Federal Way Downtown,before,525,721,<10
+Federal Way Downtown,construction,130,16,201
+Federal Way Downtown,first_5_years,57,<10,<10
+Int'l Dist/Chinatown,before,<10,108,370
+Int'l Dist/Chinatown,construction,<10,72,226
+Int'l Dist/Chinatown,first_5_years,<10,22,<10
+Int'l Dist/Chinatown,later,<10,2011,3728
+Judkins Park,before,66,893,852
+Judkins Park,construction,30,1312,1668
+Judkins Park,first_5_years,<10,23,38
+Kent Des Moines,before,824,296,88
+Kent Des Moines,construction,236,<10,525
+Kent Des Moines,first_5_years,10,<10,<10
+Marymoor Village,before,18,510,<10
+Marymoor Village,construction,196,<10,734
+Marymoor Village,first_5_years,<10,<10,209
+Mercer Island,before,59,105,356
+Mercer Island,construction,39,50,155
+Mercer Island,first_5_years,<10,<10,<10
+Mount Baker,before,<10,25,39
+Mount Baker,construction,<10,222,276
+Mount Baker,first_5_years,<10,31,208
+Mount Baker,later,<10,222,718
+Mountlake Terrace,before,16,133,<10
+Mountlake Terrace,construction,12,229,<10
+Mountlake Terrace,first_5_years,<10,<10,<10
+Northgate,before,843,306,274
+Northgate,construction,1091,1832,566
+Northgate,first_5_years,1605,1099,729
+Northgate,later,277,182,252
+Othello,before,29,408,470
+Othello,construction,25,193,563
+Othello,first_5_years,16,109,463
+Othello,later,106,332,1561
+Overlake Village,before,264,1081,1712
+Overlake Village,construction,274,320,1158
+Overlake Village,first_5_years,98,<10,797
+Pioneer Square,before,<10,483,160
+Pioneer Square,construction,<10,85,132
+Pioneer Square,first_5_years,<10,245,264
+Pioneer Square,later,<10,557,1777
+Rainier Beach,before,169,58,122
+Rainier Beach,construction,140,45,102
+Rainier Beach,first_5_years,59,111,73
+Rainier Beach,later,661,893,360
+Redmond Technology,before,21,18,<10
+Redmond Technology,construction,23,44,<10
+Redmond Technology,first_5_years,22,22,<10
+Roosevelt,before,355,217,1090
+Roosevelt,construction,784,383,2093
+Roosevelt,first_5_years,426,328,1090
+Roosevelt,later,93,55,153
+SODO,before,13,<10,<10
+SODO,construction,22,<10,<10
+SODO,first_5_years,<10,<10,<10
+SODO,later,102,<10,<10
+SeaTac/Airport,before,102,24,<10
+SeaTac/Airport,construction,89,103,58
+SeaTac/Airport,first_5_years,61,10,<10
+SeaTac/Airport,later,195,34,10
+Shoreline North/185th,before,375,322,109
+Shoreline North/185th,construction,1232,273,146
+Shoreline North/185th,first_5_years,668,283,611
+Shoreline South/148th,before,1216,226,10
+Shoreline South/148th,construction,1377,94,152
+Shoreline South/148th,first_5_years,521,288,1184
+South Bellevue,before,104,77,58
+South Bellevue,construction,629,55,36
+South Bellevue,first_5_years,442,26,16
+Spring District,before,379,<10,309
+Spring District,construction,86,<10,168
+Spring District,first_5_years,20,142,234
+Stadium,before,<10,12,<10
+Stadium,construction,<10,19,<10
+Stadium,first_5_years,<10,<10,11
+Stadium,later,<10,15,165
+Star Lake,before,29,129,39
+Star Lake,construction,86,291,26
+Star Lake,first_5_years,10,293,24
+Symphony,before,<10,<10,285
+Symphony,construction,<10,50,510
+Symphony,first_5_years,<10,236,<10
+Symphony,later,<10,209,1392
+Tukwila Int'l Blvd,before,294,64,12
+Tukwila Int'l Blvd,construction,140,88,20
+Tukwila Int'l Blvd,first_5_years,77,33,<10
+Tukwila Int'l Blvd,later,1225,626,721
+U District,before,961,81,1566
+U District,construction,1165,762,1711
+U District,first_5_years,1680,1410,1257
+U District,later,311,1443,40
+Univ of Washington,before,316,79,<10
+Univ of Washington,construction,209,18,<10
+Univ of Washington,first_5_years,485,129,<10
+Univ of Washington,later,582,522,<10
+Westlake,before,984,1653,1058
+Westlake,construction,993,1349,1805
+Westlake,first_5_years,1226,915,1672
+Westlake,later,3685,7314,9472
+Wilburton,before,<10,<10,29
+Wilburton,construction,<10,10,<10
+Wilburton,first_5_years,<10,<10,<10
