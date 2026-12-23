@@ -1,0 +1,13 @@
+stretch,lat_min,lat_max,period,minutes_one_way,light_traffic_minutes,ride_time_change,miles
+Seneca St to South Lake Union,47.6065,47.64,early,12.5,12.0,-0.04,1.66
+Seneca St to South Lake Union,47.6065,47.64,peak,13.0,12.0,-0.0769,1.66
+Seneca St to South Lake Union,47.6065,47.64,midday,13.5,12.0,-0.1111,1.66
+Seneca St to South Lake Union,47.6065,47.64,pm,16.5,12.0,-0.2727,1.66
+Seneca St to South Lake Union,47.6065,47.64,evening,12.5,12.0,-0.04,1.66
+Seneca St to South Lake Union,47.6065,47.64,night,12.0,12.0,0.0,1.66
+Avalon Way to South Lake Union,47.5625,47.64,early,28.8,27.8,-0.0347,5.4
+Avalon Way to South Lake Union,47.5625,47.64,peak,31.3,27.8,-0.1096,5.4
+Avalon Way to South Lake Union,47.5625,47.64,midday,30.8,27.8,-0.0951,5.4
+Avalon Way to South Lake Union,47.5625,47.64,pm,35.2,27.8,-0.2091,5.4
+Avalon Way to South Lake Union,47.5625,47.64,evening,29.2,27.8,-0.0487,5.4
+Avalon Way to South Lake Union,47.5625,47.64,night,27.3,27.8,0.0,5.4

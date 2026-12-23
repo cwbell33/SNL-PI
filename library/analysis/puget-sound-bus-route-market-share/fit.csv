@@ -1,0 +1,5 @@
+routes,paths,n,rank_correlation,model_over_real_total,median_route_ratio
+"Metro, all matched routes",waits and walks weighted (main),98,0.91,1.21,1.23
+"Metro, all matched routes",clock time only,98,0.886,1.58,1.58
+"Metro, routes not changed in August 2026",waits and walks weighted (main),86,0.921,1.19,1.21
+"Metro, routes not changed in August 2026",clock time only,86,0.883,1.56,1.58

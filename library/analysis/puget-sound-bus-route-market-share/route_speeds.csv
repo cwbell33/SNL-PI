@@ -1,0 +1,19 @@
+route,direction,ends,late,midday,pm,pm_over_late_pct,pm_mph
+36,0,3rd Ave & Pine St to S Myrtle St & 39th Ave S,37.0,40.5,43.0,16.0,9.0
+36,1,Martin L King Jr Way S & S Myrtle St to 3rd Ave & Pike St,33.0,39.0,42.0,27.0,9.3
+40,0,4th Ave S & S Jackson St to Northgate Station - Bay 1,58.0,71.5,83.5,44.0,8.6
+40,1,Northgate Station - Bay 4 to 3rd Ave S & S Main St,56.5,69.0,76.0,35.0,9.4
+62,0,S Jackson St & 5th Ave S to Sand Point Way NE & NE 74th St,52.0,68.0,71.0,37.0,8.5
+62,1,NOAA & Building 3 to S Washington St & 3rd Ave S,52.0,68.0,75.0,44.0,8.5
+7,0,Virginia St & 6th Ave to S Henderson St & Rainier Ave S,46.0,53.0,61.0,33.0,7.5
+7,1,S Henderson St & Rainier Ave S to Virginia St & 4th Ave,48.0,56.0,59.0,23.0,8.5
+70,0,Prefontaine Pl S & Yesler Way to U District Station - Bay 1,33.0,38.0,41.0,24.0,6.7
+70,1,U District Station - Bay 3 to 3rd Ave S & S Main St,32.0,39.0,45.5,42.0,6.4
+C Line,0,Valley St & Fairview Ave N to SW Barton St & 26th Ave SW - Bay 1,50.0,53.0,60.0,20.0,9.9
+C Line,1,SW Barton St & 26th Ave SW - Bay 1 to Fairview Ave N & Valley St,52.0,55.0,64.5,24.0,9.6
+D Line,0,Prefontaine Pl S & Yesler Way to NW 100th Pl & 7th Ave NW,40.0,46.0,50.0,25.0,10.0
+D Line,1,NW 100th Pl & 7th Ave NW to Terrace St & 5th Ave,40.0,49.0,49.0,23.0,10.2
+E Line,0,Prefontaine Pl S & Yesler Way to Aurora Village Transit Center - Bay 3,49.5,53.0,58.0,17.0,12.9
+E Line,1,Aurora Village Transit Center - Bay 10 to S Washington St & 4th Ave S,48.0,54.0,61.0,27.0,12.2
+H Line,0,3rd Ave & Virginia St to Burien Transit Center - Bay 4,44.0,49.0,53.0,20.0,13.1
+H Line,1,Burien Transit Center - Bay 3 to 3rd Ave & Virginia St,44.0,49.0,54.0,23.0,12.9

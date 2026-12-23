@@ -1,0 +1,13 @@
+home_based,period,constant,survey_transit_trips,model_transit_trips
+yes,early,0.014,3511,3510
+no,early,-2.3201,37,37
+yes,peak,0.1887,30457,30452
+no,peak,-2.0018,594,594
+yes,midday,1.1009,107249,107216
+no,midday,0.0288,16776,16776
+yes,pm,0.6193,84817,84806
+no,pm,-0.2704,12793,12793
+yes,evening,-0.3809,12932,12929
+no,evening,-0.4992,2584,2584
+yes,night,-0.4535,1239,1239
+no,night,-2.2556,38,38

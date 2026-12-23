@@ -1,0 +1,17 @@
+scenario,path_weights,riders,scale,c_line_boardings_today,rider_hours_saved_per_weekday,new_transit_trips_per_weekday,c_line_boardings_from_todays_trips,bus_hours_change_per_weekday,benefit_million_per_year,operating_million_per_year,benefit_over_operating,capital_that_breaks_even_7pct_million,capital_that_breaks_even_3.1pct_million
+lanes_downtown_slu,main,scaled to real riders,0.61,7984,70.1,74,8396,-5.9,0.49,-0.4,,11.0,17.1
+lanes_downtown_slu,main,as modelled,1.0,13175,115.7,122,13855,-5.9,0.8,-0.4,,14.9,23.2
+lanes_avalon_slu,main,scaled to real riders,0.61,7984,294.0,288,8835,-11.6,2.03,-0.79,,35.0,54.6
+lanes_avalon_slu,main,as modelled,1.0,13175,485.2,475,14580,-11.6,3.36,-0.79,,51.5,80.2
+frequency,main,scaled to real riders,0.61,7984,211.1,268,8989,66.1,1.46,4.48,0.33,-37.5,-58.4
+frequency,main,as modelled,1.0,13175,348.3,442,14833,66.1,2.41,4.48,0.54,-25.7,-40.1
+both,main,scaled to real riders,0.61,7984,537.4,585,9768,50.6,3.72,3.43,1.08,3.6,5.6
+both,main,as modelled,1.0,13175,886.8,966,16118,50.6,6.14,3.43,1.79,33.6,52.4
+lanes_downtown_slu,clock,scaled to real riders,0.48,7984,47.5,56,8645,-5.9,0.33,-0.4,,9.0,14.1
+lanes_downtown_slu,clock,as modelled,1.0,16591,98.8,117,17965,-5.9,0.68,-0.4,,13.4,20.9
+lanes_avalon_slu,clock,scaled to real riders,0.48,7984,225.2,232,9256,-11.6,1.56,-0.79,,29.1,45.4
+lanes_avalon_slu,clock,as modelled,1.0,16591,468.0,482,19235,-11.6,3.24,-0.79,,50.0,77.9
+frequency,clock,scaled to real riders,0.48,7984,120.6,161,9041,66.1,0.83,4.48,0.19,-45.2,-70.5
+frequency,clock,as modelled,1.0,16591,250.7,335,18788,66.1,1.73,4.48,0.39,-34.1,-53.1
+both,clock,scaled to real riders,0.48,7984,369.2,417,10647,50.6,2.56,3.43,0.75,-10.8,-16.9
+both,clock,as modelled,1.0,16591,767.3,867,22126,50.6,5.31,3.43,1.55,23.3,36.4

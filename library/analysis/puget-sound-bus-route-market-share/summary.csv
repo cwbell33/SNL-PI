@@ -1,0 +1,5 @@
+group,routes,share_all_boardings_pct,median_route_pct,lower_quartile_pct,upper_quartile_pct,share_all_boardings_pct_clock_paths,competitive_trips_pct
+"Mostly Seattle routes, Metro",55,9.1,8.9,6.5,13.8,7.0,52.7
+Other Metro routes,43,2.7,2.6,1.5,4.5,2.4,30.7
+Sound Transit Express,10,2.6,2.4,1.9,4.2,2.1,50.9
+Community Transit,34,1.9,1.6,0.9,1.9,1.7,33.4

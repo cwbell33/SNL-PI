@@ -8,6 +8,7 @@
 #   geopandas  (maps and the travel-time grid)
 #   r5py       (transit travel times; also needs Java 21, and hours of computing)
 #   osmium     (reading OpenStreetMap files)
+numba
 numpy
 pandas
 scipy

@@ -1,0 +1,21 @@
+boarding,stretch,who_gains,rider_time_pct,bus_time_pct
+main,bridge_sr99,C Line only,6.4,6.9
+main,bridge_sr99,all buses there,5.9,7.6
+main,south_lake_union,C Line only,89.3,58.4
+main,south_lake_union,all buses there,89.0,70.1
+main,denny_to_3rd,C Line only,67.1,56.6
+main,denny_to_3rd,all buses there,56.8,56.0
+main,third_ave,C Line only,89.6,65.7
+main,third_ave,all buses there,43.5,37.3
+main,waterfront_avalon,C Line only,63.7,53.9
+main,waterfront_avalon,all buses there,69.3,60.7
+quicker boarding,bridge_sr99,C Line only,4.3,4.7
+quicker boarding,bridge_sr99,all buses there,4.1,5.5
+quicker boarding,south_lake_union,C Line only,56.7,39.7
+quicker boarding,south_lake_union,all buses there,57.8,46.9
+quicker boarding,denny_to_3rd,C Line only,40.4,36.0
+quicker boarding,denny_to_3rd,all buses there,34.0,34.5
+quicker boarding,third_ave,C Line only,46.9,34.5
+quicker boarding,third_ave,all buses there,23.7,21.2
+quicker boarding,waterfront_avalon,C Line only,36.9,31.7
+quicker boarding,waterfront_avalon,all buses there,42.1,40.3

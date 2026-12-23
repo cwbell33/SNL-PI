@@ -1,0 +1,13 @@
+measure,band,survey_trips,transit_trips,value
+share by transit,"(0.0, 2.0]",83,31,0.373
+share by transit,"(2.0, 3.0]",3990,867,0.217
+share by transit,"(3.0, 3.7]",10263,1538,0.15
+share by transit,"(3.7, 5.0]",18148,1697,0.094
+share by transit,"(5.0, 6.0]",7979,430,0.054
+share by transit,"(6.0, 8.0]",6117,217,0.035
+share by transit,"(8.0, inf]",2271,31,0.014
+percentile of transit trips,5th,,,2.55
+percentile of transit trips,25th,,,3.13
+percentile of transit trips,50th,,,3.69
+percentile of transit trips,75th,,,4.43
+percentile of transit trips,95th,,,6.03
