@@ -1,0 +1,11 @@
+group,tracts,car_and_transit_commuters,observed_transit_share_pct,predicted_transit_share_pct,mean_absolute_error_points,correlation,lowest_predicted_pct,highest_predicted_pct
+Decile 1 of predicted share,81,149320,1.04,0.68,0.94,0.222,0.0,1.1
+Decile 2 of predicted share,81,148465,1.81,1.4,1.4,0.162,1.1,1.8
+Decile 3 of predicted share,77,149688,2.35,2.13,1.51,0.058,1.8,2.5
+Decile 4 of predicted share,83,149806,2.92,2.98,1.98,0.043,2.5,3.5
+Decile 5 of predicted share,82,149169,3.92,3.94,2.26,0.181,3.5,4.5
+Decile 6 of predicted share,80,148349,4.44,5.04,2.9,0.053,4.5,5.8
+Decile 7 of predicted share,84,148299,6.34,6.73,3.87,0.025,5.8,7.8
+Decile 8 of predicted share,86,151340,7.77,9.25,5.37,0.192,7.8,10.6
+Decile 9 of predicted share,97,149215,13.32,13.36,5.08,0.213,10.6,17.4
+Decile 10 of predicted share,108,149915,26.5,24.98,7.86,0.598,17.4,54.3

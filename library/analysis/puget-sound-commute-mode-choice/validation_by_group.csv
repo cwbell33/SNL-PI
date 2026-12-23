@@ -1,0 +1,5 @@
+group,tracts,car_and_transit_commuters,observed_transit_share_pct,predicted_transit_share_pct,mean_absolute_error_points,correlation
+All tracts,859,1493566,7.05,7.06,3.32,0.846
+King County,494,792258,10.55,10.26,4.34,0.83
+Pierce County,192,372296,2.6,2.56,1.92,0.503
+Snohomish County,173,329012,3.66,4.47,2.45,0.551
