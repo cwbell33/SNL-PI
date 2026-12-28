@@ -18,7 +18,8 @@ URL = ("https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protecti
 QUARTERS = ["2025q3", "2025q4", "2026q1", "2026q2", "2026q3"]
 FIELDS = {"trips": "TotalTrips", "miles_no_trip": "TotalVMTPeriod1", "miles_to_pickup": "TotalVMTPeriod2", "miles_with_passenger": "TotalVMTPeriod3",
           "miles_electric": "TotalVMTZEV", "passengers": "TotalPassengersCarried", "passenger_miles": "TotalPMT",
-          "wheelchair_vehicles_requested": "TotalWAVsRequested", "wheelchair_vehicles_provided": "TotalWAVsFulfilled"}
+          "wheelchair_vehicles_requested": "TotalWAVsRequested", "wheelchair_vehicles_provided": "TotalWAVsFulfilled",
+          "waiting_hours": "TotalWaiting"}
 
 
 def rows(quarter):
@@ -43,13 +44,14 @@ def main():
     out = [r for q in QUARTERS for r in rows(q)]
     assert [r["month"] for r in out] == sorted({r["month"] for r in out}) and len(out) == 3 * len(QUARTERS)
     cols = ["month", "trips", "passengers", "miles_no_trip", "miles_to_pickup", "miles_with_passenger", "miles_total", "empty_share",
-            "passenger_miles", "wheelchair_vehicles_requested", "wheelchair_vehicles_provided"]
+            "passenger_miles", "wheelchair_vehicles_requested", "wheelchair_vehicles_provided", "waiting_hours"]
     with open(HERE / "monthly.csv", "w", newline="") as f:
         w = csv.DictWriter(f, cols, lineterminator="\n")
         w.writeheader()
         w.writerows(out)
     for r in out:
-        print(r["month"], r["trips"], f"{100 * r['empty_share']:.1f}% empty", f"{r['miles_with_passenger'] / r['trips']:.1f} miles a trip")
+        print(r["month"], r["trips"], f"{100 * r['empty_share']:.1f}% empty", f"{r['miles_with_passenger'] / r['trips']:.1f} miles a trip,",
+              f"{60 * r['waiting_hours'] / r['trips']:.0f} minutes waiting between trips")
     for label, part in (("all", out), ("last 12 months", out[-12:]), ("last 3 months", out[-3:])):
         total = sum(r["miles_total"] for r in part)
         print(f"{label}: {100 * (1 - sum(r['miles_with_passenger'] for r in part) / total):.1f}% empty,",

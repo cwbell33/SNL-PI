@@ -37,7 +37,7 @@ Column meanings are in [dictionary.md](dictionary.md). What riders were actually
 
 **Check:** `check.py` looks for each row's quoted words on its source page. On 2026-12-28 it found 74 of 77. The other three are on two pages that turned the script away (TechCrunch and PubMed Central); an assistant saw the words there the same day. This shows the words are there, not that we read them correctly.
 
-Used by: [what driverless taxi rides cost now and could cost later](../../analysis/driverless-taxi-cost-outlook/README.md) the [cost calculator](../../visualizations/driverless-taxi-cost-calculator/README.md) and the [cost forecast](../../analysis/driverless-taxi-cost-forecast/README.md).
+Used by: [what driverless taxi rides cost now and could cost later](../../analysis/driverless-taxi-cost-outlook/README.md), the [cost calculator](../../visualizations/driverless-taxi-cost-calculator/README.md), the [cost forecast](../../analysis/driverless-taxi-cost-forecast/README.md), and [riding in robotaxis or buying self-driving cars](../../analysis/driverless-fleet-vs-ownership/README.md).
 
 ## Sources
 

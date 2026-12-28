@@ -17,5 +17,6 @@
 | passenger_miles | Miles times the people aboard [TotalPMT] |
 | wheelchair_vehicles_requested | Wheelchair-accessible vehicles requested [TotalWAVsRequested] |
 | wheelchair_vehicles_provided | Requests met [TotalWAVsFulfilled] |
+| waiting_hours | Hours all the cars together spent between dropping off one rider and accepting the next trip, parked or moving [TotalWaiting] |
 
 Miles are rounded to the nearest whole mile.

@@ -1,0 +1,31 @@
+group,cars_in_survey,average_miles,under_miles,share_of_cars,share_low,share_high,share_of_miles
+all cars,12483,13942,1000,0.123,0.113,0.133,0.003
+all cars,12483,13942,2000,0.202,0.188,0.213,0.009
+all cars,12483,13942,3000,0.267,0.254,0.279,0.020
+all cars,12483,13942,4000,0.326,0.312,0.338,0.033
+all cars,12483,13942,5000,0.368,0.354,0.380,0.045
+all cars,12483,13942,6000,0.449,0.434,0.462,0.075
+all cars,12483,13942,8000,0.539,0.525,0.551,0.117
+all cars,12483,13942,10000,0.609,0.596,0.621,0.159
+all cars,12483,13942,15000,0.806,0.796,0.816,0.316
+all cars,12483,13942,20000,0.874,0.865,0.883,0.392
+metro areas of 1 million or more,6429,13308,1000,0.129,0.113,0.145,0.003
+metro areas of 1 million or more,6429,13308,2000,0.202,0.185,0.221,0.010
+metro areas of 1 million or more,6429,13308,3000,0.267,0.249,0.285,0.020
+metro areas of 1 million or more,6429,13308,4000,0.320,0.300,0.339,0.033
+metro areas of 1 million or more,6429,13308,5000,0.364,0.345,0.382,0.046
+metro areas of 1 million or more,6429,13308,6000,0.450,0.431,0.469,0.079
+metro areas of 1 million or more,6429,13308,8000,0.545,0.527,0.562,0.126
+metro areas of 1 million or more,6429,13308,10000,0.622,0.604,0.639,0.174
+metro areas of 1 million or more,6429,13308,15000,0.823,0.809,0.836,0.341
+metro areas of 1 million or more,6429,13308,20000,0.888,0.877,0.898,0.418
+least-used car in homes with two or more,4036,7286,1000,0.221,0.205,0.240,0.009
+least-used car in homes with two or more,4036,7286,2000,0.331,0.312,0.349,0.026
+least-used car in homes with two or more,4036,7286,3000,0.424,0.404,0.445,0.054
+least-used car in homes with two or more,4036,7286,4000,0.498,0.480,0.519,0.086
+least-used car in homes with two or more,4036,7286,5000,0.553,0.535,0.574,0.117
+least-used car in homes with two or more,4036,7286,6000,0.649,0.630,0.669,0.184
+least-used car in homes with two or more,4036,7286,8000,0.743,0.725,0.761,0.268
+least-used car in homes with two or more,4036,7286,10000,0.798,0.783,0.814,0.331
+least-used car in homes with two or more,4036,7286,15000,0.926,0.916,0.936,0.522
+least-used car in homes with two or more,4036,7286,20000,0.954,0.945,0.962,0.583

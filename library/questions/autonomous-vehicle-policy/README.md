@@ -33,7 +33,7 @@ The date above is the first day of the 2027 session, not a hearing. As of Decemb
 
 Driverless passenger cars: robotaxis such as Waymo, Zoox and Tesla, and later privately owned ones. It leaves out freight trucks, delivery robots and driver-assistance features. This is a policy proposal built on published research and our own model. It is not legal advice.
 
-For who runs these services, in what cars and at what cost, see [driverless taxis today](../../analysis/driverless-taxi-landscape/README.md). For cost forecasts, see [what rides cost now and could cost later](../../analysis/driverless-taxi-cost-outlook/README.md).
+For whether people will ride or buy, see [fleets or owned cars](../../analysis/driverless-fleet-vs-ownership/README.md). For who runs these services, in what cars and at what cost, see [driverless taxis today](../../analysis/driverless-taxi-landscape/README.md). For cost forecasts, see [what rides cost now and could cost later](../../analysis/driverless-taxi-cost-outlook/README.md).
 
 ## Local relevance
 
@@ -110,7 +110,7 @@ These are options for members to debate, drafted by an AI assistant. They follow
 | 4 | **Hold the company responsible as the driver.** Allow tickets, and set firm rules for school buses, work zones and emergency scenes. Keep the $5 million insurance | These are the known failures, and they endanger children, road crews and patients |
 | 5 | **Publish monthly data:** trips, miles with and without a passenger, stoppages, crashes and wheelchair rides | California collects this but lets companies hide the stoppage details |
 | 6 | **Charge by the mile, empty miles included**, with a higher rate where and when roads are full. Replace flat per-trip charges for these companies | A flat fee per trip gives no reason to cut empty miles. [Charging at bottleneck points instead](../robotaxi-congestion-charge-and-shuttles/README.md) works much worse: cars go around them |
-| 7 | **Write the fee so it can extend to all cars** at rush hour, on highways and the main streets beside them | A fee on robotaxis alone works while they are a minority. Once most cars are driverless, everyone's driving has to be priced to keep delay down. Pricing highways alone sends cars onto streets |
+| 7 | **Write the fee so it can extend to all cars** at rush hour, on highways and the main streets beside them | A fee on robotaxis alone works while they are a minority. Once most cars are driverless, everyone's driving has to be priced to keep delay down. Many of those cars would probably be [privately owned](../../analysis/driverless-fleet-vs-ownership/README.md), so a robotaxi fee would miss them. Pricing highways alone sends cars onto streets |
 | 8 | **Leave cities in charge of curbs, bus lanes, street closures and waiting areas**, but not bans | SB 6243 kept some control of streets, but barred local operating limits |
 
 ### For Seattle, King County and other cities

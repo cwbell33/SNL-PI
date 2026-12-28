@@ -27,6 +27,7 @@ California makes driverless taxi companies report every mile, split into three p
 | July to September 2026 | 33.3 million | 47.9% | 1.92 |
 
 - **The empty share fell, then rose.** It was lowest in April and May 2026 (40.7%) and reached 49.2% in September, the highest month here. Miles driven while waiting for a request nearly doubled from June to September. The files don't say why.
+- **Waiting between trips rose too.** After dropping off a rider, a car waited 16 to 19 minutes for its next trip through June 2026, then 23 to 26 from July to September.
 - **No wheelchair-accessible rides are reported.** All four fields on them are zero in every month. Waymo's notes say riders can arrange an accessible vehicle another way, so this means none in the driverless service, not none at all.
 - **Stoppages are withheld.** Waymo also files a list of times its cars got stuck. The public version blanks out every detail.
 
@@ -38,7 +39,7 @@ California makes driverless taxi companies report every mile, split into three p
 
 **Check:** in every month, the three kinds of miles add up to Waymo's separately reported all-electric total within a mile.
 
-Used by: [what driverless cars could do to rush-hour traffic](../../analysis/autonomous-vehicle-congestion/README.md).
+Used by: [what driverless cars could do to rush-hour traffic](../../analysis/autonomous-vehicle-congestion/README.md) and [riding in robotaxis or buying self-driving cars](../../analysis/driverless-fleet-vs-ownership/README.md).
 
 ## Sources
 
@@ -46,6 +47,6 @@ Used by: [what driverless cars could do to rush-hour traffic](../../analysis/aut
 
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
-| Trips, passengers and miles by month; wheelchair fields all zero | California Public Utilities Commission, Autonomous Vehicle Programs: Quarterly Reporting, Waymo driverless deployment, 2025 Q3 to 2026 Q3: https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/quarterly-reporting | "AV_Month" deployment file in each quarter's zip | 2026-12-27 | TODO |
+| Trips, passengers, miles and waiting hours by month; wheelchair fields all zero | California Public Utilities Commission, Autonomous Vehicle Programs: Quarterly Reporting, Waymo driverless deployment, 2025 Q3 to 2026 Q3: https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/quarterly-reporting | "AV_Month" deployment file in each quarter's zip | 2026-12-27 | TODO |
 | Riders can arrange a wheelchair-accessible vehicle in certain areas | Same page, 2026 Q3 zip | "Reference Key" file, row "Wheelchair Accessible Vehicle Trips" | 2026-12-27 | TODO |
 | Stoppage details are blanked out | Same page, 2025 Q4 to 2026 Q3 zips | "Stoppage-Fleet" and "Stoppage-Incident" files | 2026-12-27 | TODO |

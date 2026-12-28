@@ -1,0 +1,11 @@
+riding,dollars_per_mile,instead_of,break_even_miles,share_of_cars_driven_less,share_of_miles_in_those_cars,share_of_second_cars_driven_less
+Waymo's published fare,2.98,average car,1347,0.150,0.005,0.259
+Waymo's published fare,2.98,new car,2766,0.252,0.017,0.402
+Cost today,1.56,average car,2799,0.254,0.018,0.405
+Cost today,1.56,new car,6103,0.454,0.077,0.654
+Cost in 2035 slow path,1.65,average car,2611,0.242,0.016,0.388
+Cost in 2035 slow path,1.65,new car,5648,0.420,0.064,0.615
+Cost in 2035 middle path,1.14,average car,4113,0.331,0.034,0.504
+Cost in 2035 middle path,1.14,new car,9499,0.591,0.148,0.784
+Cost in 2035 fast path,0.64,average car,9317,0.585,0.145,0.779
+Cost in 2035 fast path,0.64,new car,28100,over 20000 miles,over 20000 miles,over 20000 miles
