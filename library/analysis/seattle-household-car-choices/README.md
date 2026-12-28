@@ -19,7 +19,8 @@ code: [choices.mjs]
 ## Bottom line
 
 - **Question:** As driverless cars spread, what are Seattle households likely to do, and what does that mean for policy?
-- **Answer so far:** On cost, the likeliest first step is **going from two cars to one**. Most one-car homes would keep theirs, unless they pay for parking. Few would save money by buying a self-driving car.
+- **Answer so far:** On cost, the likeliest first step is **going from two cars to one**. Most one-car homes would keep theirs. For apartment homes paying $220 a month to park, it's about a tie. Few would save money by buying a self-driving car.
+- **For parking policy:** Most homes with a second car are houses, where parking is mostly free. Charging for apartment parking won't reach them.
 - **For policy:** Fewer cars doesn't mean less driving. The cars people would drop carry few miles, and each mile in a robotaxi puts 1.3 to 1.9 miles on the road.
 - **How sure we are:** Low to medium. This compares costs. It doesn't predict behavior, and no paid driverless service runs here yet.
 - **Not ready yet:** These are directions to test, not recommendations. The next steps below say what is missing.
@@ -31,16 +32,53 @@ code: [choices.mjs]
 | Household | Share of Seattle | Likely choice | Why |
 | --- | --- | --- | --- |
 | Two or more cars | 36% | Drop the least-used car | Rides beat it below 1,600 miles a year at Waymo's fare, or 4,900 at our 2035 cost |
-| One car | 45% | Mostly keep it, unless they pay for parking | Their cars average about 7,500 miles a year, well above either point. At $220 a month for parking, the middle price we found, riding comes out slightly cheaper at our 2035 cost. At $150 it doesn't |
+| One car, free parking | 45%, with the row below | Keep it | Their cars average about 7,500 miles a year, well above either point |
+| One car, paid apartment parking | Unknown | Close to a tie at our 2035 cost | At $220 a month, rides win below 8,000 miles a year. One-car apartment homes average about 8,300. At $150, keeping the car wins |
 | No car | 19% | Ride more, and take transit a bit less | Transit is far cheaper, so they would pay for speed, late nights and bad weather |
 | Drives a lot, values time highly | Part of the first two groups | Buy a self-driving car at the next replacement | It costs about $550 more a year than a new car at Seattle prices, and buys back time |
 
 **How big could the first group be?** Nationally, 28% of least-used second cars go under 1,600 miles a year, and 55% under 4,900. If Seattle's are alike, that is about 36,000 homes at Waymo's fare and 71,000 at our 2035 cost. Those are ceilings on cost alone, not forecasts.
 
+### Houses and apartments are different
+
+Our $220 parking price is for apartments. At a house, the curb is usually free, so giving up a car saves little or nothing on parking.
+
+| | Houses and townhouses | Apartments and condos |
+| --- | --- | --- |
+| Share of homes with two or more cars | 79% | 20% |
+| Share of homes with one car | 33% | 67% |
+| Miles a year, one-car homes | 6,800 (5,100 to 8,800) | 8,300 (6,500 to 10,200) |
+| Parking saved by giving up a car | About $0. A street permit, where needed, is $4 a month | $220 a month at the middle posted price, if they rent a space |
+| Rides win below, at our 2035 cost | 4,900 miles a year | 8,000 miles a year, if they pay $220 |
+
+- **The likeliest cars to go are at houses, and parking prices barely touch them.** They would go because they are driven little, not because of parking.
+- **Paid parking matters most for one-car apartment homes.** The average one would need to pay about $240 a month before rides won at our 2035 cost. The mileage range is wide, so treat $220 as a tie.
+- **Free curb parking also has a cost.** The city carries it, not the household. To reach houses, a parking charge would have to include the curb.
+
+### Is a garage free?
+
+Not quite. Its cost is what the space could be instead, such as a small rental home (an ADU). County records show 27% of Seattle houses with a detached garage, 44% with an attached or basement one, 5% with only a carport and 24% with none.
+
+What a converted garage would leave the owner each month, before income tax:
+
+| Rent | Costs $100,000 to convert | $200,000 | $300,000 |
+| --- | --- | --- | --- |
+| $1,250 | $340 | -$200 | -$740 |
+| $1,650 (city survey's middle, 2022) | $620 | **$80** | -$460 |
+| $2,000 | $860 | $330 | -$210 |
+
+- **In the middle case, about $80 a month.** It ranges from nothing, since nobody has to convert at a loss, to about $860. Garage builders quote $100,000 to $325,000.
+- **The rents may be too high for a garage.** The middle detached garage is 300 square feet. The middle ADU in the city's survey is 750.
+- **This cost comes from keeping the garage, not the car.** The city asks for no parking with an ADU, so an owner can convert and park on the street. It counts toward giving up a car only where the curb is full. Then the middle case would work like paying $80 a month to park.
+- **Curbs had room in most of the areas the city studied.** Weekday use was 56% overall in a 2018 report, but 78% in its southeast area.
+- **If many garages became homes, curbs would fill.** In the city's 2022 survey, 52% of ADUs had residents who usually parked at least one car on the street.
+
+Our assumptions: 30% of rent goes to property tax, upkeep, insurance and empty months, and the conversion is paid off over 30 years at 5% above inflation. At 3% the middle case is $310; at 7% it's a loss of $180.
+
 ### What a car costs in Seattle
 
 - **Insurance: about $1,700 a year.** That is our estimate, likely $1,600 to $1,850. Washington drivers spend about the US average, but Seattle quotes run 15% to 30% above the state's.
-- **Parking: from almost nothing to $3,300 a year.** A street permit costs $95 for two years, where one is needed. Five apartment buildings charge $200 to $275 a month. Central Seattle garages averaged $271 in 2022.
+- **Parking: from almost nothing to $3,300 a year.** At a house, a street permit costs $95 for two years, where one is needed. The middle apartment building charges $220 a month. Central Seattle garages averaged $271 in 2022.
 - **Gas: about 30% above the US average.** It averaged $5.10 a gallon in 2026, against $3.83 nationally. At 2024 prices, which match our spending data, that adds about 4 cents a mile.
 - **Car tabs: about $290 a year for a typical car, and $595 for a new one.** The US average is about $130. Most of the gap is Sound Transit's tax, which falls as a car ages.
 - **Sales tax: 11.05% on a car,** about $4,350 on an average new one. Average US sales tax is 7.53%.
@@ -55,7 +93,7 @@ code: [choices.mjs]
 | **At Seattle prices** | **6,280** |
 
 - **A new car costs about $1,600 more a year here:** $14,400 against $12,900, at 15,000 miles. A Cybercab costs about $800 more, because it needs no gas and is cheaper to insure and tax. That narrows its gap with a new car from about $1,350 to $550.
-- **Parking still matters most.** Everything local above adds about $790 a year. Paying $220 a month to park adds $2,640. That is the middle of 26 randomly drawn Seattle apartment buildings. Half of the prices run from $150 to about $240, and downtown costs more.
+- **Parking still matters most.** Everything local above adds about $790 a year. For apartment homes that pay it, $220 a month to park adds $2,640. That is the middle of 26 randomly drawn Seattle apartment buildings. Half of the prices run from $150 to about $240, and downtown costs more.
 
 ### Why change would be slow
 
@@ -83,7 +121,7 @@ Miles a year below which rides beat keeping the average car. A higher number mea
 | Parking at $220 and fee on all driving | 2,500 | 7,400 |
 
 - **A fee on robotaxis alone nudges people to keep their cars.** Charging all driving mostly avoids that.
-- **Parking costs move the choice the other way.** Seattle has required larger apartment buildings to charge for parking apart from rent since May 2018. Many people still park free somewhere: 48% of Seattle residents who drive to work could do so there in 2023. We don't know how many pay at home. Five of the 63 ordinary apartment buildings we sampled have no parking at all.
+- **Parking costs move the choice the other way, but only for homes that pay them.** Seattle has required larger apartment buildings to charge for parking apart from rent since May 2018. Many people still park free somewhere: 48% of Seattle residents who drive to work could do so there in 2023. We don't know how many pay at home. Five of the 63 ordinary apartment buildings we sampled have no parking at all.
 
 ## What we don't know
 
@@ -92,6 +130,7 @@ Miles a year below which rides beat keeping the average car. A higher number mea
 | What people will do, not just what is cheapest | Everything above rests on cost | Compare car registrations before and after Waymo in Phoenix and San Francisco; read studies of how households choose cars |
 | Fares and waits in Seattle | They set which homes switch first | Ask companies for plans now; require trip data after launch |
 | How far each Seattle car goes | Our local figure is an average, and the second-car spread is national | More of the regional travel survey, or state odometer records if they exist |
+| What a garage-sized home really costs and rents for | It sets what a house's garage is worth | City permit records for garage conversions; rents of small ADUs |
 | Who pays to park at home | It moves the choice more than a fee. We now have posted prices, but not how many renters take a space | Phone the 25 sampled buildings that don't post a price; ask how many spaces are rented; city permit data |
 | What owning a self-driving car will cost here | Resale value and insurance are guesses | Track Cybercab resale and the first insurance quotes |
 | Who gains and who is left out | Car-free homes, disabled people and lower-income areas could win or lose | Break results down by income, age and disability |
@@ -116,7 +155,7 @@ Directions to test. Several are already options in our [policy proposal](../../q
 | --- | --- | --- | --- |
 | Charge for all driving at busy times, not only robotaxis (7) | A robotaxi-only fee favors keeping a car and misses owned self-driving cars | The right fee, and how to protect lower-income drivers | Legislature |
 | Keep buses and trains fast (9) | Living without a car depends on transit covering most miles | Which routes matter most to homes that could drop a car | Seattle, King County Metro, Sound Transit |
-| Make more parking pay its own way (new) | It moves the choice far more than a 20-cent fee | Who pays at home now, and who would be hurt | Seattle |
+| Make more parking pay its own way, curbs included (new) | It moves the choice far more than a 20-cent fee, but apartment parking alone misses most homes with a second car | Who pays at home now, how full curbs are, and who would be hurt | Seattle |
 | Require trip, empty-mile and fare data (5) | Most unknowns above can't be settled without it | Whether the state will let cities ask | Legislature |
 | Make sure rides reach people who don't drive (11, 13) | 19% of homes have no car | Who they are and what they need | Legislature, Seattle |
 
@@ -133,6 +172,8 @@ Wadud and Mattioli compared the cost of each option for thousands of UK cars and
 - **"Our 2035 cost" is a cost, not a fare.** It is the middle path of our [forecast](../driverless-taxi-cost-forecast/README.md) and leaves out profit and company overhead. Real fares would be higher, so fewer cars would be dropped.
 - **Local miles are probably low.** The survey's weights cover Monday to Thursday, and people forget trips. The national figure comes from traffic counts, so the two don't compare exactly.
 - **Some costs are still national:** repairs, loan interest, car prices and wear. The parking price is the middle of 26 posted prices; the true middle is likely between $150 and $235. We used the same costs for first and second cars. An old, paid-off second car costs less to keep than our average, so fewer homes would drop one.
+- **Home types are averages too.** Some houses have no curb space, and many condo owners bought their parking space with the home. The survey can't tell first cars from second ones.
+- **The garage table is a sketch.** It leaves out resale value, tax breaks, losing storage, and being a landlord.
 - **The car tab figure rests on a guess.** We assumed the typical Seattle car listed for $30,000 when new. At $20,000 to $40,000, tabs run about $250 to $340. Its age comes from the regional survey.
 - **Tax gaps are approximate.** The US tab figure divides what states collect, trucks included, by all cars. The US sales tax figure is for all goods, and some states tax cars differently. We left out trade-ins, which can lower the tax.
 - **Taxes will move.** Seattle's rate on cars rises to 11.16% on January 1, 2027. Sound Transit says part of its car tab tax expires in 2028, taking it from 1.1% to 0.8%.
@@ -143,7 +184,7 @@ Wadud and Mattioli compared the cost of each option for thousands of UK cars and
 
 To try your own numbers, use the "Own or ride" tab of the [cost calculator](../../visualizations/driverless-taxi-cost-calculator/README.md). It starts from national car costs, with a button for Seattle costs and others for parking. This write-up is its "What it means" tab.
 
-To rerun: `node library/analysis/seattle-household-car-choices/choices.mjs`. Tables: [households.csv](households.csv), [transit_plus_rides.csv](transit_plus_rides.csv), [tipping_points.csv](tipping_points.csv), [local_car_costs.csv](local_car_costs.csv), [seattle_extra.csv](seattle_extra.csv).
+To rerun: `node library/analysis/seattle-household-car-choices/choices.mjs`. Tables: [households.csv](households.csv), [by_home_type.csv](by_home_type.csv), [garage_option.csv](garage_option.csv), [transit_plus_rides.csv](transit_plus_rides.csv), [tipping_points.csv](tipping_points.csv), [local_car_costs.csv](local_car_costs.csv), [seattle_extra.csv](seattle_extra.csv).
 
 ## Sources
 
@@ -154,8 +195,10 @@ To rerun: `node library/analysis/seattle-household-car-choices/choices.mjs`. Tab
 | Method; private cars stay cheapest for about two thirds of UK cars (42.4% self-driving and 24.8% ordinary) | Wadud and Mattioli (2021), authors' copy: https://eprints.whiterose.ac.uk/177373/1/OvS_paper_TRA_accepted.pdf | Base case, fuel-burning cars | 2026-12-28 | TODO |
 | Seattle households by cars owned; parking rule; chauffeur test; rideshare and ownership | [Dataset](../../datasets/car-ownership-facts/README.md) | facts.csv, each row's `source_url` | 2026-12-28 | TODO |
 | What apartment buildings charge for parking | [Dataset](../../datasets/seattle-apartment-parking-prices/README.md) | summary.csv and parking_prices.csv | 2026-12-28 | TODO |
-| Insurance, gas and car taxes in Seattle; garage prices; age of Seattle's cars; who parks free at work | [Dataset](../../datasets/seattle-car-costs/README.md) | costs.csv, gas_prices.csv, car_tab_schedule.csv, car_ages.csv, garage_prices.csv, parking_at_work.csv | 2026-12-28 | TODO |
-| Miles a year per car in Seattle | [Dataset](../../datasets/psrc-household-travel-survey/README.md) | car_miles_by_household.csv | 2026-12-28 | TODO |
+| Homes by type and cars owned; houses with a garage | [Dataset](../../datasets/seattle-homes-and-cars/README.md) | homes_and_cars.csv and garages.csv | 2026-12-28 | TODO |
+| ADU rents and building costs; street parking use; parking rules for ADUs | [Dataset](../../datasets/seattle-adu-costs-and-rents/README.md) | facts.csv | 2026-12-28 | TODO |
+| Insurance, gas and car taxes in Seattle; street permit; garage prices; age of Seattle's cars; who parks free at work | [Dataset](../../datasets/seattle-car-costs/README.md) | costs.csv, gas_prices.csv, car_tab_schedule.csv, car_ages.csv, garage_prices.csv, parking_at_work.csv | 2026-12-28 | TODO |
+| Miles a year per car in Seattle, and by home type | [Dataset](../../datasets/psrc-household-travel-survey/README.md) | car_miles_by_household.csv and car_miles_by_home_type.csv | 2026-12-28 | TODO |
 | How far second cars go, nationally | [Dataset](../../datasets/nhts-2022-car-annual-miles/README.md) | share_by_annual_miles.csv | 2026-12-28 | TODO |
 | Cost of the average car, rides and a transit pass | [Analysis](../driverless-fleet-vs-ownership/README.md) | yearly_cost.csv | 2026-12-28 | TODO |
 | Extra cost of a self-driving car | [Analysis](../private-self-driving-car-cost/README.md) | line_by_line.csv | 2026-12-28 | TODO |

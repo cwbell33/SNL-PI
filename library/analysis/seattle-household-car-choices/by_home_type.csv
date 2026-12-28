@@ -1,0 +1,5 @@
+home,cars,homes,share_of_homes_with_these_cars,miles_a_year_per_car,low,high,parking_a_month,rides_win_below_waymo_fare,rides_win_below_2035,parking_price_that_breaks_even_2035
+House or townhouse,One car,53889,0.328,6798,5097,8774,0,1555,4886,137
+House or townhouse,Two or more cars,101873,0.792,5834,4593,7229,0,1555,4886,68
+Apartment or condo,One car,109916,0.669,8255,6548,10175,220,2530,7950,242
+Apartment or condo,Two or more cars,26211,0.204,7372,5374,9526,220,2530,7950,179

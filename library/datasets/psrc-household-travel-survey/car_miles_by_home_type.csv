@@ -1,0 +1,7 @@
+home,household,households_in_survey,weighted_households,cars_per_household,miles_a_year_per_household,miles_a_year_per_car,low,high
+House or townhouse,1 car,326,74375,1.00,6798,6798,5097,8774
+House or townhouse,2 or more cars,270,89293,2.30,13390,5834,4593,7229
+House or townhouse,Any car,596,163668,1.71,10395,6091,5069,7234
+Apartment or condo,1 car,512,102443,1.00,8255,8255,6548,10175
+Apartment or condo,2 or more cars,90,30720,2.12,15609,7372,5374,9526
+Apartment or condo,Any car,602,133164,1.26,9951,7912,6504,9343

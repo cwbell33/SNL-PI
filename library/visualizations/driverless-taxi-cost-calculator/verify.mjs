@@ -114,6 +114,14 @@ for (const r of table(home + "transit_plus_rides.csv").filter(r => r.parking_a_m
 const local = Object.fromEntries(table("../datasets/seattle-car-costs/costs.csv").map(r => [r.key, +r.value])), park = table("../datasets/seattle-apartment-parking-prices/summary.csv"), usd = v => "$" + Math.round(+v);
 near("button: the middle apartment building", 220, +park.at(-1).middle);
 for (const r of park) written(`parking, ${r.area}`, `<td>${r.area}</td><td>${usd(r.middle)}</td><td>${usd(r.lowest)} to ${usd(r.highest)}</td><td>${r.price_posted} of ${r.ordinary_apartments}</td>`);
+const byHome = table(home + "by_home_type.csv"), of = (h, c) => byHome.find(r => r.home.startsWith(h) && r.cars.startsWith(c)), pair = f => ["House", "Apartment"].map(f);
+for (const c of ["Two", "One"]) { const [a, b] = pair(h => Math.round(100 * of(h, c).share_of_homes_with_these_cars)); written(`${c}: houses and apartments`, `<td data-l="Houses">${a}%</td><td data-l="Apartments">${b}%</td>`); }
+{ const [a, b] = pair(h => hundred(+of(h, "One").miles_a_year_per_car)); written("one-car miles by home", `<td data-l="Houses">${a}</td><td data-l="Apartments">${b}</td>`); }
+{ const [a, b] = pair(h => hundred(+of(h, "One").rides_win_below_2035)); written("tipping points by home", `<td data-l="Houses">${a} miles</td><td data-l="Apartments">${b} miles`); }
+const garage = table(home + "garage_option.csv"), signed = v => (v < 0 ? "-$" : "$") + Math.round(Math.abs(v) / 10) * 10;
+for (const rent of ["1250", "1650", "2000"]) written(`garage at $${rent}`, `<td>$${(+rent).toLocaleString("en-US")}</td>` + garage.filter(r => r.rent_a_month === rent).map(r => `<td>${signed(+r.left_a_month)}</td>`).join(""));
+const kept = Object.fromEntries(table("../datasets/seattle-homes-and-cars/garages.csv").filter(r => r.home === "House").map(r => [r.garage, 100 * r.share])), whole_ = v => Math.round(v);
+written("garages on record", `${whole_(kept["Detached garage"])}% with a detached garage, ${whole_(kept["Garage in the basement"] + kept["Attached garage"])}% with an attached or basement one, ${whole_(kept["Carport only"])}% with a carport and ${whole_(kept["No garage on record"])}% with none`);
 const ratio = ["iq", "nw", "ins", "mg"].map(k => local[k + "_seattle"] / local[k + "_wa"]).sort((a, b) => a - b);
 written("quotes above the state's", `${Math.round(100 * ratio[0] - 100)}% to ${Math.round(100 * ratio[3] - 100)}%`);
 for (const [r, k] of [["Average car", "avg"], ["Standard new car", "new"], ["Tesla Cybercab", "cyber"]].map(([n, k]) => [table(home + "seattle_extra.csv").find(r => r.car === n), k])) {
