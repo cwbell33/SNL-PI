@@ -193,6 +193,7 @@ Put all three stages in the first law, so nobody has to reopen the fight later.
 
 - [Try your own settings in the app](../../visualizations/driverless-car-scenario-app/README.md), with a map and popular trips
 - [What driverless cars could do to rush-hour traffic](../../analysis/autonomous-vehicle-congestion/README.md): our model runs behind this entry.
+- [How can congestion pricing for all cars win public support?](../selling-congestion-pricing/README.md)
 - [Could robotaxis pay a live congestion charge that funds shared rides?](../robotaxi-congestion-charge-and-shuttles/README.md): design, law and spending.
 - [What would pooling robotaxi rides save, and what would it cost riders?](../../analysis/pooled-robotaxi-tradeoffs/README.md)
 - [How much of all travel is Waymo in Phoenix and San Francisco](../../analysis/waymo-share-of-trips/README.md)
