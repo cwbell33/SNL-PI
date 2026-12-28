@@ -62,7 +62,7 @@ No one publishes official fares, so this is our estimate. We take the least a dr
 
 ### Riding wins only for cars driven little
 
-![Chart: yearly cost of owning a car, riding Uber or Lyft in Seattle, riding robotaxis, and taking the bus or train, by miles a year](own_or_ride.png)
+![Chart: yearly cost of owning a car or a Tesla Cybercab, riding Uber or Lyft in Seattle, riding robotaxis, and taking the bus or train, by miles a year](own_or_ride.png)
 
 Owning costs a lot up front and little per extra mile. Riding is the reverse. So the answer depends on how far the car goes.
 

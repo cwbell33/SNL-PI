@@ -84,7 +84,7 @@ const drive = table("nhts-2022-car-annual-miles/driving_speed.csv")[0];
 near("average car trip", OWN.trip, +drive.average_miles); near("average speed", OWN.mph, +drive.miles_per_hour);
 near("Waymo's starting charge", OWN.start, c("Waymo published rate: starting charge")); near("Waymo's rate per mile", OWN.perMile, c("Waymo published rate: per mile")); near("Waymo's rate per minute", OWN.perMinute, c("Waymo published rate: per minute"));
 const res = ownOrRide(OWN, waymo, forecast(waymo, PATHS.middle).at(-1).s), by = id => res.list.find(x => x.id === id);
-const COLS = { avg: "own_average_car", new: "own_new_car", uber: "ride_uber_lyft", waymo: "ride_fare_today", now: "ride_cost_today", then: "ride_cost_2035_middle", bus: "ride_transit_fare", pass: "ride_transit_pass" };
+const COLS = { avg: "own_average_car", new: "own_new_car", cyber: "own_cybercab", uber: "ride_uber_lyft", waymo: "ride_fare_today", now: "ride_cost_today", then: "ride_cost_2035_middle", bus: "ride_transit_fare", pass: "ride_transit_pass" };
 const yearly = table(study + "yearly_cost.csv");
 for (const [id, col] of Object.entries(COLS)) for (const m of [0, 5000, 15000]) { const want = +yearly.find(x => +x.miles === m)[col]; near(`${by(id).name}, ${m} miles`, total(by(id), m), want, 1 + want * .002); }
 const evens = table(study + "break_even.csv");

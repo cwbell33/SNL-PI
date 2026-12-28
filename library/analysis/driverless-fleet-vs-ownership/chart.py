@@ -11,9 +11,9 @@ even = {r["riding"]: float(r["break_even_miles"]) for r in csv.DictReader(open(H
 miles = [int(r["miles"]) for r in rows]
 INK, BLUE, ORANGE, GREEN = "#101418", "#1f6fb2", "#c2410c", "#0f8a5f"
 fig, ax = plt.subplots(figsize=(8.4, 5.2), dpi=160)
-lines = [("own_new_car", INK, "-", 1.4, "Own a new car", (12900, 11500), "left"), ("own_average_car", INK, "-", 2.4, "Own the average car", (14900, 7950), "right"),
+lines = [("own_new_car", INK, "-", 1.4, "Own a new car", (12900, 11300), "left"), ("own_cybercab", INK, "--", 1.4, "Own a Tesla\nCybercab", (150, 11400), "left"), ("own_average_car", INK, "-", 2.4, "Own the average car", (14900, 7950), "right"),
          ("ride_uber_lyft", ORANGE, "-", 2.4, "Uber or Lyft\nin Seattle", (2650, 14300), "right"),
-         ("ride_fare_today", BLUE, "-", 2.4, "Robotaxi at Waymo's\npublished fare", (5250, 14300), "left"), ("ride_cost_today", BLUE, "-", 1.4, "Robotaxi at cost,\ntoday", (6850, 12000), "right"),
+         ("ride_fare_today", BLUE, "-", 2.4, "Robotaxi at Waymo's\npublished fare", (5250, 14300), "left"), ("ride_cost_today", BLUE, "-", 1.4, "Robotaxi at cost,\ntoday", (9350, 15700), "right"),
          ("ride_cost_2035_middle", BLUE, "--", 1.4, "Robotaxi at cost,\n2035 middle path", (13500, 16200), "right"),
          ("ride_transit_fare", GREEN, "-", 2.4, "Bus or train, \\$3 a ride", (14900, 3950), "right")]
 for col, color, style, width, label, at, side in lines:
@@ -35,7 +35,7 @@ ax.grid(axis="y", color="#dde1e6"); ax.set_axisbelow(True)
 for side in ("top", "right", "left"): ax.spines[side].set_visible(False)
 ax.set_title("For one person, transit costs least. Paid rides beat owning only at low mileage", loc="left", weight="bold")
 fig.text(.01, .01, "Yellow dots: miles a year where riding costs the same as owning the average car. Car and taxi trips of 11.5 miles, the US average by car;\n"
-         "transit trips of 7.3 miles, the local average. One transit rider. Parking and tips not counted.\n"
-         "Sources: AAA 2026, Bureau of Labor Statistics 2024, Waymo's Las Vegas rate, December 2026; Washington 2027 driver pay and\n"
+         "transit trips of 7.3 miles, the local average. One transit rider. Parking and tips not counted. Cybercab: middle estimate.\n"
+         "Sources: AAA 2026, Tesla's December 2026 price, Bureau of Labor Statistics 2024, Waymo's Las Vegas rate, December 2026; Washington 2027 driver pay and\n"
          "Uber's 2024 share of fares (Drivers Union); our cost calculator and forecast; adult transit fares from September 2025; PSRC travel survey 2023 and 2025.", fontsize=7.2, color="#56616d")
 fig.tight_layout(rect=(0, .095, 1, 1)); fig.savefig(HERE / "own_or_ride.png")

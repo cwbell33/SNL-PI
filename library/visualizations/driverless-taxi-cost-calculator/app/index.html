@@ -112,14 +112,14 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <div id="own" role="tabpanel" aria-labelledby="t-own" hidden>
 <div class="fc">
 <div>
-<section style="padding-top:0"><p class="note">Change anything. Robotaxi costs come from the other two tabs.</p>
+<section style="padding-top:0"><p class="note">Change anything. Robotaxi costs come from the first two tabs.</p>
 <div id="oset"></div><button type="button" id="oreset">Reset this tab</button></section>
 </div>
 <div>
 <div class="answer" aria-live="polite"><p id="oL"></p><b id="oA"></b><p id="oN"></p></div>
 <div class="plot"><svg id="lines" role="img" aria-label="Line chart of yearly cost by miles a year for owning, paying by the ride and transit. The table below has the numbers."></svg><div id="otip"></div></div>
 <p class="note">Yellow dots: miles a year where a ride costs the same as owning the average car. Dashed vertical line: your miles.</p>
-<section><h2 id="oH"></h2><p class="note">The yellow row is the cheapest you can buy. "At cost" is what a ride costs the company, not a price.</p><div id="olist"></div></section>
+<section><h2 id="oH"></h2><p class="note">The yellow row is the cheapest you can buy. "At cost" is what a ride costs the company, not a price. A Cybercab can't be used in Washington yet, so it is never marked.</p><div id="olist"></div></section>
 <section class="calc"><h2>The calculations</h2><p class="note">Every line on the chart is a yearly amount plus an amount per mile, times your miles.</p>
 <table class="work"><thead><tr><th>Way to travel</th><th>How it is worked out</th><th>Per mile</th><th>At your miles</th><th>Cheaper than the average car</th></tr></thead><tbody id="owork"></tbody></table></section>
 </div>
@@ -130,6 +130,7 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <li><b>Transit fares cover about 9% of running costs</b> here. The public pays the rest.</li>
 <li><b>Only transit costs more with more people.</b> A car or taxi costs the same with one rider or four. Riders 18 and under are free on transit, so count adults.</li>
 <li><b>Time and comfort are not priced.</b> The average local transit trip took 51 minutes, and many car trips have no good bus or train.</li>
+<li><b>The Cybercab line is a rough guess.</b> At 15,000 miles a year its cost could be $9,300 to $16,800. It has two seats, and private owners can use it only in parts of Texas and Florida.</li>
 <li>Car costs are US averages: AAA for a new car, and household spending for the average car of any age.</li>
 <li><a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/analysis/driverless-fleet-vs-ownership">Sources and full write-up</a></li></ul></section>
 </div>
@@ -338,6 +339,7 @@ const OFIELDS = [
   ["Owning a car", 1, [
     ["avgYear", "Average car, fixed cost a year", "$", "", 0, 30000, 0], ["avgMile", "Average car, each mile", "$", "", 0, 3, 0],
     ["newYear", "New car, fixed cost a year", "$", "", 0, 40000, 0], ["newMile", "New car, each mile", "$", "", 0, 3, 0],
+    ["cyberYear", "Cybercab, fixed cost a year", "$", "", 0, 60000, 0], ["cyberMile", "Cybercab, each mile", "$", "", 0, 3, 0],
     ["parking", "Parking a month", "$", "", 0, 1000, 0],
   ]],
   ["Uber or Lyft in Seattle", 1, [
@@ -357,20 +359,20 @@ const fieldsets = (groups, k) => groups.map(([g, two, fs]) => `<fieldset><legend
   (help ? `<small>${help}</small>` : "") + (step ? `<input type="range" id="${k}-${id}-r" min="${min}" max="${max}" step="${step}" aria-label="${label}">` : "") +
   (marks?.length ? `<div class="src">` + marks.map(([v, who]) => `<button type="button" data-${k}="${id}" data-v="${v}">${v.toLocaleString("en-US")} · ${who}</button>`).join("") + `</div>` : "") + `</div>`).join("") + `</div></fieldset>`).join("");
 $("oset").innerHTML = fieldsets(OFIELDS, "o");
-const LOOK = { avg: ["--ink", 3], new: ["--ink", 1.5], uber: ["--c-uber", 3], waymo: ["--c-robot", 3], now: ["--c-robot", 1.5], then: ["--c-robot", 1.5, "6 4"], bus: ["--c-bus", 3], pass: ["--c-bus", 1.5, "6 4"] };
+const LOOK = { avg: ["--ink", 3], new: ["--ink", 1.5], cyber: ["--ink", 1.5, "6 4"], uber: ["--c-uber", 3], waymo: ["--c-robot", 3], now: ["--c-robot", 1.5], then: ["--c-robot", 1.5, "6 4"], bus: ["--c-bus", 3], pass: ["--c-bus", 1.5, "6 4"] };
 const stroke = id => `stroke="var(${LOOK[id][0]})" stroke-width="${LOOK[id][1]}"${LOOK[id][2] ? ` stroke-dasharray="${LOOK[id][2]}"` : ""} fill="none"`;
 const num = (v, d = 1) => v.toLocaleString("en-US", { maximumFractionDigits: d }), round = m => num(m < 10000 ? Math.round(m / 10) * 10 : Math.round(m / 100) * 100);
 let own;
 
 function drawOwn(typing) {
   for (const [id, , , , , , step] of OALL) {
-    if ("o-" + id !== typing) $("o-" + id).value = +(+mine[id]).toFixed(2);
+    if ("o-" + id !== typing) $("o-" + id).value = +(+mine[id]).toFixed(3);
     if (step) $(`o-${id}-r`).value = mine[id];
   }
   for (const b of document.querySelectorAll("[data-o]")) b.setAttribute("aria-pressed", Math.abs(mine[b.dataset.o] - b.dataset.v) < 1e-9);
   const later = forecast(state, plan).at(-1).s;
   own = ownOrRide(mine, state, later);
-  const o = mine, m = o.miles, L = own.list, avg = L[0], miles = num(m, 0) + " miles", p = n => usd(n, 2), sorted = L.slice().sort((a, b) => total(a, m) - total(b, m)), real = sorted.filter(x => x.id !== "now" && x.id !== "then"), best = real[0]; // no one can buy a ride at cost
+  const o = mine, m = o.miles, L = own.list, avg = L[0], miles = num(m, 0) + " miles", p = n => usd(n, 2), sorted = L.slice().sort((a, b) => total(a, m) - total(b, m)), real = sorted.filter(x => !["now", "then", "cyber"].includes(x.id)), best = real[0]; // no one can buy a ride at cost, or a Cybercab for use here
   const low = x => x.id === "uber" ? x.name : x.name[0].toLowerCase() + x.name.slice(1), isBus = x => x.id === "bus" || x.id === "pass", next = real.find(x => !isBus(x));
   $("oL").textContent = `Cheapest at ${miles} a year: ${low(best)}`;
   $("oA").textContent = usd(total(best, m), 0) + " a year";
@@ -383,6 +385,7 @@ function drawOwn(typing) {
   const how = {
     avg: `${usd(o.avgYear, 0)} a year${park} + ${p(o.avgMile)} × ${miles}`,
     new: `${usd(o.newYear, 0)} a year${park} + ${p(o.newMile)} × ${miles}`,
+    cyber: `${usd(o.cyberYear, 0)} a year${park} + ${usd(o.cyberMile, 3)} × ${miles}${o.cyberYear === OWN.cyberYear && o.cyberMile === OWN.cyberMile ? `. From the middle case in the "Buy self-driving?" tab.` : ""}`,
     uber: (least ? `The driver gets the ${p(RIDESHARE.least)} minimum for any trip.` : `Driver: ${p(o.payMile)} × ${trip} + ${p(o.payMinute)} × ${mins} = ${p(own.pay)}.`) + ` ÷ ${num(100 - o.keeps)}% (the driver's share)${o.tip ? ` + ${num(o.tip)}% tip` : ""} = ${p(own.uber)} a trip. ÷ ${trip}.`,
     waymo: `${p(o.start)} + ${p(o.perMile)} × ${trip} + ${p(o.perMinute)} × ${mins} = ${p(own.waymo)} a trip. ÷ ${trip}.`,
     now: robot(own.now, "the Calculator tab"), then: robot(own.then, "the Forecast tab's settings for 2035"),
@@ -395,9 +398,9 @@ function drawOwn(typing) {
 }
 function plotOwn() {
   const w = $("lines").clientWidth, h = 420; if (!w || !own) return;
-  const wide = w > 520, xm = mine.miles > 15000 ? 25000 : 15000, avg = own.list[0], ym = Math.max(17000, 1.25 * total(own.list[1], xm), 1.25 * total(avg, xm));
-  const Lft = 58, R = wide ? 128 : 14, B = 44, short = { avg: "Average car", new: "New car", uber: "Uber or Lyft", waymo: "Waymo's fare", now: "Robotaxi cost today", then: "Robotaxi cost 2035", bus: "Bus, single fares", pass: "Bus, monthly pass" };
-  const X = v => Lft + (w - Lft - R) * v / xm, cross = own.list[6].mile > 0 ? own.list[7].year / own.list[6].mile : 0;
+  const wide = w > 520, xm = mine.miles > 15000 ? 25000 : 15000, avg = own.list[0], ym = Math.max(17000, 1.25 * total(own.list[1], xm), 1.25 * total(avg, xm), 1.1 * total(own.list[2], xm));
+  const Lft = 58, R = wide ? 128 : 14, B = 44, short = { avg: "Average car", new: "New car", cyber: "Tesla Cybercab", uber: "Uber or Lyft", waymo: "Waymo's fare", now: "Robotaxi cost today", then: "Robotaxi cost 2035", bus: "Bus, single fares", pass: "Bus, monthly pass" };
+  const X = v => Lft + (w - Lft - R) * v / xm, bus = own.list.find(x => x.id === "bus"), cross = bus.mile > 0 ? own.list.find(x => x.id === "pass").year / bus.mile : 0;
   // lines that leave through the top are named above the chart, in rows so names don't collide
   const ends = own.list.map(x => ({ ...x, exit: x.mile > 0 ? (ym - x.year) / x.mile : Infinity })), up = ends.filter(x => x.exit < xm * .985).sort((a, b) => a.exit - b.exit), rowsAt = [];
   if (wide) for (const x of up) { const half = short[x.id].length * 3.7 + 6, c = Math.min(X(x.exit), w - half); let k = rowsAt.findIndex(e => e < c - half); if (k < 0) k = rowsAt.push(0) - 1; rowsAt[k] = c + half; x.c = c; x.k = k; }
@@ -414,7 +417,7 @@ function plotOwn() {
     for (const x of up) o += `<text class="t" x="${x.c}" y="${T - 6 - 18 * x.k}" text-anchor="middle" style="fill:var(${LOOK[x.id][0]})">${short[x.id]}</text>`;
     let at = -99; for (const x of ends.filter(x => !up.includes(x) && (x.id !== "pass" || cross < xm)).sort((a, b) => total(b, xm) - total(a, xm))) { at = Math.max(at + 17, Y(Math.min(ym, total(x, xm))) + 4); o += `<text x="${w - R + 8}" y="${at}" style="fill:var(${LOOK[x.id][0]})">${short[x.id]}</text>`; }
   }
-  const dots = ends.filter(x => !["avg", "new"].includes(x.id)).map(x => ({ x, c: cheaper(x, avg) })).filter(d => d.c.when === "below" && d.c.miles < xm).sort((a, b) => a.c.miles - b.c.miles), taken = [];
+  const dots = ends.filter(x => !["avg", "new", "cyber"].includes(x.id)).map(x => ({ x, c: cheaper(x, avg) })).filter(d => d.c.when === "below" && d.c.miles < xm).sort((a, b) => a.c.miles - b.c.miles), taken = [];
   for (const { c } of dots) {
     const cx = X(c.miles), cy = Y(total(avg, c.miles)), t = num(Math.round(c.miles / 100) * 100, 0), half = t.length * 4 + 4;
     const y = [cy - 13, cy + 23].find(y => !taken.some(k => Math.abs(k.x - cx) < k.half + half && Math.abs(k.y - y) < 16));

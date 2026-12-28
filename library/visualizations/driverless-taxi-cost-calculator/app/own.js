@@ -2,7 +2,7 @@
 // Starting values are rounded from the fleet-vs-ownership analysis; verify.mjs checks them and the results against its tables.
 const OWN = {
   miles: 11300, people: 1, trip: 11.45, mph: 29.2,
-  avgYear: 3695, avgMile: 0.24, newYear: 7200, newMile: 0.38, parking: 0,
+  avgYear: 3695, avgMile: 0.24, newYear: 7200, newMile: 0.38, cyberYear: 10085, cyberMile: 0.275, parking: 0,
   payMile: RIDESHARE.mile, payMinute: RIDESHARE.minute, keeps: 100 * RIDESHARE.keeps, tip: 0,
   start: 9.49, perMile: 1.23, perMinute: 0.45,
   fare: 3, ride: 7.3, pass: 108,
@@ -19,6 +19,7 @@ function ownOrRide(o, s, later) {
   const list = [
     { id: "avg", name: "Own the average car", year: o.avgYear + 12 * o.parking, mile: o.avgMile },
     { id: "new", name: "Own a new car", year: o.newYear + 12 * o.parking, mile: o.newMile },
+    { id: "cyber", name: "Own a Tesla Cybercab", year: o.cyberYear + 12 * o.parking, mile: o.cyberMile },
     { id: "uber", name: "Uber or Lyft in Seattle", year: 0, mile: uber / o.trip },
     { id: "waymo", name: "Robotaxi, Waymo's fare", year: 0, mile: waymo / o.trip },
     { id: "now", name: "Robotaxi at cost, today", year: 0, mile: now.mile },

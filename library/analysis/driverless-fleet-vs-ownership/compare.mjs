@@ -31,6 +31,9 @@ const ownNew = { fixed: my - newMile * mx, mile: newMile };
 const perVehicle = (F.bls_purchase + F.bls_gas + F.bls_other) / F.bls_vehicles; // average car people actually have, any age
 const avgMile = F.bls_gas / F.bls_vehicles / milesPerCar + F.aaa_repairs;
 const ownAverage = { fixed: perVehicle - avgMile * milesPerCar, mile: avgMile };
+// Tesla Cybercab, middle case: a straight line through two totals from the private-car analysis (run its cost.mjs first)
+const [cy5, cy15] = [5000, 15000].map(m => +csv("analysis/private-self-driving-car-cost/by_miles.csv").find(r => r.car === "Tesla Cybercab" && r.case === "middle" && +r.miles === m).dollars_a_year);
+const ownCyber = { mile: (cy15 - cy5) / 1e4, fixed: cy5 - (cy15 - cy5) / 2 };
 const year = (o, m) => o.fixed + o.mile * m;
 
 // --- riding: cost per mile aboard for a trip as long as the average car trip. Empty miles per ride stay as they are.
@@ -60,7 +63,7 @@ for (const [name, perMile] of rides) for (const [car, o] of [["average car", own
 }
 save("break_even.csv", even);
 const yearly = [];
-for (let m = 0; m <= 15000; m += 1000) yearly.push({ miles: m, own_average_car: Math.round(year(ownAverage, m)), own_new_car: Math.round(year(ownNew, m)), 
+for (let m = 0; m <= 15000; m += 1000) yearly.push({ miles: m, own_average_car: Math.round(year(ownAverage, m)), own_new_car: Math.round(year(ownNew, m)), own_cybercab: Math.round(year(ownCyber, m)),
   ride_uber_lyft: Math.round(rides[0][1] * m), ride_fare_today: Math.round(rides[1][1] * m), ride_cost_today: Math.round(rides[2][1] * m), ride_cost_2035_slow: Math.round(rides[3][1] * m), ride_cost_2035_middle: Math.round(rides[4][1] * m), ride_cost_2035_fast: Math.round(rides[5][1] * m), ride_transit_fare: Math.round(busMile * m), ride_transit_pass: passYear });
 save("yearly_cost.csv", yearly);
 
@@ -88,7 +91,7 @@ save("turnover.csv", turn);
 const w = START.waymo, c = cost(w), last = waymo.at(-1), q2 = waymo.filter(r => ["2026-04", "2026-05", "2026-06"].includes(r.month)), sum = k => q2.reduce((a, r) => a + r[k], 0);
 const rideMin = 60 * F.waymo_hours_2025 / F.waymo_trips_2025, fleet = figure("Vehicles in fleet"), perDay = figure("Rides in one week") / 7 / fleet, perYear = figure("Miles driven each week") * 365 / 7 / fleet;
 console.log("OWNING, a year plus a mile");
-for (const [n, o] of [["average car", ownAverage], ["new car", ownNew]]) console.log(`  ${n}: ${usd(o.fixed)} + ${usd(o.mile, 3)}; per mile at 5,000 ${usd(year(o, 5e3) / 5e3, 2)}, 10,000 ${usd(year(o, 1e4) / 1e4, 2)}, 15,000 ${usd(year(o, 1.5e4) / 1.5e4, 2)} (${usd(year(o, 1.5e4))})`);
+for (const [n, o] of [["average car", ownAverage], ["new car", ownNew], ["Cybercab", ownCyber]]) console.log(`  ${n}: ${usd(o.fixed)} + ${usd(o.mile, 3)}; per mile at 5,000 ${usd(year(o, 5e3) / 5e3, 2)}, 10,000 ${usd(year(o, 1e4) / 1e4, 2)}, 15,000 ${usd(year(o, 1.5e4) / 1.5e4, 2)} (${usd(year(o, 1.5e4))})`);
 console.log(`  average car: ${usd(perVehicle)} a year, ${Math.round(milesPerCar)} miles`);
 console.log("RIDING, per mile aboard: average car trip of", TRIP, "miles; Waymo's average of", w.trip);
 for (const [n, a, b] of rides) console.log(`  ${n}: ${usd(a, 2)}; ${usd(b, 2)}`);
