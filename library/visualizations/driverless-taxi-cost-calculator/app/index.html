@@ -639,12 +639,12 @@ const CFIELDS = [
 const CALL = CFIELDS.flatMap(g => g[2]);
 $("cset").innerHTML = fieldsets(CFIELDS, "c");
 let fees = { ...FEES }, bigger = 0, raised = [];
-const DESIGNS = { plan: "Our proposal, in steps", ...Object.fromEntries(Object.entries(CHARGES).map(([k, v]) => [k, v.name])) };
+const DESIGNS = { plan: "Our proposal", ...Object.fromEntries(Object.entries(CHARGES).map(([k, v]) => [k, v.name])) };
 const CABOUT = {
-  plan: "A flat 10¢ until robotaxis are 2% of all driving. Then a live price, free on clear roads, with a top of 25¢, then 50¢, then $1, a year apart.",
+  plan: "A flat 10¢ until robotaxis are 2% of all driving. Then a live price: 10¢ where traffic flows, up to $1 where it is slowest.",
   flat: "The same price on every road at every hour, empty miles included.",
   live25: "Free where traffic flows, up to 25¢ where it is slow. Empty miles included.", live50: "Free where traffic flows, up to 50¢ where it is slow. Empty miles included.", live100: "Free where traffic flows, up to $1 where it is slowest. Empty miles included.",
-  floor25: "Never below 10¢, up to 25¢ in slow traffic. Empty miles included.", floor50: "Never below 10¢, up to 50¢ in slow traffic. Empty miles included.",
+  floor25: "Never below 10¢, up to 25¢ in slow traffic. Empty miles included.", floor50: "Never below 10¢, up to 50¢ in slow traffic. Empty miles included.", floor100: "Never below 10¢, up to $1 where traffic is slowest. Empty miles included.",
 };
 const money = v => v >= 9.95e7 ? `$${num(v / 1e6, 0)} million` : v >= 9.95e5 ? `$${num(v / 1e6, 1)} million` : usd(Math.round(v / 1000) * 1000, 0), short = v => v >= 9.95e5 ? `$${num(v / 1e6, v >= 9.95e7 ? 0 : 1)}M` : `$${num(v / 1000, 0)}K`;
 const big = v => num(v >= 1000 ? +v.toPrecision(3) : v, v < 10 ? 1 : 0), share = v => num(100 * v, v < .001 ? 2 : 1) + "%";

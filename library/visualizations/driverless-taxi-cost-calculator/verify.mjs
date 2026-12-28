@@ -139,7 +139,7 @@ written("tabs on a new car", `$${Math.round(local.tab_license + local.tab_filing
 near("button: central Seattle garages", 271, +table("../datasets/seattle-car-costs/garage_prices.csv").find(r => r.area === "Central Seattle" && r.year === "2022").average_dollars_a_month);
 // the charge-and-buses tab: its model results, its inputs, and its totals against the revenue analysis
 const { SIZES, NO_CHARGE, CHARGES, REGION_MILES, METRO_HOURS, RIDERS_AN_HOUR, ROUTE, FEES, raise, project } = createRequire(import.meta.url)("./app/charge.js"), ramp = "../analysis/robotaxi-charge-ramp-up/", revenue = "../analysis/robotaxi-charge-revenue/";
-const PRICE = { flat: "flat 0.10", live25: "0.25", live50: "0.5", live100: "1", floor25: "0.10 to 0.25", floor50: "0.10 to 0.50" }, tops = table(ramp + "top_price.csv"), averages = table(ramp + "average_price.csv");
+const PRICE = { flat: "flat 0.10", live25: "0.25", live50: "0.5", live100: "1", floor25: "0.10 to 0.25", floor50: "0.10 to 0.50", floor100: "0.10 to 1.00" }, tops = table(ramp + "top_price.csv"), averages = table(ramp + "average_price.csv");
 SIZES.forEach((n, i) => {
   const pick = (t, price) => t.find(r => Math.abs(100 * r.robotaxi_share_of_car_trips - n) < 1e-9 && r.top_price_per_mile === price);
   near(`no charge at ${n}%: delay`, NO_CHARGE.delay[i], +pick(tops, "none").delay_pct);

@@ -11,6 +11,7 @@ const CHARGES = {
   live100: { name: "Live, free to $1", night: 0, rush: [0.1376, 0.1406, 0.1455, 0.1667], day: [0.0558, 0.0578, 0.061, 0.076], delay: [0.0, -0.6, -1.5, -5.4], lost: [28.2, 28.0, 27.6, 25.3] },
   floor25: { name: "Live, 10¢ to 25¢", night: 0.1, rush: [0.1475, 0.148, 0.1489, 0.1525], day: [0.111, 0.1118, 0.1129, 0.1162], delay: [1.2, 2.4, 4.6, 13.5], lost: [20.9, 20.6, 20.3, 18.3] },
   floor50: { name: "Live, 10¢ to 50¢", night: 0.1, rush: [0.1785, 0.1801, 0.1824, 0.1923], day: [0.1167, 0.1177, 0.1189, 0.1252], delay: [0.3, 0.3, 0.3, 0.6], lost: [28.3, 28.0, 27.4, 24.6] },
+  floor100: { name: "Live, 10¢ to $1", night: 0.1, rush: [0.1851, 0.1867, 0.1896, 0.2019], day: [0.1177, 0.1184, 0.1199, 0.1271], delay: [-0.2, -1, -2.1, -6.9], lost: [33.3, 32.9, 32.2, 29] },
 };
 const REGION_MILES = 28338858494; // driven on all public roads in the three counties, 2023
 const METRO_HOURS = 3486352, RIDERS_AN_HOUR = 25.6; // Metro's buses, 2025
@@ -19,8 +20,7 @@ const FEES = {
   design: "plan", start: 2028, ramp: 3, share: 2.1, rush: 24, day: 28, admin: 10,
   hour: 268, busPrice: 1250000, busYears: 12, spare: 20, busDay: 16, buy: 1, year: 2035,
 };
-const STEPS = ["live25", "live50", "live100"]; // the proposal: flat 10 cents, then these, a year apart, once robotaxis are 2% of miles
-const TRIGGER = 0.02;
+const LIVE = "floor100", TRIGGER = 0.02; // the proposal: flat 10 cents, then this price for good once robotaxis are 2% of miles
 
 // Robotaxis' share of car trips when they are `part` of all miles, if each trip takes 1 / (1 - 45%) times the miles of a car trip
 const tripShare = part => { const k = 1 / 0.55; return 100 * part / (k - (k - 1) * part); };
@@ -44,11 +44,11 @@ function service(money, c) {
 }
 // f: rows from forecast(). Every year from the first paid ride.
 function project(f, c) {
-  let steps = 0;
+  let live = false;
   return f.map(x => {
     const cars = x.fleet * c.share / 100 * Math.max(0, Math.min(1, (x.year - c.start + 1) / c.ramp)), miles = cars * x.c.driven;
-    if (miles / REGION_MILES >= TRIGGER || steps) steps++;
-    const id = c.design === "plan" ? (steps ? STEPS[Math.min(steps, STEPS.length) - 1] : "flat") : c.design;
+    live ||= miles / REGION_MILES >= TRIGGER;
+    const id = c.design === "plan" ? (live ? LIVE : "flat") : c.design;
     return { year: x.year, cars, ...raise(miles, id, c) };
   });
 }

@@ -137,19 +137,21 @@ No roadside equipment is needed if companies report miles. Singapore, which is f
 
 ## Starting it without sinking robotaxis or transit
 
-**Start low, then step up.** In our [ramp-up test](../../analysis/robotaxi-charge-ramp-up/README.md), a live price with a 25-cent top removes about 60 to 67% of the delay robotaxis add, and costs them about 16% of morning commutes. A $1 top removes all of it, and costs 25 to 28%.
+**The price: live, never below 10 cents a mile, never above $1.** A member chose this range on December 28, 2026. It replaces an earlier draft that was free on clear roads and raised its top rate from 25 cents to $1 over two years.
 
-| Step | Top rate per mile | Move up when |
+| Stage | Price per mile | Starts |
 | --- | --- | --- |
-| 1 | 25 cents | Robotaxis reach about 2% of miles driven |
-| 2 | 50 cents | After a year, if robotaxis still add clear delay and neither warning below is showing |
-| 3 | $1 | The same test, a year later |
+| 1 | 10 cents everywhere | First paid ride |
+| 2 | Live, from the slowdown table above, but at least 10 cents on every road at every hour | Robotaxis reach about 2% of miles driven |
 
-**Consider a 10-cent minimum.** As written, going from the flat 10 cents to a live price would cut the money by about 60%, because clear roads become free. A live price from 10 to 25 cents would raise nearly three times as much and hold traffic about as well. It would cost robotaxis about 21% of morning commutes instead of 16%. Members should decide.
+- **It clears the traffic robotaxis add.** In our [ramp-up test](../../analysis/robotaxi-charge-ramp-up/README.md) with robotaxis at 5% of car trips, morning delay ends about 1% below today, instead of 8% above it.
+- **It keeps the money.** It would raise [about three times as much](../../analysis/robotaxi-charge-revenue/README.md) as a price that is free on clear roads.
+- **It is the hardest on robotaxis of the prices we tested.** They lose about a third of the morning commutes they would have had with no charge. Under the flat 10 cents they lose 14%, so the start of live pricing is the risky moment.
+- **Most miles cost far less than $1.** Robotaxis pay about 19 cents a mile on average at rush hour, and 12 cents just after it.
 
-**Two warnings that pause the next step.** The numbers are our judgment, for members to set.
+**Two warnings to watch when it goes live.** The numbers are our judgment, for members to set.
 
-- **Robotaxis:** rush-hour rides fall 10% or more below what off-peak growth would predict.
+- **Robotaxis:** rush-hour rides fall 10% or more below what off-peak growth would predict. The state could then hold the top rate lower for a while. A 25-cent top cuts the loss from about a third of commutes to 21%, and leaves about a third of the added delay.
 - **Transit:** rides on frequent routes where robotaxis run fall 5% or more compared with similar routes where they don't. Here the answer is more bus service and bus lanes, **not a lower charge**. Cheaper robotaxis would pull more riders away.
 
 **Protect transit directly.** Pay for its losses first. Give credits for robotaxi rides that connect to a station. Waymo already offers $2.85 in the Bay Area for paired trips. Across studies, ride-hailing's average effect on transit is close to zero, but single studies range from a 39% loss to a 146% gain. So measure it here.
@@ -217,13 +219,13 @@ These are upper bounds: some of the freed road space fills with new drivers.
 Options for members to debate, drafted by an AI assistant.
 
 1. **A state tax on driverless ride companies, by the mile, empty miles included.** Members could include Uber and Lyft rides too. Our [policy proposals](../autonomous-vehicle-policy/README.md) leave them on today's flat charge.
-2. **Cover all roads, and set the rate by how much traffic has slowed.** In our test, 40% of morning commuter miles were free and another 19% cost 10 cents. If live data on small streets is missing at first, use typical speeds by time of day there.
+2. **Cover all roads, and set the rate by how much traffic has slowed.** Charge at least 10 cents and at most $1 a mile. In our test, 59% of morning commuter miles were on roads clear enough to pay only the minimum. If live data on small streets is missing at first, use typical speeds by time of day there.
 3. **Charge per car, not per passenger, with no discount for sharing.** Riders who share already split one charge. Few do today: 5.5% of Uber and Lyft riders in Chicago [agreed to share](../../analysis/pooled-robotaxi-tradeoffs/README.md) in 2025. New York gave shared trips a lower fee, and an early analysis found their use rose compared with trips outside the zone.
 4. **Exempt true group transport:** buses, vanpools and large shuttles, as I-405's toll lanes already do for the first two.
 5. **Pay a set amount per rider carried at rush hour on the busiest routes.** Open it to any operator: vanpools, employer shuttles, private vans or driverless ones. Pay more for wheelchair users and lower-income riders.
 6. **Don't pay for trips that duplicate frequent buses or light rail.**
 7. **Cover transit's losses first, and don't tie all the money to shuttles.** Slower buses cost agencies up to about $11 million a year in our worst robotaxi test. Beyond that, good shuttle projects may run out before the money does. Bus lanes, bus service and credits for lower-income travelers are also sound uses.
-8. **Phase it in, on robotaxis only.** Start with a low flat rate. At about 2% of miles, tie it to traffic with a 25-cent top, then step up. Decide on privately owned driverless cars when driverless cars reach about 10%. A charge on robotaxis alone can't fix traffic that others cause.
+8. **Phase it in, on robotaxis only.** Start at a flat 10 cents. At about 2% of miles, go live, from 10 cents to $1. Decide on privately owned driverless cars when driverless cars reach about 10%. A charge on robotaxis alone can't fix traffic that others cause.
 
 ## Local relevance
 
@@ -262,7 +264,7 @@ An AI assistant opened these. Rows marked secondary come from news or other repo
 | Delay, street delay and payments by charging design | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | results.csv and fees.csv, taxi5 and taxi30 rows | 2026-12-28 | TODO |
 | Bus times, transit riders, bus costs and fares by case; range | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | Finding 5; transit.csv and transit_range.csv | 2026-12-28 | TODO |
 | $254 a bus hour and 3.44 million bus hours at Metro in 2024 | [Our dataset](../../datasets/ntd-puget-sound-transit-fares-and-costs/README.md) | fares_and_costs.csv: bus and trolleybus rows | 2026-12-28 | TODO |
-| Money by year and price, and what a 10-cent minimum adds | [Our revenue analysis](../../analysis/robotaxi-charge-revenue/README.md) | by_year.csv and by_size.csv | 2026-12-28 | TODO |
+| Money by year and price, with and without a 10-cent minimum | [Our revenue analysis](../../analysis/robotaxi-charge-revenue/README.md) | by_year.csv and by_size.csv | 2026-12-28 | TODO |
 | Rides, delay and speed coverage by top rate | [Our ramp-up test](../../analysis/robotaxi-charge-ramp-up/README.md) | top_price.csv; readings.csv | 2026-12-28 | TODO |
 | Ride-hailing's effect on transit: average near zero, from -38.9% to +146% | Hall, review citing Cairncross et al. (2026), a meta-analysis: https://jhall.github.io/documents/ride-hailing_and_urban_transportation.pdf | Page 5 of the PDF | 2026-12-28 | TODO |
 | Waymo's $2.85 credit for paired trips | Interchange UK (secondary): https://www.interchange-uk.com/news/waymo-expands-bay-area-scheme-rewarding-journeys-that-combine-robotaxis-and-public-transport | Article | 2026-12-28 | TODO |

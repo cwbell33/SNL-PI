@@ -17,9 +17,9 @@ code: [run.mjs]
 ## Bottom line
 
 - **Little at first.** On our middle forecast, the charge raises about $4 million in 2030 and $34 million in 2035. That would buy about 118,000 bus hours in 2035, or 3.4% more than King County Metro runs today.
-- **The number of robotaxis decides nearly everything.** The slow path raises $16 million in 2035. The same flat 10 cents on the fast path would raise $82 million.
-- **Our proposal has a hole in it.** When the price goes live, it becomes free on clear roads, and that cuts the money by about 60%. Twice as many robotaxis would raise *less* in 2035: $26 million against $34 million.
-- **A 10-cent minimum fixes it.** A live price from 10 to 25 cents would raise about $90 million on the fast path in 2035, against $31 million. It holds traffic about as well. It costs robotaxis about 21% of morning commutes instead of 16%.
+- **The number of robotaxis decides nearly everything.** The slow path raises $16 million in 2035. The fast path raises $93 million.
+- **The 10-cent minimum matters most.** On the fast path in 2035, a live price from 10 cents to $1 raises about $93 million. One that is free on clear roads, up to 25 cents, raises $31 million.
+- **The $1 maximum is for traffic, not money.** It raises about the same as a 25-cent or 50-cent maximum. It clears all the delay robotaxis add, and costs them about a third of their morning commutes.
 - **How sure we are:** low on any dollar figure. Medium that a minimum price matters more to revenue than the top price does.
 
 ## Question
@@ -28,7 +28,7 @@ If robotaxis paid by the mile, how much would that raise each year in King, Pier
 
 ## Finding
 
-**1. By year, our proposal.** A flat 10 cents until robotaxis are 2% of all driving, then a live price.
+**1. By year, our proposal.** A flat 10 cents until robotaxis are 2% of all driving, then a live price from 10 cents to $1.
 
 | Year | Middle path: robotaxis here | Raised | Bus hours | Fast path: robotaxis here | Raised | Bus hours |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -36,9 +36,9 @@ If robotaxis paid by the mile, how much would that raise each year in King, Pier
 | 2030 | 900 | $4 million | 15,000 | 1,200 | $6 million | 22,000 |
 | 2032 | 2,100 | $10 million | 34,000 | 3,300 | $18 million | 62,000 |
 | 2034 | 4,800 | $23 million | 78,000 | 8,900 | $49 million | 170,000 |
-| 2035 | 7,400 | $34 million | 118,000 | 14,700 | **$31 million** | 108,000 |
+| 2035 | 7,400 | $34 million | 118,000 | 14,700 | $93 million | 323,000 |
 
-The fast path drops in 2035 because the live price starts that year. On the middle path, robotaxis are only 1.4% of driving by 2035, so it never starts.
+On the fast path, the live price starts in 2035. On the middle path, robotaxis are only 1.4% of driving by 2035, so it never starts.
 
 **2. By price, if robotaxis were 5% of all driving.** That would take about 27,000 of them on the middle path's 2035 settings.
 
@@ -49,8 +49,9 @@ The fast path drops in 2035 because the live price starts that year. On the midd
 | Live, free to 25 cents | $48 million | 165,000 | 5% | +1.7% | 16% |
 | Live, free to 50 cents | $52 million | 178,000 | 5% | +0.5% | 23% |
 | Live, free to $1 | $51 million | 175,000 | 5% | -0.2% | 28% |
-| **Live, 10 to 25 cents** | **$137 million** | **472,000** | **14%** | **+1.5%** | **21%** |
+| Live, 10 to 25 cents | $137 million | 472,000 | 14% | +1.5% | 21% |
 | Live, 10 to 50 cents | $142 million | 492,000 | 14% | +0.3% | 28% |
+| **Live, 10 cents to $1 (the proposal)** | **$141 million** | **488,000** | **14%** | **-0.4%** | **33%** |
 
 **3. In buses.** The $34 million would keep 20 buses on the road 16 hours a day, every day. That means buying about 24. Put another way, it is about twice what Route 8 uses.
 
@@ -60,9 +61,9 @@ The fast path drops in 2035 because the live price starts that year. On the midd
 | --- | --- | --- |
 | As proposed | $34 million | 118,000 |
 | Slow path | $16 million | 54,000 |
-| Twice our share of US robotaxis | $26 million | 90,000 |
+| Twice our share of US robotaxis | $78 million | 269,000 |
 | Live price from the start, free to 25 cents | $13 million | 45,000 |
-| Live from the start, 10 to 25 cents | $38 million | 130,000 |
+| Live from the start, 10 cents to $1 | $39 million | 135,000 |
 | Collecting it costs 25%, not 10% | $28 million | 98,000 |
 | Bus hours at $196, not $268 | $34 million | 157,000 |
 
@@ -76,7 +77,7 @@ The fast path drops in 2035 because the live price starts that year. On the midd
 | First paid rides | 2028 | Our guess. State law doesn't allow them yet |
 | All driving here | 28.3 billion miles in 2023 | [State report](../../datasets/puget-sound-vehicle-miles/README.md). We hold it flat |
 | When robotaxis drive | 24% in weekday rush hours, 28% in the rest of the weekday, 48% nights and weekends | [Chicago's Uber and Lyft trips](../../datasets/chicago-pooled-rides/README.md) |
-| Average price by time of day | 11 cents in rush hour and 5 cents midday for a live price up to 25 cents | [Ramp-up test](../robotaxi-charge-ramp-up/README.md), average_price.csv |
+| Average price by time of day | 19 cents in rush hour, 12 cents midday and 10 cents at other times, for a live price from 10 cents to $1 | [Ramp-up test](../robotaxi-charge-ramp-up/README.md), average_price.csv |
 | Cost of collecting it | 10% | Our guess |
 | A bus hour | $268, plus $21 to buy the bus | [Metro's 2025 average](../../datasets/ntd-puget-sound-transit-fares-and-costs/README.md). A $1.25 million bus, 20% spares, 12 years, 16 hours a day. All but the price are our assumptions |
 

@@ -1,4 +1,4 @@
-/* Tests how high a live robotaxi charge should start, and how many robotaxis it takes to measure traffic. About a minute and a half.
+/* Tests how high a live robotaxi charge should start, and how many robotaxis it takes to measure traffic. About a minute and a half on four processors.
 
     node library/analysis/robotaxi-charge-ramp-up/run.mjs
 
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const here = new URL('.', import.meta.url), app = new URL('../../visualizations/driverless-car-scenario-app/app/', here), require = createRequire(import.meta.url);
 const { Model, unpack, T, HOURS, BG, KM } = require(fileURLToPath(new URL('model.js', app)));
 const taxi = { empty: .45, ease: .65, capacity: 1, comfort: .125, who: 'av', where: 'all', price: 'lost', cap: 1, points: 100 };
-const SHARES = [.02, .05, .1, .3], TOPS = ['none', 'flat 0.10', '0.25', '0.5', '1', '0.10 to 0.25', '0.10 to 0.50'];
+const SHARES = [.02, .05, .1, .3], TOPS = ['none', 'flat 0.10', '0.25', '0.5', '1', '0.10 to 0.25', '0.10 to 0.50', '0.10 to 1.00'];
 
 class Ramp extends Model {  // the price table by seconds lost per mile, but never above `top` or below `floor` dollars a mile
   wanted(x, m, c) {
