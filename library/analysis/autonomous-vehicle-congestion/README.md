@@ -13,7 +13,7 @@ level: regional
 kind: applied
 framework: Drivers choosing route, departure time and whether to drive on a congested road network (user equilibrium, Cook and Li 2025), with driverless cars represented as in Childress et al. (2015) and fees set at the delay each car causes others, as in Simoni et al. (2019)
 framework_source: Childress, S. et al. (2015), Transportation Research Record 2493, 99-106, http://psrc.github.io/attachments/2014/TRB-2015-Automated-Vehicles-Rev2.pdf ; Simoni, M. et al. (2019), Transportation Research Part C 98, 167-185, https://arxiv.org/abs/1803.10872 ; Cook, C. and Li, P. (2025), working paper, https://www.cody-cook.com/papers/dynamic_tolling.pdf
-code: [scenarios.py, tables.py, chart.py, verify.py]
+code: [scenarios.py, tables.py, shuttles.py, chart.py, chart_points.py, verify.py]
 ---
 
 ## Bottom line
@@ -82,6 +82,29 @@ More people would be traveling, and at better times, so added capacity is worth 
 
 **5. Transit loses riders.** Without a fee, transit loses about 9,200 morning commuters of 80,000 when every car is driverless. With a fee on all roads it loses 5,300. The model doesn't slow buses in worse traffic, so the true loss could be larger.
 
+**6. Charging robotaxis at bottleneck points works much worse than charging by the mile.** We put a point on the costliest road stretch, set its price at the delay caused over the next 0.75 miles each way, and repeated for 100 and 300 points ([points.csv](points.csv)). Only robotaxis pay. Delay is against today.
+
+| Robotaxis | Where they pay | Hours of delay | On highways | On streets | Fees from commuters |
+| --- | --- | --- | --- | --- | --- |
+| 30% of cars | Nowhere | +46% | +35% | +60% | |
+| | 100 points | +32% | +4% | +69% | $89,000 |
+| | 300 points | +23% | -2% | +56% | $183,000 |
+| | Every mile of highways and main streets | +4% | -7% | +20% | $471,000 |
+| | Every mile of every road | -5% | -8% | 0% | $621,000 |
+| 5% of cars | Nowhere | +8% | +6% | +10% | |
+| | 100 points | +5% | +1% | +11% | $8,000 |
+| | Every mile of every road | -1% | -1% | -1% | $84,000 |
+
+![Delay on highways and streets by charging design](figure-points.png)
+
+- **Robotaxis go around the points.** With robotaxis at 30%, the 100 points would collect about $876,000 a morning if nobody changed route or time. They collect a tenth of that.
+- **The model may overstate this.** Its drivers know every price and detour. A company's routing software would come close.
+- **"Main streets"** are roads OpenStreetMap calls trunk, primary or secondary. With highways, they are about half of road miles here and 89% of the delay cost.
+
+**7. The delay saved supports a small subsidy for shared rides** ([shuttles.csv](shuttles.csv)). One average morning car commute costs others about $6 in delay, or $10 without the $1-a-mile cap ([delay_per_car.csv](delay_per_car.csv)). If 49% of riders would have driven alone, as surveyed King County vanpool riders say, a van of 8 to 12 saves $2.15 to $2.39 per rider. On a full 22-mile trip at the cap it saves $8.03 to $8.95. This ignores new drivers filling the space, so it is an upper bound. The 20% case in the table is our own low case.
+
+What this means for policy is in [Could robotaxis pay a live congestion charge that funds shared rides?](../../questions/robotaxi-congestion-charge-and-shuttles/README.md)
+
 ## What would change the answer
 
 Each test changes one setting where every car is driverless, roads carry what they do today and there is no fee.
@@ -115,7 +138,7 @@ The two models agree on direction and roughly on size. This is not independent p
 - Other traffic, such as errands and deliveries, gets the same share of driverless cars. It grows by 15% when all of it is driverless, from PSRC's test. It doesn't react to fees or traffic.
 - The model repeats 22 times or more, until total delay moves by less than about 1% between rounds.
 
-To rerun, after the [toll model](../i5-i90-toll-diversion/README.md) and its files: `scenarios.py all` (about three hours), `scenarios.py report`, `chart.py` and `verify.py`. `verify.py` checks that the fee equals the measured delay, that splitting identical drivers changes nothing, and that riders pay for empty miles.
+To rerun, after the [toll model](../i5-i90-toll-diversion/README.md) and its files: `scenarios.py all` (about four hours), `scenarios.py report`, `shuttles.py`, `chart.py`, `chart_points.py` and `verify.py`. `verify.py` checks that the fee equals the measured delay, that no road is charged twice by the points, that splitting identical drivers changes nothing, and that riders pay for empty miles.
 
 ## Local fit
 
@@ -144,6 +167,7 @@ An AI assistant built this analysis and wrote this page. No person has reviewed 
 | 44% of Waymo's California miles had no passenger, July 2025 to September 2026 | [Our dataset](../../datasets/waymo-california-monthly-miles/README.md) | monthly.csv, empty_share | 2026-12-27 | TODO |
 | PSRC's settings (65% weight on time, 30% more capacity) and results | Childress et al. (2015): http://psrc.github.io/attachments/2014/TRB-2015-Automated-Vehicles-Rev2.pdf | Scenario table and Table 2 | 2026-12-27 | TODO |
 | Households with a chauffeur drove 60% more; 48% of the increase was empty miles | Harb et al. (2022): https://www.escholarship.org/uc/item/79g921rp | Results | 2026-12-27 | TODO |
+| 49% of surveyed vanpool riders would otherwise drive alone (not a random sample) | King County Auditor, June 11, 2024: https://cdn.kingcounty.gov/-/media/king-county/independent/governance-and-leadership/government-oversight/auditors-office/reports/audits/2024/vanpool/vanpool-2024.pdf | Highlights page and note 3 | 2026-12-28 | TODO |
 | Freeways carry about 63% more if every car communicates | Liu, Xiao, Kan, Shladover et al. (2018): https://escholarship.org/uc/item/8pw857gb | Findings | 2026-12-27 | TODO |
 | Fees set at the delay caused, tested with driverless cars in Austin | Simoni et al. (2019): https://arxiv.org/abs/1803.10872 | Abstract and results | 2026-12-27 | TODO |
 | Riding may be worth no less than driving | Rashidi, Waller and Axhausen (2020), Transport Policy 95, 30-36: https://econpapers.repec.org/RePEc:eee:trapol:v:95:y:2020:i:c:p:30-36 | Abstract | 2026-12-27 | TODO |

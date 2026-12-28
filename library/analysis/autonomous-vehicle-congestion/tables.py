@@ -1,7 +1,7 @@
 """Tables from the cases saved by scenarios.py. Started by `scenarios.py report`.
 
 results.csv compares every case with "zero", the same model with no driverless cars. fees.csv compares each case that has a
-fee with the same case without it. by_income.csv shows who pays the fee. The posted fee is averaged over all commuters' miles,
+fee with the same case without it. points.csv lists the 100 charging points. by_income.csv shows who pays the fee. The posted fee is averaged over all commuters' miles,
 whether or not their car has to pay it.
 """
 import csv
@@ -12,7 +12,8 @@ import scenarios as sc
 from scenarios import dv, toll_run
 
 SHOW = ("I-5 Federal Way to Seattle", "I-5 Everett to Seattle", "I-90 Issaquah to Seattle", "I-405 Tukwila to Bellevue")
-WITHOUT_FEE = {"owned_fee": "owned", "owned_highway_fee": "owned", "owned_cap30_fee": "owned_cap30", "taxi30_av_fee": "taxi30", "taxi30_highway_fee": "taxi30"}
+WITHOUT_FEE = {"owned_fee": "owned", "owned_highway_fee": "owned", "owned_cap30_fee": "owned_cap30", "taxi30_av_fee": "taxi30", "taxi30_highway_fee": "taxi30",
+               "taxi5_fee": "taxi5", "taxi5_100_points": "taxi5", "taxi30_main_roads": "taxi30", "taxi30_100_points": "taxi30", "taxi30_300_points": "taxi30"}
 
 
 def write(name, rows):
@@ -28,6 +29,27 @@ def measure(net, r):
     return {"vehicle_miles": (traffic * net.km).sum() / sc.KM, "driving_hours": (traffic * minutes).sum() / 60, "delay_hours": (traffic * (minutes - net.t0)).sum() / 60,
             "highway_delay_hours": (traffic * (minutes - net.t0))[:, net.free].sum() / 60, "street_delay_hours": (traffic * (minutes - net.t0))[:, ~net.free].sum() / 60, "car_commutes": float(np.sum(s["cars"]) + s["cars_outside"]),
             "transit_change": float(s["transit_change"]), "peak": {n: float(peak[n].max()) for n in net.path}}
+
+
+def points_table(net, name="taxi30_100_points"):
+    """Where the points went, and the price at each in the middle of the rush."""
+    r = sc.load(name)
+    fee = r["fee"].astype(float)
+    for rank, (e, near) in enumerate(zip(r["sites"].astype(int), r["stands_for"]), 1):
+        slot = int(fee[:, e].argmax())
+        yield {"rank": rank, "road": net.ref[e] or net.name[e], "lat": round(float(net.latlon[e, 0]), 4), "lon": round(float(net.latlon[e, 1]), 4), "highway": bool(net.free[e]),
+               "road_miles_it_stands_for": round(float(net.km[near].sum() / sc.KM), 2), "highest_price": round(float(fee[slot, e]), 2), "highest_price_from": f"{dv.SLOT_START[slot] // 60}:{dv.SLOT_START[slot] % 60:02d}",
+               "lowest_price": round(float(fee[:, e].min()), 2)}
+
+
+def delay_per_car(net, names=("zero", "taxi5", "taxi30")):
+    """What the delay one car commute causes others is worth, a morning average, before any fee."""
+    for name in names:
+        r, usual = sc.load(name), sc.settings("zero")
+        flow = r["flow"].astype(float)
+        cost = sc.delay_cost(net, r["roads"], flow, usual)
+        cars = float(np.sum(r["stats"]["cars"]) + r["stats"]["cars_outside"]) * sc.cars_per_trip(sc.settings(name))
+        yield {"case": name, "dollars_per_car": round((cost * flow).sum() / cars, 2), "dollars_per_car_capped_at_1_a_mile": round((np.minimum(cost, sc.TOP_FEE / sc.KM * net.km) * flow).sum() / cars, 2)}
 
 
 def by_income(name):
@@ -62,7 +84,7 @@ def main():
         m = measure(net, r)
         pct = lambda k: round(float(100 * (m[k] / base[k] - 1)), 1)
         rows.append({"case": name, "driverless_share_of_cars": c["share"], "weight_on_time_riding": c["ease"] if c["share"] else "", "cars_on_road_per_trip": round(c["per_trip"], 2) if c["share"] else "",
-                     "road_capacity": c["capacity"], "fee": {None: "", "av": "driverless cars, all roads", "highways": "all cars, highways only"}[c["fee"]], "response_to_easier_drive": c["comfort"],
+                     "road_capacity": c["capacity"], "fee": f"driverless cars, {c['points']} points" if c.get("points") else "driverless cars, highways and main streets" if c.get("main") else {None: "", "av": "driverless cars, all roads", "highways": "all cars, highways only"}[c["fee"]], "response_to_easier_drive": c["comfort"],
                      "vehicle_miles_pct": pct("vehicle_miles"), "driving_hours_pct": pct("driving_hours"), "delay_hours": round(m["delay_hours"]), "delay_pct": pct("delay_hours"),
                      "highway_delay_pct": pct("highway_delay_hours"), "street_delay_pct": pct("street_delay_hours"), "car_commutes_pct": pct("car_commutes"), "transit_commuters_change": round(m["transit_change"] - base["transit_change"]),
                      **{f"minutes_{n}": round(m["peak"][n], 1) for n in SHOW}, "still_moving_pct": round(100 * r["miss"], 1)})
@@ -85,5 +107,8 @@ def main():
     if fees:
         write("fees.csv", fees)
         write("by_income.csv", [x for f in fees for x in by_income(f["case"])])
+    write("delay_per_car.csv", list(delay_per_car(net)))
+    if sc.have("taxi30_100_points"):
+        write("points.csv", list(points_table(net)))
     for r in rows + fees:
         print(r, flush=True)

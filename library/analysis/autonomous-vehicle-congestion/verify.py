@@ -28,6 +28,14 @@ def main():
     fee = sc.delay_cost(net, roads, flow, c)
     check("the fee equals the measured delay on others", np.allclose(fee, numeric, rtol=0.002, atol=1e-9))
 
+    # Charging points: no road is counted twice, and a point stands for its own road in one direction
+    cost = (fee * flow).sum(axis=0)
+    sites, stands_for = sc.charge_points(net, cost, 100)
+    links = np.concatenate(stands_for)
+    road = [a or b for a, b in zip(net.ref, net.name)]
+    check("100 charging points never charge for the same road twice", len(links) == len(set(links.tolist())) and all(road[k] == road[e] for e, near in zip(sites, stands_for) for k in near)
+          and sites[0] == cost.argmax(), f"{100 * cost[links].sum() / cost.sum():.0f}% of the delay caused")
+
     s = sc.Solver(net, toll_run.SIGMA, points=1, workers=os.cpu_count(), tag="_avverify")
     base = s.save_base(today, toll, "avverify", toll_run.WEIGHT)
     none = np.zeros_like(toll)

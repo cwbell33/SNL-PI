@@ -46,6 +46,11 @@ CASES = {
     "taxi30": {"share": 0.30, "per_trip": TAXI, "start": "taxi5"},
     "taxi30_low_empty": {"share": 0.30, "per_trip": TAXI_LOW, "start": "taxi5"},
     "taxi30_av_fee": {"share": 0.30, "per_trip": TAXI, "fee": "av", "start": "taxi30"},
+    "taxi5_fee": {"share": 0.05, "per_trip": TAXI, "fee": "av", "start": "taxi5"},
+    "taxi5_100_points": {"share": 0.05, "per_trip": TAXI, "fee": "av", "points": 100, "start": "taxi5"},
+    "taxi30_main_roads": {"share": 0.30, "per_trip": TAXI, "fee": "av", "main": True, "start": "taxi30_av_fee"},
+    "taxi30_100_points": {"share": 0.30, "per_trip": TAXI, "fee": "av", "points": 100, "start": "taxi30"},
+    "taxi30_300_points": {"share": 0.30, "per_trip": TAXI, "fee": "av", "points": 300, "start": "taxi30"},
     "taxi30_highway_fee": {"share": 0.30, "per_trip": TAXI, "fee": "highways", "start": "taxi30"},
     "owned": {},
     "owned_cap30": {"capacity": 1.30, "start": "owned"},
@@ -59,8 +64,10 @@ CASES = {
     "owned_fee": {"fee": "av", "start": "owned"},
     "owned_cap30_fee": {"capacity": 1.30, "fee": "av", "start": "owned_cap30"},
 }
+MAIN_ROADS = ["motorway", "trunk", "primary", "secondary"]
 ORDER = ["zero", "owned", "owned_cap30", "taxi5", "taxi30", "owned_fee", "taxi30_av_fee", "owned_highway_fee", "taxi30_highway_fee", "owned_cap30_fee", "owned_cap50",
-         "taxi30_low_empty", "owned_no_empty", "owned_not_easier", "owned_more_new_trips", "owned_no_new_trips", "capacity_only", "owned_cap30_no_empty"]
+         "taxi30_low_empty", "owned_no_empty", "owned_not_easier", "owned_more_new_trips", "owned_no_new_trips", "capacity_only", "owned_cap30_no_empty",
+         "taxi30_100_points", "taxi5_fee", "taxi5_100_points", "taxi30_300_points", "taxi30_main_roads"]
 
 
 def settings(name):
@@ -98,6 +105,24 @@ def fee_wanted(net, roads, flow, c):
     return np.minimum(delay_cost(net, roads, flow, c), TOP_FEE / KM * net.km)
 
 
+def charge_points(net, cost, count, reach=0.75):
+    """Where to charge if cars pay only on passing certain points. Takes the costliest link, puts a point on it that stands for the
+    same road in the same direction within `reach` miles, sets that stretch aside, and repeats. cost: dollars of delay caused on
+    each link in a morning. Returns the points' links and, for each, the links it stands for."""
+    per_lat, per_lon = 69.05, 69.17 * np.cos(np.radians(47.5))  # miles in a degree
+    y, x = net.latlon[:, 0] * per_lat, net.latlon[:, 1] * per_lon
+    head = np.arctan2((net.ends[:, 2] - net.ends[:, 0]) * per_lat, (net.ends[:, 3] - net.ends[:, 1]) * per_lon)
+    road = np.array([a or b for a, b in zip(net.ref, net.name)])
+    left, points, stands_for = np.where(road == "", 0, cost).astype(float), [], []
+    for _ in range(count):
+        e = int(left.argmax())
+        near = np.flatnonzero((np.hypot(x - x[e], y - y[e]) < reach) & (road == road[e]) & (np.cos(head - head[e]) > 0.7) & (left > 0))
+        points.append(e)
+        stands_for.append(near)
+        left[near] = 0
+    return np.array(points), stands_for
+
+
 class Solver(dv.Solver):
     def groups(self, c, fee):
         """The file that tells Assign.java who is driverless and what the fee is."""
@@ -113,11 +138,20 @@ class Solver(dv.Solver):
     def case(self, c, today, toll, base, start, rounds=22, tol=0.015):
         net, roads = self.net, case_roads(c, today)
         x, fee = start["flow"] * cars_per_trip(c) / cars_per_trip(start.get("settings", c)), start.get("fee", np.zeros_like(toll)).copy()
+        if c.get("points"):  # sites are fixed from the case without a fee, then prices change
+            cost = (delay_cost(net, roads, x, c) * roads.traffic(net, x)).sum(axis=0)
+            sites, stands_for = charge_points(net, cost, c["points"])
         where = net.free if c["fee"] == "highways" else np.ones(len(net.t0), bool)
+        if c.get("main"):  # highways and main streets, by OpenStreetMap road type
+            where = np.isin([h.removesuffix("_link") for h in net.hw], MAIN_ROADS)
         size, last, recent = start.get("size", 6.0), None, []  # small steps, starting from another case's settled traffic
         for k in range(1, rounds + 1):
             if c["fee"]:
                 want = fee_wanted(net, roads, x, c) * where
+                if c.get("points"):
+                    stretch = np.stack([want[:, near].sum(axis=1) for near in stands_for], axis=1)
+                    want = np.zeros_like(want)
+                    want[:, sites] = stretch
                 fee = want if k == 1 and not fee.any() else fee + 0.5 * (want - fee)
             else:
                 fee = np.zeros_like(toll)
@@ -134,7 +168,7 @@ class Solver(dv.Solver):
             if miss < tol:
                 break
         stats = {n: sum(s[n] for s in recent) / len(recent) for n in now}  # totals from the last five rounds, when traffic has mostly settled
-        return {"flow": x, "roads": roads, "min": roads.minutes(net, x), "traffic": roads.traffic(net, x), "stats": stats, "fee": fee, "miss": miss, "settings": c, "size": size}
+        return {"flow": x, "roads": roads, "min": roads.minutes(net, x), "traffic": roads.traffic(net, x), "stats": stats, "fee": fee, "miss": miss, "settings": c, "size": size, **({"sites": sites, "stands_for": stands_for} if c.get("points") else {})}
 
 
 def save(name, r):
