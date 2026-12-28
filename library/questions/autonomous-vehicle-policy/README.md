@@ -33,7 +33,7 @@ The date above is the first day of the 2027 session, not a hearing. As of Decemb
 
 Driverless passenger cars: robotaxis such as Waymo, Zoox and Tesla, and later privately owned ones. It leaves out freight trucks, delivery robots and driver-assistance features. This is a policy proposal built on published research and our own model. It is not legal advice.
 
-For who runs these services, in what cars and at what cost, see [driverless taxis today](../../analysis/driverless-taxi-landscape/README.md).
+For who runs these services, in what cars and at what cost, see [driverless taxis today](../../analysis/driverless-taxi-landscape/README.md). For cost forecasts, see [what rides cost now and could cost later](../../analysis/driverless-taxi-cost-outlook/README.md).
 
 ## Local relevance
 

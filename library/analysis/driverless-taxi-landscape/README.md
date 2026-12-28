@@ -122,6 +122,7 @@ Nashville's depot is 80,000 square feet, with dozens of chargers and more than 7
 | Running a Tesla robotaxi | $0.81 a mile | Morgan Stanley estimate, late 2025 |
 | Alphabet's "Other Bets", which include Waymo | $372 million in sales and a $2.05 billion loss, July to September 2026 | Company accounts, reported in the press |
 
+- **Other estimates and forecasts,** with the assumptions behind them, are in [what rides cost now and could cost later](../driverless-taxi-cost-outlook/README.md).
 - **Waymo is not reported alone,** so we can't say what it loses.
 - **How hard the cars work:** Waymo's totals come to about 19 rides and 143 miles per vehicle per day. That is our arithmetic from "over" and "more than" figures, so it is rough.
 - **Empty miles are a real cost.** In California, 48% of Waymo's miles from July to September 2026 had no passenger. The average trip was 4.3 miles. See [Waymo's California reports](../../datasets/waymo-california-monthly-miles/README.md).
