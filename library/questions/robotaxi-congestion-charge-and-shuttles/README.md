@@ -147,6 +147,7 @@ No roadside equipment is needed if companies report miles. Singapore, which is f
 - **It clears the traffic robotaxis add.** In our [ramp-up test](../../analysis/robotaxi-charge-ramp-up/README.md) with robotaxis at 5% of car trips, morning delay ends about 1% below today, instead of 8% above it.
 - **It keeps the money.** It would raise [about three times as much](../../analysis/robotaxi-charge-revenue/README.md) as a price that is free on clear roads.
 - **It is the hardest on robotaxis of the prices we tested.** They lose about a third of the morning commutes they would have had with no charge. Under the flat 10 cents they lose 14%, so the start of live pricing is the risky moment.
+- **It gives up some safety.** Fewer robotaxi rides mean more people driving. We put the [crash costs](../../analysis/robotaxi-safety-vs-delay/README.md) at about $28 million a year, against $30 million of delay saved. With a 25-cent ceiling, the net gain to everyone is larger. Members should weigh this before settling on $1.
 - **Most miles cost far less than $1.** Robotaxis pay about 19 cents a mile on average at rush hour, and 12 cents just after it.
 
 **Two warnings to watch when it goes live.** The numbers are our judgment, for members to set.

@@ -1,0 +1,4 @@
+case,person_driving_cents,robotaxi_cents,saved_per_robotaxi_mile_if_it_replaces_driving_cents,share_of_rides_that_must_replace_driving_pct
+middle,29.2,5.9,10.1,37
+less favorable to robotaxis,29.2,9.7,6.4,60
+each car removed prevents every crash it would be in,48.0,9.7,16.7,37

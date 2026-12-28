@@ -141,6 +141,7 @@ Put all three stages in the first law, so nobody has to reopen the fight later.
 - **Why 10 cents to $1:** in our [ramp-up test](../../analysis/robotaxi-charge-ramp-up/README.md), it removes all the rush-hour delay robotaxis add. The minimum keeps money coming in from clear roads. Rush-hour miles average about 19 cents.
 - **What it costs robotaxis:** about a third of the morning commutes they would have had with no charge, against 14% under the flat 10 cents. [Two warnings](../robotaxi-congestion-charge-and-shuttles/README.md) say when to hold the top rate lower for a while, or to add bus service.
 - **What it raises:** [about $34 million in 2035](../../analysis/robotaxi-charge-revenue/README.md) on our middle forecast, or 3.4% more Metro bus service. On the fast one, about $93 million.
+- **What it costs in safety:** with robotaxis at 5% of car trips, this price saves about $30 million a year in morning delay, and [gives up about as much in crashes avoided](../../analysis/robotaxi-safety-vs-delay/README.md). A 25-cent ceiling comes out ahead once both count. **Members should decide whether to lower the $1 ceiling.**
 - **Why a vote on private cars:** a robotaxi charge alone holds delay below today's with robotaxis at 30% of cars. If most driverless cars are privately owned, it misses too much of the traffic.
 - **Why not people who drive themselves:** voters have [backed charging these companies and disliked tolls on themselves](../selling-congestion-pricing/README.md). The cost is that today's traffic isn't priced. Charging all cars would do more, sooner. It needs its own vote, after a trial.
 - **Why not Uber and Lyft rides with a driver:** it keeps the charge off working drivers. The risk is that riders shift to human-driven cars, which also run empty. Members may prefer to include them: San Francisco's 2019 tax did, and won 68%.
@@ -198,6 +199,7 @@ Put all three stages in the first law, so nobody has to reopen the fight later.
 
 - [Try your own settings in the app](../../visualizations/driverless-car-scenario-app/README.md), with a map and popular trips
 - [What driverless cars could do to rush-hour traffic](../../analysis/autonomous-vehicle-congestion/README.md): our model runs behind this entry.
+- [Is the time it saves worth the safety it gives up?](../../analysis/robotaxi-safety-vs-delay/README.md)
 - [What would it raise, and what bus service would that buy?](../../analysis/robotaxi-charge-revenue/README.md)
 - [How high should the live charge start?](../../analysis/robotaxi-charge-ramp-up/README.md)
 - [How can congestion pricing for all cars win public support?](../selling-congestion-pricing/README.md)

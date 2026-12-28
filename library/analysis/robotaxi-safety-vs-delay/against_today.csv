@@ -1,0 +1,17 @@
+robotaxi_share_of_car_trips,price,riders_lost_go,crash_costs_avoided_million,delay_saved_million,fatal_crashes_avoided,serious_injury_crashes_avoided,hours_of_delay_saved
+0.05,none,as the model has it,93.5,-15.7,3.3,16.4,-810144
+0.05,flat 0.10,as the model has it,81.5,-5.9,2.9,14.3,-304216
+0.05,0 to 0.25,as the model has it,77.1,1.0,2.7,13.6,50927
+0.05,0 to 1.00,as the model has it,67.4,13.2,2.4,11.9,681606
+0.05,0.10 to 0.25,as the model has it,74.7,2.6,2.7,13.1,133006
+0.05,0.10 to 0.50,as the model has it,68.3,10.0,2.4,12.0,513500
+0.05,0.10 to 1.00,as the model has it,65.5,14.8,2.3,11.5,764481
+0.05,0.10 to 1.00,back to driving,56.6,5.5,2.0,10.0,285057
+0.3,none,as the model has it,524.4,-83.4,18.7,92.2,-4297654
+0.3,flat 0.10,as the model has it,477.5,-20.5,17.0,83.8,-1055389
+0.3,0 to 0.25,as the model has it,455.0,19.4,16.2,79.9,998497
+0.3,0 to 1.00,as the model has it,412.6,91.0,14.7,72.5,4691261
+0.3,0.10 to 0.25,as the model has it,449.6,27.1,16.0,78.9,1396460
+0.3,0.10 to 0.50,as the model has it,422.8,70.7,15.0,74.2,3643949
+0.3,0.10 to 1.00,as the model has it,409.1,98.1,14.5,71.8,5058885
+0.3,0.10 to 1.00,back to driving,344.5,42.2,12.3,60.7,2172706
