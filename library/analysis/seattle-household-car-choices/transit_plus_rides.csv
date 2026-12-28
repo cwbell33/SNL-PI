@@ -3,7 +3,7 @@ miles_a_year,parking_a_month,riding,car_costs,left_after_pass,miles_by_robotaxi,
 7519,0,At cost today,6287,4991,3200,0.426
 7519,0,At cost in 2035 middle path,6287,4991,4386,0.583
 7519,0,At cost in 2035 fast path,6287,4991,7846,1.000
-7519,230,Waymo's published fare,9047,7751,2598,0.346
-7519,230,At cost today,9047,7751,4970,0.661
-7519,230,At cost in 2035 middle path,9047,7751,6812,0.906
-7519,230,At cost in 2035 fast path,9047,7751,12184,1.000
+7519,220,Waymo's published fare,8927,7631,2558,0.340
+7519,220,At cost today,8927,7631,4893,0.651
+7519,220,At cost in 2035 middle path,8927,7631,6706,0.892
+7519,220,At cost in 2035 fast path,8927,7631,11995,1.000

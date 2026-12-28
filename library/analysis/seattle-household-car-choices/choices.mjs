@@ -21,7 +21,7 @@ const year = csv("analysis/driverless-fleet-vs-ownership/yearly_cost.csv"), at =
 const C = Object.fromEntries(csv("datasets/seattle-car-costs/costs.csv").map(r => [r.key, +r.value]));
 const median = l => { const a = [...l].sort((x, y) => x - y), n = a.length >> 1; return a.length % 2 ? a[n] : (a[n - 1] + a[n]) / 2; };
 const over = ["iq", "nw", "ins", "mg"].map(k => C[k + "_seattle"] / C[k + "_wa"]), insurance = C.wa_spend_2024 * median(over), extra = insurance - C.us_spend_2024;
-const PARK = median(["cityline", "lightbox", "kennedy", "fifteen", "jack"].map(k => C[k])); // dollars a month at five apartment buildings
+const PARK = +csv("datasets/seattle-apartment-parking-prices/summary.csv").find(r => r.area === "All of Seattle").middle, LOW_PARK = 150; // dollars a month: the middle, and a quarter of the way up, in our survey of apartment buildings
 // Local taxes and gas. LIST is our assumption: what the average Seattle car listed for when new.
 const LIST = 30000, perCar = C.us_license_taxes / F.us_vehicles, flat = C.tab_license + C.tab_filing + C.tab_service + C.tab_weight + C.tab_seattle, salesTax = C.sales_tax + C.sales_tax_car;
 const ages = csv("datasets/seattle-car-costs/car_ages.csv").find(r => r.place === "Seattle" && r.year === "2023"), schedule = csv("datasets/seattle-car-costs/car_tab_schedule.csv").map(r => +r.share_of_list_price);
@@ -48,7 +48,7 @@ save("transit_plus_rides.csv", mix);
 // --- what would shift the choice: miles a year below which rides beat owning the average car. Fee: a what-if of 20 cents a mile, empty miles included
 const FEE = 0.2, tip = [];
 const later = forecast(START.waymo, PATHS.middle).at(-1).s, empties = s => 1 + s.trip * s.empty / (100 - s.empty) / TRIP; // miles driven for each mile aboard
-for (const [what, parking, onRides, onCars] of [["Nothing changes", 0, 0, 0], [`Parking costs $${PARK} a month`, PARK, 0, 0], ["20-cent fee on robotaxis only", 0, FEE, 0], ["20-cent fee on all driving", 0, FEE, FEE], ["Parking charge and fee on all driving", PARK, FEE, FEE]])
+for (const [what, parking, onRides, onCars] of [["Nothing changes", 0, 0, 0], [`Parking costs $${LOW_PARK} a month`, LOW_PARK, 0, 0], [`Parking costs $${PARK} a month`, PARK, 0, 0], ["20-cent fee on robotaxis only", 0, FEE, 0], ["20-cent fee on all driving", 0, FEE, FEE], ["Parking charge and fee on all driving", PARK, FEE, FEE]])
   tip.push({ change: what, ...Object.fromEntries([["at_waymo_fare", "Waymo's published fare", START.waymo], ["at_cost_2035_middle", "At cost in 2035 middle path", later]].map(([k, n, s]) => [k, Math.round((car.fixed + 12 * parking) / (price[n] + onRides * empties(s) - car.mile - onCars))])) });
 save("tipping_points.csv", tip);
 

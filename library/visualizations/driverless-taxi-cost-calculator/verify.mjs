@@ -111,8 +111,9 @@ for (const r of table(home + "tipping_points.csv")) written(r.change, `${hundred
 written("one-car homes' miles", `${hundred(+table(home + "households.csv")[1].miles_a_year_per_car)} miles a year`);
 written("Waymo's tipping point", `below ${hundred(+table(home + "tipping_points.csv")[0].at_waymo_fare)} miles`);
 for (const r of table(home + "transit_plus_rides.csv").filter(r => r.parking_a_month === "0" && /published|middle/.test(r.riding))) written(r.riding, `${Math.round(100 * r.share_of_miles)}%`);
-const local = Object.fromEntries(table("../datasets/seattle-car-costs/costs.csv").map(r => [r.key, +r.value])), five = ["cityline", "lightbox", "kennedy", "fifteen", "jack"].map(k => local[k]).sort((a, b) => a - b);
-near("button: parking at five apartment buildings", 230, five[2]); written("lowest and highest", `$${five[0]} to $${five[4]} a month`);
+const local = Object.fromEntries(table("../datasets/seattle-car-costs/costs.csv").map(r => [r.key, +r.value])), park = table("../datasets/seattle-apartment-parking-prices/summary.csv"), usd = v => "$" + Math.round(+v);
+near("button: the middle apartment building", 220, +park.at(-1).middle);
+for (const r of park) written(`parking, ${r.area}`, `<td>${r.area}</td><td>${usd(r.middle)}</td><td>${usd(r.lowest)} to ${usd(r.highest)}</td><td>${r.price_posted} of ${r.ordinary_apartments}</td>`);
 const ratio = ["iq", "nw", "ins", "mg"].map(k => local[k + "_seattle"] / local[k + "_wa"]).sort((a, b) => a - b);
 written("quotes above the state's", `${Math.round(100 * ratio[0] - 100)}% to ${Math.round(100 * ratio[3] - 100)}%`);
 for (const [r, k] of [["Average car", "avg"], ["Standard new car", "new"], ["Tesla Cybercab", "cyber"]].map(([n, k]) => [table(home + "seattle_extra.csv").find(r => r.car === n), k])) {

@@ -65,7 +65,7 @@ It adds up a car's yearly costs and divides by its rides. Researchers use the sa
 - **Trip comparisons on the first tab assume 20 miles an hour.** The own-or-ride tab starts from the US average car trip: 11.45 miles at 29.2 miles an hour.
 - **The own-or-ride tab rounds car costs,** so its totals can differ from the analysis tables by a few dollars.
 
-**Check:** `node library/visualizations/driverless-taxi-cost-calculator/verify.mjs` compares the starting values with the datasets and the totals with Morgan Stanley's. It also checks the forecast's inputs, and the last three tabs against their analysis tables. All 185 checks passed on 2026-12-28.
+**Check:** `node library/visualizations/driverless-taxi-cost-calculator/verify.mjs` compares the starting values with the datasets and the totals with Morgan Stanley's. It also checks the forecast's inputs, and the last three tabs against their analysis tables. All 194 checks passed on 2026-12-28.
 
 ## Sources
 
@@ -76,7 +76,7 @@ It adds up a car's yearly costs and divides by its rides. Researchers use the sa
 | Cost of owning a car, average car trip, and the check on the own-or-ride results | [Analysis](../../analysis/driverless-fleet-vs-ownership/README.md) | yearly_cost.csv and break_even.csv | 2026-12-28 | TODO |
 | Private self-driving car against a standard new car | [Analysis](../../analysis/private-self-driving-car-cost/README.md) | line_by_line.csv and by_miles.csv | 2026-12-28 | TODO |
 | What Seattle households are likely to do, open questions and next steps | [Analysis](../../analysis/seattle-household-car-choices/README.md) | households.csv, transit_plus_rides.csv and tipping_points.csv | 2026-12-28 | TODO |
-| Parking buttons | [Dataset](../../datasets/seattle-car-costs/README.md) | costs.csv and garage_prices.csv | 2026-12-28 | TODO |
+| Parking buttons; apartment parking by neighborhood | Datasets: [apartments](../../datasets/seattle-apartment-parking-prices/README.md) and [garages](../../datasets/seattle-car-costs/README.md) | summary.csv and garage_prices.csv | 2026-12-28 | TODO |
 | "Use Seattle car costs" button: insurance, gas, car tabs and sales tax | [Analysis](../../analysis/seattle-household-car-choices/README.md) | seattle_extra.csv | 2026-12-28 | TODO |
 | Transit fares and monthly pass | [Dataset](../../datasets/puget-sound-transit-fares-2025/README.md) | facts.csv | 2026-12-28 | TODO |
 | Length of local bus and train trips | [Dataset](../../datasets/psrc-household-travel-survey/README.md) | transit_trip_length.csv | 2026-12-28 | TODO |

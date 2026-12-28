@@ -25,7 +25,7 @@ What car insurance, parking, gas and car taxes cost in Seattle, and who already 
 | Insurance, what drivers spend | $1,416 a car per year, Washington, 2024 (US: $1,432) | Strong for the state. No city figure exists |
 | Insurance, our Seattle estimate | About $1,700 a car per year, likely $1,600 to $1,850 | Fair. State spending times how much more Seattle is quoted |
 | Insurance, full coverage quotes | $1,620 to $3,514 a year, Seattle, 2026 | Weak. Six shopping sites with different drivers and insurers |
-| Parking at an apartment | $200 to $275 a month at five buildings; middle $230 | Weak. Five buildings, not a sample |
+| Parking at an apartment | $220 a month, middle of 26 buildings ([other dataset](../seattle-apartment-parking-prices/README.md)) | Fair. A random sample, but small |
 | Parking in a central Seattle garage | $271 a month on average, 2022 | Good. 186 lots with posted prices |
 | Parking in a University District garage | $177 a month on average, 2022 | Good. 65 lots |
 | Parking on the street with a zone permit | $95 for two years | Exact, but only some areas need one |
@@ -62,7 +62,7 @@ Column meanings are in [dictionary.md](dictionary.md). To rebuild all but costs.
 - **Regulators' figures lag and cover the whole state.** They mix full coverage with liability only, so they run below full coverage quotes.
 - **Our Seattle estimate mixes sources.** It assumes the gap in quotes matches the gap in what people pay.
 - **Insurance shopping sites earn money from insurers.** We use them only for the gap between Seattle and the state.
-- **No one surveys what Seattle apartments charge for parking.** Three of our five buildings have one owner, and newer, larger buildings are more likely to post prices. A Seattle Times story reports $250 to $350 at four buildings.
+- **The five apartment parking prices here aren't a sample.** Three of the buildings have one owner. Use [our survey](../seattle-apartment-parking-prices/README.md) instead; its middle, $220, is close to theirs, $230. A Seattle Times story reports $250 to $350 at four buildings.
 - **Garage prices are from 2022** and are mostly for commuters. Central Seattle prices barely moved from 2018 to 2022.
 - **Parking tax:** we don't know which posted prices include Seattle's parking tax.
 - **Garage figures cover the metro area,** not the city, where garages are probably rarer.
