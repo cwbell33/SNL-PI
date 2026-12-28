@@ -40,7 +40,7 @@ Las Vegas is the only city where Waymo publishes a rate. Average Bay Area fares 
 
 ### What a mile costs to provide
 
-![Published estimates of a driverless taxi's cost or price per mile, grouped by the period they describe. Now: 74 cents to 16 dollars. 2028 to 2030: 25 cents to about 1 dollar. 2035 to 2040: 58 cents to 1.30. Academic studies: 29 cents to 6 dollars.](estimates.png)
+![Chart: published estimates of cost or price per mile, now and later](estimates.png)
 
 | Who | Now | Later | What to know |
 | --- | --- | --- | --- |
