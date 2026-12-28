@@ -22,7 +22,7 @@ How many people backed or opposed road charges, in polls and votes from Washingt
 
 [polls.csv](polls.csv) has 29 rows. Each has a source and a few words copied from it. Column meanings are in [dictionary.md](dictionary.md).
 
-**Check:** `python library/datasets/road-pricing-polls-and-votes/check.py` downloads each source and looks for the copied words. On December 28, 2026 it found 27 of 29. Siena College's page refused the script, so a person should open it for the other two. The script can't tell whether a row reads its source correctly.
+**Check:** `python library/datasets/road-pricing-polls-and-votes/check.py` downloads each source and looks for the copied words. On December 28, 2026 it found 23 of 29. Siena College's page (2 rows) and the Seattle Times poll sheet (4 rows) refused the script, so a person should open those. The script can't tell whether a row reads its source correctly.
 
 **Limits:**
 
