@@ -140,7 +140,7 @@ Miles a year below which rides beat keeping the average car. A higher number mea
 
 | Unknown | Why it matters | How to find out |
 | --- | --- | --- |
-| What people will do, not just what is cheapest | Everything above rests on cost | Compare car registrations before and after Waymo in Phoenix and San Francisco; read studies of how households choose cars |
+| What people will do, not just what is cheapest | Everything above rests on cost | Too early to see in other cities: [Waymo is under 1% of trips](../waymo-share-of-trips/README.md) in Phoenix and San Francisco. Read studies of how households choose cars; check those cities again as Waymo grows |
 | Fares and waits in Seattle | They set which homes switch first | Ask companies for plans now; require trip data after launch |
 | How far each Seattle car goes | Our local figure is an average, and the second-car spread is national | More of the regional travel survey, or state odometer records if they exist |
 | What a garage-sized home really costs and rents for | It sets what a house's garage is worth | City permit records for garage conversions; rents of small ADUs |

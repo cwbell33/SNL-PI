@@ -71,6 +71,20 @@ def main():
         w.writerow(["trips_in_survey", "average_miles", "average_minutes", "miles_per_hour"])
         w.writerow([len(trips), f"{miles:.2f}", f"{minutes:.2f}", f"{60 * miles / minutes:.1f}"])
 
+    # all trips by all means: annual trip weights over 365 days, divided by people aged 5 and up
+    people, made = defaultdict(float), defaultdict(float)
+    for r in table("perv2pub.csv"):
+        for g in ("Whole country", "Metro areas of 3 million or more" if r["MSASIZE"] == "05" else ""):
+            people[g] += float(r["WTPERFIN"])
+    for r in table("tripv2pub.csv"):
+        for g in ("Whole country", "Metro areas of 3 million or more" if r["MSASIZE"] == "05" else ""):
+            made[g] += float(r["WTTRDFIN"]) / 365
+    with open(HERE / "trips_per_person.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["area", "trips_per_person_per_day"])
+        for g in ("Whole country", "Metro areas of 3 million or more"):
+            w.writerow([g, f"{made[g] / people[g]:.2f}"])
+
 
 if __name__ == "__main__":
     main()

@@ -14,6 +14,10 @@
 | share_low, share_high | 95% interval for share_of_cars, from resampling whole households 500 times |
 | share_of_miles | Share of the group's total miles that those cars drive, 0 to 1 |
 
+## trips_per_person.csv
+
+Trips a day per person aged 5 and up, by any means of travel, including walking.
+
 ## driving_speed.csv
 
 One row: trips by a household driver in a car, van, SUV or pickup.

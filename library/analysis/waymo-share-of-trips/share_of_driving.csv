@@ -1,0 +1,15 @@
+city,quarter_end,waymo_miles_a_day,share_of_all_vehicle_miles
+San Francisco,2024-12,63293,0.00901
+San Francisco,2025-03,76222,0.01085
+San Francisco,2025-06,76879,0.01094
+San Francisco,2025-09,97043,0.01381
+San Francisco,2026-03,109500,0.01559
+San Francisco,2026-06,111495,0.01587
+San Francisco,2026-09,106152,0.01511
+Phoenix,2024-12,81609,0.00079
+Phoenix,2025-03,101789,0.00098
+Phoenix,2025-06,97780,0.00094
+Phoenix,2025-09,110272,0.00107
+Phoenix,2026-03,132644,0.00128
+Phoenix,2026-06,127143,0.00123
+Phoenix,2026-09,108750,0.00105

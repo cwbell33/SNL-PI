@@ -39,6 +39,8 @@ California makes driverless taxi companies report every mile, split into three p
 
 **Check:** in every month, the three kinds of miles add up to Waymo's separately reported all-electric total within a mile.
 
+Trips back to August 2023, and by county through 2024, are in [Waymo use in Phoenix and San Francisco](../waymo-use-phoenix-san-francisco/README.md).
+
 Used by: [what driverless cars could do to rush-hour traffic](../../analysis/autonomous-vehicle-congestion/README.md) and [riding in robotaxis or buying self-driving cars](../../analysis/driverless-fleet-vs-ownership/README.md).
 
 ## Sources

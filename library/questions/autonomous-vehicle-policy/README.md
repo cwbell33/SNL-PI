@@ -145,6 +145,7 @@ These are options for members to debate, drafted by an AI assistant. They follow
 - [Try your own settings in the app](../../visualizations/driverless-car-scenario-app/README.md), with a map and popular trips
 - [What driverless cars could do to rush-hour traffic](../../analysis/autonomous-vehicle-congestion/README.md): our model runs behind this entry.
 - [Could robotaxis pay a live congestion charge that funds shared rides?](../robotaxi-congestion-charge-and-shuttles/README.md): design, law and spending.
+- [How much of all travel is Waymo in Phoenix and San Francisco](../../analysis/waymo-share-of-trips/README.md)
 - [Waymo's monthly miles in California](../../datasets/waymo-california-monthly-miles/README.md)
 - [Can Washington legally put congestion pricing on I-5, I-90 and I-405?](../interstate-congestion-pricing-legal-authority/README.md): the same limits apply to a highway fee.
 - [Where drivers would go if I-5 and I-90 were tolled](../../analysis/i5-i90-toll-diversion/README.md)

@@ -1,0 +1,4 @@
+area,year,vehicle_miles_per_day,source_url,table
+San Francisco County,2024,7024530,https://dot.ca.gov/-/media/dot-media/programs/research-innovation-system-information/documents/hpms/hpms-2024-prd-a11y.pdf,Table 6
+Phoenix--Mesa--Scottsdale urbanized area,2024,93040000,https://www.fhwa.dot.gov/policyinformation/statistics/2024/pdf/hm71.pdf,Table HM-71
+Phoenix West--Goodyear--Avondale urbanized area,2024,10483000,https://www.fhwa.dot.gov/policyinformation/statistics/2024/pdf/hm71.pdf,Table HM-71
