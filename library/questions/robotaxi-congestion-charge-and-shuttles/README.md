@@ -22,6 +22,7 @@ next_date: 2027-01-11
 - **Question:** Could the region charge only robotaxis, live, for passing the spots that cause backups, and spend the money on shared shuttles? Is that possible, legal and technically hard?
 - **Possible and useful?** Yes, but charge for every mile, not at set points. In our model, robotaxis drove around the points and onto streets. A hundred points kept about a quarter of the benefit of charging everywhere. Charging every mile of highways and main streets kept about four-fifths.
 - **What should set the price?** How much traffic has slowed, not how full the road is. A simple table based on slowdown, on all roads, worked as well as exact pricing. The same idea based on percent of capacity left about 5% more delay than today, because it underprices backed-up highways.
+- **What about buses?** Without a charge, robotaxis at 30% of cars slow today's buses by about 1.6% and cost transit about 1,600 morning commuters (2%). Charging every road keeps buses at today's speed and cuts that loss by more than half. A hundred points barely help.
 - **Legal?** Not today. It needs a new state law. A per-mile tax on the companies looks easier than tolls at points, and its money can be more flexible.
 - **Technically hard?** Less than charging ordinary cars, because each company already knows where every car is. The hard parts are live delay data on city streets, checking the companies' reports, and setting prices people can trust.
 - **Fund shared rides?** Yes, if they carry people who would have driven, at rush hour. Delay savings justify about $2 a rider on an average trip and up to about $9 on the worst highway trips. That fits vanpools. It doesn't cover door-to-door shuttles, which cost Metro $15 to $41 a ride at rush hour in 2023.
@@ -78,6 +79,28 @@ A member asked whether the rate could cover all roads and rise with traffic as a
 - **Slowdown is easier to measure.** It needs travel times, not an agreed capacity for every street.
 - **This test favors the slowdown table.** In our model, the delay a car causes is always proportional to the slowdown. Real roads are messier. Better capacity figures for each bottleneck would also help the percent version.
 - **Before using it:** count normal waits at red lights as part of an empty road's travel time. Smooth the readings, so prices don't jump on a few seconds of noise. Set the steps again from local data.
+
+## What happens to today's buses, and to revenue?
+
+We ran today's transit network (January 2027 timetables, same number of trips) through each case. Figures are against today, for weekday mornings, over 250 workdays. The [analysis](../../analysis/autonomous-vehicle-congestion/README.md) has every case, including all cars driverless.
+
+| Case | Bus travel time | Transit commuters, of 80,100 | Extra cost to run the same buses | Fares lost | Charge collected |
+| --- | --- | --- | --- | --- | --- |
+| **Robotaxis 5% of cars,** no charge | +0.3% | -220 | $0.6 million | $0.1 million | $0 |
+| 100 points | +0.2% | -220 | $0.5 million | $0.1 million | $2 million |
+| Every road | 0.0% | -160 | $0 | $0.1 million | $21 million |
+| **Robotaxis 30% of cars,** no charge | +1.6% | -1,640 | $3.6 million | $0.7 million | $0 |
+| 100 points | +1.4% | -1,620 | $3.1 million | $0.7 million | $22 million |
+| 300 points | +1.2% | -1,560 | $2.6 million | $0.7 million | $46 million |
+| Highways and main streets | +0.3% | -920 | $0.6 million | $0.4 million | $118 million |
+| Every road, by percent of capacity | +0.3% | -840 | $0.6 million | $0.4 million | $155 million |
+| Every road, by seconds lost | 0.0% | -690 | saves $0.1 million | $0.3 million | $149 million |
+
+- **Buses suffer most on streets,** which is where points send robotaxis.
+- **The charge is far larger than transit's losses.** At 5% of cars, the $21 million would buy about 83,000 bus hours at Metro's average cost, or 2% of Metro's yearly bus service. The $118 million would buy about 14%. That is only a sense of scale: Metro would need the buses and drivers, and the law must allow it.
+- **A charge alone doesn't bring back every rider.** Some people still prefer a car they don't have to drive. Faster or more frequent buses would have to do the rest.
+- **These losses are likely low.** They count morning commuters only. Our model also has less slowing than bus timetables show. In our upper-bound test, robotaxis at 30% with no charge slow buses by 4.9%, cost 3,300 commuters and add $11 million a year in bus costs. A charge on every road still holds buses near today's speed.
+- **Robotaxi fares aren't in the model.** Cheap rides would pull more people off transit.
 
 ## Is it legal?
 
@@ -167,7 +190,7 @@ Options for members to debate, drafted by an AI assistant.
 4. **Exempt true group transport:** buses, vanpools and large shuttles, as I-405's toll lanes already do for the first two.
 5. **Pay a set amount per rider carried at rush hour on the busiest routes.** Open it to any operator: vanpools, employer shuttles, private vans or driverless ones. Pay more for wheelchair users and lower-income riders.
 6. **Don't pay for trips that duplicate frequent buses or light rail.**
-7. **Don't tie all the money to shuttles.** Good projects may run out before the money does. Bus lanes, bus service and credits for lower-income travelers are also sound uses.
+7. **Cover transit's losses first, and don't tie all the money to shuttles.** Slower buses cost agencies up to about $11 million a year in our worst robotaxi test. Beyond that, good shuttle projects may run out before the money does. Bus lanes, bus service and credits for lower-income travelers are also sound uses.
 8. **Write it to extend to all cars later.** A charge on robotaxis alone can't fix traffic that others cause.
 
 ## Local relevance
@@ -187,7 +210,8 @@ Robotaxis can't carry paying passengers here yet, so a charge could be in place 
 2. How many Seattle main streets have live speed data today. `TODO`
 3. What it would cost to run and audit the system. `TODO`
 4. A survey of who would ride a subsidized commuter shuttle, and how they travel now.
-5. Model runs for the afternoon, when robotaxis are likely busiest, and for charges at bridges only.
+5. Bus ridership and travel times before and after robotaxis arrive, route by route, from Metro and Sound Transit. `TODO`
+6. Model runs for the afternoon, when robotaxis are likely busiest, and for charges at bridges only.
 
 ## Disclosure
 
@@ -202,6 +226,8 @@ An AI assistant opened these. Rows marked secondary come from news or other repo
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
 | Delay, street delay and payments by charging design | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | results.csv and fees.csv, taxi5 and taxi30 rows | 2026-12-28 | TODO |
+| Bus times, transit riders, bus costs and fares by case; range | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | Finding 5; transit.csv and transit_range.csv | 2026-12-28 | TODO |
+| $254 a bus hour and 3.44 million bus hours at Metro in 2024 | [Our dataset](../../datasets/ntd-puget-sound-transit-fares-and-costs/README.md) | fares_and_costs.csv: bus and trolleybus rows | 2026-12-28 | TODO |
 | Price tables and their results | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | Finding 7; results.csv and fees.csv, taxi30_percent_full and taxi30_seconds_lost | 2026-12-28 | TODO |
 | The same traffic count can occur at two speeds, and fewer cars get through once a queue forms | TU Delft course text: https://ocw.tudelft.nl/wp-content/uploads/Chapter-4.-Fundamental-diagrams.pdf ; Jin, Gan and Lebacque (2013): https://arxiv.org/pdf/1310.2660 | Section 4.1.1, speed as a function of flow; abstract and introduction | 2026-12-28 | TODO |
 | About $876,000 a morning if nobody had changed route or time | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | Finding 6; prices at the 100 points times robotaxi traffic there without a charge | 2026-12-28 | TODO |

@@ -1,0 +1,11 @@
+trips_compared,road,trips,timetable_minutes_per_minute_of_car_delay,ci95_low,ci95_high
+All bus trips,all roads,4626,0.98,0.84,1.11
+"All bus trips, by kind of road",highways,4626,0.97,0.75,1.18
+"All bus trips, by kind of road",streets,4626,0.99,0.84,1.14
+King County Metro,all roads,3280,0.91,0.75,1.08
+Community Transit,all roads,633,0.97,0.78,1.16
+Pierce Transit,all roads,563,1.08,0.85,1.32
+Everett Transit,all roads,150,0.05,-0.77,0.86
+Trips starting before 8 a.m.,all roads,3007,1.38,1.26,1.50
+Trips starting after 7 a.m.,all roads,2757,0.23,0.14,0.32
+All time added since before 5:15 a.m. (upper bound),all roads,2237,3.07,,

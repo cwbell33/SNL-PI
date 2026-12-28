@@ -115,7 +115,7 @@ These are options for members to debate, drafted by an AI assistant. They follow
 
 | # | Policy | Why |
 | --- | --- | --- |
-| 9 | **Protect buses first:** more bus lanes and signal priority, with tickets for stopping in bus, bike or fire lanes | It keeps transit fast however many cars are added. In our model, transit loses about 11% of its morning commuters if every car is driverless and nothing is priced |
+| 9 | **Protect buses first:** more bus lanes and signal priority, with tickets for stopping in bus, bike or fire lanes | It keeps transit fast however many cars are added. In our model, transit loses about 13% of its morning commuters if every car is driverless and nothing is priced, partly because buses slow down |
 | 10 | **Set aside places to load and to wait**, spread around the city | Cars with nowhere to wait keep driving. One New York study warns that limiting parking adds empty miles |
 | 11 | **Require wheelchair service with similar waits**, or a payment large enough to fund it | Waymo reported no wheelchair-accessible rides in its California driverless service. It arranges them separately |
 | 12 | **Require cars to obey live emergency closures**, using the feed Seattle already built | First responders need a way to clear a scene without calling a company |
