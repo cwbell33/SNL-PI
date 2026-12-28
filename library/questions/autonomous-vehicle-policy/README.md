@@ -20,14 +20,16 @@ next_date: 2027-01-11
 ## Bottom line
 
 - **Question:** How can the region get the safety benefits of driverless cars soon, without worse traffic, and while protecting people who could be harmed?
-- **Answer so far:** Legalize driverless service statewide, with permits each company earns on its own safety record. Pair that with a per-mile fee that covers empty miles and becomes a fee on all driving at rush hour. Don't cap fleets.
+- **Answer so far:** Legalize driverless service statewide, with permits each company earns on its own safety record. Write a per-mile charge into the same law, empty miles included. Start it low, tie it to traffic once robotaxis pass about 2% of driving, and extend it to all cars later. Don't cap fleets.
+- **Is there time?** Yes, but not to wait on the law. After three years of paid rides, Waymo is about 1.5% of driving in San Francisco. Charges and data rules are far easier to set before service starts.
 - **Is Waymo safer?** On city streets, very likely. An independent study found 68% fewer police-reportable crashes. That study left out freeways, and California barred Waymo from them in November 2026. We found no comparable evidence for Tesla or Zoox.
 - **Will it worsen congestion?** Probably, without a fee. In our model of weekday mornings, delay rises 46% if robotaxis are 30% of cars and 64% if every car is driverless. A fee for the delay each car causes, empty miles included, brings delay below today's in both cases.
 - **Would faster reactions offset that?** Not on current evidence. Large gains need cars that communicate with each other, and most cars on the road to be equipped.
 - **How sure we are:** High that state law must change first. Medium that unpriced driverless travel adds traffic. Low on how much, and on how fast people will adopt it.
-- **Still open:** What happens to rideshare drivers, how service would reach lower-income areas and wheelchair users, and what fee level is right.
+- **Watch now:** House Bill 1002, filed for the 2027 session, would let mileage charges pay only for highways. That could rule out transit or credits for riders.
+- **Still open:** What happens to rideshare drivers, how service would reach lower-income areas and wheelchair users, and the right charge and trigger levels.
 
-The date above is the first day of the 2027 session, not a hearing. As of December 27, 2026, no prefiled bill's official description mentions autonomous vehicles. We read the descriptions, not the bill texts.
+The date above is the first day of the 2027 session, not a hearing. As of December 28, 2026, no prefiled bill's official description mentions autonomous vehicles. We read the descriptions, not the bill texts.
 
 ## Scope
 
@@ -50,7 +52,14 @@ For whether people will ride or buy, see [fleets or owned cars](../../analysis/d
 
 Seattle now charges rideshare companies a 42-cent tax per trip, plus an 18-cent license fee and 10 cents for wheelchair service. None of these depends on distance, time of day or empty miles.
 
-**Congress could settle some of this.** A House bill (H.R. 7390, the SELF DRIVE Act of 2026) passed a subcommittee 12 to 11 in February 2026. `TODO`: confirm its current status and exactly what it would stop states from doing.
+**A bill already filed for 2027 would tie the money to roads.** House Bill 1002 says any charge "based on the miles a motor vehicle travels on the highways" may be used only for highway purposes. `TODO`: a lawyer's view on whether that reaches city streets and a tax paid by companies.
+
+**Congress has left room for our proposals, so far.** The House's SELF DRIVE Act (H.R. 7390) passed a subcommittee 12 to 11 in February 2026, and we found no later action. As introduced, it would:
+
+- **Leave to states:** traffic laws, congestion management, insurance and vehicle registration.
+- **Take from states:** the power to ban sales of a driverless car whose maker has a safety case, and to make manufacturers report certain crashes to the state.
+
+It lapses when this Congress ends in early January 2027, but a new version could follow. `TODO`: whether staged permits (policy 2) would survive that language.
 
 ## What the evidence says
 
@@ -86,6 +95,21 @@ Seattle now charges rideshare companies a 42-cent tax per trip, plus an 18-cent 
 
 A study of Austin, Texas reached similar conclusions: every pricing plan it tested cut congestion, but travelers came out behind unless the money was returned to them.
 
+### How fast: slower than the headlines
+
+| | What we found |
+| --- | --- |
+| **San Francisco** | Waymo is [about 0.7% of trips and 1.5% of driving](../../analysis/waymo-share-of-trips/README.md). Growth there nearly stopped in 2026 |
+| **Phoenix** | About 0.1% of driving |
+| **Car ownership** | The share of homes without a car matches 2019 in both places |
+| **Seattle households** | On cost, the likeliest first step is [going from two cars to one](../../analysis/seattle-household-car-choices/README.md), not zero |
+
+Fewer cars wouldn't mean less driving. The cars people would drop carry few miles, and robotaxis add empty ones.
+
+### Shared rides: useful, but don't count on them
+
+If every rider accepted sharing, miles would fall [about 25% and cars about a third](../../analysis/pooled-robotaxi-tradeoffs/README.md). If a quarter did, miles would fall about 3%. In Chicago, 5.5% of Uber and Lyft riders agreed to share in 2025, and matched riders lost 5 to 6 minutes.
+
 ### Capacity: possible, but not from robotaxis alone
 
 - **Connected cars could carry far more.** A federally funded simulation found freeway capacity up about 63% if every car could communicate with the one ahead. Gains are small when few cars can. Near busy exits, capacity peaked at about 80% of cars and then fell.
@@ -98,45 +122,70 @@ Waymo drove [44% of its California miles without a passenger](../../datasets/way
 
 ## Proposed policies
 
-These are options for members to debate, drafted by an AI assistant. They follow one idea: **let the service in, hold each company to its record, and charge for road space instead of rationing it.**
+Updated December 28, 2026. These are options for members to debate, drafted by an AI assistant. They follow one idea: **let the service in, hold each company to its record, and charge for road space instead of rationing it.**
+
+"How solid" is our view of the evidence behind each one. It isn't a measure of how popular or legal it is.
+
+### The charge, in three stages
+
+Put all three stages in the first law, so nobody has to reopen the fight later.
+
+| Stage | Starts | Who pays | Rate |
+| --- | --- | --- | --- |
+| **1. Set up** | First paid ride | Every ride-hailing car, with or without a driver, and any driverless car with nobody in it | About 10 cents a mile, replacing today's flat charges per trip |
+| **2. Tie it to traffic** | Robotaxis reach about 2% of miles driven in the area | The same | Free on clear roads, rising to $1 a mile where traffic is slowest |
+| **3. Everyone** | Lawmakers must vote by the time driverless cars, robotaxi or private, reach 10% of miles. Start before 30% | All cars at rush hour, on highways and the main streets beside them | The same table |
+
+- **Why 10 cents:** Seattle's flat charges add up to 70 cents a ride. Spread over the 5 to 8 miles Waymo drives per ride, that is 9 to 14 cents. It raises about what cities get now, but rewards fewer empty miles.
+- **Why 2%:** in our model, robotaxis at 5% of cars add 8% to rush-hour delay, and charging every mile roughly cancels it. San Francisco is at 1.5% after three years. Two percent leaves time to act.
+- **Why everyone, later:** a robotaxi charge alone holds delay below today's with robotaxis at 30% of cars. Beyond that, or if most driverless cars are privately owned, it misses too much of the traffic.
+- **How solid:** the direction is medium. **The 2%, 10% and 30% triggers are our judgment, not findings.** We haven't modeled a mix of robotaxis and private driverless cars.
 
 ### For the Legislature in 2027
 
-| # | Policy | Why |
-| --- | --- | --- |
-| 1 | **Legalize driverless service statewide**, with no fleet cap and no required attendant | Every delayed year has a safety cost if Waymo's record holds here. A cap limits the benefit along with the harm |
-| 2 | **Make each company earn its permit, in stages.** Require its own crash record, reviewed independently. Approve city streets, freeways, and snow or heavy rain separately | The evidence is for one company, on city streets |
-| 3 | **Give the state power to pause or limit service quickly**, by road type or place | California used this power on freeways without ending city service |
-| 4 | **Hold the company responsible as the driver.** Allow tickets, and set firm rules for school buses, work zones and emergency scenes. Keep the $5 million insurance | These are the known failures, and they endanger children, road crews and patients |
-| 5 | **Publish monthly data:** trips, miles with and without a passenger, stoppages, crashes and wheelchair rides | California collects this but lets companies hide the stoppage details |
-| 6 | **Charge by the mile, empty miles included**, with a higher rate where and when roads are full. Replace flat per-trip charges for these companies | A flat fee per trip gives no reason to cut empty miles. [Charging at bottleneck points instead](../robotaxi-congestion-charge-and-shuttles/README.md) works much worse: cars go around them |
-| 7 | **Write the fee so it can extend to all cars** at rush hour, on highways and the main streets beside them | A fee on robotaxis alone works while they are a minority. Once most cars are driverless, everyone's driving has to be priced to keep delay down. Many of those cars would probably be [privately owned](../../analysis/driverless-fleet-vs-ownership/README.md), so a robotaxi fee would miss them. Pricing highways alone sends cars onto streets |
-| 8 | **Leave cities in charge of curbs, bus lanes, street closures and waiting areas**, but not bans | SB 6243 kept some control of streets, but barred local operating limits |
+| # | Policy | Why | How solid |
+| --- | --- | --- | --- |
+| 1 | **Legalize driverless service statewide**, with no fleet cap and no required attendant | Every delayed year has a safety cost if Waymo's record holds here. A cap limits the benefit along with the harm | Medium to high for Waymo on city streets. Low for others |
+| 2 | **Make each company earn its permit, in stages.** Require its own crash record, reviewed independently. Approve city streets, freeways, and snow or heavy rain separately. Let the state pause service quickly by road type or place | The evidence is for one company, on city streets. California paused freeways without ending city service | High |
+| 3 | **Hold the company responsible as the driver.** Allow tickets, and set firm rules for school buses, work zones and emergency scenes. Keep the $5 million insurance | These are the known failures, and they endanger children, road crews and patients | High |
+| 4 | **Publish monthly data from day one:** cars in service, trips by neighborhood, miles with riders, to pickups and between trips, shared rides, stoppages, crashes and wheelchair rides | California lets companies black out stoppages and, now, where trips start. The stages above can't work without miles. Count empty miles *per ride*: the empty share can hide progress | High |
+| 5 | **Charge by the mile in the three stages above**, on all roads, with the rate set by how much traffic has slowed | A flat fee gives no reason to cut empty miles. [Charging at set points](../robotaxi-congestion-charge-and-shuttles/README.md) sends cars around them, and charging by how full a road is misses backed-up highways | Medium |
+| 6 | **Keep the money flexible.** Say in the law that it is a general transportation tax, and amend House Bill 1002 to allow that | Without returning the money, a charge leaves commuters worse off as a group and takes a bigger share of lower incomes | Medium. Needs a lawyer |
+| 7 | **Leave cities in charge of curbs, bus lanes, street closures and waiting areas**, but not bans | Last session's bill kept some control of streets, but barred local operating limits and data rules | Medium |
 
 ### For Seattle, King County and other cities
 
-| # | Policy | Why |
-| --- | --- | --- |
-| 9 | **Protect buses first:** more bus lanes and signal priority, with tickets for stopping in bus, bike or fire lanes | It keeps transit fast however many cars are added. In our model, transit loses about 13% of its morning commuters if every car is driverless and nothing is priced, partly because buses slow down |
-| 10 | **Set aside places to load and to wait**, spread around the city | Cars with nowhere to wait keep driving. One New York study warns that limiting parking adds empty miles |
-| 11 | **Require wheelchair service with similar waits**, or a payment large enough to fund it | Waymo reported no wheelchair-accessible rides in its California driverless service. It arranges them separately |
-| 12 | **Require cars to obey live emergency closures**, using the feed Seattle already built | First responders need a way to clear a scene without calling a company |
-| 13 | **Require a way to book by phone and pay without a bank card**, and report service by neighborhood | Otherwise service may skip people who need it most |
+| # | Policy | Why | How solid |
+| --- | --- | --- | --- |
+| 8 | **Protect buses first:** more bus lanes and signal priority, with tickets for stopping in bus, bike or fire lanes | It keeps transit fast however many cars are added. In our model, transit loses about 13% of its morning commuters if every car is driverless and nothing is priced | Medium |
+| 9 | **Give idle cars places to wait before limiting the curb.** Spread lots and loading spots near where rides end | In our simulation, sending idle cars to 25 lots added 18% more miles, or about 9 a day for each curb space freed. More lots would lower that | Medium on direction, low on size |
+| 10 | **Encourage shared rides, but don't require or count on them.** Try them where many people go the same way: light rail stations, stadiums and the airport | Two parties already split one per-mile charge, so no extra discount is needed. Few riders accept sharing today | Medium |
+| 11 | **Make service reach everyone:** wheelchair rides with similar waits or a payment that funds them, booking by phone, paying without a bank card, and reports by neighborhood | Waymo reported no wheelchair-accessible rides in its California driverless service. It arranges them separately | High that there is a gap. Low on the best fix |
+| 12 | **Require cars to obey live emergency closures**, using the feed Seattle already built | First responders need a way to clear a scene without calling a company | Medium |
+| 13 | **Don't bank on fewer cars yet.** Base parking and housing plans on measured car ownership, checked each year | Ownership hasn't changed where Waymo has run longest. If it does, second cars at houses would likely go first, where parking is mostly free | Medium |
 
 ### For regional agencies
 
-| # | Policy | Why |
-| --- | --- | --- |
-| 14 | **Plan for more traffic, not less**, until measured data shows roads carrying more | The capacity gains are not here yet, and may not come |
-| 15 | **Don't give driverless cars their own lanes yet.** Test connected cars in toll lanes once enough exist | Gains are small when few cars are connected |
-| 16 | **Spend fee money on those who lose out first:** credits for lower-income travelers, transit, and help for displaced drivers | Before the money is spent, a fee leaves commuters worse off as a group, and takes a bigger share of lower incomes. Shared equally, it leaves the average commuter ahead in every income group. State limits on toll money may apply |
+| # | Policy | Why | How solid |
+| --- | --- | --- | --- |
+| 14 | **Plan for more traffic, not less**, until measured data shows roads carrying more. Don't give driverless cars their own lanes yet | The capacity gains need most cars to be connected. They are not here, and may not come | Medium to high |
+| 15 | **Spend the money on those who lose out first:** transit, credits for lower-income travelers, help for displaced drivers, and vanpools at rush hour | Vanpools cost Metro about $7 to $12 a ride, near what the saved delay is worth. Door-to-door vans cost far more | Medium. We have no research yet on drivers |
 
-**What we would not do:** ban the service, cap fleets, or require a human attendant. Each delays the safety benefit and none targets empty miles.
+**What we would not do:** ban the service, cap fleets, require a human attendant, or require sharing. The first three delay the safety benefit, and none targets empty miles directly.
+
+### What changed in this update
+
+- **The charge now comes in stages,** with triggers. Before, it was one step.
+- **It covers all ride-hailing and empty private driverless cars,** so it doesn't push riders toward human-driven or owned cars.
+- **New:** keeping the money flexible (6), shared rides (10) and not banking on fewer cars (13).
+- **Changed:** waiting places come before curb limits (9), and data must show empty miles per ride (4).
+- **Merged:** quick pauses into permits, phone and cash access into wheelchair service, and lanes into regional planning.
 
 ## What could change this
 
 - **A bad local safety record.** We found no crash results for driverless service in Seattle's rain and hills. Waymo should show results here before freeways.
-- **Shared rides.** If strangers share robotaxis, miles could fall by about a quarter, but only if most riders accept it. Few do today: 5.5% in Chicago. See [what pooling would save](../../analysis/pooled-robotaxi-tradeoffs/README.md).
+- **Faster or slower growth.** Waymo's fleet more than doubled in 2026, to over 7,000 cars. If it grows faster here than in San Francisco, the 2% trigger could come early.
+- **Shared rides.** If most riders accepted sharing, driving could fall instead of rise.
 - **Riding may not feel easier.** One review of studies found people value time in a shared driverless car about 12% *higher* than when driving, against 30% lower in a private one. Without that effect, our model still shows 28% more delay if every car is driverless, from empty miles alone.
 - **Connected cars at scale.** These could change the capacity answer.
 
@@ -158,7 +207,8 @@ These are options for members to debate, drafted by an AI assistant. They follow
 3. Measured gaps and start-up times of driverless cars on local freeways and at signals.
 4. A survey of rideshare drivers: how many depend on it, and for how much of their income. `TODO`: we have not researched this.
 5. A lawyer's view on whether a robotaxi company counts as a rideshare company under current law, and whether a per-mile fee would be restricted to road spending.
-6. Crash costs in the region, to weigh the lives saved against added delay. `TODO`: not done, and it matters. Safety gains could outweigh the congestion cost.
+6. A model run that mixes robotaxis with private driverless cars, to test the stage 3 trigger. `TODO`: needs our private model inputs.
+7. Crash costs in the region, to weigh the lives saved against added delay. `TODO`: not done, and it matters. Safety gains could outweigh the congestion cost.
 
 ## Disclosure
 
@@ -189,7 +239,16 @@ An AI assistant opened these. Rows marked secondary come from news or other repo
 | Rideshare tax of 42 cents per trip | City of Seattle, TNC tax: https://www.seattle.gov/city-finance/business-taxes-and-licenses/seattle-taxes/tnc-tax | "Overview" | 2026-12-27 | TODO |
 | License fee of 18 cents and wheelchair surcharge of 10 cents per ride | City of Seattle: https://www.seattle.gov/business-regulations/taxis-for-hires-and-tncs/laws-regulations-and-fees | Fee table | 2026-12-27 | TODO |
 | The session starts the second Monday of January | RCW 44.04.010: https://app.leg.wa.gov/rcw/default.aspx?cite=44.04.010 | Whole section | 2026-12-27 | TODO |
-| No prefiled bill description mentions autonomous vehicles | Washington Legislature web service, prefiled bills for 2027-28: https://wslwebservices.leg.wa.gov/ | 326 bills, "ShortDescription" and "LongDescription" | 2026-12-27 | TODO |
+| No prefiled bill description mentions autonomous vehicles | Washington Legislature web service, prefiled bills for 2027-28: https://wslwebservices.leg.wa.gov/ | 329 bills, "ShortDescription" and "LongDescription" | 2026-12-28 | TODO |
+| House Bill 1002 would limit mileage charges to highway purposes; prefiled December 7, 2026 | Washington Legislature, HB 1002 (2027): https://lawfilesext.leg.wa.gov/biennium/2027-28/Htm/Bills/House%20Bills/1002.htm | Sections 1 and 2 | 2026-12-28 | TODO |
+| What H.R. 7390 leaves to states and takes from them, as introduced | Government Publishing Office: https://www.govinfo.gov/content/pkg/BILLS-119hr7390ih/xhtml/BILLS-119hr7390ih.html | "Federal preemption for automated driving systems" | 2026-12-28 | TODO |
+| No later action found on H.R. 7390 | GovTrack: https://www.govtrack.us/congress/bills/119/hr7390 | Status, read in a search summary only | 2026-12-28 | TODO |
+| Waymo's share of driving and trips; households without a car | [Analysis](../../analysis/waymo-share-of-trips/README.md) | Finding | 2026-12-28 | TODO |
+| Likely household choices; cars at houses | [Analysis](../../analysis/seattle-household-car-choices/README.md) | Bottom line | 2026-12-28 | TODO |
+| Savings and delay from sharing; miles added by lots | [Analysis](../../analysis/pooled-robotaxi-tradeoffs/README.md) | Finding | 2026-12-28 | TODO |
+| Robotaxis at 5% of cars; rate table; cost of vanpools and on-demand vans | [Charge design](../robotaxi-congestion-charge-and-shuttles/README.md) | "Would it work?" and "Can the money fund shared rides?" | 2026-12-28 | TODO |
+| Waymo drives 5 to 8 miles per ride, empty miles included | [Waymo's share](../../analysis/waymo-share-of-trips/README.md) for San Francisco (5.0); [California](../../datasets/waymo-california-monthly-miles/README.md), July to September 2026 (8.2) | Method; monthly.csv | 2026-12-28 | TODO |
+| Waymo's fleet, over 7,000 in December 2026 and over 3,000 in February | [Dataset](../../datasets/robotaxi-companies-and-city-rollouts/README.md) | figures.csv | 2026-12-28 | TODO |
 | H.R. 7390 passed a subcommittee 12 to 11 on February 10, 2026 | Congress.gov: https://www.congress.gov/bill/119th-congress/house-bill/7390/all-actions | Actions, read in a search summary only | 2026-12-27 | TODO |
 | Freeway capacity up about 63% if all cars communicate; falls past 80% near busy exits | Liu, Xiao, Kan, Shladover et al. (2018): https://escholarship.org/uc/item/8pw857gb | Findings | 2026-12-27 | TODO |
 | Adaptive cruise control often keeps longer gaps than people | Li et al.: https://arxiv.org/abs/2105.05380 | Abstract and results | 2026-12-27 | TODO |
