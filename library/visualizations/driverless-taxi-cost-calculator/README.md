@@ -10,17 +10,18 @@ topic: transportation
 # level (optional): city | county | regional | state | federal
 level: federal
 data_file: app/model.js
-script: [app/index.html, app/model.js, verify.mjs]
+script: [app/index.html, app/model.js, app/forecast.js, verify.mjs]
 units: dollars per ride, per mile driven and per mile with a rider; not adjusted for inflation
 data_date: 2016 to 2026, by assumption; sources read December 28, 2026
 ---
 
 ## What it shows
 
-A calculator for what a driverless taxi ride costs to provide. Change any of 15 assumptions and see the cost per ride, per mile driven and per mile with a rider, plus the fare needed.
+A calculator for what a driverless taxi ride costs to provide. Change any of 16 assumptions and see the cost per ride, per mile driven and per mile with a rider, plus the fare needed.
 
 - **Assumptions:** rides per day, empty miles, trip length, car price and life, insurance, remote staff, charging and repairs, cleaning, other costs, profit and government fees. Each has buttons for the values our sources give.
 - **Results:** where the money goes, how the fare compares with other ways to make the trip, and which assumption would help most if it got 20% better.
+- **Forecast to 2035:** a second tab turns the settings into a yearly forecast, with slow, middle and fast paths you can change. The [forecast analysis](../../analysis/driverless-taxi-cost-forecast/README.md) explains the method and its limits.
 
 Open `app/index.html` in a browser. It needs nothing else. The owner has a private copy online: https://claude.ai/artifact/NmEuS5THJ4UVNBXfdVgz3K (they can share it from that page).
 
@@ -59,7 +60,7 @@ It adds up a car's yearly costs and divides by its rides. Researchers use the sa
 - **Charging, repairs, cleaning and parking are in 2016 dollars,** so they are probably low.
 - **Trip comparisons assume 20 miles an hour.**
 
-**Check:** `node library/visualizations/driverless-taxi-cost-calculator/verify.mjs` compares the starting values with the datasets and the totals with Morgan Stanley's. All 31 checks passed on 2026-12-28.
+**Check:** `node library/visualizations/driverless-taxi-cost-calculator/verify.mjs` compares the starting values with the datasets and the totals with Morgan Stanley's. It also checks the forecast's inputs. All 44 checks passed on 2026-12-28.
 
 ## Sources
 
@@ -71,4 +72,5 @@ It adds up a car's yearly costs and divides by its rides. Researchers use the sa
 | Waymo's rides, fleet and remote helpers; prices of the Jaguar, Ojai and Cybercab; Alphabet's loss | [Dataset](../../datasets/robotaxi-companies-and-city-rollouts/README.md) | figures.csv | 2026-12-28 | TODO |
 | Trip length and empty miles | [Dataset](../../datasets/waymo-california-monthly-miles/README.md) | monthly.csv, April and July to September 2026 | 2026-12-27 | TODO |
 | Seattle's 70 cents a trip on rideshare | [Policy question](../../questions/autonomous-vehicle-policy/README.md) | Its sources table | 2026-12-27 | TODO |
+| Learning rates, fleet forecast, Waymo's claims and growth (forecast tab) | [Dataset](../../datasets/robotaxi-cost-estimates/README.md) | improvement.csv | 2026-12-28 | TODO |
 | Discounts for automated, electric and fleet cars; exchange rate and wages behind the overhead figure | Becker and others, Transportation Research Part A 138 (2020), authors' copy: https://www.caee.utexas.edu/prof/kockelman/public_html/TRB20SAVcostcomparisonsHenrikBeckeretal.pdf | Tables A.5, A.6 and A.10 | 2026-12-28 | TODO |

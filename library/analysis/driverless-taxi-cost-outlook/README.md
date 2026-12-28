@@ -102,7 +102,7 @@ The 30% is our example, not a forecast.
 - **2035:** Most forecasts say about $1 to $1.30 a mile. Riders would pay more than that.
 - **Below 50 cents:** This needs nearly everything to go right at once: long-lasting cheap cars, few empty miles, little staff and thin profits.
 
-This is our reading of the forecasts, not a forecast of our own.
+This is our reading of other people's forecasts. For our own, see the [cost forecast](../driverless-taxi-cost-forecast/README.md).
 
 ## Local fit
 

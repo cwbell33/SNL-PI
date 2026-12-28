@@ -22,6 +22,7 @@ What banks, consultants and researchers say a driverless taxi costs per mile, no
 
 - [estimates.csv](estimates.csv): 20 estimates per mile, with who made each one, for what year, and what it covers.
 - [assumptions.csv](assumptions.csv): 22 inputs behind them, such as rides per day and car price, now and later.
+- [improvement.csv](improvement.csv): 25 facts about how costs change as fleets grow: learning rates for other cars, Waymo's insurance claims, and its rides and vehicles over time.
 - [comparisons.csv](comparisons.csv): 10 prices and costs to compare against, including Waymo's one published rate and the least a rideshare driver can be paid in Seattle.
 
 Column meanings are in [dictionary.md](dictionary.md). What riders were actually charged is in a [separate dataset](../robotaxi-companies-and-city-rollouts/README.md).
@@ -34,9 +35,9 @@ Column meanings are in [dictionary.md](dictionary.md). What riders were actually
 - **Not adjusted for inflation.**
 - **Left out:** PwC's estimate, because its site refused our download, and figures we found only in search results or on blogs.
 
-**Check:** `check.py` looks for each row's quoted words on its source page. On 2026-12-28 it found all 52. This shows the words are there, not that we read them correctly.
+**Check:** `check.py` looks for each row's quoted words on its source page. On 2026-12-28 it found 74 of 77. The other three are on two pages that turned the script away (TechCrunch and PubMed Central); an assistant saw the words there the same day. This shows the words are there, not that we read them correctly.
 
-Used by: [what driverless taxi rides cost now and could cost later](../../analysis/driverless-taxi-cost-outlook/README.md) and the [cost calculator](../../visualizations/driverless-taxi-cost-calculator/README.md).
+Used by: [what driverless taxi rides cost now and could cost later](../../analysis/driverless-taxi-cost-outlook/README.md) the [cost calculator](../../visualizations/driverless-taxi-cost-calculator/README.md) and the [cost forecast](../../analysis/driverless-taxi-cost-forecast/README.md).
 
 ## Sources
 
@@ -61,3 +62,13 @@ Used by: [what driverless taxi rides cost now and could cost later](../../analys
 | Cost of owning a new car, 2026 | AAA: https://mwg.aaa.com/news/press-release/september-15-2026 | First paragraph. The page we read gives the yearly cost only | 2026-12-28 | TODO |
 | AAA assumes 15,000 miles a year | Vugo (secondary): https://www.govugo.com/research/free-transportation/ | First table | 2026-12-28 | TODO |
 | Least a rideshare driver can be paid, 2027 | Washington State Department of Labor and Industries: https://lni.wa.gov/workers-rights/industry-specific-requirements/transportation-network-company-drivers-rights/getting-paid | "2027 Rates" | 2026-12-28 | TODO |
+| Electric cars got 23% cheaper per doubling of output | Weiss and others, Journal of Cleaner Production 212 (2019): https://pmc.ncbi.nlm.nih.gov/articles/PMC6358050/ | Abstract and figure 2 | 2026-12-28 | TODO |
+| Hybrids got 7% cheaper per doubling | Weiss and others, Energy Policy 48 (2012): https://ideas.repec.org/a/eee/enepol/v48y2012icp374-393.html | Abstract only | 2026-12-28 | TODO |
+| Waymo's insurance claims in two periods | Swiss Re, How safe is the Waymo Driver today? (2026; done with Waymo): https://www.swissre.com/dam/jcr:4383f392-74c4-4aea-930e-2b452fb5ccfd/Waymo%20Driver_Brochure.pdf | Pages 25 and 26, figure 6 | 2026-12-28 | TODO |
+| Simulated empty share and trips per car when trips double | Fagnant and Kockelman, Transportation Research Part C 40 (2014), authors' copy: https://caee.utexas.edu/prof/kockelman/public_html/trb14savenergy_emissions.pdf | Table 4, scenarios S0 and ST1 | 2026-12-28 | TODO |
+| Waymo's vehicles, rides and miles, May 2025, February 2026 and December 2026 | Waymo: https://waymo.com/blog/2025/05/scaling-our-fleet-through-us-manufacturing/ ; https://waymo.com/blog/2026/02/waymo-raises-usd16-billion-investment-round/ ; https://waymo.com/blog/2026/12/2026-year-in-review/ | Article text | 2026-12-28 | TODO |
+| 3,067 Waymo vehicles in December 2025; 500,000 rides a week in March 2026 | TechCrunch, March 27, 2026: https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/ | Article text | 2026-12-28 | TODO |
+| 3,791 Waymo vehicles recalled | Electrek, May 12, 2026: https://electrek.co/2026/05/12/waymo-recalls-3791-robotaxis-flooded-road-ota-software-fix/ | "Fleet size revealed" | 2026-12-28 | TODO |
+| Boston Consulting Group: 350,000 US robotaxis in 2035 | American Planning Association, Planning, July 2026 (secondary): https://www.planning.org/planning/2026/jul/as-robotaxis-arrive-cities-face-a-new-transportation-challenge/ | Article text | 2026-12-28 | TODO |
+| Boston Consulting Group: 700,000 to 3 million worldwide | Messe Frankfurt (secondary): https://automotive.messefrankfurt.com/global/en/facts-figures/the-evolution-of-the-robotaxi.html | Article text | 2026-12-28 | TODO |
+| Waymo's Ojai costs about $38,000 before driving hardware | The Next Web (secondary): https://thenextweb.com/news/waymo-ojai-robotaxi-geely-sixth-generation-fleet-cost | Paragraph on cost | 2026-12-28 | TODO |

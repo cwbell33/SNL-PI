@@ -47,5 +47,22 @@ for (const [what, text] of [["Waymo published rate: starting charge", "9.49 +"],
   const n = +text.match(/\d*\.?\d+/)[0];
   near(what, page.includes(text) ? n : NaN, c(what));
 }
+// the forecast tab
+const { NOW, PATHS, DRIVERS, forecast } = createRequire(import.meta.url)("./app/forecast.js");
+const better = table("robotaxi-cost-estimates/improvement.csv"), g = item => +better.find(r => r.item.startsWith(item)).value;
+near("fleet in 2035, middle path", PATHS.middle.fleet, g("US robotaxis"));
+near("car learning, slow path", PATHS.slow.car, g("Price drop per doubling of cars made: hybrid"));
+near("car learning, fast path", PATHS.fast.car, g("Price drop per doubling of cars made: electric"));
+near("base car", NOW.baseCar, g("Waymo Ojai before driving hardware"));
+near("miles so far", NOW.miles, 1e6 * g("Driverless miles since service began"));
+near("rides a day, slow path", PATHS.slow.rides, a("Rides per car per day", MS, "later"));
+near("rides a day, fast path", PATHS.fast.rides, better.find(r => r.item === "Rides per week").value / better.find(r => r.item === "Vehicles").value / 7, 0.5);
+const share = k => 100 * (1 - +k.miles_with_passenger / +k.miles_total), all = miles.map(share);
+near("empty share, slow path", PATHS.slow.empty, Math.max(...all), 0.6);
+near("empty share, fast path", PATHS.fast.empty, Math.min(...all), 0.6);
+near("empty share, middle path", PATHS.middle.empty, 100 * (1 - miles.reduce((t, r) => t + +r.miles_with_passenger, 0) / miles.reduce((t, r) => t + +r.miles_total, 0)), 0.6);
+near("every assumption is sorted once", new Set(DRIVERS.flatMap(d => d.ids)).size, Object.keys(START.waymo).length - 1);
+near("forecast starts at today's cost", forecast(waymo, PATHS.middle)[0].c.perRide, cost(waymo).perRide);
+near("no improvement means no change", forecast(waymo, { fleet: 350000, car: 0, insurance: 0, remote: 0, depot: 0, rides: 19, empty: 48, years: 5 }).at(-1).c.perRide, cost(waymo).perRide);
 console.log(bad ? `${bad} FAILED` : "PASS");
 process.exit(bad ? 1 : 0);

@@ -2,7 +2,7 @@
 
 Three tables, transcribed on 2026-12-28. A blank cell means the source page does not say. Dollars are as published, not adjusted for inflation.
 
-**In all three**
+**In all four**
 
 | Column | Meaning | Units |
 | --- | --- | --- |
@@ -40,4 +40,13 @@ Three tables, transcribed on 2026-12-28. A blank cell means the source page does
 | --- | --- | --- |
 | what, value, unit | The price or cost | as given in `unit` |
 | place, as_of | Where and when it applies | text; year or date |
+| note | Limits | text |
+
+**improvement.csv**: 25 rows, one per fact about how costs change with scale and experience
+
+| Column | Meaning | Units |
+| --- | --- | --- |
+| topic | `learning rate`, `insurance claims`, `Waymo growth`, `simulation`, `fleet forecast` or `car parts` | text |
+| item, value, unit | What was measured or forecast | as given in `unit` |
+| as_of | Date, period or forecast year | text |
 | note | Limits | text |

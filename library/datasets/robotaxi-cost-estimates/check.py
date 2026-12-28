@@ -1,4 +1,4 @@
-"""Re-check the three tables against their sources. Needs Python and, for PDFs, pymupdf.
+"""Re-check the four tables against their sources. Needs Python and, for PDFs, pymupdf.
 
     python library/datasets/robotaxi-cost-estimates/check.py
 
@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).parent
-TABLES = ["estimates.csv", "assumptions.csv", "comparisons.csv"]
+TABLES = ["estimates.csv", "assumptions.csv", "comparisons.csv", "improvement.csv"]
 
 
 def plain(text):
@@ -40,6 +40,8 @@ def page(url):
         with pymupdf.open(stream=data, filetype="pdf") as doc:
             return plain(" ".join(p.get_text() for p in doc)), ""
     text = data.decode("utf-8", "replace")
+    if "Checking your browser" in text:
+        return None, "asks for a browser"
     text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text)
     return plain(re.sub(r"<!--.*?-->", "", text, flags=re.S)), ""
 

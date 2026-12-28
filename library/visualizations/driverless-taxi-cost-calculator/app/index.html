@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driverless taxi costs</title>
-<meta name="claude:search" content="An interactive calculator for what a driverless taxi costs to run, per ride and per mile. Move sliders for rides per day, empty miles, car price, insurance, remote staff, cleaning, profit and fees, or tap published values from banks and studies. Shows a cost breakdown, a comparison with other ways to travel, and which assumption matters most. A robotaxi unit economics or cost per mile model.">
+<meta name="claude:search" content="An interactive calculator for what a driverless taxi costs to run, per ride and per mile. Move sliders for rides per day, empty miles, car price, insurance, remote staff, cleaning, profit and fees, or tap published values from banks and studies. Shows a cost breakdown, a comparison with other ways to travel, and which assumption matters most. A second view turns the settings into a forecast to 2035 with a line chart. A robotaxi unit economics or cost per mile model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -48,6 +48,17 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--ink);cursor
 ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color:inherit}
 @media(max-width:860px){.app{display:block}.side{position:static;display:contents}.side .key{position:sticky;top:0;z-index:2;padding:10px 16px;margin:0 -16px 16px}.key b{font-size:34px;margin:0}.key dl{margin:4px 0 0;gap:8px}.key dt{font-size:13px}.key dd{font-size:17px}.foot{display:block}}
 @media(max-width:860px){html{scroll-padding-top:170px}.app{display:flex;flex-direction:column}.key{order:0;width:calc(100% + 32px)}.set{order:1}.side section{order:2;width:100%}}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink);margin:18px 0 0}.tabs button{border:0;border-radius:8px 8px 0 0;padding:8px 16px;font-size:16px}
+[hidden]{display:none!important}
+.fc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0 48px;margin-top:20px;align-items:start}
+.answer{background:var(--key);color:#101418;padding:16px 20px;margin-bottom:18px}.answer p{margin:0;font-weight:600}.answer b{display:block;font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.bar button{font-size:14px}
+.plot{position:relative}svg{display:block;width:100%;height:340px;overflow:visible}svg text{font:600 13px Manrope,system-ui,sans-serif;fill:var(--ink)}svg .m{fill:var(--mute);font-weight:400}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 10px;border-radius:7px;display:none;max-width:250px;z-index:1}#tip span{display:block}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;line-height:1.3;vertical-align:bottom}th:first-child,td:first-child,.who th,.who td{text-align:left}th:first-child,td:first-child{padding-left:0}
+.who td:first-child{font-weight:600}.who .no{color:var(--mute)}
+@media(max-width:860px){.fc{display:flex;flex-direction:column}.fc>div{width:100%}.fc>div:first-child{order:1}.fc>div:first-child section{padding-top:28px!important}.f label{font-size:15px}}
+@media(max-width:600px){.who thead{display:none}.who tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.who td{display:block;border:0;padding:1px 0}.who td:empty{display:none}.who td:nth-child(2)::before{content:"Mostly: "}.who td:nth-child(3)::before{content:"Also: "}.n td,.n th{padding:8px 5px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -57,8 +68,33 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <p>No company publishes this. Pick a starting point, then change any assumption. The buttons under each one set a value from a source, or one we worked out. Company overhead and research are left out.</p>
 <div class="starts" id="starts" role="group" aria-label="Starting points"></div>
 <p class="note" id="about"></p>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="t-now" aria-controls="now" data-tab="now">Calculator</button><button type="button" role="tab" id="t-later" aria-controls="later" data-tab="forecast">Forecast to 2035</button></div>
 </header>
-<div class="app">
+<div id="later" role="tabpanel" aria-labelledby="t-later" hidden>
+<div class="fc">
+<div>
+<section style="padding-top:0"><h2>How fast things improve</h2><p class="note">The forecast starts from the calculator's settings. Pick a path, then change it.</p>
+<div class="bar" id="paths" role="group" aria-label="Paths"></div><div id="fset"></div></section>
+</div>
+<div>
+<div class="answer" aria-live="polite"><p id="ansL"></p><b id="ans"></b><p id="ansN"></p></div>
+<div class="bar" id="units" role="group" aria-label="What to show"><button type="button" data-u="perDriven">Per mile driven</button><button type="button" data-u="perRidden">Per mile with a rider</button><button type="button" data-u="perRide">Per ride</button></div>
+<div class="plot"><svg id="plot" role="img" aria-label="Line chart of cost from 2026 to 2035. The table below has the numbers."></svg><div id="tip"></div></div>
+<p class="note" id="plotN"></p>
+<div class="scroll"><table class="n"><thead><tr><th>Year</th><th>Per mile driven</th><th>Per mile with a rider</th><th>Per ride</th><th>US fleet</th></tr></thead><tbody id="years"></tbody></table></div>
+<section><h2>What does the work</h2><p class="note">Change in the cost of a 2035 ride if only this one thing moved. They don't add up to the total, because they overlap.</p><div id="fx"></div></section>
+</div>
+</div>
+<section><h2>Which assumptions can improve?</h2><p id="count"></p><p class="note">The sorting is our judgment. The last column is what we found in the record.</p>
+<table class="who"><thead><tr><th>Assumption</th><th>Mostly depends on</th><th>Also</th><th>Evidence</th></tr></thead><tbody id="who"></tbody></table></section>
+<section><h2>Before you rely on this</h2><ul>
+<li><b>These are what-ifs, not odds.</b> The slow and fast paths are not limits. Costs could land outside them.</li>
+<li><b>Only two rates are measured:</b> car prices (on other electric and hybrid cars) and Waymo's insurance claims. The claims are few, so that drop could be chance. The rest is judgment.</li>
+<li><b>It treats the whole US industry as one learner.</b> If companies don't share what they learn, costs fall more slowly.</li>
+<li><b>Insurance prices may not follow claims.</b> One bad crash or a new state rule could move them the other way.</li>
+<li>Costs are in today's dollars, for a car bought that year. Older cars in the fleet cost more.</li></ul></section>
+</div>
+<div class="app" id="now" role="tabpanel" aria-labelledby="t-now">
 <div class="set" id="set"></div>
 <div class="side">
 <div class="key" aria-live="polite"><p>Cost to provide one ride</p><b id="ride"></b>
@@ -81,6 +117,7 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 </div>
 </div>
 <script src="model.js"></script>
+<script src="forecast.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -122,7 +159,7 @@ const ABOUT = {
 const PARTS = [["car", "The car wearing out"], ["insurance", "Insurance"], ["remote", "Remote staff"], ["running", "Charging, repairs and battery"], ["cleaning", "Cleaning"], ["other", "Parking, depot and everything else"], ["fees", "Government fees"]];
 const BETTER = [["More rides a day", s => ({ rides: s.rides * 1.2 })], ["Fewer empty miles", s => ({ empty: s.empty * .8 })], ["Cheaper car", s => ({ price: s.price * .8 })], ["Car lasts longer", s => ({ years: s.years * 1.2, life: s.life * 1.2 })],
   ["Cheaper insurance", s => ({ insurance: s.insurance * .8 })], ["More cars per remote worker", s => ({ cars: s.cars * 1.2 })], ["Cheaper charging and repairs", s => ({ running: s.running * .8 })], ["Cheaper cleaning", s => ({ cleaning: s.cleaning * .8 })], ["Lower everything else", s => ({ other: s.other * .8 })]];
-let state = { start: "waymo", ...START.waymo };
+let state = { start: "waymo", ...START.waymo }, plan = { path: "middle", unit: "perDriven", ...PATHS.middle };
 
 const row = (label, value, width, me) => `<div class="r${me ? " me" : ""}"><span>${label}</span><span>${value}</span><i style="--w:${Math.max(0, Math.min(100, width)).toFixed(1)}%"></i></div>`;
 const rows = list => { const top = Math.max(...list.map(x => x[1]), 1e-9); return list.map(([l, v, me]) => row(l, usd(v), 100 * v / top, me)).join(""); };
@@ -151,7 +188,84 @@ function draw(typing) {
   const mi = state.trip, min = 3 * mi;
   $("cmpH").textContent = `A ${+(+mi).toFixed(1)}-mile trip`;
   $("cmp").innerHTML = rows([["This fare", c.fare, 1], ["Waymo's published Las Vegas rate", 9.49 + 1.23 * mi + .45 * min], ["Least a Seattle rideshare driver must be paid, 2027", Math.max(6.34, 1.69 * mi + .72 * min)], ["Average US rideshare price (ARK Invest)", 2.8 * mi], ["Driving your own new car (AAA)", 12863 / 15000 * mi]]);
+  if (!$("later").hidden) drawForecast();
   $("sens").innerHTML = rows(BETTER.map(([l, f]) => [l, c.perRide - cost({ ...state, ...f(state) }).perRide]).sort((a, b) => b[1] - a[1]));
+}
+// id, label, after, min, max, step, help
+const KNOBS = [
+  ["fleet", "US driverless taxis in 2035", "", 8000, 3000000, 1000, "About 8,000 now, by our estimate. Boston Consulting Group expects 350,000."],
+  ["car", "Added cost of the car", "%", 0, 40, 1, "Drop each time the fleet doubles. Covers sensors, computers and fitting, not the $38,000 base car. Hybrids managed 7%, electric cars 23%."],
+  ["insurance", "Insurance", "%", 0, 40, 1, "Drop each time total miles double. Waymo's claims fell about 10%."],
+  ["remote", "Remote staff per car", "%", 0, 40, 1, "Drop each time the fleet doubles. Our guess."],
+  ["depot", "Depots, charging, repairs and cleaning", "%", 0, 40, 1, "Drop each time the fleet doubles. Our guess. The starting values already assume a mature service."],
+  ["rides", "Paid rides per car per day in 2035", "", 1, 50, 1, "Morgan Stanley expects 16. Waymo gives about 19 now, and gave about 24 in May 2025."],
+  ["empty", "Miles driven empty in 2035", "%", 0, 75, 1, "Waymo in California: 41% at best, 44% on average, 49% at worst."],
+  ["years", "Years a car lasts in 2035", "", 1, 12, 0.5, "Or 400,000 miles, if that comes first."],
+];
+$("fset").innerHTML = KNOBS.map(([id, label, post, min, max, step, help]) => `<div class="f"><div class="h"><label for="f-${id}">${label}</label><span class="box"><input type="number" id="f-${id}" min="${min}" max="${max}" step="any" inputmode="decimal">${post}</span></div><small>${help}</small><input type="range" id="f-${id}-r" min="${id === "fleet" ? 0 : min}" max="${id === "fleet" ? 100 : max}" step="${id === "fleet" ? .5 : step}" aria-label="${label}"></div>`).join("");
+$("paths").innerHTML = Object.entries(PATHS).map(([k, p]) => `<button type="button" data-path="${k}">${p.name}</button>`).join("");
+const NONE = DRIVERS.filter(d => d.main === "None"), many = l => l.reduce((n, d) => n + d.ids.length, 0), of = m => many(DRIVERS.filter(d => d.main === m));
+$("count").textContent = `${many(DRIVERS) - many(NONE)} of the ${many(DRIVERS)} can. ${of("Scale")} depend mostly on scale, ${of("Technology")} on technology and ${of("Experience")} on operating experience. The other ${many(NONE)} depend on riders, wages, competition or lawmakers.`;
+$("who").innerHTML = DRIVERS.map(d => `<tr class="${d.main === "None" ? "no" : ""}"><td>${d.label}</td><td>${d.main === "None" ? "None of the three" : d.main}</td><td>${d.also}</td><td>${d.seen}</td></tr>`).join("");
+// published costs per mile, from estimates.csv: year, dollars, who
+const SAID = [[2028, .99, "Morgan Stanley"], [2030, 1, "Goldman Sachs, 2024: under $1"], [2035, 1, "Goldman Sachs, 2026: under $1"], [2035, 1.29, "Boston Consulting Group"], [2035, 1.3, "McKinsey"]];
+const UNIT = { perDriven: "per mile driven", perRidden: "per mile with a rider", perRide: "per ride" };
+const toSlide = v => 100 * Math.log(v / 8000) / Math.log(375), fromSlide = x => { const v = 8000 * 375 ** (x / 100); return +v.toPrecision(2); };
+let lines = [];
+
+function drawForecast(typing) {
+  for (const [id] of KNOBS) {
+    if ("f-" + id !== typing) $("f-" + id).value = plan[id];
+    $("f-" + id + "-r").value = id === "fleet" ? toSlide(plan.fleet) : plan[id];
+  }
+  const p = PATHS[plan.path], same = KNOBS.every(([id]) => plan[id] === p[id]), u = plan.unit;
+  for (const b of document.querySelectorAll("[data-path]")) b.setAttribute("aria-pressed", same && b.dataset.path === plan.path);
+  for (const b of document.querySelectorAll("[data-u]")) b.setAttribute("aria-pressed", b.dataset.u === u);
+  const mine = forecast(state, plan), first = mine[0], end = mine.at(-1), pct = Math.round(100 * (end.c[u] / first.c[u] - 1));
+  lines = Object.entries(PATHS).filter(([k]) => !(same && k === plan.path)).map(([, q]) => ({ name: q.name, r: forecast(state, q) })).concat({ name: same ? p.name : "Yours", r: mine, me: 1 });
+  $("ansL").textContent = `${same ? p.name + " path" : "Your path"}, cost ${UNIT[u]}`;
+  $("ans").textContent = `${usd(first.c[u])} now, ${usd(end.c[u])} in 2035`;
+  const others = Object.values(PATHS).map(q => forecast(state, q).at(-1).c[u]);
+  $("ansN").textContent = `${pct ? `${Math.abs(pct)}% ${pct > 0 ? "higher" : "lower"}` : "No change"}. The three paths run from ${usd(Math.min(...others))} to ${usd(Math.max(...others))}.`;
+  $("plotN").textContent = u === "perDriven" ? "Dots are published forecasts; the two at $1.00 mean less than $1. Most don't say whether they count empty miles, so compare loosely. Costs are in today's dollars." : "Costs are in today's dollars.";
+  $("years").innerHTML = mine.filter(x => [2026, 2028, 2030, 2032, 2035].includes(x.year)).map(x => `<tr><td>${x.year}</td><td>${usd(x.c.perDriven)}</td><td>${usd(x.c.perRidden)}</td><td>${usd(x.c.perRide)}</td><td>${(+x.fleet.toPrecision(2)).toLocaleString("en-US")}</td></tr>`).join("");
+  const fx = CHANGES.map(([k, l]) => [l, forecast(state, plan, k).at(-1).c.perRide - first.c.perRide]).sort((a, b) => a[1] - b[1]), top = Math.max(...fx.map(x => Math.abs(x[1])), 1e-9);
+  $("fx").innerHTML = fx.map(([l, v]) => Math.abs(v) < .005 ? row(l, "no change", 0) : row(l, `${usd(Math.abs(v))} ${v < 0 ? "less" : "more"}`, 100 * Math.abs(v) / top)).join("");
+  plot();
+}
+function plot() {
+  const w = $("plot").clientWidth, h = 340, u = plan.unit; if (!w) return;
+  const L = 48, R = 66, T = 12, B = 28, dots = u === "perDriven" ? SAID : [];
+  const top = Math.max(...lines.flatMap(l => l.r.map(x => x.c[u])), ...dots.map(d => d[1])) * 1.08, step = [.1, .2, .25, .5, 1, 2, 5, 10].find(s => top / s <= 6) || 20;
+  const X = y => L + (w - L - R) * (y - 2026) / 9, Y = v => T + (h - T - B) * (1 - v / top);
+  let o = "";
+  for (let v = 0; v <= top; v += step) o += `<line x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text class="m" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${usd(v, step < 1 ? 2 : 0)}</text>`;
+  for (const y of w < 420 ? [2026, 2029, 2032, 2035] : [2026, 2028, 2030, 2032, 2035]) o += `<text class="m" x="${X(y)}" y="${h - 6}" text-anchor="middle">${y}</text>`;
+  for (const l of lines) o += `<path d="M${l.r.map(x => X(x.year) + " " + Y(x.c[u])).join("L")}" fill="none" stroke="var(${l.me ? "--ink" : "--mute"})" stroke-width="${l.me ? 3 : 1.5}" stroke-linejoin="round"/>`;
+  for (const [y, v] of dots) o += `<circle cx="${X(y)}" cy="${Y(v)}" r="5" fill="var(--key)" stroke="var(--ink)" stroke-width="1.5"/>`;
+  let at = -99;
+  for (const l of lines.slice().sort((a, b) => b.r.at(-1).c[u] - a.r.at(-1).c[u])) { at = Math.max(at + 16, Y(l.r.at(-1).c[u]) + 4); o += `<text x="${w - R + 10}" y="${at}"${l.me ? "" : ' class="m"'}>${l.name}</text>`; }
+  $("plot").innerHTML = o + `<line id="cross" y1="${T}" y2="${h - B}" stroke="var(--mute)" visibility="hidden"/>`;
+  $("plot").onpointermove = e => {
+    const b = $("plot").getBoundingClientRect(), y = Math.max(2026, Math.min(2035, Math.round(2026 + 9 * (e.clientX - b.left - L) / (w - L - R))));
+    $("cross").setAttribute("x1", X(y)); $("cross").setAttribute("x2", X(y)); $("cross").setAttribute("visibility", "visible");
+    $("tip").innerHTML = `<b>${y}</b>` + lines.map(l => [l.name, l.r[y - 2026].c[u]]).sort((a, b) => b[1] - a[1]).map(([n, v]) => `<span>${n}: ${usd(v)}</span>`).join("") + dots.filter(d => d[0] === y).map(d => `<span>${d[2].includes("$") ? d[2] : d[2] + ": " + usd(d[1])}</span>`).join("");
+    $("tip").style.display = "block"; const tw = $("tip").offsetWidth; $("tip").style.left = Math.max(0, X(y) + 14 + tw > w ? X(y) - tw - 14 : X(y) + 14) + "px"; $("tip").style.top = "20px";
+  };
+  $("plot").onpointerleave = () => { $("tip").style.display = "none"; $("cross").setAttribute("visibility", "hidden"); };
+}
+function setPlan(id, v, typing) {
+  const k = KNOBS.find(x => x[0] === id);
+  if (v === "" || !Number.isFinite(+v)) return;
+  plan[id] = Math.max(k[3], Math.min(k[4], +v));
+  save(); drawForecast(typing);
+}
+function show() {
+  const f = location.hash === "#forecast";
+  $("later").hidden = !f; $("now").hidden = f;
+  $("t-now").setAttribute("aria-selected", !f); $("t-later").setAttribute("aria-selected", f);
+  $("t-now").setAttribute("aria-pressed", !f); $("t-later").setAttribute("aria-pressed", f);
+  if (f) drawForecast();
 }
 function set(id, v, typing) {
   const f = FIELDS.find(x => x[0] === id);
@@ -159,20 +273,32 @@ function set(id, v, typing) {
   state[id] = Math.max(f[4], Math.min(f[5], +v));
   save(); draw(typing);
 }
-function save() { try { localStorage.setItem("taxi-cost", JSON.stringify(state)); } catch {} }
+function save() { try { localStorage.setItem("taxi-cost", JSON.stringify({ ...state, plan })); } catch {} }
 function load(d) {
   if (!d || !START[d.start]) return;
   state = { start: d.start, ...START[d.start] };
   for (const [id, , , , min, max] of FIELDS) if (Number.isFinite(d[id])) state[id] = Math.max(min, Math.min(max, d[id]));
+  const q = d.plan;
+  if (q && PATHS[q.path]) {
+    plan = { path: q.path, unit: UNIT[q.unit] ? q.unit : "perDriven", ...PATHS[q.path] };
+    for (const [id, , , min, max] of KNOBS) if (Number.isFinite(q[id])) plan[id] = Math.max(min, Math.min(max, q[id]));
+  }
 }
 $("set").addEventListener("input", e => { const id = e.target.id; if (id) set(id.replace(/-r$/, ""), e.target.value, id.endsWith("-r") ? null : id); });
 $("set").addEventListener("change", () => draw());
 $("set").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) set(b.dataset.id, b.dataset.v); });
 $("starts").addEventListener("click", e => { const b = e.target.closest("[data-start]"); if (b) { state = { start: b.dataset.start, ...START[b.dataset.start] }; save(); draw(); } });
+$("fset").addEventListener("input", e => { const m = e.target.id.match(/^f-(\w+?)(-r)?$/); if (m) setPlan(m[1], m[2] && m[1] === "fleet" ? fromSlide(+e.target.value) : e.target.value, m[2] ? null : e.target.id); });
+$("fset").addEventListener("change", () => drawForecast());
+$("paths").addEventListener("click", e => { const k = e.target.dataset.path; if (k) { plan = { path: k, unit: plan.unit, ...PATHS[k] }; save(); drawForecast(); } });
+$("units").addEventListener("click", e => { if (e.target.dataset.u) { plan.unit = e.target.dataset.u; save(); drawForecast(); } });
+document.querySelector(".tabs").addEventListener("click", e => { const t = e.target.dataset.tab; if (t) { if (location.hash.slice(1) !== t) location.hash = t; show(); } });
+addEventListener("hashchange", show);
+const sized = new ResizeObserver(plot); sized.observe($("plot"));
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => state);
+hot?.snapshot?.(() => ({ ...state, plan }));
 try { load(JSON.parse(localStorage.getItem("taxi-cost"))); } catch {}
-draw();
+draw(); show();
 if (hot?.ready) hot.ready(d => { load(d); draw(); }); else if (hot?.data) { load(hot.data); draw(); }
 }
 </script>
