@@ -137,5 +137,28 @@ written("Cybercab over a new car", `$${50 * Math.round((totalOf("Tesla Cybercab"
 written("gas", `$${(+pump.seattle).toFixed(2)} a gallon in 2026, against $${(+pump.us).toFixed(2)}`); written("sales tax on a car", `${(100 * (local.sales_tax + local.sales_tax_car)).toFixed(2)}% on a car`);
 written("tabs on a new car", `$${Math.round(local.tab_license + local.tab_filing + local.tab_service + local.tab_weight + local.tab_seattle + local.rta * table("../datasets/car-ownership-facts/facts.csv").find(r => r.key === "aaa_price").value)} for a new one`);
 near("button: central Seattle garages", 271, +table("../datasets/seattle-car-costs/garage_prices.csv").find(r => r.area === "Central Seattle" && r.year === "2022").average_dollars_a_month);
+// the charge-and-buses tab: its model results, its inputs, and its totals against the revenue analysis
+const { SIZES, NO_CHARGE, CHARGES, REGION_MILES, METRO_HOURS, RIDERS_AN_HOUR, ROUTE, FEES, raise, project } = createRequire(import.meta.url)("./app/charge.js"), ramp = "../analysis/robotaxi-charge-ramp-up/", revenue = "../analysis/robotaxi-charge-revenue/";
+const PRICE = { flat: "flat 0.10", live25: "0.25", live50: "0.5", live100: "1", floor25: "0.10 to 0.25", floor50: "0.10 to 0.50" }, tops = table(ramp + "top_price.csv"), averages = table(ramp + "average_price.csv");
+SIZES.forEach((n, i) => {
+  const pick = (t, price) => t.find(r => Math.abs(100 * r.robotaxi_share_of_car_trips - n) < 1e-9 && r.top_price_per_mile === price);
+  near(`no charge at ${n}%: delay`, NO_CHARGE.delay[i], +pick(tops, "none").delay_pct);
+  for (const [k, price] of Object.entries(PRICE)) {
+    const c = CHARGES[k], t = pick(tops, price), v = pick(averages, price);
+    near(`${c.name} at ${n}%: delay`, c.delay[i], +t.delay_pct); near(`${c.name} at ${n}%: commutes lost`, c.lost[i], -t.robotaxi_commutes_vs_no_charge_pct);
+    near(`${c.name} at ${n}%: rush-hour price`, c.rush[i], +v.leaving_6_to_9); near(`${c.name} at ${n}%: midday price`, c.day[i], +v.leaving_9_to_10);
+  }
+});
+const three = table("puget-sound-vehicle-miles/county_miles.csv").filter(r => ["King", "Pierce", "Snohomish"].includes(r.county)), added = (rows, k) => rows.reduce((t, r) => t + +r[k], 0);
+near("miles driven in three counties", REGION_MILES, added(three, "vehicle_miles_per_year"), 2);
+const metro = table("ntd-puget-sound-transit-fares-and-costs/fares_and_costs.csv").filter(r => r.agency === "King County Metro" && r.year === "2025" && ["MB", "TB"].includes(r.mode)), ran = added(metro, "vehicle_revenue_hours");
+near("Metro's bus hours", METRO_HOURS, ran, 1); near("cost of a bus hour", FEES.hour, added(metro, "total_operating_expenses") / ran, .5); near("riders an hour", RIDERS_AN_HOUR, added(metro, "unlinked_passenger_trips") / ran, .05);
+near("Route 8's hours", ROUTE.hours, +table("king-county-metro-route-ridership/metro_route_ridership.csv").find(r => r.route === "8").platform_hours_fall_2024);
+near("price of a bus", FEES.busPrice, 111e6 / 89, 5000); near("budgeted bus hour, button", 196, 33e6 / 168500, .5);
+const metros = table("us-metro-populations-2025/metros.csv").filter(r => +r.population_2025 >= 1e6); near("share of people in big metros", FEES.share, 100 * metros.find(r => r.metro.startsWith("Seattle")).population_2025 / added(metros, "population_2025"), .05);
+const chicago = table("chicago-pooled-rides/by_hour.csv"), week = r => !/^S/.test(r.day), h = r => +r.hour, busy = r => week(r) && (h(r) >= 6 && h(r) < 9 || h(r) >= 15 && h(r) < 19), mid = r => week(r) && !busy(r) && h(r) >= 5 && h(r) < 20, allMiles = added(chicago, "miles_with_a_rider");
+near("miles in rush hours", FEES.rush, 100 * added(chicago.filter(busy), "miles_with_a_rider") / allMiles, .5); near("miles in the middle of weekdays", FEES.day, 100 * added(chicago.filter(mid), "miles_with_a_rider") / allMiles, .5);
+for (const r of table(revenue + "by_size.csv")) near(`raised at ${100 * r.share_of_all_driving}%, ${r.price}`, raise(r.share_of_all_driving * REGION_MILES, Object.keys(CHARGES).find(k => CHARGES[k].name === r.price), FEES).net, +r.dollars_a_year, 1);
+for (const r of table(revenue + "by_year.csv").filter(r => ["2030", "2035"].includes(r.year))) near(`raised in ${r.year}, ${r.path}, ${r.price}`, project(forecast(waymo, PATHS[r.path]), { ...FEES, design: r.price }).find(x => x.year === +r.year).net, +r.dollars_a_year, 1);
 console.log(bad ? `${bad} FAILED` : "PASS");
 process.exit(bad ? 1 : 0);

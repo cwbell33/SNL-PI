@@ -22,3 +22,13 @@ Matched rides against rides alone between the same two of Chicago's 77 community
 | alone_miles, alone_minutes, alone_fare | What rides alone averaged between the same areas, weighted to match |
 | extra_minutes | The difference in minutes |
 | fare_discount | How much less the matched fare was |
+
+## by_hour.csv
+
+Every ride that started from Monday, October 6 to Sunday, October 12, 2025, by day of the week and hour.
+
+| Column | Meaning |
+| --- | --- |
+| day, hour | When the ride started. Hour 0 is midnight to 1 a.m. |
+| rides | Rides, shared or not |
+| miles_with_a_rider | Total trip miles. Driving to pickups isn't in the record |

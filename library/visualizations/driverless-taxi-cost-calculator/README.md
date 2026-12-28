@@ -10,7 +10,7 @@ topic: transportation
 # level (optional): city | county | regional | state | federal
 level: federal
 data_file: app/model.js
-script: [app/index.html, app/model.js, app/forecast.js, app/own.js, app/private.js, verify.mjs]
+script: [app/index.html, app/model.js, app/forecast.js, app/own.js, app/private.js, app/charge.js, verify.mjs]
 units: dollars per ride, per mile driven and per mile with a rider; not adjusted for inflation
 data_date: 2016 to 2026, by assumption; sources read December 28, 2026
 ---
@@ -24,7 +24,8 @@ A calculator for what a driverless taxi ride costs to provide. Change any of 16 
 - **Forecast to 2035:** a second tab turns the settings into a yearly forecast, with slow, middle and fast paths you can change. The [forecast analysis](../../analysis/driverless-taxi-cost-forecast/README.md) explains the method and its limits.
 - **Own or ride:** a third tab charts the yearly cost of owning a car or a Tesla Cybercab, Uber or Lyft in Seattle, robotaxis and transit, by miles a year. You can change your miles, trip length, number of adults, car costs, fares and the monthly pass. It shows the working for each line. Robotaxi costs follow the first two tabs. The [own-or-ride analysis](../../analysis/driverless-fleet-vs-ownership/README.md) explains the method and its limits.
 - **Buy self-driving?:** a fourth tab compares a private self-driving car with a standard new car, line by line. Choose a Tesla Cybercab or a standard car with self-driving added, then low, middle or high costs, or type your own. The [private car analysis](../../analysis/private-self-driving-car-cost/README.md) has the sources.
-- **What it means:** a fifth tab is a short write-up: what Seattle households are likely to do, what isn't known, and the next steps toward policy recommendations. Its numbers are fixed and come from the [household analysis](../../analysis/seattle-household-car-choices/README.md).
+- **Charge and buses:** a fifth tab projects what a charge per mile on robotaxis would raise each year in King, Pierce and Snohomish counties, and the bus service it would buy. Choose one of seven prices, a forecast path and bus costs, or try a bigger service. The [revenue analysis](../../analysis/robotaxi-charge-revenue/README.md) explains the method and its limits.
+- **What it means:** a sixth tab is a short write-up: what Seattle households are likely to do, what isn't known, and the next steps toward policy recommendations. Its numbers are fixed and come from the [household analysis](../../analysis/seattle-household-car-choices/README.md).
 
 Open `app/index.html` in a browser. It needs nothing else. The owner has a private copy online: https://claude.ai/artifact/NmEuS5THJ4UVNBXfdVgz3K (they can share it from that page).
 
@@ -65,7 +66,7 @@ It adds up a car's yearly costs and divides by its rides. Researchers use the sa
 - **Trip comparisons on the first tab assume 20 miles an hour.** The own-or-ride tab starts from the US average car trip: 11.45 miles at 29.2 miles an hour.
 - **The own-or-ride tab rounds car costs,** so its totals can differ from the analysis tables by a few dollars.
 
-**Check:** `node library/visualizations/driverless-taxi-cost-calculator/verify.mjs` compares the starting values with the datasets and the totals with Morgan Stanley's. It also checks the forecast's inputs, and the last three tabs against their analysis tables. All 194 checks passed on 2026-12-28.
+**Check:** `node library/visualizations/driverless-taxi-cost-calculator/verify.mjs` compares the starting values with the datasets and the totals with Morgan Stanley's. It also checks the forecast's inputs, and the last four tabs against their analysis tables. All 383 checks passed on 2026-12-28.
 
 ## Sources
 
@@ -74,6 +75,7 @@ It adds up a car's yearly costs and divides by its rides. Researchers use the sa
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
 | Cost of owning a car, average car trip, and the check on the own-or-ride results | [Analysis](../../analysis/driverless-fleet-vs-ownership/README.md) | yearly_cost.csv and break_even.csv | 2026-12-28 | TODO |
+| Charge and buses tab: every input and result | [Analysis](../../analysis/robotaxi-charge-revenue/README.md) | Data table; by_year.csv and by_size.csv | 2026-12-28 | TODO |
 | Private self-driving car against a standard new car | [Analysis](../../analysis/private-self-driving-car-cost/README.md) | line_by_line.csv and by_miles.csv | 2026-12-28 | TODO |
 | What Seattle households are likely to do, open questions and next steps | [Analysis](../../analysis/seattle-household-car-choices/README.md) | households.csv, transit_plus_rides.csv and tipping_points.csv | 2026-12-28 | TODO |
 | Waymo is under 1% of trips in Phoenix and San Francisco | [Analysis](../../analysis/waymo-share-of-trips/README.md) | Bottom line | 2026-12-28 | TODO |

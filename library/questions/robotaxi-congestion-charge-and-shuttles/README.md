@@ -145,6 +145,8 @@ No roadside equipment is needed if companies report miles. Singapore, which is f
 | 2 | 50 cents | After a year, if robotaxis still add clear delay and neither warning below is showing |
 | 3 | $1 | The same test, a year later |
 
+**Consider a 10-cent minimum.** As written, going from the flat 10 cents to a live price would cut the money by about 60%, because clear roads become free. A live price from 10 to 25 cents would raise nearly three times as much and hold traffic about as well. It would cost robotaxis about 21% of morning commutes instead of 16%. Members should decide.
+
 **Two warnings that pause the next step.** The numbers are our judgment, for members to set.
 
 - **Robotaxis:** rush-hour rides fall 10% or more below what off-peak growth would predict.
@@ -182,7 +184,7 @@ They are good sensors, but the company paying the bill would be reporting the nu
 | Robotaxis are 30%, every road charged | About $155 million |
 | For scale: a flat 15 cents a mile on all of Waymo's September 2026 driving in California, over a year | About $24 million |
 
-Early years would bring far less. Our 5% case has robotaxis making about 47,000 commutes each morning, close to the number of trips Waymo made per day in all of California in September 2026.
+Early years would bring far less. On our middle forecast, a charge at all hours raises [about $4 million in 2030 and $34 million in 2035](../../analysis/robotaxi-charge-revenue/README.md), enough for 3.4% more Metro service. Our 5% case has robotaxis making about 47,000 commutes each morning, close to the number of trips Waymo made per day in all of California in September 2026.
 
 **What is a shared ride worth?** Each solo driver who switches saves others the delay that car would have caused, about $6 on an average morning commute ($10 without the $1-a-mile limit). The van adds one vehicle back. About half of King County vanpool riders say they would otherwise drive alone. That gives:
 
@@ -260,6 +262,7 @@ An AI assistant opened these. Rows marked secondary come from news or other repo
 | Delay, street delay and payments by charging design | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | results.csv and fees.csv, taxi5 and taxi30 rows | 2026-12-28 | TODO |
 | Bus times, transit riders, bus costs and fares by case; range | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | Finding 5; transit.csv and transit_range.csv | 2026-12-28 | TODO |
 | $254 a bus hour and 3.44 million bus hours at Metro in 2024 | [Our dataset](../../datasets/ntd-puget-sound-transit-fares-and-costs/README.md) | fares_and_costs.csv: bus and trolleybus rows | 2026-12-28 | TODO |
+| Money by year and price, and what a 10-cent minimum adds | [Our revenue analysis](../../analysis/robotaxi-charge-revenue/README.md) | by_year.csv and by_size.csv | 2026-12-28 | TODO |
 | Rides, delay and speed coverage by top rate | [Our ramp-up test](../../analysis/robotaxi-charge-ramp-up/README.md) | top_price.csv; readings.csv | 2026-12-28 | TODO |
 | Ride-hailing's effect on transit: average near zero, from -38.9% to +146% | Hall, review citing Cairncross et al. (2026), a meta-analysis: https://jhall.github.io/documents/ride-hailing_and_urban_transportation.pdf | Page 5 of the PDF | 2026-12-28 | TODO |
 | Waymo's $2.85 credit for paired trips | Interchange UK (secondary): https://www.interchange-uk.com/news/waymo-expands-bay-area-scheme-rewarding-journeys-that-combine-robotaxis-and-public-transport | Article | 2026-12-28 | TODO |

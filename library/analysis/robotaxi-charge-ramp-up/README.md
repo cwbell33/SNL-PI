@@ -21,6 +21,7 @@ code: [run.mjs]
 - **Start the live price with a top rate of 25 cents a mile, not $1.** In our model that removes about 60 to 67% of the rush-hour delay robotaxis add. It costs them about 16% of their morning commutes.
 - **A 50-cent top does most of the job.** It removes about 90%, and costs 21 to 23% of commutes. Going to $1 removes the rest and costs 25 to 28%.
 - **A low top rate gives up no money.** At every size we tested, 25 cents raised more than $1 did.
+- **A 10-cent minimum keeps the money.** A price that is free on clear roads averages about 11 cents a mile in rush hour and 5 cents just after it. Never going below 10 cents costs about 5 more commutes in a hundred, and [raises far more over a full day](../robotaxi-charge-revenue/README.md).
 - **Transit barely changes at these sizes.** With robotaxis at 10% of car trips or fewer, every case is within 130 of 80,100 morning riders. That is too small for the model to tell from zero.
 - **Robotaxis can measure highways early, but not streets.** They need to be about 2% of traffic before they pass most slow streets often enough.
 - **How sure we are:** medium that a low start gets most of the benefit. Low on the exact percentages, because robotaxi fares aren't in the model.
@@ -40,6 +41,8 @@ Weekday mornings in King, Pierce and Snohomish counties. The price follows our [
 | **Live, up to 25 cents** | **+1%** | **+3%** | **+5%** | **+15%** | **15 to 16%** |
 | Live, up to 50 cents | 0% | +1% | +1% | +2% | 21 to 23% |
 | Live, up to $1 | 0% | -1% | -2% | -5% | 25 to 28% |
+| Live, 10 to 25 cents | +1% | +2% | +5% | +14% | 18 to 21% |
+| Live, 10 to 50 cents | 0% | 0% | 0% | +1% | 25 to 28% |
 
 **1. Live pricing beats a flat charge.** Going from a flat 10 cents to a live price of up to 25 cents loses about two more commutes in a hundred, and removes far more delay. The live price is free where traffic flows.
 
@@ -65,7 +68,7 @@ No new data. The model's inputs are in the [scenario app](../../visualizations/d
 
 ## Method
 
-`run.mjs` runs the app's small copy of our [traffic model](../autonomous-vehicle-congestion/README.md) for 20 cases, with the app's usual robotaxi settings: 45% of miles empty, and riding counted as 35% easier than driving. Results are in `top_price.csv` and `readings.csv`.
+`run.mjs` runs the app's small copy of our [traffic model](../autonomous-vehicle-congestion/README.md) for 28 cases, with the app's usual robotaxi settings: 45% of miles empty, and riding counted as 35% easier than driving. Results are in `top_price.csv`, `average_price.csv` (what robotaxis pay per mile driven, by time) and `readings.csv`.
 
 Check against the full model: with robotaxis at 30% and a $1 top, the full model gives -5.2% delay and this one -5.4%. The full model has no runs with a lower top rate, so those rows are unchecked.
 
@@ -84,7 +87,7 @@ The model uses this region's commuters, roads and transit, and its fit to local 
 
 ## How to rerun this
 
-`node library/analysis/robotaxi-charge-ramp-up/run.mjs` takes about a minute and needs nothing outside this repository.
+`node library/analysis/robotaxi-charge-ramp-up/run.mjs` takes about a minute and a half and needs nothing outside this repository.
 
 ## Sources
 

@@ -8,9 +8,11 @@ second week of October 2019, 2024 and 2025. Answers are kept in raw/ (not commit
 
 by_year.csv      how many riders asked to share, how many were matched, and miles, minutes and fares
 same_trips.csv   matched rides against rides alone between the same two areas on the same days
+by_hour.csv      all rides by day of the week and hour, October 6 to 12, 2025. For this one alone, add the word hours: about 20 seconds
 """
 import csv
 import json
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -54,7 +56,24 @@ def save(name, rows):
     print(name, *(HERE / name).read_text().splitlines(), sep="\n")
 
 
+def hours():
+    raw = HERE / "raw" / "2025-hours.json"
+    if not raw.exists():
+        q = ("select date_extract_dow(trip_start_timestamp) as day, date_extract_hh(trip_start_timestamp) as hour, count(*) as rides, sum(trip_miles) as miles "
+             "where trip_start_timestamp between '2025-10-06T00:00:00' and '2025-10-12T23:59:00' group by day, hour limit 200")
+        with urllib.request.urlopen(SITE + WEEKS[2025][0] + ".json?" + urllib.parse.urlencode({"$query": q}), timeout=400) as r:
+            text = r.read().decode()
+        raw.parent.mkdir(exist_ok=True)
+        raw.write_text(text)
+    rows = sorted(json.loads(raw.read_text()), key=lambda r: ((int(r["day"]) + 6) % 7, int(r["hour"])))
+    names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    save("by_hour.csv", [{"day": names[int(r["day"])], "hour": int(r["hour"]), "rides": int(r["rides"]), "miles_with_a_rider": round(float(r["miles"]))} for r in rows])
+
+
 def main():
+    hours()
+    if sys.argv[1:] == ["hours"]:
+        return
     jobs = [(y, first + i) for y, (_, first) in WEEKS.items() for i in range(4)]
     with ThreadPoolExecutor(2) as pool:  # two at a time: more only slows the city's service
         got = dict(zip(jobs, pool.map(lambda j: day(*j), jobs)))
