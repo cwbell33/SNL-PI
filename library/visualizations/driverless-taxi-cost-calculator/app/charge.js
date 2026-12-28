@@ -20,7 +20,7 @@ const FEES = {
   design: "plan", start: 2028, ramp: 3, share: 2.1, rush: 24, day: 28, admin: 10,
   hour: 268, busPrice: 1250000, busYears: 12, spare: 20, busDay: 16, buy: 1, year: 2035,
 };
-const LIVE = "floor100", TRIGGER = 0.02; // the proposal: flat 10 cents, then this price for good once robotaxis are 2% of miles
+const LIVE = "floor25", TRIGGER = 0.02; // the proposal: flat 10 cents, then this price for good once robotaxis are 2% of miles
 
 // Robotaxis' share of car trips when they are `part` of all miles, if each trip takes 1 / (1 - 45%) times the miles of a car trip
 const tripShare = part => { const k = 1 / 0.55; return 100 * part / (k - (k - 1) * part); };

@@ -83,8 +83,8 @@ San Francisco's 2019 tax was written with input from Uber and Lyft, which made i
 | Our estimate of an Uber or Lyft fare, before tip | About $25 |
 | Our estimate of Waymo's cost, without company overhead | About $10 |
 | Charge at the 10-cent starting rate | About $0.80 |
-| Charge at the average rush-hour rate in our model (19 cents) | About $1.50 |
-| Charge if every mile cost the $1 maximum | About $8 |
+| Charge at the average rush-hour rate in our model (15 cents) | About $1.20 |
+| Charge if every mile cost the 25-cent maximum | About $2 |
 
 Even the last case leaves the ride's cost below its fare. But we don't know Waymo's overhead or whether it makes money. "Inevitable" is still a forecast: two-thirds of New Yorkers opposed driverless taxis in a December 2026 poll that a drivers' union paid for.
 
@@ -178,7 +178,7 @@ An AI assistant opened these, except where noted. Poll and vote numbers are sour
 | Information raises approval; higher prices lower it | Frondel, Helmers and Sommer (2025): https://eldorado.tu-dortmund.de/bitstreams/ff50c8d8-5cb9-4dec-8d5d-04160553170f/download | Tables 4 and 6 | 2026-12-28 | TODO |
 | Seattle's views, 2018 | Elway Research for The Seattle Times: https://assets.documentcloud.org/documents/5689669/Times-TRANSPO-TOPLINE.pdf | Questions 16, 17C, 17E and 18 | 2026-12-28 | TODO |
 | Waymo and Uber fares, and Waymo's cost, for a 4.3-mile ride | [Fleets or owned cars](../../analysis/driverless-fleet-vs-ownership/README.md) | "What Uber and Lyft cost in Seattle" | 2026-12-28 | TODO |
-| Average rush-hour charge of 19 cents under a live price from 10 cents to $1 | [Our ramp-up test](../../analysis/robotaxi-charge-ramp-up/README.md) | average_price.csv | 2026-12-28 | TODO |
+| Average rush-hour charge of 15 cents under a live price from 10 to 25 cents | [Our ramp-up test](../../analysis/robotaxi-charge-ramp-up/README.md) | average_price.csv | 2026-12-28 | TODO |
 | Delay 22% lower if every car is driverless and pays | [Our traffic model](../../analysis/autonomous-vehicle-congestion/README.md) | Finding 3 | 2026-12-28 | TODO |
 | Chicago's tax was passed on in full | Leccese, working paper: https://marioleccese.github.io/personal-web/asymm_tax.pdf | Abstract | 2026-12-28 | TODO |
 | Uber and Lyft helped shape the 2019 tax | sf.citi, a tech business group (secondary): https://sfciti.org/news/november-2019-san-francisco-election-update/ | "Lyft, Uber Tax" | 2026-12-28 | TODO |

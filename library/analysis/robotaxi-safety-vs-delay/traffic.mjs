@@ -1,4 +1,4 @@
-/* Miles and delay by robotaxis and by everyone else, under each price. About 50 seconds on four processors.
+/* Miles and delay by robotaxis and by everyone else, under each price. About 75 seconds on four processors.
 
     node library/analysis/robotaxi-safety-vs-delay/traffic.mjs
 
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const here = new URL('.', import.meta.url), app = new URL('../../visualizations/driverless-car-scenario-app/app/', here), require = createRequire(import.meta.url);
 const { Model, unpack, T, HOURS, BG, KM } = require(fileURLToPath(new URL('model.js', app)));
 const taxi = { empty: .45, ease: .65, capacity: 1, comfort: .125, who: 'av', where: 'all', price: 'lost', cap: 1, points: 100 };
-const SHARES = [.05, .3], PRICES = ['none', 'flat 0.10', '0 to 0.25', '0 to 1.00', '0.10 to 0.25', '0.10 to 0.50', '0.10 to 1.00'];
+const SHARES = [.05, .3], PRICES = ['none', 'flat 0.10', '0 to 0.25', '0 to 1.00', '0.10 to 0.20', '0.10 to 0.25', '0.10 to 0.35', '0.10 to 0.50', '0.10 to 1.00'];
 
 class Split extends Model {  // the ramp-up analysis's price limits, plus who drove each mile
   setup(p) { const c = super.setup(p); if (p.back) c.groups[0].share += p.back; return c; }
@@ -64,12 +64,12 @@ if (process.argv[2] === 'part') {
     const line = lost => console.log(JSON.stringify({ robotaxi_share_of_car_trips: share, price, riders_lost_go: lost, robotaxi_commutes: Math.round(m.rides), drove_before: Math.round(m.usual),
       delay_pct: +(100 * (r.now.delay / r.was.delay - 1)).toFixed(1), miles_before: Math.round(r.was.miles), delay_before: Math.round(r.was.delay), ...Object.fromEntries(Object.entries(split(m, r, share)).map(([k, v]) => [k, Math.round(v)])), traveler_gain: Math.round(r.now.gain), charges_paid: Math.round(r.now.paid) }));
     line('as the model has it');
-    if (price !== '0.10 to 1.00') continue;  // a harder test for the proposal: everyone who drove before robotaxis goes back to driving
+    if (price !== '0.10 to 0.25' && price !== '0.10 to 1.00') continue;  // a harder test for the proposal and its old ceiling: everyone who drove before robotaxis goes back to driving
     p.back = share * Math.max(0, 1 - m.rides / m.usual);
     r = await m.run(p); line('back to driving');
   }
 } else {
-  const jobs = SHARES.flatMap(s => [[s, PRICES.slice(0, 4)], [s, PRICES.slice(4)]]);
+  const jobs = SHARES.flatMap(s => [[s, PRICES.slice(0, 5)], [s, PRICES.slice(5)]]);
   const out = await Promise.all(jobs.map(([share, prices]) => new Promise((ok, no) => {
     const p = spawn(process.execPath, [fileURLToPath(import.meta.url), 'part', share, prices.join(',')], { stdio: ['ignore', 'pipe', 'inherit'] });
     let text = ''; p.stdout.on('data', d => { text += d; });

@@ -19,8 +19,8 @@ code: [traffic.mjs, weigh.py]
 ## Bottom line
 
 - **Robotaxis' safety is worth far more than the delay they cause.** With robotaxis at 5% of car trips and no charge, weekday mornings would have about $94 million less in crash costs a year and $16 million more in delay.
-- **A charge gives some of that safety back.** Fewer robotaxi rides clear the roads a little, and other people drive more. A price from 10 cents to $1 saves about $30 million a year in delay and adds about $28 million in crashes. **That is a tie.**
-- **A lower ceiling looks better once crashes count.** Raising it from 25 cents to $1 is worth $2 million more to travelers, but adds $9 million in crash costs. At 30% of trips, it is $20 million against $41 million.
+- **A charge gives some of that safety back.** Fewer robotaxi rides clear the roads a little, and other people drive more. At every price we tested, the delay saved and the crash costs added are close to a tie.
+- **A price of 10 to 25 cents comes out best** at 5% of car trips, once we also count trips people gain or give up. The proposal now uses it. Ceilings of 20 and 35 cents are nearly as good, so the exact number matters less than avoiding a high one. Raising it from 25 cents to $1 is worth $2 million more to travelers, but adds $9 million in crash costs. At 30% of trips, it is $20 million against $41 million.
 - **On clear roads, the 10-cent minimum raises money but fixes no harm.** Each robotaxi mile there saves about 10 cents in crashes if the ride replaces driving.
 - **How sure we are:** medium that safety is as large as the delay savings. Low on which side wins. It depends on whether robotaxis are safer on highways, which nobody independent has shown.
 
@@ -38,10 +38,12 @@ All figures are for weekday mornings, 5 to 10 a.m., in King, Pierce and Snohomis
 | --- | --- | --- | --- | --- |
 | Flat 10 cents | $10 million | $12 million | -$2 million | $13 million |
 | Live, free to 25 cents | $17 million | $16 million | $0 | $17 million |
-| **Live, 10 to 25 cents** | $18 million | $19 million | -$1 million | **$17 million** |
+| Live, 10 to 20 cents | $15 million | $16 million | -$1 million | $17 million |
+| **Live, 10 to 25 cents (the proposal)** | $18 million | $19 million | -$1 million | **$17 million** |
+| Live, 10 to 35 cents | $22 million | $22 million | $0 | $16 million |
 | Live, 10 to 50 cents | $26 million | $25 million | $1 million | $14 million |
 | Live, free to $1 | $29 million | $26 million | $3 million | $10 million |
-| **Live, 10 cents to $1 (the proposal)** | $30 million | $28 million | $3 million | **$10 million** |
+| Live, 10 cents to $1 | $30 million | $28 million | $3 million | $10 million |
 
 The last column is the fuller test. It adds what people gain by traveling when they want, subtracts what robotaxi riders give up, and counts the charge as money returned to the public.
 
@@ -50,7 +52,9 @@ The last column is the fuller test. It adds what people gain by traveling when t
 | Price per mile | Delay saved | Crash costs added | Difference | All travelers' gain, less crashes |
 | --- | --- | --- | --- | --- |
 | Flat 10 cents | $63 million | $47 million | $16 million | $85 million |
-| Live, 10 to 25 cents | $110 million | $75 million | $36 million | **$115 million** |
+| Live, 10 to 20 cents | $94 million | $65 million | $28 million | $107 million |
+| **Live, 10 to 25 cents (the proposal)** | $110 million | $75 million | $36 million | $115 million |
+| Live, 10 to 35 cents | $130 million | $88 million | $42 million | **$117 million** |
 | Live, 10 to 50 cents | $154 million | $102 million | $52 million | $113 million |
 | Live, 10 cents to $1 | $182 million | $115 million | $66 million | $94 million |
 
@@ -62,24 +66,26 @@ The last column is the fuller test. It adds what people gain by traveling when t
 | Live, 10 to 25 cents | 2.7 fewer | 13 fewer | 0.1 million fewer |
 | Live, 10 cents to $1 | 2.3 fewer | 11 fewer | 0.8 million fewer |
 
-So the $1 ceiling saves about 1.6 million hours a year against no charge, and gives up about one avoided fatal crash and five serious ones. **The fatal figure is an assumption.** Waymo hasn't driven enough to measure deaths, so we use its record on injuries.
+So the proposal saves about 0.9 million hours a year against no charge, and gives up less than one avoided fatal crash and about three serious ones. A $1 ceiling saves about 1.6 million hours, and gives up about one and five. **The fatal figure is an assumption.** Waymo hasn't driven enough to measure deaths, so we use its record on injuries.
 
-**4. Why a charge costs safety.** At 5%, the proposal cuts robotaxi driving by 0.9 million miles a morning. Other drivers add 0.6 million. A mile driven by a person costs about 29 cents in crashes, and a robotaxi mile about 6.
+**4. Why a charge costs safety.** At 5%, the proposal cuts robotaxi driving by about 0.7 million miles a morning. Other drivers add 0.4 million. A mile driven by a person costs about 29 cents in crashes, and a robotaxi mile about 6.
 
 **5. Empty miles eat about a fifth of the benefit.** A robotaxi drives 1.8 miles for each mile with a rider. If at least 37% of rides replace a person driving the same trip, robotaxis cut crash costs. If fewer do, they add to them.
 
 **6. What could change the answer.** The proposal at 5% of trips, against no charge:
 
-| If | Delay saved, less crash costs added |
-| --- | --- |
-| Our middle case | $3 million |
-| Robotaxis are no safer than people on highways | $31 million |
-| Crash rates are at the less favorable end of the study's range | $11 million |
-| They are at the more favorable end | -$3 million |
-| Deaths are left out | $15 million |
-| Each car removed prevents every crash it would have been in | -$15 million |
-| An hour is worth twice as much | $33 million |
-| Everyone who drove before robotaxis goes back to driving | -$16 million |
+| If | Delay saved, less crash costs added | All travelers' gain, less crashes |
+| --- | --- | --- |
+| Our middle case | -$1 million | $17 million |
+| Robotaxis are no safer than people on highways | $20 million | $38 million |
+| Crash rates are at the less favorable end of the study's range | $6 million | $23 million |
+| They are at the more favorable end | -$4 million | $13 million |
+| Deaths are left out | $8 million | $26 million |
+| Each car removed prevents every crash it would have been in | -$13 million | $5 million |
+| An hour is worth twice as much | $18 million | $21 million |
+| Everyone who drove before robotaxis goes back to driving | -$9 million | $8 million |
+
+The charge is worth having on the fuller test in every case.
 
 On the fuller test, the 25-cent ceiling beats $1 in every case at 5% but one: if robotaxis are no safer on highways, the two are about even. At 30%, $1 wins in that case.
 
@@ -117,7 +123,7 @@ Crashes, miles and traffic are local. The robotaxi crash rates are from Phoenix,
 
 ## How to rerun this
 
-`node library/analysis/robotaxi-safety-vs-delay/traffic.mjs` takes about a minute. Then `python library/analysis/robotaxi-safety-vs-delay/weigh.py` takes a second. Neither needs anything outside this repository.
+`node library/analysis/robotaxi-safety-vs-delay/traffic.mjs` takes about 75 seconds. Then `python library/analysis/robotaxi-safety-vs-delay/weigh.py` takes a second. Neither needs anything outside this repository.
 
 ## Sources
 

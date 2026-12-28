@@ -18,8 +18,8 @@ code: [run.mjs]
 
 ## Bottom line
 
-- **The proposal now uses a live price from 10 cents to $1 a mile.** In our model that removes all the rush-hour delay robotaxis add. It costs them 29 to 33% of their morning commutes, the most of any price here.
-- **A 25-cent top is the gentler choice.** It removes about 60 to 70% of the added delay and costs 15 to 21% of commutes. It is the fallback if robotaxi service starts to shrink.
+- **The proposal uses a live price of 10 to 25 cents a mile.** In our model that removes 62 to 71% of the rush-hour delay robotaxis add. It costs them 18 to 21% of their morning commutes.
+- **A $1 top removes all of the added delay,** but costs 29 to 33% of commutes, the most of any price here. Once [crashes are counted](../robotaxi-safety-vs-delay/README.md), it comes out behind 25 cents.
 - **A 50-cent top is close to $1.** With the 10-cent minimum it leaves delay about where it is today, and costs 25 to 28% of commutes.
 - **A low top rate gives up no money.** At every size we tested, 25 cents raised more from morning commutes than $1 did, with or without a minimum.
 - **A 10-cent minimum keeps the money.** A price that is free on clear roads averages about 11 cents a mile in rush hour and 5 cents just after it. Never going below 10 cents costs 3 to 5 more commutes in a hundred, and [raises far more over a full day](../robotaxi-charge-revenue/README.md).
@@ -42,9 +42,9 @@ Weekday mornings in King, Pierce and Snohomish counties. The price follows our [
 | Live, up to 25 cents | +1% | +3% | +5% | +15% | 15 to 16% |
 | Live, up to 50 cents | 0% | +1% | +1% | +2% | 21 to 23% |
 | Live, up to $1 | 0% | -1% | -2% | -5% | 25 to 28% |
-| Live, 10 to 25 cents | +1% | +2% | +5% | +14% | 18 to 21% |
+| **Live, 10 to 25 cents (the proposal)** | **+1%** | **+2%** | **+5%** | **+14%** | **18 to 21%** |
 | Live, 10 to 50 cents | 0% | 0% | 0% | +1% | 25 to 28% |
-| **Live, 10 cents to $1 (the proposal)** | **0%** | **-1%** | **-2%** | **-7%** | **29 to 33%** |
+| Live, 10 cents to $1 | 0% | -1% | -2% | -7% | 29 to 33% |
 
 **1. Live pricing beats a flat charge.** Going from a flat 10 cents to a live price of up to 25 cents loses about two more commutes in a hundred, and removes far more delay. The live price is free where traffic flows.
 

@@ -641,7 +641,7 @@ $("cset").innerHTML = fieldsets(CFIELDS, "c");
 let fees = { ...FEES }, bigger = 0, raised = [];
 const DESIGNS = { plan: "Our proposal", ...Object.fromEntries(Object.entries(CHARGES).map(([k, v]) => [k, v.name])) };
 const CABOUT = {
-  plan: "A flat 10¢ until robotaxis are 2% of all driving. Then a live price: 10¢ where traffic flows, up to $1 where it is slowest.",
+  plan: "A flat 10¢ until robotaxis are 2% of all driving. Then a live price: 10¢ where traffic flows and 25¢ where it is slow.",
   flat: "The same price on every road at every hour, empty miles included.",
   live25: "Free where traffic flows, up to 25¢ where it is slow. Empty miles included.", live50: "Free where traffic flows, up to 50¢ where it is slow. Empty miles included.", live100: "Free where traffic flows, up to $1 where it is slowest. Empty miles included.",
   floor25: "Never below 10¢, up to 25¢ in slow traffic. Empty miles included.", floor50: "Never below 10¢, up to 50¢ in slow traffic. Empty miles included.", floor100: "Never below 10¢, up to $1 where traffic is slowest. Empty miles included.",
