@@ -185,14 +185,14 @@ These are upper bounds: some of the freed road space fills with new drivers.
 
 Options for members to debate, drafted by an AI assistant.
 
-1. **A state tax on driverless ride companies, by the mile, empty miles included.** Better, cover all ride-hailing.
+1. **A state tax on driverless ride companies, by the mile, empty miles included.** Members could include Uber and Lyft rides too. Our [policy proposals](../autonomous-vehicle-policy/README.md) leave them on today's flat charge.
 2. **Cover all roads, and set the rate by how much traffic has slowed.** In our test, 40% of morning commuter miles were free and another 19% cost 10 cents. If live data on small streets is missing at first, use typical speeds by time of day there.
 3. **Charge per car, not per passenger, with no discount for sharing.** Riders who share already split one charge. Few do today: 5.5% of Uber and Lyft riders in Chicago [agreed to share](../../analysis/pooled-robotaxi-tradeoffs/README.md) in 2025. New York gave shared trips a lower fee, and an early analysis found their use rose compared with trips outside the zone.
 4. **Exempt true group transport:** buses, vanpools and large shuttles, as I-405's toll lanes already do for the first two.
 5. **Pay a set amount per rider carried at rush hour on the busiest routes.** Open it to any operator: vanpools, employer shuttles, private vans or driverless ones. Pay more for wheelchair users and lower-income riders.
 6. **Don't pay for trips that duplicate frequent buses or light rail.**
 7. **Cover transit's losses first, and don't tie all the money to shuttles.** Slower buses cost agencies up to about $11 million a year in our worst robotaxi test. Beyond that, good shuttle projects may run out before the money does. Bus lanes, bus service and credits for lower-income travelers are also sound uses.
-8. **Phase it in, and write it to extend to all cars later.** Start with a low flat rate, and tie it to traffic at about 2% of miles. Our [policy proposals](../autonomous-vehicle-policy/README.md) give the stages. A charge on robotaxis alone can't fix traffic that others cause.
+8. **Phase it in, and write it to extend to every driverless car.** Start with a low flat rate, tie it to traffic at about 2% of miles, and add privately owned driverless cars at about 10%. A charge on robotaxis alone can't fix traffic that others cause.
 
 ## Local relevance
 

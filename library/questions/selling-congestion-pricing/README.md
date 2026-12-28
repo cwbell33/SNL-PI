@@ -20,11 +20,12 @@ next_date:
 ## Bottom line
 
 - **Question:** Most people here dislike paying to drive. How could a charge on all cars win enough support to pass and last?
-- **Answer so far:** Don't try to win the argument first. Run a real trial with a fixed end date, spend the money on things people can see, and hold the vote after they have lived with it.
-- **Why:** In all four before-and-after cases we found, support rose with experience, by 10 to 19 points. Edinburgh voted first and lost, 74% to 26%.
+- **Answer so far:** Probably don't start there. Charge robotaxi companies first, then every driverless car as they spread. Voters have backed taxes on ride-share and driverless-car companies, and disliked tolls on themselves.
+- **If we do go for all cars:** run a real trial with a fixed end date, spend the money on things people can see, and hold the vote after they have lived with it.
+- **Why a trial:** In all four before-and-after cases we found, support rose with experience, by 10 to 19 points. Edinburgh voted first and lost, 74% to 26%.
 - **A warning about dividends:** We recommend paying the money back because it is fair. It may not win votes. Studies of Canada and Switzerland found that carbon rebates did little for support, partly because few people noticed them.
 - **How sure we are:** Medium to high that support starts low and rises with experience. Medium on spending. Low on what would work here, because the newest local poll we found is from December 2018.
-- **Still open:** What Washington voters think now, and whether driverless cars change the argument. We found no poll on either.
+- **Still open:** What Washington voters think now. We found no local poll on charging robotaxis by the mile.
 
 ![Support before and after charging began in four places](support.svg)
 
@@ -58,7 +59,45 @@ How to build public and political support for the charge described in our [drive
 | **Price matters** | In Germany, 62% would accept a charge of 2 euros, but 30% one of 10 euros |
 | **A tax swap helps some** | An older U.S. survey found that cutting other taxes added about 7 points |
 
-## How to sell it
+## Start with robotaxi companies
+
+A member argued that robotaxis will come even with a charge, and that voters would sooner tax tech companies than workers. The evidence mostly agrees.
+
+**Voters treat these very differently.** The measures differ in more than who pays, so read this as a pattern, not proof.
+
+| Who pays | Where and when | In favor |
+| --- | --- | --- |
+| Ride-share and driverless-car companies, for transit | San Francisco vote, 2019 | 68% |
+| The same companies, for transit | San Francisco vote, 2024 | A majority, by more than 13 points. A competing measure blocked it |
+| The city's largest businesses | Seattle vote, 2025 | 71% |
+| Employers, for pay above $1 million | Seattle vote, 2025 | 63% |
+| Drivers entering downtown, for transit | Seattle poll, 2018 | 26% |
+
+San Francisco's 2019 tax was written with input from Uber and Lyft, which made it easier to pass. In 2024 they paid for most of the campaign against the new one, and it still won a majority.
+
+**The charge looks too small to stop robotaxis.** Take a 4.3-mile Seattle ride. With 45% of miles empty, the car drives about 7.8 miles in all.
+
+| | Per ride |
+| --- | --- |
+| Waymo's fare, at its published Las Vegas rate | About $21 |
+| Our estimate of an Uber or Lyft fare, before tip | About $25 |
+| Our estimate of Waymo's cost, without company overhead | About $10 |
+| Charge at the 10-cent starting rate | About $0.80 |
+| Charge at the average rush-hour rate in our model (26 cents) | About $2 |
+| Charge if every mile cost the $1 maximum | About $8 |
+
+Even the last case leaves the ride's cost below its fare. But we don't know Waymo's overhead or whether it makes money. "Inevitable" is still a forecast: two-thirds of New Yorkers opposed driverless taxis in a December 2026 poll that a drivers' union paid for.
+
+**Where this falls short**
+
+- **Riders will probably pay it.** When Chicago raised its ride-share tax in 2020, one working paper found fares rose by at least the full amount. Say "companies pay for the roads they use," not "riders won't notice."
+- **It won't fix today's traffic.** It only stops robotaxis from making it worse. At 5% of cars, it raises about $21 million a year from morning commutes.
+- **Owned driverless cars would escape it.** So the charge should follow the car: every driverless car, once they are 10% of miles.
+- **People who drive themselves would share the clearer roads for free.** That is the price of not charging them.
+
+**It can still get us to pricing for everyone.** If the charge applies to every driverless car, it grows as people replace their cars, and no one who drives today is charged for the car they have. In our model, if every car were driverless and paid, delay would fall 22% below today. We haven't tested the years in between.
+
+## If we go for all cars: how to sell it
 
 Options for members to debate, drafted by an AI assistant.
 
@@ -80,7 +119,7 @@ Options for members to debate, drafted by an AI assistant.
 
 **7. Settle privacy up front.** Offer a device that works out the bill in the car and sends only the total. A 2008 regional study said this is possible, at some cost.
 
-**8. Bring in robotaxis as the fairness argument.** "Empty robotaxis should pay too" is easy to grasp. It is also untested. In our model, robotaxis at 5% of cars would add 8% to delay, so don't claim they cause today's traffic.
+**8. Bring in robotaxis as the fairness argument.** "Empty robotaxis pay too" is easy to grasp. We found no poll on that line. In our model, robotaxis at 5% of cars would add 8% to delay, so don't claim they cause today's traffic.
 
 ### A short pitch
 
@@ -138,6 +177,12 @@ An AI assistant opened these, except where noted. Poll and vote numbers are sour
 | Cutting other taxes adds about 7 points | Harrington, Krupnick and Alberini, Resources for the Future: https://www.rff.org/publications/journal-articles/overcoming-public-aversion-to-congestion-pricing/ | Abstract | 2026-12-28 | TODO |
 | Information raises approval; higher prices lower it | Frondel, Helmers and Sommer (2025): https://eldorado.tu-dortmund.de/bitstreams/ff50c8d8-5cb9-4dec-8d5d-04160553170f/download | Tables 4 and 6 | 2026-12-28 | TODO |
 | Seattle's views, 2018 | Elway Research for The Seattle Times: https://assets.documentcloud.org/documents/5689669/Times-TRANSPO-TOPLINE.pdf | Questions 16, 17C, 17E and 18 | 2026-12-28 | TODO |
+| Waymo and Uber fares, and Waymo's cost, for a 4.3-mile ride | [Fleets or owned cars](../../analysis/driverless-fleet-vs-ownership/README.md) | "What Uber and Lyft cost in Seattle" | 2026-12-28 | TODO |
+| Average rush-hour charge of 26 cents with robotaxis at 30% of cars; delay 22% lower if every car is driverless and pays | [Our traffic model](../../analysis/autonomous-vehicle-congestion/README.md) | fees.csv; finding 3 | 2026-12-28 | TODO |
+| Chicago's tax was passed on in full | Leccese, working paper: https://marioleccese.github.io/personal-web/asymm_tax.pdf | Abstract | 2026-12-28 | TODO |
+| Uber and Lyft helped shape the 2019 tax | sf.citi, a tech business group (secondary): https://sfciti.org/news/november-2019-san-francisco-election-update/ | "Lyft, Uber Tax" | 2026-12-28 | TODO |
+| Uber and Lyft gave most of the money against the 2024 tax: about $0.97 million raised against, $0.42 million for | San Francisco Ethics Commission: https://campaign.sfethics.org/elections/2024-11-05/measures/measurel.html | Totals and top contributors | 2026-12-28 | TODO |
+| Two-thirds of New Yorkers opposed driverless taxis | Bushwick Daily (secondary), on a Siena poll paid for by a drivers' union: https://bushwickdaily.com/news/two-thirds-of-new-yorkers-oppose-driverless-taxis-union-funded-siena-poll-finds/ | Article | 2026-12-28 | TODO |
 | What Washington residents worry about, 2017 | Washington State Transportation Commission (2020), volume 3: https://waroadusagecharge.org/media/WSTC-Final-Report-Vol-3-WEB-2020_03.pdf | File pages 136 and 141 | 2026-12-28 | TODO |
 | Privacy can be protected, at a price | Puget Sound Regional Council, Traffic Choices Study, 2008: https://www.psrc.org/sites/default/files/2022-03/traffic-choices.pdf | Finding 3.4 | 2026-12-28 | TODO |
 | 500 organizations; $16.4 million against $9.5 million for four measures | GeekWire (secondary): https://www.geekwire.com/2024/washington-state-voters-reject-initiatives-that-aimed-to-repeal-capital-gains-tax-and-climate-programs/ | Article | 2026-12-28 | TODO |

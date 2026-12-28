@@ -20,7 +20,7 @@ next_date: 2027-01-11
 ## Bottom line
 
 - **Question:** How can the region get the safety benefits of driverless cars soon, without worse traffic, and while protecting people who could be harmed?
-- **Answer so far:** Legalize driverless service statewide, with permits each company earns on its own safety record. Write a per-mile charge into the same law, empty miles included. Start it low, tie it to traffic once robotaxis pass about 2% of driving, and extend it to all cars later. Don't cap fleets.
+- **Answer so far:** Legalize driverless service statewide, with permits each company earns on its own safety record. Write a per-mile charge into the same law, empty miles included. Start it low, tie it to traffic once robotaxis pass about 2% of driving, then extend it to every driverless car. People who drive themselves stay out. Don't cap fleets.
 - **Is there time?** Yes, but not to wait on the law. After three years of paid rides, Waymo is about 1.5% of driving in San Francisco. Charges and data rules are far easier to set before service starts.
 - **Is Waymo safer?** On city streets, very likely. An independent study found 68% fewer police-reportable crashes. That study left out freeways, and California barred Waymo from them in November 2026. We found no comparable evidence for Tesla or Zoox.
 - **Will it worsen congestion?** Probably, without a fee. In our model of weekday mornings, delay rises 46% if robotaxis are 30% of cars and 64% if every car is driverless. A fee for the delay each car causes, empty miles included, brings delay below today's in both cases.
@@ -132,14 +132,16 @@ Put all three stages in the first law, so nobody has to reopen the fight later.
 
 | Stage | Starts | Who pays | Rate |
 | --- | --- | --- | --- |
-| **1. Set up** | First paid ride | Every ride-hailing car, with or without a driver, and any driverless car with nobody in it | About 10 cents a mile, replacing today's flat charges per trip |
+| **1. Set up** | First paid ride | Robotaxi companies, and any driverless car with nobody in it. Uber and Lyft rides with a driver keep today's flat charge | About 10 cents a mile, in place of the flat charge per trip |
 | **2. Tie it to traffic** | Robotaxis reach about 2% of miles driven in the area | The same | Free on clear roads, rising to $1 a mile where traffic is slowest |
-| **3. Everyone** | Lawmakers must vote by the time driverless cars, robotaxi or private, reach 10% of miles. Start before 30% | All cars at rush hour, on highways and the main streets beside them | The same table |
+| **3. Every driverless car** | Driverless cars, robotaxi or private, reach 10% of miles | Privately owned driverless cars too, with or without someone in them | The same table |
 
 - **Why 10 cents:** Seattle's flat charges add up to 70 cents a ride. Spread over the 5 to 8 miles Waymo drives per ride, that is 9 to 14 cents. It raises about what cities get now, but rewards fewer empty miles.
 - **Why 2%:** in our model, robotaxis at 5% of cars add 8% to rush-hour delay, and charging every mile roughly cancels it. San Francisco is at 1.5% after three years. Two percent leaves time to act.
-- **Why everyone, later:** a robotaxi charge alone holds delay below today's with robotaxis at 30% of cars. Beyond that, or if most driverless cars are privately owned, it misses too much of the traffic.
-- **How solid:** the direction is medium. **The 2%, 10% and 30% triggers are our judgment, not findings.** We haven't modeled a mix of robotaxis and private driverless cars.
+- **Why private cars, later:** a robotaxi charge alone holds delay below today's with robotaxis at 30% of cars. If most driverless cars are privately owned, it misses too much of the traffic.
+- **Why not people who drive themselves:** voters have [backed charging these companies and disliked tolls on themselves](../selling-congestion-pricing/README.md). As people replace their cars, coverage grows on its own. The cost is that today's traffic isn't priced. Charging all cars would do more, sooner. It needs its own vote, after a trial.
+- **Why not Uber and Lyft rides with a driver:** it keeps the charge off working drivers. The risk is that riders shift to human-driven cars, which also run empty. Members may prefer to include them: San Francisco's 2019 tax did, and won 68%.
+- **How solid:** the direction is medium. **The 2% and 10% triggers are our judgment, not findings.** We haven't modeled a mix of robotaxis and private driverless cars.
 
 ### For the Legislature in 2027
 
@@ -176,7 +178,7 @@ Put all three stages in the first law, so nobody has to reopen the fight later.
 ### What changed in this update
 
 - **The charge now comes in stages,** with triggers. Before, it was one step.
-- **It covers all ride-hailing and empty private driverless cars,** so it doesn't push riders toward human-driven or owned cars.
+- **It stays on driverless cars.** Robotaxi companies pay first and privately owned driverless cars later. An earlier version the same day also charged Uber and Lyft rides, and then all cars.
 - **New:** keeping the money flexible (6), shared rides (10) and not banking on fewer cars (13).
 - **Changed:** waiting places come before curb limits (9), and data must show empty miles per ride (4).
 - **Merged:** quick pauses into permits, phone and cash access into wheelchair service, and lanes into regional planning.
@@ -241,6 +243,7 @@ An AI assistant opened these. Rows marked secondary come from news or other repo
 | License fee of 18 cents and wheelchair surcharge of 10 cents per ride | City of Seattle: https://www.seattle.gov/business-regulations/taxis-for-hires-and-tncs/laws-regulations-and-fees | Fee table | 2026-12-27 | TODO |
 | The session starts the second Monday of January | RCW 44.04.010: https://app.leg.wa.gov/rcw/default.aspx?cite=44.04.010 | Whole section | 2026-12-27 | TODO |
 | No prefiled bill description mentions autonomous vehicles | Washington Legislature web service, prefiled bills for 2027-28: https://wslwebservices.leg.wa.gov/ | 329 bills, "ShortDescription" and "LongDescription" | 2026-12-28 | TODO |
+| Votes and polls on who should pay | [Winning support](../selling-congestion-pricing/README.md) | "Start with robotaxi companies" | 2026-12-28 | TODO |
 | House Bill 1002 would limit mileage charges to highway purposes; prefiled December 7, 2026 | Washington Legislature, HB 1002 (2027): https://lawfilesext.leg.wa.gov/biennium/2027-28/Htm/Bills/House%20Bills/1002.htm | Sections 1 and 2 | 2026-12-28 | TODO |
 | What H.R. 7390 leaves to states and takes from them, as introduced | Government Publishing Office: https://www.govinfo.gov/content/pkg/BILLS-119hr7390ih/xhtml/BILLS-119hr7390ih.html | "Federal preemption for automated driving systems" | 2026-12-28 | TODO |
 | No later action found on H.R. 7390 | GovTrack: https://www.govtrack.us/congress/bills/119/hr7390 | Status, read in a search summary only | 2026-12-28 | TODO |
