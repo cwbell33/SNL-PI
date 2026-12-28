@@ -1,0 +1,11 @@
+area,when,how,cars_low,cars_high,households_with_a_car,per_1000_low,per_1000_high,households_per_waymo_low,households_per_waymo_high
+San Francisco Bay Area,2024-02,counted,146,146,1129489,0.13,0.13,7736,7736
+San Francisco Bay Area,2024-05,counted,289,289,1129489,0.26,0.26,3908,3908
+San Francisco Bay Area,2024-08,counted,458,458,1129489,0.41,0.41,2466,2466
+San Francisco Bay Area,2024-11,counted,642,642,1129489,0.57,0.57,1759,1759
+San Francisco Bay Area,2025-03,counted,808,808,1143586,0.71,0.71,1415,1415
+San Francisco Bay Area,2025-08,counted,875,875,1143586,0.77,0.77,1307,1307
+Phoenix,2025-11,press estimates,400,500,1736416,0.23,0.29,3473,4341
+San Francisco Bay Area,2026-09,estimated from miles,1260,1922,1143586,1.10,1.68,595,908
+San Francisco city,2026-09,estimated from miles,737,1125,256564,2.87,4.39,228,348
+Phoenix,2026-09,press estimate to miles,500,755,1736416,0.29,0.44,2299,3473

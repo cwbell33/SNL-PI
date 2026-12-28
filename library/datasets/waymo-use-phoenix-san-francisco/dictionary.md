@@ -35,3 +35,25 @@ Waymo's driverless service open to the public. A blank means the state's public 
 ## driving_totals.csv
 
 Miles driven a day by all vehicles in 2024, with the source and table.
+
+## fleet.csv
+
+| Column | Meaning |
+| --- | --- |
+| month | Last month of the period, or month of the figure |
+| area | Place or filing the count covers. The pilot filing doesn't say where each car works |
+| cars | Waymo cars |
+| note | How it was counted and how solid it is |
+| source_url | Where it comes from |
+
+## households.csv
+
+| Column | Meaning |
+| --- | --- |
+| year | Survey year. No 2020 |
+| area | County, or the United States |
+| households | All households |
+| with_a_car | Households with at least one car, van or light truck at home |
+| with_two_or_more | Households with two or more |
+| share_without_a_car | Households with none, as a share of all |
+| plus_or_minus | 90% margin of error on that share |

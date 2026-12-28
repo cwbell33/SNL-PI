@@ -1,4 +1,4 @@
-"""Rebuild the four tables here from the original public files (about 130 MB in raw/, which git ignores; under two minutes).
+"""Rebuild the six tables here from the original public files (about 150 MB in raw/, which git ignores; under two minutes).
 
     python library/datasets/waymo-use-phoenix-san-francisco/fetch.py
 
@@ -6,11 +6,14 @@ phoenix_airport.csv   monthly trips at Phoenix Sky Harbor by taxi, Uber or Lyft,
 california_trips.csv  Waymo's monthly trips in California, and where they started while the state still published that
 miles_by_area.csv     Waymo's driverless miles by quarter and area, from the running totals on its safety page
 driving_totals.csv    all vehicles' daily miles in San Francisco and in the Phoenix area, copied by hand and checked against the files
+fleet.csv             Waymo cars counted from its state filings, plus published counts copied by hand (PUBLISHED)
+households.csv        households with and without a car, by year, from the Census Bureau
 
 Needs pymupdf.
 """
 import csv
 import io
+import json
 import re
 import urllib.request
 import zipfile
@@ -33,6 +36,22 @@ FHWA = "https://www.fhwa.dot.gov/policyinformation/statistics/2024/pdf/hm71.pdf"
 TOTALS = [("San Francisco County", 7024530, HPMS, "Table 6", "7,024.53"),
           ("Phoenix--Mesa--Scottsdale urbanized area", 93040000, FHWA, "Table HM-71", "93,040"),
           ("Phoenix West--Goodyear--Avondale urbanized area", 10483000, FHWA, "Table HM-71", "10,483")]
+ROSTERS = [("2024-02", "December 2023 to February 2024", "2024-av-pilot---1201-0229.zip"), ("2024-05", "March to May 2024", "2024-av-pilot---0301-0531(1).zip"),
+           ("2024-08", "June to August 2024", "av-pilot_jun_aug_2024_public.zip"), ("2024-11", "September to November 2024", "sep_nov-2024-quarterly-pilot-data-reports.zip"),
+           ("2025-03", "January to March 2025", "av-pilot---2025-q1.zip")]
+AW, CC = "https://www.automotiveworld.com/analysis/waymo-confirms-fleet-size-now-exceeds-2000-robotaxis/", "https://carboncredits.com/?p=39367"
+LBNL = "https://doi.org/10.21203/rs.3.rs-11092430/v1"
+PUBLISHED = [("2025-08", "San Francisco depot", 875, "State filing, as reported by Vital City", "https://vitalcity-nyc.github.io/waymo-map/methodology.md"),
+             ("2025-09", "San Francisco Bay Area", 800, "'More than'. Trade press, citing Waymo through TechCrunch; month is approximate", AW),
+             ("2025-09", "Phoenix", 400, "'More than'. Same article", AW),
+             ("2025-11", "Phoenix", 500, "Press estimate, not from Waymo", CC),
+             ("2026-06", "United States", 3871, "Federal recall filing, as reported in a preprint", LBNL),
+             ("2026-06", "San Francisco Bay Area", 1618, "Researchers' estimate from miles, assuming the 808 cars were all in the Bay Area", LBNL),
+             ("2026-12", "United States", 7000, "'Over'. Company statement", "https://waymo.com/blog/2026/12/2026-year-in-review/")]
+ACS = "https://www2.census.gov/programs-surveys/acs/summary_file/{0}/table-based-SF/data/1YRData/acsdt1y{0}-b08201.dat"
+ACS19 = "https://data.census.gov/api/access/data/table?id=ACSDT1Y2019.B08201&g="  # the bulk files here start in 2021; there is no standard 2020 release
+PLACES = {"San Francisco County": "050XX00US06075", "San Mateo County": "050XX00US06081", "Santa Clara County": "050XX00US06085",
+          "Maricopa County": "050XX00US04013", "King County": "050XX00US53033", "United States": "010XX00US"}
 COUNTY = {"6075": "san_francisco", "6081": "san_mateo", "6085": "santa_clara", "6037": "los_angeles"}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
@@ -138,8 +157,54 @@ def totals():
     save("driving_totals.csv", rows)
 
 
+def inside(blob, path=""):
+    z = zipfile.ZipFile(blob)
+    for n in z.namelist():
+        if n.lower().endswith(".zip"):
+            yield from inside(io.BytesIO(z.read(n)), path + n)
+        else:
+            yield path + n, z, n
+
+
+def fleet():
+    rows = []
+    for end, label, name in ROSTERS:
+        found = [(p, z, n) for p, z, n in inside(get(CPUC + name, name)) if re.search("waymo|38152", p, re.I) and re.search(r"driverless.*per.?vehicle.*\.csv$", n.split("/")[-1], re.I)]
+        assert len(found) == 1, (name, [f[0] for f in found])
+        _, z, n = found[0]
+        table = list(csv.reader(io.StringIO(z.read(n).decode("utf-8-sig", "replace"))))
+        cars = {table[0][j] for j in range(1, len(table[0])) if table[0][j].strip() and number(table[1][j])}  # one column per car, first row is its miles
+        rows.append({"month": end, "area": "California pilot filing", "cars": len(cars), "note": f"Different cars listed, {label}. Counted by this script", "source_url": CPUC + name})
+    rows += [dict(zip(("month", "area", "cars", "note", "source_url"), p)) for p in PUBLISHED]
+    save("fleet.csv", sorted(rows, key=lambda r: r["month"]))
+
+
+def households():
+    rows = []
+    for year in (2019, 2021, 2022, 2023, 2024, 2025):
+        if year > 2019:
+            lines = [line.split("|") for line in get(ACS.format(year), f"{year}-b08201.dat").read_text().split("\n")]
+            table = {r[0]: dict(zip(lines[0], r)) for r in lines}
+        for place, geo in PLACES.items():
+            if year == 2019:
+                d = json.loads(get(ACS19 + geo, f"2019-{geo}.json").read_text() or "null")
+                if not d:
+                    print("2019: nothing returned for", place)
+                    continue
+                r = dict(zip(*d["response"]["data"][:2]))
+                v = [float(r[f"B08201_{c}"]) for c in ("001E", "002E", "002M", "003E")]
+            else:
+                r = table[geo.replace("XX00", "0000")]
+                v = [float(r[f"B08201_{c}"]) for c in ("E001", "E002", "M002", "E003")]
+            rows.append({"year": year, "area": place, "households": round(v[0]), "with_a_car": round(v[0] - v[1]), "with_two_or_more": round(v[0] - v[1] - v[3]),
+                         "share_without_a_car": f"{v[1] / v[0]:.4f}", "plus_or_minus": f"{v[2] / v[0]:.4f}"})
+    save("households.csv", rows)
+
+
 if __name__ == "__main__":
     airport()
     california()
     miles()
     totals()
+    fleet()
+    households()
