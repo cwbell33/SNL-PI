@@ -20,7 +20,7 @@ next_date: 2027-01-11
 ## Bottom line
 
 - **Question:** How can the region get the safety benefits of driverless cars soon, without worse traffic, and while protecting people who could be harmed?
-- **Answer so far:** Legalize driverless service statewide, with permits each company earns on its own safety record. Write a per-mile charge into the same law, empty miles included. Start it low, tie it to traffic once robotaxis pass about 2% of driving, then extend it to every driverless car. People who drive themselves stay out. Don't cap fleets.
+- **Answer so far:** Legalize driverless service statewide, with permits each company earns on its own safety record. Write a per-mile charge into the same law, empty miles included. Start it low, tie it to traffic once robotaxis pass about 2% of driving, with a low top rate that steps up. People who drive themselves stay out. Don't cap fleets.
 - **Is there time?** Yes, but not to wait on the law. After three years of paid rides, Waymo is about 1.5% of driving in San Francisco. Charges and data rules are far easier to set before service starts.
 - **Is Waymo safer?** On city streets, very likely. An independent study found 68% fewer police-reportable crashes. That study left out freeways, and California barred Waymo from them in November 2026. We found no comparable evidence for Tesla or Zoox.
 - **Will it worsen congestion?** Probably, without a fee. In our model of weekday mornings, delay rises 46% if robotaxis are 30% of cars and 64% if every car is driverless. A fee for the delay each car causes, empty miles included, brings delay below today's in both cases.
@@ -132,14 +132,15 @@ Put all three stages in the first law, so nobody has to reopen the fight later.
 
 | Stage | Starts | Who pays | Rate |
 | --- | --- | --- | --- |
-| **1. Set up** | First paid ride | Robotaxi companies, and any driverless car with nobody in it. Uber and Lyft rides with a driver keep today's flat charge | About 10 cents a mile, in place of the flat charge per trip |
-| **2. Tie it to traffic** | Robotaxis reach about 2% of miles driven in the area | The same | Free on clear roads, rising to $1 a mile where traffic is slowest |
-| **3. Every driverless car** | Driverless cars, robotaxi or private, reach 10% of miles | Privately owned driverless cars too, with or without someone in them | The same table |
+| **1. Set up** | First paid ride | Robotaxi companies only. Uber and Lyft rides with a driver keep today's flat charge | About 10 cents a mile, in place of the flat charge per trip |
+| **2. Tie it to traffic** | Robotaxis reach about 2% of miles driven in the area | The same | Live. Free on clear roads, more where traffic is slower. Top rate 25 cents a mile at first, then 50 cents, then $1 |
+| **3. Decide on private cars** | Driverless cars, robotaxi or private, reach 10% of miles | Still robotaxis only, until lawmakers vote on adding privately owned driverless cars | The same table |
 
 - **Why 10 cents:** Seattle's flat charges add up to 70 cents a ride. Spread over the 5 to 8 miles Waymo drives per ride, that is 9 to 14 cents. It raises about what cities get now, but rewards fewer empty miles.
-- **Why 2%:** in our model, robotaxis at 5% of cars add 8% to rush-hour delay, and charging every mile roughly cancels it. San Francisco is at 1.5% after three years. Two percent leaves time to act.
-- **Why private cars, later:** a robotaxi charge alone holds delay below today's with robotaxis at 30% of cars. If most driverless cars are privately owned, it misses too much of the traffic.
-- **Why not people who drive themselves:** voters have [backed charging these companies and disliked tolls on themselves](../selling-congestion-pricing/README.md). As people replace their cars, coverage grows on its own. The cost is that today's traffic isn't priced. Charging all cars would do more, sooner. It needs its own vote, after a trial.
+- **Why 2%:** in our model, robotaxis at 5% of cars add 8% to rush-hour delay, and charging every mile roughly cancels it. San Francisco is at 1.5% after three years. Two percent leaves time to act. It is also about where robotaxis pass streets often enough to measure traffic themselves.
+- **Why start at 25 cents:** in our [ramp-up test](../../analysis/robotaxi-charge-ramp-up/README.md), it removes about 60 to 67% of the delay robotaxis add and costs them about 16% of morning commutes. A $1 top costs 25 to 28%. [Two warnings](../robotaxi-congestion-charge-and-shuttles/README.md) pause each step: falling robotaxi rides, or falling transit.
+- **Why a vote on private cars:** a robotaxi charge alone holds delay below today's with robotaxis at 30% of cars. If most driverless cars are privately owned, it misses too much of the traffic.
+- **Why not people who drive themselves:** voters have [backed charging these companies and disliked tolls on themselves](../selling-congestion-pricing/README.md). The cost is that today's traffic isn't priced. Charging all cars would do more, sooner. It needs its own vote, after a trial.
 - **Why not Uber and Lyft rides with a driver:** it keeps the charge off working drivers. The risk is that riders shift to human-driven cars, which also run empty. Members may prefer to include them: San Francisco's 2019 tax did, and won 68%.
 - **How solid:** the direction is medium. **The 2% and 10% triggers are our judgment, not findings.** We haven't modeled a mix of robotaxis and private driverless cars.
 
@@ -151,7 +152,7 @@ Put all three stages in the first law, so nobody has to reopen the fight later.
 | 2 | **Make each company earn its permit, in stages.** Require its own crash record, reviewed independently. Approve city streets, freeways, and snow or heavy rain separately. Let the state pause service quickly by road type or place | The evidence is for one company, on city streets. California paused freeways without ending city service | High |
 | 3 | **Hold the company responsible as the driver.** Allow tickets, and set firm rules for school buses, work zones and emergency scenes. Keep the $5 million insurance | These are the known failures, and they endanger children, road crews and patients | High |
 | 4 | **Publish monthly data from day one:** cars in service, trips by neighborhood, miles with riders, to pickups and between trips, shared rides, stoppages, crashes and wheelchair rides | California lets companies black out stoppages and, now, where trips start. The stages above can't work without miles. Count empty miles *per ride*: the empty share can hide progress | High |
-| 5 | **Charge by the mile in the three stages above**, on all roads, with the rate set by how much traffic has slowed | A flat fee gives no reason to cut empty miles. [Charging at set points](../robotaxi-congestion-charge-and-shuttles/README.md) sends cars around them, and charging by how full a road is misses backed-up highways | Medium |
+| 5 | **Charge robotaxis by the mile in the stages above**, on all roads, with the rate set by how much traffic has slowed. The state sets it from robotaxi speeds, checked against its own sensors and buses | A flat fee gives no reason to cut empty miles. [Charging at set points](../robotaxi-congestion-charge-and-shuttles/README.md) sends cars around them, and charging by how full a road is misses backed-up highways | Medium |
 | 6 | **Keep the money flexible.** Say in the law that it is a general transportation tax, and amend House Bill 1002 to allow that | Without returning the money, a charge leaves commuters worse off as a group and takes a bigger share of lower incomes | Medium. Needs a lawyer |
 | 7 | **Leave cities in charge of curbs, bus lanes, street closures and waiting areas**, but not bans | Last session's bill kept some control of streets, but barred local operating limits and data rules | Medium |
 
@@ -178,7 +179,7 @@ Put all three stages in the first law, so nobody has to reopen the fight later.
 ### What changed in this update
 
 - **The charge now comes in stages,** with triggers. Before, it was one step.
-- **It stays on driverless cars.** Robotaxi companies pay first and privately owned driverless cars later. An earlier version the same day also charged Uber and Lyft rides, and then all cars.
+- **It stays on driverless cars.** Only robotaxi companies pay. Adding privately owned driverless cars takes a vote. An earlier version the same day also charged Uber and Lyft rides, and then all cars.
 - **New:** keeping the money flexible (6), shared rides (10) and not banking on fewer cars (13).
 - **Changed:** waiting places come before curb limits (9), and data must show empty miles per ride (4).
 - **Merged:** quick pauses into permits, phone and cash access into wheelchair service, and lanes into regional planning.
@@ -195,6 +196,7 @@ Put all three stages in the first law, so nobody has to reopen the fight later.
 
 - [Try your own settings in the app](../../visualizations/driverless-car-scenario-app/README.md), with a map and popular trips
 - [What driverless cars could do to rush-hour traffic](../../analysis/autonomous-vehicle-congestion/README.md): our model runs behind this entry.
+- [How high should the live charge start?](../../analysis/robotaxi-charge-ramp-up/README.md)
 - [How can congestion pricing for all cars win public support?](../selling-congestion-pricing/README.md)
 - [Could robotaxis pay a live congestion charge that funds shared rides?](../robotaxi-congestion-charge-and-shuttles/README.md): design, law and spending.
 - [What would pooling robotaxi rides save, and what would it cost riders?](../../analysis/pooled-robotaxi-tradeoffs/README.md)

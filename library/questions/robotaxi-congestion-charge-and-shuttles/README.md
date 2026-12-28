@@ -135,6 +135,35 @@ No roadside equipment is needed if companies report miles. Singapore, which is f
 
 **Suggested rules:** update prices every five to fifteen minutes, cap them, and fix the price of a trip when it is booked. Include empty miles. Publish every price. Start with a posted schedule, then go live.
 
+## Starting it without sinking robotaxis or transit
+
+**Start low, then step up.** In our [ramp-up test](../../analysis/robotaxi-charge-ramp-up/README.md), a live price with a 25-cent top removes about 60 to 67% of the delay robotaxis add, and costs them about 16% of morning commutes. A $1 top removes all of it, and costs 25 to 28%.
+
+| Step | Top rate per mile | Move up when |
+| --- | --- | --- |
+| 1 | 25 cents | Robotaxis reach about 2% of miles driven |
+| 2 | 50 cents | After a year, if robotaxis still add clear delay and neither warning below is showing |
+| 3 | $1 | The same test, a year later |
+
+**Two warnings that pause the next step.** The numbers are our judgment, for members to set.
+
+- **Robotaxis:** rush-hour rides fall 10% or more below what off-peak growth would predict.
+- **Transit:** rides on frequent routes where robotaxis run fall 5% or more compared with similar routes where they don't. Here the answer is more bus service and bus lanes, **not a lower charge**. Cheaper robotaxis would pull more riders away.
+
+**Protect transit directly.** Pay for its losses first. Give credits for robotaxi rides that connect to a station. Waymo already offers $2.85 in the Bay Area for paired trips. Across studies, ride-hailing's average effect on transit is close to zero, but single studies range from a 39% loss to a 146% gain. So measure it here.
+
+**Limit the rate, not a company's total bill.** The Rhode Island ruling below struck down caps on what a truck could pay.
+
+### Using the robotaxis' own speeds
+
+They are good sensors, but the company paying the bill would be reporting the numbers that set it. Fast reports would mean a smaller bill.
+
+1. **The state sets the price, not the company.** Companies send speeds by road every few minutes, leaving out stops for pickups and parking.
+2. **Check against others:** the state's highway traffic feed, live bus positions, and Waze's free program for cities. Use the outside figure where they disagree, and fine false reports.
+3. **Until robotaxis are about 2% of traffic, don't rely on them for streets.** At 0.5% they would pass often enough to cover 97% of highway delay, but only 14% of street delay. Fill in with typical speeds by time of day.
+4. **Practice first.** Publish live prices for six months before charging them.
+5. **Lock the rider's price at booking.**
+
 ## Can the money fund shared rides?
 
 **Legally, it depends on the form of the charge.**
@@ -192,7 +221,7 @@ Options for members to debate, drafted by an AI assistant.
 5. **Pay a set amount per rider carried at rush hour on the busiest routes.** Open it to any operator: vanpools, employer shuttles, private vans or driverless ones. Pay more for wheelchair users and lower-income riders.
 6. **Don't pay for trips that duplicate frequent buses or light rail.**
 7. **Cover transit's losses first, and don't tie all the money to shuttles.** Slower buses cost agencies up to about $11 million a year in our worst robotaxi test. Beyond that, good shuttle projects may run out before the money does. Bus lanes, bus service and credits for lower-income travelers are also sound uses.
-8. **Phase it in, and write it to extend to every driverless car.** Start with a low flat rate, tie it to traffic at about 2% of miles, and add privately owned driverless cars at about 10%. A charge on robotaxis alone can't fix traffic that others cause.
+8. **Phase it in, on robotaxis only.** Start with a low flat rate. At about 2% of miles, tie it to traffic with a 25-cent top, then step up. Decide on privately owned driverless cars when driverless cars reach about 10%. A charge on robotaxis alone can't fix traffic that others cause.
 
 ## Local relevance
 
@@ -212,8 +241,9 @@ Robotaxis can't carry paying passengers here yet, so a charge could be in place 
 2. How many Seattle main streets have live speed data today. `TODO`
 3. What it would cost to run and audit the system. `TODO`
 4. A survey of who would ride a subsidized commuter shuttle, and how they travel now.
-5. Bus ridership and travel times before and after robotaxis arrive, route by route, from Metro and Sound Transit. `TODO`
-6. Model runs for the afternoon, when robotaxis are likely busiest, and for charges at bridges only.
+5. How much Seattle riders cut back when robotaxi fares rise. `TODO`
+6. Bus ridership and travel times before and after robotaxis arrive, route by route, from Metro and Sound Transit. `TODO`
+7. Model runs for the afternoon, when robotaxis are likely busiest, and for charges at bridges only.
 
 ## Disclosure
 
@@ -230,6 +260,10 @@ An AI assistant opened these. Rows marked secondary come from news or other repo
 | Delay, street delay and payments by charging design | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | results.csv and fees.csv, taxi5 and taxi30 rows | 2026-12-28 | TODO |
 | Bus times, transit riders, bus costs and fares by case; range | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | Finding 5; transit.csv and transit_range.csv | 2026-12-28 | TODO |
 | $254 a bus hour and 3.44 million bus hours at Metro in 2024 | [Our dataset](../../datasets/ntd-puget-sound-transit-fares-and-costs/README.md) | fares_and_costs.csv: bus and trolleybus rows | 2026-12-28 | TODO |
+| Rides, delay and speed coverage by top rate | [Our ramp-up test](../../analysis/robotaxi-charge-ramp-up/README.md) | top_price.csv; readings.csv | 2026-12-28 | TODO |
+| Ride-hailing's effect on transit: average near zero, from -38.9% to +146% | Hall, review citing Cairncross et al. (2026), a meta-analysis: https://jhall.github.io/documents/ride-hailing_and_urban_transportation.pdf | Page 5 of the PDF | 2026-12-28 | TODO |
+| Waymo's $2.85 credit for paired trips | Interchange UK (secondary): https://www.interchange-uk.com/news/waymo-expands-bay-area-scheme-rewarding-journeys-that-combine-robotaxis-and-public-transport | Article | 2026-12-28 | TODO |
+| Live highway traffic, bus position and Waze feeds exist | WSDOT: https://wsdot.wa.gov/traffic/api/ ; Sound Transit: https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd/otd-downloads ; Waymo on Waze for Cities being free: https://waymo.com/blog/2026/04/partnering-with-waze-to-help-cities-patch-their-potholes/ | Traffic Flow; Vehicle positions feed; first section | 2026-12-28 | TODO |
 | Price tables and their results | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | Finding 7; results.csv and fees.csv, taxi30_percent_full and taxi30_seconds_lost | 2026-12-28 | TODO |
 | The same traffic count can occur at two speeds, and fewer cars get through once a queue forms | TU Delft course text: https://ocw.tudelft.nl/wp-content/uploads/Chapter-4.-Fundamental-diagrams.pdf ; Jin, Gan and Lebacque (2013): https://arxiv.org/pdf/1310.2660 | Section 4.1.1, speed as a function of flow; abstract and introduction | 2026-12-28 | TODO |
 | About $876,000 a morning if nobody had changed route or time | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | Finding 6; prices at the 100 points times robotaxi traffic there without a charge | 2026-12-28 | TODO |

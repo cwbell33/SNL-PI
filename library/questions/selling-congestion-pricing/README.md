@@ -20,7 +20,7 @@ next_date:
 ## Bottom line
 
 - **Question:** Most people here dislike paying to drive. How could a charge on all cars win enough support to pass and last?
-- **Answer so far:** Probably don't start there. Charge robotaxi companies first, then every driverless car as they spread. Voters have backed taxes on ride-share and driverless-car companies, and disliked tolls on themselves.
+- **Answer so far:** Probably don't start there. Charge robotaxi companies only, and decide on privately owned driverless cars once they spread. Voters have backed taxes on ride-share and driverless-car companies, and disliked tolls on themselves.
 - **If we do go for all cars:** run a real trial with a fixed end date, spend the money on things people can see, and hold the vote after they have lived with it.
 - **Why a trial:** In all four before-and-after cases we found, support rose with experience, by 10 to 19 points. Edinburgh voted first and lost, 74% to 26%.
 - **A warning about dividends:** We recommend paying the money back because it is fair. It may not win votes. Studies of Canada and Switzerland found that carbon rebates did little for support, partly because few people noticed them.
@@ -92,10 +92,10 @@ Even the last case leaves the ride's cost below its fare. But we don't know Waym
 
 - **Riders will probably pay it.** When Chicago raised its ride-share tax in 2020, one working paper found fares rose by at least the full amount. Say "companies pay for the roads they use," not "riders won't notice."
 - **It won't fix today's traffic.** It only stops robotaxis from making it worse. At 5% of cars, it raises about $21 million a year from morning commutes.
-- **Owned driverless cars would escape it.** So the charge should follow the car: every driverless car, once they are 10% of miles.
+- **Owned driverless cars would escape it.** Lawmakers should have to vote on adding them once driverless cars are 10% of miles.
 - **People who drive themselves would share the clearer roads for free.** That is the price of not charging them.
 
-**It can still get us to pricing for everyone.** If the charge applies to every driverless car, it grows as people replace their cars, and no one who drives today is charged for the car they have. In our model, if every car were driverless and paid, delay would fall 22% below today. We haven't tested the years in between.
+**It can still get us to pricing for everyone.** If lawmakers later add every driverless car, it grows as people replace their cars, and no one who drives today is charged for the car they have. In our model, if every car were driverless and paid, delay would fall 22% below today. We haven't tested the years in between.
 
 ## If we go for all cars: how to sell it
 
