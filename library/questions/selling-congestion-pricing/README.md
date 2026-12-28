@@ -23,7 +23,7 @@ next_date:
 - **Answer so far:** Don't try to win the argument first. Run a real trial with a fixed end date, spend the money on things people can see, and hold the vote after they have lived with it.
 - **Why:** In all four before-and-after cases we found, support rose with experience, by 10 to 19 points. Edinburgh voted first and lost, 74% to 26%.
 - **A warning about dividends:** We recommend paying the money back because it is fair. It may not win votes. Studies of Canada and Switzerland found that carbon rebates did little for support, partly because few people noticed them.
-- **How sure we are:** Medium to high that support starts low and rises with experience. Medium on spending. Low on what would work here, because the newest regional poll we found is from 2015.
+- **How sure we are:** Medium to high that support starts low and rises with experience. Medium on spending. Low on what would work here, because the newest local poll we found is from December 2018.
 - **Still open:** What Washington voters think now, and whether driverless cars change the argument. We found no poll on either.
 
 ![Support before and after charging began in four places](support.svg)
@@ -37,10 +37,14 @@ How to build public and political support for the charge described in our [drive
 **The starting point is weak.**
 
 - **Regional voters, 2015:** 56% called tolls on all lanes of major highways a bad idea, and 20% a good one. For a fee per mile, it was 51% to 20%. About a quarter were unsure on each.
+- **Seattle residents, December 2018:** 70% opposed a toll to enter downtown, even with the money going to transit, and 26% favored it. In the suburbs it was 73% to 22%.
+- **The two polls are closer than they look.** Leaving out people who were unsure, about 74% opposed highway tolls in the 2015 poll and 73% opposed the downtown toll in Seattle.
 - **State residents, 2017:** 58% opposed a per-mile road charge.
 - **What bothered them (2017):** the top issues were everyone paying a fair share (28%), not paying both a gas tax and a mileage fee (26%) and privacy (20%). "Just another way to tax people" was the strongest argument against.
 
-**But Washington has kept a carbon price it could see working.** In 2024, 62% of voters refused to repeal the state's carbon market, which already funded programs across the state. In 2016, 59% had rejected a carbon tax that would have returned most of its money through a sales tax cut. The two votes differ in many ways, including campaign money, so this is a hint and not proof.
+**Seattle's trouble is with the toll, not the goal.** In the same 2018 poll, 66% of Seattle residents put easier travel without a car ahead of easier travel by car, and 57% favored more bus-only lanes. But only 12% said tolls mainly reduce congestion. The most common answer, at 38%, was that they penalize drivers who can't afford to pay.
+
+**Washington has kept a carbon price it could see working.** In 2024, 62% of voters refused to repeal the state's carbon market, which already funded programs across the state. In 2016, 59% had rejected a carbon tax that would have returned most of its money through a sales tax cut. The two votes differ in many ways, including campaign money, so this is a hint and not proof.
 
 ## What the evidence says
 
@@ -133,6 +137,7 @@ An AI assistant opened these, except where noted. Poll and vote numbers are sour
 | Carbon rebates did little for support; few people noticed them | Mildenberger, Lachapelle, Harrison and Stadelmann-Steffen (2022), Nature Climate Change 12: https://www.nature.com/articles/s41558-021-01268-3 | Read in a search summary only; the site was down | 2026-12-28 | TODO |
 | Cutting other taxes adds about 7 points | Harrington, Krupnick and Alberini, Resources for the Future: https://www.rff.org/publications/journal-articles/overcoming-public-aversion-to-congestion-pricing/ | Abstract | 2026-12-28 | TODO |
 | Information raises approval; higher prices lower it | Frondel, Helmers and Sommer (2025): https://eldorado.tu-dortmund.de/bitstreams/ff50c8d8-5cb9-4dec-8d5d-04160553170f/download | Tables 4 and 6 | 2026-12-28 | TODO |
+| Seattle's views, 2018 | Elway Research for The Seattle Times: https://assets.documentcloud.org/documents/5689669/Times-TRANSPO-TOPLINE.pdf | Questions 16, 17C, 17E and 18 | 2026-12-28 | TODO |
 | What Washington residents worry about, 2017 | Washington State Transportation Commission (2020), volume 3: https://waroadusagecharge.org/media/WSTC-Final-Report-Vol-3-WEB-2020_03.pdf | File pages 136 and 141 | 2026-12-28 | TODO |
 | Privacy can be protected, at a price | Puget Sound Regional Council, Traffic Choices Study, 2008: https://www.psrc.org/sites/default/files/2022-03/traffic-choices.pdf | Finding 3.4 | 2026-12-28 | TODO |
 | 500 organizations; $16.4 million against $9.5 million for four measures | GeekWire (secondary): https://www.geekwire.com/2024/washington-state-voters-reject-initiatives-that-aimed-to-repeal-capital-gains-tax-and-climate-programs/ | Article | 2026-12-28 | TODO |

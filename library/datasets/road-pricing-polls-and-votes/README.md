@@ -20,16 +20,18 @@ cleaning_script: check.py
 
 How many people backed or opposed road charges, in polls and votes from Washington, New York, Sweden and the United Kingdom, plus one experiment in seven European countries. It also has two Washington votes on carbon pricing. An assistant typed these in on December 28, 2026.
 
-[polls.csv](polls.csv) has 25 rows. Each has a source and a few words copied from it. Column meanings are in [dictionary.md](dictionary.md).
+[polls.csv](polls.csv) has 29 rows. Each has a source and a few words copied from it. Column meanings are in [dictionary.md](dictionary.md).
 
-**Check:** `python library/datasets/road-pricing-polls-and-votes/check.py` downloads each source and looks for the copied words. On December 28, 2026 it found 23 of 25. Siena College's page refused the script, so a person should open it for the other two. The script can't tell whether a row reads its source correctly.
+**Check:** `python library/datasets/road-pricing-polls-and-votes/check.py` downloads each source and looks for the copied words. On December 28, 2026 it found 27 of 29. Siena College's page refused the script, so a person should open it for the other two. The script can't tell whether a row reads its source correctly.
 
 **Limits:**
 
 - **Not a complete list.** These are the results we found, not every poll.
 - **Questions differ.** Compare before and after within a place, not one place with another. Siena's New York question changed wording between December 2024 and March 2025.
 - **Washington's pilot drivers were volunteers,** so they were friendlier than the public. Their "before" survey came just after the pilot started.
-- **Washington's regional polls are old** (2015 and 2017). We found nothing newer.
+- **Washington's polls are old** (2015, 2017 and 2018). We found nothing newer.
+- **Unsure answers change the totals.** The 2015 regional survey ran online and about a quarter picked "unsure." The 2018 Seattle phone poll had 4% to 5% who didn't know. Compare the shares of people with an opinion.
+- **The 2018 poll reached mostly homeowners:** 73% of its Seattle respondents.
 - **Three vote counts come from Wikipedia,** which cites official results. `TODO`: replace them with the official pages.
 - **For the European experiment,** we kept only Germany, which had the highest approval. The paper has all seven countries.
 
@@ -46,5 +48,6 @@ How many people backed or opposed road charges, in polls and votes from Washingt
 | New York City, December 2024 | Streetsblog NYC (secondary), on Siena's poll: https://nyc.streetsblog.org/2025/03/10/siena-poll-support-for-congestion-pricing-keeps-rising | Article | 2026-12-28 | TODO |
 | Washington per-mile polling and pilot surveys | Washington State Transportation Commission, final report volume 3, January 2020: https://waroadusagecharge.org/media/WSTC-Final-Report-Vol-3-WEB-2020_03.pdf | File pages 83 and 122 | 2026-12-28 | TODO |
 | Puget Sound poll, December 2015 | Transportation Futures Task Force: https://www.psrc.org/sites/default/files/2022-03/transportation-futures-2015-survey.pdf | File pages 19 to 21 | 2026-12-28 | TODO |
+| Seattle and King County, December 2018 | Elway Research for The Seattle Times, results sheet: https://assets.documentcloud.org/documents/5689669/Times-TRANSPO-TOPLINE.pdf | Page 3, questions 17C, 17E and 17G; page 5 | 2026-12-28 | TODO |
 | Edinburgh vote and Washington's carbon votes | Wikipedia (secondary): https://en.wikipedia.org/wiki/Edinburgh_congestion_charge , https://en.wikipedia.org/wiki/2016_Washington_Initiative_732 and https://en.wikipedia.org/wiki/2024_Washington_Initiative_2117 | Results tables | 2026-12-28 | TODO |
 | European experiment | Frondel, Helmers and Sommer (2025), TRR 391 Working Paper 2: https://eldorado.tu-dortmund.de/bitstreams/ff50c8d8-5cb9-4dec-8d5d-04160553170f/download | Tables 4 and 6 | 2026-12-28 | TODO |
