@@ -143,6 +143,8 @@ The framework compares full yearly costs, as Bösch and others (2018) did. They 
 - **The sales shares are what-ifs.** We also assume no self-driving car is scrapped before 2045, which overstates their share a little.
 - **Company and consultant forecasts are context,** not evidence.
 
+To try your own numbers, use the "Own or ride" tab of the [cost calculator](../../visualizations/driverless-taxi-cost-calculator/README.md).
+
 To rerun: `node library/analysis/driverless-fleet-vs-ownership/compare.mjs`, then `python library/analysis/driverless-fleet-vs-ownership/chart.py`. Tables: [yearly_cost.csv](yearly_cost.csv), [break_even.csv](break_even.csv), [seattle_rideshare.csv](seattle_rideshare.csv), [turnover.csv](turnover.csv).
 
 ## Sources

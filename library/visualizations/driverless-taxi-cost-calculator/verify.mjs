@@ -74,5 +74,23 @@ near("empty share, middle path", PATHS.middle.empty, 100 * (1 - miles.reduce((t,
 near("every assumption is sorted once", new Set(DRIVERS.flatMap(d => d.ids)).size, Object.keys(START.waymo).length - 1);
 near("forecast starts at today's cost", forecast(waymo, PATHS.middle)[0].c.perRide, cost(waymo).perRide);
 near("no improvement means no change", forecast(waymo, { fleet: 350000, car: 0, insurance: 0, remote: 0, depot: 0, rides: 19, empty: 48, years: 5 }).at(-1).c.perRide, cost(waymo).perRide);
+// the own-or-ride tab: starting values against the datasets, results against the fleet-vs-ownership analysis, which works them out separately
+globalThis.RIDESHARE = RIDESHARE; globalThis.rideshare = rideshare;
+const { OWN, ownOrRide, total, cheaper } = createRequire(import.meta.url)("./app/own.js");
+const transit = table("puget-sound-transit-fares-2025/facts.csv"), tf = key => +transit.find(x => x.key === key).value, study = "../analysis/driverless-fleet-vs-ownership/";
+near("transit fare", OWN.fare, tf("metro_adult")); near("monthly pass", OWN.pass, tf("month_pass"));
+near("average transit trip", OWN.ride, +table("psrc-household-travel-survey/transit_trip_length.csv")[0].average_miles);
+const drive = table("nhts-2022-car-annual-miles/driving_speed.csv")[0];
+near("average car trip", OWN.trip, +drive.average_miles); near("average speed", OWN.mph, +drive.miles_per_hour);
+near("Waymo's starting charge", OWN.start, c("Waymo published rate: starting charge")); near("Waymo's rate per mile", OWN.perMile, c("Waymo published rate: per mile")); near("Waymo's rate per minute", OWN.perMinute, c("Waymo published rate: per minute"));
+const res = ownOrRide(OWN, waymo, forecast(waymo, PATHS.middle).at(-1).s), by = id => res.list.find(x => x.id === id);
+const COLS = { avg: "own_average_car", new: "own_new_car", uber: "ride_uber_lyft", waymo: "ride_fare_today", now: "ride_cost_today", then: "ride_cost_2035_middle", bus: "ride_transit_fare", pass: "ride_transit_pass" };
+const yearly = table(study + "yearly_cost.csv");
+for (const [id, col] of Object.entries(COLS)) for (const m of [0, 5000, 15000]) { const want = +yearly.find(x => +x.miles === m)[col]; near(`${by(id).name}, ${m} miles`, total(by(id), m), want, 1 + want * .002); }
+const evens = table(study + "break_even.csv");
+for (const [id, riding] of Object.entries({ uber: "Uber or Lyft in Seattle", waymo: "Waymo's published fare", now: "Cost today", then: "Cost in 2035 middle path", bus: "Bus or train fare" })) {
+  const want = +evens.find(x => x.riding === riding && x.instead_of === "average car").break_even_miles; near(`${by(id).name}, even with the average car`, cheaper(by(id), by("avg")).miles, want, want * .005);
+}
+near("a pass always beats the average car", cheaper(by("pass"), by("avg")).when === "always" ? 1 : 0, 1);
 console.log(bad ? `${bad} FAILED` : "PASS");
 process.exit(bad ? 1 : 0);
