@@ -1,0 +1,11 @@
+key,what,value,unit,who_pays,note,source_url,page_says
+metro_adult,"King County Metro bus, one ride",3.0,dollars per trip,"Adult, ages 19 to 64","From September 1, 2025",https://kingcounty.gov/en/dept/metro/fares-and-payment/prices,Single ride $3.00
+link_adult,"Link light rail, 1 and 2 Lines, one way",3.0,dollars per trip,"Adult, ages 19 to 64",Any distance. The T Line in Tacoma is $2.00,https://www.soundtransit.org/ride-with-us/how-to-pay/fares,One-way adult fares are $3.00
+express_adult,"ST Express bus, one ride",3.0,dollars per trip,"Adult, ages 19 to 64",Any route,https://www.soundtransit.org/ride-with-us/how-to-pay/fares,Adult (age 19-64) $3.00
+sounder_low,"Sounder train, one way, shortest trip",3.25,dollars per trip,"Adult, ages 19 to 64",By distance,https://www.soundtransit.org/ride-with-us/how-to-pay/fares,range between $3.25 and $5.75
+sounder_high,"Sounder train, one way, longest trip",5.75,dollars per trip,"Adult, ages 19 to 64",By distance,https://www.soundtransit.org/ride-with-us/how-to-pay/fares,range between $3.25 and $5.75
+reduced,Reduced fare on Sound Transit,1.0,dollars per trip,"Low income, disabled, or 65 and over",Metro charges the same. Riders must qualify and carry a special card,https://www.soundtransit.org/ride-with-us/how-to-pay/fares,One-way low-income fares on Sound Transit services are $1
+youth,Fare for riders 18 and under,0,dollars per trip,Ages 0 to 18,Metro is also free,https://www.soundtransit.org/ride-with-us/how-to-pay/fares,Youth 18 and under ride for free on all Sound Transit services
+transfer_hours,Time to transfer without paying a full second fare,2,hours,ORCA card or bank card,The first fare counts toward the next,https://www.soundtransit.org/ride-with-us/how-to-pay/fares,"If you transfer within 2 hours, your original fare will be credited"
+month_pass,Monthly pass covering fares up to $3.00,108,dollars per month,"Adult, ages 19 to 64",Costs the same as 36 rides,https://www.soundtransit.org/ride-with-us/how-to-pay/fares,$3.00 $108.00
+day_pass,Day pass covering fares up to $3.00,6,dollars per day,"Adult, ages 19 to 64",,https://kingcounty.gov/en/dept/metro/fares-and-payment/prices,For adult fares up to $3.00 $6.00/day

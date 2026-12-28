@@ -16,6 +16,7 @@ One row per agency, report year, mode and type of service, from the FTA National
 | vehicle_revenue_hours | Hours vehicles are in service for riders, without trips to and from the garage | hours a year |
 | fare_revenues_per_unlinked | Fares divided by boardings, as the NTD reports it | dollars a ride |
 | cost_per_hour | Operating expenses divided by revenue hours, as the NTD reports it | dollars an hour |
+| passenger_miles | Miles ridden, added up over all riders | miles a year |
 
 - **Blank cells:** the source gave no value. We leave them blank.
 - **Zero or one-dollar fares** in some rows (Community Transit's contracted service in 2024, Sound Transit's streetcar in 2022) are as reported. The fares were likely booked under another row (`TODO` confirm), so use agency totals.

@@ -18,7 +18,7 @@ URL = "https://data.transportation.gov/resource/ekg5-frzt.json"
 AGENCIES = {"00001": "King County Metro", "00003": "Pierce Transit", "00005": "Everett Transit", "00029": "Community Transit",
             "00040": "Sound Transit"}
 FIELDS = ["mode", "mode_name", "type_of_service", "fare_revenues_earned", "unlinked_passenger_trips", "total_operating_expenses",
-          "vehicle_revenue_hours", "fare_revenues_per_unlinked", "cost_per_hour"]
+          "vehicle_revenue_hours", "fare_revenues_per_unlinked", "cost_per_hour", "passenger_miles"]
 
 
 def main():
@@ -45,6 +45,8 @@ def main():
         fixed = [r for r in rows if r["year"] == y and r["mode"] in ("MB", "CB", "RB", "TB", "LR", "SR", "CR")]
         fare, trips = (sum(float(r[k] or 0) for r in fixed) for k in ("fare_revenues_earned", "unlinked_passenger_trips"))
         print(y, f"buses and trains, all five: ${fare / 1e6:.1f} million fares / {trips / 1e6:.1f} million rides = ${fare / trips:.2f} a ride")
+        far, cost = (sum(float(r[k] or 0) for r in fixed) for k in ("passenger_miles", "total_operating_expenses"))
+        print("    ", f"{far / 1e6:.0f} million passenger miles: {far / trips:.1f} miles a boarding, ${fare / far:.2f} in fares and ${cost / far:.2f} to run per passenger mile; fares cover {fare / cost:.0%}")
 
 
 if __name__ == "__main__":

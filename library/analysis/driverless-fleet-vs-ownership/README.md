@@ -23,6 +23,7 @@ code: [compare.mjs, chart.py]
 - **Are the fleets efficient?** They are busy, but not efficient. A Waymo carries riders about 4 to 5 hours a day. The average car is used about 1. But nearly half of Waymo's miles in California are empty.
 - **How sure we are:** Medium that owning wins at high mileage. Low on the timing, because the first private sales we found were in December 2026.
 - **Against Uber and Lyft:** A 4-mile Seattle ride costs about $25 before tip, by our estimate. Waymo's published rate would make it about $21. We put its cost to provide, without company overhead, near $10.
+- **Against the bus and train:** For one adult, transit costs least at any distance. A $3 fare works out to about 41 cents a mile, or $1,296 a year with a monthly pass.
 
 ## Finding
 
@@ -61,7 +62,7 @@ No one publishes official fares, so this is our estimate. We take the least a dr
 
 ### Riding wins only for cars driven little
 
-![Chart: yearly cost of owning a car, riding Uber or Lyft in Seattle, and riding robotaxis, by miles a year](own_or_ride.png)
+![Chart: yearly cost of owning a car, riding Uber or Lyft in Seattle, riding robotaxis, and taking the bus or train, by miles a year](own_or_ride.png)
 
 Owning costs a lot up front and little per extra mile. Riding is the reverse. So the answer depends on how far the car goes.
 
@@ -72,11 +73,21 @@ Owning costs a lot up front and little per extra mile. Riding is the reverse. So
 | At cost, today | $1.56 | 2,800 | 25% | 2% |
 | At cost, 2035, middle path | $1.14 | 4,100 | 33% | 3% |
 | At cost, 2035, fast path | $0.64 | 9,300 | 59% | 15% |
+| Bus or train, $3 fare, one rider | $0.41 | 21,600 | Over 87% | Not estimated |
 
 - **"At cost" leaves out profit.** Real fares would be higher. On our slow path, costs rise to $1.65 by 2035.
 - **Second cars go first.** In homes with two or more cars, half of the least-used ones go under 4,000 miles a year.
 - **A new car is easier to give up.** Against a new car, riding at cost breaks even at about 6,100 miles today and 9,500 on the 2035 middle path.
 - **Paid parking changes the answer.** At $100 a month, the 2035 middle-path figure rises from 4,100 to 5,400 miles.
+
+### For one person, transit costs least
+
+An adult pays $3.00 on Metro, ST Express and Link, with free transfers for two hours. The average local bus or train trip is 7.3 miles, so the fare comes to **41 cents a mile**.
+
+- **A monthly pass is cheaper for regular riders.** At $108, it pays off above 36 rides a month. A full year costs $1,296, or about a third of the average car's fixed costs.
+- **Families do the math differently.** Each adult pays, while a car costs the same however many ride. Two adults who always travel together break even with the average car at about 6,300 miles a year on single fares. Riders 18 and under are free.
+- **The fare isn't the full cost.** In 2025, buses and trains here cost $2.21 to run for each mile a passenger rode, and fares covered 9%. That is close to our cost for a Waymo ride today: $1.56 a mile on an 11.5-mile trip and $2.23 on a 4.3-mile one. This is an average, so it doesn't say what one more rider costs. Neither figure is complete: transit's leaves out building the lines, and Waymo's leaves out company overhead.
+- **Price isn't everything.** The average transit trip in the survey took 51 minutes for those 7.3 miles. Many car trips have no good bus or train.
 
 ### An owned self-driving car costs about what a new car costs
 
@@ -118,6 +129,8 @@ The framework compares full yearly costs, as Bösch and others (2018) did. They 
 
 ## Limitations
 
+- **Transit's cost per mile depends on trip length.** By survey year it runs from 38 cents (2023) to 45 cents (2025); bus-only trips come to 48 cents and train trips to 25. Counting each boarding as a separate trip, as federal data does, gives 5.5 miles, or 55 cents. All of these are below every paid ride in the table.
+- **The transit and car lines use different trips.** Each uses its own average length: 7.3 miles by transit, 11.5 by car. At 11.5 miles, a $3 fare is 26 cents a mile. Sounder trains cost more, up to $5.75.
 - **The Uber and Lyft fares rest on interested parties.** The 35% share comes from 347 drivers who gave their records to their union. Uber has called a later report by the union "unrepresentative", and its own figures come from a campaign against the pay rules. If companies kept 20%, a 4.3-mile ride would be about $21; at 42%, $29.
 - **Those fares are a floor plus a share.** We assume drivers get the legal minimum. Busy times cost more, and tips, tolls and airport fees are extra. The 35% is for Uber; we apply it to Lyft too.
 - **The $4.60 a mile mixes two groups of drivers.** The fare is from Seattle drivers, the trip length from drivers across Washington.
@@ -146,6 +159,9 @@ To rerun: `node library/analysis/driverless-fleet-vs-ownership/compare.mjs`, the
 | Uber and Lyft fares, driver pay, the company's share, fees and empty miles in Washington | [Dataset](../../datasets/seattle-rideshare-fares/README.md) | facts.csv | 2026-12-28 | TODO |
 | Uber calls the drivers' union report "unrepresentative" | Seattle Red: https://seattlered.com/transportation/seattle-rideshare-cost-protest/4116895 | Uber's response | 2026-12-28 | TODO |
 | Length of Uber, Lyft and taxi trips from Seattle | [Dataset](../../datasets/psrc-household-travel-survey/README.md) | ride_hail_trips.csv | 2026-12-28 | TODO |
+| Adult fares, passes and transfers | [Dataset](../../datasets/puget-sound-transit-fares-2025/README.md) | facts.csv | 2026-12-28 | TODO |
+| Length of local bus and train trips | [Dataset](../../datasets/psrc-household-travel-survey/README.md) | transit_trip_length.csv | 2026-12-28 | TODO |
+| What transit costs to run, passenger miles and fares earned | [Dataset](../../datasets/ntd-puget-sound-transit-fares-and-costs/README.md) | fares_and_costs.csv, 2025, bus and train modes | 2026-12-28 | TODO |
 | Waymo's published fare | [Dataset](../../datasets/robotaxi-cost-estimates/README.md) | comparisons.csv | 2026-12-28 | TODO |
 | Cost of a robotaxi mile today and in 2035 | [Calculator](../../visualizations/driverless-taxi-cost-calculator/README.md) and [forecast](../driverless-taxi-cost-forecast/README.md) | model.js, forecast.js | 2026-12-28 | TODO |
 | When car trips start in the Puget Sound region | [Dataset](../../datasets/psrc-household-travel-survey/README.md) | car_trips_by_hour.csv | 2026-12-28 | TODO |

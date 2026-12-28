@@ -44,8 +44,11 @@ const comp = csv("datasets/robotaxi-cost-estimates/comparisons.csv"), rate = w =
 const fare = (trip, min = minutes(trip)) => (rate("starting charge") + rate("per mile") * trip + rate("per minute") * min) / trip;
 const ride2035 = (p, trip) => rideCost(forecast(START.waymo, PATHS[p]).at(-1).s, trip); // the forecast's settings for 2035
 const uber = trip => rideshare(trip, minutes(trip)).fare / trip;
+// bus and train: one adult fare divided by the average local trip; a monthly pass caps what one rider pays in a year
+const T = Object.fromEntries(csv("datasets/puget-sound-transit-fares-2025/facts.csv").map(r => [r.key, +r.value])), lengths = csv("datasets/psrc-household-travel-survey/transit_trip_length.csv");
+const busTrip = +lengths.find(r => r.trips === "All bus and train trips" && r.survey_years === "2023-2025").average_miles, busMile = T.metro_adult / busTrip, passYear = 12 * T.month_pass;
 const rides = [["Uber or Lyft in Seattle", uber(TRIP), uber(START.waymo.trip)], ["Waymo's published fare", fare(TRIP), fare(START.waymo.trip)], ["Cost today", rideCost(START.waymo, TRIP), rideCost(START.waymo, START.waymo.trip)],
-  ...["slow", "middle", "fast"].map(p => [`Cost in 2035, ${p} path`, ride2035(p, TRIP), ride2035(p, START.waymo.trip)])];
+  ...["slow", "middle", "fast"].map(p => [`Cost in 2035, ${p} path`, ride2035(p, TRIP), ride2035(p, START.waymo.trip)]), ["Bus or train fare", busMile, busMile]];
 
 // --- miles a year at which owning and riding cost the same, and how many cars are driven less
 const under = (group, col, m) => {
@@ -62,7 +65,7 @@ for (const [name, perMile] of rides) for (const [car, o] of [["average car", own
 save("break_even.csv", even);
 const yearly = [];
 for (let m = 0; m <= 15000; m += 1000) yearly.push({ miles: m, own_average_car: Math.round(year(ownAverage, m)), own_new_car: Math.round(year(ownNew, m)), own_cybercab: Math.round(year(ownCyber, m)),
-  ride_uber_lyft: Math.round(rides[0][1] * m), ride_fare_today: Math.round(rides[1][1] * m), ride_cost_today: Math.round(rides[2][1] * m), ride_cost_2035_slow: Math.round(rides[3][1] * m), ride_cost_2035_middle: Math.round(rides[4][1] * m), ride_cost_2035_fast: Math.round(rides[5][1] * m) });
+  ride_uber_lyft: Math.round(rides[0][1] * m), ride_fare_today: Math.round(rides[1][1] * m), ride_cost_today: Math.round(rides[2][1] * m), ride_cost_2035_slow: Math.round(rides[3][1] * m), ride_cost_2035_middle: Math.round(rides[4][1] * m), ride_cost_2035_fast: Math.round(rides[5][1] * m), ride_transit_fare: Math.round(busMile * m), ride_transit_pass: passYear });
 save("yearly_cost.csv", yearly);
 
 // --- Uber and Lyft in Seattle: estimates for common trips, and checks against fares other people report
@@ -103,6 +106,12 @@ console.log(`  same trip at 2027 rates: ${usd(rideshare(S.trip_miles_2024, floor
 const fees = S.fee_license + S.fee_access + S.fee_tax + S.fee_benefits + S.center_fee, t43 = rideshare(4.3, 12.9), out43 = (S.pay_mile_outside_2027 * 4.3 + S.pay_minute_outside_2027 * 12.9) / (1 - S.uber_keeps_2024);
 console.log(`  4.3 miles: driver ${usd(t43.driver, 2)}, company ${usd(t43.fare - t43.driver, 2)} including ${usd(fees, 2)} of government fees; company share at 42%: ${usd(rideshare(4.3, 12.9, 0.42).fare, 2)}; outside Seattle ${usd(out43, 2)}; robotaxi cost ${usd(cost(START.waymo).perRide, 2)}; Waymo's rate ${usd(4.3 * fare(4.3), 2)}`);
 console.log(`  5 miles, 15 minutes: driver floor ${usd(rideshare(5, 15).driver, 2)} against RideWise's ${usd(S.ridewise_5_mile)}; Uber's sample ${usd(S.uber_sample_total, 2)}; 5 miles, 20 minutes: ${usd(rideshare(5, 20).fare, 2)}; 30 minutes at 20 mph: ${usd(rideshare(10, 30).fare, 2)} against ${usd(S.lender_30_minutes)}`);
+console.log("TRANSIT");
+const ntd = csv("datasets/ntd-puget-sound-transit-fares-and-costs/fares_and_costs.csv").filter(r => ["MB", "CB", "RB", "TB", "LR", "SR", "CR"].includes(r.mode)), total = (y, k) => ntd.filter(r => r.year === y).reduce((n, r) => n + +r[k], 0);
+console.log(`  ${usd(T.metro_adult, 2)} over ${busTrip} miles: ${usd(busMile, 3)} a mile; pass ${usd(passYear)} a year, cheaper above ${Math.round(passYear / busMile)} miles or ${passYear / T.metro_adult} rides; 11.45-mile trips ${usd(T.metro_adult / TRIP, 2)}`);
+for (const r of lengths) console.log(`  ${r.trips}, ${r.survey_years}: ${r.average_miles} miles, ${usd(T.metro_adult / r.average_miles, 2)} a mile`);
+for (const n of [1, 2, 3, 4]) console.log(`  ${n} rider(s): even with the average car at ${Math.round(ownAverage.fixed / (n * busMile - ownAverage.mile))} miles; with ${n} pass(es) at ${Math.round((n * passYear - ownAverage.fixed) / ownAverage.mile)}`);
+for (const y of ["2024", "2025"]) console.log(`  ${y}: ${(total(y, "passenger_miles") / total(y, "unlinked_passenger_trips")).toFixed(1)} miles a boarding; per passenger mile ${usd(total(y, "fare_revenues_earned") / total(y, "passenger_miles"), 2)} in fares, ${usd(total(y, "total_operating_expenses") / total(y, "passenger_miles"), 2)} to run; ${usd(total(y, "fare_revenues_earned") / total(y, "unlinked_passenger_trips"), 2)} in fares a boarding; fares cover ${(100 * total(y, "fare_revenues_earned") / total(y, "total_operating_expenses")).toFixed(0)}%`);
 console.log("HOW BUSY");
 console.log(`  Waymo: ${perDay.toFixed(1)} rides a day x ${rideMin.toFixed(1)} min = ${(perDay * rideMin / 60).toFixed(1)} hours with a rider; California ${(sum("trips") / 91 / F.waymo_ca_fleet).toFixed(1)} rides, ${(sum("trips") / 91 / F.waymo_ca_fleet * rideMin / 60).toFixed(1)} hours`);
 console.log(`  average car: ${(milesPerCar / 365 / MPH).toFixed(1)} hours a day`);
