@@ -25,7 +25,7 @@ Three tables, transcribed on 2026-12-28. A blank cell means the source page does
 | what_it_covers | Costs included, where stated | text |
 | place | Where it applies | text |
 
-**assumptions.csv**: 15 rows, one per input
+**assumptions.csv**: 22 rows, one per input
 
 | Column | Meaning | Units |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Three tables, transcribed on 2026-12-28. A blank cell means the source page does
 | value_later, year_later | Value the forecast assumes later, or for a mature service | as given in `unit`; year or years |
 | unit, note | Unit, and limits | text |
 
-**comparisons.csv**: 9 rows
+**comparisons.csv**: 10 rows
 
 | Column | Meaning | Units |
 | --- | --- | --- |

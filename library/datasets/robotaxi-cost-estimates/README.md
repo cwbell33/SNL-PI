@@ -21,8 +21,8 @@ cleaning_script: check.py
 What banks, consultants and researchers say a driverless taxi costs per mile, now and in future, and the assumptions behind those numbers. An assistant typed these in from public pages on December 28, 2026.
 
 - [estimates.csv](estimates.csv): 20 estimates per mile, with who made each one, for what year, and what it covers.
-- [assumptions.csv](assumptions.csv): 15 inputs behind them, such as rides per day and car price, now and later.
-- [comparisons.csv](comparisons.csv): 9 prices and costs to compare against, including Waymo's one published rate and the least a rideshare driver can be paid in Seattle.
+- [assumptions.csv](assumptions.csv): 22 inputs behind them, such as rides per day and car price, now and later.
+- [comparisons.csv](comparisons.csv): 10 prices and costs to compare against, including Waymo's one published rate and the least a rideshare driver can be paid in Seattle.
 
 Column meanings are in [dictionary.md](dictionary.md). What riders were actually charged is in a [separate dataset](../robotaxi-companies-and-city-rollouts/README.md).
 
@@ -34,9 +34,9 @@ Column meanings are in [dictionary.md](dictionary.md). What riders were actually
 - **Not adjusted for inflation.**
 - **Left out:** PwC's estimate, because its site refused our download, and figures we found only in search results or on blogs.
 
-**Check:** `check.py` looks for each row's quoted words on its source page. On 2026-12-28 it found all 44. This shows the words are there, not that we read them correctly.
+**Check:** `check.py` looks for each row's quoted words on its source page. On 2026-12-28 it found all 52. This shows the words are there, not that we read them correctly.
 
-Used by: [what driverless taxi rides cost now and could cost later](../../analysis/driverless-taxi-cost-outlook/README.md).
+Used by: [what driverless taxi rides cost now and could cost later](../../analysis/driverless-taxi-cost-outlook/README.md) and the [cost calculator](../../visualizations/driverless-taxi-cost-calculator/README.md).
 
 ## Sources
 
@@ -54,7 +54,7 @@ Used by: [what driverless taxi rides cost now and could cost later](../../analys
 | ARK Invest: $0.25 and $2.80 | ARK Invest, April 15, 2026 (may hold shares in the companies): https://arkinvestmentmanagement.substack.com/p/robotaxis-are-coming-for-your-commute | Article text | 2026-12-28 | TODO |
 | Nunes and Hernandez: $1.58 to $6.01, oversight cost | The Drive, May 6, 2019 (secondary): https://www.thedrive.com/tech/27854/mit-paper-tackles-the-challenging-economics-of-autonomous-taxis | Article text | 2026-12-28 | TODO |
 | Nunes and others: $1.42 to $2.24, capacity, profit | Environmental Research Letters 16 (2021) 094036: https://clje.law.harvard.edu/app/uploads/2021/08/Nunes_2021_Environ._Res._Lett._16_094036.pdf | Sections 1 and 3.1, table 1 | 2026-12-28 | TODO |
-| Becker and others: San Francisco taxi cost, idle time, cleaning | Transportation Research Part A 138 (2020), authors' copy: https://www.caee.utexas.edu/prof/kockelman/public_html/TRB20SAVcostcomparisonsHenrikBeckeretal.pdf | Table B.11, San Francisco, automated electric individual taxi; Appendix A | 2026-12-28 | TODO |
+| Becker and others: San Francisco taxi cost, idle time, cleaning, charging, repairs, battery, parking, overhead | Transportation Research Part A 138 (2020), authors' copy: https://www.caee.utexas.edu/prof/kockelman/public_html/TRB20SAVcostcomparisonsHenrikBeckeretal.pdf | Table B.11, San Francisco, automated electric individual taxi; Appendix A, tables A.4 to A.6, A.8 and A.10 | 2026-12-28 | TODO |
 | Bauer and others: $0.29 to $0.61 | Lawrence Berkeley National Laboratory: https://eta-publications.lbl.gov/publications/cost-energy-and-environmental-impact | Abstract | 2026-12-28 | TODO |
 | Compostella and others: cars last 400,000 miles | UC Davis, Transport Policy 85 (2020): https://itspubs.ucdavis.edu/publication_detail.php?id=3327 | Abstract only | 2026-12-28 | TODO |
 | Waymo's Las Vegas rate | Waymo Help: https://support.google.com/waymo/answer/9059184?hl=en | "Trip pricing" | 2026-12-28 | TODO |

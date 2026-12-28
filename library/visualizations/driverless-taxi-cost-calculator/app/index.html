@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driverless taxi costs</title>
+<meta name="claude:search" content="An interactive calculator for what a driverless taxi costs to run, per ride and per mile. Move sliders for rides per day, empty miles, car price, insurance, remote staff, cleaning, profit and fees, or tap published values from banks and studies. Shows a cost breakdown, a comparison with other ways to travel, and which assumption matters most. A robotaxi unit economics or cost per mile model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#56616d,#a3adb8);--line:light-dark(#dde1e6,#2b333c);--bar:light-dark(#46586b,#9db1c6);--soft:light-dark(#eef1f4,#1b222a);--key:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(16px,3vw) 48px}
+h1{font-weight:700;font-size:clamp(30px,4vw,42px);line-height:1.05;letter-spacing:-.025em;margin:0 0 8px;text-wrap:balance}
+h2{font-weight:700;font-size:20px;line-height:1.2;margin:0 0 4px}
+p{margin:0 0 10px;max-width:68ch}.note{font-size:14px;color:var(--mute)}
+.starts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+button{font:600 15px/1.2 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid light-dark(#1757ac,#84b9f3);outline-offset:2px}
+.app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 48px;margin-top:20px;align-items:start}
+.key{background:var(--key);color:#101418;padding:18px 20px;grid-column:2;grid-row:1}
+.key p{margin:0;font-weight:600}.key b{display:block;font-size:clamp(44px,6vw,64px);font-weight:700;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:2px 0 6px}
+.key dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 0}.key dt{font-size:14px;line-height:1.3}.key dd{margin:0;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.key div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.side{position:sticky;top:0;grid-column:2;grid-row:1;max-height:100vh;overflow-y:auto;padding:0 12px 24px 0;scrollbar-width:thin}.side .key{position:sticky;top:0;z-index:2}
+.set{grid-column:1;grid-row:1}
+section{padding-top:24px}.side section{padding-top:20px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0 0 14px;padding:14px 0 0}
+fieldset:first-child{border-top:0;padding-top:0}
+legend{float:left;width:100%;font-weight:700;font-size:20px;padding:0;margin:0 0 10px}legend+*{clear:both}
+.f{padding:0 0 18px}
+.f .h{display:flex;justify-content:space-between;align-items:center;gap:12px}.f label{font-weight:600;line-height:1.3}
+.box{display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums;flex:none}
+input[type=number]{width:104px;height:44px;font:600 16px Manrope,system-ui,sans-serif;text-align:right;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:8px;padding:0 10px;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{display:none}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--ink);cursor:pointer}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.src button{font-size:13px;font-weight:600;min-height:44px;border-color:var(--line);background:var(--soft);padding:6px 10px;text-align:left}
+.src button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.f small{display:block;font-size:14px;color:var(--mute);line-height:1.4;margin-bottom:4px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:5px 0;font-size:15px;line-height:1.3}
+.r span:nth-child(2){font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.r i{grid-column:1/-1;display:block;height:10px;margin-top:4px;background:var(--soft)}.r i::before{content:"";display:block;height:100%;width:var(--w);background:var(--bar)}
+.r.me i::before{background:var(--key);outline:1px solid light-dark(#101418,transparent)}.r.me{font-weight:700}
+.foot{border-top:1px solid var(--line);margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color:inherit}
+@media(max-width:860px){.app{display:block}.side{position:static;display:contents}.side .key{position:sticky;top:0;z-index:2;padding:10px 16px;margin:0 -16px 16px}.key b{font-size:34px;margin:0}.key dl{margin:4px 0 0;gap:8px}.key dt{font-size:13px}.key dd{font-size:17px}.foot{display:block}}
+@media(max-width:860px){html{scroll-padding-top:170px}.app{display:flex;flex-direction:column}.key{order:0;width:calc(100% + 32px)}.set{order:1}.side section{order:2;width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>What does a driverless taxi ride cost to provide?</h1>
+<p>No company publishes this. Pick a starting point, then change any assumption. The buttons under each one set a value from a source, or one we worked out. Company overhead and research are left out.</p>
+<div class="starts" id="starts" role="group" aria-label="Starting points"></div>
+<p class="note" id="about"></p>
+</header>
+<div class="app">
+<div class="set" id="set"></div>
+<div class="side">
+<div class="key" aria-live="polite"><p>Cost to provide one ride</p><b id="ride"></b>
+<dl><div><dt>per mile driven</dt><dd id="driven"></dd></div><div><dt>per mile with a rider</dt><dd id="ridden"></dd></div><div><dt id="fareL"></dt><dd id="fare"></dd></div></dl></div>
+<section><h2>Where the money goes</h2><p class="note" id="yearly"></p><div id="parts"></div></section>
+<section><h2 id="cmpH"></h2><p class="note">Fare against other ways to make the same trip, at 20 miles an hour.</p><div id="cmp"></div></section>
+<section><h2>What would help most</h2><p class="note">How much a ride's cost falls if one assumption gets 20% better and the rest stay put.</p><div id="sens"></div></section>
+</div>
+</div>
+<div class="foot">
+<section><h2>What this leaves out</h2>
+<ul><li>Company overhead and research. These are large: the Alphabet division that includes Waymo lost $2.05 billion from July to September 2026.</li>
+<li>Loan interest on the cars, and depot construction.</li>
+<li>Knock-on effects. More rides a day may need shorter waits, lower fares or more empty driving. Here each assumption moves alone.</li></ul></section>
+<section><h2>How far to trust it</h2>
+<ul><li>The arithmetic is simple. The starting values are the weak part: many are outside estimates, some read secondhand.</li>
+<li>Charging, repairs, cleaning and parking come from a study in 2016 dollars, so they are probably low.</li>
+<li>Draft research by the Seattle New Liberal Policy Institute (working name). No person has checked it yet. Values were read December 28, 2026.</li>
+<li><a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/datasets/robotaxi-cost-estimates">Every source and number</a></li></ul></section>
+</div>
+</div>
+<script src="model.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const usd = (v, d = 2) => (v < 0 ? "−$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+// id, label, before, after, min, max, step, help, [value, who]
+const GROUPS = [
+  ["How busy the car is", [
+    ["rides", "Paid rides per car per day", "", "", 1, 50, 1, "", [[8, "Morgan Stanley, 2025"], [19, "Waymo, our rough arithmetic"], [16, "Morgan Stanley, 2035"]]],
+    ["empty", "Miles driven empty", "", "%", 0, 75, 1, "Driving to pickups, to the depot, or while waiting.", [[48, "Waymo, California, summer 2026"], [41, "Waymo, California, April 2026"]]],
+    ["trip", "Average ride", "", "miles", 1, 20, 0.1, "", [[4.3, "Waymo, California, summer 2026"]]],
+  ]],
+  ["The car", [
+    ["price", "Price of the finished car", "$", "", 15000, 250000, 1000, "With sensors and computers fitted.", [[200000, "Waymo Jaguar, Morgan Stanley"], [125000, "Waymo Ojai, Morgan Stanley"], [120000, "Morgan Stanley, 2025"], [72000, "Morgan Stanley, 2035"], [30000, "Tesla Cybercab, sale price"]]],
+    ["years", "Years before it is replaced", "", "years", 1, 12, 0.5, "Or when it wears out, if that comes first.", [[5, "Morgan Stanley, implied"]]],
+    ["life", "Miles before it wears out", "", "", 100000, 800000, 10000, "", [[400000, "UC Davis study"]]],
+    ["insurance", "Insurance per car per year", "$", "", 0, 40000, 100, "", [[14900, "Morgan Stanley, 2025"], [4700, "Morgan Stanley, 2035"]]],
+  ]],
+  ["Running it", [
+    ["cars", "Cars per remote worker on duty", "", "cars", 1, 150, 1, "", [[6, "Goldman Sachs, now"], [26, "Morgan Stanley, 2025"], [43, "Waymo, from its own figures"], [38, "Morgan Stanley, 2035"]]],
+    ["post", "Yearly cost of keeping one remote post staffed", "$", "", 0, 500000, 1000, "Several people, to cover day and night.", [[211662, "MIT, our reading"]]],
+    ["running", "Charging, repairs and battery, per mile", "$", "", 0.03, 0.6, 0.01, "", [[0.15, "ETH Zurich, San Francisco"]]],
+    ["cleanEvery", "Rides between cleanings", "", "rides", 1, 100, 1, "", [[40, "ETH Zurich"]]],
+    ["cleaning", "Price of one cleaning", "$", "", 0, 80, 1, "", [[19, "ETH Zurich, San Francisco"]]],
+    ["other", "Everything else per car per year", "$", "", 0, 60000, 50, "Parking, depot, support and management.", [[9700, "ETH Zurich: parking and overhead"], [15150, "Rest of Morgan Stanley's total, 2025"], [21600, "Rest of Morgan Stanley's total, 2035"]]],
+  ]],
+  ["Price and policy", [
+    ["keep", "Share of the fare kept as profit", "", "%", 0, 70, 1, "Before company overhead and research.", [[0, "Break even"], [30, "Goldman Sachs, 2035, low"], [40, "Morgan Stanley, 2035"], [50, "Goldman Sachs, 2035, high"]]],
+    ["feeMile", "Government fee per mile driven", "$", "", 0, 2, 0.01, "Empty miles included. Seattle has no such fee.", [[0, "None"], [0.15, "15 cents, an example"]]],
+    ["feeRide", "Government fee per ride", "$", "", 0, 10, 0.05, "", [[0, "None"], [0.7, "What Seattle charges rideshare now"]]],
+  ]],
+];
+const FIELDS = GROUPS.flatMap(g => g[1]);
+const ABOUT = {
+  waymo: "Waymo's own ride count and remote staffing, with outside estimates for the rest. It gives $1.16 per mile driven, or $1.42 with the pricier Jaguar. Morgan Stanley estimates $1.36 to $1.43.",
+  ms2025: "Built to match Morgan Stanley's yearly total of $67,200 a car. Trip length and empty miles are Waymo's in California.",
+  ms2035: "Built to match Morgan Stanley's forecast of $56,300 a car in 2035, with 40% of the fare kept.",
+  cheap: "A what-if, not a forecast. 30 rides a day, 30% empty miles and 10% profit are our guesses.",
+};
+const PARTS = [["car", "The car wearing out"], ["insurance", "Insurance"], ["remote", "Remote staff"], ["running", "Charging, repairs and battery"], ["cleaning", "Cleaning"], ["other", "Parking, depot and everything else"], ["fees", "Government fees"]];
+const BETTER = [["More rides a day", s => ({ rides: s.rides * 1.2 })], ["Fewer empty miles", s => ({ empty: s.empty * .8 })], ["Cheaper car", s => ({ price: s.price * .8 })], ["Car lasts longer", s => ({ years: s.years * 1.2, life: s.life * 1.2 })],
+  ["Cheaper insurance", s => ({ insurance: s.insurance * .8 })], ["More cars per remote worker", s => ({ cars: s.cars * 1.2 })], ["Cheaper charging and repairs", s => ({ running: s.running * .8 })], ["Cheaper cleaning", s => ({ cleaning: s.cleaning * .8 })], ["Lower everything else", s => ({ other: s.other * .8 })]];
+let state = { start: "waymo", ...START.waymo };
+
+const row = (label, value, width, me) => `<div class="r${me ? " me" : ""}"><span>${label}</span><span>${value}</span><i style="--w:${Math.max(0, Math.min(100, width)).toFixed(1)}%"></i></div>`;
+const rows = list => { const top = Math.max(...list.map(x => x[1]), 1e-9); return list.map(([l, v, me]) => row(l, usd(v), 100 * v / top, me)).join(""); };
+
+$("starts").innerHTML = Object.entries(START).map(([k, s]) => `<button type="button" data-start="${k}">${s.name}</button>`).join("");
+$("set").innerHTML = GROUPS.map(([g, fs]) => `<fieldset><legend>${g}</legend>` + fs.map(([id, label, pre, post, min, max, step, help, marks]) =>
+  `<div class="f"><div class="h"><label for="${id}">${label}</label><span class="box">${pre}<input type="number" id="${id}" min="${min}" max="${max}" step="any" inputmode="decimal">${post}</span></div>` +
+  (help ? `<small>${help}</small>` : "") + `<input type="range" id="${id}-r" min="${min}" max="${max}" step="${step}" aria-label="${label}">` +
+  `<div class="src">` + marks.map(([v, who]) => `<button type="button" data-id="${id}" data-v="${v}">${pre}${v.toLocaleString("en-US", { minimumFractionDigits: pre && v % 1 ? 2 : 0 })}${post === "%" ? "%" : ""} · ${who}</button>`).join("") + `</div></div>`).join("") + `</fieldset>`).join("");
+
+function draw(typing) {
+  const c = cost(state), base = START[state.start];
+  for (const [id] of FIELDS) {
+    if (id !== typing) $(id).value = +(+state[id]).toFixed(2);
+    $(id + "-r").value = state[id];
+  }
+  for (const b of document.querySelectorAll("[data-id]")) b.setAttribute("aria-pressed", Math.abs(state[b.dataset.id] - b.dataset.v) < 1e-9);
+  const same = FIELDS.every(([id]) => Math.abs(state[id] - base[id]) < 1e-9);
+  for (const b of document.querySelectorAll("[data-start]")) b.setAttribute("aria-pressed", same && b.dataset.start === state.start);
+  const was = cost(base).perRide, diff = c.perRide - was;
+  $("about").textContent = same ? ABOUT[state.start] : `You have changed "${base.name}". A ride now costs ` + (Math.abs(diff) < .005 ? "the same" : `${usd(Math.abs(diff))} ${diff > 0 ? "more" : "less"}`) + ` than its ${usd(was)}. Tap a starting point to reset.`;
+  $("ride").textContent = usd(c.perRide); $("driven").textContent = usd(c.perDriven); $("ridden").textContent = usd(c.perRidden); $("fare").textContent = usd(c.fare);
+  $("fareL").textContent = state.keep > 0 ? `fare that keeps ${+(+state.keep).toFixed(1)}%` : "fare to break even";
+  $("yearly").textContent = `Per ride. In a year the car costs ${usd(c.year, 0)}, drives ${Math.round(c.driven).toLocaleString("en-US")} miles and gives ${Math.round(c.rides).toLocaleString("en-US")} rides. It lasts ${c.lasts.toFixed(1)} years.`;
+  $("parts").innerHTML = rows(PARTS.map(([k, l]) => [l, c.parts[k] / c.rides]).filter((x, i) => i < 6 || x[1] > 0).sort((a, b) => b[1] - a[1]));
+  const mi = state.trip, min = 3 * mi;
+  $("cmpH").textContent = `A ${+(+mi).toFixed(1)}-mile trip`;
+  $("cmp").innerHTML = rows([["This fare", c.fare, 1], ["Waymo's published Las Vegas rate", 9.49 + 1.23 * mi + .45 * min], ["Least a Seattle rideshare driver must be paid, 2027", Math.max(6.34, 1.69 * mi + .72 * min)], ["Average US rideshare price (ARK Invest)", 2.8 * mi], ["Driving your own new car (AAA)", 12863 / 15000 * mi]]);
+  $("sens").innerHTML = rows(BETTER.map(([l, f]) => [l, c.perRide - cost({ ...state, ...f(state) }).perRide]).sort((a, b) => b[1] - a[1]));
+}
+function set(id, v, typing) {
+  const f = FIELDS.find(x => x[0] === id);
+  if (v === "" || !Number.isFinite(+v)) return;
+  state[id] = Math.max(f[4], Math.min(f[5], +v));
+  save(); draw(typing);
+}
+function save() { try { localStorage.setItem("taxi-cost", JSON.stringify(state)); } catch {} }
+function load(d) {
+  if (!d || !START[d.start]) return;
+  state = { start: d.start, ...START[d.start] };
+  for (const [id, , , , min, max] of FIELDS) if (Number.isFinite(d[id])) state[id] = Math.max(min, Math.min(max, d[id]));
+}
+$("set").addEventListener("input", e => { const id = e.target.id; if (id) set(id.replace(/-r$/, ""), e.target.value, id.endsWith("-r") ? null : id); });
+$("set").addEventListener("change", () => draw());
+$("set").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) set(b.dataset.id, b.dataset.v); });
+$("starts").addEventListener("click", e => { const b = e.target.closest("[data-start]"); if (b) { state = { start: b.dataset.start, ...START[b.dataset.start] }; save(); draw(); } });
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => state);
+try { load(JSON.parse(localStorage.getItem("taxi-cost"))); } catch {}
+draw();
+if (hot?.ready) hot.ready(d => { load(d); draw(); }); else if (hot?.data) { load(hot.data); draw(); }
+}
+</script>
+</body>
+</html>

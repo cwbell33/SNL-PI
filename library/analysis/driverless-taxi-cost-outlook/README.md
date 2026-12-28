@@ -72,6 +72,8 @@ Las Vegas is the only city where Waymo publishes a rate. Average Bay Area fares 
 
 ### How much each one matters
 
+To change these yourself, use the [cost calculator](../../visualizations/driverless-taxi-cost-calculator/README.md).
+
 **More rides beat a cheaper car.** Morgan Stanley's yearly figures for one car, turned into dollars per ride:
 
 | | Fare | Cost | Left over |
