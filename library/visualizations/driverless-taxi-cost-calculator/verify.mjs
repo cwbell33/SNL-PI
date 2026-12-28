@@ -160,5 +160,30 @@ const chicago = table("chicago-pooled-rides/by_hour.csv"), week = r => !/^S/.tes
 near("miles in rush hours", FEES.rush, 100 * added(chicago.filter(busy), "miles_with_a_rider") / allMiles, .5); near("miles in the middle of weekdays", FEES.day, 100 * added(chicago.filter(mid), "miles_with_a_rider") / allMiles, .5);
 for (const r of table(revenue + "by_size.csv")) near(`raised at ${100 * r.share_of_all_driving}%, ${r.price}`, raise(r.share_of_all_driving * REGION_MILES, Object.keys(CHARGES).find(k => CHARGES[k].name === r.price), FEES).net, +r.dollars_a_year, 1);
 for (const r of table(revenue + "by_year.csv").filter(r => ["2030", "2035"].includes(r.year))) near(`raised in ${r.year}, ${r.path}, ${r.price}`, project(forecast(waymo, PATHS[r.path]), { ...FEES, design: r.price }).find(x => x.year === +r.year).net, +r.dollars_a_year, 1);
+// the safety-or-time tab against its analysis: traffic, crashes and costs, then every result under every test
+{
+const S = createRequire(import.meta.url)("./app/safety.js"), weighed = "../analysis/robotaxi-safety-vs-delay/", NAMES = { none: "none", flat: "flat 0.10", live25: "0 to 0.25", live100: "0 to 1.00", floor20: "0.10 to 0.20", floor25: "0.10 to 0.25", floor35: "0.10 to 0.35", floor50: "0.10 to 0.50", floor100: "0.10 to 1.00" };
+const usual = r => r.riders_lost_go === "as the model has it", cell = (t, size, id) => t.find(r => +r.robotaxi_share_of_car_trips === size / 100 && r.price === NAMES[id] && (!("riders_lost_go" in r) || usual(r)));
+const roads = table(weighed + "traffic.csv"), sums = table(weighed + "weighed.csv"), against = table(weighed + "against_today.csv"), FROM = ["robotaxi_miles", "robotaxi_highway_miles", "other_miles", "robotaxi_delay", "other_delay", "not_commuting_delay", "traveler_gain", "charges_paid"];
+for (const size of [5, 30]) for (const x of S.trade(S.SAFE.size === size ? S.SAFE : { ...S.SAFE, size })) {
+  const r = cell(roads, size, x.id), w = cell(sums, size, x.id), t = cell(against, size, x.id), name = `${S.TRADE[x.id]} at ${size}%`;
+  FROM.forEach((k, i) => near(`${name}: ${k}`, S.TRAFFIC[size][x.id][i], +r[k]));
+  near(`${name}: fatal crashes avoided`, x.today.fatal, +t.fatal_crashes_avoided, .051); near(`${name}: serious crashes avoided`, x.today.serious, +t.serious_injury_crashes_avoided, .051); near(`${name}: hours saved`, x.today.hours, +t.hours_of_delay_saved, 1);
+  near(`${name}: crash costs avoided`, x.today.crash / 1e6, +t.crash_costs_avoided_million, .051); near(`${name}: delay against today`, x.today.delay / 1e6, +t.delay_saved_million, .051);
+  if (w) { near(`${name}: delay saved`, x.delay / 1e6, +w.delay_saved_million, .051); near(`${name}: crash costs added`, x.crash / 1e6, +w.crash_costs_added_million, .051); near(`${name}: travelers' gain`, x.travel / 1e6, +w.travelers_net_gain_million, .051); near(`${name}: net`, x.net / 1e6, +w.travelers_less_crashes_million, .051); }
+}
+const TESTS = { "Our middle case": {}, "Robotaxis no safer than people on highways": { highways: 0 }, "Crash rates at the study's less favorable end": { injury: 68, damage: 51 }, "Crash rates at the study's more favorable end": { injury: 89, damage: 73 }, "Leave out deaths": { fatal: 0 }, "Each car removed prevents every crash it would be in": { prevents: 2797 / 1700 }, "One person per car": { people: 1 }, "An hour is worth twice as much": { hour: 38.8 } };
+for (const r of table(weighed + "tests.csv")) {
+  const x = S.trade({ ...S.SAFE, size: 100 * r.robotaxi_share_of_car_trips, ...TESTS[r.test] }).find(q => NAMES[q.id] === r.price), name = `${r.price} at ${100 * r.robotaxi_share_of_car_trips}%, ${r.test}`;
+  near(`${name}: delay less crashes`, (x.delay - x.crash) / 1e6, +r.delay_less_crashes_million, .051); near(`${name}: net`, x.net / 1e6, +r.travelers_less_crashes_million, .051);
+}
+const local = table("puget-sound-crashes-by-severity/crashes.csv").filter(r => r.year === "2023" && r.roads === "all"), dollars = Object.fromEntries(table("crash-costs-and-waymo-crash-rates/crash_costs.csv").map(r => [r.worst_injury, +r.dollars_per_crash_2024]));
+for (const [k, col] of Object.entries({ fatal: "fatal", serious: "serious_injury", minor: "minor_injury", possible: "possible_injury", none: "no_injury" })) { near(`${col} crashes`, S.CRASHES[k], added(local, col)); near(`cost of ${col} crash`, k === "fatal" ? S.SAFE.fatal : S.CRASH_COST[k], dollars[col]); }
+near("miles for crash rates", S.ALL_MILES, REGION_MILES, 2);
+const vehicles = table("puget-sound-crashes-by-severity/serious_crash_vehicles.csv").filter(r => r.year === "2023"); near("vehicles in a serious crash, button", 1.65, added(vehicles, "vehicles_in_them") / (added(vehicles, "fatal_crashes") + added(vehicles, "serious_injury_crashes")), .01);
+const study = table("crash-costs-and-waymo-crash-rates/waymo_rates.csv").filter(r => r.place === "all"), rate = k => study.find(r => r.source === "IIHS" && r.worst_injury === k);
+for (const [k, field, low, high] of [["nonfatal injury", "injury", 68, 89], ["none", "damage", 51, 73]]) { near(`${field}: study`, S.SAFE[field], 100 * (1 - rate(k).ratio), 1e-6); near(`${field}: low end`, low, 100 * (1 - rate(k).ratio_high), 1e-6); near(`${field}: high end`, high, 100 * (1 - rate(k).ratio_low), 1e-6); }
+const own = study.find(r => r.source === "Waymo" && r.worst_injury === "any injury"); near("Waymo's own figure, button", 84, 100 * (1 - own.waymo_per_million_miles / own.human_per_million_miles), .5);
+}
 console.log(bad ? `${bad} FAILED` : "PASS");
 process.exit(bad ? 1 : 0);

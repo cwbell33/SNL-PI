@@ -89,6 +89,8 @@ The charge is worth having on the fuller test in every case.
 
 On the fuller test, the 25-cent ceiling beats $1 in every case at 5% but one: if robotaxis are no safer on highways, the two are about even. At 30%, $1 wins in that case.
 
+**Try it:** the "Safety or time?" tab in our [calculator](../../visualizations/driverless-taxi-cost-calculator/README.md) lets you change these assumptions.
+
 ## Data
 
 | Input | Value | Where it comes from |

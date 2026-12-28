@@ -25,7 +25,8 @@ A calculator for what a driverless taxi ride costs to provide. Change any of 16 
 - **Own or ride:** a third tab charts the yearly cost of owning a car or a Tesla Cybercab, Uber or Lyft in Seattle, robotaxis and transit, by miles a year. You can change your miles, trip length, number of adults, car costs, fares and the monthly pass. It shows the working for each line. Robotaxi costs follow the first two tabs. The [own-or-ride analysis](../../analysis/driverless-fleet-vs-ownership/README.md) explains the method and its limits.
 - **Buy self-driving?:** a fourth tab compares a private self-driving car with a standard new car, line by line. Choose a Tesla Cybercab or a standard car with self-driving added, then low, middle or high costs, or type your own. The [private car analysis](../../analysis/private-self-driving-car-cost/README.md) has the sources.
 - **Charge and buses:** a fifth tab projects what a charge per mile on robotaxis would raise each year in King, Pierce and Snohomish counties, and the bus service it would buy. Choose one of eight prices, a forecast path and bus costs, or try a bigger service. The [revenue analysis](../../analysis/robotaxi-charge-revenue/README.md) explains the method and its limits.
-- **What it means:** a sixth tab is a short write-up: what Seattle households are likely to do, what isn't known, and the next steps toward policy recommendations. Its numbers are fixed and come from the [household analysis](../../analysis/seattle-household-car-choices/README.md).
+- **Safety or time?:** a sixth tab weighs the delay each price saves against the crashes it adds, on weekday mornings with robotaxis at 5% or 30% of car trips. Change how safe robotaxis are, what an hour or a death is worth, and whether to count trips given up. The [safety and delay analysis](../../analysis/robotaxi-safety-vs-delay/README.md) explains the method and its limits.
+- **What it means:** a seventh tab is a short write-up: what Seattle households are likely to do, what isn't known, and the next steps toward policy recommendations. Its numbers are fixed and come from the [household analysis](../../analysis/seattle-household-car-choices/README.md).
 
 Open `app/index.html` in a browser. It needs nothing else. The owner has a private copy online: https://claude.ai/artifact/NmEuS5THJ4UVNBXfdVgz3K (they can share it from that page).
 
@@ -66,7 +67,7 @@ It adds up a car's yearly costs and divides by its rides. Researchers use the sa
 - **Trip comparisons on the first tab assume 20 miles an hour.** The own-or-ride tab starts from the US average car trip: 11.45 miles at 29.2 miles an hour.
 - **The own-or-ride tab rounds car costs,** so its totals can differ from the analysis tables by a few dollars.
 
-**Check:** `node library/visualizations/driverless-taxi-cost-calculator/verify.mjs` compares the starting values with the datasets and the totals with Morgan Stanley's. It also checks the forecast's inputs, and the last four tabs against their analysis tables. All 409 checks passed on 2026-12-28.
+**Check:** `node library/visualizations/driverless-taxi-cost-calculator/verify.mjs` compares the starting values with the datasets and the totals with Morgan Stanley's. It also checks the forecast's inputs, and the last five tabs against their analysis tables. All 790 checks passed on 2026-12-28.
 
 ## Sources
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driverless taxi costs</title>
-<meta name="claude:search" content="An interactive calculator for what a driverless taxi costs to run, per ride and per mile, with published values for each assumption. Other views forecast costs to 2035, compare owning a car with Uber or Lyft, robotaxis and transit, compare a self-driving car with a standard new one, and project what a per-mile congestion charge on robotaxis would raise in the Seattle area and how much bus service it would buy. The last explains what this means for households. A robotaxi unit economics, own versus ride, tax revenue or transit funding model.">
+<meta name="claude:search" content="An interactive calculator for what a driverless taxi costs to run, per ride and per mile, with published values for each assumption. Other views forecast costs to 2035, compare owning a car with Uber or Lyft, robotaxis and transit, project what a congestion charge on robotaxis would raise in the Seattle area and the bus service it would buy, and weigh the delay a charge saves against the crashes it adds. The last explains what this means for households. A robotaxi unit economics, own versus ride, congestion pricing or road safety model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -69,7 +69,7 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 .work td,.work th{text-align:left}.work td:nth-child(n+3),.work th:nth-child(n+3){text-align:right}.work td:first-child{font-weight:600;width:21%}.work td:nth-child(2){max-width:52ch}
 @media(max-width:700px){.work thead{display:none}.work tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.work td,.work td:nth-child(n+3){display:block;border:0;padding:1px 0;text-align:left;width:auto!important}.work td:nth-child(3)::before{content:"Per mile: "}.work td:nth-child(4)::before{content:"At your miles: "}.work td:nth-child(5)::before{content:"Cheaper than the average car: "}.work td:empty{display:none!important}}
 @media(max-width:860px){#own .fc>div:last-child{display:contents}#own .answer{order:0;width:calc(100% + 32px);margin:0 -16px 12px}#own .fc>div:last-child>:not(.answer){width:100%}#own .calc{order:2}}
-@media(max-width:620px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{padding:8px 9px;font-size:15px}}
+@media(max-width:620px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{padding:8px 9px;font-size:15px}.tabs button:last-child{grid-column:1/-1}}
 @media(max-width:860px){#private .fc>div:last-child{display:contents}#private .answer{order:0;width:calc(100% + 32px);margin:0 -16px 12px}#private .fc>div:last-child>:not(.answer){width:100%}#private .fc>div:first-child{order:2}}
 #ptable td:first-child span{display:block;font-size:14px;color:var(--mute);line-height:1.35}#ptable td:first-child{font-weight:600}#ptable td:first-child span{font-weight:400}#ptable tr:last-child td{font-weight:700;border-bottom:2px solid var(--ink)}
 .pick{margin:0 0 4px;font-weight:600}
@@ -78,11 +78,17 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 @media(max-width:700px){#means .tell thead{display:none}#means .tell tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}#means .tell td{display:block;border:0;padding:2px 0;width:auto!important}#means .tell td[data-l]::before{content:attr(data-l) ": ";font-weight:600}}
 @media(max-width:600px){#ptable th,#ptable td{padding:8px 4px;font-size:14px}#ptable td:first-child span{font-size:13px}}
 @media(max-width:860px){#charge .fc>div:last-child{display:contents}#charge .answer{order:0;width:calc(100% + 32px);margin:0 -16px 12px}#charge .fc>div:last-child>:not(.answer){width:100%}#charge .fc>div:first-child{order:2}}
-@media(max-width:700px){#cwork td:nth-child(3)::before{content:"Result: "}}
+@media(max-width:700px){#cwork td:nth-child(3)::before,#swork td:nth-child(3)::before{content:"Result: "}}
 #cbars{height:300px}#cbars rect{cursor:pointer}#ctip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 10px;border-radius:7px;display:none;max-width:250px;z-index:1}#ctip span{display:block}
 .buy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}.buy b{font-size:20px;font-variant-numeric:tabular-nums}.buy small{font-size:14px;color:var(--mute);line-height:1.35;grid-column:1/-1}
 #charge tr.on td{background:var(--key);color:#101418}#charge tr.on td:first-child{padding-left:8px}#cyears tr{cursor:pointer}
 @media(max-width:600px){#charge .n td,#charge .n th{padding:8px 4px;font-size:13px}}
+@media(max-width:860px){#safety .fc>div:last-child{display:contents}#safety .answer{order:0;width:calc(100% + 32px);margin:0 -16px 12px}#safety .fc>div:last-child>:not(.answer){width:100%}#safety .fc>div:first-child{order:2}}
+.two-keys{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 8px;font-size:15px}.two-keys span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;background:var(--c-robot)}.two-keys span+span::before{background:var(--c-uber)}
+#strade button{display:grid;grid-template-columns:138px minmax(0,1fr) 112px;gap:0 12px;align-items:center;width:100%;margin:0;padding:8px 10px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#strade button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}#strade b{font-variant-numeric:tabular-nums;text-align:right}#strade .top b{background:var(--key);color:#101418;padding:2px 7px;justify-self:end}
+#strade i{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:8px;align-items:center;font-style:normal;font-size:14px;line-height:1.25;font-variant-numeric:tabular-nums}#strade i::before{content:"";height:12px;width:var(--w);background:var(--c-robot);border-radius:0 4px 4px 0}#strade i+i{margin-top:2px}#strade i+i::before{background:var(--c-uber)}
+@media(max-width:600px){#strade button{grid-template-columns:minmax(0,1fr) auto;padding:9px 8px}#strade button>div{grid-column:1/-1;grid-row:2;margin-top:4px}#safety .n td,#safety .n th{padding:8px 4px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -92,7 +98,7 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <p>No company publishes this. Pick a starting point, then change any assumption. The buttons under each one set a value from a source, or one we worked out. Company overhead and research are left out.</p>
 <div class="starts" id="starts" role="group" aria-label="Starting points"></div>
 <p class="note" id="about"></p>
-<div class="tabs" role="tablist"><button type="button" role="tab" id="t-now" aria-controls="now" data-tab="now">Calculator</button><button type="button" role="tab" id="t-later" aria-controls="later" data-tab="forecast">Forecast to 2035</button><button type="button" role="tab" id="t-own" aria-controls="own" data-tab="own">Own or ride</button><button type="button" role="tab" id="t-private" aria-controls="private" data-tab="private">Buy self-driving?</button><button type="button" role="tab" id="t-charge" aria-controls="charge" data-tab="charge">Charge and buses</button><button type="button" role="tab" id="t-means" aria-controls="means" data-tab="means">What it means</button></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="t-now" aria-controls="now" data-tab="now">Calculator</button><button type="button" role="tab" id="t-later" aria-controls="later" data-tab="forecast">Forecast to 2035</button><button type="button" role="tab" id="t-own" aria-controls="own" data-tab="own">Own or ride</button><button type="button" role="tab" id="t-private" aria-controls="private" data-tab="private">Buy self-driving?</button><button type="button" role="tab" id="t-charge" aria-controls="charge" data-tab="charge">Charge and buses</button><button type="button" role="tab" id="t-safety" aria-controls="safety" data-tab="safety">Safety or time?</button><button type="button" role="tab" id="t-means" aria-controls="means" data-tab="means">What it means</button></div>
 </header>
 <div id="later" role="tabpanel" aria-labelledby="t-later" hidden>
 <div class="fc">
@@ -185,7 +191,7 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <section><h2>Compare the prices</h2><p class="note">The forecast stays small, so try a bigger service. Traffic results are from our rush-hour model, for weekday mornings.</p>
 <div class="bar" id="csizes" role="group" aria-label="How much of all driving is robotaxis"></div>
 <div class="scroll"><table class="n"><thead><tr><th>Price per mile</th><th>Raised a year</th><th>Bus hours</th><th>More Metro service</th><th>Rush-hour delay</th><th>Robotaxi commutes lost</th></tr></thead><tbody id="ccompare"></tbody></table></div>
-<p class="note" id="cnote"></p></section>
+<p class="note" id="cnote"></p><p class="note">A charge also affects crashes. The <a href="#safety">Safety or time?</a> tab weighs the two.</p></section>
 <section class="calc"><h2>The calculations</h2><table class="work"><thead><tr><th>Step</th><th>How it is worked out</th><th>Result</th></tr></thead><tbody id="cwork"></tbody></table></section>
 <section><h2>Before you rely on this</h2><ul>
 <li><b>These are what-ifs, not a budget.</b> The number of robotaxis decides nearly everything, and no one knows it. Paid driverless rides aren't legal here yet.</li>
@@ -194,6 +200,30 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <li><b>The money may not be free to spend on buses.</b> It takes a new state law, and a bill filed for 2027 would limit mileage charges on highways to highway uses.</li>
 <li><b>Bus costs are averages.</b> Bus bases, chargers and hiring are left out. New service usually takes time to fill.</li>
 <li><a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/analysis/robotaxi-charge-revenue">Sources and full write-up</a>, and <a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/questions/robotaxi-congestion-charge-and-shuttles">how the charge would work</a></li></ul></section>
+</div>
+<div id="safety" role="tabpanel" aria-labelledby="t-safety" hidden>
+<div class="fc">
+<div>
+<section style="padding-top:0"><h2>How many robotaxis</h2><p class="note">These are the two sizes we ran in the traffic model.</p><div class="bar" id="ssize" role="group" aria-label="Robotaxis as a share of car trips"></div>
+<div id="sset"></div><button type="button" id="shigh"></button> <button type="button" id="sreset">Reset this tab</button><p class="note" style="margin-top:8px">The independent study covers city streets only. Turn this off to treat robotaxis as no safer than people on highways.</p></section>
+</div>
+<div>
+<div class="answer" aria-live="polite"><p id="sL"></p><b id="sA"></b><p id="sN"></p></div>
+<p class="pick">What to count as the gain</p><div class="bar" id="scount" role="group" aria-label="What to count as the gain"></div><p class="note" id="sabout"></p>
+<h2>What each price gains and gives up</h2><p class="note">Dollars a year against no charge, on weekday mornings. Fewer robotaxi rides clear the roads, but more people drive themselves, and people crash more. Choose a price for its details.</p>
+<div class="two-keys"><span id="sk1"></span><span>Crash costs added</span></div><div id="strade" role="group" aria-label="Prices"></div>
+<section><h2 id="spH"></h2><div class="scroll"><table class="n"><thead><tr><th>Each year</th><th>Against no charge</th><th>Against no robotaxis</th></tr></thead><tbody id="speople"></tbody></table></div><p class="note">Waymo hasn't driven enough to measure deaths. We assume it cuts them as much as injuries.</p></section>
+</div>
+</div>
+<section class="calc"><h2>The calculations</h2><table class="work"><thead><tr><th>Step</th><th>How it is worked out</th><th>Result</th></tr></thead><tbody id="swork"></tbody></table></section>
+<section><h2>Before you rely on this</h2><ul>
+<li><b>Highways are the biggest gap.</b> No independent study covers driverless cars there, and California barred Waymo from freeways in November 2026.</li>
+<li><b>The safety record is Waymo's.</b> Nothing here shows that Tesla or Zoox is as safe. We found no crash results for Seattle's rain and hills.</li>
+<li><b>We use the average local crash.</b> Rush-hour crashes are probably less deadly than late-night ones, which would shrink the safety side.</li>
+<li><b>Weekday mornings only.</b> Nights and weekends have less delay to save, so a charge has a weaker case then.</li>
+<li><b>Prices close together are ties.</b> The model can't separate 20¢, 25¢ and 35¢ with confidence.</li>
+<li><b>What the money buys is left out,</b> including more bus service. The charge itself counts as money returned to the public.</li>
+<li><a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/analysis/robotaxi-safety-vs-delay">Sources and full write-up</a></li></ul></section>
 </div>
 <div id="means" role="tabpanel" aria-labelledby="t-means" hidden>
 <div class="answer"><p>If driverless cars spread in Seattle, the likeliest first step is</p><b>from two cars to one, not zero</b><p>That's what the costs suggest. It isn't a prediction or a recommendation yet.</p></div>
@@ -295,6 +325,7 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <script src="own.js"></script>
 <script src="private.js"></script>
 <script src="charge.js"></script>
+<script src="safety.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -715,14 +746,72 @@ function setCharge(id, v, typing) {
   if (id === "rush") fees.day = Math.min(fees.day, 100 - fees.rush); if (id === "day") fees.rush = Math.min(fees.rush, 100 - fees.day);
   save(); drawCharge(typing);
 }
-const TABS = { now: "t-now", later: "t-later", own: "t-own", private: "t-private", charge: "t-charge", means: "t-means" };
+// --- safety against delay. id, label, before, after, min, max, step (0: no slider), help, [value, who]
+const SFIELDS = [
+  ["How safe robotaxis are", 0, [
+    ["injury", "Fewer crashes with injuries", "", "%", 0, 100, 1, "Per mile, against people.", [[81, "independent study of Waymo"], [68, "its low end"], [89, "its high end"], [84, "Waymo's own figure"]]],
+    ["damage", "Fewer crashes with no injury", "", "%", 0, 100, 1, "", [[63, "same study"], [51, "low end"], [73, "high end"]]],
+  ]],
+  ["What time and lives are worth", 0, [
+    ["hour", "An hour of someone's time", "$", "", 0, 100, .1, "Commuters' own gains use the traffic model's value, so this moves them less.", [[19.4, "federal figure"], [38.8, "twice that"]]],
+    ["fatal", "Cost of a fatal crash", "$", "", 0, 30000000, 100000, "", [[12894000, "North Carolina, on a federal method"], [0, "leave out deaths"]]],
+  ]],
+  ["Other assumptions", 0, [
+    ["prevents", "Crashes one less car prevents", "", "", 1, 2, .05, "1 splits each crash across all driving. 1.65 means a car taken off the road prevents every crash it would have been in.", [[1, "our starting point"], [1.65, "vehicles in each serious local crash"]]],
+    ["people", "People in each car", "", "", 1, 3, .1, "Empty robotaxis count as nobody.", []],
+  ]],
+];
+const SALL = SFIELDS.flatMap(g => g[2]);
+$("sset").innerHTML = fieldsets(SFIELDS, "s");
+let safe = { ...SAFE };
+const mil = v => `${v < -5e4 ? "−" : ""}$${num(Math.abs(v) / 1e6, Math.abs(v) < 9.95e6 ? 1 : 0)}M`, words = v => mil(Math.abs(v)).replace("M", " million");
+function drawSafety(typing) {
+  for (const [id, , , , , , step] of SALL) {
+    if ("s-" + id !== typing) $("s-" + id).value = +(+safe[id]).toFixed(2);
+    if (step) $(`s-${id}-r`).value = safe[id];
+  }
+  for (const b of document.querySelectorAll("[data-s]")) b.setAttribute("aria-pressed", Math.abs(safe[b.dataset.s] - b.dataset.v) < 1e-9);
+  $("ssize").innerHTML = [[5, "5% of car trips"], [30, "30%"]].map(([v, l]) => `<button type="button" data-size="${v}" aria-pressed="${v === safe.size}">${l}</button>`).join("");
+  $("scount").innerHTML = [["all", "Everything travelers gain"], ["delay", "Delay only"]].map(([v, l]) => `<button type="button" data-count="${v}" aria-pressed="${v === safe.count}">${l}</button>`).join("");
+  $("shigh").textContent = "As safe on highways as on streets"; $("shigh").setAttribute("aria-pressed", !!safe.highways);
+  const all = safe.count === "all", list = trade(safe), best = list.reduce((a, b) => b.net > a.net ? b : a), x = list.find(q => q.id === safe.price), c = perMile(safe), close = list.filter(q => q !== best && q.id !== "none" && best.net - q.net < Math.max(.06 * best.net, 5e5));
+  $("sabout").textContent = all ? "Time saved, plus being able to travel when you want, less the rides people give up. This is the fairer test, because a high price can cut delay just by stopping trips." : "Hours saved in traffic only. This ignores the rides people give up, so it favors higher prices.";
+  $("sk1").textContent = all ? "Time and trips gained" : "Delay saved";
+  $("sL").textContent = `With robotaxis at ${safe.size}% of car trips, the best price we tested is`;
+  $("sA").textContent = TRADE[best.id];
+  $("sN").textContent = best.id === "none" ? "Every charge we tested adds more in crash costs than it gains." : `It gains ${words(best.gain)} a year ${all ? "in time and trips" : "in time"} and ${best.crash >= 0 ? "adds" : "saves"} ${words(best.crash)} in crash costs.${close.length ? ` Close behind: ${close.map(q => TRADE[q.id].replace("Live, ", "").replace("Flat", "flat")).join(", ")}.` : ""}`;
+  const top = Math.max(...list.flatMap(q => [q.gain, q.crash]), 1);
+  $("strade").innerHTML = list.filter(q => q.id !== "none").map(q => `<button type="button" data-price="${q.id}" aria-pressed="${q === x}"${q === best ? ' class="top"' : ""}><span>${TRADE[q.id]}</span><div>${[q.gain, q.crash].map(v => `<i style="--w:${Math.max(0, 100 * v / top)}%">${mil(v)}</i>`).join("")}</div><b>${mil(q.net)} net</b></button>`).join("");
+  $("spH").textContent = `${TRADE[x.id]}, in people and dollars`;
+  const t = x.today, n = v => num(Math.abs(v), Math.abs(v) < 9.95 ? 1 : 0), more = v => Math.abs(v) < .05 ? "no change" : `${n(v)} ${v > 0 ? "more" : "fewer"}`, hrs = v => `${num(Math.abs(v) / 1e6, 1)} million ${v > 0 ? "fewer" : "more"}`, bill = v => `${words(v)} ${v > 0 ? "more" : "less"}`;
+  $("speople").innerHTML = [["Hours stuck in traffic", hrs(x.hours), hrs(t.hours)], ["Fatal crashes", more(x.fatal), more(-t.fatal)], ["Serious-injury crashes", more(x.serious), more(-t.serious)], ["Cost of delay", bill(-x.delay), bill(-t.delay)], ["Cost of crashes", bill(x.crash), bill(-t.crash)]].map(q => `<tr>${q.map(v => `<td>${v}</td>`).join("")}</tr>`).join("");
+  const r = TRAFFIC[safe.size][x.id], o = TRAFFIC[safe.size].none, cents = v => num(100 * v, 1) + "¢", mm = v => `${(Math.abs(v) / 1e6).toFixed(2)} million`;
+  $("swork").innerHTML = [
+    ["A mile driven by a person", `Every crash in the three counties in 2023, times its cost, ÷ ${num(ALL_MILES / 1e9, 1)} billion miles${safe.prevents !== 1 ? ` × ${num(safe.prevents, 2)}` : ""}`, `${cents(c.person)} in crashes`],
+    ["A mile driven by a robotaxi", `${num(safe.injury, 0)}% less for injuries and ${num(safe.damage, 0)}% less for the rest`, `${cents(c.robot)} in crashes`],
+    ["Robotaxi miles each morning", `${mm(o[0])} with no charge, ${mm(r[0])} at this price`, r === o ? "No change" : `${mm(r[0] - o[0])} fewer`],
+    ["Everyone else's miles", `${mm(o[2])}, then ${mm(r[2])}`, r === o ? "No change" : `${mm(r[2] - o[2])} more`],
+    ["Crash costs added", `Both changes × their cost a mile × ${MORNINGS} mornings${safe.highways ? "" : ". Robotaxis' highway miles cost the same as a person's"}`, mil(x.crash)],
+    ["Delay saved", `${num(x.hours / 1e6, 2)} million hours × ${usd(safe.hour, 2)}`, mil(x.delay)],
+    ...(all ? [["Time and trips gained", "The traffic model's measure for commuters, with the charge returned, plus other drivers' time", mil(x.travel)]] : []),
+    ["Net", `${all ? "Time and trips gained" : "Delay saved"} − crash costs added`, mil(x.net)],
+  ].map(q => `<tr>${q.map(v => `<td>${v}</td>`).join("")}</tr>`).join("");
+}
+function setSafety(id, v, typing) {
+  const f = SALL.find(x => x[0] === id);
+  if (!f || v === "" || !Number.isFinite(+v)) return;
+  safe[id] = Math.max(f[4], Math.min(f[5], +v));
+  save(); drawSafety(typing);
+}
+const TABS = { now: "t-now", later: "t-later", own: "t-own", private: "t-private", charge: "t-charge", safety: "t-safety", means: "t-means" };
 function show() {
-  const on = { "#forecast": "later", "#own": "own", "#private": "private", "#charge": "charge", "#means": "means" }[location.hash] || "now";
+  const on = { "#forecast": "later", "#own": "own", "#private": "private", "#charge": "charge", "#safety": "safety", "#means": "means" }[location.hash] || "now";
   for (const [id, tab] of Object.entries(TABS)) { $(id).hidden = id !== on; $(tab).setAttribute("aria-selected", id === on); $(tab).setAttribute("aria-pressed", id === on); }
   if (on === "later") drawForecast();
   if (on === "own") drawOwn();
   if (on === "private") drawPrivate();
   if (on === "charge") drawCharge();
+  if (on === "safety") drawSafety();
 }
 function set(id, v, typing) {
   const f = FIELDS.find(x => x[0] === id);
@@ -730,7 +819,7 @@ function set(id, v, typing) {
   state[id] = Math.max(f[4], Math.min(f[5], +v));
   save(); draw(typing);
 }
-function save() { try { localStorage.setItem("taxi-cost", JSON.stringify({ ...state, plan, own: mine, drive, fees })); } catch {} }
+function save() { try { localStorage.setItem("taxi-cost", JSON.stringify({ ...state, plan, own: mine, drive, fees, safe })); } catch {} }
 function load(d) {
   if (!d || !START[d.start]) return;
   state = { start: d.start, ...START[d.start] };
@@ -741,6 +830,9 @@ function load(d) {
   fees = { ...FEES };
   for (const [id, , , , min, max] of CALL) if (Number.isFinite(d.fees?.[id])) fees[id] = Math.max(min, Math.min(max, d.fees[id]));
   if (DESIGNS[d.fees?.design]) fees.design = d.fees.design; if (d.fees?.buy === 0) fees.buy = 0;
+  safe = { ...SAFE };
+  for (const [id, , , , min, max] of SALL) if (Number.isFinite(d.safe?.[id])) safe[id] = Math.max(min, Math.min(max, d.safe[id]));
+  if (TRAFFIC[d.safe?.size]) safe.size = d.safe.size; if (TRADE[d.safe?.price]) safe.price = d.safe.price; if (d.safe?.count === "delay") safe.count = "delay"; if (d.safe?.highways === 0) safe.highways = 0;
   const q = d.plan;
   if (q && PATHS[q.path]) {
     plan = { path: q.path, unit: UNIT[q.unit] ? q.unit : "perDriven", ...PATHS[q.path] };
@@ -764,6 +856,12 @@ $("pset").addEventListener("click", e => { const b = e.target.closest("[data-p]"
 $("pcars").addEventListener("click", e => { const k = e.target.dataset.car; if (k) { const at = $("pcases").querySelector("[aria-pressed=true]")?.dataset.case || "middle"; Object.assign(drive, { car: k }, CARS[k].cases[at]); save(); drawPrivate(); $("pcars").querySelector(`[data-car=${k}]`).focus(); } });
 $("pcases").addEventListener("click", e => { const k = e.target.dataset.case; if (k) { Object.assign(drive, CARS[drive.car].cases[k]); save(); drawPrivate(); $("pcases").querySelector(`[data-case=${k}]`).focus(); } });
 $("preset").addEventListener("click", () => { drive = { car: "cybercab", ...DRIVE, ...CARS.cybercab.cases.middle }; save(); drawPrivate(); });
+$("sset").addEventListener("input", e => { const m = e.target.id.match(/^s-(\w+?)(-r)?$/); if (m) setSafety(m[1], e.target.value, m[2] ? null : e.target.id); });
+$("sset").addEventListener("change", () => drawSafety());
+$("sset").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) setSafety(b.dataset.s, b.dataset.v); });
+for (const [box, key] of [["ssize", "size"], ["scount", "count"], ["strade", "price"]]) $(box).addEventListener("click", e => { const k = e.target.closest("button")?.dataset[key]; if (k) { safe[key] = key === "size" ? +k : k; save(); drawSafety(); $(box).querySelector(`[data-${key}="${k}"]`).focus(); } });
+$("shigh").addEventListener("click", () => { safe.highways = safe.highways ? 0 : 1; save(); drawSafety(); });
+$("sreset").addEventListener("click", () => { safe = { ...SAFE }; save(); drawSafety(); });
 $("cset").addEventListener("input", e => { const m = e.target.id.match(/^c-(\w+?)(-r)?$/); if (m) setCharge(m[1], e.target.value, m[2] ? null : e.target.id); });
 $("cset").addEventListener("change", () => drawCharge());
 $("cset").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) setCharge(b.dataset.c, b.dataset.v); });
@@ -781,7 +879,7 @@ const sized = new ResizeObserver(plot); sized.observe($("plot"));
 const sizedOwn = new ResizeObserver(plotOwn); sizedOwn.observe($("lines"));
 const sizedCharge = new ResizeObserver(plotCharge); sizedCharge.observe($("cbars"));
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ ...state, plan, own: mine, drive, fees }));
+hot?.snapshot?.(() => ({ ...state, plan, own: mine, drive, fees, safe }));
 try { load(JSON.parse(localStorage.getItem("taxi-cost"))); } catch {}
 draw(); show();
 if (hot?.ready) hot.ready(d => { load(d); draw(); }); else if (hot?.data) { load(hot.data); draw(); }
