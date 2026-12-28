@@ -1,6 +1,6 @@
 // What Seattle households would find cheapest as driverless cars spread, and what would shift the choice.
 // Run from the repository folder (needs only Node): node library/analysis/seattle-household-car-choices/choices.mjs
-// Run the fleet-vs-ownership compare.mjs first. Writes households.csv, transit_plus_rides.csv and tipping_points.csv beside this file and prints the rest.
+// Run the fleet-vs-ownership compare.mjs first. Writes households.csv, transit_plus_rides.csv, tipping_points.csv, local_car_costs.csv and seattle_extra.csv beside this file and prints the rest.
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 const lib = new URL("../../", import.meta.url), here = new URL("./", import.meta.url), require = createRequire(import.meta.url), app = "visualizations/driverless-taxi-cost-calculator/app/";
@@ -18,11 +18,17 @@ const TRIP = +csv("datasets/nhts-2022-car-annual-miles/driving_speed.csv")[0].av
 // the average car and each ride, from the fleet-vs-ownership analysis (run its compare.mjs first)
 const year = csv("analysis/driverless-fleet-vs-ownership/yearly_cost.csv"), at = m => +year.find(r => +r.miles === m).own_average_car;
 // Local insurance: what Washington drivers spend, times how much more Seattle is quoted than the state, less the national spending already in the average car's cost.
-const C = Object.fromEntries(csv("datasets/seattle-car-insurance-and-parking-costs/costs.csv").map(r => [r.key, +r.value]));
+const C = Object.fromEntries(csv("datasets/seattle-car-costs/costs.csv").map(r => [r.key, +r.value]));
 const median = l => { const a = [...l].sort((x, y) => x - y), n = a.length >> 1; return a.length % 2 ? a[n] : (a[n - 1] + a[n]) / 2; };
 const over = ["iq", "nw", "ins", "mg"].map(k => C[k + "_seattle"] / C[k + "_wa"]), insurance = C.wa_spend_2024 * median(over), extra = insurance - C.us_spend_2024;
 const PARK = median(["cityline", "lightbox", "kennedy", "fifteen", "jack"].map(k => C[k])); // dollars a month at five apartment buildings
-const car = { fixed: at(0) + extra, mile: (at(15000) - at(0)) / 15000 }, pass = +year[0].ride_transit_pass;
+// Local taxes and gas. LIST is our assumption: what the average Seattle car listed for when new.
+const LIST = 30000, perCar = C.us_license_taxes / F.us_vehicles, flat = C.tab_license + C.tab_filing + C.tab_service + C.tab_weight + C.tab_seattle, salesTax = C.sales_tax + C.sales_tax_car;
+const ages = csv("datasets/seattle-car-costs/car_ages.csv").find(r => r.place === "Seattle" && r.year === "2023"), schedule = csv("datasets/seattle-car-costs/car_tab_schedule.csv").map(r => +r.share_of_list_price);
+const gas = y => csv("datasets/seattle-car-costs/gas_prices.csv").find(r => r.year === y), usMiles = F.us_miles / F.us_vehicles, usGas = F.bls_gas / F.bls_vehicles / usMiles;
+const tabs = flat + C.rta * LIST * ages.average_share_of_list_price_taxed, spend = F.bls_purchase / F.bls_vehicles / (1 + C.us_sales_tax); // buying, before tax
+const add = { insurance: extra, "car tabs": tabs - perCar, "sales tax": spend * (salesTax - C.us_sales_tax) }, addGas = usGas * (gas("2024").seattle_over_us - 1);
+const us = { fixed: at(0), mile: (at(15000) - at(0)) / 15000 }, car = { fixed: us.fixed + Object.values(add).reduce((a, x) => a + x), mile: us.mile + addGas }, pass = +year[0].ride_transit_pass;
 const RIDES = { "Waymo's published fare": "ride_fare_today", "At cost today": "ride_cost_today", "At cost in 2035 middle path": "ride_cost_2035_middle", "At cost in 2035 fast path": "ride_cost_2035_fast" };
 const price = Object.fromEntries(Object.entries(RIDES).map(([n, c]) => [n, +year.at(-1)[c] / 15000]));
 
@@ -46,9 +52,30 @@ for (const [what, parking, onRides, onCars] of [["Nothing changes", 0, 0, 0], [`
   tip.push({ change: what, ...Object.fromEntries([["at_waymo_fare", "Waymo's published fare", START.waymo], ["at_cost_2035_middle", "At cost in 2035 middle path", later]].map(([k, n, s]) => [k, Math.round((car.fixed + 12 * parking) / (price[n] + onRides * empties(s) - car.mile - onCars))])) });
 save("tipping_points.csv", tip);
 
+// --- a new car and a Cybercab in Seattle: the private-car analysis's middle case with local insurance, taxes and gas. AAA's basis: five years, 15,000 miles a year
+const lines = csv("analysis/private-self-driving-car-cost/line_by_line.csv"), kept = schedule.slice(0, 5).reduce((a, x) => a + x) / 5, gasUp = gas("2026").seattle / 4.152; // AAA priced gas at $4.152 a gallon
+const insureUp = insurance / C.us_spend_2024, taxes = (price, more = 0) => salesTax * price / 5 + C.rta * price * kept + flat + more, evFees = F.wa_ev_fee + F.wa_ev_fee_2, here_ = [];
+for (const [name, scenario, price, more] of [["Standard new car", "AAA", F.aaa_price, 0], ["Tesla Cybercab", "middle", F.cybercab_price, evFees]]) {
+  let a = 0, b = 0;
+  for (const l of lines.filter(l => l.car === name && l.case === scenario && l.line !== "Total")) {
+    const n = +l.dollars_a_year, x = l.line === "Insurance" ? n * insureUp : l.line === "Taxes and registration" ? taxes(price, more) : l.line === "Fuel or charging" && !more ? n * gasUp : n;
+    a += n; b += x; here_.push({ car: name, line: l.line, national: n, seattle: Math.round(x) });
+  }
+  here_.push({ car: name, line: "Total", national: a, seattle: Math.round(b) });
+}
+const avgRow = (line, n, x) => here_.push({ car: "Average car at 7500 miles", line, national: Math.round(n), seattle: Math.round(x) });
+avgRow("Total", us.fixed + us.mile * 7500, car.fixed + car.mile * 7500);
+save("local_car_costs.csv", here_);
+// what Seattle adds to each car on the calculator's "Own or ride" tab: dollars a year, and dollars a mile for gas
+const gap = (name, test) => here_.filter(r => r.car === name && test(r.line)).reduce((a, r) => a + r.seattle - r.national, 0), byMile = l => l === "Fuel or charging";
+save("seattle_extra.csv", [{ car: "Average car", extra_a_year: Math.round(car.fixed - us.fixed), extra_a_mile: addGas.toFixed(3) },
+  ...["Standard new car", "Tesla Cybercab"].map(n => ({ car: n, extra_a_year: Math.round(gap(n, l => !byMile(l) && l !== "Total")), extra_a_mile: (gap(n, byMile) / 15000).toFixed(3) }))]);
+
 console.log(`Seattle: ${all} households; none ${(100 * F.seattle_no_car / all).toFixed(0)}%, one ${(100 * F.seattle_one_car / all).toFixed(0)}%, two or more ${(100 * two / all).toFixed(0)}% (${two})`);
 console.log(`insurance: Seattle over Washington ${over.map(x => x.toFixed(2)).join(", ")}, middle ${median(over).toFixed(3)}; $${Math.round(insurance)} a car (${over.map(x => Math.round(C.wa_spend_2024 * x)).sort().join(", ")}), $${Math.round(extra)} over the US figure; parking $${PARK} a month`);
-console.log(`average car $${car.fixed} + $${car.mile.toFixed(3)} a mile; at Seattle's ${miles("Any car")} miles $${Math.round(car.fixed + car.mile * miles("Any car"))}`);
+console.log(`added to the average car a year: ${Object.entries(add).map(([k, x]) => `${k} $${Math.round(x)}`).join(", ")}; gas $${addGas.toFixed(3)} a mile (at 2026 prices $${(usGas * (gas("2026").seattle / gas("2024").us - 1)).toFixed(3)}); tabs $${Math.round(tabs)} against $${Math.round(perCar)}; $${LIST - 1e4} to $${LIST + 1e4} list price: $${[-1e4, 1e4].map(d => Math.round(tabs + C.rta * d * ages.average_share_of_list_price_taxed)).join(" to $")}`);
+console.log(`first-year tabs on a new car $${Math.round(flat + C.rta * F.aaa_price)}, sales tax $${Math.round(salesTax * F.aaa_price)} at ${(100 * salesTax).toFixed(2)}%`); console.table(here_);
+console.log(`average car: US $${us.fixed} + $${us.mile.toFixed(3)}, Seattle $${Math.round(car.fixed)} + $${car.mile.toFixed(3)} a mile; at Seattle's ${miles("Any car")} miles $${Math.round(car.fixed + car.mile * miles("Any car"))}`);
 console.table(local); console.table(mix); console.table(tip);
 for (const [n, p] of Object.entries(price)) { const m = car.fixed / (p - car.mile); console.log(`  ${n}: $${p.toFixed(2)}; even at ${Math.round(m)} miles; ${(100 * share(m, "share_of_cars")).toFixed(0)}% of least-used second cars go less (national), with ${(100 * share(m, "share_of_miles")).toFixed(0)}% of those cars' miles; ${Math.round(two * share(m, "share_of_cars"))} Seattle homes if they match`); }
 console.log(`miles on the road per mile aboard: ${empties(START.waymo).toFixed(2)} for ${TRIP}-mile trips, ${(100 / (100 - START.waymo.empty)).toFixed(2)} for ${START.waymo.trip}-mile trips; 2035 middle ${empties(later).toFixed(2)}, ${(100 / (100 - later.empty)).toFixed(2)}`);

@@ -1,5 +1,7 @@
 // Own a car or pay by the ride: yearly cost of each way to travel, by miles a year. index.html and verify.mjs use this file.
 // Starting values are rounded from the fleet-vs-ownership analysis; verify.mjs checks them and the results against its tables.
+// the same car costs with Seattle insurance, gas, car tabs and sales tax
+const SEATTLE = { avgYear: 4210, avgMile: 0.276, newYear: 8190, newMile: 0.419, cyberYear: 10870, cyberMile: 0.275 };
 const OWN = {
   miles: 11300, people: 1, trip: 11.45, mph: 29.2,
   avgYear: 3695, avgMile: 0.24, newYear: 7200, newMile: 0.38, cyberYear: 10085, cyberMile: 0.275, parking: 0,
@@ -39,4 +41,4 @@ function cheaper(x, y) {
   return { when: a > 0 ? "below" : "above", miles: a / b };
 }
 
-if (typeof module !== "undefined") module.exports = { OWN, ownOrRide, total, cheaper };
+if (typeof module !== "undefined") module.exports = { OWN, SEATTLE, ownOrRide, total, cheaper };

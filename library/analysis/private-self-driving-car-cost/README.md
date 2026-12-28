@@ -94,7 +94,7 @@ Most of the extra is the equipment losing value. The low case shows it could cos
 Wadud adds up every yearly cost of a car, then changes the lines self-driving affects. We keep his method and use US prices. A later study of UK cars (Wadud and Mattioli, 2021) found that once self-driving is common, a private self-driving car would be the cheapest choice for 42% of cars, counting time, and an ordinary car for 25%.
 
 - **Charging at home would be cheap in Seattle.** At City Light's 13 cents a kilowatt-hour, a Cybercab would cost about 2 cents a mile, against 7 at a fast charger.
-- **Washington's electric car fees are included.** Seattle's sales tax and car tab taxes are not; we use AAA's national average for both cars. Neither is Seattle's [higher insurance](../../datasets/seattle-car-insurance-and-parking-costs/README.md), which would raise both. TODO: local tax and gas prices.
+- **Washington's electric car fees are included.** Seattle's sales tax and car tab taxes are not; we use AAA's national average for both cars. Neither are Seattle's higher insurance and gas prices. With all of them, a new car costs about $14,400 a year and the middle Cybercab $15,000, so the gap shrinks from about $1,350 to $550 ([worked out here](../seattle-household-car-choices/README.md)).
 - **The Cybercab can't be used here.** Private owners are limited to areas Tesla approves, reported in Texas and Florida.
 
 ## Limitations

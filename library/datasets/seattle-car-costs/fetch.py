@@ -1,15 +1,18 @@
-"""Build the three tables that come from public surveys. Needs only Python and 130 MB of space; about a minute.
+"""Build the tables that come from public surveys. Needs only Python and 130 MB of space; about a minute.
 
-    python library/datasets/seattle-car-insurance-and-parking-costs/fetch.py
+    python library/datasets/seattle-car-costs/fetch.py
 
 garage_prices.csv    average posted monthly price at pay lots and garages, by survey year and area, from PSRC's parking inventory (public ArcGIS service)
 parking_at_work.csv  share of Seattle residents and workers whose employer offers free or cheaper parking, from PSRC's household travel survey (same service)
 home_garages.csv     share of homes in the Seattle metro area that come with a garage or carport, from the 2023 American Housing Survey (Census Bureau)
+gas_prices.csv       average pump price of regular gas by year, from the Energy Information Administration's weekly survey, as republished by Kadoa (EIA refuses scripts)
+car_ages.csv         age of household cars in Seattle and the rest of the region, and the share of list price the state taxes, from PSRC's household travel survey
 Downloads stay in raw/ (not committed).
 """
 import csv
 import io
 import json
+import re
 import urllib.parse
 import urllib.request
 import zipfile
@@ -75,6 +78,35 @@ def work():
     save("parking_at_work.csv", out)
 
 
+def gas():
+    raw = RAW / "gas.csv"
+    if not raw.exists():
+        get = lambda url: urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read().decode()
+        raw.write_text(get(re.search(r'https://[^"]*fuel-gasoline\.csv', get("https://www.kadoa.com/energy-prices/fuel/gasoline/seattle"))[0]))
+    series = {"eia-pet:EMM_EPMR_PTE_NUS_DPG.W": "us", "eia-pet:EMM_EPMR_PTE_SWA_DPG.W": "washington", "eia-pet:EMM_EPMR_PTE_Y48SE_DPG.W": "seattle"}
+    weeks = {}
+    for r in csv.DictReader(raw.read_text().splitlines()):
+        if r["series_id"] in series:
+            weeks.setdefault(r["date"][:4], {}).setdefault(series[r["series_id"]], []).append((r["date"], float(r["value"])))
+    mean = lambda x: sum(v for _, v in x) / len(x)
+    save("gas_prices.csv", [{"year": y, "weeks": len(w["seattle"]), "last_week": max(w["seattle"])[0], **{a: f"{mean(w[a]):.3f}" for a in series.values()}, "seattle_over_us": f"{mean(w['seattle']) / mean(w['us']):.3f}"}
+                            for y, w in sorted(weeks.items()) if y >= "2015"])
+
+
+def ages():
+    taxed = [float(r["share_of_list_price"]) for r in csv.DictReader(open(HERE / "car_tab_schedule.csv", encoding="utf-8"))]
+    cars = rows("cars", "Household_Travel_Survey_Vehicles", "survey_year in (2023,2025)", "household_id,survey_year,year")
+    home = {h["household_id"]: h for h in rows("home_weights", "Household_Travel_Survey_Households", "survey_year in (2023,2025)", "household_id,home_jurisdiction,hh_weight")}
+    out = []
+    for place in ("Seattle", "Rest of the region"):
+        for year in (2023, 2025):
+            g = [(max(0, year - int(c["year"][:4])), home[c["household_id"]]["hh_weight"] or 0) for c in cars
+                 if c["survey_year"] == year and c["household_id"] in home and c["year"][:4].isdigit() and (home[c["household_id"]]["home_jurisdiction"] == "Seattle") == (place == "Seattle")]
+            w = sum(x for _, x in g)
+            out.append({"place": place, "year": year, "cars_in_survey": len(g), "average_age": f"{sum(a * x for a, x in g) / w:.1f}", "average_share_of_list_price_taxed": f"{sum(taxed[min(12, a)] * x for a, x in g) / w:.3f}"})
+    save("car_ages.csv", out)
+
+
 def homes():
     path = RAW / "ahs2023.zip"
     if not path.exists():
@@ -100,6 +132,5 @@ def homes():
 
 if __name__ == "__main__":
     RAW.mkdir(exist_ok=True)
-    garages()
-    work()
-    homes()
+    for table in (garages, work, gas, ages, homes):
+        table()

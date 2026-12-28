@@ -116,7 +116,7 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <div class="fc">
 <div>
 <section style="padding-top:0"><p class="note">Change anything. Robotaxi costs come from the first two tabs.</p>
-<div id="oset"></div><button type="button" id="oreset">Reset this tab</button></section>
+<div class="src" style="margin-bottom:14px"><button type="button" id="olocal" aria-pressed="false">Use Seattle car costs</button></div><p class="note">Car costs start at US averages. The button adds Seattle insurance, gas, car tabs and sales tax.</p><div id="oset"></div><button type="button" id="oreset">Reset this tab</button></section>
 </div>
 <div>
 <div class="answer" aria-live="polite"><p id="oL"></p><b id="oA"></b><p id="oN"></p></div>
@@ -163,23 +163,26 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 </div>
 <div id="means" role="tabpanel" aria-labelledby="t-means" hidden>
 <div class="answer"><p>If driverless cars spread in Seattle, the likeliest first step is</p><b>from two cars to one, not zero</b><p>That's what the costs suggest. It isn't a prediction or a recommendation yet.</p></div>
-<section style="padding-top:0"><h2>What households are likely to do</h2><table class="tell"><thead><tr><th>Household</th><th>Likely choice</th><th>Why</th></tr></thead><tbody><tr><td>Two or more cars<br>36% of Seattle</td><td data-l="Likely choice">Drop the least-used car</td><td data-l="Why">Rides beat it below 1,400 miles a year at Waymo's fare, or 4,400 at our 2035 cost.</td></tr>
-<tr><td>One car<br>45%</td><td data-l="Likely choice">Mostly keep it, unless they pay for parking</td><td data-l="Why">Their cars average about 7,500 miles a year, well above either point. Paying $230 a month to park makes it a toss-up at our 2035 cost.</td></tr>
+<section style="padding-top:0"><h2>What households are likely to do</h2><table class="tell"><thead><tr><th>Household</th><th>Likely choice</th><th>Why</th></tr></thead><tbody><tr><td>Two or more cars<br>36% of Seattle</td><td data-l="Likely choice">Drop the least-used car</td><td data-l="Why">Rides beat it below 1,600 miles a year at Waymo's fare, or 4,900 at our 2035 cost.</td></tr>
+<tr><td>One car<br>45%</td><td data-l="Likely choice">Mostly keep it, unless they pay for parking</td><td data-l="Why">Their cars average about 7,500 miles a year, well above either point. If they pay $230 a month to park, riding is slightly cheaper at our 2035 cost.</td></tr>
 <tr><td>No car<br>19%</td><td data-l="Likely choice">Ride more, and take transit a bit less</td><td data-l="Why">Transit is far cheaper, so they would pay for speed, late nights and bad weather.</td></tr>
-<tr><td>High mileage, and time is worth a lot</td><td data-l="Likely choice">Buy a self-driving car next time</td><td data-l="Why">It costs about $1,350 more a year than a new car, but buys back time.</td></tr>
+<tr><td>High mileage, and time is worth a lot</td><td data-l="Likely choice">Buy a self-driving car next time</td><td data-l="Why">It costs about $550 more a year than a new car at Seattle prices, but buys back time.</td></tr>
 </tbody></table>
-<p>Nationally, half of least-used second cars go under 4,400 miles a year. If Seattle's are alike, up to 67,000 homes could save money by dropping one at our 2035 cost, or 35,000 at Waymo's fare. Those are ceilings, not forecasts.</p></section>
-<section><h2>What a car costs in Seattle</h2><ul>
+<p>Nationally, 55% of least-used second cars go under 4,900 miles a year. If Seattle's are alike, up to 71,000 homes could save money by dropping one at our 2035 cost, or 36,000 at Waymo's fare. Those are ceilings, not forecasts.</p></section>
+<section><h2>What a car costs in Seattle</h2><p>The average car costs about <b>$6,280 a year</b> here at 7,500 miles, before parking. At US prices it would be $5,490.</p><ul>
 <li><b>Insurance: about $1,700 a year.</b> That's our estimate, likely $1,600 to $1,850. Seattle quotes run 15% to 30% above the state's.</li>
-<li><b>Parking: from almost nothing to $3,300 a year.</b> A street permit costs $95 for two years, where one is needed. Five apartment buildings charge $200 to $275 a month.</li>
+<li><b>Gas: about 30% above the US average.</b> It averaged $5.10 a gallon in 2026, against $3.83 nationally.</li>
+<li><b>Car tabs: about $290 a year for a typical car, $595 for a new one.</b> The US average is about $130. Most of the gap is Sound Transit's tax.</li>
+<li><b>Sales tax: 11.05% on a car.</b> That's about $4,350 on an average new one.</li>
+<li><b>Parking: from almost nothing to $3,300 a year.</b> A street permit costs $95 for two years, where one is needed. Five apartment buildings charge $200 to $275 a month. For homes that pay, this outweighs all the rest.</li>
 <li><b>Free parking is common at work.</b> 48% of Seattle residents who drive to work could park free there in 2023.</li></ul></section>
 <section><h2>What that means for the city</h2><ul>
-<li><b>Fewer cars doesn't mean less driving.</b> The cars people would drop carry few miles: about 10% of what second cars drive.</li>
+<li><b>Fewer cars doesn't mean less driving.</b> The cars people would drop carry few miles: about 11% of what second cars drive.</li>
 <li><b>Each ride adds empty miles.</b> One mile in a robotaxi puts 1.3 to 1.9 miles on the road.</li>
 <li><b>Owned self-driving cars could add more.</b> Households given chauffeurs to mimic owning one traveled 60% more miles and took 70% fewer transit trips.</li>
-<li><b>Change would be slow.</b> Once you own a car, another mile costs about 24¢, against $1.14 to $2.98 by robotaxi. People will probably decide when a car dies, a lease ends or they move.</li>
-<li><b>Transit makes going without a car possible.</b> For what a 7,500-mile car costs, one adult could buy a pass and take 20% of those miles by robotaxi at Waymo's fare, or 52% at our 2035 cost. Transit would have to cover the rest.</li></ul></section>
-<section><h2>What would shift the choice</h2><p class="note">Miles a year below which rides beat keeping the average car, at our 2035 cost. A longer bar means more homes could drop a car. The 20-cent fee is a what-if per mile, empty miles included.</p><div class="shift"><div class="r me"><span>Nothing changes</span><span>4,400 miles</span><i style="--w:59%"></i></div><div class="r"><span>Parking costs $230 a month</span><span>7,500 miles</span><i style="--w:100%"></i></div><div class="r"><span>20-cent fee on robotaxis only</span><span>3,400 miles</span><i style="--w:45%"></i></div><div class="r"><span>The same fee on all driving</span><span>4,100 miles</span><i style="--w:55%"></i></div><div class="r"><span>Parking charge and fee on all driving</span><span>7,000 miles</span><i style="--w:93%"></i></div></div>
+<li><b>Change would be slow.</b> Once you own a car, another mile costs about 28¢, against $1.14 to $2.98 by robotaxi. People will probably decide when a car dies, a lease ends or they move.</li>
+<li><b>Transit makes going without a car possible.</b> For what a 7,500-mile car costs, one adult could buy a pass and take 22% of those miles by robotaxi at Waymo's fare, or 58% at our 2035 cost. Transit would have to cover the rest.</li></ul></section>
+<section><h2>What would shift the choice</h2><p class="note">Miles a year below which rides beat keeping the average car, at our 2035 cost. A longer bar means more homes could drop a car. The 20-cent fee is a what-if per mile, empty miles included.</p><div class="shift"><div class="r me"><span>Nothing changes</span><span>4,900 miles</span><i style="--w:60%"></i></div><div class="r"><span>Parking costs $230 a month</span><span>8,100 miles</span><i style="--w:100%"></i></div><div class="r"><span>20-cent fee on robotaxis only</span><span>3,800 miles</span><i style="--w:46%"></i></div><div class="r"><span>The same fee on all driving</span><span>4,600 miles</span><i style="--w:57%"></i></div><div class="r"><span>Parking charge and fee on all driving</span><span>7,600 miles</span><i style="--w:94%"></i></div></div>
 <ul style="margin-top:14px"><li><b>A fee on robotaxis alone nudges people to keep their cars.</b> Charging all driving mostly avoids that.</li>
 <li><b>Paying for parking pushes harder the other way.</b> $230 a month is the middle price at five buildings we found. Seattle has made larger apartment buildings charge for parking apart from rent since 2018.</li></ul></section>
 <section><h2>What we don't know</h2><table class="tell"><thead><tr><th>Unknown</th><th>Why it matters</th><th>How to find out</th></tr></thead><tbody><tr><td>What people will do, not just what is cheapest</td><td data-l="Why it matters">Everything here rests on cost.</td><td data-l="How to find out">Compare car registrations before and after Waymo in Phoenix and San Francisco. Read studies of how households choose cars.</td></tr>
@@ -191,7 +194,7 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <tr><td>How far owned cars would drive empty</td><td data-l="Why it matters">It decides whether they need rules too.</td><td data-l="How to find out">There is one small experiment. Ask for data from Texas and Florida.</td></tr>
 </tbody></table></section>
 <section><h2>Next steps toward policy recommendations</h2><ol>
-<li><b>Finish the local numbers.</b> Insurance and parking are in. Add gas and local taxes, survey more apartment buildings on parking, and split results by income and household type.</li>
+<li><b>Finish the local numbers.</b> Insurance, parking, gas and car taxes are in. Survey more apartment buildings on parking, and split results by income and household type.</li>
 <li><b>Check cost against behavior.</b> Look at cities where Waymo has run longest, and at published models of car ownership.</li>
 <li><b>Run a mixed future in our traffic model.</b> We have tested robotaxis at 30% of cars, and every car driverless, but not robotaxis alongside some privately owned self-driving cars.</li>
 <li><b>Test each policy twice:</b> what it does to household choices, and what it does to traffic, transit and lower-income homes.</li>
@@ -209,6 +212,7 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <li><b>"Our 2035 cost" is not a fare.</b> It is the forecast's middle path, before profit and company overhead. Real fares would be higher.</li>
 <li><b>Our local miles are probably low.</b> The survey covers Monday to Thursday, and people forget trips.</li>
 <li><b>An old, paid-off second car</b> costs less to keep than the average car we use, so fewer homes would drop one.</li>
+<li><b>Car tabs rest on a guess:</b> that the typical Seattle car listed for $30,000 when new. Repairs, car prices and loan interest are still US averages.</li>
 <li>These numbers are fixed. They don't change when you edit the other tabs.</li>
 <li><a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/analysis/seattle-household-car-choices">Sources and full write-up</a>, and <a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/questions/autonomous-vehicle-policy">our wider policy proposal</a></li></ul></section>
 </div>
@@ -391,7 +395,7 @@ const OFIELDS = [
     ["mph", "Average speed", "", "mph", 5, 60, 0.1, "", [[29.2, "US average by car"], [20, "short city trips, our guess"]]],
   ]],
   ["Owning a car", 1, [
-    ["avgYear", "Average car, fixed cost a year", "$", "", 0, 30000, 0, "", [[3695, "US"], [3952, "with Seattle insurance"]]], ["avgMile", "Average car, each mile", "$", "", 0, 3, 0],
+    ["avgYear", "Average car, fixed cost a year", "$", "", 0, 30000, 0], ["avgMile", "Average car, each mile", "$", "", 0, 3, 0],
     ["newYear", "New car, fixed cost a year", "$", "", 0, 40000, 0], ["newMile", "New car, each mile", "$", "", 0, 3, 0],
     ["cyberYear", "Cybercab, fixed cost a year", "$", "", 0, 60000, 0], ["cyberMile", "Cybercab, each mile", "$", "", 0, 3, 0],
     ["parking", "Parking a month", "$", "", 0, 1000, 0, "", [[0, "free"], [230, "five Seattle apartment buildings"], [271, "central Seattle garages, 2022"]]],
@@ -417,6 +421,7 @@ const LOOK = { avg: ["--ink", 3], new: ["--ink", 1.5], cyber: ["--ink", 1.5, "6 
 const stroke = id => `stroke="var(${LOOK[id][0]})" stroke-width="${LOOK[id][1]}"${LOOK[id][2] ? ` stroke-dasharray="${LOOK[id][2]}"` : ""} fill="none"`;
 const num = (v, d = 1) => v.toLocaleString("en-US", { maximumFractionDigits: d }), round = m => num(m < 10000 ? Math.round(m / 10) * 10 : Math.round(m / 100) * 100);
 let own;
+const inSeattle = () => Object.keys(SEATTLE).every(k => Math.abs(mine[k] - SEATTLE[k]) < 1e-9);
 
 function drawOwn(typing) {
   for (const [id, , , , , , step] of OALL) {
@@ -424,6 +429,7 @@ function drawOwn(typing) {
     if (step) $(`o-${id}-r`).value = mine[id];
   }
   for (const b of document.querySelectorAll("[data-o]")) b.setAttribute("aria-pressed", Math.abs(mine[b.dataset.o] - b.dataset.v) < 1e-9);
+  $("olocal").setAttribute("aria-pressed", inSeattle());
   const later = forecast(state, plan).at(-1).s;
   own = ownOrRide(mine, state, later);
   const o = mine, m = o.miles, L = own.list, avg = L[0], miles = num(m, 0) + " miles", p = n => usd(n, 2), sorted = L.slice().sort((a, b) => total(a, m) - total(b, m)), real = sorted.filter(x => !["now", "then", "cyber"].includes(x.id)), best = real[0]; // no one can buy a ride at cost, or a Cybercab for use here
@@ -446,7 +452,7 @@ function drawOwn(typing) {
     bus: `${p(o.fare)} fare${each} ÷ ${num(o.ride)} miles, the average trip`,
     pass: `${p(o.pass)} × 12 months${each}. Beats single fares above ${o.fare ? num(o.pass / o.fare, 0) + " rides a month" : "no number of rides"}.`,
   };
-  const when = x => { if (x === avg) return ""; const c = cheaper(x, avg); return c.when === "always" ? "At any mileage" : c.when === "never" ? "Never" : `${c.when === "below" ? "Below" : "Above"} ${round(c.miles)} miles`; };
+  const when = x => { if (x === avg) return ""; const c = cheaper(x, avg); return c.when === "always" ? "At any mileage" : c.when === "never" || (c.when === "above" && c.miles > 1e5) ? "Never" : `${c.when === "below" ? "Below" : "Above"} ${round(c.miles)} miles`; };
   $("owork").innerHTML = L.map(x => `<tr><td>${x.name}</td><td>${how[x.id]}</td><td>${x.id === "pass" ? "$0.00" : p(x.mile)}</td><td>${usd(total(x, m), 0)}</td><td>${when(x)}</td></tr>`).join("");
   plotOwn();
 }
@@ -596,6 +602,7 @@ $("fset").addEventListener("change", () => drawForecast());
 $("oset").addEventListener("input", e => { const m = e.target.id.match(/^o-(\w+?)(-r)?$/); if (m) setOwn(m[1], e.target.value, m[2] ? null : e.target.id); });
 $("oset").addEventListener("change", () => drawOwn());
 $("oset").addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (b) setOwn(b.dataset.o, b.dataset.v); });
+$("olocal").addEventListener("click", () => { const from = inSeattle() ? OWN : SEATTLE; for (const k in SEATTLE) mine[k] = from[k]; save(); drawOwn(); });
 $("oreset").addEventListener("click", () => { mine = { ...OWN }; save(); drawOwn(); });
 $("pset").addEventListener("input", e => { const m = e.target.id.match(/^p-(\w+?)(-r)?$/); if (m) setPrivate(m[1], e.target.value, m[2] ? null : e.target.id); });
 $("pset").addEventListener("change", () => drawPrivate());

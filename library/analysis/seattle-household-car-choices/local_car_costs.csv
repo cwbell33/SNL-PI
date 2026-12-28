@@ -1,0 +1,18 @@
+car,line,national,seattle
+Standard new car,Value lost,4422,4422
+Standard new car,Loan interest,1184,1184
+Standard new car,Taxes and registration,802,1414
+Standard new car,Insurance,2098,2474
+Standard new car,Fuel or charging,2595,3187
+Standard new car,Repairs and tires,1755,1755
+Standard new car,Self-driving subscription,0,0
+Standard new car,Total,12856,14436
+Tesla Cybercab,Value lost,4609,4609
+Tesla Cybercab,Loan interest,902,902
+Tesla Cybercab,Taxes and registration,836,1341
+Tesla Cybercab,Insurance,1558,1837
+Tesla Cybercab,Fuel or charging,1114,1114
+Tesla Cybercab,Repairs and tires,1602,1602
+Tesla Cybercab,Self-driving subscription,3588,3588
+Tesla Cybercab,Total,14209,14993
+Average car at 7500 miles,Total,5492,6282

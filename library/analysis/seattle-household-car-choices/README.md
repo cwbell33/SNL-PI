@@ -30,28 +30,42 @@ code: [choices.mjs]
 
 | Household | Share of Seattle | Likely choice | Why |
 | --- | --- | --- | --- |
-| Two or more cars | 36% | Drop the least-used car | Rides beat it below 1,400 miles a year at Waymo's fare, or 4,400 at our 2035 cost |
-| One car | 45% | Mostly keep it, unless they pay for parking | Their cars average about 7,500 miles a year, well above either point. At $230 a month for parking, it's a toss-up at our 2035 cost |
+| Two or more cars | 36% | Drop the least-used car | Rides beat it below 1,600 miles a year at Waymo's fare, or 4,900 at our 2035 cost |
+| One car | 45% | Mostly keep it, unless they pay for parking | Their cars average about 7,500 miles a year, well above either point. At $230 a month for parking, riding comes out slightly cheaper at our 2035 cost |
 | No car | 19% | Ride more, and take transit a bit less | Transit is far cheaper, so they would pay for speed, late nights and bad weather |
-| Drives a lot, values time highly | Part of the first two groups | Buy a self-driving car at the next replacement | It costs about $1,350 more a year than a new car, and buys back time |
+| Drives a lot, values time highly | Part of the first two groups | Buy a self-driving car at the next replacement | It costs about $550 more a year than a new car at Seattle prices, and buys back time |
 
-**How big could the first group be?** Nationally, about a quarter of least-used second cars go under 1,400 miles a year, and half under 4,400. If Seattle's are alike, that is about 35,000 homes at Waymo's fare and 67,000 at our 2035 cost. Those are ceilings on cost alone, not forecasts.
+**How big could the first group be?** Nationally, 28% of least-used second cars go under 1,600 miles a year, and 55% under 4,900. If Seattle's are alike, that is about 36,000 homes at Waymo's fare and 71,000 at our 2035 cost. Those are ceilings on cost alone, not forecasts.
 
 ### What a car costs in Seattle
 
 - **Insurance: about $1,700 a year.** That is our estimate, likely $1,600 to $1,850. Washington drivers spend about the US average, but Seattle quotes run 15% to 30% above the state's.
 - **Parking: from almost nothing to $3,300 a year.** A street permit costs $95 for two years, where one is needed. Five apartment buildings charge $200 to $275 a month. Central Seattle garages averaged $271 in 2022.
-- **So parking matters more.** Local insurance adds about $260 a year to the national average we used before. Paying $230 a month to park adds $2,760.
+- **Gas: about 30% above the US average.** It averaged $5.10 a gallon in 2026, against $3.83 nationally. At 2024 prices, which match our spending data, that adds about 4 cents a mile.
+- **Car tabs: about $290 a year for a typical car, and $595 for a new one.** The US average is about $130. Most of the gap is Sound Transit's tax, which falls as a car ages.
+- **Sales tax: 11.05% on a car,** about $4,350 on an average new one. Average US sales tax is 7.53%.
+
+| Average car, 7,500 miles a year | Dollars a year |
+| --- | --- |
+| At US prices | 5,490 |
+| Seattle insurance | +260 |
+| Seattle gas | +280 |
+| Seattle car tabs | +170 |
+| Seattle sales tax, spread out | +90 |
+| **At Seattle prices** | **6,280** |
+
+- **A new car costs about $1,600 more a year here:** $14,400 against $12,900, at 15,000 miles. A Cybercab costs about $800 more, because it needs no gas and is cheaper to insure and tax. That narrows its gap with a new car from about $1,350 to $550.
+- **Parking still matters most.** Everything local above adds about $790 a year. Paying $230 a month to park adds $2,760.
 
 ### Why change would be slow
 
-- **Owning is sticky.** Once you have a car, one more mile costs about 24 cents, against $1.14 to $2.98 in a robotaxi. People will probably decide when a car dies, a lease ends or they move.
-- **The rival to a car is transit plus some rides.** Take one adult in a one-car home who drives 7,500 miles a year. For the same money they could buy a transit pass and take 20% of those miles by robotaxi at Waymo's fare, or 52% at our 2035 cost. If they pay $230 a month to park, that rises to 32% and 84%. Transit would have to cover the rest.
+- **Owning is sticky.** Once you have a car, one more mile costs about 28 cents, against $1.14 to $2.98 in a robotaxi. People will probably decide when a car dies, a lease ends or they move.
+- **The rival to a car is transit plus some rides.** Take one adult in a one-car home who drives 7,500 miles a year. For the same money they could buy a transit pass and take 22% of those miles by robotaxi at Waymo's fare, or 58% at our 2035 cost. If they pay $230 a month to park, that rises to 35% and 91%. Transit would have to cover the rest.
 - **Rideshare didn't end ownership.** After Uber and Lyft arrived, vehicles per person rose 0.7% in US urban areas. Drivers buying cars may explain part of that.
 
 ### What it could mean for Seattle's streets
 
-- **Fewer parked cars, about as much driving.** Half of the least-used second cars go under 4,400 miles, but they carry only 10% of those cars' miles.
+- **Fewer parked cars, about as much driving.** Just over half of least-used second cars go under 4,900 miles, but they carry only 11% of those cars' miles.
 - **More miles for each trip.** Robotaxis drive between riders. By Waymo's California record, each mile aboard means 1.3 miles on the road for an 11.5-mile trip, and 1.9 for a 4.3-mile one.
 - **Owned self-driving cars could add more.** Sacramento households given chauffeurs to mimic owning one traveled 60% more miles and took 70% fewer transit trips.
 
@@ -61,11 +75,11 @@ Miles a year below which rides beat keeping the average car. A higher number mea
 
 | What changes | At Waymo's fare | At our 2035 cost |
 | --- | --- | --- |
-| Nothing | 1,400 | 4,400 |
-| Parking costs $230 a month | 2,400 | 7,500 |
-| 20-cent fee on robotaxis only | 1,300 | 3,400 |
-| The same fee on all driving | 1,400 | 4,100 |
-| Parking charge and fee on all driving | 2,400 | 7,000 |
+| Nothing | 1,600 | 4,900 |
+| Parking costs $230 a month | 2,600 | 8,100 |
+| 20-cent fee on robotaxis only | 1,400 | 3,800 |
+| The same fee on all driving | 1,500 | 4,600 |
+| Parking charge and fee on all driving | 2,500 | 7,600 |
 
 - **A fee on robotaxis alone nudges people to keep their cars.** Charging all driving mostly avoids that.
 - **Parking costs move the choice the other way.** Seattle has required larger apartment buildings to charge for parking apart from rent since May 2018. Many people still park free somewhere: 48% of Seattle residents who drive to work could do so there in 2023. We don't know how many pay at home.
@@ -84,7 +98,7 @@ Miles a year below which rides beat keeping the average car. A higher number mea
 
 ## Next steps toward policy recommendations
 
-1. **Finish the local numbers.** Insurance and parking are in. Add gas and local taxes, and survey more apartment buildings on parking. Split results by income and household type.
+1. **Finish the local numbers.** Insurance, parking, gas and car taxes are in. Survey more apartment buildings on parking. Split results by income and household type.
 2. **Check the cost story against behavior.** Look at cities where Waymo has run longest, and at published models of car ownership.
 3. **Run a mixed future in our traffic model.** It has tested robotaxis at 30% of cars, and every car driverless. It has not tested some robotaxis alongside some privately owned self-driving cars.
 4. **Test each policy on both questions.** What does it do to household choices, and what does it do to traffic, transit and lower-income homes?
@@ -117,14 +131,18 @@ Wadud and Mattioli compared the cost of each option for thousands of UK cars and
 - **Cheapest is not the same as chosen.** Waiting, child seats, cargo, ski trips and the comfort of your own car are not priced. Most favor owning.
 - **"Our 2035 cost" is a cost, not a fare.** It is the middle path of our [forecast](../driverless-taxi-cost-forecast/README.md) and leaves out profit and company overhead. Real fares would be higher, so fewer cars would be dropped.
 - **Local miles are probably low.** The survey's weights cover Monday to Thursday, and people forget trips. The national figure comes from traffic counts, so the two don't compare exactly.
-- **Only insurance and parking are local.** Other costs of the average car are national. The parking price comes from five buildings, three with one owner. We used the same costs for first and second cars. An old, paid-off second car costs less to keep than our average, so fewer homes would drop one.
+- **Some costs are still national:** repairs, loan interest, car prices and wear. The parking price comes from five buildings, three with one owner. We used the same costs for first and second cars. An old, paid-off second car costs less to keep than our average, so fewer homes would drop one.
+- **The car tab figure rests on a guess.** We assumed the typical Seattle car listed for $30,000 when new. At $20,000 to $40,000, tabs run about $250 to $340. Its age comes from the regional survey.
+- **Tax gaps are approximate.** The US tab figure divides what states collect, trucks included, by all cars. The US sales tax figure is for all goods, and some states tax cars differently. We left out trade-ins, which can lower the tax.
+- **Taxes will move.** Seattle's rate on cars rises to 11.16% on January 1, 2027. Sound Transit says part of its car tab tax expires in 2028, taking it from 1.1% to 0.8%.
+- **Gas prices swing.** Seattle's ran from 20% to 40% above the US average in 2021 to 2025. At 2026 prices the extra would be about 7 cents a mile, not 4.
 - **The insurance estimate is rough.** It assumes Seattle drivers pay more than the state by the same share as their quotes.
 - **The transit example is for one adult.** Families need more passes. It also assumes transit can make the other trips.
 - **The fee test holds everything else still.** It leaves out faster roads and how fee money is spent.
 
-To try your own numbers, use the "Own or ride" tab of the [cost calculator](../../visualizations/driverless-taxi-cost-calculator/README.md). It starts from national car costs, with buttons for local insurance and parking. This write-up is its "What it means" tab.
+To try your own numbers, use the "Own or ride" tab of the [cost calculator](../../visualizations/driverless-taxi-cost-calculator/README.md). It starts from national car costs, with a button for Seattle costs and others for parking. This write-up is its "What it means" tab.
 
-To rerun: `node library/analysis/seattle-household-car-choices/choices.mjs`. Tables: [households.csv](households.csv), [transit_plus_rides.csv](transit_plus_rides.csv), [tipping_points.csv](tipping_points.csv).
+To rerun: `node library/analysis/seattle-household-car-choices/choices.mjs`. Tables: [households.csv](households.csv), [transit_plus_rides.csv](transit_plus_rides.csv), [tipping_points.csv](tipping_points.csv), [local_car_costs.csv](local_car_costs.csv), [seattle_extra.csv](seattle_extra.csv).
 
 ## Sources
 
@@ -134,7 +152,7 @@ To rerun: `node library/analysis/seattle-household-car-choices/choices.mjs`. Tab
 | --- | --- | --- | --- | --- |
 | Method; private cars stay cheapest for about two thirds of UK cars (42.4% self-driving and 24.8% ordinary) | Wadud and Mattioli (2021), authors' copy: https://eprints.whiterose.ac.uk/177373/1/OvS_paper_TRA_accepted.pdf | Base case, fuel-burning cars | 2026-12-28 | TODO |
 | Seattle households by cars owned; parking rule; chauffeur test; rideshare and ownership | [Dataset](../../datasets/car-ownership-facts/README.md) | facts.csv, each row's `source_url` | 2026-12-28 | TODO |
-| Insurance and parking costs in Seattle; who parks free at work | [Dataset](../../datasets/seattle-car-insurance-and-parking-costs/README.md) | costs.csv, garage_prices.csv, parking_at_work.csv | 2026-12-28 | TODO |
+| Insurance, parking, gas and car taxes in Seattle; age of Seattle's cars; who parks free at work | [Dataset](../../datasets/seattle-car-costs/README.md) | costs.csv, gas_prices.csv, car_tab_schedule.csv, car_ages.csv, garage_prices.csv, parking_at_work.csv | 2026-12-28 | TODO |
 | Miles a year per car in Seattle | [Dataset](../../datasets/psrc-household-travel-survey/README.md) | car_miles_by_household.csv | 2026-12-28 | TODO |
 | How far second cars go, nationally | [Dataset](../../datasets/nhts-2022-car-annual-miles/README.md) | share_by_annual_miles.csv | 2026-12-28 | TODO |
 | Cost of the average car, rides and a transit pass | [Analysis](../driverless-fleet-vs-ownership/README.md) | yearly_cost.csv | 2026-12-28 | TODO |

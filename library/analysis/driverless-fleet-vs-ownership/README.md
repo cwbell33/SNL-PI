@@ -122,7 +122,7 @@ The US has 289 million vehicles and buys about 16 million new ones a year. Even 
 The framework compares full yearly costs, as Bösch and others (2018) did. They also found that many vehicles may stay private because each extra mile is cheap. We use US costs because AAA and the Bureau of Labor Statistics don't publish this for Seattle.
 
 - **Second cars are common here.** 58% of homes in King, Pierce and Snohomish counties have two or more vehicles: 52% in King, 67% in the other two. 9% have none.
-- **Gas, insurance and parking differ here.** Higher costs favor riding. [Local insurance and parking](../../datasets/seattle-car-insurance-and-parking-costs/README.md) are used in our [Seattle household analysis](../seattle-household-car-choices/README.md), not here. TODO: local gas.
+- **Gas, insurance and parking differ here.** Higher costs favor riding. [Local prices for all three, and car taxes,](../../datasets/seattle-car-costs/README.md) are used in our [Seattle household analysis](../seattle-household-car-choices/README.md), not here.
 - **No robotaxi fare exists for Seattle.** We used Waymo's Las Vegas rate. Uber and Lyft fares are for Seattle.
 - **Seattle's pay rules make drivers cost more here.** For the same 4.3-mile trip outside the city, the legal minimum implies about $18, not $25.
 - **Seattle rides are short.** Half of the Uber, Lyft and taxi trips from Seattle in the 2023 and 2025 regional surveys were under 3.3 miles (123 trips).

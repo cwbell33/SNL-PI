@@ -1,6 +1,6 @@
 """Re-check costs.csv against its sources: every row's page_says must appear on its page. Same method as car-ownership-facts/check.py, which this runs.
 
-    python library/datasets/seattle-car-insurance-and-parking-costs/check.py
+    python library/datasets/seattle-car-costs/check.py
 """
 import importlib.util
 from pathlib import Path

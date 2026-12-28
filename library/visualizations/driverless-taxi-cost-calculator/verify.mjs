@@ -76,7 +76,7 @@ near("forecast starts at today's cost", forecast(waymo, PATHS.middle)[0].c.perRi
 near("no improvement means no change", forecast(waymo, { fleet: 350000, car: 0, insurance: 0, remote: 0, depot: 0, rides: 19, empty: 48, years: 5 }).at(-1).c.perRide, cost(waymo).perRide);
 // the own-or-ride tab: starting values against the datasets, results against the fleet-vs-ownership analysis, which works them out separately
 globalThis.RIDESHARE = RIDESHARE; globalThis.rideshare = rideshare;
-const { OWN, ownOrRide, total, cheaper } = createRequire(import.meta.url)("./app/own.js");
+const { OWN, SEATTLE, ownOrRide, total, cheaper } = createRequire(import.meta.url)("./app/own.js");
 const transit = table("puget-sound-transit-fares-2025/facts.csv"), tf = key => +transit.find(x => x.key === key).value, study = "../analysis/driverless-fleet-vs-ownership/";
 near("transit fare", OWN.fare, tf("metro_adult")); near("monthly pass", OWN.pass, tf("month_pass"));
 near("average transit trip", OWN.ride, +table("psrc-household-travel-survey/transit_trip_length.csv")[0].average_miles);
@@ -111,10 +111,18 @@ for (const r of table(home + "tipping_points.csv")) written(r.change, `${hundred
 written("one-car homes' miles", `${hundred(+table(home + "households.csv")[1].miles_a_year_per_car)} miles a year`);
 written("Waymo's tipping point", `below ${hundred(+table(home + "tipping_points.csv")[0].at_waymo_fare)} miles`);
 for (const r of table(home + "transit_plus_rides.csv").filter(r => r.parking_a_month === "0" && /published|middle/.test(r.riding))) written(r.riding, `${Math.round(100 * r.share_of_miles)}%`);
-const local = Object.fromEntries(table("../datasets/seattle-car-insurance-and-parking-costs/costs.csv").map(r => [r.key, +r.value])), five = ["cityline", "lightbox", "kennedy", "fifteen", "jack"].map(k => local[k]).sort((a, b) => a - b);
+const local = Object.fromEntries(table("../datasets/seattle-car-costs/costs.csv").map(r => [r.key, +r.value])), five = ["cityline", "lightbox", "kennedy", "fifteen", "jack"].map(k => local[k]).sort((a, b) => a - b);
 near("button: parking at five apartment buildings", 230, five[2]); written("lowest and highest", `$${five[0]} to $${five[4]} a month`);
 const ratio = ["iq", "nw", "ins", "mg"].map(k => local[k + "_seattle"] / local[k + "_wa"]).sort((a, b) => a - b);
-near("button: average car with Seattle insurance", 3952, 3695 + local.wa_spend_2024 * (ratio[1] + ratio[2]) / 2 - local.us_spend_2024, 0.5);
-near("button: central Seattle garages", 271, +table("../datasets/seattle-car-insurance-and-parking-costs/garage_prices.csv").find(r => r.area === "Central Seattle" && r.year === "2022").average_dollars_a_month);
+written("quotes above the state's", `${Math.round(100 * ratio[0] - 100)}% to ${Math.round(100 * ratio[3] - 100)}%`);
+for (const [r, k] of [["Average car", "avg"], ["Standard new car", "new"], ["Tesla Cybercab", "cyber"]].map(([n, k]) => [table(home + "seattle_extra.csv").find(r => r.car === n), k])) {
+  near(`Seattle button: ${r.car}, a year`, SEATTLE[k + "Year"], OWN[k + "Year"] + +r.extra_a_year, 6); near(`Seattle button: ${r.car}, a mile`, SEATTLE[k + "Mile"], OWN[k + "Mile"] + +r.extra_a_mile, 0.002);
+}
+const here = table(home + "local_car_costs.csv"), totalOf = c => here.find(r => r.car === c && r.line === "Total"), ten = v => (10 * Math.round(v / 10)).toLocaleString("en-US"), pump = table("../datasets/seattle-car-costs/gas_prices.csv").find(r => r.year === "2026");
+written("average car in Seattle", `$${ten(totalOf("Average car at 7500 miles").seattle)} a year`); written("average car at US prices", `$${ten(totalOf("Average car at 7500 miles").national)}`);
+written("Cybercab over a new car", `$${50 * Math.round((totalOf("Tesla Cybercab").seattle - totalOf("Standard new car").seattle) / 50)} more a year`);
+written("gas", `$${(+pump.seattle).toFixed(2)} a gallon in 2026, against $${(+pump.us).toFixed(2)}`); written("sales tax on a car", `${(100 * (local.sales_tax + local.sales_tax_car)).toFixed(2)}% on a car`);
+written("tabs on a new car", `$${Math.round(local.tab_license + local.tab_filing + local.tab_service + local.tab_weight + local.tab_seattle + local.rta * table("../datasets/car-ownership-facts/facts.csv").find(r => r.key === "aaa_price").value)} for a new one`);
+near("button: central Seattle garages", 271, +table("../datasets/seattle-car-costs/garage_prices.csv").find(r => r.area === "Central Seattle" && r.year === "2022").average_dollars_a_month);
 console.log(bad ? `${bad} FAILED` : "PASS");
 process.exit(bad ? 1 : 0);
