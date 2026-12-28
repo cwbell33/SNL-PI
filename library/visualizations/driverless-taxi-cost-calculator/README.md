@@ -20,7 +20,7 @@ data_date: 2016 to 2026, by assumption; sources read December 28, 2026
 A calculator for what a driverless taxi ride costs to provide. Change any of 16 assumptions and see the cost per ride, per mile driven and per mile with a rider, plus the fare needed.
 
 - **Assumptions:** rides per day, empty miles, trip length, car price and life, insurance, remote staff, charging and repairs, cleaning, other costs, profit and government fees. Each has buttons for the values our sources give.
-- **Results:** where the money goes, how the fare compares with other ways to make the trip, and which assumption would help most if it got 20% better.
+- **Results:** where the money goes, how the fare compares with other ways to make the trip (including Uber or Lyft in Seattle), and which assumption would help most if it got 20% better.
 - **Forecast to 2035:** a second tab turns the settings into a yearly forecast, with slow, middle and fast paths you can change. The [forecast analysis](../../analysis/driverless-taxi-cost-forecast/README.md) explains the method and its limits.
 
 Open `app/index.html` in a browser. It needs nothing else. The owner has a private copy online: https://claude.ai/artifact/NmEuS5THJ4UVNBXfdVgz3K (they can share it from that page).
@@ -58,9 +58,10 @@ It adds up a car's yearly costs and divides by its rides. Researchers use the sa
   - Five years of service comes from dividing Morgan Stanley's car price by its yearly wear.
 - **"Everything else" in the Morgan Stanley starting points** is whatever is left of its yearly total. Our summary of that report does not break it down.
 - **Charging, repairs, cleaning and parking are in 2016 dollars,** so they are probably low.
+- **The Uber or Lyft fare is our estimate for Seattle,** before tip: the least the driver must be paid in 2027, divided by the 65% of the fare drivers got in 2024. It is probably too low for trips under about 3 miles. [How it compares with reported fares](../../analysis/driverless-fleet-vs-ownership/README.md).
 - **Trip comparisons assume 20 miles an hour.**
 
-**Check:** `node library/visualizations/driverless-taxi-cost-calculator/verify.mjs` compares the starting values with the datasets and the totals with Morgan Stanley's. It also checks the forecast's inputs. All 44 checks passed on 2026-12-28.
+**Check:** `node library/visualizations/driverless-taxi-cost-calculator/verify.mjs` compares the starting values with the datasets and the totals with Morgan Stanley's. It also checks the forecast's inputs. All 48 checks passed on 2026-12-28.
 
 ## Sources
 
@@ -68,7 +69,8 @@ It adds up a car's yearly costs and divides by its rides. Researchers use the sa
 
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
-| Every assumption, the cost of owning a car, Waymo's rate, driver pay | [Dataset](../../datasets/robotaxi-cost-estimates/README.md) | assumptions.csv and comparisons.csv, each row's `source_url` | 2026-12-28 | TODO |
+| Seattle driver pay and the share of the fare Uber kept | [Dataset](../../datasets/seattle-rideshare-fares/README.md) | facts.csv | 2026-12-28 | TODO |
+| Every assumption, the cost of owning a car, Waymo's rate | [Dataset](../../datasets/robotaxi-cost-estimates/README.md) | assumptions.csv and comparisons.csv, each row's `source_url` | 2026-12-28 | TODO |
 | Waymo's rides, fleet and remote helpers; prices of the Jaguar, Ojai and Cybercab; Alphabet's loss | [Dataset](../../datasets/robotaxi-companies-and-city-rollouts/README.md) | figures.csv | 2026-12-28 | TODO |
 | Trip length and empty miles | [Dataset](../../datasets/waymo-california-monthly-miles/README.md) | monthly.csv, April and July to September 2026 | 2026-12-27 | TODO |
 | Seattle's 70 cents a trip on rideshare | [Policy question](../../questions/autonomous-vehicle-policy/README.md) | Its sources table | 2026-12-27 | TODO |

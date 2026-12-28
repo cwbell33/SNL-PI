@@ -22,6 +22,7 @@ code: [compare.mjs, chart.py]
 - **Answer so far:** Probably both, for different cars. Robotaxis can replace cars that are driven little. For cars driven a lot, owning stays cheaper, and self-driving versions would replace them slowly.
 - **Are the fleets efficient?** They are busy, but not efficient. A Waymo carries riders about 4 to 5 hours a day. The average car is used about 1. But nearly half of Waymo's miles in California are empty.
 - **How sure we are:** Medium that owning wins at high mileage. Low on the timing, because the first private sales we found were in December 2026.
+- **Against Uber and Lyft:** A 4-mile Seattle ride costs about $25 before tip, by our estimate. Waymo's published rate would make it about $21. We put its cost to provide, without company overhead, near $10.
 
 ## Finding
 
@@ -35,19 +36,39 @@ code: [compare.mjs, chart.py]
 
 - **Each car does a lot.** Counting only miles with a rider, one Waymo does the work of about 2.3 average cars.
 - **It isn't improving steadily.** Between trips, a car waited 16 minutes in May 2026 and 24 in September. Empty miles rose from 41% to 49%.
-- **It does worse than drivers do.** A preprint from Lawrence Berkeley National Laboratory finds Waymo's empty share more than 50% above that of rideshare with drivers.
+- **Whether drivers do better is disputed.** A preprint from Lawrence Berkeley National Laboratory finds Waymo's empty share more than 50% above that of rideshare with drivers. But a drivers' union report puts Uber drivers in Washington at 55% empty in 2024, worse than Waymo.
 - **The car costs a fleet more per mile.** Spread over its miles, Waymo's $125,000 car costs about 44 cents a mile. An average new car costs 37 cents. Waymo's drives about four times as far, but costs three times as much, and our model treats it as worthless after five years.
 - **Demand sets a ceiling.** Puget Sound car trips peak from 5 to 6 p.m. A fleet big enough for that hour would average 46% of that load over the whole day.
 
+### What Uber and Lyft cost in Seattle
+
+No one publishes official fares, so this is our estimate. We take the least a driver must be paid in 2027 and assume the driver gets 65% of the fare, as Uber drivers did in 2024.
+
+| Trip | Driver's legal minimum | Our estimate, before tip | A fare website's range for UberX | Waymo's Las Vegas rate |
+| --- | --- | --- | --- | --- |
+| 2 miles, 8 minutes | $9 | **$14** | $21 to $30 | $16 |
+| 4.3 miles, 13 minutes | $17 | **$25** | | $21 |
+| 5 miles, 16 minutes | $20 | **$31** | $30 to $43 | $23 |
+| 10 miles, 25 minutes | $35 | **$54** | $47 to $68 | $33 |
+| 11.5 miles, 24 minutes | $36 | **$56** | | $34 |
+
+- **It fits other reported fares, at the low end.** Our 5-mile figure sits near the bottom of the website's range. A lender's study found $60 for 30 minutes; ours gives $59 for 10 miles in that time. Uber's sample Seattle fare is $33.20 with fees, for a trip of unstated length.
+- **Drivers' own records:** Uber trips averaged $37.07 in 2024, over about 8 miles, or roughly $4.60 a mile. Our 35% comes from the same records, so this is not a separate check.
+- **It looks too low for short trips.** The website's 2-mile price is at least 50% higher than ours.
+- **Lyft may cost a little less.** The same website puts it at $27 to $34 for 5 miles.
+- **The driver's share is the big gap.** On a 4.3-mile trip the driver must get about $17. That alone is more than our $10 cost for a whole Waymo ride.
+- **Government fees are small.** They come to about $1.47 a trip.
+
 ### Riding wins only for cars driven little
 
-![Chart: yearly cost of owning a car and of riding robotaxis, by miles a year](own_or_ride.png)
+![Chart: yearly cost of owning a car, riding Uber or Lyft in Seattle, and riding robotaxis, by miles a year](own_or_ride.png)
 
 Owning costs a lot up front and little per extra mile. Riding is the reverse. So the answer depends on how far the car goes.
 
-| A mile by robotaxi | Price or cost | Cheaper than the average car below | US cars driven less than that | Their share of all miles |
+| How you ride | Price or cost per mile | Cheaper than the average car below | US cars driven less than that | Their share of all miles |
 | --- | --- | --- | --- | --- |
-| Waymo's published fare | $2.98 | 1,300 miles a year | 15% | Under 1% |
+| Uber or Lyft in Seattle | $4.88 | 800 miles a year | 10% | Under 1% |
+| Waymo's published fare | $2.98 | 1,300 | 15% | Under 1% |
 | At cost, today | $1.56 | 2,800 | 25% | 2% |
 | At cost, 2035, middle path | $1.14 | 4,100 | 33% | 3% |
 | At cost, 2035, fast path | $0.64 | 9,300 | 59% | 15% |
@@ -91,10 +112,15 @@ The framework compares full yearly costs, as Bösch and others (2018) did. They 
 
 - **Second cars are common here.** 58% of homes in King, Pierce and Snohomish counties have two or more vehicles: 52% in King, 67% in the other two. 9% have none.
 - **Gas, insurance and parking differ here.** Higher costs favor riding. TODO: local figures for all three.
-- **No robotaxi fare exists for Seattle.** We used Waymo's Las Vegas rate.
+- **No robotaxi fare exists for Seattle.** We used Waymo's Las Vegas rate. Uber and Lyft fares are for Seattle.
+- **Seattle's pay rules make drivers cost more here.** For the same 4.3-mile trip outside the city, the legal minimum implies about $18, not $25.
+- **Seattle rides are short.** Half of the Uber, Lyft and taxi trips from Seattle in the 2023 and 2025 regional surveys were under 3.3 miles (123 trips).
 
 ## Limitations
 
+- **The Uber and Lyft fares rest on interested parties.** The 35% share comes from 347 drivers who gave their records to their union. Uber has called a later report by the union "unrepresentative", and its own figures come from a campaign against the pay rules. If companies kept 20%, a 4.3-mile ride would be about $21; at 42%, $29.
+- **Those fares are a floor plus a share.** We assume drivers get the legal minimum. Busy times cost more, and tips, tolls and airport fees are extra. The 35% is for Uber; we apply it to Lyft too.
+- **The $4.60 a mile mixes two groups of drivers.** The fare is from Seattle drivers, the trip length from drivers across Washington.
 - **Trip length matters.** We used 11.5 miles, the average US car trip, and assumed each ride adds the same empty miles as Waymo's 4.3-mile rides do. At 4.3 miles, riding at cost runs about 40% more per mile, so it wins for even fewer cars.
 - **The average car mixes sources.** Household spending comes to $6,415 a year per vehicle. We count fuel and AAA's repair rate as the per-mile part, 24 cents, and the rest as fixed. AAA's repair rate is for newer cars.
 - **The Cybercab estimate is ours.** We applied AAA's rates for lost value, loan and taxes to its price, and AAA's average insurance. Nobody knows its resale value.
@@ -104,7 +130,7 @@ The framework compares full yearly costs, as Bösch and others (2018) did. They 
 - **The sales shares are what-ifs.** We also assume no self-driving car is scrapped before 2045, which overstates their share a little.
 - **Company and consultant forecasts are context,** not evidence.
 
-To rerun: `node library/analysis/driverless-fleet-vs-ownership/compare.mjs`, then `python library/analysis/driverless-fleet-vs-ownership/chart.py`. Tables: [yearly_cost.csv](yearly_cost.csv), [break_even.csv](break_even.csv), [turnover.csv](turnover.csv).
+To rerun: `node library/analysis/driverless-fleet-vs-ownership/compare.mjs`, then `python library/analysis/driverless-fleet-vs-ownership/chart.py`. Tables: [yearly_cost.csv](yearly_cost.csv), [break_even.csv](break_even.csv), [seattle_rideshare.csv](seattle_rideshare.csv), [turnover.csv](turnover.csv).
 
 ## Sources
 
@@ -117,6 +143,9 @@ To rerun: `node library/analysis/driverless-fleet-vs-ownership/compare.mjs`, the
 | Cars by miles a year; average trip and speed | [Dataset](../../datasets/nhts-2022-car-annual-miles/README.md) | share_by_annual_miles.csv, driving_speed.csv | 2026-12-28 | TODO |
 | Empty miles and waiting time in California | [Dataset](../../datasets/waymo-california-monthly-miles/README.md) | monthly.csv | 2026-12-28 | TODO |
 | Waymo's fleet, weekly rides and weekly miles | [Dataset](../../datasets/robotaxi-companies-and-city-rollouts/README.md) | figures.csv | 2026-12-28 | TODO |
+| Uber and Lyft fares, driver pay, the company's share, fees and empty miles in Washington | [Dataset](../../datasets/seattle-rideshare-fares/README.md) | facts.csv | 2026-12-28 | TODO |
+| Uber calls the drivers' union report "unrepresentative" | Seattle Red: https://seattlered.com/transportation/seattle-rideshare-cost-protest/4116895 | Uber's response | 2026-12-28 | TODO |
+| Length of Uber, Lyft and taxi trips from Seattle | [Dataset](../../datasets/psrc-household-travel-survey/README.md) | ride_hail_trips.csv | 2026-12-28 | TODO |
 | Waymo's published fare | [Dataset](../../datasets/robotaxi-cost-estimates/README.md) | comparisons.csv | 2026-12-28 | TODO |
 | Cost of a robotaxi mile today and in 2035 | [Calculator](../../visualizations/driverless-taxi-cost-calculator/README.md) and [forecast](../driverless-taxi-cost-forecast/README.md) | model.js, forecast.js | 2026-12-28 | TODO |
 | When car trips start in the Puget Sound region | [Dataset](../../datasets/psrc-household-travel-survey/README.md) | car_trips_by_hour.csv | 2026-12-28 | TODO |

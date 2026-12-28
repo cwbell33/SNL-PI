@@ -33,7 +33,9 @@ It is here to answer what the commute-only data cannot: when transit riders actu
 - **Boardings are not counted.** A trip on transit is one record whatever the transfers; I did not check how PSRC records them (the table has linked-trip fields that were not downloaded).
 - Weights are PSRC's; I have not checked how they were built.
 
-Used by: [the existing-riders off-peak estimate](../../analysis/puget-sound-transit-service-priorities/README.md) (timing of transit trips by part of the day). Next: a non-commute mode-choice model.
+**Uber, Lyft and taxi trips** ([ride_hail_trips.csv](ride_hail_trips.csv), weighted): those starting in Seattle in 2023 and 2025 averaged 5.7 miles, and half were under 3.3. That is only 123 trips by 77 households, and times are as people reported them. `ride_hail.py` rebuilds it in seconds.
+
+Used by: [what rides cost in Seattle](../../analysis/driverless-fleet-vs-ownership/README.md) and [the existing-riders off-peak estimate](../../analysis/puget-sound-transit-service-priorities/README.md) (timing of transit trips by part of the day). Next: a non-commute mode-choice model.
 
 To rerun: `python library/datasets/psrc-household-travel-survey/fetch.py` from the repository folder (about 20 minutes, 126 MB into `raw/`; `--summarise` rebuilds the three summary tables from `raw/` alone). Tested 2026-12-13.
 

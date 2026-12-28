@@ -29,4 +29,12 @@ function cost(s) {
   return { rides, ridden, driven, lasts, parts, year, perRide, perDriven: year / driven, perRidden: year / ridden, fare: perRide / (1 - s.keep / 100) };
 }
 
-if (typeof module !== "undefined") module.exports = { START, cost };
+// Uber or Lyft with a driver, for a trip starting in Seattle: the least the driver can be paid in 2027, plus the share Uber kept in 2024. Before tips.
+const RIDESHARE = { minute: 0.72, mile: 1.69, least: 6.34, keeps: 0.35 };
+
+function rideshare(miles, minutes, keeps = RIDESHARE.keeps) {
+  const driver = Math.max(RIDESHARE.least, RIDESHARE.mile * miles + RIDESHARE.minute * minutes);
+  return { driver, fare: driver / (1 - keeps) };
+}
+
+if (typeof module !== "undefined") module.exports = { START, RIDESHARE, cost, rideshare };

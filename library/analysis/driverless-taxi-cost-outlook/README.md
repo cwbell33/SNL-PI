@@ -106,7 +106,7 @@ This is our reading of other people's forecasts. For our own, see the [cost fore
 
 ## Local fit
 
-- **The driver is a bigger share of the cost here.** From January 1, 2027, a rideshare driver must be paid at least $19.25 for a 5-mile, 15-minute trip that starts in Seattle. That is before the app's share, taxes or tip. A driverless company pays none of it, so it has more room to undercut human drivers here than in places without a pay floor.
+- **The driver is a bigger share of the cost here.** From January 1, 2027, a rideshare driver must be paid at least $19.25 for a 5-mile, 15-minute trip that starts in Seattle. That is before the app's share, taxes or tip. A driverless company pays none of it, so it has more room to undercut human drivers here than in places without a pay floor. We estimate the whole fare at about $30 before tip; see [Uber and Lyft in Seattle](../driverless-fleet-vs-ownership/README.md).
 - **Costs here could be higher.** None of the estimates mentions hills, rain or snow, and a new city starts with few rides per car.
 - **A fee on empty miles would matter but not decide the outcome.** At 15 cents on every mile driven, the average California ride would cost about $1.20 more. See [the fee options](../../questions/robotaxi-congestion-charge-and-shuttles/README.md).
 - **Cheaper rides mean more traffic.** If costs do fall to $1 a mile or less, the case for a road fee gets stronger. See [the policy question](../../questions/autonomous-vehicle-policy/README.md).

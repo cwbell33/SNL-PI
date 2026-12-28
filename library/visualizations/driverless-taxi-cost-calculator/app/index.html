@@ -81,7 +81,7 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <div class="bar" id="units" role="group" aria-label="What to show"><button type="button" data-u="perDriven">Per mile driven</button><button type="button" data-u="perRidden">Per mile with a rider</button><button type="button" data-u="perRide">Per ride</button></div>
 <div class="plot"><svg id="plot" role="img" aria-label="Line chart of cost from 2026 to 2035. The table below has the numbers."></svg><div id="tip"></div></div>
 <p class="note" id="plotN"></p>
-<div class="scroll"><table class="n"><thead><tr><th>Year</th><th>Per mile driven</th><th>Per mile with a rider</th><th>Per ride</th><th>US fleet</th></tr></thead><tbody id="years"></tbody></table></div>
+<div class="scroll"><table class="n"><thead><tr><th>Year</th><th>Per mile driven</th><th>Per mile with a rider</th><th>Per ride</th><th>US fleet</th></tr></thead><tbody id="byYear"></tbody></table></div>
 <section><h2>What does the work</h2><p class="note">Change in the cost of a 2035 ride if only this one thing moved. They don't add up to the total, because they overlap.</p><div id="fx"></div></section>
 </div>
 </div>
@@ -111,9 +111,10 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <li>Knock-on effects. More rides a day may need shorter waits, lower fares or more empty driving. Here each assumption moves alone.</li></ul></section>
 <section><h2>How far to trust it</h2>
 <ul><li>The arithmetic is simple. The starting values are the weak part: many are outside estimates, some read secondhand.</li>
+<li>The Seattle Uber and Lyft fare is our estimate: the least the driver must be paid in 2027, with 35% of the fare kept by the company, as Uber did in 2024. Trips under about 3 miles probably cost more.</li>
 <li>Charging, repairs, cleaning and parking come from a study in 2016 dollars, so they are probably low.</li>
 <li>Draft research by the Seattle New Liberal Policy Institute (working name). No person has checked it yet. Values were read December 28, 2026.</li>
-<li><a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/datasets/robotaxi-cost-estimates">Every source and number</a></li></ul></section>
+<li><a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/datasets/robotaxi-cost-estimates">Sources for robotaxi costs</a> and <a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/datasets/seattle-rideshare-fares">for Seattle fares</a></li></ul></section>
 </div>
 </div>
 <script src="model.js"></script>
@@ -187,7 +188,7 @@ function draw(typing) {
   $("parts").innerHTML = rows(PARTS.map(([k, l]) => [l, c.parts[k] / c.rides]).filter((x, i) => i < 6 || x[1] > 0).sort((a, b) => b[1] - a[1]));
   const mi = state.trip, min = 3 * mi;
   $("cmpH").textContent = `A ${+(+mi).toFixed(1)}-mile trip`;
-  $("cmp").innerHTML = rows([["This fare", c.fare, 1], ["Waymo's published Las Vegas rate", 9.49 + 1.23 * mi + .45 * min], ["Least a Seattle rideshare driver must be paid, 2027", Math.max(6.34, 1.69 * mi + .72 * min)], ["Average US rideshare price (ARK Invest)", 2.8 * mi], ["Driving your own new car (AAA)", 12863 / 15000 * mi]]);
+  $("cmp").innerHTML = rows([["This fare", c.fare, 1], ["Waymo's published Las Vegas rate", 9.49 + 1.23 * mi + .45 * min], ["Uber or Lyft in Seattle, our estimate before tip", rideshare(mi, min).fare], ["The driver's part of that, by law", rideshare(mi, min).driver], ["Average US rideshare price (ARK Invest)", 2.8 * mi], ["Driving your own new car (AAA)", 12863 / 15000 * mi]]);
   if (!$("later").hidden) drawForecast();
   $("sens").innerHTML = rows(BETTER.map(([l, f]) => [l, c.perRide - cost({ ...state, ...f(state) }).perRide]).sort((a, b) => b[1] - a[1]));
 }
@@ -228,7 +229,7 @@ function drawForecast(typing) {
   const others = Object.values(PATHS).map(q => forecast(state, q).at(-1).c[u]);
   $("ansN").textContent = `${pct ? `${Math.abs(pct)}% ${pct > 0 ? "higher" : "lower"}` : "No change"}. The three paths run from ${usd(Math.min(...others))} to ${usd(Math.max(...others))}.`;
   $("plotN").textContent = u === "perDriven" ? "Dots are published forecasts; the two at $1.00 mean less than $1. Most don't say whether they count empty miles, so compare loosely. Costs are in today's dollars." : "Costs are in today's dollars.";
-  $("years").innerHTML = mine.filter(x => [2026, 2028, 2030, 2032, 2035].includes(x.year)).map(x => `<tr><td>${x.year}</td><td>${usd(x.c.perDriven)}</td><td>${usd(x.c.perRidden)}</td><td>${usd(x.c.perRide)}</td><td>${(+x.fleet.toPrecision(2)).toLocaleString("en-US")}</td></tr>`).join("");
+  $("byYear").innerHTML = mine.filter(x => [2026, 2028, 2030, 2032, 2035].includes(x.year)).map(x => `<tr><td>${x.year}</td><td>${usd(x.c.perDriven)}</td><td>${usd(x.c.perRidden)}</td><td>${usd(x.c.perRide)}</td><td>${(+x.fleet.toPrecision(2)).toLocaleString("en-US")}</td></tr>`).join("");
   const fx = CHANGES.map(([k, l]) => [l, forecast(state, plan, k).at(-1).c.perRide - first.c.perRide]).sort((a, b) => a[1] - b[1]), top = Math.max(...fx.map(x => Math.abs(x[1])), 1e-9);
   $("fx").innerHTML = fx.map(([l, v]) => Math.abs(v) < .005 ? row(l, "no change", 0) : row(l, `${usd(Math.abs(v))} ${v < 0 ? "less" : "more"}`, 100 * Math.abs(v) / top)).join("");
   plot();

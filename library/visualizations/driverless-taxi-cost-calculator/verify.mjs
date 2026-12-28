@@ -42,11 +42,21 @@ near("rides between cleanings", waymo.cleanEvery, a("Rides between cleanings", B
 // 24 Swiss francs a day, at 0.985 francs a dollar, scaled by hourly pay of $35.70 in the US and $57.80 in Switzerland (the study's table A.10)
 near("parking and overhead", waymo.other, a("Parking per car per year", BE) + 365 * a("Overhead and fleet management per car per day", BE) / 0.985 * 35.7 / 57.8, 50);
 near("sum of parts equals the total", Object.values(cost(cheap).parts).reduce((x, y) => x + y), cost(cheap).year);
-for (const [what, text] of [["Waymo published rate: starting charge", "9.49 +"], ["Waymo published rate: per mile", "1.23 * mi"], ["Waymo published rate: per minute", ".45 * min"], ["Least a rideshare driver can be paid on a Seattle trip: per mile", "1.69 * mi"],
-  ["Least a rideshare driver can be paid on a Seattle trip: per minute", ".72 * min"], ["Least a rideshare driver can be paid on a Seattle trip: any trip", "Math.max(6.34"], ["Human-driven app ride, price per mile", "2.8 * mi"], ["Owning and driving a new car, per year", "12863 / 15000"]]) {
+for (const [what, text] of [["Waymo published rate: starting charge", "9.49 +"], ["Waymo published rate: per mile", "1.23 * mi"], ["Waymo published rate: per minute", ".45 * min"], ["Human-driven app ride, price per mile", "2.8 * mi"], ["Owning and driving a new car, per year", "12863 / 15000"]]) {
   const n = +text.match(/\d*\.?\d+/)[0];
   near(what, page.includes(text) ? n : NaN, c(what));
 }
+// Uber and Lyft in Seattle
+const { RIDESHARE, rideshare } = createRequire(import.meta.url)("./app/model.js");
+const seattle = table("seattle-rideshare-fares/facts.csv"), r = key => +seattle.find(x => x.key === key).value;
+near("least driver pay per minute", RIDESHARE.minute, r("pay_minute_seattle_2027"));
+near("least driver pay per mile", RIDESHARE.mile, r("pay_mile_seattle_2027"));
+near("least driver pay per trip", RIDESHARE.least, r("pay_least_seattle_2027"));
+near("the company's share", RIDESHARE.keeps, r("uber_keeps_2024"));
+near("a very short trip pays the least", rideshare(0.5, 2).driver, r("pay_least_seattle_2027"));
+near("the comparison uses it", page.includes("rideshare(mi, min).fare") && page.includes("rideshare(mi, min).driver") ? 1 : 0, 1);
+const ids = [...page.matchAll(/\bid="([\w-]+)"/g)].map(m => m[1]).concat(Object.keys(START.waymo));
+near("no two parts of the page share an id", ids.length - new Set(ids).size, 0);
 // the forecast tab
 const { NOW, PATHS, DRIVERS, forecast } = createRequire(import.meta.url)("./app/forecast.js");
 const better = table("robotaxi-cost-estimates/improvement.csv"), g = item => +better.find(r => r.item.startsWith(item)).value;

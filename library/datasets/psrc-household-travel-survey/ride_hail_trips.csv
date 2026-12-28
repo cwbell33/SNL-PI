@@ -1,0 +1,5 @@
+starts_in,survey_years,trips_in_survey,households,average_miles,median_miles,average_minutes,median_minutes,miles_per_hour
+Seattle,2017-2019,679,349,5.2,2.9,20,15,16
+Seattle,2023-2025,123,77,5.7,3.3,26,25,13
+Rest of the region,2017-2019,160,87,6.9,2.7,36,30,11
+Rest of the region,2023-2025,146,72,7.7,6.4,48,25,10

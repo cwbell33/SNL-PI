@@ -1,4 +1,6 @@
 riding,dollars_per_mile,instead_of,break_even_miles,share_of_cars_driven_less,share_of_miles_in_those_cars,share_of_second_cars_driven_less
+Uber or Lyft in Seattle,4.88,average car,797,0.098,0.002,0.176
+Uber or Lyft in Seattle,4.88,new car,1601,0.171,0.007,0.287
 Waymo's published fare,2.98,average car,1347,0.150,0.005,0.259
 Waymo's published fare,2.98,new car,2766,0.252,0.017,0.402
 Cost today,1.56,average car,2799,0.254,0.018,0.405

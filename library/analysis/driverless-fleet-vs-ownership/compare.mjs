@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url), lib = new URL("../../", import.meta.url), here = new URL("./", import.meta.url);
 const app = "visualizations/driverless-taxi-cost-calculator/app/";
-const { START, cost } = require(new URL(app + "model.js", lib).pathname);
+const { START, RIDESHARE, cost, rideshare } = require(new URL(app + "model.js", lib).pathname);
 const { PATHS, forecast } = require(new URL(app + "forecast.js", lib).pathname);
 
 const csv = path => {
@@ -39,11 +39,12 @@ const year = (o, m) => o.fixed + o.mile * m;
 
 // --- riding: cost per mile aboard for a trip as long as the average car trip. Empty miles per ride stay as they are.
 const rideCost = (s, trip) => { const c = cost(s), empty = s.trip * s.empty / (100 - s.empty); return c.perDriven * (trip + empty) / trip; };
-const minutes = trip => trip === START.waymo.trip ? 60 * F.waymo_hours_2025 / F.waymo_trips_2025 : 60 * trip / MPH;
+const minutes = trip => trip === START.waymo.trip ? 3 * trip : 60 * trip / MPH; // short city trips at 20 miles an hour, as in the calculator
 const comp = csv("datasets/robotaxi-cost-estimates/comparisons.csv"), rate = w => +comp.find(r => r.what === "Waymo published rate: " + w).value;
-const fare = trip => (rate("starting charge") + rate("per mile") * trip + rate("per minute") * minutes(trip)) / trip;
+const fare = (trip, min = minutes(trip)) => (rate("starting charge") + rate("per mile") * trip + rate("per minute") * min) / trip;
 const ride2035 = (p, trip) => rideCost(forecast(START.waymo, PATHS[p]).at(-1).s, trip); // the forecast's settings for 2035
-const rides = [["Waymo's published fare", fare(TRIP), fare(START.waymo.trip)], ["Cost today", rideCost(START.waymo, TRIP), rideCost(START.waymo, START.waymo.trip)],
+const uber = trip => rideshare(trip, minutes(trip)).fare / trip;
+const rides = [["Uber or Lyft in Seattle", uber(TRIP), uber(START.waymo.trip)], ["Waymo's published fare", fare(TRIP), fare(START.waymo.trip)], ["Cost today", rideCost(START.waymo, TRIP), rideCost(START.waymo, START.waymo.trip)],
   ...["slow", "middle", "fast"].map(p => [`Cost in 2035, ${p} path`, ride2035(p, TRIP), ride2035(p, START.waymo.trip)])];
 
 // --- miles a year at which owning and riding cost the same, and how many cars are driven less
@@ -61,8 +62,18 @@ for (const [name, perMile] of rides) for (const [car, o] of [["average car", own
 save("break_even.csv", even);
 const yearly = [];
 for (let m = 0; m <= 15000; m += 1000) yearly.push({ miles: m, own_average_car: Math.round(year(ownAverage, m)), own_new_car: Math.round(year(ownNew, m)), own_cybercab: Math.round(year(ownCyber, m)),
-  ride_fare_today: Math.round(rides[0][1] * m), ride_cost_today: Math.round(rides[1][1] * m), ride_cost_2035_slow: Math.round(rides[2][1] * m), ride_cost_2035_middle: Math.round(rides[3][1] * m), ride_cost_2035_fast: Math.round(rides[4][1] * m) });
+  ride_uber_lyft: Math.round(rides[0][1] * m), ride_fare_today: Math.round(rides[1][1] * m), ride_cost_today: Math.round(rides[2][1] * m), ride_cost_2035_slow: Math.round(rides[3][1] * m), ride_cost_2035_middle: Math.round(rides[4][1] * m), ride_cost_2035_fast: Math.round(rides[5][1] * m) });
 save("yearly_cost.csv", yearly);
+
+// --- Uber and Lyft in Seattle: estimates for common trips, and checks against fares other people report
+const S = Object.fromEntries(csv("datasets/seattle-rideshare-fares/facts.csv").map(r => [r.key, +r.value])), local = csv("datasets/psrc-household-travel-survey/ride_hail_trips.csv");
+const trips = [];
+for (const [miles, min] of [[2, 8], [START.waymo.trip, 3 * START.waymo.trip], [5, 16], [10, 25], [TRIP, 60 * TRIP / MPH]]) {
+  const e = rideshare(miles, min);
+  trips.push({ miles, minutes: min.toFixed(0), driver_pay_floor: e.driver.toFixed(2), fare_if_company_keeps_20_percent: rideshare(miles, min, 0.2).fare.toFixed(2), estimated_fare: e.fare.toFixed(2), estimated_fare_per_mile: (e.fare / miles).toFixed(2),
+    waymo_published_rate: (fare(miles, min) * miles).toFixed(2), website_uberx_low: S[`site_uberx_${miles}_low`] ?? "", website_uberx_high: S[`site_uberx_${miles}_high`] ?? "" });
+}
+save("seattle_rideshare.csv", trips);
 
 // --- how fast owned cars could change over. Sales shares are what-ifs of ours: straight lines from zero in 2026 through 2035 to 2045
 const CASES = { slow: [0.04, 0.25], middle: [0.2, 0.6], fast: [0.5, 1] }, turn = [];
@@ -85,6 +96,13 @@ for (const [n, a, b] of rides) console.log(`  ${n}: ${usd(a, 2)}; ${usd(b, 2)}`)
 console.log(`  with a ${usd(F.cybercab_price)} car: ${usd(rideCost({ ...w, price: F.cybercab_price }, TRIP), 2)}; ${usd(rideCost({ ...w, price: F.cybercab_price }, w.trip), 2)}`);
 console.table(even);
 console.log("  if owning also means $100 a month for parking, the average car breaks even at", rides.map(([n, r]) => `${n} ${Math.round((ownAverage.fixed + 1200) / (r - ownAverage.mile))}`).join("; "));
+console.log("UBER AND LYFT IN SEATTLE"); console.table(trips); console.table(local);
+const pay = (y, m, t) => S[`pay_mile_seattle_${y}`] * m + S[`pay_minute_seattle_${y}`] * t, floorMin = ((S.uber_fare_2024 - S.uber_keeps_dollars_2024) - S.pay_mile_seattle_2024 * S.trip_miles_2024) / S.pay_minute_seattle_2024;
+console.log(`  2024 average fare ${usd(S.uber_fare_2024, 2)} over ${S.trip_miles_2024} miles: ${usd(S.uber_fare_2024 / S.trip_miles_2024, 2)} a mile. Drivers got ${usd(S.uber_fare_2024 - S.uber_keeps_dollars_2024, 2)}, the floor for ${floorMin.toFixed(1)} minutes (${(60 * S.trip_miles_2024 / floorMin).toFixed(0)} mph)`);
+console.log(`  same trip at 2027 rates: ${usd(rideshare(S.trip_miles_2024, floorMin).fare, 2)}; union's 10-mile example at 2025 rates ${usd(pay(2025, 10, 20) / (1 - S.uber_keeps_2024), 2)} against ${usd(S.union_10_mile, 2)}`);
+const fees = S.fee_license + S.fee_access + S.fee_tax + S.fee_benefits + S.center_fee, t43 = rideshare(4.3, 12.9), out43 = (S.pay_mile_outside_2027 * 4.3 + S.pay_minute_outside_2027 * 12.9) / (1 - S.uber_keeps_2024);
+console.log(`  4.3 miles: driver ${usd(t43.driver, 2)}, company ${usd(t43.fare - t43.driver, 2)} including ${usd(fees, 2)} of government fees; company share at 42%: ${usd(rideshare(4.3, 12.9, 0.42).fare, 2)}; outside Seattle ${usd(out43, 2)}; robotaxi cost ${usd(cost(START.waymo).perRide, 2)}; Waymo's rate ${usd(4.3 * fare(4.3), 2)}`);
+console.log(`  5 miles, 15 minutes: driver floor ${usd(rideshare(5, 15).driver, 2)} against RideWise's ${usd(S.ridewise_5_mile)}; Uber's sample ${usd(S.uber_sample_total, 2)}; 5 miles, 20 minutes: ${usd(rideshare(5, 20).fare, 2)}; 30 minutes at 20 mph: ${usd(rideshare(10, 30).fare, 2)} against ${usd(S.lender_30_minutes)}`);
 console.log("HOW BUSY");
 console.log(`  Waymo: ${perDay.toFixed(1)} rides a day x ${rideMin.toFixed(1)} min = ${(perDay * rideMin / 60).toFixed(1)} hours with a rider; California ${(sum("trips") / 91 / F.waymo_ca_fleet).toFixed(1)} rides, ${(sum("trips") / 91 / F.waymo_ca_fleet * rideMin / 60).toFixed(1)} hours`);
 console.log(`  average car: ${(milesPerCar / 365 / MPH).toFixed(1)} hours a day`);
