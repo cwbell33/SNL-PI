@@ -136,7 +136,7 @@ These are options for members to debate, drafted by an AI assistant. They follow
 ## What could change this
 
 - **A bad local safety record.** We found no crash results for driverless service in Seattle's rain and hills. Waymo should show results here before freeways.
-- **Shared rides.** If strangers share robotaxis, miles could fall. We haven't researched how likely that is.
+- **Shared rides.** If strangers share robotaxis, miles could fall by about a quarter, but only if most riders accept it. Few do today: 5.5% in Chicago. See [what pooling would save](../../analysis/pooled-robotaxi-tradeoffs/README.md).
 - **Riding may not feel easier.** One review of studies found people value time in a shared driverless car about 12% *higher* than when driving, against 30% lower in a private one. Without that effect, our model still shows 28% more delay if every car is driverless, from empty miles alone.
 - **Connected cars at scale.** These could change the capacity answer.
 
@@ -145,6 +145,7 @@ These are options for members to debate, drafted by an AI assistant. They follow
 - [Try your own settings in the app](../../visualizations/driverless-car-scenario-app/README.md), with a map and popular trips
 - [What driverless cars could do to rush-hour traffic](../../analysis/autonomous-vehicle-congestion/README.md): our model runs behind this entry.
 - [Could robotaxis pay a live congestion charge that funds shared rides?](../robotaxi-congestion-charge-and-shuttles/README.md): design, law and spending.
+- [What would pooling robotaxi rides save, and what would it cost riders?](../../analysis/pooled-robotaxi-tradeoffs/README.md)
 - [How much of all travel is Waymo in Phoenix and San Francisco](../../analysis/waymo-share-of-trips/README.md)
 - [Waymo's monthly miles in California](../../datasets/waymo-california-monthly-miles/README.md)
 - [Can Washington legally put congestion pricing on I-5, I-90 and I-405?](../interstate-congestion-pricing-legal-authority/README.md): the same limits apply to a highway fee.
