@@ -1,0 +1,6 @@
+case,compared_with,average_posted_fee_per_mile,share_of_miles_at_top_fee_pct,vehicle_miles_pct,delay_pct,car_commutes_pct,transit_commuters_change,revenue_from_commuters,commuters_gain_before_revenue,other_traffic_gain,net_gain,peak_minutes_federal_way_before,after
+taxi30_av_fee,taxi30,0.26,9.9,-4.1,-34.6,0.9,44,620745,-318427,186511,488829,65.4,57.2
+taxi30_highway_fee,taxi30,0.08,2.2,-3.2,-27.7,-1.9,838,1415583,-933181,195652,678054,65.4,43.9
+owned_highway_fee,owned,0.07,1.4,-2.4,-24.5,-2.4,1558,1320638,-1036158,156264,440744,69.1,45.0
+owned_fee,owned,0.18,3.2,-5.9,-52.3,-5.8,3892,3006458,-2425923,272915,853450,69.1,45.9
+owned_cap30_fee,owned_cap30,0.16,2.4,-4.9,-52.2,-4.7,3551,3089363,-2433780,206084,861667,63.1,41.2

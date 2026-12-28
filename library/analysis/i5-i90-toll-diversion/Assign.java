@@ -2,7 +2,8 @@
 
 For each home point: the fastest route to every workplace in each departure slot, the change in when and how people travel
 compared with today, and the cars those choices put on each road. What the numbers mean is explained in diversion.py.
-Reads raw/static.bin once, then one line per round: mode, input file, output file, base file ("-" if none).
+Reads raw/static.bin once, then one line per round: mode, input file, output file, base file ("-" if none), and optionally a
+file that splits drivers into groups (used by ../autonomous-vehicle-congestion). Without it there is one group and nothing changes.
 */
 import java.io.*;
 import java.nio.*;
@@ -27,6 +28,9 @@ public class Assign {
     // this round
     static double[] cost, toll, on5, on90, bias;
     static double lam, tollWeight;
+    static double comfortLam;  // how strongly an easier drive, rather than a cheaper or faster one, brings in new car trips
+    static double[][] kinds = {{1, 1, 1, 0}};  // per group: share of drivers, weight on time, cars on the road per car trip, share of the fee paid
+    static double[] fee;  // dollars per link and slot, on top of tolls
     static float[] base;  // homes' pairs x T x 2 (what drivers weigh up, minutes)
     static long[] baseAt;
 
@@ -76,24 +80,24 @@ public class Assign {
         }
     }
 
-    static void home(int h, String mode, float[] out, Room r) {
+    static void home(int h, String mode, float[] out, Room r, double[] kind) {
         int i = homeTract[h], a0 = homeFrom[h], J = homeTo[h] - a0;
-        double hs = homeShare[h];
+        double hs = homeShare[h] * kind[0], ease = kind[1], perTrip = kind[2], pays = kind[3];
         SplittableRandom rng = new SplittableRandom(1000003L * h + 17);
         double[] opinion = new double[nGroups];
         for (int g = 0; g < nGroups; g++) opinion[g] = Math.exp(sigma * rng.nextGaussian() - sigma * sigma / 2);
         opinion[0] = 1;
-        double vot = homeQ[h], perDollar = tollWeight * bPrice / (bTime * vot);
+        double vot0 = homeQ[h], vot = vot0 * ease, perDollar = tollWeight * bPrice / (bTime * vot);
         double[] C = new double[J * T], D = new double[J * T], P = new double[J * T], U5 = new double[J * T], U90 = new double[J * T], U = new double[J * T], K = new double[J * T];
         for (int t = 0; t < T; t++) {
             int o = t * m;
-            for (int e = 0; e < m; e++) r.c[e] = Math.max(cost[o + e] + free[e] * (opinion[group[e]] - 1) + bias[e] + toll[o + e] * perDollar, 1e-6);
+            for (int e = 0; e < m; e++) r.c[e] = Math.max(cost[o + e] + free[e] * (opinion[group[e]] - 1) + bias[e] + (toll[o + e] + (pays == 0 ? 0 : pays * fee[o + e])) * perDollar, 1e-6);
             r.dijkstra(homeNode[h]);
             for (int k = 0; k < r.settled; k++) {
                 int v = r.order[k], u = r.prev[v];
                 if (u < 0) { r.aTime[v] = r.aToll[v] = r.a5[v] = r.a90[v] = 0; continue; }
                 int e = r.prevEdge[v];
-                r.aTime[v] = r.aTime[u] + cost[o + e]; r.aToll[v] = r.aToll[u] + toll[o + e];
+                r.aTime[v] = r.aTime[u] + cost[o + e]; r.aToll[v] = r.aToll[u] + toll[o + e] + (pays == 0 ? 0 : pays * fee[o + e]);
                 r.a5[v] = r.a5[u] + on5[e]; r.a90[v] = r.a90[u] + on90[e];
             }
             for (int j = 0; j < J; j++) {
@@ -130,19 +134,22 @@ public class Assign {
             today = Math.max(today / hrs, 5);
             for (int a = 0; a < A; a++) {
                 if (who[a] <= 0) continue;
-                double sum = 0;
+                double sum = 0, plain = 0;  // plain: without the drive being less of a burden
                 for (int t = 0; t < T + 2; t++) {
-                    double v = 0;
+                    int u = Math.max(Math.min(t, T) - 1, 0);
+                    double v = 0, comfort = bTime * vot0 * (1 - ease) * (C[j * T + u] - perDollar * P[j * T + u]);
                     if (t > 0) {
-                        int u = Math.min(t, T) - 1;  // after 10 a.m. changes as 9 to 10 does: tolls carry on into the late morning
-                        double dC = C[j * T + u] - base[bo + u * 2], dD = D[j * T + u] - base[bo + u * 2 + 1], l = late[a * (T + 2) + t];
-                        v = -bTime * vot * dC + ((1 - l) * bEarly - l * bLate) * dD;  // arriving later helps those who would be early
+                        // after 10 a.m. changes as 9 to 10 does: tolls carry on into the late morning
+                        double dC = C[j * T + u] - (1 - ease) * perDollar * P[j * T + u] - base[bo + u * 2], dD = D[j * T + u] - base[bo + u * 2 + 1], l = late[a * (T + 2) + t];
+                        v = -bTime * vot0 * dC + ((1 - l) * bEarly - l * bLate) * dD;  // arriving later helps those who would be early
                     }
-                    V[t] = P0[a * (T + 2) + t] * Math.exp(Math.max(-60, Math.min(60, v)));
+                    V[t] = P0[a * (T + 2) + t] * Math.exp(Math.max(-60, Math.min(60, v + comfort)));
+                    plain += P0[a * (T + 2) + t] * Math.exp(Math.max(-60, Math.min(60, v)));
                     sum += V[t];
                 }
                 double loss = -Math.log(Math.max(sum, 1e-25));
-                double fT = Math.pow(Math.max(1 + loss / (bTime * vot) / today, .3), transitPower), fO = Math.exp(lam * loss);
+                double easier = -Math.log(Math.max(plain, 1e-25)) - loss;  // the part of the change that is only the drive being less of a burden
+                double fT = Math.pow(Math.max(1 + loss / (bTime * vot0) / today, .3), transitPower), fO = Math.exp(lam * (loss + easier) - comfortLam * easier);
                 // drivers choose between car and transit, then whether to drive at all; transit riders don't react to giving up a drive
                 double k = (c0 + t0) / Math.max(c0 + t0 * fT, 1e-12), c1 = c0 * k, c2 = c1 * (c1 + x0) / Math.max(c1 + x0 * fO, 1e-12);
                 double mass = N * who[a], q0 = mass * c0, q1 = mass * c2;
@@ -168,7 +175,7 @@ public class Assign {
             Arrays.fill(r.load, 0);
             for (int j = 0; j < J; j++) {
                 int w = workOf(a0 + j), q = j * T + t; double d = demand[q];
-                for (int k = workPtr[w]; k < workPtr[w + 1]; k++) r.load[workNode[k]] += d * workShare[k];
+                for (int k = workPtr[w]; k < workPtr[w + 1]; k++) r.load[workNode[k]] += d * perTrip * workShare[k];
                 r.totals[t] += d; r.totals[T + t] += d * P[q]; r.totals[2 * T + t] += d * D[q]; r.totals[3 * T + t] += d * U5[q];
                 r.totals[4 * T + t] += d * U90[q]; r.totals[5 * T + t] += d * U[q]; r.totals[6 * T + t] += d * K[q];
                 r.tract[i * 4 + 1] += d * P[q]; r.tract[i * 4 + 2] += d; r.tract[i * 4 + 3] += d * U[q];
@@ -205,10 +212,16 @@ public class Assign {
             if (!w[3].equals("-") && !w[3].equals(loaded)) {
                 base = new float[(int) baseAt[homes]]; load(w[3]).asFloatBuffer().get(base); loaded = w[3];
             }
+            if (w.length > 4) {
+                ByteBuffer g = load(w[4]);
+                int K = (int) doubles(g, 1)[0]; comfortLam = doubles(g, 1)[0]; kinds = new double[K][];
+                for (int k = 0; k < K; k++) kinds[k] = doubles(g, 4);
+                fee = doubles(g, T * m);
+            } else { kinds = new double[][]{{1, 1, 1, 0}}; comfortLam = 0; }
             float[] out = w[0].equals("costs") ? new float[(int) baseAt[homes]] : null;
             List<Room> rooms = Collections.synchronizedList(new ArrayList<>());
             ThreadLocal<Room> mine = ThreadLocal.withInitial(() -> { Room r = new Room(); rooms.add(r); return r; });
-            IntStream.range(0, homes).parallel().forEach(h -> home(h, w[0], out, mine.get()));
+            IntStream.range(0, homes).parallel().forEach(h -> { for (double[] kind : kinds) home(h, w[0], out, mine.get(), kind); });
             double[] y = new double[T * m], tail = new double[TOTALS * T + SUMS + tracts * 4];
             for (Room r : rooms) {
                 for (int k = 0; k < y.length; k++) y[k] += r.y[k];

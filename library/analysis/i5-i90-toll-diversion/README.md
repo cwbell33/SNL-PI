@@ -131,6 +131,8 @@ Then the model repeats until traffic roughly settles. Every case is compared wit
 
 To rerun, after the road and commute models' inputs are in place: `network.py`, `commuters.py`, `calibrate.py`, `run.py all`, `run.py report`, `chart.py` and `verify.py`. It needs Java 21 and takes about two hours in all.
 
+The same model, with drivers split into groups, is used to test [driverless cars](../autonomous-vehicle-congestion/README.md). Without that option its results are unchanged.
+
 `verify.py` checks that time and tolls add up the same over roads and over drivers, that trip costs match a separate shortest-path program, and that no change in tolls gives no change in travel.
 
 ## Local fit

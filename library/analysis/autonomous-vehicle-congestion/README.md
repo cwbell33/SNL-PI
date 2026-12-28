@@ -1,0 +1,149 @@
+---
+title: What driverless cars could do to Puget Sound rush-hour traffic, and what fees would change
+type: analysis
+status: internal
+owner: cwbell33
+human_cleaned_by: TODO
+priority: mobility
+# topic (optional, for browsing): housing | transportation | public-safety | technology | economy | government | other
+topic: transportation
+# level (optional): city | county | regional | state | federal
+level: regional
+# kind: applied (uses an established framework) | descriptive
+kind: applied
+framework: Drivers choosing route, departure time and whether to drive on a congested road network (user equilibrium, Cook and Li 2025), with driverless cars represented as in Childress et al. (2015) and fees set at the delay each car causes others, as in Simoni et al. (2019)
+framework_source: Childress, S. et al. (2015), Transportation Research Record 2493, 99-106, http://psrc.github.io/attachments/2014/TRB-2015-Automated-Vehicles-Rev2.pdf ; Simoni, M. et al. (2019), Transportation Research Part C 98, 167-185, https://arxiv.org/abs/1803.10872 ; Cook, C. and Li, P. (2025), working paper, https://www.cody-cook.com/papers/dynamic_tolling.pdf
+code: [scenarios.py, tables.py, chart.py, verify.py]
+---
+
+## Bottom line
+
+- **Question:** If driverless cars spread here, would weekday-morning traffic get worse? Could closer following make up for it? What would a fee do?
+- **Answer so far:** Without a fee, worse in every driverless case we ran. If robotaxis were 30% of cars, hours lost to traffic would rise about 46%. If every car were driverless, about 64%. Even roads that carried 50% more cars wouldn't cancel that, because easier and faster driving draws more of it.
+- **What a fee does:** Charging each car for the delay it causes, empty miles included, brings delay below today's in both cases. If every car is driverless, that means 22% below today's level while people still make 93% as many car commutes.
+- **How sure we are:** Medium that unpriced driverless cars add delay, since empty miles alone are enough to do it. Low on the percentages. These are "what if" cases, not forecasts.
+- **What it leaves out:** crashes. Fewer crashes would save lives, and clear some delay this model can't see.
+- **Still open:** Afternoons and evenings, when robotaxis are likely busiest. Also how many people would switch, and at what fare.
+
+![Change in delay by case](figure-delay.png)
+
+## Scope
+
+Weekdays, 5 to 10 a.m., in King, Pierce and Snohomish counties. We take our [model of tolls and diversion](../i5-i90-toll-diversion/README.md), which is matched to today's traffic, and change three things:
+
+| Change | Setting | Basis |
+| --- | --- | --- |
+| **Empty miles** | 45% of robotaxi miles; 18% for privately owned cars | [Waymo's California reports](../../datasets/waymo-california-monthly-miles/README.md); an experiment that gave California households a chauffeur |
+| **An easier ride** | A minute riding weighs 65% of a minute driving | The Puget Sound Regional Council's (PSRC) own test |
+| **How many cars a road can carry** | The same as today, or 30% or 50% more | PSRC tested 30%. One simulation found 63% on freeways if every car communicates |
+
+How many cars are driverless is something we set, not something we predict. A "fee" is the delay one more car causes everyone else on each road at each time, valued in dollars. It is capped at $1 a mile.
+
+## Finding
+
+**1. Empty miles do most of the damage from robotaxis.** Cutting them from 45% to 20% of miles removes more than half of the added delay ([results.csv](results.csv)). Changes are against today:
+
+| Case | Miles driven | Hours of delay | Car commutes | Slowest trip, Federal Way to Seattle |
+| --- | --- | --- | --- | --- |
+| Today | | | | 58 min |
+| Robotaxis are 5% of cars | +4% | +8% | -1% | 59 min |
+| Robotaxis are 30% of cars | +21% | +46% | -7% | 65 min |
+| ... with 20% of miles empty, not 45% | +9% | +19% | -1% | 61 min |
+| Every car is driverless | +25% | +64% | -2% | 69 min |
+
+**2. Roads that carry more cars fill up again.** With every car driverless:
+
+| Roads carry | Miles driven | Hours of delay | Car commutes | Slowest trip, Federal Way to Seattle |
+| --- | --- | --- | --- | --- |
+| The same as today | +25% | +64% | -2% | 69 min |
+| 30% more | +36% | +50% | +7% | 63 min |
+| 50% more | +41% | +40% | +11% | 59 min |
+
+More people would be traveling, and at better times, so added capacity is worth something even where delay doesn't fall. But it doesn't fix congestion. We found no break-even point up to 50%. Only without empty miles did it come close: +10%, with roads carrying 30% more.
+
+**3. A fee works, and what it covers matters** ([fees.csv](fees.csv)). Delay is against today. Money is per morning, against the same case without a fee.
+
+| Case | Who pays, and where | Hours of delay | On highways | On streets | Fees from commuters | Net gain |
+| --- | --- | --- | --- | --- | --- | --- |
+| Robotaxis 30% | No fee | +46% | +35% | +60% | | |
+| | Robotaxis, all roads | -5% | -8% | 0% | $0.6 million | $0.5 million |
+| | Every car, highways only | +5% | -47% | +75% | $1.4 million | $0.7 million |
+| All driverless | No fee | +64% | +49% | +83% | | |
+| | Every car, highways only | +23% | -38% | +105% | $1.3 million | $0.4 million |
+| | Every car, all roads | -22% | -34% | -6% | $3.0 million | $0.9 million |
+| All driverless, roads carry 30% more | Every car, all roads | -28% | -36% | -18% | $3.1 million | $0.9 million |
+
+- **A fee on robotaxis alone can hold the line while they are a minority.** It must cover empty miles.
+- **A fee on highways alone pushes traffic onto streets.** Highways clear, but street delay climbs. Streets are where people walk, bike and wait for buses.
+- **Today's cars would benefit from a fee too.** Delay falling below today's shows what pricing does, not what driverless cars do.
+- **A small average fee does a lot.** On all roads it averages about 18 cents a mile if every car is driverless, because most miles cost others little. The worst roads reach the $1 cap.
+
+**4. Commuters lose unless the money comes back.** With every car driverless and paying, commuters are $2.4 million a morning worse off before the $3.0 million is spent. The fee is about the same per commuter in poorer and richer neighborhoods ($3.40 in the lowest fifth, $3.19 in the highest), so it takes a bigger share of a lower income. If the money were shared equally among car commuters, the average commuter in every fifth would gain ([by_income.csv](by_income.csv)). That leaves out the cost of collection.
+
+**5. Transit loses riders.** Without a fee, transit loses about 9,200 morning commuters of 80,000 when every car is driverless. With a fee on all roads it loses 5,300. The model doesn't slow buses in worse traffic, so the true loss could be larger.
+
+## What would change the answer
+
+Each test changes one setting where every car is driverless, roads carry what they do today and there is no fee.
+
+| Test | Miles driven | Hours of delay |
+| --- | --- | --- |
+| Main case | +25% | +64% |
+| Riding feels no easier than driving | +14% | +28% |
+| No empty miles | +9% | +27% |
+| An easier ride brings no extra commutes by car | +21% | +39% |
+| It brings twice as many | +30% | +92% |
+
+The direction never changes. The size does, by a factor of three. Whether riding really feels easier is disputed: one review argues that time may be worth no less in a driverless car than when driving.
+
+## Does this match PSRC's own test?
+
+PSRC ran driverless-car cases through its regional model in 2015, for whole days. We ran the nearest matches, without empty miles, since PSRC left those out:
+
+| Case | Our miles | PSRC's miles | Our delay | PSRC's delay |
+| --- | --- | --- | --- | --- |
+| Roads carry 30% more, nothing else changes | +7% | +4% | -11% | -17% |
+| Roads carry 30% more, and riding is easier for everyone | +17% | +20% | +10% | +18% |
+
+The two models agree on direction and roughly on size. This is not independent proof, because several of our settings come from PSRC's test. PSRC also cut parking costs in the second case, and added capacity only to freeways and major arterials.
+
+## How the model works
+
+- Drivers are split into two groups, people driving and people riding. Each picks the best route, departure time and whether to go by car, given travel times, tolls and fees.
+- Empty miles are added along the rider's own route. Really they would be elsewhere, often near busy pickup areas.
+- An easier ride makes people choose driving more often, but a quarter as strongly as a lower toll would. We chose that so the added commute driving (about 12% before traffic slows it) is near the growth PSRC found.
+- Other traffic, such as errands and deliveries, gets the same share of driverless cars. It grows by 15% when all of it is driverless, from PSRC's test. It doesn't react to fees or traffic.
+- The model repeats 22 times or more, until total delay moves by less than about 1% between rounds.
+
+To rerun, after the [toll model](../i5-i90-toll-diversion/README.md) and its files: `scenarios.py all` (about three hours), `scenarios.py report`, `chart.py` and `verify.py`. `verify.py` checks that the fee equals the measured delay, that splitting identical drivers changes nothing, and that riders pay for empty miles.
+
+## Local fit
+
+- **Suits the region.** Commutes, roads, travel times and traffic counts are local, and the "easier ride" setting comes from the region's own planning agency.
+- **Does not suit it as well.** Empty miles come from California, where Waymo is still growing fast. The privately owned setting comes from 43 households in the Sacramento area, who knew they were in an experiment.
+
+## Limitations
+
+- **Morning commutes only.** Homes and jobs stay put. Longer commutes from farther out, which PSRC's model shows, are missing.
+- **No fares.** We assume robotaxi riders weigh only time and fees. A high fare would discourage trips. A low one could draw more people off transit.
+- **No sharing.** Each commuting car carries the same number of people as today.
+- **A fee this precise doesn't exist.** Real fees would be simpler and do less.
+- **The response to tolls comes from one case,** SR 520 in 2011 and 2012.
+- **Traffic slows smoothly as roads fill.** The model has no stop-and-go waves, which driverless cars could calm.
+
+## Disclosure
+
+An AI assistant built this analysis and wrote this page. No person has reviewed it.
+
+## Sources
+
+<!-- One row per factual claim. Retrieved is YYYY-MM-DD. 'Opened by' is the handle of the person who actually read it. -->
+
+| Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
+| --- | --- | --- | --- | --- |
+| 44% of Waymo's California miles had no passenger, July 2025 to September 2026 | [Our dataset](../../datasets/waymo-california-monthly-miles/README.md) | monthly.csv, empty_share | 2026-12-27 | TODO |
+| PSRC's settings (65% weight on time, 30% more capacity) and results | Childress et al. (2015): http://psrc.github.io/attachments/2014/TRB-2015-Automated-Vehicles-Rev2.pdf | Scenario table and Table 2 | 2026-12-27 | TODO |
+| Households with a chauffeur drove 60% more; 48% of the increase was empty miles | Harb et al. (2022): https://www.escholarship.org/uc/item/79g921rp | Results | 2026-12-27 | TODO |
+| Freeways carry about 63% more if every car communicates | Liu, Xiao, Kan, Shladover et al. (2018): https://escholarship.org/uc/item/8pw857gb | Findings | 2026-12-27 | TODO |
+| Fees set at the delay caused, tested with driverless cars in Austin | Simoni et al. (2019): https://arxiv.org/abs/1803.10872 | Abstract and results | 2026-12-27 | TODO |
+| Riding may be worth no less than driving | Rashidi, Waller and Axhausen (2020), Transport Policy 95, 30-36: https://econpapers.repec.org/RePEc:eee:trapol:v:95:y:2020:i:c:p:30-36 | Abstract | 2026-12-27 | TODO |

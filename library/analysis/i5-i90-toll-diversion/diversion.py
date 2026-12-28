@@ -239,14 +239,15 @@ class Solver:
         self.java.stdin.close()
         self.java.wait()
 
-    def one_round(self, roads, t, toll, mode, lam=0.3, base=None, weight=1.0):
-        """Cars on each link and slot if everyone chose their best option at these speeds, and totals."""
+    def one_round(self, roads, t, toll, mode, lam=0.3, base=None, weight=1.0, groups=None):
+        """Cars on each link and slot if everyone chose their best option at these speeds, and totals. groups: a file splitting
+        drivers into groups, described in Assign.java (used by ../autonomous-vehicle-congestion)."""
         net = self.net
         src, dst = RAW / f"round{self.tag}.bin", RAW / f"round{self.tag}.out"
         with open(src, "wb") as f:
             for x in ([lam, weight], net.fixed_min + (net.M @ t.T).T, (net.M @ toll.T).T, self.on5, self.on90, net.M @ (net.t0 * (roads.liking - 1))):
                 f.write(np.asarray(x, "<f8").tobytes())
-        self.java.stdin.write("|".join([mode, str(src), str(dst), str(base or "-")]) + "\n")
+        self.java.stdin.write("|".join([mode, str(src), str(dst), str(base or "-")] + ([str(groups)] if groups else [])) + "\n")
         self.java.stdin.flush()
         assert self.java.stdout.readline().strip() == "done"
         r = np.fromfile(dst, "<f8")
