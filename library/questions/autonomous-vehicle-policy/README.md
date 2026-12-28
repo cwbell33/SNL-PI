@@ -33,6 +33,8 @@ The date above is the first day of the 2027 session, not a hearing. As of Decemb
 
 Driverless passenger cars: robotaxis such as Waymo, Zoox and Tesla, and later privately owned ones. It leaves out freight trucks, delivery robots and driver-assistance features. This is a policy proposal built on published research and our own model. It is not legal advice.
 
+For who runs these services, in what cars and at what cost, see [driverless taxis today](../../analysis/driverless-taxi-landscape/README.md).
+
 ## Local relevance
 
 **Paid driverless rides have no legal path here yet.** State law covers testing only: companies certify themselves and report crashes yearly. Seattle's permit requires a test driver in the car and does not cover commercial service. In September 2026, Seattle's transportation department said Zoox and NVIDIA hold its testing permits. It said Waymo and Tesla were testing in ways that don't need one.
