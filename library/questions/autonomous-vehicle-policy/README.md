@@ -140,6 +140,7 @@ These are options for members to debate, drafted by an AI assistant. They follow
 
 ## Existing work
 
+- [Try your own settings in the app](../../visualizations/driverless-car-scenario-app/README.md), with a map and popular trips
 - [What driverless cars could do to rush-hour traffic](../../analysis/autonomous-vehicle-congestion/README.md): our model runs behind this entry.
 - [Could robotaxis pay a live congestion charge that funds shared rides?](../robotaxi-congestion-charge-and-shuttles/README.md): design, law and spending.
 - [Waymo's monthly miles in California](../../datasets/waymo-california-monthly-miles/README.md)

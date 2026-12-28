@@ -199,6 +199,7 @@ Robotaxis can't carry paying passengers here yet, so a charge could be in place 
 
 ## Existing work
 
+- [Try your own settings in the app](../../visualizations/driverless-car-scenario-app/README.md), with a map and popular trips
 - [What driverless cars could do to rush-hour traffic](../../analysis/autonomous-vehicle-congestion/README.md): the model, the tables and the shuttle arithmetic.
 - [How should driverless cars be regulated?](../autonomous-vehicle-policy/README.md)
 - [Can Washington legally put congestion pricing on I-5, I-90 and I-405?](../interstate-congestion-pricing-legal-authority/README.md)

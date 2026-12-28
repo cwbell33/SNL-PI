@@ -28,6 +28,8 @@ code: [scenarios.py, tables.py, shuttles.py, buses.py, transit.py, chart.py, cha
 
 ![Change in delay by case](figure-delay.png)
 
+[Try your own settings in the app](../../visualizations/driverless-car-scenario-app/README.md): a smaller, faster copy of this model with a map and a table of popular trips.
+
 ## Scope
 
 Weekdays, 5 to 10 a.m., in King, Pierce and Snohomish counties. We take our [model of tolls and diversion](../i5-i90-toll-diversion/README.md), which is matched to today's traffic, and change three things:
