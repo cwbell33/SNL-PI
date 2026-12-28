@@ -111,5 +111,10 @@ for (const r of table(home + "tipping_points.csv")) written(r.change, `${hundred
 written("one-car homes' miles", `${hundred(+table(home + "households.csv")[1].miles_a_year_per_car)} miles a year`);
 written("Waymo's tipping point", `below ${hundred(+table(home + "tipping_points.csv")[0].at_waymo_fare)} miles`);
 for (const r of table(home + "transit_plus_rides.csv").filter(r => r.parking_a_month === "0" && /published|middle/.test(r.riding))) written(r.riding, `${Math.round(100 * r.share_of_miles)}%`);
+const local = Object.fromEntries(table("../datasets/seattle-car-insurance-and-parking-costs/costs.csv").map(r => [r.key, +r.value])), five = ["cityline", "lightbox", "kennedy", "fifteen", "jack"].map(k => local[k]).sort((a, b) => a - b);
+near("button: parking at five apartment buildings", 230, five[2]); written("lowest and highest", `$${five[0]} to $${five[4]} a month`);
+const ratio = ["iq", "nw", "ins", "mg"].map(k => local[k + "_seattle"] / local[k + "_wa"]).sort((a, b) => a - b);
+near("button: average car with Seattle insurance", 3952, 3695 + local.wa_spend_2024 * (ratio[1] + ratio[2]) / 2 - local.us_spend_2024, 0.5);
+near("button: central Seattle garages", 271, +table("../datasets/seattle-car-insurance-and-parking-costs/garage_prices.csv").find(r => r.area === "Central Seattle" && r.year === "2022").average_dollars_a_month);
 console.log(bad ? `${bad} FAILED` : "PASS");
 process.exit(bad ? 1 : 0);

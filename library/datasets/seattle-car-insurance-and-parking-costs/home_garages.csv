@@ -1,0 +1,5 @@
+homes,homes_in_survey,weighted_homes,garage_or_carport_share,low,high
+Owners,1153,977307,0.907,0.890,0.925
+Renters,784,645553,0.461,0.422,0.500
+Renters in buildings with 5 or more apartments,499,403857,0.339,0.291,0.387
+Renters in houses,203,169354,0.774,0.711,0.836

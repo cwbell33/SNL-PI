@@ -78,7 +78,7 @@ Owning costs a lot up front and little per extra mile. Riding is the reverse. So
 - **"At cost" leaves out profit.** Real fares would be higher. On our slow path, costs rise to $1.65 by 2035.
 - **Second cars go first.** In homes with two or more cars, half of the least-used ones go under 4,000 miles a year.
 - **A new car is easier to give up.** Against a new car, riding at cost breaks even at about 6,100 miles today and 9,500 on the 2035 middle path.
-- **Paid parking changes the answer.** At $100 a month, the 2035 middle-path figure rises from 4,100 to 5,400 miles.
+- **Paid parking changes the answer.** At $100 a month, the 2035 middle-path figure rises from 4,100 to 5,400 miles. Five Seattle apartment buildings charge about $230; see [Seattle households](../seattle-household-car-choices/README.md).
 
 ### For one person, transit costs least
 
@@ -122,7 +122,7 @@ The US has 289 million vehicles and buys about 16 million new ones a year. Even 
 The framework compares full yearly costs, as Bösch and others (2018) did. They also found that many vehicles may stay private because each extra mile is cheap. We use US costs because AAA and the Bureau of Labor Statistics don't publish this for Seattle.
 
 - **Second cars are common here.** 58% of homes in King, Pierce and Snohomish counties have two or more vehicles: 52% in King, 67% in the other two. 9% have none.
-- **Gas, insurance and parking differ here.** Higher costs favor riding. TODO: local figures for all three.
+- **Gas, insurance and parking differ here.** Higher costs favor riding. [Local insurance and parking](../../datasets/seattle-car-insurance-and-parking-costs/README.md) are used in our [Seattle household analysis](../seattle-household-car-choices/README.md), not here. TODO: local gas.
 - **No robotaxi fare exists for Seattle.** We used Waymo's Las Vegas rate. Uber and Lyft fares are for Seattle.
 - **Seattle's pay rules make drivers cost more here.** For the same 4.3-mile trip outside the city, the legal minimum implies about $18, not $25.
 - **Seattle rides are short.** Half of the Uber, Lyft and taxi trips from Seattle in the 2023 and 2025 regional surveys were under 3.3 miles (123 trips).
