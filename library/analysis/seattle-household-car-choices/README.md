@@ -55,6 +55,19 @@ Our $220 parking price is for apartments. At a house, the curb is usually free, 
 - **Paid parking matters most for one-car apartment homes.** The average one would need to pay about $240 a month before rides won at our 2035 cost. The mileage range is wide, so treat $220 as a tie.
 - **Free curb parking also has a cost.** The city carries it, not the household. To reach houses, a parking charge would have to include the curb.
 
+### How much curb does each home have?
+
+| | Legal curb spaces per home | Cars per home |
+| --- | --- | --- |
+| House | 1.9 | 1.9 |
+| Townhouse | 0.4 | 1.4 |
+| Duplex, triplex or fourplex | 0.65 | 1.3 |
+
+- **An average house has room at the curb for every car it owns.** That helps explain why keeping a second car is cheap there. Townhouse curbs hold about 3 in 10 of their cars.
+- **It varies.** About 23% of houses have little or no legal space in front, and 25% have three or more.
+- **A street driveway takes away about one public space.** So a garage reached from the street adds less parking than it seems.
+- **This is our count from city maps,** by the city's parking study rules. A photo check suggests it runs somewhat low. It doesn't say how many spaces are taken.
+
 ### Is a garage free?
 
 Not quite. Its cost is what the space could be instead, such as a small rental home (an ADU). County records show 27% of Seattle houses with a detached garage, 44% with an attached or basement one, 5% with only a carport and 24% with none.
@@ -131,6 +144,7 @@ Miles a year below which rides beat keeping the average car. A higher number mea
 | Fares and waits in Seattle | They set which homes switch first | Ask companies for plans now; require trip data after launch |
 | How far each Seattle car goes | Our local figure is an average, and the second-car spread is national | More of the regional travel survey, or state odometer records if they exist |
 | What a garage-sized home really costs and rents for | It sets what a house's garage is worth | City permit records for garage conversions; rents of small ADUs |
+| How full residential curbs are | We counted the spaces, not the cars in them | Overnight counts on a random set of our block fronts |
 | Who pays to park at home | It moves the choice more than a fee. We now have posted prices, but not how many renters take a space | Phone the 25 sampled buildings that don't post a price; ask how many spaces are rented; city permit data |
 | What owning a self-driving car will cost here | Resale value and insurance are guesses | Track Cybercab resale and the first insurance quotes |
 | Who gains and who is left out | Car-free homes, disabled people and lower-income areas could win or lose | Break results down by income, age and disability |
@@ -195,7 +209,8 @@ To rerun: `node library/analysis/seattle-household-car-choices/choices.mjs`. Tab
 | Method; private cars stay cheapest for about two thirds of UK cars (42.4% self-driving and 24.8% ordinary) | Wadud and Mattioli (2021), authors' copy: https://eprints.whiterose.ac.uk/177373/1/OvS_paper_TRA_accepted.pdf | Base case, fuel-burning cars | 2026-12-28 | TODO |
 | Seattle households by cars owned; parking rule; chauffeur test; rideshare and ownership | [Dataset](../../datasets/car-ownership-facts/README.md) | facts.csv, each row's `source_url` | 2026-12-28 | TODO |
 | What apartment buildings charge for parking | [Dataset](../../datasets/seattle-apartment-parking-prices/README.md) | summary.csv and parking_prices.csv | 2026-12-28 | TODO |
-| Homes by type and cars owned; houses with a garage | [Dataset](../../datasets/seattle-homes-and-cars/README.md) | homes_and_cars.csv and garages.csv | 2026-12-28 | TODO |
+| Homes by type and cars owned; cars per home; houses with a garage | [Dataset](../../datasets/seattle-homes-and-cars/README.md) | homes_and_cars.csv, cars_per_home.csv and garages.csv | 2026-12-28 | TODO |
+| Curb spaces by kind of home | [Dataset](../../datasets/seattle-curb-spaces-by-home/README.md) | by_home.csv, by_lot.csv and driveways.csv | 2026-12-28 | TODO |
 | ADU rents and building costs; street parking use; parking rules for ADUs | [Dataset](../../datasets/seattle-adu-costs-and-rents/README.md) | facts.csv | 2026-12-28 | TODO |
 | Insurance, gas and car taxes in Seattle; street permit; garage prices; age of Seattle's cars; who parks free at work | [Dataset](../../datasets/seattle-car-costs/README.md) | costs.csv, gas_prices.csv, car_tab_schedule.csv, car_ages.csv, garage_prices.csv, parking_at_work.csv | 2026-12-28 | TODO |
 | Miles a year per car in Seattle, and by home type | [Dataset](../../datasets/psrc-household-travel-survey/README.md) | car_miles_by_household.csv and car_miles_by_home_type.csv | 2026-12-28 | TODO |

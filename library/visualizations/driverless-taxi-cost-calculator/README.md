@@ -76,6 +76,7 @@ It adds up a car's yearly costs and divides by its rides. Researchers use the sa
 | Cost of owning a car, average car trip, and the check on the own-or-ride results | [Analysis](../../analysis/driverless-fleet-vs-ownership/README.md) | yearly_cost.csv and break_even.csv | 2026-12-28 | TODO |
 | Private self-driving car against a standard new car | [Analysis](../../analysis/private-self-driving-car-cost/README.md) | line_by_line.csv and by_miles.csv | 2026-12-28 | TODO |
 | What Seattle households are likely to do, open questions and next steps | [Analysis](../../analysis/seattle-household-car-choices/README.md) | households.csv, transit_plus_rides.csv and tipping_points.csv | 2026-12-28 | TODO |
+| Curb spaces by kind of home | [Dataset](../../datasets/seattle-curb-spaces-by-home/README.md) | by_home.csv, by_lot.csv and driveways.csv | 2026-12-28 | TODO |
 | Houses against apartments; what a garage could be worth | [Analysis](../../analysis/seattle-household-car-choices/README.md) | by_home_type.csv and garage_option.csv | 2026-12-28 | TODO |
 | Parking buttons; apartment parking by neighborhood | Datasets: [apartments](../../datasets/seattle-apartment-parking-prices/README.md) and [garages](../../datasets/seattle-car-costs/README.md) | summary.csv and garage_prices.csv | 2026-12-28 | TODO |
 | "Use Seattle car costs" button: insurance, gas, car tabs and sales tax | [Analysis](../../analysis/seattle-household-car-choices/README.md) | seattle_extra.csv | 2026-12-28 | TODO |

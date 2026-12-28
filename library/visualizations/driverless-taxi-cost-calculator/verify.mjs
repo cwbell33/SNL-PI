@@ -122,6 +122,10 @@ const garage = table(home + "garage_option.csv"), signed = v => (v < 0 ? "-$" : 
 for (const rent of ["1250", "1650", "2000"]) written(`garage at $${rent}`, `<td>$${(+rent).toLocaleString("en-US")}</td>` + garage.filter(r => r.rent_a_month === rent).map(r => `<td>${signed(+r.left_a_month)}</td>`).join(""));
 const kept = Object.fromEntries(table("../datasets/seattle-homes-and-cars/garages.csv").filter(r => r.home === "House").map(r => [r.garage, 100 * r.share])), whole_ = v => Math.round(v);
 written("garages on record", `${whole_(kept["Detached garage"])}% with a detached garage, ${whole_(kept["Garage in the basement"] + kept["Attached garage"])}% with an attached or basement one, ${whole_(kept["Carport only"])}% with a carport and ${whole_(kept["No garage on record"])}% with none`);
+const curb = table("../datasets/seattle-curb-spaces-by-home/by_home.csv"), owned = table("../datasets/seattle-homes-and-cars/cars_per_home.csv"), curbLots = table("../datasets/seattle-curb-spaces-by-home/driveways.csv").filter(r => r.home === "House");
+for (const [k, c, d] of [["House", "House", 1], ["Townhouse", "Townhouse", 1], ["Duplex, triplex or fourplex", "Building with 2 to 4 homes", 2]]) written(`curb, ${k}`, `<td>${k}</td><td>${(+curb.find(r => r.home === k).spaces_per_home).toFixed(d)}</td><td>${(+owned.find(r => r.home === c).cars_per_home).toFixed(1)}</td>`);
+written("curb at mid-block houses", `${(+curbLots[0].spaces_per_home).toFixed(1)} without one and ${(+curbLots[1].spaces_per_home).toFixed(1)} with one`);
+written("houses with no space", `${Math.round(100 * table("../datasets/seattle-curb-spaces-by-home/by_lot.csv")[0].about_0)}% of houses have little or no legal space`);
 const ratio = ["iq", "nw", "ins", "mg"].map(k => local[k + "_seattle"] / local[k + "_wa"]).sort((a, b) => a - b);
 written("quotes above the state's", `${Math.round(100 * ratio[0] - 100)}% to ${Math.round(100 * ratio[3] - 100)}%`);
 for (const [r, k] of [["Average car", "avg"], ["Standard new car", "new"], ["Tesla Cybercab", "cyber"]].map(([n, k]) => [table(home + "seattle_extra.csv").find(r => r.car === n), k])) {

@@ -45,6 +45,7 @@ cleaning_script: fetch.py
 ## Files
 
 - [homes_and_cars.csv](homes_and_cars.csv): households by type of building and cars owned, with ranges.
+- [cars_per_home.csv](cars_per_home.csv): cars per household, by type of building: 1.9 at houses, 1.4 at townhouses, 1.3 in buildings with 2 to 4 homes and 0.8 in larger ones.
 - [garages.csv](garages.csv): houses and townhouses by the garage on record.
 
 To rebuild: `python library/datasets/seattle-homes-and-cars/fetch.py` (about a minute; 80 MB into `raw/`, which is not committed).
@@ -57,7 +58,7 @@ To rebuild: `python library/datasets/seattle-homes-and-cars/fetch.py` (about a m
 - **Houses with two kinds of garage are counted under one:** detached first, then basement, then attached. Buildings with more than one home are left out.
 - **Seattle here means** the Census Bureau's seven sample areas made up of exactly the city's tracts.
 
-Used by: [what Seattle households might do](../../analysis/seattle-household-car-choices/README.md).
+Used by: [curb spaces by kind of home](../seattle-curb-spaces-by-home/README.md) and [what Seattle households might do](../../analysis/seattle-household-car-choices/README.md).
 
 ## Sources
 

@@ -1,0 +1,13 @@
+home,lot,sites,homes,curb_feet_per_site,spaces_per_home
+House,"One street, no street driveway",39701,39701,47,1.90
+House,"One street, with a street driveway",54891,54891,55,1.17
+House,Corner or two streets,24438,24438,148,3.82
+House,No street in front,6007,6007,0,0.00
+Townhouse,"One street, no street driveway",853,5407,71,0.39
+Townhouse,"One street, with a street driveway",618,4475,83,0.23
+Townhouse,Corner or two streets,1237,14903,248,0.49
+Townhouse,No street in front,233,834,0,0.00
+"Duplex, triplex or fourplex","One street, no street driveway",3136,8227,47,0.62
+"Duplex, triplex or fourplex","One street, with a street driveway",2481,6438,52,0.31
+"Duplex, triplex or fourplex",Corner or two streets,1908,5052,143,1.18
+"Duplex, triplex or fourplex",No street in front,191,481,0,0.00

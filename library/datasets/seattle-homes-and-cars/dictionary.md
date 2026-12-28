@@ -12,6 +12,10 @@
 | share_of_homes_with_these_cars | Share of all Seattle households owning that many cars |
 | share_plus_or_minus | 95% margin on that share, as a share |
 
+## cars_per_home.csv
+
+Cars and cars per household by type of building, weighted, with a 95% margin (`plus_or_minus`). The survey stops counting at 6 vehicles.
+
 ## garages.csv
 
 | Column | Meaning |

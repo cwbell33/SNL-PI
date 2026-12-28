@@ -1,0 +1,6 @@
+home,sites,homes,homes_per_site,curb_feet_per_home,spaces_per_site,spaces_per_home,middle_site_spaces_per_home,spaces_per_home_if_people_park_closer,share_of_sites_with_a_street_driveway
+House,125037,125037,1.0,68,1.86,1.86,1.61,2.33,0.572
+House with a second home on the lot,4821,10227,2.1,34,1.98,0.94,0.86,1.16,0.533
+Townhouse,2941,25619,8.7,16,3.53,0.41,0.37,0.50,0.502
+"Duplex, triplex or fourplex",7716,20198,2.6,27,1.70,0.65,0.59,0.83,0.477
+Building with 5 or more homes,6113,200210,32.8,5,3.40,0.10,0.12,0.13,0.542

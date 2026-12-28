@@ -3,6 +3,7 @@
     python library/datasets/seattle-homes-and-cars/fetch.py
 
 homes_and_cars.csv  Seattle households by type of building and cars owned, from the Census Bureau's 2020-2024 sample of households (ACS public use file)
+cars_per_home.csv   cars per household, by type of building, from the same sample
 garages.csv         Seattle houses and townhouses by the garage the King County Assessor has on record
 """
 import csv
@@ -53,7 +54,7 @@ def save(name, rows):
 
 def homes():
     weights = ["WGTP"] + [f"WGTP{n}" for n in range(1, 81)]
-    total, asked = defaultdict(lambda: [0] * 81), Counter()
+    total, asked, fleet = defaultdict(lambda: [0] * 81), Counter(), defaultdict(lambda: [0] * 81)
     for area, cars, building, *w in read("csv_hwa.zip", ["PUMA", "VEH", "BLD"] + weights):
         if area not in SEATTLE or cars == "":  # blank: empty homes and group quarters
             continue
@@ -62,6 +63,7 @@ def homes():
             key = k, CARS[min(int(cars), 2)]
             asked[key] += 1
             total[key] = [a + b for a, b in zip(total[key], w)]
+            fleet[k] = [a + int(cars) * b for a, b in zip(fleet[k], w)]
     add = lambda keys: [sum(x) for x in zip(*(total[k] for k in keys))]
     spread = lambda v: 1.96 * (4 / 80 * sum((x - v[0]) ** 2 for x in v[1:])) ** 0.5  # the survey's own 80 replicate weights
     out = []
@@ -72,6 +74,8 @@ def homes():
             out.append({"home": t, "cars": c, "homes_in_survey": asked[t, c], "homes": v[0], "homes_plus_or_minus": round(spread(v)),
                         "share_of_homes_with_these_cars": f"{part[0]:.3f}", "share_plus_or_minus": f"{spread(part):.3f}"})
     save("homes_and_cars.csv", out)
+    each = {t: [a / b for a, b in zip(fleet[t], add([(t, c) for c in CARS]))] for t in ORDER}
+    save("cars_per_home.csv", [{"home": t, "cars": fleet[t][0], "cars_per_home": f"{each[t][0]:.2f}", "plus_or_minus": f"{spread(each[t]):.2f}"} for t in ORDER])
 
 
 def garages():
