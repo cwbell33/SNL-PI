@@ -10,7 +10,7 @@ topic: transportation
 # level (optional): city | county | regional | state | federal
 level: federal
 data_file: app/model.js
-script: [app/index.html, app/model.js, app/forecast.js, app/own.js, verify.mjs]
+script: [app/index.html, app/model.js, app/forecast.js, app/own.js, app/private.js, verify.mjs]
 units: dollars per ride, per mile driven and per mile with a rider; not adjusted for inflation
 data_date: 2016 to 2026, by assumption; sources read December 28, 2026
 ---
@@ -23,6 +23,7 @@ A calculator for what a driverless taxi ride costs to provide. Change any of 16 
 - **Results:** where the money goes, how the fare compares with other ways to make the trip (including Uber or Lyft in Seattle), and which assumption would help most if it got 20% better.
 - **Forecast to 2035:** a second tab turns the settings into a yearly forecast, with slow, middle and fast paths you can change. The [forecast analysis](../../analysis/driverless-taxi-cost-forecast/README.md) explains the method and its limits.
 - **Own or ride:** a third tab charts the yearly cost of owning a car, Uber or Lyft in Seattle, robotaxis and transit, by miles a year. You can change your miles, trip length, number of adults, car costs, fares and the monthly pass. It shows the working for each line. Robotaxi costs follow the first two tabs. The [own-or-ride analysis](../../analysis/driverless-fleet-vs-ownership/README.md) explains the method and its limits.
+- **Buy self-driving?:** a fourth tab compares a private self-driving car with a standard new car, line by line. Choose a Tesla Cybercab or a standard car with self-driving added, then low, middle or high costs, or type your own. The [private car analysis](../../analysis/private-self-driving-car-cost/README.md) has the sources.
 
 Open `app/index.html` in a browser. It needs nothing else. The owner has a private copy online: https://claude.ai/artifact/NmEuS5THJ4UVNBXfdVgz3K (they can share it from that page).
 
@@ -63,7 +64,7 @@ It adds up a car's yearly costs and divides by its rides. Researchers use the sa
 - **Trip comparisons on the first tab assume 20 miles an hour.** The own-or-ride tab starts from the US average car trip: 11.45 miles at 29.2 miles an hour.
 - **The own-or-ride tab rounds car costs,** so its totals can differ from the analysis tables by a few dollars.
 
-**Check:** `node library/visualizations/driverless-taxi-cost-calculator/verify.mjs` compares the starting values with the datasets and the totals with Morgan Stanley's. It also checks the forecast's inputs, and the own-or-ride tab against the analysis tables. All 86 checks passed on 2026-12-28.
+**Check:** `node library/visualizations/driverless-taxi-cost-calculator/verify.mjs` compares the starting values with the datasets and the totals with Morgan Stanley's. It also checks the forecast's inputs, and the last two tabs against their analysis tables. All 154 checks passed on 2026-12-28.
 
 ## Sources
 
@@ -72,6 +73,7 @@ It adds up a car's yearly costs and divides by its rides. Researchers use the sa
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
 | Cost of owning a car, average car trip, and the check on the own-or-ride results | [Analysis](../../analysis/driverless-fleet-vs-ownership/README.md) | yearly_cost.csv and break_even.csv | 2026-12-28 | TODO |
+| Private self-driving car against a standard new car | [Analysis](../../analysis/private-self-driving-car-cost/README.md) | line_by_line.csv and by_miles.csv | 2026-12-28 | TODO |
 | Transit fares and monthly pass | [Dataset](../../datasets/puget-sound-transit-fares-2025/README.md) | facts.csv | 2026-12-28 | TODO |
 | Length of local bus and train trips | [Dataset](../../datasets/psrc-household-travel-survey/README.md) | transit_trip_length.csv | 2026-12-28 | TODO |
 | Seattle driver pay and the share of the fare Uber kept | [Dataset](../../datasets/seattle-rideshare-fares/README.md) | facts.csv | 2026-12-28 | TODO |

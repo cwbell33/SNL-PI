@@ -92,5 +92,16 @@ for (const [id, riding] of Object.entries({ uber: "Uber or Lyft in Seattle", way
   const want = +evens.find(x => x.riding === riding && x.instead_of === "average car").break_even_miles; near(`${by(id).name}, even with the average car`, cheaper(by(id), by("avg")).miles, want, want * .005);
 }
 near("a pass always beats the average car", cheaper(by("pass"), by("avg")).when === "always" ? 1 : 0, 1);
+// the private-car tab: every line of every case against the private-car analysis, which works them out separately from the datasets
+const { DRIVE, CARS, compareCars } = createRequire(import.meta.url)("./app/private.js"), cars = table("../analysis/private-self-driving-car-cost/line_by_line.csv"), byMiles = table("../analysis/private-self-driving-car-cost/by_miles.csv");
+const says = (car, k, line) => +cars.find(r => r.car === car && r.case === k && r.line === line).dollars_a_year;
+for (const x of compareCars({ ...DRIVE, ...CARS.cybercab.cases.middle }).lines) near(`Standard new car: ${x.name}`, x.standard, says("Standard new car", "AAA", x.name), 2);
+for (const { name, cases } of Object.values(CARS)) for (const [k, v] of Object.entries(cases)) {
+  const r = compareCars({ ...DRIVE, ...v });
+  for (const x of r.lines) near(`${name}, ${k}: ${x.name}`, x.robot, says(name, k, x.name), 2);
+  near(`${name}, ${k}: total`, r.robot, says(name, k, "Total"), 4);
+  for (const m of [5000, 20000]) near(`${name}, ${k}, ${m} miles`, compareCars({ ...DRIVE, ...v, miles: m }).robot, +byMiles.find(q => +q.miles === m && q.car === name && q.case === k).dollars_a_year, 5);
+}
+near("value of an hour", DRIVE.hour, +table("usdot-value-of-travel-time/value_of_travel_time.csv").find(r => r.subcategory === "Personal" && r.category === "General travel time").dollars_per_person_hour_2023);
 console.log(bad ? `${bad} FAILED` : "PASS");
 process.exit(bad ? 1 : 0);

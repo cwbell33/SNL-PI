@@ -89,11 +89,11 @@ An adult pays $3.00 on Metro, ST Express and Link, with free transfers for two h
 - **The fare isn't the full cost.** In 2025, buses and trains here cost $2.21 to run for each mile a passenger rode, and fares covered 9%. That is close to our cost for a Waymo ride today: $1.56 a mile on an 11.5-mile trip and $2.23 on a 4.3-mile one. This is an average, so it doesn't say what one more rider costs. Neither figure is complete: transit's leaves out building the lines, and Waymo's leaves out company overhead.
 - **Price isn't everything.** The average transit trip in the survey took 51 minutes for those 7.3 miles. Many car trips have no good bus or train.
 
-### An owned self-driving car costs about what a new car costs
+### An owned self-driving car costs a little more than a new car
 
-Tesla's Cybercab sells to invited private buyers for $29,990 plus $299 a month. At 15,000 miles a year we estimate **85 cents a mile**. AAA puts the average new car at 86.
+Tesla's Cybercab sells to invited private buyers for $29,990 plus $299 a month. At 15,000 miles a year we estimate **95 cents a mile**, against 86 for the average new car. The range is 62 cents to $1.12, mostly because nobody knows its resale value. See [each cost, line by line](../private-self-driving-car-cost/README.md).
 
-- **Why people may want one:** 15,000 miles is about 510 hours of driving. If riding is 30% less of a burden than driving, that is worth about $3,000 a year. The subscription costs $3,600.
+- **Why people may want one:** 15,000 miles is about 510 hours of driving. If riding is 30% less of a burden than driving, that is worth about $3,000 a year. The car costs about $1,350 more.
 - **It can't replace most cars yet.** It has two seats, runs only where Tesla allows, and may not carry paying riders. Tesla says owners' cars may join its taxi network around spring 2027.
 - **Owners skip many fleet costs.** They clean the car themselves and need no depot. They also drive few empty miles, unless they send the car out alone.
 
@@ -136,7 +136,7 @@ The framework compares full yearly costs, as Bösch and others (2018) did. They 
 - **The $4.60 a mile mixes two groups of drivers.** The fare is from Seattle drivers, the trip length from drivers across Washington.
 - **Trip length matters.** We used 11.5 miles, the average US car trip, and assumed each ride adds the same empty miles as Waymo's 4.3-mile rides do. At 4.3 miles, riding at cost runs about 40% more per mile, so it wins for even fewer cars.
 - **The average car mixes sources.** Household spending comes to $6,415 a year per vehicle. We count fuel and AAA's repair rate as the per-mile part, 24 cents, and the rest as fixed. AAA's repair rate is for newer cars.
-- **The Cybercab estimate is ours.** We applied AAA's rates for lost value, loan and taxes to its price, and AAA's average insurance. Nobody knows its resale value.
+- **The Cybercab estimate is ours,** and it changed. We first put it at 85 cents a mile. [The line-by-line version](../private-self-driving-car-cost/README.md) explains why it is now 95.
 - **Survey miles run high.** People report 13,900 miles a year. National totals suggest 11,300. More cars may be driven little than the table shows.
 - **Waymo's hours are pieced together.** They use its 2025 average ride of 16 minutes. The high end divides its December 2026 rides by its whole US fleet. The low end uses the preprint's estimate of its California fleet.
 - **Comfort, waiting, car seats, cargo and long trips are not priced.** Most favor owning. Not having to drive or park favors riding.
@@ -155,6 +155,7 @@ To rerun: `node library/analysis/driverless-fleet-vs-ownership/compare.mjs`, the
 | --- | --- | --- | --- | --- |
 | Shared fleets may not be the most efficient option; many vehicles may stay private because of low variable costs | Bösch, Becker, Becker and Axhausen, Cost-based analysis of autonomous mobility services, Transport Policy 64 (2018): https://ideas.repec.org/a/eee/trapol/v64y2018icp76-91.html | Abstract only | 2026-12-28 | TODO |
 | Costs of owning; vehicles, sales and miles; Cybercab price and limits; forecasts; chauffeur experiment; rideshare and ownership; vehicles per home here | [Dataset](../../datasets/car-ownership-facts/README.md) | facts.csv | 2026-12-28 | TODO |
+| Yearly cost of a Cybercab | [Analysis](../private-self-driving-car-cost/README.md) | by_miles.csv | 2026-12-28 | TODO |
 | Cars by miles a year; average trip and speed | [Dataset](../../datasets/nhts-2022-car-annual-miles/README.md) | share_by_annual_miles.csv, driving_speed.csv | 2026-12-28 | TODO |
 | Empty miles and waiting time in California | [Dataset](../../datasets/waymo-california-monthly-miles/README.md) | monthly.csv | 2026-12-28 | TODO |
 | Waymo's fleet, weekly rides and weekly miles | [Dataset](../../datasets/robotaxi-companies-and-city-rollouts/README.md) | figures.csv | 2026-12-28 | TODO |

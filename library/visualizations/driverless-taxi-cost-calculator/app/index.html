@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driverless taxi costs</title>
-<meta name="claude:search" content="An interactive calculator for what a driverless taxi costs to run, per ride and per mile, with sliders and published values for each assumption. A second view forecasts costs to 2035. A third compares the yearly cost of owning a car, Uber or Lyft, robotaxis and transit by miles driven, with a line chart, break-even points and the working for each line. A robotaxi unit economics, cost per mile or own versus ride model.">
+<meta name="claude:search" content="An interactive calculator for what a driverless taxi costs to run, per ride and per mile, with sliders and published values for each assumption. A second view forecasts costs to 2035. A third compares the yearly cost of owning a car, Uber or Lyft, robotaxis and transit by miles driven, with a line chart, break-even points and the working for each line. A fourth compares buying a self-driving car with buying a standard new car, line by line: lost value, loan interest, taxes, insurance, fuel, repairs and subscription. A robotaxi unit economics, cost per mile or own versus ride model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -69,7 +69,11 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 .work td,.work th{text-align:left}.work td:nth-child(n+3),.work th:nth-child(n+3){text-align:right}.work td:first-child{font-weight:600;width:21%}.work td:nth-child(2){max-width:52ch}
 @media(max-width:700px){.work thead{display:none}.work tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.work td,.work td:nth-child(n+3){display:block;border:0;padding:1px 0;text-align:left;width:auto!important}.work td:nth-child(3)::before{content:"Per mile: "}.work td:nth-child(4)::before{content:"At your miles: "}.work td:nth-child(5)::before{content:"Cheaper than the average car: "}.work td:empty{display:none!important}}
 @media(max-width:860px){#own .fc>div:last-child{display:contents}#own .answer{order:0;width:calc(100% + 32px);margin:0 -16px 12px}#own .fc>div:last-child>:not(.answer){width:100%}#own .calc{order:2}}
-@media(max-width:400px){.tabs button{padding:8px 9px;font-size:15px}}
+@media(max-width:620px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{padding:8px 9px;font-size:15px}}
+@media(max-width:860px){#private .fc>div:last-child{display:contents}#private .answer{order:0;width:calc(100% + 32px);margin:0 -16px 12px}#private .fc>div:last-child>:not(.answer){width:100%}#private .fc>div:first-child{order:2}}
+#ptable td:first-child span{display:block;font-size:14px;color:var(--mute);line-height:1.35}#ptable td:first-child{font-weight:600}#ptable td:first-child span{font-weight:400}#ptable tr:last-child td{font-weight:700;border-bottom:2px solid var(--ink)}
+.pick{margin:0 0 4px;font-weight:600}
+@media(max-width:600px){#ptable th,#ptable td{padding:8px 4px;font-size:14px}#ptable td:first-child span{font-size:13px}}
 </style>
 </head>
 <body>
@@ -79,7 +83,7 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <p>No company publishes this. Pick a starting point, then change any assumption. The buttons under each one set a value from a source, or one we worked out. Company overhead and research are left out.</p>
 <div class="starts" id="starts" role="group" aria-label="Starting points"></div>
 <p class="note" id="about"></p>
-<div class="tabs" role="tablist"><button type="button" role="tab" id="t-now" aria-controls="now" data-tab="now">Calculator</button><button type="button" role="tab" id="t-later" aria-controls="later" data-tab="forecast">Forecast to 2035</button><button type="button" role="tab" id="t-own" aria-controls="own" data-tab="own">Own or ride</button></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="t-now" aria-controls="now" data-tab="now">Calculator</button><button type="button" role="tab" id="t-later" aria-controls="later" data-tab="forecast">Forecast to 2035</button><button type="button" role="tab" id="t-own" aria-controls="own" data-tab="own">Own or ride</button><button type="button" role="tab" id="t-private" aria-controls="private" data-tab="private">Buy self-driving?</button></div>
 </header>
 <div id="later" role="tabpanel" aria-labelledby="t-later" hidden>
 <div class="fc">
@@ -129,6 +133,30 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <li>Car costs are US averages: AAA for a new car, and household spending for the average car of any age.</li>
 <li><a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/analysis/driverless-fleet-vs-ownership">Sources and full write-up</a></li></ul></section>
 </div>
+<div id="private" role="tabpanel" aria-labelledby="t-private" hidden>
+<div class="fc">
+<div>
+<section style="padding-top:0"><p class="note">Change anything. The buttons on the results side refill the self-driving car's numbers.</p>
+<div id="pset"></div><button type="button" id="preset">Reset this tab</button></section>
+</div>
+<div>
+<div class="answer" aria-live="polite"><p id="pL"></p><b id="pA"></b><p id="pN"></p></div>
+<p class="pick" id="pcarL">Which self-driving car?</p><div class="bar" id="pcars" role="group" aria-labelledby="pcarL"></div>
+<p class="pick" id="pcaseL">If its costs turn out</p><div class="bar" id="pcases" role="group" aria-labelledby="pcaseL"></div>
+<p class="note" id="pabout"></p>
+<section><h2 id="pH"></h2><div class="scroll"><table id="ptable"><thead><tr><th>Cost</th><th>Standard</th><th>Self-driving</th><th>Difference</th></tr></thead><tbody id="plines"></tbody></table></div></section>
+<section><h2>What would make it worth it?</h2><ul id="peven"></ul></section>
+<section><h2>Which standard car you compare with matters</h2><p class="note" id="potherN"></p><div id="pother"></div></section>
+</div>
+</div>
+<section><h2>Before you rely on this</h2><ul>
+<li><b>No one knows the resale value.</b> The first private Cybercabs were delivered in December 2026. Tesla must agree in writing before an owner can sell one.</li>
+<li><b>Neither car can do the job here yet.</b> The Cybercab has two seats and runs only in areas Tesla approves, none of them in Washington. We found no price for any other car that drives itself.</li>
+<li><b>Insurance is a guess.</b> We found no quote for a car with no driver. The middle case uses a published study's 20% cut.</li>
+<li><b>An owned car may drive more.</b> When 43 Sacramento households were given chauffeurs to mimic one, their miles rose 60%. Raise the miles to see the cost.</li>
+<li><b>Not counted:</b> parking saved, cleaning, trips to a charger, rides for people who can't drive, and income from paying riders, which Tesla does not allow yet.</li>
+<li><a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/analysis/private-self-driving-car-cost">Sources and full write-up</a></li></ul></section>
+</div>
 <div class="app" id="now" role="tabpanel" aria-labelledby="t-now">
 <div class="set" id="set"></div>
 <div class="side">
@@ -155,6 +183,7 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <script src="model.js"></script>
 <script src="forecast.js"></script>
 <script src="own.js"></script>
+<script src="private.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -199,7 +228,7 @@ const BETTER = [["More rides a day", s => ({ rides: s.rides * 1.2 })], ["Fewer e
 let state = { start: "waymo", ...START.waymo }, plan = { path: "middle", unit: "perDriven", ...PATHS.middle }, mine = { ...OWN };
 
 const row = (label, value, width, me) => `<div class="r${me ? " me" : ""}"><span>${label}</span><span>${value}</span><i style="--w:${Math.max(0, Math.min(100, width)).toFixed(1)}%"></i></div>`;
-const rows = list => { const top = Math.max(...list.map(x => x[1]), 1e-9); return list.map(([l, v, me]) => row(l, usd(v), 100 * v / top, me)).join(""); };
+const rows = (list, d = 2) => { const top = Math.max(...list.map(x => x[1]), 1e-9); return list.map(([l, v, me]) => row(l, usd(v, d), 100 * v / top, me)).join(""); };
 
 $("starts").innerHTML = Object.entries(START).map(([k, s]) => `<button type="button" data-start="${k}">${s.name}</button>`).join("");
 $("set").innerHTML = GROUPS.map(([g, fs]) => `<fieldset><legend>${g}</legend>` + fs.map(([id, label, pre, post, min, max, step, help, marks]) =>
@@ -323,10 +352,11 @@ const OFIELDS = [
   ]],
 ];
 const OALL = OFIELDS.flatMap(g => g[2]);
-$("oset").innerHTML = OFIELDS.map(([g, two, fs]) => `<fieldset><legend>${g}</legend><div class="${two ? "two" : ""}">` + fs.map(([id, label, pre, post, min, max, step, help, marks]) =>
-  `<div class="f"><div class="h"><label for="o-${id}">${label}</label><span class="box">${pre}<input type="number" id="o-${id}" min="${min}" max="${max}" step="any" inputmode="decimal">${post}</span></div>` +
-  (help ? `<small>${help}</small>` : "") + (step ? `<input type="range" id="o-${id}-r" min="${min}" max="${max}" step="${step}" aria-label="${label}">` : "") +
-  (marks?.length ? `<div class="src">` + marks.map(([v, who]) => `<button type="button" data-o="${id}" data-v="${v}">${v.toLocaleString("en-US")} · ${who}</button>`).join("") + `</div>` : "") + `</div>`).join("") + `</div></fieldset>`).join("");
+const fieldsets = (groups, k) => groups.map(([g, two, fs]) => `<fieldset><legend>${g}</legend><div class="${two ? "two" : ""}">` + fs.map(([id, label, pre, post, min, max, step, help, marks]) =>
+  `<div class="f"><div class="h"><label for="${k}-${id}">${label}</label><span class="box">${pre}<input type="number" id="${k}-${id}" min="${min}" max="${max}" step="any" inputmode="decimal">${post}</span></div>` +
+  (help ? `<small>${help}</small>` : "") + (step ? `<input type="range" id="${k}-${id}-r" min="${min}" max="${max}" step="${step}" aria-label="${label}">` : "") +
+  (marks?.length ? `<div class="src">` + marks.map(([v, who]) => `<button type="button" data-${k}="${id}" data-v="${v}">${v.toLocaleString("en-US")} · ${who}</button>`).join("") + `</div>` : "") + `</div>`).join("") + `</div></fieldset>`).join("");
+$("oset").innerHTML = fieldsets(OFIELDS, "o");
 const LOOK = { avg: ["--ink", 3], new: ["--ink", 1.5], uber: ["--c-uber", 3], waymo: ["--c-robot", 3], now: ["--c-robot", 1.5], then: ["--c-robot", 1.5, "6 4"], bus: ["--c-bus", 3], pass: ["--c-bus", 1.5, "6 4"] };
 const stroke = id => `stroke="var(${LOOK[id][0]})" stroke-width="${LOOK[id][1]}"${LOOK[id][2] ? ` stroke-dasharray="${LOOK[id][2]}"` : ""} fill="none"`;
 const num = (v, d = 1) => v.toLocaleString("en-US", { maximumFractionDigits: d }), round = m => num(m < 10000 ? Math.round(m / 10) * 10 : Math.round(m / 100) * 100);
@@ -406,12 +436,79 @@ function setOwn(id, v, typing) {
   mine[id] = Math.max(f[4], Math.min(f[5], +v)); if (id === "people") mine[id] = Math.round(mine[id]);
   save(); drawOwn(typing);
 }
-const TABS = { now: "t-now", later: "t-later", own: "t-own" };
+// --- a private self-driving car against a standard new one. id, label, before, after, min, max, step, help, [value, who]
+const PFIELDS = [
+  ["Your driving", 0, [
+    ["miles", "Miles a year", "", "miles", 1000, 40000, 500, "", [[15000, "what AAA assumes"], [11300, "average US car"], [24000, "60% more, as in the chauffeur test"]]],
+    ["easier", "How much easier riding is than driving", "", "%", 0, 100, 5, "Used only to put a value on your time.", [[25, "low"], [30, "our middle"], [40, "Wadud 2017"], [60, "high"]]],
+    ["hour", "What an hour of your time is worth", "$", "", 0, 200, 0, "The federal value for personal travel is $19.40."],
+  ]],
+  ["The self-driving car", 1, [
+    ["aPrice", "Price", "$", "", 0, 300000, 0], ["aLost", "Value gone in five years", "", "%", 0, 100, 0],
+    ["aFee", "Subscription a month", "$", "", 0, 2000, 0], ["aInsurance", "Insurance a year", "$", "", 0, 20000, 0],
+    ["aEnergy", "Charging or fuel, each mile", "", "¢", 0, 100, 0], ["aRepairs", "Repairs and tires, each mile", "", "¢", 0, 100, 0],
+    ["aExtra", "Electric car fees a year", "$", "", 0, 2000, 0],
+  ]],
+  ["The standard new car", 1, [
+    ["price", "Price", "$", "", 0, 300000, 0], ["lost", "Value gone in five years", "", "%", 0, 100, 0],
+    ["insurance", "Insurance a year", "$", "", 0, 20000, 0], ["energy", "Fuel, each mile", "", "¢", 0, 100, 0], ["repairs", "Repairs and tires, each mile", "", "¢", 0, 100, 0],
+  ]],
+  ["Both cars", 1, [
+    ["interest", "Loan interest a year, share of price", "", "%", 0, 20, 0], ["taxes", "Taxes and registration a year, share of price", "", "%", 0, 20, 0], ["mph", "Average speed", "", "mph", 5, 70, 0],
+  ]],
+];
+const PALL = PFIELDS.flatMap(g => g[2]);
+$("pset").innerHTML = fieldsets(PFIELDS, "p");
+const PABOUT = {
+  cybercab: { low: "Keeps its value like an average new car, charges at home, half-price insurance, and a $115 subscription. Home charging isn't possible yet.", middle: "Loses value like other electric cars, uses fast chargers at 45¢ a kilowatt-hour, and costs $299 a month, the price in December 2026.", high: "Worth nothing after five years, with no insurance cut and higher charging and repair costs." },
+  added: { low: "The equipment adds about $5,800, and insurance is half price.", middle: "The equipment adds $16,600, the main case in a 2017 study. No one sells this car yet.", high: "The equipment adds about $21,800, is worth nothing after five years, and needs a $115 subscription." },
+};
+let drive = { car: "cybercab", ...DRIVE, ...CARS.cybercab.cases.middle };
+function drawPrivate(typing) {
+  for (const [id, , , , , , step] of PALL) {
+    if ("p-" + id !== typing) $("p-" + id).value = +(+drive[id]).toFixed(2);
+    if (step) $(`p-${id}-r`).value = drive[id];
+  }
+  for (const b of document.querySelectorAll("[data-p]")) b.setAttribute("aria-pressed", Math.abs(drive[b.dataset.p] - b.dataset.v) < 1e-9);
+  const d = drive, c = compareCars(d), m = d.miles, cents = v => num(100 * v / m, 0) + "¢", signed = v => Math.round(v) === 0 ? "$0" : (v > 0 ? "+" : "−") + usd(Math.abs(v), 0), dear = c.more > 0;
+  const now = Object.entries(CARS[d.car].cases).find(([, k]) => Object.entries(k).every(([id, v]) => d[id] === v))?.[0];
+  $("pcars").innerHTML = Object.entries(CARS).map(([k, v]) => `<button type="button" data-car="${k}" aria-pressed="${k === d.car}">${v.name}</button>`).join("");
+  $("pcases").innerHTML = Object.keys(CARS[d.car].cases).map(k => `<button type="button" data-case="${k}" aria-pressed="${k === now}">${{ low: "Low", middle: "In the middle", high: "High" }[k]}</button>`).join("");
+  $("pabout").textContent = now ? PABOUT[d.car][now] : "Your own numbers.";
+  $("pL").textContent = `At ${num(m, 0)} miles a year, the self-driving car costs`;
+  $("pA").textContent = Math.round(c.more) === 0 ? "the same" : `${usd(Math.abs(c.more), 0)} ${dear ? "more" : "less"} a year`;
+  $("pN").textContent = `${cents(c.robot)} a mile against ${cents(c.standard)} for the standard new car`;
+  $("pH").textContent = `A year of owning, at ${num(m, 0)} miles`;
+  const pc = v => num(v, 1) + "%", why = {
+    "Value lost": `${pc(d.lost)} of ${usd(d.price, 0)} over five years, against ${pc(d.aLost)} of ${usd(d.aPrice, 0)}${m === 15000 ? "" : ", adjusted for your miles"}`,
+    "Loan interest": `${num(d.interest, 2)}% of the price a year, for both`,
+    "Taxes and registration": `${num(d.taxes, 2)}% of the price a year, for both${d.aExtra ? `, plus ${usd(d.aExtra, 0)} in Washington's electric car fees` : ""}`,
+    Insurance: `Self-driving: ${d.insurance ? `${pc(Math.abs(100 * (1 - d.aInsurance / d.insurance)))} ${d.aInsurance > d.insurance ? "higher" : "lower"}` : usd(d.aInsurance, 0)}`,
+    "Fuel or charging": `${num(d.energy)}¢ a mile, against ${num(d.aEnergy)}¢`, "Repairs and tires": `${num(d.repairs)}¢ a mile, against ${num(d.aRepairs)}¢`,
+    "Self-driving subscription": d.aFee ? `${usd(d.aFee, d.aFee % 1 ? 2 : 0)} a month` : "None",
+  };
+  $("plines").innerHTML = c.lines.map(x => `<tr><td>${x.name}<span>${why[x.name]}</span></td><td>${usd(x.standard, 0)}</td><td>${usd(x.robot, 0)}</td><td>${signed(x.robot - x.standard)}</td></tr>`).join("") + `<tr><td>Total</td><td>${usd(c.standard, 0)}</td><td>${usd(c.robot, 0)}</td><td>${signed(c.more)}</td></tr>`;
+  const list = [];
+  if (d.aFee) list.push(c.evenFee > 0 ? `<b>A subscription of ${usd(c.evenFee, 0)} a month</b> would make the two cars cost the same.` : `<b>Even with no subscription,</b> it would cost more than the standard car.`);
+  list.push(`<b>Time:</b> you would spend about ${num(c.hours, 0)} hours a year behind the wheel. If riding is ${num(d.easier, 0)}% easier than driving, that is worth about ${usd(c.freed, 0)} a year to you.`);
+  if (dear) list.push(c.evenEasier <= 100 ? `<b>The extra cost pays off</b> if riding is at least ${num(Math.ceil(c.evenEasier), 0)}% easier than driving, at ${usd(d.hour, 2)} an hour.` : `<b>Time alone can't pay for it,</b> even if riding were no burden at all.`);
+  else list.push("<b>It is already cheaper,</b> before counting your time.");
+  $("peven").innerHTML = list.map(x => `<li>${x}</li>`).join("");
+  const same = Math.abs(m - 15000) < 1; $("potherN").textContent = "Yearly cost at 15,000 miles, from AAA's 2026 study. " + (same ? "Yellow is the self-driving car above." : "Set your miles to 15,000 to add the self-driving car.");
+  $("pother").innerHTML = rows([...(same ? [["The self-driving car", c.robot, 1]] : []), ["New electric medium sedan", 13665], ["Average new car", 12863], ["New gasoline medium sedan", 10575], ["New small sedan", 9260]], 0);
+}
+function setPrivate(id, v, typing) {
+  const f = PALL.find(x => x[0] === id);
+  if (!f || v === "" || !Number.isFinite(+v)) return;
+  drive[id] = Math.max(f[4], Math.min(f[5], +v)); save(); drawPrivate(typing);
+}
+const TABS = { now: "t-now", later: "t-later", own: "t-own", private: "t-private" };
 function show() {
-  const on = { "#forecast": "later", "#own": "own" }[location.hash] || "now";
+  const on = { "#forecast": "later", "#own": "own", "#private": "private" }[location.hash] || "now";
   for (const [id, tab] of Object.entries(TABS)) { $(id).hidden = id !== on; $(tab).setAttribute("aria-selected", id === on); $(tab).setAttribute("aria-pressed", id === on); }
   if (on === "later") drawForecast();
   if (on === "own") drawOwn();
+  if (on === "private") drawPrivate();
 }
 function set(id, v, typing) {
   const f = FIELDS.find(x => x[0] === id);
@@ -419,13 +516,14 @@ function set(id, v, typing) {
   state[id] = Math.max(f[4], Math.min(f[5], +v));
   save(); draw(typing);
 }
-function save() { try { localStorage.setItem("taxi-cost", JSON.stringify({ ...state, plan, own: mine })); } catch {} }
+function save() { try { localStorage.setItem("taxi-cost", JSON.stringify({ ...state, plan, own: mine, drive })); } catch {} }
 function load(d) {
   if (!d || !START[d.start]) return;
   state = { start: d.start, ...START[d.start] };
   for (const [id, , , , min, max] of FIELDS) if (Number.isFinite(d[id])) state[id] = Math.max(min, Math.min(max, d[id]));
   mine = { ...OWN };
   for (const [id, , , , min, max] of OALL) if (Number.isFinite(d.own?.[id])) mine[id] = Math.max(min, Math.min(max, d.own[id]));
+  if (CARS[d.drive?.car]) { drive = { car: d.drive.car, ...DRIVE, ...CARS[d.drive.car].cases.middle }; for (const [id, , , , min, max] of PALL) if (Number.isFinite(d.drive[id])) drive[id] = Math.max(min, Math.min(max, d.drive[id])); }
   const q = d.plan;
   if (q && PATHS[q.path]) {
     plan = { path: q.path, unit: UNIT[q.unit] ? q.unit : "perDriven", ...PATHS[q.path] };
@@ -442,6 +540,12 @@ $("oset").addEventListener("input", e => { const m = e.target.id.match(/^o-(\w+?
 $("oset").addEventListener("change", () => drawOwn());
 $("oset").addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (b) setOwn(b.dataset.o, b.dataset.v); });
 $("oreset").addEventListener("click", () => { mine = { ...OWN }; save(); drawOwn(); });
+$("pset").addEventListener("input", e => { const m = e.target.id.match(/^p-(\w+?)(-r)?$/); if (m) setPrivate(m[1], e.target.value, m[2] ? null : e.target.id); });
+$("pset").addEventListener("change", () => drawPrivate());
+$("pset").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) setPrivate(b.dataset.p, b.dataset.v); });
+$("pcars").addEventListener("click", e => { const k = e.target.dataset.car; if (k) { const at = $("pcases").querySelector("[aria-pressed=true]")?.dataset.case || "middle"; Object.assign(drive, { car: k }, CARS[k].cases[at]); save(); drawPrivate(); $("pcars").querySelector(`[data-car=${k}]`).focus(); } });
+$("pcases").addEventListener("click", e => { const k = e.target.dataset.case; if (k) { Object.assign(drive, CARS[drive.car].cases[k]); save(); drawPrivate(); $("pcases").querySelector(`[data-case=${k}]`).focus(); } });
+$("preset").addEventListener("click", () => { drive = { car: "cybercab", ...DRIVE, ...CARS.cybercab.cases.middle }; save(); drawPrivate(); });
 $("paths").addEventListener("click", e => { const k = e.target.dataset.path; if (k) { plan = { path: k, unit: plan.unit, ...PATHS[k] }; save(); drawForecast(); } });
 $("units").addEventListener("click", e => { if (e.target.dataset.u) { plan.unit = e.target.dataset.u; save(); drawForecast(); } });
 document.querySelector(".tabs").addEventListener("click", e => { const t = e.target.dataset.tab; if (t) { if (location.hash.slice(1) !== t) location.hash = t; show(); } });
@@ -449,7 +553,7 @@ addEventListener("hashchange", show);
 const sized = new ResizeObserver(plot); sized.observe($("plot"));
 const sizedOwn = new ResizeObserver(plotOwn); sizedOwn.observe($("lines"));
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ ...state, plan, own: mine }));
+hot?.snapshot?.(() => ({ ...state, plan, own: mine, drive }));
 try { load(JSON.parse(localStorage.getItem("taxi-cost"))); } catch {}
 draw(); show();
 if (hot?.ready) hot.ready(d => { load(d); draw(); }); else if (hot?.data) { load(hot.data); draw(); }

@@ -1,0 +1,43 @@
+miles,car,case,dollars_a_year,dollars_a_mile
+5000,Standard new car,AAA,9056,1.811
+5000,Tesla Cybercab,low,7390,1.478
+5000,Tesla Cybercab,middle,11460,2.292
+5000,Tesla Cybercab,high,13461,2.692
+5000,Standard car with self-driving added,low,8782,1.756
+5000,Standard car with self-driving added,middle,11127,2.225
+5000,Standard car with self-driving added,high,15366,3.073
+7500,Standard new car,AAA,10006,1.334
+7500,Tesla Cybercab,low,7869,1.049
+7500,Tesla Cybercab,middle,12147,1.620
+7500,Tesla Cybercab,high,14289,1.905
+7500,Standard car with self-driving added,low,9722,1.296
+7500,Standard car with self-driving added,middle,12151,1.620
+7500,Standard car with self-driving added,high,16538,2.205
+10000,Standard new car,AAA,10956,1.096
+10000,Tesla Cybercab,low,8348,0.835
+10000,Tesla Cybercab,middle,12834,1.283
+10000,Tesla Cybercab,high,15117,1.512
+10000,Standard car with self-driving added,low,10662,1.066
+10000,Standard car with self-driving added,middle,13174,1.317
+10000,Standard car with self-driving added,high,17711,1.771
+11300,Standard new car,AAA,11450,1.013
+11300,Tesla Cybercab,low,8598,0.761
+11300,Tesla Cybercab,middle,13192,1.167
+11300,Tesla Cybercab,high,15547,1.376
+11300,Standard car with self-driving added,low,11151,0.987
+11300,Standard car with self-driving added,middle,13706,1.213
+11300,Standard car with self-driving added,high,18320,1.621
+15000,Standard new car,AAA,12856,0.857
+15000,Tesla Cybercab,low,9307,0.620
+15000,Tesla Cybercab,middle,14208,0.947
+15000,Tesla Cybercab,high,16772,1.118
+15000,Standard car with self-driving added,low,12542,0.836
+15000,Standard car with self-driving added,middle,15220,1.015
+15000,Standard car with self-driving added,high,20055,1.337
+20000,Standard new car,AAA,14756,0.738
+20000,Tesla Cybercab,low,10266,0.513
+20000,Tesla Cybercab,middle,15583,0.779
+20000,Tesla Cybercab,high,18427,0.921
+20000,Standard car with self-driving added,low,14422,0.721
+20000,Standard car with self-driving added,middle,17267,0.863
+20000,Standard car with self-driving added,high,22400,1.120

@@ -1,0 +1,57 @@
+car,case,miles,line,dollars_a_year,difference_from_standard
+Standard new car,AAA,15000,Value lost,4422,0
+Standard new car,AAA,15000,Loan interest,1184,0
+Standard new car,AAA,15000,Taxes and registration,802,0
+Standard new car,AAA,15000,Insurance,2098,0
+Standard new car,AAA,15000,Fuel or charging,2595,0
+Standard new car,AAA,15000,Repairs and tires,1755,0
+Standard new car,AAA,15000,Self-driving subscription,0,0
+Standard new car,AAA,15000,Total,12856,0
+Tesla Cybercab,low,15000,Value lost,3368,-1054
+Tesla Cybercab,low,15000,Loan interest,902,-282
+Tesla Cybercab,low,15000,Taxes and registration,836,34
+Tesla Cybercab,low,15000,Insurance,974,-1124
+Tesla Cybercab,low,15000,Fuel or charging,446,-2149
+Tesla Cybercab,low,15000,Repairs and tires,1402,-353
+Tesla Cybercab,low,15000,Self-driving subscription,1380,1380
+Tesla Cybercab,low,15000,Total,9307,-3549
+Tesla Cybercab,middle,15000,Value lost,4609,187
+Tesla Cybercab,middle,15000,Loan interest,902,-282
+Tesla Cybercab,middle,15000,Taxes and registration,836,34
+Tesla Cybercab,middle,15000,Insurance,1558,-540
+Tesla Cybercab,middle,15000,Fuel or charging,1114,-1481
+Tesla Cybercab,middle,15000,Repairs and tires,1602,-153
+Tesla Cybercab,middle,15000,Self-driving subscription,3588,3588
+Tesla Cybercab,middle,15000,Total,14208,1352
+Tesla Cybercab,high,15000,Value lost,5998,1576
+Tesla Cybercab,high,15000,Loan interest,902,-282
+Tesla Cybercab,high,15000,Taxes and registration,836,34
+Tesla Cybercab,high,15000,Insurance,2314,216
+Tesla Cybercab,high,15000,Fuel or charging,1350,-1245
+Tesla Cybercab,high,15000,Repairs and tires,1784,29
+Tesla Cybercab,high,15000,Self-driving subscription,3588,3588
+Tesla Cybercab,high,15000,Total,16772,3916
+Standard car with self-driving added,low,15000,Value lost,5076,654
+Standard car with self-driving added,low,15000,Loan interest,1359,175
+Standard car with self-driving added,low,15000,Taxes and registration,921,119
+Standard car with self-driving added,low,15000,Insurance,1096,-1002
+Standard car with self-driving added,low,15000,Fuel or charging,2336,-259
+Standard car with self-driving added,low,15000,Repairs and tires,1755,0
+Standard car with self-driving added,low,15000,Self-driving subscription,0,0
+Standard car with self-driving added,low,15000,Total,12542,-314
+Standard car with self-driving added,middle,15000,Value lost,6286,1864
+Standard car with self-driving added,middle,15000,Loan interest,1683,499
+Standard car with self-driving added,middle,15000,Taxes and registration,1140,338
+Standard car with self-driving added,middle,15000,Insurance,1891,-207
+Standard car with self-driving added,middle,15000,Fuel or charging,2465,-130
+Standard car with self-driving added,middle,15000,Repairs and tires,1755,0
+Standard car with self-driving added,middle,15000,Self-driving subscription,0,0
+Standard car with self-driving added,middle,15000,Total,15220,2364
+Standard car with self-driving added,high,15000,Value lost,8790,4368
+Standard car with self-driving added,high,15000,Loan interest,1841,657
+Standard car with self-driving added,high,15000,Taxes and registration,1247,445
+Standard car with self-driving added,high,15000,Insurance,2447,349
+Standard car with self-driving added,high,15000,Fuel or charging,2595,0
+Standard car with self-driving added,high,15000,Repairs and tires,1755,0
+Standard car with self-driving added,high,15000,Self-driving subscription,1380,1380
+Standard car with self-driving added,high,15000,Total,20055,7199
