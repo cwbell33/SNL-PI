@@ -2,7 +2,7 @@
 
 ## facts.csv
 
-83 rows, one per fact.
+87 rows, one per fact.
 
 | Column | Meaning |
 | --- | --- |

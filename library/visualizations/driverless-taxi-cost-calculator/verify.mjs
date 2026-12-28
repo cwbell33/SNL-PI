@@ -103,5 +103,13 @@ for (const { name, cases } of Object.values(CARS)) for (const [k, v] of Object.e
   for (const m of [5000, 20000]) near(`${name}, ${k}, ${m} miles`, compareCars({ ...DRIVE, ...v, miles: m }).robot, +byMiles.find(q => +q.miles === m && q.car === name && q.case === k).dollars_a_year, 5);
 }
 near("value of an hour", DRIVE.hour, +table("usdot-value-of-travel-time/value_of_travel_time.csv").find(r => r.subcategory === "Personal" && r.category === "General travel time").dollars_per_person_hour_2023);
+// the what-it-means tab: its fixed numbers against the household analysis
+const home = "../analysis/seattle-household-car-choices/", whole = readFileSync(new URL("./app/index.html", import.meta.url), "utf8"), means = whole.slice(whole.indexOf('<div id="means"'), whole.indexOf('<div class="app" id="now"'));
+const written = (what, text) => near(`written in the tab: ${what}, "${text}"`, means.includes(text) ? 1 : 0, 1), hundred = v => (100 * Math.round(v / 100)).toLocaleString("en-US");
+for (const r of table(home + "households.csv")) written(r.household, `${r.household}<br>${Math.round(100 * r.share)}%`);
+for (const r of table(home + "tipping_points.csv")) written(r.change, `${hundred(+r.at_cost_2035_middle)} miles</span>`);
+written("one-car homes' miles", `${hundred(+table(home + "households.csv")[1].miles_a_year_per_car)} miles a year`);
+written("Waymo's tipping point", `below ${hundred(+table(home + "tipping_points.csv")[0].at_waymo_fare)} miles`);
+for (const r of table(home + "transit_plus_rides.csv").filter(r => r.parking_a_month === "0" && /published|middle/.test(r.riding))) written(r.riding, `${Math.round(100 * r.share_of_miles)}%`);
 console.log(bad ? `${bad} FAILED` : "PASS");
 process.exit(bad ? 1 : 0);

@@ -20,9 +20,9 @@ cleaning_script: check.py
 
 What it costs to own a car, how many cars there are, how fast they are replaced, what the first self-driving car for sale costs, what a published study assumes about owning one, and forecasts of how many people will own one. An assistant typed these in from public pages on December 28, 2026.
 
-[facts.csv](facts.csv) has 83 rows. Each has a source page and a few words copied from it. Column meanings are in [dictionary.md](dictionary.md).
+[facts.csv](facts.csv) has 87 rows. Each has a source page and a few words copied from it. Column meanings are in [dictionary.md](dictionary.md).
 
-**Check:** `python library/datasets/car-ownership-facts/check.py` downloads each page and looks for the copied words. On December 28, 2026 it found all 83. It can't tell whether a row reads its page correctly; a person has to.
+**Check:** `python library/datasets/car-ownership-facts/check.py` downloads each page and looks for the copied words. On December 28, 2026 it found all 87. It can't tell whether a row reads its page correctly; a person has to.
 
 **Limits:**
 
@@ -36,7 +36,7 @@ What it costs to own a car, how many cars there are, how fast they are replaced,
 - **The chauffeur experiment's empty miles differ by source.** This page says over half of the added miles were empty. The full report, cited in our [policy question](../../questions/autonomous-vehicle-policy/README.md), was read as 48%.
 - TODO: nobody but Tesla was found selling a car that needs no driver. Prices for others, such as the Tensor Robocar, were not found on a page we could cite.
 
-Used by: [riding in robotaxis or buying self-driving cars](../../analysis/driverless-fleet-vs-ownership/README.md) and [what a private self-driving car costs](../../analysis/private-self-driving-car-cost/README.md).
+Used by: [riding in robotaxis or buying self-driving cars](../../analysis/driverless-fleet-vs-ownership/README.md) and [what a private self-driving car costs](../../analysis/private-self-driving-car-cost/README.md) and [what Seattle households might do](../../analysis/seattle-household-car-choices/README.md).
 
 ## Sources
 

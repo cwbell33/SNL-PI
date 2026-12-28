@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driverless taxi costs</title>
-<meta name="claude:search" content="An interactive calculator for what a driverless taxi costs to run, per ride and per mile, with sliders and published values for each assumption. A second view forecasts costs to 2035. A third compares the yearly cost of owning a car, Uber or Lyft, robotaxis and transit by miles driven, with a line chart, break-even points and the working for each line. A fourth compares buying a self-driving car with buying a standard new car, line by line: lost value, loan interest, taxes, insurance, fuel, repairs and subscription. A robotaxi unit economics, cost per mile or own versus ride model.">
+<meta name="claude:search" content="An interactive calculator for what a driverless taxi costs to run, per ride and per mile, with sliders and published values for each assumption. A second view forecasts costs to 2035. A third compares the yearly cost of owning a car, Uber or Lyft, robotaxis and transit by miles driven, with a line chart, break-even points and the working for each line. A fourth compares buying a self-driving car with buying a standard new car, line by line: lost value, loan interest, taxes, insurance, fuel, repairs and subscription. A fifth explains what this could mean for Seattle households, what is not known, and the next steps toward policy recommendations. A robotaxi unit economics, cost per mile or own versus ride model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -69,10 +69,13 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 .work td,.work th{text-align:left}.work td:nth-child(n+3),.work th:nth-child(n+3){text-align:right}.work td:first-child{font-weight:600;width:21%}.work td:nth-child(2){max-width:52ch}
 @media(max-width:700px){.work thead{display:none}.work tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.work td,.work td:nth-child(n+3){display:block;border:0;padding:1px 0;text-align:left;width:auto!important}.work td:nth-child(3)::before{content:"Per mile: "}.work td:nth-child(4)::before{content:"At your miles: "}.work td:nth-child(5)::before{content:"Cheaper than the average car: "}.work td:empty{display:none!important}}
 @media(max-width:860px){#own .fc>div:last-child{display:contents}#own .answer{order:0;width:calc(100% + 32px);margin:0 -16px 12px}#own .fc>div:last-child>:not(.answer){width:100%}#own .calc{order:2}}
-@media(max-width:620px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{padding:8px 9px;font-size:15px}}
+@media(max-width:620px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{padding:8px 9px;font-size:15px}.tabs button:last-child{grid-column:1/-1}}
 @media(max-width:860px){#private .fc>div:last-child{display:contents}#private .answer{order:0;width:calc(100% + 32px);margin:0 -16px 12px}#private .fc>div:last-child>:not(.answer){width:100%}#private .fc>div:first-child{order:2}}
 #ptable td:first-child span{display:block;font-size:14px;color:var(--mute);line-height:1.35}#ptable td:first-child{font-weight:600}#ptable td:first-child span{font-weight:400}#ptable tr:last-child td{font-weight:700;border-bottom:2px solid var(--ink)}
 .pick{margin:0 0 4px;font-weight:600}
+#means{margin-top:20px;max-width:880px}#means .answer b{font-size:clamp(26px,3.6vw,38px)}#means p{max-width:68ch}#means table+p{margin-top:14px}#means ol{margin:0;padding-left:22px}#means ol li{margin-bottom:10px;max-width:68ch;padding-left:4px}
+#means .tell td,#means .tell th{text-align:left}#means .tell td:first-child{font-weight:600;width:27%}#means .shift .r{padding:7px 0}
+@media(max-width:700px){#means .tell thead{display:none}#means .tell tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}#means .tell td{display:block;border:0;padding:2px 0;width:auto!important}#means .tell td[data-l]::before{content:attr(data-l) ": ";font-weight:600}}
 @media(max-width:600px){#ptable th,#ptable td{padding:8px 4px;font-size:14px}#ptable td:first-child span{font-size:13px}}
 </style>
 </head>
@@ -83,7 +86,7 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <p>No company publishes this. Pick a starting point, then change any assumption. The buttons under each one set a value from a source, or one we worked out. Company overhead and research are left out.</p>
 <div class="starts" id="starts" role="group" aria-label="Starting points"></div>
 <p class="note" id="about"></p>
-<div class="tabs" role="tablist"><button type="button" role="tab" id="t-now" aria-controls="now" data-tab="now">Calculator</button><button type="button" role="tab" id="t-later" aria-controls="later" data-tab="forecast">Forecast to 2035</button><button type="button" role="tab" id="t-own" aria-controls="own" data-tab="own">Own or ride</button><button type="button" role="tab" id="t-private" aria-controls="private" data-tab="private">Buy self-driving?</button></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="t-now" aria-controls="now" data-tab="now">Calculator</button><button type="button" role="tab" id="t-later" aria-controls="later" data-tab="forecast">Forecast to 2035</button><button type="button" role="tab" id="t-own" aria-controls="own" data-tab="own">Own or ride</button><button type="button" role="tab" id="t-private" aria-controls="private" data-tab="private">Buy self-driving?</button><button type="button" role="tab" id="t-means" aria-controls="means" data-tab="means">What it means</button></div>
 </header>
 <div id="later" role="tabpanel" aria-labelledby="t-later" hidden>
 <div class="fc">
@@ -157,6 +160,53 @@ ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px;max-width:68ch}a{color
 <li><b>An owned car may drive more.</b> When 43 Sacramento households were given chauffeurs to mimic one, their miles rose 60%. Raise the miles to see the cost.</li>
 <li><b>Not counted:</b> parking saved, cleaning, trips to a charger, rides for people who can't drive, and income from paying riders, which Tesla does not allow yet.</li>
 <li><a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/analysis/private-self-driving-car-cost">Sources and full write-up</a></li></ul></section>
+</div>
+<div id="means" role="tabpanel" aria-labelledby="t-means" hidden>
+<div class="answer"><p>If driverless cars spread in Seattle, the likeliest first step is</p><b>from two cars to one, not zero</b><p>That's what the costs suggest. It isn't a prediction or a recommendation yet.</p></div>
+<section style="padding-top:0"><h2>What households are likely to do</h2><table class="tell"><thead><tr><th>Household</th><th>Likely choice</th><th>Why</th></tr></thead><tbody><tr><td>Two or more cars<br>36% of Seattle</td><td data-l="Likely choice">Drop the least-used car</td><td data-l="Why">Rides beat it below 1,300 miles a year at Waymo's fare, or 4,100 at our 2035 cost.</td></tr>
+<tr><td>One car<br>45%</td><td data-l="Likely choice">Mostly keep it</td><td data-l="Why">Their cars average about 7,500 miles a year, well above either point.</td></tr>
+<tr><td>No car<br>19%</td><td data-l="Likely choice">Ride more, and take transit a bit less</td><td data-l="Why">Transit is far cheaper, so they would pay for speed, late nights and bad weather.</td></tr>
+<tr><td>High mileage, and time is worth a lot</td><td data-l="Likely choice">Buy a self-driving car next time</td><td data-l="Why">It costs about $1,350 more a year than a new car, but buys back time.</td></tr>
+</tbody></table>
+<p>Nationally, half of least-used second cars go under 4,100 miles a year. If Seattle's are alike, up to 65,000 homes could save money by dropping one at our 2035 cost, or 34,000 at Waymo's fare. Those are ceilings, not forecasts.</p></section>
+<section><h2>What that means for the city</h2><ul>
+<li><b>Fewer cars doesn't mean less driving.</b> The cars people would drop carry few miles: about 9% of what second cars drive.</li>
+<li><b>Each ride adds empty miles.</b> One mile in a robotaxi puts 1.3 to 1.9 miles on the road.</li>
+<li><b>Owned self-driving cars could add more.</b> Households given chauffeurs to mimic owning one traveled 60% more miles and took 70% fewer transit trips.</li>
+<li><b>Change would be slow.</b> Once you own a car, another mile costs about 24¢, against $1.14 to $2.98 by robotaxi. People will probably decide when a car dies, a lease ends or they move.</li>
+<li><b>Transit makes going without a car possible.</b> For what a 7,500-mile car costs, one adult could buy a pass and take 19% of those miles by robotaxi at Waymo's fare, or 49% at our 2035 cost. Transit would have to cover the rest.</li></ul></section>
+<section><h2>What would shift the choice</h2><p class="note">Miles a year below which rides beat keeping the average car, at our 2035 cost. A longer bar means more homes could drop a car. The 20-cent fee is a what-if per mile, empty miles included.</p><div class="shift"><div class="r me"><span>Nothing changes</span><span>4,100 miles</span><i style="--w:76%"></i></div><div class="r"><span>Parking costs $100 a month</span><span>5,400 miles</span><i style="--w:100%"></i></div><div class="r"><span>20-cent fee on robotaxis only</span><span>3,200 miles</span><i style="--w:59%"></i></div><div class="r"><span>The same fee on all driving</span><span>3,900 miles</span><i style="--w:72%"></i></div><div class="r"><span>Parking charge and fee on all driving</span><span>5,100 miles</span><i style="--w:94%"></i></div></div>
+<ul style="margin-top:14px"><li><b>A fee on robotaxis alone nudges people to keep their cars.</b> Charging all driving mostly avoids that.</li>
+<li><b>Paying for parking pushes the other way.</b> Seattle has made larger apartment buildings charge for parking apart from rent since 2018. We don't know how many homes still park free.</li></ul></section>
+<section><h2>What we don't know</h2><table class="tell"><thead><tr><th>Unknown</th><th>Why it matters</th><th>How to find out</th></tr></thead><tbody><tr><td>What people will do, not just what is cheapest</td><td data-l="Why it matters">Everything here rests on cost.</td><td data-l="How to find out">Compare car registrations before and after Waymo in Phoenix and San Francisco. Read studies of how households choose cars.</td></tr>
+<tr><td>Fares and waits in Seattle</td><td data-l="Why it matters">They set which homes switch first.</td><td data-l="How to find out">Ask companies for plans now. Require trip data after launch.</td></tr>
+<tr><td>How far each Seattle car goes</td><td data-l="Why it matters">We have a local average, but only national figures for second cars.</td><td data-l="How to find out">Dig further into the regional travel survey.</td></tr>
+<tr><td>Who pays for parking today</td><td data-l="Why it matters">It could move the choice more than a fee.</td><td data-l="How to find out">Travel survey, apartment listings and city permit data.</td></tr>
+<tr><td>What owning one will really cost</td><td data-l="Why it matters">Resale value and insurance are guesses.</td><td data-l="How to find out">Track Cybercab resale and the first insurance quotes.</td></tr>
+<tr><td>Who gains and who is left out</td><td data-l="Why it matters">Car-free homes, disabled people and lower-income areas could win or lose.</td><td data-l="How to find out">Break results down by income, age and disability.</td></tr>
+<tr><td>How far owned cars would drive empty</td><td data-l="Why it matters">It decides whether they need rules too.</td><td data-l="How to find out">There is one small experiment. Ask for data from Texas and Florida.</td></tr>
+</tbody></table></section>
+<section><h2>Next steps toward policy recommendations</h2><ol>
+<li><b>Finish the local numbers.</b> Add Seattle insurance, gas and parking, and split results by income and household type.</li>
+<li><b>Check cost against behavior.</b> Look at cities where Waymo has run longest, and at published models of car ownership.</li>
+<li><b>Run a mixed future in our traffic model.</b> We have tested robotaxis at 30% of cars, and every car driverless, but not robotaxis alongside some privately owned self-driving cars.</li>
+<li><b>Test each policy twice:</b> what it does to household choices, and what it does to traffic, transit and lower-income homes.</li>
+<li><b>Settle who can act.</b> Seattle controls curbs and its own parking rules. Mileage fees need the Legislature.</li>
+<li><b>Write a short brief, then have people check it.</b> A member opens every source, someone argues the other side, and a named member signs it.</li></ol>
+<p><b>Before we recommend anything, we'd want</b> the main result to hold with local costs, at least one real city that points the same way, and a clear answer on who pays.</p></section>
+<section><h2>Where the evidence points so far</h2><p class="note">Directions to test, not recommendations.</p><table class="tell"><thead><tr><th>Direction</th><th>Why</th><th>Still missing</th><th>Who decides</th></tr></thead><tbody><tr><td>Charge for all driving at busy times, not only robotaxis</td><td data-l="Why">A robotaxi-only fee favors keeping a car, and misses owned self-driving cars.</td><td data-l="Still missing">The right fee, and how to protect lower-income drivers.</td><td data-l="Who decides">Legislature</td></tr>
+<tr><td>Keep buses and trains fast</td><td data-l="Why">Living without a car depends on them.</td><td data-l="Still missing">Which routes matter most to homes that could drop a car.</td><td data-l="Who decides">Seattle, King County Metro, Sound Transit</td></tr>
+<tr><td>Make more parking pay its own way</td><td data-l="Why">It moves the choice more than a 20-cent fee.</td><td data-l="Still missing">Who still parks free, and who would be hurt.</td><td data-l="Who decides">Seattle</td></tr>
+<tr><td>Require trip, empty-mile and fare data</td><td data-l="Why">Most of the unknowns can't be settled without it.</td><td data-l="Still missing">Whether the state will let cities ask.</td><td data-l="Who decides">Legislature</td></tr>
+<tr><td>Make sure rides reach people who don't drive</td><td data-l="Why">19% of homes have no car.</td><td data-l="Still missing">Who they are and what they need.</td><td data-l="Who decides">Legislature, Seattle</td></tr>
+</tbody></table></section>
+<section><h2>Before you rely on this</h2><ul>
+<li><b>Cheapest isn't the same as chosen.</b> Waiting, child seats, cargo and ski trips are not priced. Most favor owning.</li>
+<li><b>"Our 2035 cost" is not a fare.</b> It is the forecast's middle path, before profit and company overhead. Real fares would be higher.</li>
+<li><b>Our local miles are probably low.</b> The survey covers Monday to Thursday, and people forget trips.</li>
+<li><b>An old, paid-off second car</b> costs less to keep than the average car we use, so fewer homes would drop one.</li>
+<li>These numbers are fixed. They don't change when you edit the other tabs.</li>
+<li><a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/analysis/seattle-household-car-choices">Sources and full write-up</a>, and <a href="https://github.com/cwbell33/SNL-PI/tree/claude/determined-hamilton-3pd8mi/library/questions/autonomous-vehicle-policy">our wider policy proposal</a></li></ul></section>
 </div>
 <div class="app" id="now" role="tabpanel" aria-labelledby="t-now">
 <div class="set" id="set"></div>
@@ -505,9 +555,9 @@ function setPrivate(id, v, typing) {
   if (!f || v === "" || !Number.isFinite(+v)) return;
   drive[id] = Math.max(f[4], Math.min(f[5], +v)); save(); drawPrivate(typing);
 }
-const TABS = { now: "t-now", later: "t-later", own: "t-own", private: "t-private" };
+const TABS = { now: "t-now", later: "t-later", own: "t-own", private: "t-private", means: "t-means" };
 function show() {
-  const on = { "#forecast": "later", "#own": "own", "#private": "private" }[location.hash] || "now";
+  const on = { "#forecast": "later", "#own": "own", "#private": "private", "#means": "means" }[location.hash] || "now";
   for (const [id, tab] of Object.entries(TABS)) { $(id).hidden = id !== on; $(tab).setAttribute("aria-selected", id === on); $(tab).setAttribute("aria-pressed", id === on); }
   if (on === "later") drawForecast();
   if (on === "own") drawOwn();

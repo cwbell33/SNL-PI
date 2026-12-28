@@ -37,7 +37,9 @@ It is here to answer what the commute-only data cannot: when transit riders actu
 
 **Length of bus and train trips** ([transit_trip_length.csv](transit_trip_length.csv), weighted, 2,814 trips): 7.3 miles on average in 2023 and 2025, and half were under 4.5. The two years differ: 8.0 miles in 2023, 6.7 in 2025.
 
-Used by: [what rides cost in Seattle](../../analysis/driverless-fleet-vs-ownership/README.md) and [the existing-riders off-peak estimate](../../analysis/puget-sound-transit-service-priorities/README.md) (timing of transit trips by part of the day). Next: a non-commute mode-choice model.
+**How far household cars go** ([car_miles_by_household.csv](car_miles_by_household.csv), weighted, 2023): about 6,700 miles a year per car in Seattle (95% range 5,900 to 7,600) and 7,800 in the rest of the region. One-car Seattle homes average 7,500; homes with two or more average 6,200 per car. Probably low: the weights cover Monday to Thursday only, trips over 200 miles are left out, and people forget trips. `car_miles.py` rebuilds it in about 30 seconds.
+
+Used by: [what Seattle households might do](../../analysis/seattle-household-car-choices/README.md), [what rides cost in Seattle](../../analysis/driverless-fleet-vs-ownership/README.md) and [the existing-riders off-peak estimate](../../analysis/puget-sound-transit-service-priorities/README.md) (timing of transit trips by part of the day). Next: a non-commute mode-choice model.
 
 To rerun: `python library/datasets/psrc-household-travel-survey/fetch.py` from the repository folder (about 20 minutes, 126 MB into `raw/`; `--summarise` rebuilds the three summary tables from `raw/` alone). Tested 2026-12-13.
 
