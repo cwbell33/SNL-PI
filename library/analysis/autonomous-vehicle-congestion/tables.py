@@ -13,7 +13,8 @@ from scenarios import dv, toll_run
 
 SHOW = ("I-5 Federal Way to Seattle", "I-5 Everett to Seattle", "I-90 Issaquah to Seattle", "I-405 Tukwila to Bellevue")
 WITHOUT_FEE = {"owned_fee": "owned", "owned_highway_fee": "owned", "owned_cap30_fee": "owned_cap30", "taxi30_av_fee": "taxi30", "taxi30_highway_fee": "taxi30",
-               "taxi5_fee": "taxi5", "taxi5_100_points": "taxi5", "taxi30_main_roads": "taxi30", "taxi30_100_points": "taxi30", "taxi30_300_points": "taxi30"}
+               "taxi5_fee": "taxi5", "taxi5_100_points": "taxi5", "taxi30_main_roads": "taxi30",
+               "taxi30_percent_full": "taxi30", "taxi30_seconds_lost": "taxi30", "taxi30_100_points": "taxi30", "taxi30_300_points": "taxi30"}
 
 
 def write(name, rows):
@@ -84,7 +85,7 @@ def main():
         m = measure(net, r)
         pct = lambda k: round(float(100 * (m[k] / base[k] - 1)), 1)
         rows.append({"case": name, "driverless_share_of_cars": c["share"], "weight_on_time_riding": c["ease"] if c["share"] else "", "cars_on_road_per_trip": round(c["per_trip"], 2) if c["share"] else "",
-                     "road_capacity": c["capacity"], "fee": f"driverless cars, {c['points']} points" if c.get("points") else "driverless cars, highways and main streets" if c.get("main") else {None: "", "av": "driverless cars, all roads", "highways": "all cars, highways only"}[c["fee"]], "response_to_easier_drive": c["comfort"],
+                     "road_capacity": c["capacity"], "fee": f"driverless cars, {c['points']} points" if c.get("points") else "driverless cars, highways and main streets" if c.get("main") else f"driverless cars, all roads, table by {c['table']}" if c.get("table") else {None: "", "av": "driverless cars, all roads", "highways": "all cars, highways only"}[c["fee"]], "response_to_easier_drive": c["comfort"],
                      "vehicle_miles_pct": pct("vehicle_miles"), "driving_hours_pct": pct("driving_hours"), "delay_hours": round(m["delay_hours"]), "delay_pct": pct("delay_hours"),
                      "highway_delay_pct": pct("highway_delay_hours"), "street_delay_pct": pct("street_delay_hours"), "car_commutes_pct": pct("car_commutes"), "transit_commuters_change": round(m["transit_change"] - base["transit_change"]),
                      **{f"minutes_{n}": round(m["peak"][n], 1) for n in SHOW}, "still_moving_pct": round(100 * r["miss"], 1)})

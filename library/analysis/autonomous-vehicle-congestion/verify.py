@@ -28,6 +28,12 @@ def main():
     fee = sc.delay_cost(net, roads, flow, c)
     check("the fee equals the measured delay on others", np.allclose(fee, numeric, rtol=0.002, atol=1e-9))
 
+    # Price tables: priced by seconds lost, the table should land near the capped delay cost, mile for mile
+    miles = net.km / sc.KM
+    gap = lambda table: float((np.abs(sc.table_price(net, roads, flow, table) - np.minimum(fee, sc.TOP_FEE * miles)) * flow).sum() / (flow * miles).sum())
+    lost, full = gap("seconds lost"), gap("percent full")
+    check("a price table by seconds lost stays near the delay caused", lost < 0.06, f"average miss {100 * lost:.0f} cents a mile, against {100 * full:.0f} by percent of capacity")
+
     # Charging points: no road is counted twice, and a point stands for its own road in one direction
     cost = (fee * flow).sum(axis=0)
     sites, stands_for = sc.charge_points(net, cost, 100)

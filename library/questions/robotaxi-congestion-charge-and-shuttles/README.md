@@ -20,7 +20,8 @@ next_date: 2027-01-11
 ## Bottom line
 
 - **Question:** Could the region charge only robotaxis, live, for passing the spots that cause backups, and spend the money on shared shuttles? Is that possible, legal and technically hard?
-- **Possible and useful?** Yes, but charge for every mile on busy roads, not at set points. In our model, robotaxis drove around the points and onto streets. A hundred points kept about a quarter of the benefit of charging everywhere. Charging every mile of highways and main streets kept about four-fifths.
+- **Possible and useful?** Yes, but charge for every mile, not at set points. In our model, robotaxis drove around the points and onto streets. A hundred points kept about a quarter of the benefit of charging everywhere. Charging every mile of highways and main streets kept about four-fifths.
+- **What should set the price?** How much traffic has slowed, not how full the road is. A simple table based on slowdown, on all roads, worked as well as exact pricing. The same idea based on percent of capacity left about 5% more delay than today, because it underprices backed-up highways.
 - **Legal?** Not today. It needs a new state law. A per-mile tax on the companies looks easier than tolls at points, and its money can be more flexible.
 - **Technically hard?** Less than charging ordinary cars, because each company already knows where every car is. The hard parts are live delay data on city streets, checking the companies' reports, and setting prices people can trust.
 - **Fund shared rides?** Yes, if they carry people who would have driven, at rush hour. Delay savings justify about $2 a rider on an average trip and up to about $9 on the worst highway trips. That fits vanpools. It doesn't cover door-to-door shuttles, which cost Metro $15 to $41 a ride at rush hour in 2023.
@@ -48,9 +49,35 @@ We tested this in our [rush-hour traffic model](../../analysis/autonomous-vehicl
 | Every mile of every road | -5% | 0% | $621,000 |
 
 - **Points get dodged.** If nobody had changed route or time, the 100 points would have collected about $876,000 a morning. They collected a tenth of that. Highways cleared, but streets got worse than with no charge. Points may still work where there is no way around, such as a bridge. We did not test that.
+- **Smaller streets matter.** Leaving them out sends cars there, so we suggest charging on all roads.
 - **At 5% of cars, charging every mile roughly cancels the added delay:** +8% becomes -1%. A hundred points only bring it to +5%.
 - **Real cities have been less encouraging.** New York's 2019 fee on taxi and rideshare trips cut trips 11%, but traffic speeds barely changed. A study of Chicago's fee also found little relief. Both were flat fees per trip that ignored empty miles, time spent in traffic and, in New York, time of day. Ours differs on all of these, but it has not been proven on real streets.
 - **Live prices help most on bad days.** In [earlier work](../../analysis/i5-i90-full-congestion-pricing/README.md), live tolls beat a fixed schedule by about two to one on the worst days. That model assumes drivers know the price beforehand. A robotaxi company could.
+
+## What should set the price?
+
+A member asked whether the rate could cover all roads and rise with traffic as a percent of each road's capacity. We tested that, and a version based on slowdown. Both use simple steps, with robotaxis at 30% of cars.
+
+| Rate per mile | By percent of capacity | By seconds lost per mile, against an empty road | On a 60 mph highway, about |
+| --- | --- | --- | --- |
+| Lowest | Free below 50% | Free below 2 | Over 58 mph |
+| | 5 cents from 50%, 15 cents from 70% | 10 cents from 2 | 55 to 58 mph |
+| | 30 cents from 90% | 25 cents from 6 | 48 to 55 mph |
+| | 55 cents from 100% | 55 cents from 15 | 40 to 48 mph |
+| Highest | $1 from 120% | $1 from 30 | Under 40 mph |
+
+| Result | Delay, against today | On highways | On streets | Paid per morning |
+| --- | --- | --- | --- | --- |
+| No charge | +46% | +35% | +60% | $0 |
+| Percent of capacity | +5% | +6% | +3% | $622,000 |
+| Seconds lost | -5% | -9% | -1% | $597,000 |
+| Exact delay cost, for comparison | -5% | -8% | 0% | $621,000 |
+
+- **Percent of capacity works on streets, but misses highway backups.** In our model, some highway stretches are badly slowed while they still look less than full on paper, because the trouble is at a bottleneck nearby.
+- **On a real road, it can also point the wrong way.** Once traffic breaks down, fewer cars get through. The same count can mean a free-flowing road or a jam. A price based on counts could fall just when it should peak.
+- **Slowdown is easier to measure.** It needs travel times, not an agreed capacity for every street.
+- **This test favors the slowdown table.** In our model, the delay a car causes is always proportional to the slowdown. Real roads are messier. Better capacity figures for each bottleneck would also help the percent version.
+- **Before using it:** count normal waits at red lights as part of an empty road's travel time. Smooth the readings, so prices don't jump on a few seconds of noise. Set the steps again from local data.
 
 ## Is it legal?
 
@@ -135,7 +162,7 @@ These are upper bounds: some of the freed road space fills with new drivers.
 Options for members to debate, drafted by an AI assistant.
 
 1. **A state tax on driverless ride companies, by the mile, empty miles included.** Better, cover all ride-hailing.
-2. **Set the rate by road and time,** on highways and main streets at first. Watch side streets, and add them if cars divert.
+2. **Cover all roads, and set the rate by how much traffic has slowed.** In our test, 40% of morning commuter miles were free and another 19% cost 10 cents. If live data on small streets is missing at first, use typical speeds by time of day there.
 3. **Charge per car, not per passenger, with no discount for sharing.** Four riders already split one charge. New York gave shared trips a lower fee, and an early analysis found their use rose compared with trips outside the zone.
 4. **Exempt true group transport:** buses, vanpools and large shuttles, as I-405's toll lanes already do for the first two.
 5. **Pay a set amount per rider carried at rush hour on the busiest routes.** Open it to any operator: vanpools, employer shuttles, private vans or driverless ones. Pay more for wheelchair users and lower-income riders.
@@ -175,6 +202,8 @@ An AI assistant opened these. Rows marked secondary come from news or other repo
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
 | Delay, street delay and payments by charging design | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | results.csv and fees.csv, taxi5 and taxi30 rows | 2026-12-28 | TODO |
+| Price tables and their results | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | Finding 7; results.csv and fees.csv, taxi30_percent_full and taxi30_seconds_lost | 2026-12-28 | TODO |
+| The same traffic count can occur at two speeds, and fewer cars get through once a queue forms | TU Delft course text: https://ocw.tudelft.nl/wp-content/uploads/Chapter-4.-Fundamental-diagrams.pdf ; Jin, Gan and Lebacque (2013): https://arxiv.org/pdf/1310.2660 | Section 4.1.1, speed as a function of flow; abstract and introduction | 2026-12-28 | TODO |
 | About $876,000 a morning if nobody had changed route or time | [Our analysis](../../analysis/autonomous-vehicle-congestion/README.md) | Finding 6; prices at the 100 points times robotaxi traffic there without a charge | 2026-12-28 | TODO |
 | New York 2019 surcharge: trips down 11%, speeds virtually unchanged | NYU Tandon on Li and Vignon (2024), Transportation Research Part A (secondary): https://engineering.nyu.edu/news/nycs-ride-hailing-fee-failed-ease-manhattan-traffic-new-nyu-tandon-study-reveals | News release | 2026-12-28 | TODO |
 | Chicago's fee cut rideshare demand but only marginally eased congestion | Liang et al.: https://ar5iv.labs.arxiv.org/html/2207.01793 | Abstract | 2026-12-28 | TODO |

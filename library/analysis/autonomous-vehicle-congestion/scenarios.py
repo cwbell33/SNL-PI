@@ -51,6 +51,8 @@ CASES = {
     "taxi30_main_roads": {"share": 0.30, "per_trip": TAXI, "fee": "av", "main": True, "start": "taxi30_av_fee"},
     "taxi30_100_points": {"share": 0.30, "per_trip": TAXI, "fee": "av", "points": 100, "start": "taxi30"},
     "taxi30_300_points": {"share": 0.30, "per_trip": TAXI, "fee": "av", "points": 300, "start": "taxi30"},
+    "taxi30_percent_full": {"share": 0.30, "per_trip": TAXI, "fee": "av", "table": "percent full", "start": "taxi30_av_fee"},
+    "taxi30_seconds_lost": {"share": 0.30, "per_trip": TAXI, "fee": "av", "table": "seconds lost", "start": "taxi30_av_fee"},
     "taxi30_highway_fee": {"share": 0.30, "per_trip": TAXI, "fee": "highways", "start": "taxi30"},
     "owned": {},
     "owned_cap30": {"capacity": 1.30, "start": "owned"},
@@ -67,7 +69,7 @@ CASES = {
 MAIN_ROADS = ["motorway", "trunk", "primary", "secondary"]
 ORDER = ["zero", "owned", "owned_cap30", "taxi5", "taxi30", "owned_fee", "taxi30_av_fee", "owned_highway_fee", "taxi30_highway_fee", "owned_cap30_fee", "owned_cap50",
          "taxi30_low_empty", "owned_no_empty", "owned_not_easier", "owned_more_new_trips", "owned_no_new_trips", "capacity_only", "owned_cap30_no_empty",
-         "taxi30_100_points", "taxi5_fee", "taxi5_100_points", "taxi30_300_points", "taxi30_main_roads"]
+         "taxi30_100_points", "taxi5_fee", "taxi5_100_points", "taxi30_300_points", "taxi30_main_roads", "taxi30_percent_full", "taxi30_seconds_lost"]
 
 
 def settings(name):
@@ -92,16 +94,36 @@ def cars_per_trip(c):
     return 1 + c["share"] * (c["per_trip"] - 1)
 
 
+def on_each_road(roads, flow):
+    """Cars an hour on each link in each slot, all traffic."""
+    rate = flow / dv.SLOT_HOURS[:, None]
+    return np.vstack([rate[:1], (rate[1:] + rate[:-1]) / 2]) + roads.bg
+
+
+# Simple price tables, in dollars a mile: (from this level up, price). Prices are near the average delay cost at each level on streets.
+BY_PERCENT_FULL = [(0, 0.00), (50, 0.05), (70, 0.15), (90, 0.30), (100, 0.55), (120, 1.00)]  # traffic as a percent of capacity
+BY_SECONDS_LOST = [(0, 0.00), (2, 0.10), (6, 0.25), (15, 0.55), (30, 1.00)]                  # seconds lost a mile, against an empty road
+
+
+def table_price(net, roads, flow, table):
+    """Dollars to drive each link in each slot under one of the simple price tables."""
+    if table == "percent full":
+        level, steps = 100 * on_each_road(roads, flow) / roads.cap, BY_PERCENT_FULL
+    else:
+        level, steps = 60 * (roads.minutes(net, flow) - net.t0) / (net.km / KM), BY_SECONDS_LOST
+    return np.array([p for _, p in steps])[np.searchsorted([a for a, _ in steps], level, side="right") - 1] * net.km / KM
+
+
 def delay_cost(net, roads, flow, c):
     """Dollars of delay one more car on each link, in each slot, causes everyone else there."""
-    rate = flow / dv.SLOT_HOURS[:, None]
-    on_road = np.vstack([rate[:1], (rate[1:] + rate[:-1]) / 2])
-    full = (on_road + roads.bg) / roads.cap
+    full = on_each_road(roads, flow) / roads.cap
     return net.t0 * 0.15 * roads.scale * roads.power * full ** roads.power * value_of_time(c) / 60
 
 
 def fee_wanted(net, roads, flow, c):
-    """The delay cost, up to TOP_FEE a mile."""
+    """The delay cost, up to TOP_FEE a mile, or the price from a simple table."""
+    if c.get("table"):
+        return table_price(net, roads, flow, c["table"])
     return np.minimum(delay_cost(net, roads, flow, c), TOP_FEE / KM * net.km)
 
 

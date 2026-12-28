@@ -101,7 +101,17 @@ More people would be traveling, and at better times, so added capacity is worth 
 - **The model may overstate this.** Its drivers know every price and detour. A company's routing software would come close.
 - **"Main streets"** are roads OpenStreetMap calls trunk, primary or secondary. With highways, they are about half of road miles here and 89% of the delay cost.
 
-**7. The delay saved supports a small subsidy for shared rides** ([shuttles.csv](shuttles.csv)). One average morning car commute costs others about $6 in delay, or $10 without the $1-a-mile cap ([delay_per_car.csv](delay_per_car.csv)). If 49% of riders would have driven alone, as surveyed King County vanpool riders say, a van of 8 to 12 saves $2.15 to $2.39 per rider. On a full 22-mile trip at the cap it saves $8.03 to $8.95. This ignores new drivers filling the space, so it is an upper bound. The 20% case in the table is our own low case.
+**7. A simple price table on all roads works, if it follows slowdown rather than percent of capacity.** Robotaxis are 30% of cars. Prices step from free to $1 a mile (`BY_PERCENT_FULL` and `BY_SECONDS_LOST` in scenarios.py).
+
+| Price set by | Hours of delay, against today | On highways | On streets | Fees from commuters |
+| --- | --- | --- | --- | --- |
+| Percent of capacity | +5% | +6% | +3% | $622,000 |
+| Seconds lost per mile, against an empty road | -5% | -9% | -1% | $597,000 |
+| The exact delay caused | -5% | -8% | 0% | $621,000 |
+
+Our highway stretches are tuned to match real travel times, so two that are equally full can be slowed very differently. On average the percent table misses the delay cost by 15 cents a mile, and the slowdown table by 5. The match is partly built in: in this model, delay caused is proportional to slowdown.
+
+**8. The delay saved supports a small subsidy for shared rides** ([shuttles.csv](shuttles.csv)). One average morning car commute costs others about $6 in delay, or $10 without the $1-a-mile cap ([delay_per_car.csv](delay_per_car.csv)). If 49% of riders would have driven alone, as surveyed King County vanpool riders say, a van of 8 to 12 saves $2.15 to $2.39 per rider. On a full 22-mile trip at the cap it saves $8.03 to $8.95. This ignores new drivers filling the space, so it is an upper bound. The 20% case in the table is our own low case.
 
 What this means for policy is in [Could robotaxis pay a live congestion charge that funds shared rides?](../../questions/robotaxi-congestion-charge-and-shuttles/README.md)
 
@@ -138,7 +148,7 @@ The two models agree on direction and roughly on size. This is not independent p
 - Other traffic, such as errands and deliveries, gets the same share of driverless cars. It grows by 15% when all of it is driverless, from PSRC's test. It doesn't react to fees or traffic.
 - The model repeats 22 times or more, until total delay moves by less than about 1% between rounds.
 
-To rerun, after the [toll model](../i5-i90-toll-diversion/README.md) and its files: `scenarios.py all` (about four hours), `scenarios.py report`, `shuttles.py`, `chart.py`, `chart_points.py` and `verify.py`. `verify.py` checks that the fee equals the measured delay, that no road is charged twice by the points, that splitting identical drivers changes nothing, and that riders pay for empty miles.
+To rerun, after the [toll model](../i5-i90-toll-diversion/README.md) and its files: `scenarios.py all` (about four hours), `scenarios.py report`, `shuttles.py`, `chart.py`, `chart_points.py` and `verify.py`. `verify.py` checks that the fee equals the measured delay, that the slowdown table stays near the exact fee, that no road is charged twice by the points, that splitting identical drivers changes nothing, and that riders pay for empty miles.
 
 ## Local fit
 
