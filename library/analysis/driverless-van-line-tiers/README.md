@@ -13,7 +13,7 @@ level: county
 kind: applied
 framework: Transit corridor design that weighs riders' waiting and riding time against operating cost, tested by simulation
 framework_source: Mei, Gu, Cassidy and Fan (skip-stop service on a corridor, arXiv 2011.12674); Huang, Kockelman and Truong (2021), Journal of Advanced Transportation, 5577500 (size and frequency of driverless vehicles on a bus corridor)
-code: [vans.py, chart.py]
+code: [vans.py, pods.py, chart.py]
 ---
 
 ## Bottom line
@@ -24,6 +24,7 @@ code: [vans.py, chart.py]
 - **Off-peak, vans could also save money.** At midday on Route 270, half of today's cost would still give shorter trips than today: 23 minutes against 27.
 - **Extra tiers beat one tier in only 2 of 23 cases,** by half a minute or less. A van with few people aboard already skips most stops.
 - **It hinges on cheap vans.** We guess $40 an hour each. In the busiest hours vans lose their edge over driverless buses at somewhere between $50 and $70.
+- **Four-seat pods like Zoox's work best as rush-hour helpers.** Half the vans plus hired pods gave about the same trip times as a full set of vans. Pods alone ran out of seats in Route 270's evening rush, unless they were very cheap.
 - **How sure we are:** medium on tiers, because the result held when we changed our assumptions. Low on van costs, which are our guess. Route 270 is too new to have its own rider counts.
 
 ## Question
@@ -77,6 +78,34 @@ With one tier, a van stops only where someone wants on or off. Vans still bunch,
 - **There isn't much stop time left to save.** Even 15 nonstop tiers cut the E Line ride by half a minute. They add 3 minutes of waiting.
 - **Most of the ride is traffic and signals.** Cutting driving time 20% with bus lanes and signals saves vans about 4 minutes on either line. That beats any tier plan, and costs less to run.
 
+### Smaller still: 4-seat pods that also give private rides
+
+What if pods like Zoox's gave private rides most of the day and joined the line at rush hour? Average trip in minutes, all at today's operating cost:
+
+| When and where | Today's buses | Vans only | Half the vans, plus pods at $22 | Pods only at $22 | Pods only at $12 |
+| --- | --- | --- | --- | --- | --- |
+| E Line, morning rush | 26.0 | 21.8 | 21.2 | 21.5 | **19.9** |
+| E Line, midday | 20.0 | 15.8 | 15.3 | 14.7 | **14.1** |
+| Route 270, morning rush | 30.8 | 24.1 | 23.8 | 23.4 | **22.4** |
+| Route 270, evening rush | 32.9 | 25.6 | 26.0 | 34.8 | **23.8** |
+| Route 270, midday | 27.3 | 20.5 | 20.2 | 19.6 | **18.9** |
+
+- **The mix halves the vans an agency must buy.** In Route 270's evening rush, about 10 vans and 20 hired pods do the work of 22 vans. The pods earn their keep on private rides the rest of the day.
+- **Pods have to be paid what they'd earn elsewhere.** Running one on the line costs about $12 an hour. But private rides are busy at rush hour too. In Chicago, Uber and Lyft carry about 32% more rides at 8 a.m. than in an average weekday hour, and 43% more at 5 p.m. We estimate $22 an hour to match that income.
+- **Four seats are the weak point at rush hour.** At $22, pods alone can't carry Route 270's evening riders. At $30, they also fail in both morning rushes (pods.csv).
+- **On the line itself, pods do best at quiet times,** the reverse of the plan. Small vehicles suit few riders.
+
+**What Zoox can't do yet.** Its December 2026 application to carry paying riders in San Francisco rules out things this needs:
+
+| Need | Zoox's plan |
+| --- | --- |
+| Crossing SR 520 | Only roads posted at 45 mph or less, though the vehicle can reach 75. Zoox says its federal exemption sets this limit. We didn't find it in the published notice |
+| Running in all weather | Not in heavy rain, snow or ice |
+| Strangers sharing a pod | No shared rides |
+| Wheelchair users | Directed to other companies with accessible vehicles. Folding wheelchairs can ride |
+
+Wheelchair access is the hardest one. Federal rules say new vehicles that a transit agency buys or leases for a fixed route must be accessible, and companies it hires must meet the agency's standard. `TODO`: a lawyer should say whether accessible vans on the same line would be enough.
+
 ### When does it change?
 
 Total minutes in the morning rush, with a minute of waiting counted as two:
@@ -117,7 +146,11 @@ Total minutes in the morning rush, with a minute of waiting counted as two:
 6. **Riders take the first vehicle** that serves their trip and has room.
 7. **Cost per vehicle hour, on the street only:** $174 for today's bus and $102 for a driverless one. A van is $40: $18 for remote staff, at one per five vans, and about $22 for other running costs, twice our robotaxi figure. Every trip out also pays for the trip back.
 8. **Same budget:** each plan runs as many vehicles as today's cost allows. The script searches for each plan's best mix of tiers.
-9. **Average of 40 simulated runs.** The random error is about 0.2 to 0.3 minutes, and more where vans overflow.
+9. **Pods:** 4 seats, no standing, and the same stop times as a van. "Half the vans" means 23 an hour on the E Line and 9 on Route 270. Pods get the rest of the budget.
+    - **$12 an hour:** the robotaxi's 72 cents a mile, at 17 miles an hour.
+    - **$22 an hour:** 19 rides a day, or about 1.1 an hour at rush hour. Each brings in $19.79 and costs about $1.72 for energy, wear and cleaning. Add about $2.60 an hour for the same costs on the line.
+    - **$30 an hour:** the $12, plus one remote worker for every five pods, as for vans.
+10. **Average of 40 simulated runs.** The random error is about 0.2 to 0.3 minutes, and more where vans overflow.
 
 ## Local fit
 
@@ -131,6 +164,8 @@ Total minutes in the morning rush, with a minute of waiting counted as two:
 - **More frequent service would draw more riders.** We hold riders fixed, which understates crowding and benefits.
 - **Our buses bunch less than real ones.** Metro says 26% of weekday E Line trips miss their spacing target. We likely understate what vans would gain on the E Line.
 - **The vans and garages aren't counted.** The E Line would need about 80 vans running, against 18 buses today. Neither is the driving equipment.
+- **Pod prices are guesses.** Zoox publishes no costs. The $22 mixes Waymo's rides per car with a fare from Morgan Stanley and Chicago's hours. A Seattle company could ask for much more, or less.
+- **Strangers may not want to share a small pod.** In Chicago, 5.5% of riders agreed to share in 2025.
 - **Tolls aren't counted.** `TODO`: check whether vans on SR 520 would be exempt.
 - **Traffic isn't modeled.** Fifty vans an hour each way would add to Aurora Avenue and 3rd Avenue, where other bus lines also stop.
 - **Bus costs are averages for all Metro buses.** The E Line's 60-foot buses likely cost more, which would favor vans.
@@ -139,13 +174,14 @@ Total minutes in the morning rush, with a minute of waiting counted as two:
 
 ## How to rerun this
 
-From the repository folder, about 90 seconds in all. The second step downloads the rider counts if they aren't there:
+From the repository folder, about two and a half minutes in all. The second step downloads the rider counts if they aren't there:
 
 1. `python library/datasets/king-county-metro-stops-and-schedules/fetch.py`
 2. `python library/analysis/driverless-van-line-tiers/vans.py`
-3. `python library/analysis/driverless-van-line-tiers/chart.py`
+3. `python library/analysis/driverless-van-line-tiers/pods.py`, about a minute more
+4. `python library/analysis/driverless-van-line-tiers/chart.py`
 
-It writes tiers.csv, what_ifs.csv and van_price.csv.
+It writes tiers.csv, what_ifs.csv, van_price.csv and pods.csv.
 
 ## Sources
 
@@ -163,3 +199,8 @@ It writes tiers.csv, what_ifs.csv and van_price.csv.
 | Waiting valued at twice riding | [Dataset](../../datasets/usdot-value-of-travel-time/README.md) | $38.80 and $19.40 an hour | 2026-12-29 | TODO |
 | Skip-stop service: savings up to 8% | Mei, Gu, Cassidy and Fan: https://arxiv.org/pdf/2011.12674 | Abstract | 2026-12-29 | TODO |
 | Smaller driverless vehicles: costs down up to 3.1%, less waiting | Huang, Kockelman and Truong (2021), authors' copy: https://www.caee.utexas.edu/prof/kockelman/public_html/TRB21savcorridorsizingofvehiclesyantao.pdf | Abstract | 2026-12-29 | TODO |
+| Zoox's San Francisco plan: roads posted at 45 mph or less; no heavy rain, snow or ice; no shared rides; wheelchair users directed to other companies; folding wheelchairs can ride | Zoox, Advice Letter 1 to the California Public Utilities Commission, December 18, 2026: https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/zoox-advice-letter-001---driverless-deployment-application.pdf | Operating limits; passenger safety plan, on shared rides and wheelchair-accessible vehicles | 2026-12-29 | TODO |
+| Zoox: four seats, top speed 75 mph | [Dataset](../../datasets/robotaxi-companies-and-city-rollouts/README.md) | vehicles.csv | 2026-12-29 | TODO |
+| New vehicles for a public fixed route must be accessible; contractors must meet the agency's standard | 49 CFR 37.71 and 37.23: https://www.law.cornell.edu/cfr/text/49/37.71 and https://www.law.cornell.edu/cfr/text/49/37.23 | Paragraph (a) of each | 2026-12-29 | TODO |
+| Uber and Lyft rides by hour; 5.5% agreed to share | [Dataset](../../datasets/chicago-pooled-rides/README.md) | by_hour.csv, Monday to Friday; by_year.csv | 2026-12-29 | TODO |
+| 19 rides a day per car; $19.79 a ride | [Analysis](../driverless-taxi-cost-outlook/README.md) | The assumptions; fare table, 2025 | 2026-12-29 | TODO |

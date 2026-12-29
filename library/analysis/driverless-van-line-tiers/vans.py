@@ -160,8 +160,7 @@ def run(kind, tiers, rates, q, dem, move, seed, hours=2.5):
     n, middle = len(move) + 1, q["middle"]
     rng = random.Random(seed)
     end = hours * 3600
-    places = q["van_seats"] if kind == "van" else q["bus_places"]
-    each_rider = q["van_rider"] if kind == "van" else q["bus_rider"]
+    kinds = [kind] * len(tiers) if isinstance(kind, str) else kind  # pods.py gives each tier its own vehicle
     arrivals = []
     for (a, b), rate in dem.items():
         t = rng.expovariate(rate / 3600)
@@ -170,24 +169,24 @@ def run(kind, tiers, rates, q, dem, move, seed, hours=2.5):
             t += rng.expovariate(rate / 3600)
     arrivals.sort()
     heap, onboard, info = [], [], []
-    for (up, down), rate in zip(tiers, rates):
+    for of, (up, down), rate in zip(kinds, tiers, rates):
         gap = 3600 / rate
         t = rng.random() * gap
         while t < end + 5400:
             heap.append((t + rng.gauss(0, 30), len(info), 0))
-            info.append((up, down, sorted(up | down), t))
+            info.append((up, down, sorted(up | down), t, of, q["bus_places"] if of == "bus" else q[of + "_seats"], q["bus_rider"] if of == "bus" else q["van_rider"]))
             onboard.append([])
             t += gap
     heapq.heapify(heap)
     waiting, last_out = [[] for _ in range(n)], [0] * n
-    berths = [[0] * (q["van_berths"] if kind == "van" else 1) for _ in range(n)]
-    done, nxt, spent, ran, made, passed_mid = [], 0, 0, 0, 0, []
+    berths = [[0] * (1 if kind == "bus" else q["van_berths"]) for _ in range(n)]
+    done, nxt, spent, ran, made, passed_mid = [], 0, dict.fromkeys(kinds, 0), 0, 0, []
     while heap:
         t, u, k = heapq.heappop(heap)
         while nxt < len(arrivals) and arrivals[nxt][0] <= t:
             waiting[arrivals[nxt][1]].append(arrivals[nxt])
             nxt += 1
-        up, down, stops, t0 = info[u]
+        up, down, stops, t0, of, places, each_rider = info[u]
         here = stops[k]
         counted = 1800 < t0 < end
         stay = [r for r in onboard[u] if r[2] != here]
@@ -215,7 +214,7 @@ def run(kind, tiers, rates, q, dem, move, seed, hours=2.5):
         if k + 1 < len(stops):
             heapq.heappush(heap, (leave + sum(move[here:stops[k + 1]]) * math.exp(rng.gauss(-q["noise"] ** 2 / 2, q["noise"])), u, k + 1))
         elif counted:
-            spent += leave - t0
+            spent[of] += leave - t0
             ran += 1
     good = [r for r in done if 2700 < r[0] < end - 1800]
     wait = [(r[1] - r[0]) / 60 for r in good]
@@ -223,7 +222,7 @@ def run(kind, tiers, rates, q, dem, move, seed, hours=2.5):
     window = (end - 1800) / 3600
     passed_mid.sort()
     gaps = [b - a for a, b in zip(passed_mid, passed_mid[1:])] or [1]
-    return dict(wait=st.mean(wait), ride=st.mean(ride), wait90=st.quantiles(wait, n=10)[8], long=100 * sum(w > 10 for w in wait) / len(wait), hours=2 * spent / 3600 / window, trips=ran / window,
+    return dict(wait=st.mean(wait), ride=st.mean(ride), wait90=st.quantiles(wait, n=10)[8], long=100 * sum(w > 10 for w in wait) / len(wait), hours=2 * sum(spent.values()) / 3600 / window, **{"hours_" + k: 2 * v / 3600 / window for k, v in spent.items()}, trips=ran / window,
                 stops=made / max(1, ran), bunched=100 * sum(g < st.mean(gaps) / 4 for g in gaps) / len(gaps))
 
 
