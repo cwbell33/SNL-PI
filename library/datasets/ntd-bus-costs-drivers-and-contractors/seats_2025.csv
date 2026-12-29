@@ -1,0 +1,22 @@
+ntd_id,agency,mode,run_by,operating_cost,vehicle_miles,revenue_miles,passenger_miles,rides,seats_per_vehicle,standing_room_per_vehicle
+00001,King County,DR,contractor,102785319,10834629,7960962,7951559,1129315,13.0,0.0
+00001,King County,FB,agency,11151600,76904,76904,2339926,547531,267.4,0.0
+00001,King County,MB,agency,824350761,37547156,31992394,261633653,77866225,42.7,18.5
+00001,King County,MB,contractor,22407241,1827523,1388679,4038336,1002310,21.4,7.9
+00001,King County,SR,agency,15446808,188581,182839,1717764,1624485,28.6,128.8
+00001,King County,TB,agency,88959934,2317964,2165998,17694656,10533214,40.2,14.7
+00001,King County,VP,agency,10434959,8637185,8637185,33473573,1580828,7.3,0.0
+00003,Pierce County Transportation Benefit Area Authority,DR,agency,1954193,180736,160768,163515,24104,12.0,0.0
+00003,Pierce County Transportation Benefit Area Authority,DR,contractor,22475513,3201287,2791308,2584631,379478,12.9,2.0
+00003,Pierce County Transportation Benefit Area Authority,MB,agency,93354685,5596316,4716393,32837523,7044346,35.4,19.8
+00003,Pierce County Transportation Benefit Area Authority,VP,agency,4973990,3509334,3509334,11736541,388390,9.6,0.1
+00005,City of Everett,DR,agency,8111220,490638,436245,469227,86249,11.3,0.0
+00005,City of Everett,MB,agency,24008912,1466605,1288630,5765321,1734301,34.1,16.2
+00029,Snohomish County Public Transportation Benefit Area Corporation,DR,contractor,19219887,2925095,2601946,2767022,465136,10.4,0.0
+00029,Snohomish County Public Transportation Benefit Area Corporation,MB,agency,167310930,10318238,8564453,46804622,8496855,49.7,32.7
+00029,Snohomish County Public Transportation Benefit Area Corporation,VP,agency,6460736,2996155,2996155,10517935,441149,7.8,0.0
+00040,Central Puget Sound Regional Transit Authority,CB,agency,148470263,10101595,7841583,114222232,8154220,50.2,18.7
+00040,Central Puget Sound Regional Transit Authority,CR,contractor,93142336,1737990,1693298,50823329,2029247,144.7,189.9
+00040,Central Puget Sound Regional Transit Authority,LR,agency,408701587,14009996,12881410,319689409,37948202,70.5,186.7
+00040,Central Puget Sound Regional Transit Authority,MB,contractor,32159488,2585583,1773702,22555797,1655434,81.2,20.0
+00040,Central Puget Sound Regional Transit Authority,SR,agency,22240926,206585,205492,2049913,1147409,26.5,118.4

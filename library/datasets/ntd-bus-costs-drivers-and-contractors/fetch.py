@@ -1,9 +1,11 @@
-"""Downloads 2025 bus costs, driver pay and service by agency from the National Transit Database, and writes bus_costs_2025.csv and driver_jobs_2025.csv. About 10 seconds.
+"""Downloads 2025 bus costs, driver pay and service by agency from the National Transit Database, and writes bus_costs_2025.csv, driver_jobs_2025.csv and seats_2025.csv. About 10 seconds.
 
     python library/datasets/ntd-bus-costs-drivers-and-contractors/fetch.py
 """
 import csv
 import json
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -16,8 +18,14 @@ BUS = ("MB", "CB", "RB", "TB")
 
 def get(table, where):
     q = urllib.parse.urlencode({"$where": where, "$limit": 50000})
-    with urllib.request.urlopen(urllib.request.Request(f"{BASE}{table}.json?{q}", headers={"User-Agent": "Mozilla/5.0 (compatible; research)"}), timeout=60) as r:
-        return json.load(r)
+    for wait in (3, 9, 0):  # the site is sometimes briefly unavailable
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f"{BASE}{table}.json?{q}", headers={"User-Agent": "Mozilla/5.0 (compatible; research)"}), timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 503 or not wait:
+                raise
+            time.sleep(wait)
 
 
 def n(row, key):
@@ -60,6 +68,36 @@ if __name__ == "__main__":
         w = csv.DictWriter(f, jobs[0].keys(), lineterminator="\n")
         w.writeheader()
         w.writerows(jobs)
+    # seats: every mode of the five local agencies. Weighted by the miles each group of vehicles ran in the year
+    where = "ntd_id in(" + ",".join(f"'{i}'" for i in LOCAL) + ")"
+    money = {(r["ntd_id"], r["mode"], r["tos"]): n(r, "total_operating_expenses") - n(r, "pt_funds_reported_separately") for r in get("4ucy-dac3", where + " and operating_expense_type='Total'")}
+    fleet = {}
+    for r in get("ifzt-j53d", where):
+        if "Locomotive" not in r["vehicle_type"]:
+            for m in r["modes"].split(", "):
+                fleet.setdefault((r["ntd_id"], *m.split("/")), []).append(r)
+    seats = []
+    for s in get("74ek-quhs", where + " and time_period='Annual Total'"):
+        k = (s["ntd_id"], s["mode"], s["tos"])
+        miles = sum(n(r, "total_miles_on_active_vehicles") for r in fleet.get(k, []))
+        if not miles or not money.get(k):
+            continue
+        each = lambda f: round(sum(n(r, f) * n(r, "total_miles_on_active_vehicles") for r in fleet[k]) / miles, 1)
+        seats.append({
+            "ntd_id": k[0], "agency": s["agency_name"], "mode": k[1], "run_by": {"DO": "agency", "PT": "contractor"}.get(k[2], k[2]), "operating_cost": round(money[k]),
+            "vehicle_miles": round(n(s, "actual_vehicles_passenger") or n(s, "actual_vehicles_passenger_1")), "revenue_miles": round(n(s, "actual_vehicles_passenger_1")), "passenger_miles": round(n(s, "passenger_miles")), "rides": round(n(s, "unlinked_passenger_trips")),
+            "seats_per_vehicle": each("seating_capacity"), "standing_room_per_vehicle": each("standing_capacity"),
+        })
+    seats.sort(key=lambda r: (r["ntd_id"], r["mode"], r["run_by"]))
+    with open(HERE / "seats_2025.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, seats[0].keys(), lineterminator="\n")
+        w.writeheader()
+        w.writerows(seats)
+    # revenue miles against another federal table
+    other = {(r["ntd_id"], r["mode"], r["type_of_service"]): r for r in get("ekg5-frzt", where + " and report_year='2025'")}
+    for r in seats:
+        o = other.get((r["ntd_id"], r["mode"], {"agency": "DO", "contractor": "PT"}.get(r["run_by"])), {})
+        print("ok     " if abs(n(o, "vehicle_revenue_miles") - r["revenue_miles"]) < 2 else "DIFFERS", r["agency"], r["mode"], r["run_by"], "revenue miles")
     print(len(out), "rows,", len({r["ntd_id"] for r in out}), "agencies")
     # checks against the older dataset, built from a different federal table
     old = {(r["ntd_id"], r["mode"], r["type_of_service"]): r for r in csv.DictReader(open(HERE.parent / "ntd-puget-sound-transit-fares-and-costs/fares_and_costs.csv", encoding="utf-8")) if r["year"] == "2025"}

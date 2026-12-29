@@ -28,3 +28,15 @@ One row per agency and mode run by an agency's own staff, for the five Puget Sou
 | --- | --- | --- |
 | full_time_drivers, part_time_drivers | Drivers, as the agency counts them (`TODO` confirm whether part-year staff are counted as fractions) | positions |
 | all_full_time_employees | Full-time employees of every kind, capital staff included | positions |
+
+## seats_2025.csv
+
+One row per agency, mode and operator, for every mode of the five Puget Sound agencies that reported seats and miles. 21 rows. Modes also include DR on-demand vans, VP vanpool, CR commuter rail and FB ferry.
+
+| Column | Meaning | Units |
+| --- | --- | --- |
+| operating_cost, passenger_miles, rides, run_by | As in bus_costs_2025.csv | |
+| vehicle_miles | All miles driven. For rail, miles for each car | miles a year |
+| revenue_miles | Miles in service for riders, without trips to and from the garage | miles a year |
+| seats_per_vehicle | Seats, averaged by miles driven. Rail: per car, locomotives left out | seats |
+| standing_room_per_vehicle | Standing room as the agency reports it, averaged the same way | people |
