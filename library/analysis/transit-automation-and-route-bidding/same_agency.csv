@@ -1,0 +1,27 @@
+agency,mode,agency_cost_per_vehicle_hour,contractor_cost_per_vehicle_hour,difference_pct,agency_vehicle_hours,contractor_vehicle_hours
+County of Miami-Dade,MB,227,68,-70,2259395,195061
+City of El Paso,MB,164,51,-69,367682,49725
+Monterey-Salinas Transit,MB,266,89,-66,154603,66818
+Lakeland Area Mass Transit District,MB,158,67,-58,102769,33070
+Salem Area Mass Transit District,MB,192,87,-55,226618,30066
+Denver Regional Transportation District,MB,293,138,-53,1433601,1102408
+Alameda-Contra Costa Transit District,MB,295,140,-53,1689501,23935
+San Mateo County Transit District,MB,297,158,-47,600267,233651
+Riverside Transit Agency,MB,164,90,-45,376156,168373
+San Diego Metropolitan Transit System,MB,152,91,-40,851414,1188482
+Los Angeles County Metropolitan Transportation Authority,MB,231,137,-40,6820426,455462
+"Metropolitan Transit Authority of Harris County, Texas",CB,234,155,-34,278319,62676
+King County,MB,245,176,-28,3367666,127016
+Corpus Christi Regional Transportation Authority,MB,161,116,-28,198945,38314
+"Metropolitan Transit Authority of Harris County, Texas",MB,183,135,-27,2601421,660327
+New Jersey Transit Corporation,MB,181,136,-25,6817269,424172
+Utah Transit Authority,MB,138,105,-24,1486286,20723
+Omnitrans,MB,139,109,-22,557317,40109
+Delaware Transit Corporation,MB,162,134,-17,459231,79535
+Pinellas Suncoast Transit Authority,MB,133,111,-17,647539,42640
+Central Oregon Intergovernmental Council,MB,169,153,-9,29888,28690
+Orange County Transportation Authority,MB,171,155,-9,1021231,661722
+"Pace, the Suburban Bus Division of the Regional Transportation Authority",MB,139,133,-4,1847783,65186
+County of Volusia,MB,98,103,5,154267,22101
+Snohomish County Public Transportation Benefit Area Corporation,MB,246,272,10,679419,27645
+Massachusetts Bay Transportation Authority,MB,308,359,17,2399310,198498

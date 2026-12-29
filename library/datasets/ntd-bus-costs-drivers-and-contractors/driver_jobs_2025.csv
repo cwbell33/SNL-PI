@@ -1,0 +1,10 @@
+ntd_id,agency,mode,full_time_drivers,part_time_drivers,all_full_time_employees
+00001,King County,MB,1929.1,224.7,3646.1
+00001,King County,SR,35.0,0.0,73.0
+00001,King County,TB,202.3,23.6,399.6
+00003,Pierce County Transportation Benefit Area Authority,MB,298.2,0.0,540.2
+00005,City of Everett,MB,66.0,0.0,122.7
+00029,Snohomish County Public Transportation Benefit Area Corporation,MB,502.8,12.0,1006.5
+00040,Central Puget Sound Regional Transit Authority,CB,330.6,18.5,634.0
+00040,Central Puget Sound Regional Transit Authority,LR,264.0,0.2,2064.5
+00040,Central Puget Sound Regional Transit Authority,SR,37.9,0.0,93.0

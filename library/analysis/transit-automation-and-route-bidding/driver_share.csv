@@ -1,0 +1,10 @@
+agency,service,cost_per_vehicle_hour,cost_per_revenue_hour,driver_per_vehicle_hour,driver_per_revenue_hour,driver_share_pct,driver_million_a_year,driver_per_vehicle_owned
+King County Metro,bus,245,271,90,100,36.9,304.4,274000.0
+King County Metro,streetcar,394,409,124,129,31.6,4.9,488000.0
+King County Metro,trolleybus,252,268,90,96,35.9,31.9,184000.0
+Pierce Transit,bus,197,222,74,83,37.4,34.9,215000.0
+Everett Transit,bus,200,214,75,81,37.8,9.1,185000.0
+Community Transit,bus,246,275,83,93,33.6,56.3,242000.0
+Sound Transit,express bus,281,338,84,101,29.7,44.2,241000.0
+Sound Transit,light rail,548,660,41,49,7.4,30.4,147000.0
+Sound Transit,streetcar,1022,1031,227,229,22.2,4.9,618000.0

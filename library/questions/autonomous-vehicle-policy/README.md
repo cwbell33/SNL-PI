@@ -204,6 +204,7 @@ Put all three stages in the first law, so nobody has to reopen the fight later.
 - [How high should the live charge start?](../../analysis/robotaxi-charge-ramp-up/README.md)
 - [How can congestion pricing for all cars win public support?](../selling-congestion-pricing/README.md)
 - [Could robotaxis pay a live congestion charge that funds shared rides?](../robotaxi-congestion-charge-and-shuttles/README.md): design, law and spending.
+- [Who should run driverless transit here?](../driverless-transit-and-route-bidding/README.md): agencies, route bidding and private express buses.
 - [What would pooling robotaxi rides save, and what would it cost riders?](../../analysis/pooled-robotaxi-tradeoffs/README.md)
 - [How much of all travel is Waymo in Phoenix and San Francisco](../../analysis/waymo-share-of-trips/README.md)
 - [Waymo's monthly miles in California](../../datasets/waymo-california-monthly-miles/README.md)
