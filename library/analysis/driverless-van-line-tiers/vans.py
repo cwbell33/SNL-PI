@@ -1,29 +1,30 @@
-"""Simulates the RapidRide E Line toward downtown with today's buses, driverless buses and driverless vans, with riders sorted into more and more tiers. About a minute on four processors.
+"""Simulates two King County Metro lines with today's buses, driverless buses and driverless vans, with riders sorted into more and more tiers. About a minute on four processors.
 
     python library/analysis/driverless-van-line-tiers/vans.py
+
+Riders by stop come from Seattle Transit Blog's ridership tool. Its terms for the data are unstated, so the files stay in an ignored raw/ folder and only results are saved.
 """
 import csv
 import heapq
 import math
 import random
 import statistics as st
+import urllib.request
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).parent
 DATA = HERE.parents[1] / "datasets"
-STOPS = [r for r in csv.DictReader(open(DATA / "king-county-metro-e-line-stops/stops.csv", encoding="utf-8")) if r["direction"] == "southbound"]
-N = len(STOPS)
-DOWNTOWN = 8  # the last 8 stops, from 7th & Thomas to the end
+COUNTS = DATA / "puget-sound-bus-route-ridership-stb" / "raw" / "stops"  # same folder as the dataset in review #45
 
 # costs per vehicle hour on the street, from the 2025 federal figures (transit-automation-and-route-bidding)
 BUS, BUS_DRIVERLESS = 174, 102
 WAIT = 2  # a minute of waiting counts as two minutes of riding (federal guidance: $38.80 against $19.40 an hour)
-RUNS = 24
+RUNS = 40
+BUSY = 1.22  # the busiest hour against the average of 5 to 9 a.m. or 3 to 7 p.m. E Line: 10 buses an hour against 8.2
 BASE = dict(
-    riders=800, trips=10,  # riders and buses an hour toward downtown at rush hour
-    downtown=.5,  # share of riders going downtown. The rest get off along the way
-    van_cost=40, van_seats=12, bus_places=75,  # a 60-foot bus: 50 seats and 25 standing. Vans: seats only
+    crowd=1,  # riders, against today's counts
+    van_cost=40, van_seats=12, bus_places=60,  # vans: seats only
     stop_loss=20,  # seconds to slow down, open and close doors and speed up, for both
     bus_rider=2, van_rider=3,  # seconds for one rider to get on and off
     van_berths=3,  # vans that can load at once where one long bus does
@@ -31,59 +32,132 @@ BASE = dict(
     drive=1,  # driving time between stops, against the timetable
     passing=True,  # can a vehicle pass one stopped ahead of it?
 )
-
-sched = [float(r["scheduled_minutes"]) * 60 for r in STOPS]
-OUTER = N - DOWNTOWN
-
-
-def demand(q):
-    """Riders an hour from each stop to each later stop. Boardings are even over the stops before downtown."""
-    d = {}
-    for a in range(OUTER):
-        near = range(a + 1, OUTER)
-        share = q["downtown"] if near else 1
-        for b in range(OUTER, N):
-            d[a, b] = q["riders"] / OUTER * share / DOWNTOWN
-        for b in near:
-            d[a, b] = q["riders"] / OUTER * (1 - share) / len(near)
-    return d
+# line: route, direction, hour of the timetable, part of the day in the counts, its hours, buses an hour, first stop of the main destination area
+LINES = {
+    "E Line, morning rush to downtown": ("E Line", "to downtown Seattle", 8, "AM", 4 / BUSY, 10, 27),
+    "E Line, midday to downtown": ("E Line", "to downtown Seattle", 12, "MID", 6, 8, 27),
+    "Route 270, morning rush to Bellevue": ("270", "to Bellevue", 8, "AM", 4 / BUSY, 4, 13),
+    "Route 270, evening rush to the U District": ("270", "to the U District", 17, "PM", 4 / BUSY, 4, 12),
+    "Route 270, midday to Bellevue": ("270", "to Bellevue", 12, "MID", 6, 4, 13),
+}
 
 
-def moving(q):
-    """Driving seconds between stops: the timetable less the time an average bus spends at stops."""
-    dwell = BASE["stop_loss"] + BASE["bus_rider"] * BASE["riders"] / BASE["trips"] / N
-    # if stopping costs more than we think, driving must cost less, because the timetable is fixed
-    dwell += q["stop_loss"] - BASE["stop_loss"]
-    return [q["drive"] * max(15, sched[i + 1] - sched[i] - dwell) for i in range(N - 1)]
+def counts(route, period, direction, part, hours):
+    """[(stop, riders on an hour, riders off an hour, riders on board an hour)] in order along the line."""
+    path = COUNTS / f"kcm_{route}_{period}.csv"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        url = f"https://seattletransitridership.com/api/ridershipData/kcm/{route}/{period}"
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "transit-research-script"}), timeout=60) as r:
+            path.write_bytes(r.read())
+    out = []
+    for r in csv.DictReader(open(path, encoding="utf-8")):
+        if r["direction"] == direction and r["timeOfDay"] == part:
+            on, off, each = float(r["dailyBoardings"] or 0), float(r["dailyAlightings"] or 0), float(r["tripBoardings"] or 0) + float(r["tripAlightings"] or 0)
+            trips = (on + off) / each if each else 0
+            out.append((int(r["stopOrderNum"]), r["stopName"], on / hours, off / hours, trips * float(r["departingLoad"] or 0) / hours))
+    return [x[1:] for x in sorted(out)]
+
+
+def spread(on, off):
+    """Trips from stop to stop. At each stop, everyone on board is equally likely to get off, a standard assumption when only counts are known."""
+    n, board, od = len(on), {}, {}
+    for i in range(n):
+        load = sum(board.values())
+        leave = 1 if i == n - 1 else min(1, off[i] / load) if load else 0
+        for a in board:
+            if board[a] * leave > 0:
+                od[a, i] = board[a] * leave
+            board[a] *= 1 - leave
+        board[i] = on[i]
+    return od
+
+
+def e_line(part, hours, names):
+    c = counts("675", "253", "I", part, hours)
+    on, off = [0] * len(names), [0] * len(names)
+    for i, (_, up, down, _) in enumerate(c):
+        j = min(i, len(names) - 1)  # the last few stops are different ends of the line
+        on[j] += up
+        off[j] += down
+    on[-1] = 0
+    return spread(on, off)
+
+
+def route_270(direction, part, hours, names):
+    """Route 270 opened August 29, 2026 and has no counts yet. This uses Route 271 between the U District and Bellevue, which it replaced, and Route 249 on Bellevue Way."""
+    out = direction == "to Bellevue"
+    c = counts("271", "253", "O" if out else "I", part, hours)
+    n, on, off = len(names), [0] * len(names), [0] * len(names)
+    where = {k: i for i, k in enumerate(names)}
+    way = [i for i, k in enumerate(names) if k.startswith("Bellevue Way") and "10th" not in k]
+    centre = "NE 8th St & 106th Ave NE" if out else "Bellevue Way NE & NE 10th St"
+    seen = out
+    for k, up, down, load in c:
+        if k.startswith("Bellevue Transit Center"):
+            if out:
+                break  # everyone still aboard gets off here, including people who would now change buses
+            on[0], seen = load, True
+        elif seen and k in where:
+            on[where[k]] += up
+            off[where[k]] += down
+        elif seen and "102nd" in k:
+            on[where[centre]] += up
+            off[where[centre]] += down
+        elif seen:  # Medina's few riders stand in for people going between Bellevue Way and the U District
+            for i in way:
+                on[i] += up / len(way)
+                off[i] += down / len(way)
+    on[-1] = 0
+    od = spread(on, off)
+    ends = [n - 2, n - 1] if out else [0, 1]
+    for k, up, down, _ in counts("249", "251", "I" if out else "O", part, hours):  # Bellevue Way to and from downtown Bellevue
+        if k in where and where[k] in way:
+            for e in ends:
+                pair = (where[k], e) if out else (e, where[k])
+                od[pair] = od.get(pair, 0) + (up if out else down) / 2
+    return od
+
+
+def setup(line, change):
+    """Everything about a line: settings, riders an hour between each pair of stops, and driving seconds between stops."""
+    route, direction, hour, part, hours, trips, core = LINES[line]
+    rows = [r for r in csv.DictReader(open(DATA / "king-county-metro-stops-and-schedules/stops.csv", encoding="utf-8")) if (r["route"], r["direction"], r["starting_hour"]) == (route, direction, str(hour))]
+    names, sched = [r["stop"] for r in rows], [float(r["scheduled_minutes"]) * 60 for r in rows]
+    q = {**BASE, **change, "trips": trips, "core": core, "middle": len(rows) // 2 if route == "E Line" else 6}
+    od = e_line(part, hours, names) if route == "E Line" else route_270(direction, part, hours, names)
+    n = len(rows)
+    move = []
+    for i in range(n - 1):  # driving time: the timetable less the time an average bus spends at the stop
+        busy = sum(v for k, v in od.items() if i in k) / trips
+        dwell = (1 - math.exp(-busy)) * q["stop_loss"] + BASE["bus_rider"] * busy / 2
+        move.append(q["drive"] * max(10, sched[i + 1] - sched[i] - dwell))
+    return q, {k: v * q["crowd"] for k, v in od.items() if v > 0}, move
 
 
 # A tier is (stops where it picks up, stops where it drops off).
-ALL = frozenset(range(N))
-CORE = frozenset(range(OUTER, N))
-
-
-def split(k):
-    cut = [round(i * OUTER / k) for i in range(k + 1)]
+def split(core, k):
+    cut = [round(i * core / k) for i in range(k + 1)]
     return [frozenset(range(cut[i], cut[i + 1])) for i in range(k)]
 
 
-def local_and_limited(k):
-    """One tier stops everywhere. Each other tier skips more stops."""
-    return [(ALL, ALL)] + [(t, t) for t in (frozenset(i for i in ALL if i % n == 0 or i >= OUTER) for n in (3, 6)[:k])]
+def every_stop(n, core, k=0):
+    return [(frozenset(range(n)),) * 2]
 
 
-def downtown_express(k):
-    """One tier stops everywhere. k others each pick up in one stretch, then run nonstop to downtown."""
-    return [(ALL, ALL)] + [(z, CORE) for z in split(k)]
+def expresses(n, core, k):
+    """One tier stops everywhere. k others each pick up in one stretch, then run nonstop to the main destination area."""
+    return every_stop(n, core) + [(z, frozenset(range(core, n))) for z in split(core, k)]
 
 
-def zone_to_zone(k):
+def nonstop(n, core, k):
     """Every pair of zones has its own nonstop tier. No tier stops everywhere."""
-    z = split(k) + [CORE]
-    return [(z[a], z[b]) for a in range(k) for b in range(a, k + 1)]
+    z = split(core, k) + [frozenset(range(core, n))]
+    return [(z[a], z[b]) for a in range(k + 1) for b in range(a, k + 1)]
 
 
 def run(kind, tiers, rates, q, dem, move, seed, hours=2.5):
+    n, middle = len(move) + 1, q["middle"]
     rng = random.Random(seed)
     end = hours * 3600
     places = q["van_seats"] if kind == "van" else q["bus_places"]
@@ -105,8 +179,8 @@ def run(kind, tiers, rates, q, dem, move, seed, hours=2.5):
             onboard.append([])
             t += gap
     heapq.heapify(heap)
-    waiting, last_out = [[] for _ in range(N)], [0] * N
-    berths = [[0] * (q["van_berths"] if kind == "van" else 1) for _ in range(N)]
+    waiting, last_out = [[] for _ in range(n)], [0] * n
+    berths = [[0] * (q["van_berths"] if kind == "van" else 1) for _ in range(n)]
     done, nxt, spent, ran, made, passed_mid = [], 0, 0, 0, 0, []
     while heap:
         t, u, k = heapq.heappop(heap)
@@ -136,7 +210,7 @@ def run(kind, tiers, rates, q, dem, move, seed, hours=2.5):
             leave = max(leave, last_out[here])
         last_out[here] = max(last_out[here], leave)
         onboard[u] = stay
-        if here == 15 and 2700 < t < end:
+        if here == middle and 2700 < t < end:
             passed_mid.append(t)
         if k + 1 < len(stops):
             heapq.heappush(heap, (leave + sum(move[here:stops[k + 1]]) * math.exp(rng.gauss(-q["noise"] ** 2 / 2, q["noise"])), u, k + 1))
@@ -159,28 +233,23 @@ def test(kind, tiers, rates, q, dem, move, seeds):
 
 
 def one(job):
-    """Finds the mix of tiers with the least weighted time for the same cost, then measures it on fresh random days."""
-    scenario, service, kind, tiers, rate, change = job
-    q = {**BASE, **change}
-    dem, move = demand(q), moving(q)
-    every = [(ALL, ALL)]
-    budget = test("bus", every, [q["trips"]], q, dem, move, range(500, 506))[0]["hours"] * BUS
+    """Finds the mix of tiers with the least weighted time for the money, then measures it on fresh random days."""
+    line, case, service, kind, (make, k), rate, change, money = job
+    q, dem, move = setup(line, change)
+    n = len(move) + 1
+    all_stops = every_stop(n, q["core"])
+    tiers = [t for t in make(n, q["core"], k) if any(a in t[0] and b in t[1] for a, b in dem)]
+    budget = money * test("bus", all_stops, [q["trips"]], q, dem, move, range(500, 510))[0]["hours"] * BUS
     if rate == BUS:
         rates = [q["trips"]]
     else:
         def fit(r):  # scale all tiers together until the cost meets the budget
             for _ in range(3):
-                got, feel = test(kind, tiers, r, q, dem, move, range(500, 504))
+                got, feel = test(kind, tiers, r, q, dem, move, range(500, 506))
                 r = [x * budget / (got["hours"] * rate) for x in r]
             return r, st.mean(feel)
-        load = []
-        for up, down in tiers:
-            riders = sum(d / sum(a in u and b in v for u, v in tiers) for (a, b), d in dem.items() if a in up and b in down)
-            load.append(max(1, riders))
-        best, score = fit([x / 10 for x in load])
-        other, s2 = fit([math.sqrt(x) for x in load])
-        if s2 < score:
-            best, score = other, s2
+        load = [max(1, sum(d / sum(a in u and b in v for u, v in tiers) for (a, b), d in dem.items() if a in up and b in down)) for up, down in tiers]
+        best, score = min((fit([x / 10 for x in load]), fit([math.sqrt(x) for x in load])), key=lambda x: x[1])
         step = 1.5
         for _ in range(3):
             for i in range(len(tiers)) if len(tiers) > 1 else ():
@@ -192,8 +261,9 @@ def one(job):
             step = 1 + (step - 1) / 2
         rates = best
     m, feel = test(kind, tiers, rates, q, dem, move, range(RUNS))
-    return {"scenario": scenario, "service": service, "tiers": len(tiers), "vehicles_an_hour": round(m["trips"], 1), "wait_minutes": round(m["wait"], 1), "wait_worst_tenth": round(m["wait90"], 1), "waits_over_10_min_pct": round(m["long"], 1), "ride_minutes": round(m["ride"], 1),
-            "door_to_door_minutes": round(m["wait"] + m["ride"], 1), "weighted_minutes": round(st.mean(feel), 1), "plus_or_minus": round(1.96 * st.stdev(feel) / math.sqrt(RUNS), 1), "stops_per_trip": round(m["stops"], 1), "bunched_pct": round(m["bunched"]), "cost_an_hour": round(m["hours"] * rate)}
+    return {"line": line, "case": case, "service": service, "tiers": len(tiers), "riders_an_hour": round(sum(dem.values())), "vehicles_an_hour": round(m["trips"], 1), "minutes_between": round(60 / m["trips"], 1), "riders_per_vehicle": round(sum(dem.values()) / m["trips"], 1),
+            "wait_minutes": round(m["wait"], 1), "wait_worst_tenth": round(m["wait90"], 1), "waits_over_10_min_pct": round(m["long"], 1), "ride_minutes": round(m["ride"], 1), "total_minutes": round(m["wait"] + m["ride"], 1), "weighted_minutes": round(st.mean(feel), 1),
+            "plus_or_minus": round(1.96 * st.stdev(feel) / math.sqrt(RUNS), 1), "stops_per_trip": round(m["stops"], 1), "bunched_pct": round(m["bunched"]), "vehicles_running": round(m["hours"], 1), "cost_an_hour": round(m["hours"] * rate)}
 
 
 def save(name, out):
@@ -203,32 +273,29 @@ def save(name, out):
         w.writerows(out)
 
 
-EVERY = [(ALL, ALL)]
-SCENARIOS = {
-    "Midday, 350 riders and 7 buses an hour": dict(riders=350, trips=7), "Twice the riders and buses": dict(riders=1600, trips=20), "A quarter go downtown": dict(downtown=.25), "Three quarters go downtown": dict(downtown=.75),
-    "Each stop costs 40 seconds": dict(stop_loss=40), "Vans cost $25 an hour": dict(van_cost=25), "Vans cost $50 an hour": dict(van_cost=50), "Vans have 20 seats, $50 an hour": dict(van_seats=20, van_cost=50),
-    "Nobody can pass": dict(passing=False), "Room for one van at each stop": dict(van_berths=1), "Traffic is much less predictable": dict(noise=.6), "Bus lanes and signals cut driving time 20%": dict(drive=.8), "Twice the riders, each stop costs 40 seconds": dict(riders=1600, trips=20, stop_loss=40),
+CASES = {
+    "Half again as many riders": dict(crowd=1.5), "40% fewer riders": dict(crowd=.6), "Each stop costs 40 seconds": dict(stop_loss=40), "Traffic is much less predictable": dict(noise=.6), "Vans can't pass each other": dict(passing=False),
+    "Bus lanes and signals cut driving time 20%": dict(drive=.8), "Vans cost $25 an hour": dict(van_cost=25), "Vans cost $60 an hour": dict(van_cost=60), "Vans have 20 seats, $50 an hour": dict(van_seats=20, van_cost=50),
 }
+V = BASE["van_cost"]
 
 if __name__ == "__main__":
-    jobs = [("Base", "Today's buses", "bus", EVERY, BUS, {}), ("Base", "Driverless buses, every stop", "bus", EVERY, BUS_DRIVERLESS, {}), ("Base", "Driverless buses, 2 downtown expresses", "bus", downtown_express(2), BUS_DRIVERLESS, {}),
-            ("Base", "Vans, every stop", "van", EVERY, BASE["van_cost"], {})]
-    jobs += [("Base", f"Vans, every stop plus {k} faster", "van", local_and_limited(k), BASE["van_cost"], {}) for k in (1, 2)]
-    jobs += [("Base", f"Vans, every stop plus {k} downtown express{'es' if k > 1 else ''}", "van", downtown_express(k), BASE["van_cost"], {}) for k in (1, 2, 3, 4, 6, 9)]
-    jobs += [("Base", f"Vans, nonstop between {k + 1} zones", "van", zone_to_zone(k), BASE["van_cost"], {}) for k in (1, 2, 3, 4)]
+    jobs = []
+    for line in LINES:
+        jobs += [(line, "Base", "Today's buses", "bus", (every_stop, 0), BUS, {}, 1), (line, "Base", "Driverless buses", "bus", (every_stop, 0), BUS_DRIVERLESS, {}, 1), (line, "Base", "Vans, 1 tier", "van", (every_stop, 0), V, {}, 1)]
+        jobs += [(line, "Base", f"Vans, {k + 1} tiers", "van", (expresses, k), V, {}, 1) for k in (1, 2, 4)] + [(line, "Base", f"Vans, nonstop between {k + 1} zones", "van", (nonstop, k), V, {}, 1) for k in (1, 2, 4)]
+        jobs += [(line, "Base", "Vans, 1 tier, half the cost", "van", (every_stop, 0), V, {}, .5)]
     n = len(jobs)
-    for name, change in SCENARIOS.items():
-        cost = change.get("van_cost", BASE["van_cost"])
-        jobs += [(name, "Today's buses", "bus", EVERY, BUS, change), (name, "Driverless buses, every stop", "bus", EVERY, BUS_DRIVERLESS, change), (name, "Vans, every stop", "van", EVERY, cost, change)]
-        jobs += [(name, f"Vans, every stop plus {k} downtown expresses", "van", downtown_express(k), cost, change) for k in (2, 4)]
+    for line in ("E Line, morning rush to downtown", "Route 270, morning rush to Bellevue"):
+        for case, change in CASES.items():
+            c = change.get("van_cost", V)
+            jobs += [(line, case, "Today's buses", "bus", (every_stop, 0), BUS, change, 1), (line, case, "Driverless buses", "bus", (every_stop, 0), BUS_DRIVERLESS, change, 1), (line, case, "Vans, 1 tier", "van", (every_stop, 0), c, change, 1), (line, case, "Vans, 3 tiers", "van", (expresses, 2), c, change, 1)]
     m = len(jobs)
-    # how much can a van cost per hour before driverless buses do better?
-    prices = [(r, t, c) for r, t in ((350, 7), (800, 10)) for c in (25, 30, 35, 40, 45, 50, 60, 70, 80)]
-    jobs += [(f"{r} riders an hour, vans at ${c}", "Vans, every stop", "van", EVERY, c, dict(riders=r, trips=t, van_cost=c)) for r, t, c in prices]
+    jobs += [(line, f"Vans cost ${c} an hour", "Vans, 1 tier", "van", (every_stop, 0), c, {"van_cost": c}, 1) for line in LINES if "midday" not in line for c in range(50, 121, 10)]
     with ProcessPoolExecutor() as pool:
         out = list(pool.map(one, jobs))
     save("tiers.csv", out[:n])
     save("what_ifs.csv", out[n:m])
     save("van_price.csv", out[m:])
     for r in out:
-        print(f"{r['scenario'][:32]:32} {r['service']:40} {r['tiers']:3}t {r['vehicles_an_hour']:6}/h wait {r['wait_minutes']:5} p90 {r['wait_worst_tenth']:5} >10m {r['waits_over_10_min_pct']:5}% ride {r['ride_minutes']:5} wtd {r['weighted_minutes']:5} ±{r['plus_or_minus']} stops {r['stops_per_trip']} bunch {r['bunched_pct']}% ${r['cost_an_hour']}")
+        print(f"{r['line'][:32]:32} {r['case'][:26]:26} {r['service']:30} {r['tiers']:2}t {r['riders_an_hour']:4}r/h {r['vehicles_an_hour']:5}/h load {r['riders_per_vehicle']:4} wait {r['wait_minutes']:4} p90 {r['wait_worst_tenth']:4} ride {r['ride_minutes']:4} tot {r['total_minutes']:4} wtd {r['weighted_minutes']:4} ±{r['plus_or_minus']} stops {r['stops_per_trip']:4} bunch {r['bunched_pct']} run {r['vehicles_running']} ${r['cost_an_hour']}")

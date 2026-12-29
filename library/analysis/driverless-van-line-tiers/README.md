@@ -18,91 +18,120 @@ code: [vans.py, chart.py]
 
 ## Bottom line
 
-- **The vans are a good idea. The many tiers aren't,** in our test on the RapidRide E Line.
-- **Vans that stop anywhere a rider asks** would cut the average trip from about 25 minutes to 21 at rush hour, for today's operating cost. Bigger driverless buses would get to about 24.
-- **Adding tiers helped in only 2 of 14 cases,** both where vans were too full to carry everyone. Buses did better there. Two extra tiers did little harm. Fourteen gave back most of the gain, because riders wait for the right van.
-- **Small vans already skip stops.** With few people aboard, a van stops about 17 times instead of 33. Each one is close to its own express.
-- **Bunching stops mattering.** Vans still bunch, but one comes about every 72 seconds.
-- **It hinges on cheap vans.** At rush hour, vans beat driverless buses at $40 an hour each and tie at $45. At $50 they can't carry everyone. At midday they win up to about $60.
-- **How sure we are:** medium on tiers, because the result held up when we changed our assumptions. Low on van costs, which are our guess.
+- **The vans are a good idea. The many tiers aren't,** in our tests on a busy line (RapidRide E Line) and a quieter one (Route 270).
+- **The quieter line gains more.** On Route 270 in the morning rush, vans would cut the average trip from 31 minutes to 24, for today's operating cost. On the E Line they'd cut it from 26 to 22.
+- **Most of the gain on Route 270 is waiting.** A van would come about every 3 minutes, against a bus every 15.
+- **Off-peak, vans could also save money.** At midday on Route 270, half of today's cost would still give shorter trips than today: 23 minutes against 27.
+- **Extra tiers beat one tier in only 2 of 23 cases,** by half a minute or less. A van with few people aboard already skips most stops.
+- **It hinges on cheap vans.** We guess $40 an hour each. In the busiest hours vans lose their edge over driverless buses at somewhere between $50 and $70.
+- **How sure we are:** medium on tiers, because the result held when we changed our assumptions. Low on van costs, which are our guess. Route 270 is too new to have its own rider counts.
 
 ## Question
 
-If driverless vans ran a fixed line like a bus, would splitting them into many tiers, each with its own stops, get riders there faster?
+If driverless vans ran a fixed line like a bus, would splitting them into many tiers, each with its own stops, get riders there faster? Does the answer change on a quieter line?
 
 ## Finding
 
-![Average waiting and riding time on the E Line, by type of service](figure-tiers.png)
+![Average waiting and riding time on two lines, by type of service](figure-tiers.png)
 
-**Rush hour toward downtown, 800 riders an hour, all at today's operating cost**
+### A quieter line: Route 270, University District to Bellevue
+
+![Where the vehicles would be on Route 270 at one moment, today and with vans](figure-route-270.png)
+
+All at today's operating cost, unless noted:
+
+| When and where | Service | Minutes between | Wait | Ride | Total, minutes |
+| --- | --- | --- | --- | --- | --- |
+| Morning rush to Bellevue | Today's buses | 15 | 7.7 | 23.0 | 30.8 |
+| | Driverless buses | 9 | 4.5 | 22.5 | 27.1 |
+| | **Vans, 1 tier** | 3 | 2.1 | 22.0 | **24.1** |
+| Evening rush to the U District | Today's buses | 15 | 7.7 | 25.2 | 32.9 |
+| | Driverless buses | 9 | 4.5 | 24.5 | 29.0 |
+| | **Vans, 1 tier** | 3 | 2.0 | 23.6 | **25.6** |
+| Midday to Bellevue | Today's buses | 15 | 7.6 | 19.7 | 27.3 |
+| | Driverless buses | 9 | 4.5 | 19.2 | 23.6 |
+| | **Vans, 1 tier** | 3 | 2.0 | 18.6 | **20.5** |
+| | Vans at half the cost | 7 | 4.1 | 18.9 | 23.0 |
+
+- **Buses here have room to spare.** Route 271, which the 270 partly replaced, crossed the lake with 11 to 25 people on an average weekday bus from 5 a.m. to 7 p.m. An average Metro bus has about 43 seats.
+- **The evening rush is the hard part.** Half the budget isn't enough then: vans fill up and leave people behind. The 270 also has 4 buses an hour where the 271 had about 5, so its evening buses may run fuller.
+- **The ride barely changes.** The lake crossing is already nonstop, and few people use the stops on Bellevue Way. There is little left for an express to skip.
+- **It takes more vehicles.** About 18 to 22 vans would run at rush hour, against 4 or 5 buses.
+
+### A busy line: the E Line, rush hour to downtown
 
 | Service | Tiers | Vehicles an hour | Wait | Ride | Total, minutes | Stops per trip |
 | --- | --- | --- | --- | --- | --- | --- |
-| Today's buses | 1 | 10 | 3.4 | 21.8 | 25.2 | 33 |
-| Driverless buses, every stop | 1 | 18 | 2.4 | 21.2 | 23.6 | 28 |
-| **Vans, every stop** | 1 | 50 | 1.7 | 19.3 | **21.0** | 17 |
-| Vans, plus 2 downtown expresses | 3 | 50 | 1.8 | 19.4 | 21.2 | 17 |
-| Vans, plus 9 downtown expresses | 10 | 52 | 2.2 | 19.4 | 21.6 | 16 |
-| Vans, nonstop between 3 zones | 5 | 68 | 4.0 | 18.7 | 22.7 | 12 |
-| Vans, nonstop between 5 zones | 14 | 91 | 5.7 | 18.4 | 24.1 | 9 |
+| Today's buses | 1 | 10 | 3.6 | 22.5 | 26.0 | 26 |
+| Driverless buses | 1 | 18 | 2.5 | 21.7 | 24.2 | 20 |
+| **Vans, 1 tier** | 1 | 49 | 1.3 | 20.5 | **21.8** | 11 |
+| Vans, plus 2 downtown expresses | 3 | 51 | 1.4 | 20.5 | 22.0 | 10 |
+| Vans, plus 4 downtown expresses | 5 | 52 | 1.4 | 20.6 | 22.0 | 10 |
+| Vans, nonstop between 3 zones | 6 | 82 | 2.6 | 20.1 | 22.7 | 7 |
+| Vans, nonstop between 5 zones | 15 | 100 | 4.3 | 20.0 | 24.3 | 6 |
 
-"Every stop" means a van stops only where someone wants on or off.
+With one tier, a van stops only where someone wants on or off. Vans still bunch, but one comes about every 74 seconds.
 
 **Why tiers don't pay**
 
-- **There isn't much stop time left to save.** Even 14 nonstop tiers cut the ride by only 1 minute. They add 4 minutes of waiting.
-- **Most of the ride is traffic and signals.** Cutting driving time 20% with bus lanes and signals saves vans about 3.5 minutes. That beats any tier plan, and costs less to run.
+- **There isn't much stop time left to save.** Even 15 nonstop tiers cut the E Line ride by half a minute. They add 3 minutes of waiting.
+- **Most of the ride is traffic and signals.** Cutting driving time 20% with bus lanes and signals saves vans about 4 minutes on either line. That beats any tier plan, and costs less to run.
 
-**When does it change?** Total minutes, with a minute of waiting counted as two:
+### When does it change?
 
-| What if | Today's buses | Driverless buses | Vans, every stop | Vans, 3 tiers | Vans, 5 tiers |
-| --- | --- | --- | --- | --- | --- |
-| Base case | 28.7 | 25.9 | **22.8** | 23.0 | 23.1 |
-| Midday, 350 riders an hour | 30.5 | 26.4 | **22.2** | 22.4 | 22.5 |
-| Twice the riders and buses | 26.4 | 24.4 | 21.8 | **21.7** | 22.0 |
-| Each stop costs 40 seconds, not 20 | 29.5 | 27.3 | **21.1** | 21.5 | 21.6 |
-| Traffic much less predictable | 29.9 | 26.4 | **22.7** | 23.2 | 23.0 |
-| Vans can't pass each other | 28.7 | 26.1 | **23.5** | 23.6 | 23.8 |
-| Bus lanes and signals cut driving time 20% | 25.3 | 22.5 | **19.1** | 19.8 | 19.9 |
-| Three-quarters of riders go downtown | 36.4 | **31.3** | 52.4 | 35.2 | 37.7 |
-| Vans cost $50 an hour | 28.7 | **25.9** | 36.6 | 31.7 | 36.9 |
+Total minutes in the morning rush, with a minute of waiting counted as two:
 
-- **Tiers get even with one tier on very busy lines,** at about 100 vans an hour.
-- **Tiers help when vans are overfull,** by keeping long and short trips apart. But buses do better in those cases.
-- **Big buses still win when seats run short.** At rush hour a driverless bus carries a place for about $1.36 an hour, and a van for about $3.33.
+| What if | E Line: today | Driverless buses | Vans, 1 tier | Vans, 3 tiers | Route 270: today | Driverless buses | Vans, 1 tier | Vans, 3 tiers |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Base case | 29.6 | 26.6 | **23.0** | 23.4 | 38.5 | 31.6 | **26.2** | 26.8 |
+| Half again as many riders | 31.1 | 27.0 | 24.2 | **24.0** | 38.8 | 32.0 | **26.3** | 27.2 |
+| 40% fewer riders | 28.9 | 26.1 | **22.4** | 22.7 | 37.8 | 30.9 | **25.6** | 27.0 |
+| Each stop costs 40 seconds | 30.8 | 27.2 | **21.5** | 21.7 | 39.2 | 31.7 | **25.6** | 27.0 |
+| Traffic is much less predictable | 30.6 | 27.4 | **23.2** | 23.3 | 39.0 | 32.2 | **26.4** | 27.9 |
+| Vans can't pass each other | 29.6 | 26.8 | **23.4** | 23.6 | 38.5 | 31.7 | **26.1** | 27.6 |
+| Bus lanes and signals cut driving time 20% | 25.7 | 22.9 | **19.3** | 19.4 | 34.3 | 27.2 | **21.7** | 22.4 |
+| Vans cost $25 an hour | 29.6 | 26.6 | **21.8** | 21.9 | 38.5 | 31.6 | **24.7** | 25.2 |
+| Vans cost $60 an hour | 29.6 | 26.6 | 26.0 | **25.5** | 38.5 | 31.6 | **28.1** | 29.9 |
+| Vans have 20 seats, $50 an hour | 29.6 | 26.6 | **23.7** | 24.2 | 38.5 | 31.6 | **27.0** | 28.6 |
 
-**Our reading:** use driverless buses at rush hour and vans for the rest of the day, all stopping on request. Keep separate express service for long trips where it can use a freeway. We didn't test that mix.
+- **Tiers come out ahead only on the E Line when vans are crowded:** with half again as many riders, or with fewer, costlier vans. The first is within the random error.
+- **What vans can cost.** On the E Line, vans beat driverless buses at $60 an hour and lose at $70. On Route 270 that holds up to $70 in the morning, but only $50 in the evening rush. Past that, vans leave people behind (van_price.csv).
+
+**Our reading:** quieter all-day lines are the better place to try vans, with bigger buses kept for crowded hours. We didn't test that mix.
+
+**Changed on 2026-12-29:** the first version guessed 800 riders an hour on the E Line. Stop counts show about 450. That moved the E Line totals by up to a minute, and vans now hold up at $60 an hour there. The main result on tiers didn't change.
 
 ## Data
 
-- [E Line stops and schedule](../../datasets/king-county-metro-e-line-stops/README.md), December 2026
-- [Rides by Metro route](../../datasets/king-county-metro-route-ridership/README.md): 13,413 a weekday on the E Line, fall 2024
-- [Time of day of US transit trips](../../datasets/nhts-2022-transit-time-of-day/README.md)
+- [Stops and schedules](../../datasets/king-county-metro-stops-and-schedules/README.md), December 2026
+- Riders by stop, from [Seattle Transit Blog's ridership tool](https://seattletransitridership.com), which republishes the agencies' automatic counts. E Line and Route 271: August 30, 2025 to March 27, 2026. Route 249: March 29 to August 29, 2025. The site states no terms for reusing the data, so the files aren't committed. They're described in a dataset [still in review](https://github.com/cwbell33/SNL-PI/pull/45).
 - [Bus costs](../../datasets/ntd-bus-costs-drivers-and-contractors/README.md), 2025, and [value of travel time](../../datasets/usdot-value-of-travel-time/README.md)
 
 ## Method
 
-1. **Riders:** 800 an hour toward downtown. That is 13,413 rides × 20% in the two busiest morning hours × 60% toward downtown (our guess) ÷ 2. They board evenly along the line. Half go downtown and half get off along the way, also our guesses.
-2. **Driving time:** Metro's schedule, less time spent at stops, varied at random by trip.
-3. **Stops:** 20 seconds each, plus 2 seconds a rider on a bus and 3 on a van. Our guesses.
-4. **Riders take the first vehicle** that serves their trip and has room.
-5. **Cost per vehicle hour, on the street only:** $174 for today's bus and $102 for a driverless one. A van is $40: $18 for remote staff, at one per five vans, and about $22 for other running costs, twice our robotaxi figure. Every trip out also pays for the trip back.
-6. **Same budget:** each plan runs as many vehicles as today's cost allows. The script searches for each plan's best mix of tiers.
-7. **Average of 24 simulated mornings.** The random error is about 0.2 minutes, and more where vans overflow.
-
-**Check:** the simulated bus takes about 55 minutes end to end. The timetable says 54.
+1. **Riders on the E Line:** counts of people getting on and off at each stop. We raise rush-hour counts 22%, because the busiest hour has 10 buses and the 5 to 9 a.m. average is about 8.
+2. **Riders on Route 270:** it opened August 29, 2026, so it has no counts yet. We use Route 271 from the U District to Bellevue, which it replaced, and Route 249, which used Bellevue Way until then, for trips between there and downtown Bellevue. We apply the same 22%. People who stayed on the 271 past Bellevue count as getting off or on there.
+3. **Who goes where:** counts don't say. We assume everyone aboard is equally likely to get off at each stop, in proportion to the count there.
+4. **Driving time:** Metro's schedule, less time spent at stops, varied at random by trip.
+5. **Stops:** 20 seconds each, plus 2 seconds a rider on a bus and 3 on a van. Our guesses.
+6. **Riders take the first vehicle** that serves their trip and has room.
+7. **Cost per vehicle hour, on the street only:** $174 for today's bus and $102 for a driverless one. A van is $40: $18 for remote staff, at one per five vans, and about $22 for other running costs, twice our robotaxi figure. Every trip out also pays for the trip back.
+8. **Same budget:** each plan runs as many vehicles as today's cost allows. The script searches for each plan's best mix of tiers.
+9. **Average of 40 simulated runs.** The random error is about 0.2 to 0.3 minutes, and more where vans overflow.
 
 ## Local fit
 
-- **The framework transfers.** It was built for one busy corridor with many stops, which is what the E Line is.
+- **The framework transfers.** It was built for one busy corridor with many stops, which is what the E Line is. Route 270 is a looser fit: about 3 of its 8 miles run nonstop over the lake.
 - **It agrees with earlier work.** Huang, Kockelman and Truong simulated a 5-mile corridor. Smaller driverless vehicles cut waiting and cut total costs by up to 3.1%, though the smallest, with 5 seats, weren't always best.
 - **Others found small gains from skipping stops.** Mei and others report savings of up to 8%, mostly with high demand.
 
 ## Limitations
 
-- **We don't know where E Line riders get on and off.** Metro has the counts. Heavy crowding near downtown would hurt vans, as the table shows.
-- **Our buses bunch less than real ones.** Metro says 26% of weekday E Line trips miss their spacing target. We likely understate what vans would gain.
-- **The vans and garages aren't counted.** This plan needs about 80 vans running, against 18 buses today. Neither is the driving equipment.
+- **Route 270's riders are borrowed from other routes.** It runs less often than the 271 did and uses a different street. Real counts could differ.
+- **More frequent service would draw more riders.** We hold riders fixed, which understates crowding and benefits.
+- **Our buses bunch less than real ones.** Metro says 26% of weekday E Line trips miss their spacing target. We likely understate what vans would gain on the E Line.
+- **The vans and garages aren't counted.** The E Line would need about 80 vans running, against 18 buses today. Neither is the driving equipment.
+- **Tolls aren't counted.** `TODO`: check whether vans on SR 520 would be exempt.
 - **Traffic isn't modeled.** Fifty vans an hour each way would add to Aurora Avenue and 3rd Avenue, where other bus lines also stop.
 - **Bus costs are averages for all Metro buses.** The E Line's 60-foot buses likely cost more, which would favor vans.
 - **An app that sorts riders at the curb** might do better than fixed tiers. We didn't test it.
@@ -110,9 +139,9 @@ If driverless vans ran a fixed line like a bus, would splitting them into many t
 
 ## How to rerun this
 
-From the repository folder, about 90 seconds in all:
+From the repository folder, about 90 seconds in all. The second step downloads the rider counts if they aren't there:
 
-1. `python library/datasets/king-county-metro-e-line-stops/fetch.py`
+1. `python library/datasets/king-county-metro-stops-and-schedules/fetch.py`
 2. `python library/analysis/driverless-van-line-tiers/vans.py`
 3. `python library/analysis/driverless-van-line-tiers/chart.py`
 
@@ -124,9 +153,11 @@ It writes tiers.csv, what_ifs.csv and van_price.csv.
 
 | Claim | Source (URL or citation) | Page, table or field | Retrieved | Opened by |
 | --- | --- | --- | --- | --- |
-| Stops, distances, times, buses an hour | [Dataset](../../datasets/king-county-metro-e-line-stops/README.md) | stops.csv and trips_by_hour.csv | 2026-12-29 | TODO |
-| 13,413 weekday rides; 26% of trips miss their spacing target | [Dataset](../../datasets/king-county-metro-route-ridership/README.md) | metro_route_ridership.csv and metro_route_reliability.csv | 2026-12-29 | TODO |
-| 20% of transit trips start from 6:45 to 8:45 a.m. (range 13% to 28%) | [Dataset](../../datasets/nhts-2022-transit-time-of-day/README.md) | transit_window_share.csv, all trips | 2026-12-29 | TODO |
+| Stops, distances, times, buses an hour | [Dataset](../../datasets/king-county-metro-stops-and-schedules/README.md) | stops.csv and trips_by_hour.csv | 2026-12-29 | TODO |
+| 26% of weekday E Line trips miss their spacing target | [Dataset](../../datasets/king-county-metro-route-ridership/README.md) | metro_route_reliability.csv | 2026-12-29 | TODO |
+| Riders on and off by stop, E Line and Routes 271 and 249; 11 to 25 people aboard Route 271 at the lake | Seattle Transit Blog ridership tool: https://seattletransitridership.com | CSV download by stop, service changes 253 and 251; departingLoad after Clyde Hill's NE 8th St & 92nd Ave NE | 2026-12-29 | TODO |
+| Route 270 opened August 29, 2026, replacing part of Route 271 | King County Metro: https://kingcounty.gov/en/dept/metro/routes-and-service/service-change | New Route 270; revised Route 249; deleted Route 271 | 2026-12-29 | TODO |
+| Metro buses average 43 seats | [Dataset](../../datasets/ntd-bus-costs-drivers-and-contractors/README.md) | seats_2025.csv, King County, bus, run by the agency | 2026-12-29 | TODO |
 | Bus cost per hour, with and without a driver | [Analysis](../transit-automation-and-route-bidding/README.md) | route_break_even.csv, on-street costs | 2026-12-29 | TODO |
 | Robotaxi running cost, 72 cents a mile without the car | [Analysis](../cost-per-seat-by-mode/README.md) | Method | 2026-12-29 | TODO |
 | Waiting valued at twice riding | [Dataset](../../datasets/usdot-value-of-travel-time/README.md) | $38.80 and $19.40 an hour | 2026-12-29 | TODO |

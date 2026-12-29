@@ -1,5 +1,5 @@
 ---
-title: "RapidRide E Line stops, spacing and weekday schedule, December 2026"
+title: "RapidRide E Line and Route 270 stops, spacing and weekday schedule, December 2026"
 type: dataset
 status: internal
 owner: cwbell33
@@ -18,16 +18,19 @@ cleaning_script: fetch.py
 
 ## Summary
 
-Where the E Line stops, how far apart, and how long it takes, from King County Metro's timetable for December 17, 2026 to March 26, 2027.
+Where two King County Metro lines stop, how far apart, and how long they take, from King County Metro's timetable for December 17, 2026 to March 26, 2027.
 
-**What it shows:** between 7 and 10 a.m., 10 buses an hour head downtown. The trip is 12.6 miles with 35 stops and takes about 54 minutes, or 14 miles an hour.
+**What it shows:**
 
-To rebuild it: `python library/datasets/king-county-metro-e-line-stops/fetch.py`, about 15 seconds. It downloads an 11 MB file into `raw/`, which isn't committed. Metro replaces the file at each service change, so later runs may differ.
+- **E Line:** between 7 and 10 a.m., 10 buses an hour head downtown. The trip is 12.6 miles with 35 stops and takes about 54 minutes.
+- **Route 270, University District to Bellevue:** about 4 buses an hour each way most of the day. The trip is 8.3 miles with 16 or 17 stops. It takes 24 to 36 minutes.
+
+To rebuild it: `python library/datasets/king-county-metro-stops-and-schedules/fetch.py`, about 15 seconds. It downloads an 11 MB file into `raw/`, which isn't committed. Metro replaces the file at each service change, so later runs may differ.
 
 **Limits:**
 
 - **These are scheduled times,** not what buses do.
-- **It has no riders by stop.** We found no public source. `TODO`: ask Metro.
+- **It has no riders by stop.** Seattle Transit Blog's [ridership tool](https://seattletransitridership.com) republishes Metro's counts for the E Line. Route 270 opened August 29, 2026 and has none yet.
 
 Used by: [driverless vans on a fixed line](../../analysis/driverless-van-line-tiers/README.md).
 

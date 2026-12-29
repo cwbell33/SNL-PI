@@ -1,0 +1,83 @@
+route,direction,hour,trips,average_minutes
+270,to Bellevue,5,2,24.0
+270,to Bellevue,6,5,25.2
+270,to Bellevue,7,3,29.0
+270,to Bellevue,8,5,30.0
+270,to Bellevue,9,4,27.8
+270,to Bellevue,10,4,27.0
+270,to Bellevue,11,4,27.0
+270,to Bellevue,12,4,27.0
+270,to Bellevue,13,4,27.5
+270,to Bellevue,14,3,29.3
+270,to Bellevue,15,4,30.8
+270,to Bellevue,16,4,32.8
+270,to Bellevue,17,4,33.5
+270,to Bellevue,18,4,28.5
+270,to Bellevue,19,2,27.0
+270,to Bellevue,20,2,25.5
+270,to Bellevue,21,2,25.0
+270,to the U District,5,2,28.0
+270,to the U District,6,4,30.0
+270,to the U District,7,4,32.0
+270,to the U District,8,4,33.0
+270,to the U District,9,4,32.5
+270,to the U District,10,4,30.8
+270,to the U District,11,4,30.5
+270,to the U District,12,4,31.0
+270,to the U District,13,4,31.0
+270,to the U District,14,4,32.2
+270,to the U District,15,4,33.5
+270,to the U District,16,4,34.2
+270,to the U District,17,4,35.5
+270,to the U District,18,4,32.2
+270,to the U District,19,2,30.0
+270,to the U District,20,2,28.0
+270,to the U District,21,2,27.5
+E Line,to Aurora Village,4,1,45.0
+E Line,to Aurora Village,5,2,47.0
+E Line,to Aurora Village,6,6,48.0
+E Line,to Aurora Village,7,7,50.3
+E Line,to Aurora Village,8,7,51.0
+E Line,to Aurora Village,9,6,51.8
+E Line,to Aurora Village,10,7,52.0
+E Line,to Aurora Village,11,7,52.9
+E Line,to Aurora Village,12,8,53.0
+E Line,to Aurora Village,13,7,54.3
+E Line,to Aurora Village,14,8,56.9
+E Line,to Aurora Village,15,7,58.0
+E Line,to Aurora Village,16,12,58.6
+E Line,to Aurora Village,17,12,57.5
+E Line,to Aurora Village,18,9,55.2
+E Line,to Aurora Village,19,8,53.5
+E Line,to Aurora Village,20,5,52.6
+E Line,to Aurora Village,21,4,51.5
+E Line,to Aurora Village,22,4,49.2
+E Line,to Aurora Village,23,2,48.0
+E Line,to Aurora Village,24,2,48.0
+E Line,to Aurora Village,25,2,48.0
+E Line,to Aurora Village,26,2,48.0
+E Line,to Aurora Village,27,1,48.0
+E Line,to downtown Seattle,4,2,46.0
+E Line,to downtown Seattle,5,4,47.0
+E Line,to downtown Seattle,6,8,50.0
+E Line,to downtown Seattle,7,10,54.3
+E Line,to downtown Seattle,8,10,55.4
+E Line,to downtown Seattle,9,10,53.5
+E Line,to downtown Seattle,10,10,54.0
+E Line,to downtown Seattle,11,7,54.0
+E Line,to downtown Seattle,12,8,54.8
+E Line,to downtown Seattle,13,7,56.7
+E Line,to downtown Seattle,14,8,59.5
+E Line,to downtown Seattle,15,7,61.1
+E Line,to downtown Seattle,16,6,61.8
+E Line,to downtown Seattle,17,6,59.3
+E Line,to downtown Seattle,18,6,55.5
+E Line,to downtown Seattle,19,6,51.5
+E Line,to downtown Seattle,20,5,51.0
+E Line,to downtown Seattle,21,4,50.5
+E Line,to downtown Seattle,22,4,48.0
+E Line,to downtown Seattle,23,2,47.0
+E Line,to downtown Seattle,24,2,46.5
+E Line,to downtown Seattle,25,2,46.0
+E Line,to downtown Seattle,26,1,46.0
+E Line,to downtown Seattle,27,1,46.0

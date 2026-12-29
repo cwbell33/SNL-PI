@@ -1,0 +1,313 @@
+route,direction,starting_hour,order,stop,feet_from_start,scheduled_minutes
+E Line,to Aurora Village,8,1,Prefontaine Pl S & Yesler Way,0,0.0
+E Line,to Aurora Village,8,2,3rd Ave & Columbia St,1115,1.6
+E Line,to Aurora Village,8,3,3rd Ave & Seneca St,2383,3.4
+E Line,to Aurora Village,8,4,3rd Ave & Pike St,3497,5.0
+E Line,to Aurora Village,8,5,3rd Ave & Virginia St,5101,6.03
+E Line,to Aurora Village,8,6,3rd Ave & Bell St,6279,6.78
+E Line,to Aurora Village,8,7,7th Ave N & Denny Way,8069,7.93
+E Line,to Aurora Village,8,8,7th Ave N & Harrison St,9115,8.6
+E Line,to Aurora Village,8,9,Aurora Ave N & Galer St,13035,11.1
+E Line,to Aurora Village,8,10,Aurora Ave N & Lynn St,15420,12.63
+E Line,to Aurora Village,8,11,Aurora Ave N & N 46th St,23819,18.0
+E Line,to Aurora Village,8,12,Woodland Pl N & N 65th St,29254,21.9
+E Line,to Aurora Village,8,13,Linden Ave N & N 72nd St,31122,23.23
+E Line,to Aurora Village,8,14,Aurora Ave N & N 76th St,32305,24.08
+E Line,to Aurora Village,8,15,Aurora Ave N & N 80th St,33592,25.0
+E Line,to Aurora Village,8,16,Aurora Ave N & N 85th St,34989,26.0
+E Line,to Aurora Village,8,17,Aurora Ave N & N 91st St,36355,27.1
+E Line,to Aurora Village,8,18,Aurora Ave N & N 95th St,37582,28.1
+E Line,to Aurora Village,8,19,Aurora Ave N & N 100th St,38870,29.15
+E Line,to Aurora Village,8,20,Aurora Ave N & N Northgate Way,40245,30.27
+E Line,to Aurora Village,8,21,Aurora Ave N & N 115th St,42908,32.42
+E Line,to Aurora Village,8,22,Aurora Ave N & N 125th St,45373,34.42
+E Line,to Aurora Village,8,23,Aurora Ave N & N 130th St,46938,35.68
+E Line,to Aurora Village,8,24,Aurora Ave N & N 135th St,48238,36.75
+E Line,to Aurora Village,8,25,Aurora Ave N & N 145th St,51023,39.0
+E Line,to Aurora Village,8,26,Aurora Ave N & N 152nd St,52632,40.13
+E Line,to Aurora Village,8,27,Aurora Ave N & N 155th St,53633,40.83
+E Line,to Aurora Village,8,28,Aurora Ave N & N 160th St,54846,41.68
+E Line,to Aurora Village,8,29,Aurora Ave N & N 165th St,56181,42.62
+E Line,to Aurora Village,8,30,Aurora Ave N & N 170th St,57602,43.62
+E Line,to Aurora Village,8,31,Aurora Ave N & N 175th St,58837,44.48
+E Line,to Aurora Village,8,32,Aurora Ave N & N 180th St,60163,45.42
+E Line,to Aurora Village,8,33,Aurora Ave N & N 185th St,61540,46.38
+E Line,to Aurora Village,8,34,Aurora Ave N & N 192nd St,63116,47.5
+E Line,to Aurora Village,8,35,Aurora Ave N & N 200th St,65260,49.0
+E Line,to Aurora Village,8,36,Aurora Village Transit Center - Bay 3,66711,51.0
+E Line,to Aurora Village,12,1,Prefontaine Pl S & Yesler Way,0,0.0
+E Line,to Aurora Village,12,2,3rd Ave & Columbia St,1115,1.6
+E Line,to Aurora Village,12,3,3rd Ave & Seneca St,2383,3.4
+E Line,to Aurora Village,12,4,3rd Ave & Pike St,3497,5.0
+E Line,to Aurora Village,12,5,3rd Ave & Virginia St,5101,6.03
+E Line,to Aurora Village,12,6,3rd Ave & Bell St,6279,6.78
+E Line,to Aurora Village,12,7,7th Ave N & Denny Way,8069,7.93
+E Line,to Aurora Village,12,8,7th Ave N & Harrison St,9115,8.6
+E Line,to Aurora Village,12,9,Aurora Ave N & Galer St,13035,11.1
+E Line,to Aurora Village,12,10,Aurora Ave N & Lynn St,15420,12.63
+E Line,to Aurora Village,12,11,Aurora Ave N & N 46th St,23819,18.0
+E Line,to Aurora Village,12,12,Woodland Pl N & N 65th St,29254,21.9
+E Line,to Aurora Village,12,13,Linden Ave N & N 72nd St,31122,23.23
+E Line,to Aurora Village,12,14,Aurora Ave N & N 76th St,32305,24.08
+E Line,to Aurora Village,12,15,Aurora Ave N & N 80th St,33592,25.0
+E Line,to Aurora Village,12,16,Aurora Ave N & N 85th St,34989,26.0
+E Line,to Aurora Village,12,17,Aurora Ave N & N 91st St,36355,27.1
+E Line,to Aurora Village,12,18,Aurora Ave N & N 95th St,37582,28.1
+E Line,to Aurora Village,12,19,Aurora Ave N & N 100th St,38870,29.15
+E Line,to Aurora Village,12,20,Aurora Ave N & N Northgate Way,40245,30.27
+E Line,to Aurora Village,12,21,Aurora Ave N & N 115th St,42908,32.42
+E Line,to Aurora Village,12,22,Aurora Ave N & N 125th St,45373,34.42
+E Line,to Aurora Village,12,23,Aurora Ave N & N 130th St,46938,35.68
+E Line,to Aurora Village,12,24,Aurora Ave N & N 135th St,48238,36.75
+E Line,to Aurora Village,12,25,Aurora Ave N & N 145th St,51023,39.0
+E Line,to Aurora Village,12,26,Aurora Ave N & N 152nd St,52632,40.25
+E Line,to Aurora Village,12,27,Aurora Ave N & N 155th St,53633,41.02
+E Line,to Aurora Village,12,28,Aurora Ave N & N 160th St,54846,41.95
+E Line,to Aurora Village,12,29,Aurora Ave N & N 165th St,56181,42.98
+E Line,to Aurora Village,12,30,Aurora Ave N & N 170th St,57602,44.08
+E Line,to Aurora Village,12,31,Aurora Ave N & N 175th St,58837,45.03
+E Line,to Aurora Village,12,32,Aurora Ave N & N 180th St,60163,46.07
+E Line,to Aurora Village,12,33,Aurora Ave N & N 185th St,61540,47.13
+E Line,to Aurora Village,12,34,Aurora Ave N & N 192nd St,63116,48.35
+E Line,to Aurora Village,12,35,Aurora Ave N & N 200th St,65260,50.0
+E Line,to Aurora Village,12,36,Aurora Village Transit Center - Bay 3,66711,53.0
+E Line,to Aurora Village,17,1,Prefontaine Pl S & Yesler Way,0,0.0
+E Line,to Aurora Village,17,2,3rd Ave & Columbia St,1115,1.92
+E Line,to Aurora Village,17,3,3rd Ave & Seneca St,2383,4.08
+E Line,to Aurora Village,17,4,3rd Ave & Pike St,3497,6.0
+E Line,to Aurora Village,17,5,3rd Ave & Virginia St,5101,7.18
+E Line,to Aurora Village,17,6,3rd Ave & Bell St,6279,8.05
+E Line,to Aurora Village,17,7,7th Ave N & Denny Way,8069,9.38
+E Line,to Aurora Village,17,8,7th Ave N & Harrison St,9115,10.15
+E Line,to Aurora Village,17,9,Aurora Ave N & Galer St,13035,13.03
+E Line,to Aurora Village,17,10,Aurora Ave N & Lynn St,15420,14.8
+E Line,to Aurora Village,17,11,Aurora Ave N & N 46th St,23819,21.0
+E Line,to Aurora Village,17,12,Woodland Pl N & N 65th St,29254,25.38
+E Line,to Aurora Village,17,13,Linden Ave N & N 72nd St,31122,26.88
+E Line,to Aurora Village,17,14,Aurora Ave N & N 76th St,32305,27.83
+E Line,to Aurora Village,17,15,Aurora Ave N & N 80th St,33592,28.88
+E Line,to Aurora Village,17,16,Aurora Ave N & N 85th St,34989,30.0
+E Line,to Aurora Village,17,17,Aurora Ave N & N 91st St,36355,31.2
+E Line,to Aurora Village,17,18,Aurora Ave N & N 95th St,37582,32.27
+E Line,to Aurora Village,17,19,Aurora Ave N & N 100th St,38870,33.38
+E Line,to Aurora Village,17,20,Aurora Ave N & N Northgate Way,40245,34.58
+E Line,to Aurora Village,17,21,Aurora Ave N & N 115th St,42908,36.92
+E Line,to Aurora Village,17,22,Aurora Ave N & N 125th St,45373,39.07
+E Line,to Aurora Village,17,23,Aurora Ave N & N 130th St,46938,40.43
+E Line,to Aurora Village,17,24,Aurora Ave N & N 135th St,48238,41.57
+E Line,to Aurora Village,17,25,Aurora Ave N & N 145th St,51023,44.0
+E Line,to Aurora Village,17,26,Aurora Ave N & N 152nd St,52632,45.25
+E Line,to Aurora Village,17,27,Aurora Ave N & N 155th St,53633,46.02
+E Line,to Aurora Village,17,28,Aurora Ave N & N 160th St,54846,46.95
+E Line,to Aurora Village,17,29,Aurora Ave N & N 165th St,56181,47.98
+E Line,to Aurora Village,17,30,Aurora Ave N & N 170th St,57602,49.08
+E Line,to Aurora Village,17,31,Aurora Ave N & N 175th St,58837,50.03
+E Line,to Aurora Village,17,32,Aurora Ave N & N 180th St,60163,51.07
+E Line,to Aurora Village,17,33,Aurora Ave N & N 185th St,61540,52.13
+E Line,to Aurora Village,17,34,Aurora Ave N & N 192nd St,63116,53.35
+E Line,to Aurora Village,17,35,Aurora Ave N & N 200th St,65260,55.0
+E Line,to Aurora Village,17,36,Aurora Village Transit Center - Bay 3,66711,58.0
+E Line,to downtown Seattle,8,1,Aurora Village Transit Center - Bay 10,0,0.0
+E Line,to downtown Seattle,8,2,Aurora Ave N & N 200th St,1061,0.75
+E Line,to downtown Seattle,8,3,Aurora Ave N & N 192nd St,3446,2.42
+E Line,to downtown Seattle,8,4,Aurora Ave N & N 185th St,5036,3.52
+E Line,to downtown Seattle,8,5,Aurora Ave N & N 180th St,6275,4.38
+E Line,to downtown Seattle,8,6,Aurora Ave N & N 175th St,7791,5.45
+E Line,to downtown Seattle,8,7,Aurora Ave N & N 170th St,8983,6.28
+E Line,to downtown Seattle,8,8,Aurora Ave N & N 165th St,10323,7.22
+E Line,to downtown Seattle,8,9,Aurora Ave N & N 160th St,11662,8.17
+E Line,to downtown Seattle,8,10,Aurora Ave N & N 155th St,13051,9.13
+E Line,to downtown Seattle,8,11,Aurora Ave N & N 152nd St,13852,9.7
+E Line,to downtown Seattle,8,12,Aurora Ave N & N 145th St,15721,11.0
+E Line,to downtown Seattle,8,13,Aurora Ave N & N 135th St,18328,13.28
+E Line,to downtown Seattle,8,14,Aurora Ave N & N 130th St,19593,14.4
+E Line,to downtown Seattle,8,15,Aurora Ave N & N 125th St,20717,15.38
+E Line,to downtown Seattle,8,16,Aurora Ave N & N 115th St,23617,17.92
+E Line,to downtown Seattle,8,17,Aurora Ave N & N 105th St,26298,20.27
+E Line,to downtown Seattle,8,18,Aurora Ave N & N 100th St,27594,21.4
+E Line,to downtown Seattle,8,19,Aurora Ave N & N 95th St,28908,22.55
+E Line,to downtown Seattle,8,20,Aurora Ave N & N 90th St,30199,23.68
+E Line,to downtown Seattle,8,21,Aurora Ave N & N 85th St,31698,25.0
+E Line,to downtown Seattle,8,22,Aurora Ave N & N 80th St,32867,26.13
+E Line,to downtown Seattle,8,23,Aurora Ave N & N 76th St,33788,27.03
+E Line,to downtown Seattle,8,24,Aurora Ave N & N 65th St,36846,30.0
+E Line,to downtown Seattle,8,25,Aurora Ave N & N 46th St,42106,33.0
+E Line,to downtown Seattle,8,26,Aurora Ave N & Lynn St,50464,39.55
+E Line,to downtown Seattle,8,27,Aurora Ave N & Galer St,53033,41.57
+E Line,to downtown Seattle,8,28,7th Ave N & Thomas St,57112,44.77
+E Line,to downtown Seattle,8,29,Wall St & 5th Ave,58607,45.93
+E Line,to downtown Seattle,8,30,3rd Ave & Bell St,60228,47.2
+E Line,to downtown Seattle,8,31,3rd Ave & Virginia St,61261,48.02
+E Line,to downtown Seattle,8,32,3rd Ave & Pike St,62522,49.0
+E Line,to downtown Seattle,8,33,3rd Ave & Seneca St,63959,51.45
+E Line,to downtown Seattle,8,34,3rd Ave & Cherry St,65185,53.53
+E Line,to downtown Seattle,8,35,S Washington St & 4th Ave S,66641,56.0
+E Line,to downtown Seattle,12,1,Aurora Village Transit Center - Bay 10,0,0.0
+E Line,to downtown Seattle,12,2,Aurora Ave N & N 200th St,1061,0.88
+E Line,to downtown Seattle,12,3,Aurora Ave N & N 192nd St,3446,2.85
+E Line,to downtown Seattle,12,4,Aurora Ave N & N 185th St,5036,4.17
+E Line,to downtown Seattle,12,5,Aurora Ave N & N 180th St,6275,5.18
+E Line,to downtown Seattle,12,6,Aurora Ave N & N 175th St,7791,6.45
+E Line,to downtown Seattle,12,7,Aurora Ave N & N 170th St,8983,7.43
+E Line,to downtown Seattle,12,8,Aurora Ave N & N 165th St,10323,8.53
+E Line,to downtown Seattle,12,9,Aurora Ave N & N 160th St,11662,9.65
+E Line,to downtown Seattle,12,10,Aurora Ave N & N 155th St,13051,10.8
+E Line,to downtown Seattle,12,11,Aurora Ave N & N 152nd St,13852,11.45
+E Line,to downtown Seattle,12,12,Aurora Ave N & N 145th St,15721,13.0
+E Line,to downtown Seattle,12,13,Aurora Ave N & N 135th St,18328,15.28
+E Line,to downtown Seattle,12,14,Aurora Ave N & N 130th St,19593,16.4
+E Line,to downtown Seattle,12,15,Aurora Ave N & N 125th St,20717,17.38
+E Line,to downtown Seattle,12,16,Aurora Ave N & N 115th St,23617,19.92
+E Line,to downtown Seattle,12,17,Aurora Ave N & N 105th St,26298,22.27
+E Line,to downtown Seattle,12,18,Aurora Ave N & N 100th St,27594,23.4
+E Line,to downtown Seattle,12,19,Aurora Ave N & N 95th St,28908,24.55
+E Line,to downtown Seattle,12,20,Aurora Ave N & N 90th St,30199,25.68
+E Line,to downtown Seattle,12,21,Aurora Ave N & N 85th St,31698,27.0
+E Line,to downtown Seattle,12,22,Aurora Ave N & N 80th St,32867,27.92
+E Line,to downtown Seattle,12,23,Aurora Ave N & N 76th St,33788,28.62
+E Line,to downtown Seattle,12,24,Aurora Ave N & N 65th St,36846,31.0
+E Line,to downtown Seattle,12,25,Aurora Ave N & N 46th St,42106,34.0
+E Line,to downtown Seattle,12,26,Aurora Ave N & Lynn St,50464,39.73
+E Line,to downtown Seattle,12,27,Aurora Ave N & Galer St,53033,41.5
+E Line,to downtown Seattle,12,28,7th Ave N & Thomas St,57112,44.28
+E Line,to downtown Seattle,12,29,Wall St & 5th Ave,58607,45.32
+E Line,to downtown Seattle,12,30,3rd Ave & Bell St,60228,46.43
+E Line,to downtown Seattle,12,31,3rd Ave & Virginia St,61261,47.13
+E Line,to downtown Seattle,12,32,3rd Ave & Pike St,62522,48.0
+E Line,to downtown Seattle,12,33,3rd Ave & Seneca St,63959,50.45
+E Line,to downtown Seattle,12,34,3rd Ave & Cherry St,65185,52.53
+E Line,to downtown Seattle,12,35,S Washington St & 4th Ave S,66641,55.0
+E Line,to downtown Seattle,17,1,Aurora Village Transit Center - Bay 10,0,0.0
+E Line,to downtown Seattle,17,2,Aurora Ave N & N 200th St,1061,0.88
+E Line,to downtown Seattle,17,3,Aurora Ave N & N 192nd St,3446,2.85
+E Line,to downtown Seattle,17,4,Aurora Ave N & N 185th St,5036,4.17
+E Line,to downtown Seattle,17,5,Aurora Ave N & N 180th St,6275,5.18
+E Line,to downtown Seattle,17,6,Aurora Ave N & N 175th St,7791,6.45
+E Line,to downtown Seattle,17,7,Aurora Ave N & N 170th St,8983,7.43
+E Line,to downtown Seattle,17,8,Aurora Ave N & N 165th St,10323,8.53
+E Line,to downtown Seattle,17,9,Aurora Ave N & N 160th St,11662,9.65
+E Line,to downtown Seattle,17,10,Aurora Ave N & N 155th St,13051,10.8
+E Line,to downtown Seattle,17,11,Aurora Ave N & N 152nd St,13852,11.45
+E Line,to downtown Seattle,17,12,Aurora Ave N & N 145th St,15721,13.0
+E Line,to downtown Seattle,17,13,Aurora Ave N & N 135th St,18328,15.28
+E Line,to downtown Seattle,17,14,Aurora Ave N & N 130th St,19593,16.4
+E Line,to downtown Seattle,17,15,Aurora Ave N & N 125th St,20717,17.38
+E Line,to downtown Seattle,17,16,Aurora Ave N & N 115th St,23617,19.92
+E Line,to downtown Seattle,17,17,Aurora Ave N & N 105th St,26298,22.27
+E Line,to downtown Seattle,17,18,Aurora Ave N & N 100th St,27594,23.4
+E Line,to downtown Seattle,17,19,Aurora Ave N & N 95th St,28908,24.55
+E Line,to downtown Seattle,17,20,Aurora Ave N & N 90th St,30199,25.68
+E Line,to downtown Seattle,17,21,Aurora Ave N & N 85th St,31698,27.0
+E Line,to downtown Seattle,17,22,Aurora Ave N & N 80th St,32867,28.13
+E Line,to downtown Seattle,17,23,Aurora Ave N & N 76th St,33788,29.03
+E Line,to downtown Seattle,17,24,Aurora Ave N & N 65th St,36846,32.0
+E Line,to downtown Seattle,17,25,Aurora Ave N & N 46th St,42106,35.0
+E Line,to downtown Seattle,17,26,Aurora Ave N & Lynn St,50464,41.97
+E Line,to downtown Seattle,17,27,Aurora Ave N & Galer St,53033,44.1
+E Line,to downtown Seattle,17,28,7th Ave N & Thomas St,57112,47.5
+E Line,to downtown Seattle,17,29,Wall St & 5th Ave,58607,48.73
+E Line,to downtown Seattle,17,30,3rd Ave & Bell St,60228,50.08
+E Line,to downtown Seattle,17,31,3rd Ave & Virginia St,61261,50.95
+E Line,to downtown Seattle,17,32,3rd Ave & Pike St,62522,52.0
+E Line,to downtown Seattle,17,33,3rd Ave & Seneca St,63959,54.8
+E Line,to downtown Seattle,17,34,3rd Ave & Cherry St,65185,57.18
+E Line,to downtown Seattle,17,35,S Washington St & 4th Ave S,66641,60.0
+270,to Bellevue,8,1,15th Ave NE & NE 43rd St,0,0.0
+270,to Bellevue,8,2,15th Ave NE & NE Campus Pkwy,1073,1.62
+270,to Bellevue,8,3,15th Ave NE & NE 40th St,1660,2.48
+270,to Bellevue,8,4,NE Pacific St & 15th Ave NE,2860,4.28
+270,to Bellevue,8,5,NE Pacific St & Montlake Blvd NE - Bay 1,4671,7.0
+270,to Bellevue,8,6,Sr 520 & Montlake Blvd E,6759,7.88
+270,to Bellevue,8,7,Sr 520 & Evergreen Point Rd,23540,15.0
+270,to Bellevue,8,8,Bellevue Way NE & NE 30th Pl,34699,20.8
+270,to Bellevue,8,9,Bellevue Way NE & NE 28th Pl,35314,21.12
+270,to Bellevue,8,10,Bellevue Way NE & NE 26th St,36138,21.55
+270,to Bellevue,8,11,Bellevue Way NE & NE 24th St,36889,21.93
+270,to Bellevue,8,12,Bellevue Way NE & NE 20th Pl,37980,22.5
+270,to Bellevue,8,13,Bellevue Way NE & NE 17th St,39288,23.18
+270,to Bellevue,8,14,Bellevue Way NE & NE 12th St,40868,24.0
+270,to Bellevue,8,15,NE 8th St & 106th Ave NE,42629,27.42
+270,to Bellevue,8,16,Bellevue Transit Center - Bay 1,43961,30.0
+270,to Bellevue,12,1,15th Ave NE & NE 43rd St,0,0.0
+270,to Bellevue,12,2,15th Ave NE & NE Campus Pkwy,1073,1.38
+270,to Bellevue,12,3,15th Ave NE & NE 40th St,1660,2.13
+270,to Bellevue,12,4,NE Pacific St & 15th Ave NE,2860,3.67
+270,to Bellevue,12,5,NE Pacific St & Montlake Blvd NE - Bay 1,4671,6.0
+270,to Bellevue,12,6,Sr 520 & Montlake Blvd E,6759,6.78
+270,to Bellevue,12,7,Sr 520 & Evergreen Point Rd,23540,13.0
+270,to Bellevue,12,8,Bellevue Way NE & NE 30th Pl,34699,17.52
+270,to Bellevue,12,9,Bellevue Way NE & NE 28th Pl,35314,17.75
+270,to Bellevue,12,10,Bellevue Way NE & NE 26th St,36138,18.08
+270,to Bellevue,12,11,Bellevue Way NE & NE 24th St,36889,18.4
+270,to Bellevue,12,12,Bellevue Way NE & NE 20th Pl,37980,18.83
+270,to Bellevue,12,13,Bellevue Way NE & NE 17th St,39288,19.37
+270,to Bellevue,12,14,Bellevue Way NE & NE 12th St,40868,20.0
+270,to Bellevue,12,15,NE 8th St & 106th Ave NE,42629,23.98
+270,to Bellevue,12,16,Bellevue Transit Center - Bay 1,43961,27.0
+270,to Bellevue,17,1,15th Ave NE & NE 43rd St,0,0.0
+270,to Bellevue,17,2,15th Ave NE & NE Campus Pkwy,1073,2.07
+270,to Bellevue,17,3,15th Ave NE & NE 40th St,1660,3.2
+270,to Bellevue,17,4,NE Pacific St & 15th Ave NE,2860,5.52
+270,to Bellevue,17,5,NE Pacific St & Montlake Blvd NE - Bay 1,4671,9.0
+270,to Bellevue,17,6,Sr 520 & Montlake Blvd E,6759,10.0
+270,to Bellevue,17,7,Sr 520 & Evergreen Point Rd,23540,18.0
+270,to Bellevue,17,8,Bellevue Way NE & NE 30th Pl,34699,23.8
+270,to Bellevue,17,9,Bellevue Way NE & NE 28th Pl,35314,24.12
+270,to Bellevue,17,10,Bellevue Way NE & NE 26th St,36138,24.55
+270,to Bellevue,17,11,Bellevue Way NE & NE 24th St,36889,24.93
+270,to Bellevue,17,12,Bellevue Way NE & NE 20th Pl,37980,25.5
+270,to Bellevue,17,13,Bellevue Way NE & NE 17th St,39288,26.18
+270,to Bellevue,17,14,Bellevue Way NE & NE 12th St,40868,27.0
+270,to Bellevue,17,15,NE 8th St & 106th Ave NE,42629,30.98
+270,to Bellevue,17,16,Bellevue Transit Center - Bay 1,43961,34.0
+270,to the U District,8,1,Bellevue Transit Center - Bay 12,0,0.0
+270,to the U District,8,2,NE 8th St & 108th Ave NE,1023,1.43
+270,to the U District,8,3,Bellevue Way NE & NE 10th St,2845,4.0
+270,to the U District,8,4,Bellevue Way NE & NE 12th St,3642,4.48
+270,to the U District,8,5,Bellevue Way NE & NE 17th St,5058,5.35
+270,to the U District,8,6,Bellevue Way NE & NE 20th Pl,6201,6.03
+270,to the U District,8,7,Bellevue Way NE & NE 24th St,7464,6.82
+270,to the U District,8,8,Bellevue Way NE & NE 26th St,7985,7.13
+270,to the U District,8,9,Bellevue Way NE & NE 28th Pl,8736,7.58
+270,to the U District,8,10,Bellevue Way NE & NE 30th Pl,9404,7.98
+270,to the U District,8,11,Bellevue Way NE & 103rd Ave NE,10312,8.53
+270,to the U District,8,12,Sr 520 & Evergreen Point Rd,20939,15.0
+270,to the U District,8,13,Sr 520 & Montlake Blvd E,37536,23.72
+270,to the U District,8,14,NE Pacific St & Montlake Blvd NE - Bay 2,39998,25.0
+270,to the U District,8,15,NE Pacific St & 15th Ave NE,41497,27.93
+270,to the U District,8,16,15th Ave NE & NE Campus Pkwy,43085,31.03
+270,to the U District,8,17,15th Ave NE & NE 42nd St,44095,33.0
+270,to the U District,12,1,Bellevue Transit Center - Bay 12,0,0.0
+270,to the U District,12,2,NE 8th St & 108th Ave NE,1023,1.43
+270,to the U District,12,3,Bellevue Way NE & NE 10th St,2845,4.0
+270,to the U District,12,4,Bellevue Way NE & NE 12th St,3642,4.43
+270,to the U District,12,5,Bellevue Way NE & NE 17th St,5058,5.22
+270,to the U District,12,6,Bellevue Way NE & NE 20th Pl,6201,5.85
+270,to the U District,12,7,Bellevue Way NE & NE 24th St,7464,6.55
+270,to the U District,12,8,Bellevue Way NE & NE 26th St,7985,6.83
+270,to the U District,12,9,Bellevue Way NE & NE 28th Pl,8736,7.25
+270,to the U District,12,10,Bellevue Way NE & NE 30th Pl,9404,7.63
+270,to the U District,12,11,Bellevue Way NE & 103rd Ave NE,10312,8.13
+270,to the U District,12,12,Sr 520 & Evergreen Point Rd,20939,14.0
+270,to the U District,12,13,Sr 520 & Montlake Blvd E,37536,21.83
+270,to the U District,12,14,NE Pacific St & Montlake Blvd NE - Bay 2,39998,23.0
+270,to the U District,12,15,NE Pacific St & 15th Ave NE,41497,25.93
+270,to the U District,12,16,15th Ave NE & NE Campus Pkwy,43085,29.03
+270,to the U District,12,17,15th Ave NE & NE 42nd St,44095,31.0
+270,to the U District,17,1,Bellevue Transit Center - Bay 12,0,0.0
+270,to the U District,17,2,NE 8th St & 108th Ave NE,1023,1.43
+270,to the U District,17,3,Bellevue Way NE & NE 10th St,2845,4.0
+270,to the U District,17,4,Bellevue Way NE & NE 12th St,3642,4.53
+270,to the U District,17,5,Bellevue Way NE & NE 17th St,5058,5.47
+270,to the U District,17,6,Bellevue Way NE & NE 20th Pl,6201,6.23
+270,to the U District,17,7,Bellevue Way NE & NE 24th St,7464,7.07
+270,to the U District,17,8,Bellevue Way NE & NE 26th St,7985,7.42
+270,to the U District,17,9,Bellevue Way NE & NE 28th Pl,8736,7.9
+270,to the U District,17,10,Bellevue Way NE & NE 30th Pl,9404,8.35
+270,to the U District,17,11,Bellevue Way NE & 103rd Ave NE,10312,8.95
+270,to the U District,17,12,Sr 520 & Evergreen Point Rd,20939,16.0
+270,to the U District,17,13,Sr 520 & Montlake Blvd E,37536,26.45
+270,to the U District,17,14,NE Pacific St & Montlake Blvd NE - Bay 2,39998,28.0
+270,to the U District,17,15,NE Pacific St & 15th Ave NE,41497,30.93
+270,to the U District,17,16,15th Ave NE & NE Campus Pkwy,43085,34.03
+270,to the U District,17,17,15th Ave NE & NE 42nd St,44095,36.0
