@@ -2,7 +2,7 @@
 
 The Seattle New Liberal Policy Institute (working name) keeps all its research in one public GitHub repository: questions, datasets and analysis on housing, transportation and public institutions in the Puget Sound area. This page gets you contributing. The quickest way is free, needs nothing installed and takes a few minutes: [check a claim](https://cwbell33.github.io/SNL-PI/check.html). You never need to learn Git.
 
-- **The library website:** https://cwbell33.github.io/SNL-PI/
+- **The library website:** https://cwbell33.github.io/SNL-PI/ (to keep it on your phone like an app, open its **More** page)
 - **Not sure how to help?** The website's [Get involved](https://cwbell33.github.io/SNL-PI/join.html) page asks a little about you and shows seven ways in, from five minutes in a browser to owning a question. The same list is in [GET-INVOLVED.md](GET-INVOLVED.md).
 - **The repository:** https://github.com/cwbell33/SNL-PI
 
@@ -30,8 +30,8 @@ Never share logins or keys.
 
 1. Open **https://cwbell33.github.io/SNL-PI/check.html**. It shows one claim at a time.
 2. Click **Open the source**, and find the page, table or number it's talking about.
-3. Click **Record what I found**. A short GitHub form opens with the claim filled in (sign in if asked).
-4. Pick what you found, say where you saw it, tick the two boxes and click **Create** (or **Submit**).
+3. Tap what you found, say where you saw it, and tick the two boxes. Your answer is kept if you leave the page and come back on the same device.
+4. Tap **Send my check**. GitHub opens with your answer filled in: sign in if asked, then tap **Create** (or **Submit**).
 
 That's all. A reply on the form confirms it's saved, a maintainer reviews it, and you're added to the member list if you weren't on it. No invitation needed. Skip any claim that's beyond you: another will suit you. If someone else got to it first, yours is kept as a second opinion.
 

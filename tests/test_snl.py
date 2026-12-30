@@ -670,7 +670,7 @@ class Checks(unittest.TestCase):
         self.put_dataset()
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "site"
-            home = website.build(self.root, out).read_text(encoding="utf-8")
+            home = self.library(out)
             self.assertLess(home.index('id="pinned"'), home.index("MHA fee cut"))
             self.assertLess(home.index("MHA fee cut"), home.index('id="directory"'))
             ids = [home.index(f'id="topic-{key}"') for key in snl.TOPICS]
@@ -686,7 +686,7 @@ class Checks(unittest.TestCase):
         self.put("library/questions/q/README.md", question().replace("title: t", "title: TODO"))
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "site"
-            home = website.build(self.root, out).read_text(encoding="utf-8")
+            home = self.library(out)
             self.assertNotIn("<script>alert", home)
             self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", home)
             draft = (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8")
@@ -707,7 +707,7 @@ class Checks(unittest.TestCase):
         for n, level in enumerate(["city", "city", "state", "state", "county", "regional"]):
             self.put(f"library/questions/q{n}/README.md", question(extra=f"level: {level}\n"))
         with tempfile.TemporaryDirectory() as tmp:
-            home = website.build(self.root, Path(tmp) / "site").read_text(encoding="utf-8")
+            home = self.library(Path(tmp) / "site")
             for label in ("<h4>City</h4>", "<h4>State</h4>", "<h4>Regional &amp; transit agencies</h4>"):
                 self.assertIn(label, home)
 
@@ -746,6 +746,11 @@ class Checks(unittest.TestCase):
         self.assertIn("Not governance or a missing one.", page)
 
     # Interacting with the site
+
+    def library(self, out):
+        """Build the website and return its Library page."""
+        website.build(self.root, out)
+        return (out / "library.html").read_text(encoding="utf-8")
 
     def build_site(self, tmp):
         out = Path(tmp) / "site"
@@ -927,8 +932,8 @@ class Checks(unittest.TestCase):
         self.put("library/questions/q/README.md", question())
         self.put("library/questions/q/notes.md", "# Notes\n\nThe zebra crossing study.\n")
         with tempfile.TemporaryDirectory() as tmp:
-            out, home = self.build_site(tmp)
-            self.assertIn("zebra crossing", home)  # searchable, from a notes file
+            out, _ = self.build_site(tmp)
+            self.assertIn("zebra crossing", (out / "library.html").read_text(encoding="utf-8"))  # searchable, from a notes file
             self.assertIn("No history available", (out / "changes.html").read_text(encoding="utf-8"))
         log = ("\x1e2026-12-05\x1fabc1234\x1fCorrect: rent figure\n\nlibrary/questions/q/README.md\n"
                "\x1e2026-12-04\x1fdef5678\x1fAdd a note\n\nlibrary/questions/q/notes.md\n")
@@ -1184,6 +1189,71 @@ class Checks(unittest.TestCase):
         self.assertIn('href="https://example.org/a_(b)"', page)
         self.assertIn("No link is recorded", page)
         self.assertIn('href="../check.html">Check a claim</a>', project)
+
+    # The app: a home page with one thing to do, answers written in the page, and offline reading
+
+    def test_home_opens_with_a_plain_claim_and_links_to_it(self):
+        self.put("library/questions/q/README.md", question())
+        self.put("glossary.md", "| Term | Meaning |\n| --- | --- |\n| elasticity | How much one thing moves another. |\n")
+        rows = [self.row(1, "key"), self.row(2), self.row(3)]
+        rows[0][1], rows[0][3] = "The elasticity is 0.3", "Paper, https://example.org/a"
+        rows[2][1], rows[2][3] = "The city has 408,579 homes", "Census, https://example.org/b"
+        self.ledger(rows)
+        with tempfile.TemporaryDirectory() as tmp:
+            out, home = self.build_site(tmp)
+            page = (out / "check.html").read_text(encoding="utf-8")
+        order = [home.index(f'data-pick="q-C{n}"') for n in (3, 1, 2)]  # plain with a link, jargon, no link
+        self.assertEqual(order, sorted(order))
+        self.assertIn('href="check.html#q-C3"', home)
+        self.assertIn('id="q-C3"', page)
+        self.assertIn("0 of 3 claims checked", home)
+        self.assertIn(">elasticity</abbr>", page)
+
+    def test_home_without_claims_points_to_other_ways_to_help(self):
+        self.put("library/questions/q/README.md", question())
+        with tempfile.TemporaryDirectory() as tmp:
+            out, home = self.build_site(tmp)
+            page = (out / "check.html").read_text(encoding="utf-8")
+        self.assertNotIn("data-pick", home)
+        self.assertIn('href="join.html#ways"', home)
+        self.assertNotIn('id="checkform"', page)
+
+    def test_answers_written_in_the_page_match_the_github_form(self):
+        form = (REPO / ".github" / "ISSUE_TEMPLATE" / "claim-check.yml").read_text(encoding="utf-8")
+        for value, _, _ in website.CHECK_RESULTS:
+            self.assertIn(f'- "{value}"', form)
+        self.assertEqual([v.split(":")[0] for v, _, _ in website.CHECK_RESULTS], list(snl.LEDGER_RESULTS))
+        for text in website.CHECK_CONFIRM:
+            self.assertIn(f"- label: {text}", form)
+        self.assertEqual(website.CHECK_CONFIRM.count(website.CHECK_TRIED), 0)
+        page = website.check_form(website.DEFAULT_REPO)
+        self.assertIn(website.esc(json.dumps(claim_form.FIELDS)), page)
+        self.assertNotIn("checked>", page)  # a person ticks these, never the page
+        # The workflow records an issue by its title, so one opened without the form's label still counts.
+        workflow = (REPO / ".github" / "workflows" / "claim-check.yml").read_text(encoding="utf-8")
+        self.assertIn("startsWith(github.event.issue.title, '[Claim check]')", workflow)
+        self.assertIn("'[Claim check] ' +", website.SCRIPT)
+
+    def test_the_site_can_be_kept_on_a_phone(self):
+        self.put("library/questions/q/README.md", question())
+        with tempfile.TemporaryDirectory() as tmp:
+            out, home = self.build_site(tmp)
+            manifest = json.loads((out / "manifest.webmanifest").read_text(encoding="utf-8"))
+            for icon in manifest["icons"]:
+                self.assertTrue((out / icon["src"]).is_file(), icon["src"])
+            worker = (out / "sw.js").read_text(encoding="utf-8")
+            self.assertNotIn("__", worker)
+            for name in website.SHELL:
+                self.assertTrue((out / name).is_file(), name)
+            for href, _, _ in website.TABS:
+                self.assertIn(f'<a href="{href}"', home)
+                self.assertTrue((out / href).is_file(), href)
+            self.assertIn('rel="manifest" href="../manifest.webmanifest"',
+                          (out / "pages" / "library--questions--q.html").read_text(encoding="utf-8"))
+            self.put("library/questions/q/README.md", question().replace("title: t", "title: Another title")
+                     .replace("queue: foundational", "queue: urgent"))
+            website.build(self.root, out)
+            self.assertNotEqual((out / "sw.js").read_text(encoding="utf-8"), worker)  # new pages, new copy
 
     # Two people checking the same claim: nobody is turned away
 

@@ -27,6 +27,7 @@ FIELDS = {"project": "Project", "claim": "Claim number", "claim_text": "The clai
           "result": "What did you find?", "found": "Where you found it",
           "name": "Name to show (first time only)", "confirm": "Before you send"}
 BRANCH = "claim-checks"
+MAX_NOTE_CHARS, MAX_NOTE_WORDS = 400, 60
 MAX_PENDING = 50  # saved checks waiting for the maintainer, so a flood of forms stops somewhere
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE = re.compile(r"(?<!\d)\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?!\d)")
@@ -107,7 +108,7 @@ def record(root, login, fields, today=None):
     note = clean(raw)
     if not note:
         raise Refused("say where you found it, such as the page or table")
-    if len(note) > 400 or len(note.split()) > 60:
+    if len(note) > MAX_NOTE_CHARS or len(note.split()) > MAX_NOTE_WORDS:
         raise Refused("keep \"Where you found it\" short: under 60 words, quoting at most about 40")
 
     people = snl.read_people_safely(root) or {}

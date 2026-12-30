@@ -19,7 +19,7 @@ Everything here is public. Never put an email, phone number or Discord username 
 
 1. The Check claims page shows one claim at a time, with its source.
 2. Open the source yourself and find the page, table or number.
-3. Record what you found on the short form. A maintainer reviews it.
+3. Answer on the page and tap **Send my check**. GitHub opens with it filled in; tap **Create**. A maintainer reviews it.
 
 Also: open the sources of a project in the [To do](https://cwbell33.github.io/SNL-PI/todo.html) page's "Sources anyone can open" list, and sign them with your username.
 
@@ -45,7 +45,7 @@ Also: open the sources of a project in the [To do](https://cwbell33.github.io/SN
 **Good for:** Anyone with a few hours and curiosity. Subject knowledge helps but isn't required.
 **Time:** An hour to an afternoon.
 **You need:** A copy of the library and an AI assistant.
-**Start here:** [The library](https://cwbell33.github.io/SNL-PI/index.html)
+**Start here:** [The library](https://cwbell33.github.io/SNL-PI/library.html)
 **Ask your assistant:** "What does the parking minimums question need next?"
 **Starter tasks:** [way: help with a question](https://github.com/cwbell33/SNL-PI/labels/way%3A%20help%20with%20a%20question)
 
@@ -76,7 +76,7 @@ Also: open the sources of a project in the [To do](https://cwbell33.github.io/SN
 **Good for:** Clear writers. Policy, journalism, law and communications backgrounds help.
 **Time:** A few evenings for a two-page brief.
 **You need:** A copy of the library and an AI assistant, or just a GitHub account and a text editor.
-**Start here:** [Library](https://cwbell33.github.io/SNL-PI/index.html)
+**Start here:** [Library](https://cwbell33.github.io/SNL-PI/library.html)
 **Ask your assistant:** "Help me write a brief on the MHA Accelerator question."
 **Starter tasks:** [way: write a brief](https://github.com/cwbell33/SNL-PI/labels/way%3A%20write%20a%20brief)
 

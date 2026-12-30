@@ -84,7 +84,9 @@ Or ask your agent: "help me add a new contribution". See `CONTRIBUTING.md`.
 - **On GitHub, nothing to install:** open `INDEX.md` in the repository. It lists pinned work first, then every topic, and each title links to the project.
 - **As a website:** https://cwbell33.github.io/SNL-PI/ has search, topic and type filters, project pages with charts, data previews and downloads. It is rebuilt from `main` a minute or two after each change merges.
 - **The website on your own computer,** for example to preview your work before it merges: run `python tools/snl.py serve` and open http://127.0.0.1:8765. It rebuilds a few seconds after any file is saved, and open pages reload themselves, so it works well beside an AI assistant. `python tools/snl.py site` builds it once into `site/` instead. The `site/` folder is never committed.
+- **On a phone:** the website works like an app. Its **More** page says how to add it to the home screen. Pages you've opened can be read without a connection.
 - **Website pages:**
+  - **Home:** one claim to check, other quick ways to help, and what we're working on.
   - **Library:** "Coming up" lists the next council decisions, with an "Add to calendar" file for each, then pinned work and every topic. Search covers the full text.
   - **Check claims:** one claim at a time, with its source and a short form to record what you found.
   - **Skills:** what you can ask an AI assistant to do, with a sentence to copy.

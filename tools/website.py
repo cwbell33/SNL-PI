@@ -7,6 +7,7 @@ addresses and for files inside the contribution. Pages link to each other with r
 so the folder works opened straight from disk or copied to a host.
 """
 import csv
+import hashlib
 import html
 import io
 import json
@@ -18,6 +19,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
+import claim_form
 import snl
 
 MARKER = ".snl-site"
@@ -248,36 +250,53 @@ def badges(item):
 
 def head(title, prefix):
     return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-            f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            f'<title>{esc(title)}</title>\n<link rel="stylesheet" href="{prefix}style.css">\n</head>\n<body>\n'
-            f'<a class="skip" href="#main">Skip to content</a>\n')
+            f'<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            f'<title>{esc(title)}</title>\n<link rel="stylesheet" href="{prefix}style.css">\n'
+            f'<link rel="manifest" href="{prefix}manifest.webmanifest">\n'
+            f'<link rel="icon" type="image/png" href="{prefix}icons/icon-192.png">\n'
+            f'<link rel="apple-touch-icon" href="{prefix}icons/apple-touch-icon.png">\n'
+            '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">\n'
+            '<meta name="theme-color" content="#1c2028" media="(prefers-color-scheme: dark)">\n'
+            f'</head>\n<body>\n<a class="skip" href="#main">Skip to content</a>\n')
 
 
-SITE_PAGES = (("index.html", "Library"), ("join.html", "Get involved"), ("check.html", "Check claims"),
-              ("skills.html", "Skills"),
-              ("data.html", "Data"), ("todo.html", "To do"), ("changes.html", "What's new"))
+# Wide screens show every page in a row at the top; phones show five tabs along the bottom instead.
+SITE_PAGES = (("index.html", "Home"), ("check.html", "Check claims"), ("library.html", "Library"),
+              ("join.html", "Get involved"), ("data.html", "Data"), ("todo.html", "To do"),
+              ("skills.html", "Skills"), ("changes.html", "What's new"))
+# (page, label, icon: the strokes of a 24 by 24 drawing)
+TABS = (("index.html", "Home", "M4 11l8-7 8 7M6 10v10h12V10"),
+        ("check.html", "Check", "M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M8.5 12.2l2.4 2.4 4.6-5"),
+        ("library.html", "Library", "M5 4h4v16H5zM9 4h4v16H9zM14.5 5l3.6-1 3 15-3.6 1z"),
+        ("join.html", "Help out", "M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z"),
+        ("more.html", "More", "M5 7h14M5 12h14M5 17h14"))
+UNDER_MORE = ("data.html", "todo.html", "skills.html", "changes.html")
 
 
 def top(prefix, search=False, current=""):
     box = ('<label class="search"><span class="sr">Search the library</span>'
-           '<input id="q" type="search" placeholder="Search the library: titles, text, bills, owners" '
+           '<input id="q" type="search" placeholder="Search titles, text, bills, owners" '
            'autocomplete="off"></label>') if search else ""
     links = "".join(f'<a href="{prefix}{href}"' + (' aria-current="page"' if href == current else "")
                     + f">{esc(label)}</a>" for href, label in SITE_PAGES)
+    tab = "more.html" if current in UNDER_MORE else current
+    tabs = "".join(f'<a href="{prefix}{href}"' + (' aria-current="page"' if href == tab else "")
+                   + f'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>{esc(label)}</a>'
+                   for href, label, icon in TABS)
     return (f'<header class="top"><div class="wrap bar"><a class="brand" href="{prefix}index.html">'
             f'Seattle New Liberal Policy Institute<span>Member research library</span></a>'
-            f'<nav class="sitenav" aria-label="Site">{links}</nav>{box}</div></header>\n')
+            f'<nav class="sitenav" aria-label="Site">{links}</nav>{box}</div></header>\n'
+            f'<nav class="tabs" aria-label="Main">{tabs}</nav>\n')
 
 
 def foot(note):
-    return (f'<footer class="wrap foot">Built {date.today().isoformat()} from the repository with '
-            f'<code>python tools/snl.py site</code> · {esc(note)}. Tags such as '
+    return (f'<footer class="wrap foot">Updated {date.today().isoformat()} · {esc(note)}. Tags such as '
             f'<span class="badge review">{esc(snl.REVIEW_TAGS["unchecked"])}</span> mean no person has '
             f'verified that part yet; treat it as unreviewed. Comments and reports go to the GitHub '
             f'repository; saved and read marks stay in your browser.</footer>\n')
 
 
-# ---------- Home page ----------
+# ---------- Library page: every project, by topic ----------
 
 def card(item):
     where = " · ".join(x for x in (snl.TOPICS[item["topic"]], snl.LEVELS.get(item["level"], "")) if x)
@@ -398,8 +417,8 @@ def ics(events, repo):
     return "\r\n".join(ics_fold(line) for line in lines) + "\r\n"
 
 
-def home(items, repo=DEFAULT_REPO):
-    pinned =sorted([i for i in items if i["pinned"]],
+def library_page(items, repo=DEFAULT_REPO):
+    pinned = sorted([i for i in items if i["pinned"]],
                     key=lambda i: (i["next_date"] or "9999", "" if i["updated"] else "~", i["title"].lower()))
     by_topic = {key: [i for i in items if i["topic"] == key] for key in snl.TOPICS}
     nav = [f'<li><a href="#coming-up">Coming up <span class="count">{len(upcoming(items))}</span></a></li>',
@@ -411,16 +430,18 @@ def home(items, repo=DEFAULT_REPO):
                     f'{label}</button>' for key, label in FILTERS)
     cards = "".join(card(i) for i in pinned) or '<p class="empty">Nothing pinned right now.</p>'
     topics = "".join(topic_section(key, label, by_topic[key]) for key, label in snl.TOPICS.items())
-    return (head("Library · Seattle New Liberal Policy Institute", "") + top("", True, "index.html")
+    return (head("Library · Seattle New Liberal Policy Institute", "") + top("", True, "library.html")
             + '<div class="wrap layout">'
-            + f'<nav class="side" aria-label="Topics"><h2>Topics</h2><ul>{"".join(nav)}</ul>'
+            # app.js folds this away on phones, so the research comes first there.
+            + '<nav class="side" aria-label="Topics"><details id="filters" open><summary>Topics and filters</summary>'
+            + f'<h2>Topics</h2><ul>{"".join(nav)}</ul>'
             + f'<h2>Show</h2><div class="chips" role="group" aria-label="Type">{chips}</div>'
             + '<h2>Your list</h2><div class="chips"><button type="button" class="chip" data-saved-filter '
               'aria-pressed="false">Saved for later</button></div>'
             + '<p class="hint">Saved and read marks stay in this browser only.</p>'
             + '<h2>Take part</h2><p><a class="button small primary" href="join.html">Get involved</a></p>'
             + f'<p><a class="button small" href="{esc(issue_link(repo, "question.yml", "[Question idea] "))}">'
-              'Suggest a research question</a></p></nav>'
+              'Suggest a research question</a></p></details></nav>'
             + '<main id="main">' + coming_up(items)
             + '<section id="pinned"><h2>Pinned</h2><p class="hint">Urgent questions on live bills, and work a '
               'maintainer pinned.</p>' + f'<div class="cards">{cards}</div></section>'
@@ -735,8 +756,8 @@ def project(root, item, out, pages=None, repo=DEFAULT_REPO, glossary=None):
     topic = snl.TOPICS[item["topic"]]
     parts = [head(f"{item['title']} · Library", "../") + top("../"),
              '<main id="main" class="wrap narrow">',
-             f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a> › '
-             f'<a href="../index.html#topic-{item["topic"]}">{esc(topic)}</a> › <span>{esc(item["title"])}</span></nav>',
+             f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../library.html">Library</a> › '
+             f'<a href="../library.html#topic-{item["topic"]}">{esc(topic)}</a> › <span>{esc(item["title"])}</span></nav>',
              f'<h1>{esc(item["title"])}</h1><p class="badges">{badges(item)}'
              + (' <span class="badge pin">Pinned</span>' if item["pinned"] else "") + "</p>",
              actions(item), define(bottom_line(item, link), glossary or {}, used)]
@@ -816,14 +837,96 @@ def source_url(text):
     return url
 
 
-def claim_form(repo, path, row):
+def github_form(repo, path, row):
     """A pre-filled "Check a claim" form (see .github/ISSUE_TEMPLATE/claim-check.yml)."""
     return f"{repo}/issues/new?" + urlencode({
         "template": "claim-check.yml", "title": f"[Claim check] {row['id']}", "project": path,
         "claim": row["id"], "claim_text": " ".join(row["claim"].split())})
 
 
-def claim_card(item, row, repo, tier=""):
+# What a person can find, as the "What did you find?" list in claim-check.yml words it: (that wording, the
+# button here, what the page then asks for).
+CHECK_RESULTS = (
+    ("supported: the source says it", "Yes, it says this", "Where did you see it?"),
+    ("partly: only some of it holds", "Only partly", "What matches, and what doesn't?"),
+    ("unsupported: the source doesn't say it", "No, it doesn't", "What does it say instead?"),
+    ("unreachable: I couldn't open the source", "I couldn't open it", "What happened when you tried?"))
+CHECK_CONFIRM = ("I opened the source myself and read the part that matters.",
+                 "I understand my GitHub username, this name and my note will be public.")
+
+CHECK_TRIED = "I tried to open the source myself."  # instead of the first one, for "I couldn't open it"
+
+
+def claim_anchor(item, row):
+    return f"{item['path'].split('/')[-1]}-{row['id']}"
+
+
+def waiting_claims(root, items):
+    """([(tier, item, row)], counts) for every claim still waiting for a volunteer, best to do first:
+    unchecked before unreachable, then with a link, then key and sampled. A claim found partly or not
+    supported waits for its owner instead."""
+    waiting, counts = [], {"total": 0, "done": 0, "flagged": 0}
+    for item in items:
+        if not item.get("claims"):
+            continue
+        _, rows = snl.ledger_table(root / item["path"] / "reviews" / snl.LEDGER_FILE)
+        for row in rows:
+            if row["_cells"] != len(snl.LEDGER_COLUMNS):
+                continue
+            counts["total"] += 1
+            result = row["result"].lower()
+            if result == "supported":
+                counts["done"] += 1
+                continue
+            if result in ("partly", "unsupported"):
+                counts["flagged"] += 1
+                continue
+            rank = (0 if result not in snl.LEDGER_RESULTS else 1, 0 if source_url(row["source"]) else 1,
+                    0 if row["must check"].lower() in snl.LEDGER_MUST else 1,
+                    item["title"].lower(), int(re.sub(r"\D", "", row["id"]) or 0))
+            waiting.append((rank, item, row))
+    waiting.sort(key=lambda w: w[0])
+    return [("".join(str(n) for n in rank[:3]), item, row) for rank, item, row in waiting], counts
+
+
+def check_form(repo):
+    """The answer form app.js moves into the claim on show. It writes the same text GitHub makes of
+    claim-check.yml, so tools/claim_form.py records either one."""
+    choices = "".join(
+        f'<label class="choice"><input type="radio" name="result" value="{esc(value)}" data-ask="{esc(ask)}">'
+        f"<span>{esc(label)}</span></label>" for value, label, ask in CHECK_RESULTS)
+    ticks = "".join(f'<label class="tick"><input type="checkbox" name="confirm" value="{esc(text)}"> '
+                    f"<span>{esc(text)}</span></label>" for text in CHECK_CONFIRM)
+    tried = esc(CHECK_TRIED)
+    return (f'<form id="checkform" data-new="{esc(repo)}/issues/new" '
+            f'data-labels="{esc(json.dumps(claim_form.FIELDS))}" autocomplete="off" novalidate hidden>'
+            f'<fieldset class="choices"><legend>2. Does it say that?</legend>{choices}</fieldset>'
+            '<div class="field"><label for="found">3. <span id="ask">Where did you see it?</span></label>'
+            '<p class="hint" id="foundhint">The page, table or number, in a sentence or two. If you quote, keep '
+            'it under 40 words.</p>'
+            f'<textarea id="found" name="found" rows="3" maxlength="{claim_form.MAX_NOTE_CHARS}" '
+            f'data-words="{claim_form.MAX_NOTE_WORDS}" aria-describedby="foundhint" '
+            'placeholder="Page 12, Table 3 shows 2,120, which matches."></textarea></div>'
+            '<div class="field" id="namefield"><label for="checkname">Your name on the member list '
+            '<span class="hint">(optional; a first name is fine)</span></label>'
+            '<input id="checkname" name="name" maxlength="60"></div>'
+            f'<div class="field" id="confirms" data-tried="{tried}">{ticks}</div>'
+            '<p id="checkproblem" class="problem" role="alert" hidden></p>'
+            '<div class="buttons"><a class="button primary big" id="sendcheck" target="_blank" '
+            f'rel="noopener" href="{esc(repo)}/issues/new">Send my check</a></div>'
+            '<p class="hint">GitHub opens with your answer filled in. Sign in if asked, then tap '
+            '<strong>Create</strong>. That part is public.</p></form>'
+            '<div id="checksent" class="sent" role="status" tabindex="-1" hidden>'
+            '<h2>Did you tap Create on GitHub?</h2>'
+            '<p class="hint">Your check counts once it is created there. A reply on GitHub confirms it.</p>'
+            '<div class="buttons"><button type="button" class="button primary big" data-sent>Yes, next claim</button>'
+            '<button type="button" class="button big" data-notsent>Not yet, go back</button></div>'
+            '<p class="hint">GitHub opened empty? <button type="button" class="linkbutton" data-copycheck>Copy my '
+            'answer</button>, paste it as the description, and use the title '
+            '<strong id="checktitle"></strong>.</p></div>')
+
+
+def claim_card(item, row, repo, tier="", glossary=None):
     must = row["must check"].lower()
     badge = {"key": "Key claim", "sample": "Picked for review"}.get(must, "")
     url = source_url(row["source"])
@@ -836,18 +939,20 @@ def claim_card(item, row, repo, tier=""):
         said = re.sub(r"^Assistant:\s*", "", row["assistant pre-check"])
         hint = ('<details><summary>Stuck? Show the AI assistant&#x27;s hint (look yourself first; it is not a '
                 f'check)</summary><p>{inline(said)}</p></details>')
-    source = (f'<a class="button" href="{esc(url)}" target="_blank" rel="noopener noreferrer">1. Open the '
+    source = (f'<a class="button step" href="{esc(url)}" target="_blank" rel="noopener noreferrer">1. Open the '
               'source</a>') if url else ""
     missing = "" if url else ('<p class="hint">No link is recorded for this source. Search for it by name, or '
                               "record that you couldn&#x27;t open it.</p>")
-    return (f'<article class="claim" data-tier="{esc(tier)}" data-claim>'
+    return (f'<article class="claim" id="{esc(claim_anchor(item, row))}" data-project="{esc(item["path"])}" '
+            f'data-number="{esc(row["id"])}" data-text="{esc(" ".join(row["claim"].split()))}" '
+            f'data-tier="{esc(tier)}" data-claim>'
             f'<p class="kicker">{link_to(item)} · claim {esc(row["id"])}'
             + (f' <span class="badge draft">{badge}</span>' if badge else "") + "</p>"
-            f'<blockquote class="claimtext">{inline(row["claim"])}</blockquote>'
+            f'<blockquote class="claimtext">{define(inline(row["claim"]), glossary, set())}</blockquote>'
             f'<p><strong>Look in:</strong> {inline(row["source"])}</p>'
             f'<p><strong>Where:</strong> {inline(row["page, table or field"] or "Not given")}</p>'
             f"{before}{missing}<div class=\"buttons\">{source}"
-            f'<a class="button primary" href="{esc(claim_form(repo, item["path"], row))}">2. Record what I '
+            f'<a class="button primary" data-record href="{esc(github_form(repo, item["path"], row))}">2. Record what I '
             f"found</a></div>{hint}</article>")
 
 
@@ -993,45 +1098,155 @@ def join_page(root, repo):
 
 
 def claims_page(root, items, repo):
-    """Every claim still waiting for a volunteer. Unchecked ones with a link come first, then key and
-    sampled. A claim found partly or not supported waits for its owner instead. app.js shuffles claims
-    of equal priority, so visitors don't all start on the same one."""
-    waiting, total, done, flagged = [], 0, 0, 0
-    for item in items:
-        if not item.get("claims"):
-            continue
-        _, rows = snl.ledger_table(root / item["path"] / "reviews" / snl.LEDGER_FILE)
-        for row in rows:
-            if row["_cells"] != len(snl.LEDGER_COLUMNS):
-                continue
-            total += 1
-            if row["result"].lower() == "supported":
-                done += 1
-                continue
-            if row["result"].lower() in ("partly", "unsupported"):
-                flagged += 1
-                continue
-            unchecked = row["result"].lower() not in snl.LEDGER_RESULTS
-            rank = (0 if unchecked else 1, 0 if source_url(row["source"]) else 1,
-                    0 if row["must check"].lower() in snl.LEDGER_MUST else 1,
-                    item["title"].lower(), int(re.sub(r"\D", "", row["id"]) or 0))
-            waiting.append((rank, claim_card(item, row, repo, "".join(str(n) for n in rank[:3]))))
+    """The waiting claims, one at a time. app.js shuffles claims of equal priority, so visitors don't all
+    start on the same one, and lets people answer here. Without it, the button opens GitHub's own form."""
+    waiting, counts = waiting_claims(root, items)
+    flagged = counts["flagged"]
     body = ['<h1>Check a claim</h1>'
-            '<p>Does the source really say that? Pick up a claim, open its source and tell us what you see. '
-            'No expertise needed, and it takes a few minutes. You need a free '
-            '<a href="https://github.com/signup">GitHub account</a>; the form is public.</p>'
-            f'<p class="hint">{done} of {plural(total, "claim")} checked and supported so far.'
-            + (f" {flagged} found a problem and wait for the owner to fix." if flagged else "") + "</p>"]
+            '<p>Does the source really say that? Open it, look, and tell us what you see. No expertise needed. '
+            'To send it you need a free <a href="https://github.com/signup">GitHub account</a>.</p>'
+            f'<p class="hint">{counts["done"]} of {plural(counts["total"], "claim")} checked and supported so far.'
+            + (f" {flagged} found a problem and wait for the owner to fix." if flagged else "")
+            + ' <span id="mychecks"></span></p>']
     if waiting:
         body.append('<div class="claimnav" id="claimnav" hidden>'
                     '<button type="button" class="button" data-prev>Previous</button>'
+                    '<button type="button" class="button" data-next>Skip</button>'
                     '<span class="hint" id="claimcount"></span>'
-                    '<button type="button" class="button" data-next>Skip to the next one</button>'
                     '<button type="button" class="button" data-all aria-pressed="false">Show all</button></div>')
-        body.extend(card for _, card in sorted(waiting, key=lambda pair: pair[0]))
+        body.append('<p id="alldone" class="empty" hidden>You have sent a check for every claim waiting here. '
+                    'Thank you. <a href="join.html#ways">Other ways to help</a></p>')
+        glossary = load_glossary(root)
+        body.extend(claim_card(item, row, repo, tier, glossary) for tier, item, row in waiting)
+        body.append(check_form(repo))
     else:
         body.append('<p class="empty">Every claim has been checked. Thank you.</p>')
     return site_page("Check a claim", "check.html", "".join(body), "check claims")
+
+
+# ---------- Home: one small thing to do, then what the library is ----------
+
+HOME_PICKS = 5  # claims the home page can open with; app.js picks one, so visitors see different ones
+
+
+def start_page(root, items, repo):
+    waiting, counts = waiting_claims(root, items)
+    body = ['<div class="hello"><h1>Is that really what the source says?</h1>'
+            '<p class="lead">Volunteers here research housing, transportation and government decisions around '
+            'Puget Sound. Every fact needs a person to check it. You can do one in about five minutes, with no '
+            'expertise.</p></div>']
+    # A first check should be easy to start: a link to open, no word from the glossary, then the shortest.
+    glossary = load_glossary(root)
+
+    def hardness(entry):
+        tier, _, row = entry
+        jargon = set()
+        define(inline(row["claim"]), glossary, jargon)
+        return not source_url(row["source"]), bool(jargon), tier, len(row["claim"])
+
+    picks = [(item, row) for _, item, row in sorted(waiting, key=hardness)[:HOME_PICKS]]
+    if picks:
+        cards = "".join(
+            f'<div data-pick="{esc(claim_anchor(item, row))}"' + (" hidden" if number else "") + ">"
+            f'<blockquote class="claimtext">{inline(row["claim"])}</blockquote>'
+            f'<p class="hint">From: {link_to(item)}</p>'
+            f'<a class="button primary big" href="check.html#{esc(claim_anchor(item, row))}">Check this claim</a></div>'
+            for number, (item, row) in enumerate(picks))
+        percent = round(100 * counts["done"] / counts["total"])
+        body.append(
+            f'<section class="startcard" aria-labelledby="try"><h2 id="try" class="kicker">A claim to check</h2>{cards}'
+            f'<div class="progress"><span class="track"><span style="width:{percent}%"></span></span>'
+            f'<span class="hint">{counts["done"]} of {plural(counts["total"], "claim")} checked. '
+            '<span id="mychecks"></span></span></div></section>')
+    else:
+        body.append('<section class="startcard"><p>Every claim has been checked for now.</p>'
+                    '<a class="button primary big" href="join.html#ways">Other ways to help</a></section>')
+    body.append('<section id="install" class="install" hidden><p><strong>Keep this on your phone.</strong> Add it to '
+                'your home screen to open it like an app.</p><button type="button" class="button" data-install>Add '
+                'to home screen</button></section>')
+    tiles = ((issue_link(repo, "question.yml", "[Question idea] "), "Suggest a question",
+              "Is a vote or plan coming up that needs research?"),
+             (issue_link(repo, "source.yml", "[Source] "), "Share a source",
+              "Know a study or dataset we should use?"),
+             ("join.html", "More ways to help", "Add data, write a brief, review work or improve this site."))
+    body.append('<section><h2>Other quick ways to help</h2><div class="tiles">' + "".join(
+        f'<a class="tile" href="{esc(href)}"><strong>{esc(title)}</strong><span>{esc(text)}</span></a>'
+        for href, title, text in tiles) + "</div></section>")
+    if upcoming(items):
+        body.append(coming_up(items))
+    pinned = sorted([i for i in items if i["pinned"]], key=lambda i: (i["next_date"] or "9999", i["title"].lower()))
+    if pinned:
+        body.append('<section><h2>What we&#x27;re working on</h2><div class="cards">'
+                    + "".join(card(i) for i in pinned[:3]) + "</div></section>")
+    body.append(f'<p><a class="button" href="library.html">See all {plural(len(items), "project")}</a></p>')
+    return site_page("Home", "index.html", "".join(body), plural(len(items), "project") + " in the library")
+
+
+def more_page(repo):
+    def links(rows):
+        return '<ul class="morelist">' + "".join(
+            f'<li><a href="{esc(href)}"><strong>{esc(title)}</strong><span>{esc(text)}</span></a></li>'
+            for href, title, text in rows) + "</ul>"
+
+    body = ['<h1>More</h1>',
+            links((("data.html", "Data", "Every dataset in the library, to browse and download"),
+                   ("todo.html", "To do", "Open work: sources to open, reviews waiting"),
+                   ("changes.html", "What's new", "Recent changes to the library"),
+                   ("skills.html", "Skills", "What to ask an AI assistant to do with the library"))),
+            '<h2>Tell us something</h2>',
+            links(((issue_link(repo, "question.yml", "[Question idea] "), "Suggest a question", "A decision we should research"),
+                   (issue_link(repo, "source.yml", "[Source] "), "Share a source", "A study or dataset we should use"),
+                   (issue_link(repo, "error.yml", "[Error] "), "Report a mistake", "Something here is wrong"))),
+            '<section id="app"><h2>Keep this on your phone</h2>'
+            '<p id="install" hidden><button type="button" class="button primary" data-install>Add to home '
+            'screen</button></p>'
+            '<ul><li><strong>Android:</strong> open the browser menu, then <strong>Add to Home screen</strong> or '
+            '<strong>Install app</strong>.</li><li><strong>iPhone:</strong> tap <strong>Share</strong>, then '
+            '<strong>Add to Home Screen</strong>.</li></ul>'
+            '<p class="hint">Pages you have opened still work without a connection. Your drafts and marks stay on this '
+            'device.</p></section>',
+            '<section><h2>About</h2><p>The Seattle New Liberal Policy Institute (working name) is a volunteer '
+            'research library. The mission chooses the questions; evidence decides the answers. '
+            f'<a href="{esc(repo)}/blob/main/START-HERE.md">How it works</a> · <a href="{esc(repo)}">Everything on '
+            'GitHub</a></p></section>']
+    return site_page("More", "more.html", "".join(body), "more")
+
+
+def offline_page():
+    return site_page("You're offline", "", '<h1>You&#x27;re offline</h1><p>This page hasn&#x27;t been opened on this '
+                     'device yet, so there is no copy to show. Try again once you&#x27;re connected.</p>'
+                     '<p><a class="button primary" href="index.html">Home</a></p>', "offline")
+
+
+# ---------- The app: an icon on the home screen, and pages that open without a connection ----------
+
+ICONS = Path(__file__).resolve().parent / "icons"
+# Kept on the device from the first visit. Other pages are kept as they are opened.
+SHELL = ("index.html", "check.html", "join.html", "more.html", "offline.html", "style.css", "app.js",
+         "manifest.webmanifest", "icons/icon-192.png")
+
+
+def manifest():
+    def icon(name, size, purpose="any"):
+        return {"src": f"icons/{name}.png", "sizes": f"{size}x{size}", "type": "image/png", "purpose": purpose}
+
+    return json.dumps({
+        "name": "Seattle New Liberal Policy Institute", "short_name": "SNL Library",
+        "description": "Check facts and read local policy research for the Puget Sound area.",
+        "id": "./index.html", "start_url": "./index.html", "scope": "./", "display": "standalone",
+        "background_color": "#f7f7f5", "theme_color": "#0b5cad",
+        "icons": [icon("icon-192", 192), icon("icon-512", 512), icon("icon-maskable", 512, "maskable")],
+        "shortcuts": [{"name": "Check a claim", "url": "./check.html"}, {"name": "Library", "url": "./library.html"}],
+    }, indent=2) + "\n"
+
+
+def service_worker(out):
+    """sw.js, with a version that changes whenever the pages it keeps do."""
+    digest = hashlib.sha256()
+    for name in SHELL:
+        digest.update((out / name).read_bytes())
+    return (WORKER.replace("__VERSION__", digest.hexdigest()[:12])
+            .replace("__SHELL__", json.dumps(["./"] + list(SHELL))))
 
 
 def plural(count, word):
@@ -1246,7 +1461,10 @@ def build(root, out):
     glossary = load_glossary(root)
     for item in items:
         snl.write(out / "pages" / item["page"], project(root, item, out, pages, repo, glossary))
-    snl.write(out / "index.html", home(items, repo))
+    snl.write(out / "index.html", start_page(root, items, repo))
+    snl.write(out / "library.html", library_page(items, repo))
+    snl.write(out / "more.html", more_page(repo))
+    snl.write(out / "offline.html", offline_page())
     snl.write(out / "todo.html", todo_page(items, snl.read_people_safely(root)))
     snl.write(out / "check.html", claims_page(root, items, repo))
     snl.write(out / "skills.html", skills_page(root, repo))
@@ -1259,8 +1477,54 @@ def build(root, out):
         snl.write(out / calendar_name(item), ics([item], repo))
     snl.write(out / "style.css", STYLE)
     snl.write(out / "app.js", SCRIPT)
+    shutil.copytree(str(ICONS), str(out / "icons"))
+    snl.write(out / "manifest.webmanifest", manifest())
+    snl.write(out / "sw.js", service_worker(out))
     return out / "index.html"
 
+
+WORKER = r"""// Keeps the library readable without a connection. The network always comes first, so a page is never
+// older than it has to be; the kept copy is used only when the network fails or is very slow.
+'use strict';
+// Every project of this owner shares one web address, so only caches with this prefix are ours to delete.
+var PREFIX = 'snl-library-', CACHE = PREFIX + '__VERSION__', SHELL = __SHELL__;
+var SCOPE = new URL('./', self.location).href;
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); })
+    .then(function () { return self.skipWaiting(); }));
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(caches.keys().then(function (names) {
+    return Promise.all(names.filter(function (n) { return n.indexOf(PREFIX) === 0 && n !== CACHE; })
+      .map(function (n) { return caches.delete(n); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+
+self.addEventListener('fetch', function (event) {
+  var request = event.request, url = request.url.split('#')[0];
+  // Downloads and interactive models (files/) can be large: leave them to the browser.
+  if (request.method !== 'GET' || url.indexOf(SCOPE) !== 0 || url.indexOf(SCOPE + 'files/') === 0) { return; }
+  var kept = function () { return caches.match(request, { ignoreSearch: true }); };
+  var fresh = fetch(request).then(function (response) {
+    if (response.ok && response.type === 'basic') {
+      var copy = response.clone();
+      event.waitUntil(caches.open(CACHE).then(function (c) { return c.put(url, copy); }));
+    }
+    return response;
+  });
+  event.respondWith(new Promise(function (resolve, reject) {
+    var timer = setTimeout(function () { kept().then(function (r) { if (r) { resolve(r); } }); }, 5000);
+    fresh.then(function (r) { clearTimeout(timer); resolve(r); }, function (error) {
+      clearTimeout(timer);
+      kept().then(function (r) {
+        return r || (request.mode === 'navigate' ? caches.match('offline.html') : null);
+      }).then(function (r) { if (r) { resolve(r); } else { reject(error); } });
+    });
+  }));
+});
+"""
 
 SCRIPT = r"""(function () {
   'use strict';
@@ -1276,6 +1540,30 @@ SCRIPT = r"""(function () {
       }).catch(function () { /* the server is rebuilding or stopped */ });
     }, 2000);
   }
+  // The published site keeps pages for reading offline (sw.js). The local one always shows the latest save.
+  if (here && location.protocol === 'https:' && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register(new URL('sw.js', here).href).catch(function () { /* not essential */ });
+  }
+  // Links from before the library had its own page: index.html#topic-housing.
+  if (document.querySelector('.startcard') && /^#(topic-|pinned$|directory$)/.test(location.hash)) {
+    location.replace('library.html' + location.hash);
+    return;
+  }
+  // "Add to home screen", where the browser offers it.
+  var installBox = document.getElementById('install'), offer = null;
+  if (installBox) {
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault(); offer = event; installBox.hidden = false;
+    });
+    window.addEventListener('appinstalled', function () { installBox.hidden = true; });
+    installBox.querySelector('[data-install]').addEventListener('click', function () {
+      if (offer) { offer.prompt(); offer = null; installBox.hidden = true; }
+    });
+  }
+  // On phones the library's topics and filters start folded, so the research comes first.
+  var filters = document.getElementById('filters');
+  if (filters && window.matchMedia('(max-width: 820px)').matches) { filters.open = false; }
+
   // Everything shown from the data is set with textContent, never as HTML.
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -1406,35 +1694,161 @@ SCRIPT = r"""(function () {
     });
   }
 
-  // ---------- Check claims: one at a time ----------
-  var claimNav = document.getElementById('claimnav');
-  if (claimNav) {
+  // ---------- Checks: drafts and what was sent, kept in this browser only ----------
+  var CHECKKEY = 'snl-checks';
+  function loadChecks() {
+    var d;
+    try { d = JSON.parse(localStorage.getItem(CHECKKEY)); } catch (e) { d = null; }
+    d = d && typeof d === 'object' ? d : {};
+    return { sent: d.sent || {}, drafts: d.drafts || {}, name: d.name || '', at: d.at || '' };
+  }
+  function saveChecks(d) { try { localStorage.setItem(CHECKKEY, JSON.stringify(d)); } catch (e) { /* private browsing */ } }
+  function showMine() {
+    var span = document.getElementById('mychecks'), n = Object.keys(loadChecks().sent).length;
+    if (span) { span.textContent = n ? 'You have sent ' + n + (n === 1 ? ' check' : ' checks') + ' from this device.' : ''; }
+  }
+  showMine();
+
+  // ---------- Home: open with a claim this visitor hasn't checked ----------
+  var picks = Array.prototype.slice.call(document.querySelectorAll('[data-pick]'));
+  if (picks.length) {
+    var sentAlready = loadChecks().sent;
+    var openPicks = picks.filter(function (p) { return !sentAlready[p.getAttribute('data-pick')]; });
+    var pick = openPicks.length ? openPicks[Math.floor(Math.random() * openPicks.length)] : picks[0];
+    picks.forEach(function (p) { p.hidden = p !== pick; });
+  }
+
+  // ---------- Check claims: one at a time, answered here and sent through GitHub ----------
+  var claimNav = document.getElementById('claimnav'), form = document.getElementById('checkform');
+  if (claimNav && form) {
     // Different visitors start on different claims: shuffle within each priority group.
-    Array.prototype.map.call(document.querySelectorAll('[data-claim]'), function (c) {
+    var claims = Array.prototype.map.call(document.querySelectorAll('[data-claim]'), function (c) {
       return { card: c, tier: c.getAttribute('data-tier'), key: Math.random() };
     }).sort(function (a, b) {
       return a.tier < b.tier ? -1 : a.tier > b.tier ? 1 : a.key - b.key;
-    }).forEach(function (x) { x.card.parentNode.appendChild(x.card); });
-    var claims = document.querySelectorAll('[data-claim]'), at = 0, all = false;
-    var allButton = claimNav.querySelector('[data-all]');
-    var showClaim = function () {
-      claims.forEach(function (c, i) { c.hidden = !all && i !== at; });
-      document.getElementById('claimcount').textContent = all ? claims.length + ' waiting'
-        : (at + 1) + ' of ' + claims.length + ' waiting';
-      claimNav.querySelector('[data-prev]').hidden = all;
-      claimNav.querySelector('[data-next]').hidden = all;
+    }).map(function (x) { x.card.parentNode.appendChild(x.card); return x.card; });
+    var checks = loadChecks(), current = null, all = false;
+    var sentBox = document.getElementById('checksent'), sendLink = document.getElementById('sendcheck'),
+        found = document.getElementById('found'), nameBox = document.getElementById('checkname'),
+        checkProblem = document.getElementById('checkproblem'), allButton = claimNav.querySelector('[data-all]'),
+        LABELS = JSON.parse(form.getAttribute('data-labels')), maxWords = +found.getAttribute('data-words');
+    var READ_IT = document.querySelector('#confirms input').value;
+    // The same limits as tools/claim_form.py, so nobody is turned away after sending.
+    var EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/, PHONE = /(^|\D)\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?!\d)/;
+
+    var field = function (name) { return Array.prototype.slice.call(form.querySelectorAll('[name="' + name + '"]')); };
+    var picked = function () { return field('result').filter(function (r) { return r.checked; })[0]; };
+    // One line, so an answer can't be mistaken for another part of the form; "@" would notify someone on GitHub.
+    var tidy = function (text) { return text.replace(/\s+/g, ' ').trim(); };
+    var waiting = function () { return claims.filter(function (c) { return !checks.sent[c.id]; }); };
+
+    var saveDraft = function () {
+      if (!current) { return; }
+      var r = picked();
+      if (r || found.value) { checks.drafts[current.id] = { result: r ? r.value : '', found: found.value }; }
+      else { delete checks.drafts[current.id]; }
+      checks.name = nameBox.value; checks.at = current.id;
+      saveChecks(checks);
+    };
+    var showAsk = function () {
+      var r = picked();
+      document.getElementById('ask').textContent = r ? r.getAttribute('data-ask') : 'Where did you see it?';
+      var box = field('confirm')[0], says = r && /^unreachable/.test(r.value)
+        ? document.getElementById('confirms').getAttribute('data-tried') : READ_IT;
+      if (box.value !== says) {
+        box.value = says; box.checked = false; box.nextElementSibling.textContent = says;
+      }
+    };
+    var wrong = function () {
+      var note = tidy(found.value);
+      if (!picked()) { return ['Choose what you found.', field('result')[0]]; }
+      if (!note) { return ['Add a sentence, such as the page or table you looked at.', found]; }
+      if (note.split(' ').length > maxWords) { return ['Shorten your note to ' + maxWords + ' words or fewer.', found]; }
+      if (EMAIL.test(note) || PHONE.test(note)) { return ['Take out the email address or phone number: this is public.', found]; }
+      if (EMAIL.test(nameBox.value)) { return ['Use a name, not an email address: this is public.', nameBox]; }
+      var left = field('confirm').filter(function (b) { return !b.checked; });
+      if (left.length) { return ['Tick both boxes to confirm.', left[0]]; }
+      return null;
+    };
+    var title = function () { return '[Claim check] ' + current.getAttribute('data-number'); };
+    // The text GitHub makes of the claim-check form, which tools/claim_form.py reads.
+    var answer = function () {
+      var values = {
+        project: current.getAttribute('data-project'), claim: current.getAttribute('data-number'),
+        claim_text: current.getAttribute('data-text'), result: picked().value,
+        found: tidy(found.value).replace(/@/g, ' at '), name: tidy(nameBox.value) || '_No response_',
+        confirm: field('confirm').map(function (b) { return '- [' + (b.checked ? 'X' : ' ') + '] ' + b.value; }).join('\n')
+      };
+      return Object.keys(LABELS).map(function (k) { return '### ' + LABELS[k] + '\n\n' + values[k]; }).join('\n\n');
+    };
+
+    var showClaim = function (card, focus) {
+      var list = waiting();
+      current = all ? null : card || list[0] || null;
+      claims.forEach(function (c) { c.hidden = all ? !!checks.sent[c.id] : c !== current; });
+      document.getElementById('alldone').hidden = !!list.length || !!current;
+      form.hidden = !current; sentBox.hidden = true;
+      claimNav.querySelector('[data-prev]').hidden = claimNav.querySelector('[data-next]').hidden = all || list.length < 2;
+      document.getElementById('claimcount').textContent = list.length + ' waiting';
+      allButton.hidden = !list.length;
       allButton.textContent = all ? 'One at a time' : 'Show all';
       allButton.setAttribute('aria-pressed', String(all));
+      document.body.classList.toggle('one-claim', !all);
+      if (!current) { return; }
+      var draft = checks.drafts[current.id] || {}, details = current.querySelector('details');
+      current.insertBefore(form, details); current.insertBefore(sentBox, details);
+      field('result').forEach(function (r) { r.checked = r.value === draft.result; });
+      field('confirm').forEach(function (b) { b.checked = false; });
+      found.value = draft.found || ''; nameBox.value = checks.name;
+      document.getElementById('namefield').hidden = Object.keys(checks.sent).length > 0;
+      checkProblem.hidden = true; showAsk();
+      checks.at = current.id; saveChecks(checks);
+      if (focus) {
+        // Not on the first view: the browser would scroll past the heading to the claim.
+        history.replaceState(null, '', '#' + current.id); current.setAttribute('tabindex', '-1'); current.focus({ preventScroll: true }); window.scrollTo(0, 0); }
     };
-    claimNav.querySelector('[data-prev]').addEventListener('click', function () {
-      at = (at + claims.length - 1) % claims.length; showClaim();
+    var step = function (by) {
+      var list = waiting(), i = list.indexOf(current);
+      showClaim(list[(i + by + list.length) % list.length], true);
+    };
+
+    claimNav.querySelector('[data-prev]').addEventListener('click', function () { step(-1); });
+    claimNav.querySelector('[data-next]').addEventListener('click', function () { step(1); });
+    allButton.addEventListener('click', function () { all = !all; showClaim(null, true); });
+    claims.forEach(function (c) {
+      c.querySelector('[data-record]').addEventListener('click', function (event) {
+        event.preventDefault(); all = false; showClaim(c, true);
+      });
     });
-    claimNav.querySelector('[data-next]').addEventListener('click', function () {
-      at = (at + 1) % claims.length; showClaim();
+    form.addEventListener('submit', function (event) { event.preventDefault(); sendLink.click(); });
+    form.addEventListener('input', function () { checkProblem.hidden = true; showAsk(); saveDraft(); });
+    sendLink.addEventListener('click', function (event) {
+      var bad = wrong();
+      if (bad) {
+        event.preventDefault();
+        checkProblem.textContent = bad[0]; checkProblem.hidden = false; bad[1].focus();
+        return;
+      }
+      sendLink.href = form.getAttribute('data-new') + '?title=' + encodeURIComponent(title()) +
+        '&body=' + encodeURIComponent(answer());
+      document.getElementById('checktitle').textContent = title();
+      // After the browser has followed the link: hiding it first would cancel that.
+      setTimeout(function () { form.hidden = true; sentBox.hidden = false; sentBox.focus(); }, 0);
     });
-    allButton.addEventListener('click', function () { all = !all; showClaim(); });
+    sentBox.querySelector('[data-notsent]').addEventListener('click', function () { form.hidden = false; sentBox.hidden = true; });
+    sentBox.querySelector('[data-copycheck]').addEventListener('click', function () { copy(answer(), this); });
+    sentBox.querySelector('[data-sent]').addEventListener('click', function () {
+      checks.sent[current.id] = picked().value.split(':')[0]; delete checks.drafts[current.id];
+      saveChecks(checks); showMine(); showClaim(null, true);
+    });
+    var linked = function () {
+      return claims.filter(function (c) { return c.id === decodeURIComponent(location.hash.slice(1)); })[0];
+    };
+    window.addEventListener('hashchange', function () { var c = linked(); if (c && c !== current) { all = false; showClaim(c, true); } });
     claimNav.hidden = false;
-    showClaim();
+    // A link to one claim wins; then the one last open (phones may reload this page after the source).
+    showClaim(linked() || waiting().filter(function (c) { return c.id === checks.at; })[0]);
+    window.scrollTo(0, 0);
   }
 
   // ---------- Print handout: a one-page version of the project ----------
@@ -1737,7 +2151,7 @@ body { margin: 0; font-size: 16px; }
 a { color: var(--accent); }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 code { font-family: Consolas, Menlo, monospace; font-size: .9em; background: var(--accent-soft); padding: 0 .25em; border-radius: 4px; }
-.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
 .narrow { max-width: 860px; }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: var(--panel); padding: 8px; z-index: 9; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -1817,7 +2231,7 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: 6px; }
 .skill .say { font-size: 1.1rem; font-weight: 600; margin: 0; }
 .skill .buttons { margin: auto 0 0; align-items: center; }
 .claim { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin: 12px 0; max-width: 760px; overflow-wrap: anywhere; }
-.claimtext { margin: 8px 0 14px; padding-left: 14px; border-left: 4px solid var(--accent); font-size: 1.2rem; }
+.claimtext { color: var(--ink); margin: 8px 0 14px; padding-left: 14px; border-left: 4px solid var(--accent); font-size: 1.2rem; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
 .takepart { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 18px 12px; }
 .takepart h3 { margin: 18px 0 4px; }
@@ -1878,6 +2292,45 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .way .lead { font-size: 1rem; margin: 0 0 8px; }
 .way dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0 0 6px; font-size: .92rem; }
 .way dt { color: var(--muted); } .way dd { margin: 0; }
+.big { padding: 12px 22px; font-size: 1.05rem; }
+.linkbutton { all: unset; cursor: pointer; color: var(--accent); text-decoration: underline; }
+.linkbutton:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hello { max-width: 720px; margin-top: 26px; }
+.startcard { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 16px 20px; max-width: 720px; }
+.startcard .kicker { margin: 0; font-weight: 600; }
+.startcard .claimtext { font-size: 1.3rem; line-height: 1.4; }
+.progress { margin-top: 18px; } .progress .hint { display: block; margin-top: 6px; }
+.track { display: block; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.track span { display: block; height: 100%; background: var(--accent); }
+.install { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; background: var(--accent-soft); border-radius: var(--radius); padding: 10px 16px; max-width: 720px; }
+.install p { margin: 0; flex: 1 1 220px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+.tile { display: flex; flex-direction: column; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; text-decoration: none; color: var(--ink); }
+.tile:hover { border-color: var(--accent); } .tile span { color: var(--muted); font-size: .93rem; }
+.morelist { list-style: none; margin: 12px 0 24px; padding: 0 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); max-width: 720px; }
+.morelist li + li { border-top: 1px solid var(--line); }
+.morelist a { display: block; padding: 12px 0; text-decoration: none; color: var(--ink); }
+.morelist span { display: block; color: var(--muted); font-size: .92rem; }
+.one-claim [data-record] { display: none; }
+.one-claim .step { border-color: var(--accent); color: var(--accent); font-weight: 600; padding: 12px 20px; }
+#checkform { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 14px; }
+.choices { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choices legend, .field > label { font-weight: 600; padding: 0; margin-bottom: 8px; }
+.choice { position: relative; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.choice span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.choice input:checked + span { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); color: var(--accent); font-weight: 600; }
+.choice input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.field { margin: 18px 0; } .field > .hint { margin: 2px 0 6px; } .field label .hint { font-weight: 400; }
+.field textarea, .field input:not([type]) { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: var(--bg); color: var(--ink); }
+.field textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.field .tick { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; font-weight: 400; margin: 0; }
+.field .tick input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; }
+.problem { color: var(--draft); background: var(--draft-soft); border-radius: 8px; padding: 8px 12px; font-weight: 600; }
+.sent { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 16px; margin: 12px 0; outline: 0; }
+.sent h2 { font-size: 1.15rem; }
+.side summary { display: none; }
+.tabs { display: none; }
 .way .buttons { margin-top: auto; padding-top: 8px; }
 .way details summary { cursor: pointer; color: var(--accent); }
 .changes .row { align-items: baseline; }
@@ -1888,7 +2341,7 @@ abbr.term { text-decoration: underline dotted; text-underline-offset: 3px; curso
 abbr.term:focus::after { content: attr(data-def); position: absolute; left: 0; top: 1.6em; z-index: 6; width: min(320px, 80vw); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: .88rem; line-height: 1.4; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
 .handout { display: none; }
 @media print {
-  .top, .actions, .takepart, .tablebar, .chartbox, .datatable > .button, .skip, .foot, details.todo { display: none !important; }
+  .top, .tabs, .actions, .takepart, .tablebar, .chartbox, .datatable > .button, .skip, .foot, details.todo { display: none !important; }
   body, :root { background: #fff; color: #000; }
   a { color: #000; }
   .bottomline { background: none; border: 1px solid #999; }
@@ -1899,6 +2352,20 @@ abbr.term:focus::after { content: attr(data-def); position: absolute; left: 0; t
 }
 @media (max-width: 820px) {
   [id] { scroll-margin-top: 112px; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .sitenav, .brand span { display: none; }
+  .bar { gap: 8px; padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: 10px; }
+  .brand { font-size: .98rem; }
+  .search, .search input { width: 100%; }
+  .tabs { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--panel); border-top: 1px solid var(--line); padding: 4px env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .tabs a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px 8px; font-size: .75rem; text-decoration: none; color: var(--muted); }
+  .tabs a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+  .tabs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .side summary { display: list-item; list-style-position: inside; cursor: pointer; font-weight: 600; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  .side details[open] summary { margin-bottom: 8px; }
+  main > h1:first-child, .hello { margin-top: 18px; }
+  .button { padding: 9px 16px; } .button.small { padding: 7px 13px; } .button.big { padding: 13px 22px; }
+  .claimnav .button { padding: 7px 14px; }
   .layout { grid-template-columns: 1fr; gap: 8px; }
   .side { position: static; }
   .side ul { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
