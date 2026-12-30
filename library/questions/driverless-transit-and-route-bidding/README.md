@@ -110,6 +110,14 @@ In [our test on two lines](../../analysis/driverless-van-line-tiers/README.md), 
 - **Vans hold their wheelchair space open,** so riders who need it aren't passed by.
 - **Vans run at least as often as buses do now.** At a few busy hours that means 7 an hour, not 6.
 
+**Option: start with pods, then switch to vans.** A member raised this on December 30, 2026. It works while every bus stays. In [our test](../../analysis/route-44-driverless-test/README.md), 16 pods an hour help evening riders as much as 8 vans, for the same money, and driverless pods already carry the public in other cities. It would go like this:
+
+1. **Pods join the buses,** which still carry the crowd and take wheelchairs.
+2. **Accessible vans join** when an hour needs more than about 30 pods, or one rider in ten waits over 7 minutes. One van replaces about 3 pods.
+3. **Vans, not pods, replace any bus that comes off.** Each bus takes about 2 vans, or 7 pods.
+
+The drawback is fairness: wheelchair users would see no shorter wait in the first step. We'd set a date for the first accessible vans, whatever the ridership. This option also needs an answer from the Federal Transit Administration, since rule 5 assumes accessible vans are already on the line. Members haven't chosen between this and stage B above.
+
 Keep big vehicles in the evening rush until vans prove they can carry it. Stage B needs a change in state law to carry paying riders without a driver, and talks with the union. The stages and tests are our judgment, for members to set.
 
 **Rules for private express buses:**

@@ -13,7 +13,7 @@ level: city
 kind: applied
 framework: Transit corridor design that weighs riders' waiting and riding time against operating cost, tested by simulation
 framework_source: Mei, Gu, Cassidy and Fan (skip-stop service on a corridor, arXiv 2011.12674); Huang, Kockelman and Truong (2021), Journal of Advanced Transportation, 5577500 (size and frequency of driverless vehicles on a bus corridor)
-code: [route44.py, chart.py]
+code: [route44.py, chart.py, switch.py, chart_switch.py]
 ---
 
 ## Bottom line
@@ -24,6 +24,7 @@ code: [route44.py, chart.py]
 - **The evening rush leaves little room for error.** Vans start losing to driverless buses if they cost $60 an hour instead of $40, or if ridership grows by half. Four-seat pods can't carry the evening rush alone.
 - **A first step:** keep every bus and add 8 vans an hour in the evening rush. We estimate that saves riders about 2 minutes each, for about $410 an hour.
 - **The end goal a member proposed works for most of the day:** a van every 10 minutes and pods for everyone else. Outside the evening rush, it costs 20 to 30% less than today's buses, and trips are 5 to 6 minutes shorter. In the evening rush it needs about 80 pods and costs 40% more, so we'd run more vans then.
+- **Starting with pods works if the buses stay.** Without buses, vans cost less once about 50 to 130 people an hour are aboard at the busiest point. Route 44 has about 260 in the evening rush, so it would need vans from the first day the buses left.
 - **How sure we are:** medium that size matters in the evening rush. Low on costs, which are our guesses.
 
 ## Question
@@ -117,6 +118,36 @@ Faster service usually draws more riders, so the crowding case is a real risk.
 - **The 20-seat van is priced like a 12-seat one,** which may be too kind.
 - **If ridership grew by half,** the evening rush would need about 110 pods an hour.
 
+**6. Starting with pods and switching to vans as the line fills.** With no buses, we found the fewest pods or vans that give trips as good as driverless buses would at today's budget:
+
+![Cost of pods and vans on Route 44 as ridership grows](figure-switch.png)
+
+| Route 44 today | People aboard an hour, busiest point | Pods needed: number, cost an hour | Vans needed: number, cost an hour |
+| --- | --- | --- | --- |
+| Midday to the U District | 111 | 34, $810 | **12, $564** |
+| Morning rush to the U District | 130 | 38, $855 | **14, $626** |
+| Evening rush to Ballard | 260 | 72, $1,832 | **24, $1,211** |
+
+- **The switch point is about 50 people an hour with basic waits, and about 130 if we want waits near 2 minutes.** That's 20 to 40 pods an hour. Below it, pods cost less because riders need frequent service, not seats.
+- **One van replaces about 3 pods** on a busy line.
+- **It depends on prices.** If vans cost $60 an hour, or pods $15, the two cost about the same at every ridership above 100. Vans win when they cost less than about 2.7 times as much as a pod.
+- **Full pods are the wrong signal.** Most pods fill up somewhere along the way even when waits are short. Watch waits instead: add vans when one rider in ten waits more than 7 minutes, or when an hour needs more than about 30 pods.
+
+**With today's buses still running, pods are a reasonable start.** In the evening rush, 16 pods or 8 vans an hour cut the trip by the same 2 minutes for the same cost (part 4). The buses carry the crowd and take wheelchairs. Pods only have to shorten the wait.
+
+**Switch when the buses start to leave.** To keep the evening trip as good as driverless buses would give (bus_phase_out.csv):
+
+| Buses left an hour | Pods needed | Vans needed | Total cost, with pods | Total cost, with vans |
+| --- | --- | --- | --- | --- |
+| 6, as today | 28 | 12 | $2,096 | $1,967 |
+| 4 | 46 | 16 | $2,074 | $1,712 |
+| 2 | 58 | 21 | $1,926 | $1,497 |
+| 0 | 72 | 24 | $1,832 | $1,211 |
+
+- **Each bus removed takes about 7 pods to replace, or 2 vans.** With pods, removing buses saves little.
+- **Pods exist now, and vans mostly don't.** Every vehicle giving public driverless rides in [our US list](../../datasets/robotaxi-companies-and-city-rollouts/README.md) is car-sized. The one shuttle on it, from Holon, is only announced.
+- **The cost of pods first falls on wheelchair users.** They'd still wait for the bus while everyone else waits less. Adding even a few accessible vans early would narrow that gap.
+
 ## Data
 
 - [Stops and schedules](../../datasets/king-county-metro-stops-and-schedules/README.md), December 2026
@@ -131,7 +162,8 @@ The simulator, costs and assumptions are the same as in our [test on two other l
 2. **Busiest hour:** the average hour of the rush, raised 22%, the same step as for the E Line.
 3. **Half the vans** means 14 an hour.
 4. **A van every 10 minutes:** 6 vans an hour, with pods spread evenly between them. After 7 p.m. we use the average of 4 buses an hour and cut 5 p.m. driving times by 20%, to match the timetable.
-5. **The trial** adds vehicles to today's schedule. Riders take whichever comes first and has room.
+5. **Pods or vans:** we count riding minutes plus twice the waiting minutes. Today's buses score about 25, and driverless buses about 20, which is our basic standard. The stricter one is 17. In both, no more than one rider in ten waits over 7 minutes. We scaled the evening rush up and down to test other ridership.
+6. **The trial** adds vehicles to today's schedule. Riders take whichever comes first and has room.
 
 ## Local fit
 
@@ -151,13 +183,15 @@ The simulator, costs and assumptions are the same as in our [test on two other l
 
 ## How to rerun this
 
-From the repository folder, about 30 seconds in all:
+From the repository folder, about a minute and a half in all:
 
 1. `python library/datasets/king-county-metro-stops-and-schedules/fetch.py`
 2. `python library/analysis/route-44-driverless-test/route44.py`
-3. `python library/analysis/route-44-driverless-test/chart.py`
+3. `python library/analysis/route-44-driverless-test/switch.py`
+4. `python library/analysis/route-44-driverless-test/chart.py`
+5. `python library/analysis/route-44-driverless-test/chart_switch.py`
 
-It writes riders.csv, same_budget.csv, with_pods.csv, trial.csv, every_ten_minutes.csv and day.csv.
+It writes riders.csv, same_budget.csv, with_pods.csv, trial.csv, every_ten_minutes.csv, day.csv, switch_point.csv and bus_phase_out.csv.
 
 ## Sources
 
@@ -169,6 +203,7 @@ It writes riders.csv, same_budget.csv, with_pods.csv, trial.csv, every_ten_minut
 | Riders on and off by stop; 6,592 weekday riders | Seattle Transit Blog ridership tool: https://seattletransitridership.com | Route 44, service change 253 | 2026-12-30 | TODO |
 | Posted speeds: 25 mph, and 30 on Montlake Boulevard | City of Seattle, Seattle Streets: https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Seattle_Streets_1/FeatureServer/0 | SPEEDLIMIT for NW and N Market, N and NE 45th, N 46th, 15th Ave NE, NE Pacific, 32nd Ave NW, NW 54th and Montlake Blvd NE, along the route | 2026-12-30 | TODO |
 | Route 44 is a trolley route | Seattle Department of Transportation: https://seattle.gov/transportation/projects-and-programs/programs/transit-program/transit-plus-multimodal-corridor-program/route-44---transit-plus | Project overview | 2026-12-30 | TODO |
+| Vehicles giving public driverless rides | [Dataset](../../datasets/robotaxi-companies-and-city-rollouts/README.md) | vehicles.csv | 2026-12-28 | TODO |
 | 12% of weekday trips late | [Dataset](../../datasets/king-county-metro-route-ridership/README.md) | metro_route_reliability.csv | 2026-12-30 | TODO |
 | Trolley and other bus cost per hour in service | [Dataset](../../datasets/ntd-bus-costs-drivers-and-contractors/README.md) | bus_costs_2025.csv, King County, TB and MB: operating_cost over revenue_hours | 2026-12-30 | TODO |
 | Zoox's 45 mph limit and wheelchair policy; van and pod costs | [Analysis](../driverless-van-line-tiers/README.md) | Method and Sources | 2026-12-30 | TODO |
