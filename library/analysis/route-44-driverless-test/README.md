@@ -122,12 +122,19 @@ Faster service usually draws more riders, so the crowding case is a real risk.
 
 ![Cost of pods and vans on Route 44 as ridership grows](figure-switch.png)
 
-| Route 44 today | People aboard an hour, busiest point | Pods needed: number, cost an hour | Vans needed: number, cost an hour |
-| --- | --- | --- | --- |
-| Midday to the U District | 111 | 34, $810 | **12, $564** |
-| Morning rush to the U District | 130 | 38, $855 | **14, $626** |
-| Evening rush to Ballard | 260 | 72, $1,832 | **24, $1,211** |
+Today's buses against each option, one direction. Trips are average minutes, wait plus ride:
 
+| Route 44 | People aboard an hour, busiest point | Today's buses | Pods alone | Vans alone |
+| --- | --- | --- | --- | --- |
+| Morning rush to the U District | 130 | 6 an hour, 19.6 min, $1,247 | 38 an hour, 14.9 min, $855 | **14 an hour, 16.7 min, $626** |
+| Midday to the U District | 111 | 5 an hour, 19.9 min, $1,095 | 34 an hour, 14.4 min, $810 | **12 an hour, 16.3 min, $564** |
+| Evening rush to Ballard | 260 | 6 an hour, 19.4 min, $1,459 | 72 an hour, 13.6 min, $1,832 | **24 an hour, 15.6 min, $1,211** |
+| After 7 p.m. to Ballard | 79 | 4 an hour, 19.0 min, $810 | 24 an hour, 12.6 min, $533 | **10 an hour, 14.0 min, $433** |
+
+![Today's buses against pods or vans, by cost and trip time](figure-status-quo.png)
+
+- **Either option beats today's trip at every time of day.** Vans also cost less each time. Pods cost more than today's buses only in the evening rush.
+- **Today's buses have two real advantages:** they work now, and they have room to spare if ridership grows. The savings also rest on our price guesses and leave out the cost of buying vehicles.
 - **The switch point is about 50 people an hour with basic waits, and about 130 if we want waits near 2 minutes.** That's 20 to 40 pods an hour. Below it, pods cost less because riders need frequent service, not seats.
 - **One van replaces about 3 pods** on a busy line.
 - **It depends on prices.** If vans cost $60 an hour, or pods $15, the two cost about the same at every ridership above 100. Vans win when they cost less than about 2.7 times as much as a pod.
@@ -135,11 +142,12 @@ Faster service usually draws more riders, so the crowding case is a real risk.
 
 **With today's buses still running, pods are a reasonable start.** In the evening rush, 16 pods or 8 vans an hour cut the trip by the same 2 minutes for the same cost (part 4). The buses carry the crowd and take wheelchairs. Pods only have to shorten the wait.
 
-**Switch when the buses start to leave.** To keep the evening trip as good as driverless buses would give (bus_phase_out.csv):
+**Switch when the buses start to leave.** The first row is today's service, with a 19.4-minute trip. The others give a trip as good as driverless buses would, 14 to 16 minutes (bus_phase_out.csv):
 
 | Buses left an hour | Pods needed | Vans needed | Total cost, with pods | Total cost, with vans |
 | --- | --- | --- | --- | --- |
-| 6, as today | 28 | 12 | $2,096 | $1,967 |
+| **6, nothing added (today)** | 0 | 0 | $1,459 | $1,459 |
+| 6 | 28 | 12 | $2,096 | $1,967 |
 | 4 | 46 | 16 | $2,074 | $1,712 |
 | 2 | 58 | 21 | $1,926 | $1,497 |
 | 0 | 72 | 24 | $1,832 | $1,211 |
@@ -191,7 +199,7 @@ From the repository folder, about a minute and a half in all:
 4. `python library/analysis/route-44-driverless-test/chart.py`
 5. `python library/analysis/route-44-driverless-test/chart_switch.py`
 
-It writes riders.csv, same_budget.csv, with_pods.csv, trial.csv, every_ten_minutes.csv, day.csv, switch_point.csv and bus_phase_out.csv.
+It writes riders.csv, same_budget.csv, with_pods.csv, trial.csv, every_ten_minutes.csv, day.csv, switch_point.csv, bus_phase_out.csv and today.csv.
 
 ## Sources
 

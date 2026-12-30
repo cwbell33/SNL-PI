@@ -116,7 +116,19 @@ In [our test on two lines](../../analysis/driverless-van-line-tiers/README.md), 
 2. **Accessible vans join** when an hour needs more than about 30 pods, or one rider in ten waits over 7 minutes. One van replaces about 3 pods.
 3. **Vans, not pods, replace any bus that comes off.** Each bus takes about 2 vans, or 7 pods.
 
-The drawback is fairness: wheelchair users would see no shorter wait in the first step. We'd set a date for the first accessible vans, whatever the ridership. This option also needs an answer from the Federal Transit Administration, since rule 5 assumes accessible vans are already on the line. Members haven't chosen between this and stage B above.
+How the choices compare in the evening rush to Ballard:
+
+| Choice | Average trip, minutes | Operating cost an hour | Wheelchair access |
+| --- | --- | --- | --- |
+| **Keep today's 6 buses an hour** | 19.4 | $1,459 | Every bus |
+| Buses plus 16 pods | 17.3 | about $1,820 | Buses only, so no shorter wait |
+| Buses plus 8 vans | 17.3 | about $1,800 | Buses and vans |
+| No buses, 24 vans | 15.6 | $1,211 | Every van, if it has room |
+| No buses, 72 pods | 13.6 | $1,832 | None. We rule this out |
+
+Costs leave out buying vehicles. Keeping today's service is the safe fallback at every stage.
+
+The drawback of starting with pods is fairness: wheelchair users would see no shorter wait in the first step. We'd set a date for the first accessible vans, whatever the ridership. This option also needs an answer from the Federal Transit Administration, since rule 5 assumes accessible vans are already on the line. Members haven't chosen between this and stage B above.
 
 Keep big vehicles in the evening rush until vans prove they can carry it. Stage B needs a change in state law to carry paying riders without a driver, and talks with the union. The stages and tests are our judgment, for members to set.
 
