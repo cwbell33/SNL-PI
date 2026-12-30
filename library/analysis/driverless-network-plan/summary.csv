@@ -1,0 +1,25 @@
+goal,standard_buses_can_be_driverless,van_price,pod_price,cost_a_weekday,today_a_weekday,saving_pct,average_trip_now,average_trip,share_bus_pct,share_driverless_pct,share_vans_pct,share_mix_pct,peak_buses_now,peak_buses,peak_vans,peak_pods
+As good as today,False,30,16,331000.0,1201000.0,72,21.3,19.7,0,0,100,0,561,0,1082,0
+As good as today,False,40,22,441000.0,1201000.0,63,21.3,19.7,0,0,100,0,561,0,1082,0
+As good as today,False,60,33,657000.0,1201000.0,45,21.3,19.9,3,0,97,0,561,52,914,0
+As good as today,False,80,44,847000.0,1201000.0,29,21.3,20.3,17,0,83,0,561,208,596,0
+As good as today,False,100,55,992000.0,1201000.0,17,21.3,20.7,33,0,67,0,561,318,456,0
+As good as today,False,120,66,1085000.0,1201000.0,10,21.3,21.0,50,0,50,0,561,392,305,0
+As good as today,True,30,16,330000.0,1201000.0,73,21.3,19.7,0,1,99,0,561,15,1029,0
+As good as today,True,40,22,434000.0,1201000.0,64,21.3,19.9,0,5,95,0,561,92,804,0
+As good as today,True,60,33,590000.0,1201000.0,51,21.3,20.8,0,37,63,0,561,345,419,0
+As good as today,True,80,44,669000.0,1201000.0,44,21.3,21.2,0,64,36,0,561,436,227,0
+As good as today,True,100,55,704000.0,1201000.0,41,21.3,21.3,0,95,5,0,561,555,36,0
+As good as today,True,120,66,704000.0,1201000.0,41,21.3,21.3,0,100,0,0,561,561,0,0
+As good as buses twice as often,False,30,16,453000.0,1201000.0,62,21.3,16.9,0,0,94,6,561,0,1346,77
+As good as buses twice as often,False,40,22,604000.0,1201000.0,50,21.3,16.9,0,0,94,6,561,0,1346,77
+As good as buses twice as often,False,60,33,906000.0,1201000.0,25,21.3,16.9,0,0,94,6,561,0,1346,77
+As good as buses twice as often,False,80,44,1209000.0,1201000.0,-1,21.3,17.0,0,0,94,6,561,10,1346,77
+As good as buses twice as often,False,100,55,1507000.0,1201000.0,-25,21.3,17.0,2,0,92,6,561,76,1204,77
+As good as buses twice as often,False,120,66,1787000.0,1201000.0,-49,21.3,17.1,11,0,83,6,561,286,928,77
+As good as buses twice as often,True,30,16,453000.0,1201000.0,62,21.3,16.9,0,0,94,6,561,0,1346,77
+As good as buses twice as often,True,40,22,604000.0,1201000.0,50,21.3,16.9,0,0,94,6,561,0,1346,77
+As good as buses twice as often,True,60,33,903000.0,1201000.0,25,21.3,17.0,0,3,91,6,561,99,1164,77
+As good as buses twice as often,True,80,44,1165000.0,1201000.0,3,21.3,17.1,0,20,75,6,561,425,813,77
+As good as buses twice as often,True,100,55,1327000.0,1201000.0,-10,21.3,17.2,0,77,22,2,561,909,261,30
+As good as buses twice as often,True,120,66,1334000.0,1201000.0,-11,21.3,17.2,0,100,0,0,561,1063,0,0

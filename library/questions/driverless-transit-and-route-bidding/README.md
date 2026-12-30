@@ -132,6 +132,18 @@ The drawback of starting with pods is fairness: wheelchair users would see no sh
 
 Keep big vehicles in the evening rush until vans prove they can carry it. Stage B needs a change in state law to carry paying riders without a driver, and talks with the union. The stages and tests are our judgment, for members to set.
 
+**Beyond the first line: the order for Metro's network.** Added December 30, 2026, at a member's request: keep today's routes, and keep standard buses wherever they cost less for the same trip time. We [tested 98 Metro routes](../../analysis/driverless-network-plan/README.md):
+
+| When | Routes | Share of bus hours | Examples |
+| --- | --- | --- | --- |
+| **Switch first** | 59 | 46% | 45, 65, 67, 75, 2, 50, A Line |
+| **Switch next** | 25 | 32% | 36, 4, 60, 106, F Line, 70 |
+| **Switch last, and keep standard buses at rush hour until vans prove cheap** | 14 | 22% | E, D, C and H Lines, 7, 40, 62, 8, 44 |
+
+- **Plan as if vans cost $80 an hour,** twice our guess. The plan then costs 29% less than today to run on the street, before buying vehicles. Standard buses keep 17% of bus hours.
+- **Limit vans on Third Avenue.** All vans would nearly triple the vehicles at its busiest stop.
+- **Route 44 is a good place to add vans, but one of the last places to remove buses.** Routes 45, 65, 67 and 75 would be easier first routes for a full switch.
+
 **Rules for private express buses:**
 
 - **Companies set routes and fares and keep the money,** with no subsidy. A nearly full driverless bus would need [about $6 to $8 a rider](../../analysis/transit-automation-and-route-bidding/README.md).
@@ -176,6 +188,7 @@ They could take cars off the road. In San Francisco's 2014-15 pilot, 47% of empl
 
 - [What driverless buses and route bidding could save](../../analysis/transit-automation-and-route-bidding/README.md): the numbers behind this page.
 - [Driverless vans on a fixed line, in many tiers](../../analysis/driverless-van-line-tiers/README.md): small vans help, most of all on a quieter line. Extra tiers don't. Four-seat pods could help at rush hour.
+- [Which Metro routes should switch to vans?](../../analysis/driverless-network-plan/README.md) Quiet ones first. Busy ones keep standard buses longest.
 - [Would Route 44 be a good first line?](../../analysis/route-44-driverless-test/README.md) Yes, for vans added to today's buses.
 - [What one seat costs to run, by mode](../../analysis/cost-per-seat-by-mode/README.md): cars, robotaxis, vans, buses and trains.
 - [Driverless projects and studies](../../datasets/driverless-transit-and-route-bidding-evidence/README.md) and [bus costs, drivers and contractors](../../datasets/ntd-bus-costs-drivers-and-contractors/README.md).
@@ -213,6 +226,7 @@ They could take cars off the road. In San Francisco's 2014-15 pilot, 47% of empl
 | Federal protections for transit workers | 49 U.S.C. 5333(b): https://www.law.cornell.edu/uscode/text/49/5333 | Subsection (b) | 2026-12-29 | TODO |
 | Accessible vehicles on fixed routes, contractors included | 49 CFR 37.71 and 37.23: https://www.law.cornell.edu/cfr/text/49/37.71 and https://www.law.cornell.edu/cfr/text/49/37.23 | Paragraphs (a) and (b) | 2026-12-29 | TODO |
 | Waymo began freeway rides for some public riders in November 2025 | Waymo: https://waymo.com/blog/2025/11/taking-riders-further-safely-with-freeways/ | Post | 2026-12-30 | TODO |
+| Order of Metro routes to switch | [Analysis](../../analysis/driverless-network-plan/README.md) | order.csv, summary.csv and stops.csv | 2026-12-30 | TODO |
 | Route 44: riders, speeds, trial cost | [Analysis](../../analysis/route-44-driverless-test/README.md) | Finding and Sources | 2026-12-30 | TODO |
 | Vans and pods needed; $22 an hour; Zoox's limits | [Analysis](../../analysis/driverless-van-line-tiers/README.md) | "Smaller still", pods.csv, and its sources | 2026-12-30 | TODO |
 | Help with ramps and securement | 49 CFR 37.165: https://www.law.cornell.edu/cfr/text/49/37.165 | Paragraph (f) | 2026-12-29 | TODO |

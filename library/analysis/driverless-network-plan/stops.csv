@@ -1,0 +1,41 @@
+stop_id,stop,buses_an_hour_now,all_vans,cautious_plan
+600,3rd Ave & Virginia St,76,204,88
+420,3rd Ave & Virginia St,72,179,85
+575,3rd Ave & Pike St,70,162,85
+558,3rd Ave & Seneca St,64,152,76
+538,3rd Ave & Columbia St,54,132,63
+468,3rd Ave & Seneca St,52,131,64
+605,3rd Ave & Bell St,49,126,62
+450,3rd Ave & Union St,48,118,64
+430,3rd Ave & Pine St,47,117,61
+1610,Prefontaine Pl S & Yesler Way,46,115,53
+480,3rd Ave & Marion St,43,111,57
+515,3rd Ave S & S Main St,44,103,63
+548,3rd Ave & Madison St,35,103,42
+570,3rd Ave & Union St,35,103,42
+590,3rd Ave & Pine St,35,103,42
+400,3rd Ave & Bell St,46,95,57
+531,3rd Ave & James St,28,92,35
+500,3rd Ave & James St,34,90,46
+431,3rd Ave & Pike St,27,75,30
+35317,Northgate Station - Bay 1,36,73,53
+481,3rd Ave & Columbia St,25,70,29
+1558,Columbia St & Alaskan Way,25,70,29
+1562,Alaskan Way S & S Jackson St,25,70,29
+30635,4th Ave S & S Royal Brougham Way,32,68,43
+619,4th Ave S & S Jackson St,20,67,26
+490,3rd Ave & Cherry St,28,64,36
+29240,NE Pacific St & 15th Ave NE,31,63,46
+11352,15th Ave NE & NE 42nd St,29,63,31
+2220,3rd Ave & Cedar St,36,62,43
+2672,Queen Anne Ave N & W Mercer St,26,61,30
+1690,3rd Ave & Vine St,26,60,39
+1530,S Jackson St & 5th Ave S,27,60,34
+1490,S Jackson St & 8th Ave S,24,60,41
+1471,S Jackson St & 5th Ave S,24,59,40
+10917,15th Ave NE & NE 40th St,27,59,39
+2330,1st Ave N & Denny Way,23,59,29
+2360,1st Ave N & Republican St,23,59,29
+6236,7th Ave N & Denny Way,20,58,20
+6237,7th Ave N & Harrison St,20,58,20
+6300,Aurora Ave N & Galer St,20,58,20

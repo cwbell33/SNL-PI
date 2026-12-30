@@ -33,7 +33,7 @@ To rebuild it: `python library/datasets/king-county-metro-stops-and-schedules/fe
 - **These are scheduled times,** not what buses do.
 - **It has no riders by stop.** Seattle Transit Blog's [ridership tool](https://seattletransitridership.com) republishes Metro's counts for the E Line and Route 44. Route 270 opened August 29, 2026 and has none yet.
 
-Used by: [driverless vans on a fixed line](../../analysis/driverless-van-line-tiers/README.md) and [a first test on Route 44](../../analysis/route-44-driverless-test/README.md).
+Used by: [driverless vans on a fixed line](../../analysis/driverless-van-line-tiers/README.md) and [a first test on Route 44](../../analysis/route-44-driverless-test/README.md). The full download also feeds [the network plan](../../analysis/driverless-network-plan/README.md).
 
 ## Sources
 

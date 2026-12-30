@@ -234,7 +234,7 @@ def run(kind, tiers, rates, q, dem, move, seed, hours=2.5):
     window = (end - 1800) / 3600
     passed_mid.sort()
     gaps = [b - a for a, b in zip(passed_mid, passed_mid[1:])] or [1]
-    return dict(wait=st.mean(wait), ride=st.mean(ride), wait90=st.quantiles(wait, n=10)[8], long=100 * sum(w > 10 for w in wait) / len(wait), hours=2 * sum(spent.values()) / 3600 / window, **{"hours_" + k: 2 * v / 3600 / window for k, v in spent.items()}, **{"full_" + k: 100 * a / max(1, b) for k, (a, b) in full.items()}, trips=ran / window,
+    return dict(wait=st.mean(wait), ride=st.mean(ride), wait90=st.quantiles(wait, n=10)[8], long=100 * sum(w > 10 for w in wait) / len(wait), hours=2 * sum(spent.values()) / 3600 / window, **{"hours_" + k: 2 * v / 3600 / window for k, v in spent.items()}, **{"full_" + k: 100 * a / max(1, b) for k, (a, b) in full.items()}, **{"trips_" + k: b / window for k, (a, b) in full.items()}, trips=ran / window,
                 stops=made / max(1, ran), bunched=100 * sum(g < st.mean(gaps) / 4 for g in gaps) / len(gaps))
 
 
