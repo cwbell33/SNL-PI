@@ -84,6 +84,14 @@ def e_line(part, hours, names):
     return spread(on, off)
 
 
+def route_44(direction, part, hours, names):
+    """The counts and the timetable list the same 27 stops each way. Used by route-44-driverless-test."""
+    c = counts("44", "253", "O" if direction == "to Ballard" else "I", part, hours)
+    if len(c) != len(names):
+        raise SystemExit("Route 44's stops changed. Match them again")
+    return spread([x[1] for x in c[:-1]] + [0], [x[2] for x in c])
+
+
 def route_270(direction, part, hours, names):
     """Route 270 opened August 29, 2026 and has no counts yet. This uses Route 271 between the U District and Bellevue, which it replaced, and Route 249 on Bellevue Way."""
     out = direction == "to Bellevue"
@@ -124,8 +132,8 @@ def setup(line, change):
     route, direction, hour, part, hours, trips, core = LINES[line]
     rows = [r for r in csv.DictReader(open(DATA / "king-county-metro-stops-and-schedules/stops.csv", encoding="utf-8")) if (r["route"], r["direction"], r["starting_hour"]) == (route, direction, str(hour))]
     names, sched = [r["stop"] for r in rows], [float(r["scheduled_minutes"]) * 60 for r in rows]
-    q = {**BASE, **change, "trips": trips, "core": core, "middle": len(rows) // 2 if route == "E Line" else 6}
-    od = e_line(part, hours, names) if route == "E Line" else route_270(direction, part, hours, names)
+    q = {**BASE, **change, "trips": trips, "core": core, "middle": 6 if route == "270" else len(rows) // 2}
+    od = e_line(part, hours, names) if route == "E Line" else (route_44 if route == "44" else route_270)(direction, part, hours, names)
     n = len(rows)
     move = []
     for i in range(n - 1):  # driving time: the timetable less the time an average bus spends at the stop

@@ -1,4 +1,4 @@
-"""Downloads King County Metro's timetable into raw/ and writes stops.csv and trips_by_hour.csv for the RapidRide E Line and Route 270. About 15 seconds.
+"""Downloads King County Metro's timetable into raw/ and writes stops.csv and trips_by_hour.csv for the RapidRide E Line and Routes 44 and 270. About 15 seconds.
 
     python library/datasets/king-county-metro-stops-and-schedules/fetch.py
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 URL = "https://metro.kingcounty.gov/GTFS/google_transit.zip"
-NAMES = {("E Line", "0"): "to Aurora Village", ("E Line", "1"): "to downtown Seattle", ("270", "0"): "to Bellevue", ("270", "1"): "to the U District"}
+NAMES = {("E Line", "0"): "to Aurora Village", ("E Line", "1"): "to downtown Seattle", ("44", "0"): "to Ballard", ("44", "1"): "to the U District", ("270", "0"): "to Bellevue", ("270", "1"): "to the U District"}
 secs = lambda t: sum(int(x) * m for x, m in zip(t.split(":"), (3600, 60, 1)))
 
 
@@ -31,7 +31,7 @@ if __name__ == "__main__":
     z = zipfile.ZipFile(raw)
     table = lambda name: csv.DictReader(io.TextIOWrapper(z.open(name), encoding="utf-8-sig"))
     print("timetable", next(table("feed_info.txt"))["feed_version"])
-    routes = {r["route_id"]: r["route_short_name"] for r in table("routes.txt") if r["route_short_name"] in ("E Line", "270")}
+    routes = {r["route_id"]: r["route_short_name"] for r in table("routes.txt") if r["route_short_name"] in ("E Line", "44", "270")}
     weekday = {r["service_id"] for r in table("calendar.txt") if all(r[d] == "1" for d in ("tuesday", "wednesday", "thursday"))}
     trips = {r["trip_id"]: (routes[r["route_id"]], r["direction_id"]) for r in table("trips.txt") if r["route_id"] in routes and r["service_id"] in weekday}
     stop_names = {r["stop_id"]: r["stop_name"] for r in table("stops.txt")}

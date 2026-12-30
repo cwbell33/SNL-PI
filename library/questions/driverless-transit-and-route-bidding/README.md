@@ -92,9 +92,20 @@ In [our test on two lines](../../analysis/driverless-van-line-tiers/README.md), 
 6. **No robotaxi charge while on the line.** Private rides still pay. See the [charge design](../robotaxi-congestion-charge-and-shuttles/README.md).
 7. **Count it toward the union contract's limit** on contracted work, unless bargaining says otherwise.
 
-**Zoox's limits today look like early safety limits, not permanent ones.** Its December 2026 application for San Francisco covers only roads posted at 45 mph or less, with no shared rides. The vehicle can reach 75 mph. We found no date for lifting either limit. Progress can also reverse: Waymo gave freeway rides from November 2025, then [stopped them everywhere](../../analysis/driverless-taxi-landscape/README.md) a year later, after California barred it. So write the bids for any vehicle, and let each company join a line once it is cleared for those roads. Start on street routes with lower limits.
+**Zoox's limits today look like early safety limits, not permanent ones.** Its December 2026 application for San Francisco covers only roads posted at 45 mph or less, with no shared rides. The vehicle can reach 75 mph. We found no date for lifting either limit. Progress can also reverse: Waymo gave freeway rides from November 2025, then [stopped them everywhere](../../analysis/driverless-taxi-landscape/README.md) a year later, after California barred it. So write the bids for any vehicle, and let each company join a line once it is cleared for those roads.
 
 **How sure we are:** low on price. We guess about $22 an hour for a pod, and no company has quoted one.
+
+**First line to try: Route 44, Ballard to the University District.** A member chose it on December 30, 2026. Every street on it is posted at 25 or 30 mph. The evening rush is a real test, with about 43 people on a bus at the busiest point. [Our test](../../analysis/route-44-driverless-test/README.md) suggests adding to the line before changing it:
+
+| Stage | What runs | Move on when |
+| --- | --- | --- |
+| **A. Practice** | Vans run the route with staff on board and no riders | They handle the bus lanes, stops, rain and crowds safely |
+| **B. Add vans** | Every bus stays. About 8 accessible vans an hour join in the evening rush, with staff on board at first. About $410 an hour to run | A year of crash rates no worse than Metro's, buses not slowed, and shorter waits, for wheelchair users too |
+| **C. Take bids** | Other companies add rush-hour seats under the rules above | A bid beats Metro's own cost |
+| **D. Decide** | Midday first: swap some bus trips for more frequent vans, only as drivers retire or leave | Riders are no worse off, and vans aren't leaving people behind |
+
+Keep big vehicles in the evening rush until vans prove they can carry it. Stage B needs a change in state law to carry paying riders without a driver, and talks with the union. The stages and tests are our judgment, for members to set.
 
 **Rules for private express buses:**
 
@@ -140,6 +151,7 @@ They could take cars off the road. In San Francisco's 2014-15 pilot, 47% of empl
 
 - [What driverless buses and route bidding could save](../../analysis/transit-automation-and-route-bidding/README.md): the numbers behind this page.
 - [Driverless vans on a fixed line, in many tiers](../../analysis/driverless-van-line-tiers/README.md): small vans help, most of all on a quieter line. Extra tiers don't. Four-seat pods could help at rush hour.
+- [Would Route 44 be a good first line?](../../analysis/route-44-driverless-test/README.md) Yes, for vans added to today's buses.
 - [What one seat costs to run, by mode](../../analysis/cost-per-seat-by-mode/README.md): cars, robotaxis, vans, buses and trains.
 - [Driverless projects and studies](../../datasets/driverless-transit-and-route-bidding-evidence/README.md) and [bus costs, drivers and contractors](../../datasets/ntd-bus-costs-drivers-and-contractors/README.md).
 - [Proposed driverless-car policies](../autonomous-vehicle-policy/README.md), and the [robotaxi charge](../robotaxi-congestion-charge-and-shuttles/README.md) that could help pay for service.
@@ -176,6 +188,7 @@ They could take cars off the road. In San Francisco's 2014-15 pilot, 47% of empl
 | Federal protections for transit workers | 49 U.S.C. 5333(b): https://www.law.cornell.edu/uscode/text/49/5333 | Subsection (b) | 2026-12-29 | TODO |
 | Accessible vehicles on fixed routes, contractors included | 49 CFR 37.71 and 37.23: https://www.law.cornell.edu/cfr/text/49/37.71 and https://www.law.cornell.edu/cfr/text/49/37.23 | Paragraphs (a) and (b) | 2026-12-29 | TODO |
 | Waymo began freeway rides for some public riders in November 2025 | Waymo: https://waymo.com/blog/2025/11/taking-riders-further-safely-with-freeways/ | Post | 2026-12-30 | TODO |
+| Route 44: riders, speeds, trial cost | [Analysis](../../analysis/route-44-driverless-test/README.md) | Finding and Sources | 2026-12-30 | TODO |
 | Vans and pods needed; $22 an hour; Zoox's limits | [Analysis](../../analysis/driverless-van-line-tiers/README.md) | "Smaller still", pods.csv, and its sources | 2026-12-30 | TODO |
 | Help with ramps and securement | 49 CFR 37.165: https://www.law.cornell.edu/cfr/text/49/37.165 | Paragraph (f) | 2026-12-29 | TODO |
 | House Bill 1984 would require a human safety operator | Washington Legislature: https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1984.pdf; history at https://app.leg.wa.gov/billsummary/?BillNumber=1984&Chamber=House&Year=2025 | Section 1; 2026 session history | 2026-12-29 | TODO |

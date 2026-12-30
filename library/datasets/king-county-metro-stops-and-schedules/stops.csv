@@ -212,6 +212,168 @@ E Line,to downtown Seattle,17,32,3rd Ave & Pike St,62522,52.0
 E Line,to downtown Seattle,17,33,3rd Ave & Seneca St,63959,54.8
 E Line,to downtown Seattle,17,34,3rd Ave & Cherry St,65185,57.18
 E Line,to downtown Seattle,17,35,S Washington St & 4th Ave S,66641,60.0
+44,to Ballard,8,1,Montlake Blvd NE & NE Pacific Pl - Bay 3,0,0.0
+44,to Ballard,8,2,NE Pacific St & Montlake Blvd NE - Bay 2,717,0.87
+44,to Ballard,8,3,NE Pacific St & 15th Ave NE,2216,2.7
+44,to Ballard,8,4,15th Ave NE & NE Campus Pkwy,3804,4.63
+44,to Ballard,8,5,15th Ave NE & NE 42nd St,4814,5.87
+44,to Ballard,8,6,U District Station - Bay 1,5747,7.0
+44,to Ballard,8,7,NE 45th St & 9th Ave NE,7299,8.85
+44,to Ballard,8,8,NE 45th St & Latona Ave NE,9067,10.95
+44,to Ballard,8,9,N 45th St & Sunnyside Ave N,10507,12.67
+44,to Ballard,8,10,N 45th St & Wallingford Ave N,11572,13.95
+44,to Ballard,8,11,N 45th St & Woodlawn Ave N,12579,15.15
+44,to Ballard,8,12,N 45th St & Stone Way N,13299,16.0
+44,to Ballard,8,13,N 46th St & Green Lake Way N,14086,17.05
+44,to Ballard,8,14,N 46th St & Linden Ave N,14982,18.25
+44,to Ballard,8,15,N 46th St & Phinney Ave N,16289,20.0
+44,to Ballard,8,16,NW Market St & NW 48th St,17400,21.1
+44,to Ballard,8,17,NW Market St & NW 50th St,18104,21.78
+44,to Ballard,8,18,NW Market St & 3rd Ave NW,19136,22.82
+44,to Ballard,8,19,NW Market St & 5th Ave NW,19771,23.43
+44,to Ballard,8,20,NW Market St & 8th Ave NW,20574,24.23
+44,to Ballard,8,21,NW Market St & 11th Ave NW,21722,25.37
+44,to Ballard,8,22,NW Market St & 15th Ave NW,23197,26.82
+44,to Ballard,8,23,NW Market St & 20th Ave NW,24499,28.1
+44,to Ballard,8,24,NW Market St & Ballard Ave NW,25413,29.0
+44,to Ballard,8,25,NW Market St & 28th Ave NW,27018,31.47
+44,to Ballard,8,26,NW Market St & 30th Ave NW,27860,32.75
+44,to Ballard,8,27,32nd Ave NW & NW Market St,28671,34.0
+44,to Ballard,12,1,Montlake Blvd NE & NE Pacific Pl - Bay 3,0,0.0
+44,to Ballard,12,2,NE Pacific St & Montlake Blvd NE - Bay 2,717,1.0
+44,to Ballard,12,3,NE Pacific St & 15th Ave NE,2216,3.08
+44,to Ballard,12,4,15th Ave NE & NE Campus Pkwy,3804,5.3
+44,to Ballard,12,5,15th Ave NE & NE 42nd St,4814,6.7
+44,to Ballard,12,6,U District Station - Bay 1,5747,8.0
+44,to Ballard,12,7,NE 45th St & 9th Ave NE,7299,10.05
+44,to Ballard,12,8,NE 45th St & Latona Ave NE,9067,12.4
+44,to Ballard,12,9,N 45th St & Sunnyside Ave N,10507,14.3
+44,to Ballard,12,10,N 45th St & Wallingford Ave N,11572,15.72
+44,to Ballard,12,11,N 45th St & Woodlawn Ave N,12579,17.05
+44,to Ballard,12,12,N 45th St & Stone Way N,13299,18.0
+44,to Ballard,12,13,N 46th St & Green Lake Way N,14086,19.05
+44,to Ballard,12,14,N 46th St & Linden Ave N,14982,20.25
+44,to Ballard,12,15,N 46th St & Phinney Ave N,16289,22.0
+44,to Ballard,12,16,NW Market St & NW 48th St,17400,23.22
+44,to Ballard,12,17,NW Market St & NW 50th St,18104,23.98
+44,to Ballard,12,18,NW Market St & 3rd Ave NW,19136,25.12
+44,to Ballard,12,19,NW Market St & 5th Ave NW,19771,25.82
+44,to Ballard,12,20,NW Market St & 8th Ave NW,20574,26.7
+44,to Ballard,12,21,NW Market St & 11th Ave NW,21722,27.95
+44,to Ballard,12,22,NW Market St & 15th Ave NW,23197,29.57
+44,to Ballard,12,23,NW Market St & 20th Ave NW,24499,31.0
+44,to Ballard,12,24,NW Market St & Ballard Ave NW,25413,32.0
+44,to Ballard,12,25,NW Market St & 28th Ave NW,27018,34.47
+44,to Ballard,12,26,NW Market St & 30th Ave NW,27860,35.75
+44,to Ballard,12,27,32nd Ave NW & NW Market St,28671,37.0
+44,to Ballard,17,1,Montlake Blvd NE & NE Pacific Pl - Bay 3,0,0.0
+44,to Ballard,17,2,NE Pacific St & Montlake Blvd NE - Bay 2,717,1.12
+44,to Ballard,17,3,NE Pacific St & 15th Ave NE,2216,3.47
+44,to Ballard,17,4,15th Ave NE & NE Campus Pkwy,3804,5.97
+44,to Ballard,17,5,15th Ave NE & NE 42nd St,4814,7.53
+44,to Ballard,17,6,U District Station - Bay 1,5747,9.0
+44,to Ballard,17,7,NE 45th St & 9th Ave NE,7299,11.27
+44,to Ballard,17,8,NE 45th St & Latona Ave NE,9067,13.83
+44,to Ballard,17,9,N 45th St & Sunnyside Ave N,10507,15.93
+44,to Ballard,17,10,N 45th St & Wallingford Ave N,11572,17.48
+44,to Ballard,17,11,N 45th St & Woodlawn Ave N,12579,18.95
+44,to Ballard,17,12,N 45th St & Stone Way N,13299,20.0
+44,to Ballard,17,13,N 46th St & Green Lake Way N,14086,21.32
+44,to Ballard,17,14,N 46th St & Linden Ave N,14982,22.82
+44,to Ballard,17,15,N 46th St & Phinney Ave N,16289,25.0
+44,to Ballard,17,16,NW Market St & NW 48th St,17400,26.47
+44,to Ballard,17,17,NW Market St & NW 50th St,18104,27.38
+44,to Ballard,17,18,NW Market St & 3rd Ave NW,19136,28.75
+44,to Ballard,17,19,NW Market St & 5th Ave NW,19771,29.58
+44,to Ballard,17,20,NW Market St & 8th Ave NW,20574,30.63
+44,to Ballard,17,21,NW Market St & 11th Ave NW,21722,32.15
+44,to Ballard,17,22,NW Market St & 15th Ave NW,23197,34.08
+44,to Ballard,17,23,NW Market St & 20th Ave NW,24499,35.8
+44,to Ballard,17,24,NW Market St & Ballard Ave NW,25413,37.0
+44,to Ballard,17,25,NW Market St & 28th Ave NW,27018,39.47
+44,to Ballard,17,26,NW Market St & 30th Ave NW,27860,40.75
+44,to Ballard,17,27,32nd Ave NW & NW Market St,28671,42.0
+44,to the U District,8,1,32nd Ave NW & NW Market St,0,0.0
+44,to the U District,8,2,NW 54th St & 30th Ave NW,597,0.52
+44,to the U District,8,3,NW Market St & 28th Ave NW,1558,1.35
+44,to the U District,8,4,NW Market St & Ballard Ave NW,3468,3.0
+44,to the U District,8,5,NW Market St & 20th Ave NW,4467,4.1
+44,to the U District,8,6,NW Market St & 15th Ave NW,5867,5.63
+44,to the U District,8,7,NW Market St & 11th Ave NW,7137,7.03
+44,to the U District,8,8,NW Market St & 8th Ave NW,8349,8.37
+44,to the U District,8,9,NW Market St & 6th Ave NW,8963,9.03
+44,to the U District,8,10,NW Market St & 3rd Ave NW,9799,9.95
+44,to the U District,8,11,NW Market St & NW 50th St,10711,10.97
+44,to the U District,8,12,NW Market St & NW 48th St,11378,11.7
+44,to the U District,8,13,N 46th St & Phinney Ave N,12568,13.0
+44,to the U District,8,14,N 46th St & Aurora Ave N,14100,15.52
+44,to the U District,8,15,N 45th St & Stone Way N,15616,18.0
+44,to the U District,8,16,N 45th St & Woodlawn Ave N,16349,19.05
+44,to the U District,8,17,N 45th St & Wallingford Ave N,17150,20.22
+44,to the U District,8,18,N 45th St & Corliss Ave N,18235,21.77
+44,to the U District,8,19,NE 45th St & Thackeray Pl NE,19390,23.43
+44,to the U District,8,20,NE 45th St & Roosevelt Way NE,21620,26.65
+44,to the U District,8,21,U District Station - Bay 3,22562,28.0
+44,to the U District,8,22,15th Ave NE & NE 43rd St,23625,29.57
+44,to the U District,8,23,15th Ave NE & NE Campus Pkwy,24698,31.15
+44,to the U District,8,24,15th Ave NE & NE 40th St,25285,32.02
+44,to the U District,8,25,NE Pacific St & 15th Ave NE,26485,33.78
+44,to the U District,8,26,NE Pacific Pl & NE Pacific St,27652,35.5
+44,to the U District,8,27,NE Pacific Pl & NE Pacific St,27993,36.0
+44,to the U District,12,1,32nd Ave NW & NW Market St,0,0.0
+44,to the U District,12,2,NW 54th St & 30th Ave NW,597,0.52
+44,to the U District,12,3,NW Market St & 28th Ave NW,1558,1.35
+44,to the U District,12,4,NW Market St & Ballard Ave NW,3468,3.0
+44,to the U District,12,5,NW Market St & 20th Ave NW,4467,4.1
+44,to the U District,12,6,NW Market St & 15th Ave NW,5867,5.63
+44,to the U District,12,7,NW Market St & 11th Ave NW,7137,7.03
+44,to the U District,12,8,NW Market St & 8th Ave NW,8349,8.37
+44,to the U District,12,9,NW Market St & 6th Ave NW,8963,9.03
+44,to the U District,12,10,NW Market St & 3rd Ave NW,9799,9.95
+44,to the U District,12,11,NW Market St & NW 50th St,10711,10.97
+44,to the U District,12,12,NW Market St & NW 48th St,11378,11.7
+44,to the U District,12,13,N 46th St & Phinney Ave N,12568,13.0
+44,to the U District,12,14,N 46th St & Aurora Ave N,14100,15.52
+44,to the U District,12,15,N 45th St & Stone Way N,15616,18.0
+44,to the U District,12,16,N 45th St & Woodlawn Ave N,16349,19.17
+44,to the U District,12,17,N 45th St & Wallingford Ave N,17150,20.43
+44,to the U District,12,18,N 45th St & Corliss Ave N,18235,22.15
+44,to the U District,12,19,NE 45th St & Thackeray Pl NE,19390,23.98
+44,to the U District,12,20,NE 45th St & Roosevelt Way NE,21620,27.52
+44,to the U District,12,21,U District Station - Bay 3,22562,29.0
+44,to the U District,12,22,15th Ave NE & NE 43rd St,23625,30.77
+44,to the U District,12,23,15th Ave NE & NE Campus Pkwy,24698,32.55
+44,to the U District,12,24,15th Ave NE & NE 40th St,25285,33.52
+44,to the U District,12,25,NE Pacific St & 15th Ave NE,26485,35.5
+44,to the U District,12,26,NE Pacific Pl & NE Pacific St,27652,37.43
+44,to the U District,12,27,NE Pacific Pl & NE Pacific St,27993,38.0
+44,to the U District,17,1,32nd Ave NW & NW Market St,0,0.0
+44,to the U District,17,2,NW 54th St & 30th Ave NW,597,0.52
+44,to the U District,17,3,NW Market St & 28th Ave NW,1558,1.35
+44,to the U District,17,4,NW Market St & Ballard Ave NW,3468,3.0
+44,to the U District,17,5,NW Market St & 20th Ave NW,4467,4.1
+44,to the U District,17,6,NW Market St & 15th Ave NW,5867,5.63
+44,to the U District,17,7,NW Market St & 11th Ave NW,7137,7.03
+44,to the U District,17,8,NW Market St & 8th Ave NW,8349,8.37
+44,to the U District,17,9,NW Market St & 6th Ave NW,8963,9.03
+44,to the U District,17,10,NW Market St & 3rd Ave NW,9799,9.95
+44,to the U District,17,11,NW Market St & NW 50th St,10711,10.97
+44,to the U District,17,12,NW Market St & NW 48th St,11378,11.7
+44,to the U District,17,13,N 46th St & Phinney Ave N,12568,13.0
+44,to the U District,17,14,N 46th St & Aurora Ave N,14100,16.02
+44,to the U District,17,15,N 45th St & Stone Way N,15616,19.0
+44,to the U District,17,16,N 45th St & Woodlawn Ave N,16349,20.17
+44,to the U District,17,17,N 45th St & Wallingford Ave N,17150,21.43
+44,to the U District,17,18,N 45th St & Corliss Ave N,18235,23.15
+44,to the U District,17,19,NE 45th St & Thackeray Pl NE,19390,24.98
+44,to the U District,17,20,NE 45th St & Roosevelt Way NE,21620,28.52
+44,to the U District,17,21,U District Station - Bay 3,22562,30.0
+44,to the U District,17,22,15th Ave NE & NE 43rd St,23625,31.77
+44,to the U District,17,23,15th Ave NE & NE Campus Pkwy,24698,33.55
+44,to the U District,17,24,15th Ave NE & NE 40th St,25285,34.52
+44,to the U District,17,25,NE Pacific St & 15th Ave NE,26485,36.5
+44,to the U District,17,26,NE Pacific Pl & NE Pacific St,27652,38.43
+44,to the U District,17,27,NE Pacific Pl & NE Pacific St,27993,39.0
 270,to Bellevue,8,1,15th Ave NE & NE 43rd St,0,0.0
 270,to Bellevue,8,2,15th Ave NE & NE Campus Pkwy,1073,1.62
 270,to Bellevue,8,3,15th Ave NE & NE 40th St,1660,2.48

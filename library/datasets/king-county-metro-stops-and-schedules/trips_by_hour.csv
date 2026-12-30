@@ -33,6 +33,54 @@ route,direction,hour,trips,average_minutes
 270,to the U District,19,2,30.0
 270,to the U District,20,2,28.0
 270,to the U District,21,2,27.5
+44,to Ballard,4,2,25.0
+44,to Ballard,5,4,26.0
+44,to Ballard,6,7,28.9
+44,to Ballard,7,6,32.5
+44,to Ballard,8,7,34.0
+44,to Ballard,9,6,34.0
+44,to Ballard,10,5,35.0
+44,to Ballard,11,5,36.6
+44,to Ballard,12,5,37.0
+44,to Ballard,13,5,37.4
+44,to Ballard,14,5,37.8
+44,to Ballard,15,7,39.9
+44,to Ballard,16,6,42.0
+44,to Ballard,17,6,41.8
+44,to Ballard,18,5,39.2
+44,to Ballard,19,6,35.8
+44,to Ballard,20,4,32.5
+44,to Ballard,21,3,32.0
+44,to Ballard,22,3,30.3
+44,to Ballard,23,3,29.7
+44,to Ballard,24,3,29.0
+44,to Ballard,25,1,27.0
+44,to Ballard,26,1,27.0
+44,to Ballard,27,2,26.0
+44,to the U District,5,3,25.7
+44,to the U District,6,5,30.8
+44,to the U District,7,6,32.3
+44,to the U District,8,6,33.0
+44,to the U District,9,7,35.1
+44,to the U District,10,5,36.6
+44,to the U District,11,5,38.0
+44,to the U District,12,5,38.0
+44,to the U District,13,5,38.2
+44,to the U District,14,5,39.4
+44,to the U District,15,6,40.0
+44,to the U District,16,6,40.0
+44,to the U District,17,6,39.0
+44,to the U District,18,6,31.8
+44,to the U District,19,6,28.7
+44,to the U District,20,5,31.4
+44,to the U District,21,4,30.2
+44,to the U District,22,3,30.0
+44,to the U District,23,3,27.7
+44,to the U District,24,3,23.3
+44,to the U District,25,3,20.7
+44,to the U District,26,1,26.0
+44,to the U District,27,2,22.0
+44,to the U District,28,1,18.0
 E Line,to Aurora Village,4,1,45.0
 E Line,to Aurora Village,5,2,47.0
 E Line,to Aurora Village,6,6,48.0
