@@ -2,11 +2,12 @@
 
     python library/analysis/driverless-van-line-tiers/pods.py
 """
+import csv
 import math
 import statistics as st
 from concurrent.futures import ProcessPoolExecutor
 
-from vans import BUS, BUS_DRIVERLESS, LINES, RUNS, WAIT, every_stop, expresses, nonstop, save, setup, test
+from vans import BUS, BUS_DRIVERLESS, DATA, LINES, RUNS, WAIT, every_stop, expresses, nonstop, save, setup, test
 
 CHANGE = {"pod_seats": 4}
 COST = {"bus": BUS, "driverless bus": BUS_DRIVERLESS, "van": 40}
@@ -50,7 +51,23 @@ def one(job):
             "pods_running": round(m["hours_pod"], 1), "base_running": round(m.get("hours_" + kinds[0], 0) if base else 0, 1), "cost_an_hour": round(cost(m))}
 
 
+def private_hour(charge, rides_lost, passed_on, hour=17):
+    """What an hour of private rides earns a pod, plus the running cost of an hour on the line instead: the least it would take to hire one."""
+    hours = [0] * 24
+    for r in csv.DictReader(open(DATA / "chicago-pooled-rides/by_hour.csv", encoding="utf-8")):
+        if r["day"] not in ("Saturday", "Sunday"):
+            hours[int(r["hour"])] += float(r["rides"])
+    rides = 19 / 24 * hours[hour] / (sum(hours) / 24)  # 19 rides a day per car
+    miles = 4.3 / (1 - .48)  # driven for each ride, with the empty miles
+    earns = rides * (19.79 - .15 * miles - 19 / 40)  # fare, less energy and wear, less cleaning
+    earns = earns * (1 - rides_lost) if passed_on else earns - rides * miles * charge
+    return earns + .15 * 17
+
+
 if __name__ == "__main__":
+    print("To hire a pod at 8 a.m. and 5 p.m.:")
+    for name, charge, lost in (("no charge", 0, 0), ("25 cents", .25, .21), ("$1", 1, .33)):
+        print(f"  {name}: " + "; ".join(f"${private_hour(charge, lost, False, h):.1f} if companies absorb it, ${private_hour(charge, lost, True, h):.1f} if riders pay" for h in (8, 17)))
     jobs = []
     for line in LINES:
         busy = "E Line" in line
@@ -60,8 +77,14 @@ if __name__ == "__main__":
             jobs.append((line, "Driverless buses at today's frequency, plus pods", "driverless bus", LINES[line][5], every_stop, 0, rate))
         jobs.append((line, "Pods only, nonstop between 3 zones", None, None, nonstop, 2, 12))
         jobs.append((line, "Pods only, plus 2 expresses", None, None, expresses, 2, 12))
+    n = len(jobs)
+    for line in LINES:  # how cheap must pods be? A congestion charge on private rides lowers what they'd earn elsewhere
+        if "midday" not in line:
+            for rate in (14, 16, 18, 20):
+                jobs += [(line, "Pods only", None, None, every_stop, 0, rate), (line, "Vans at half today's cost, plus pods", "van", 23 if "E Line" in line else 9.2, every_stop, 0, rate)]
     with ProcessPoolExecutor() as pool:
         out = list(pool.map(one, jobs))
-    save("pods.csv", out)
+    save("pods.csv", out[:n])
+    save("pod_price.csv", out[n:])
     for r in out:
         print(f"{r['line'][:34]:34} {r['service'][:48]:48} ${r['pod_cost_an_hour']} pods {r['pods_an_hour']:5}/h base {r['base_an_hour']:4} wait {r['wait_minutes']:5} p90 {r['wait_worst_tenth']:5} ride {r['ride_minutes']} tot {r['total_minutes']} wtd {r['weighted_minutes']} ±{r['plus_or_minus']} stops {r['stops_per_trip']} running {r['pods_running']}+{r['base_running']} ${r['cost_an_hour']}")

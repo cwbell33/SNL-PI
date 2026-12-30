@@ -95,6 +95,19 @@ What if pods like Zoox's gave private rides most of the day and joined the line 
 - **Four seats are the weak point at rush hour.** At $22, pods alone can't carry Route 270's evening riders. At $30, they also fail in both morning rushes (pods.csv).
 - **On the line itself, pods do best at quiet times,** the reverse of the plan. Small vehicles suit few riders.
 
+**Could a congestion charge on private rides help?** Yes, because it lowers what a pod gives up by working the line. The price to hire one at 5 p.m., if pods on the line are exempt:
+
+| Charge on private robotaxis | Price to hire a pod, an hour | Route 270, evening rush, pods only |
+| --- | --- | --- |
+| None | $23 | Leaves people behind |
+| 25 cents a mile, our [proposal's](../../questions/robotaxi-congestion-charge-and-shuttles/README.md) top price | $19 to $21 | Borderline: 25.1 minutes at $18, but crowded at $20 |
+| $1 a mile | $14 to $16 | Works: 24.0 to 24.4 minutes |
+
+- **The mix of vans and pods gains less.** It already works at $22, and each $2 off saves riders about 20 seconds.
+- **The exemption matters more than the price.** A pod on the line drives about 17 miles an hour, against 9 for private rides. Charged 25 cents a mile, it would pay about $4.25 an hour. That would wipe out the discount.
+- **The proposal as written wouldn't exempt it.** It exempts buses, vanpools and large shuttles, and gives small shared cars no discount. An exemption for any vehicle while it runs a public route would fix that.
+- **This isn't a reason for a $1 charge by itself.** We chose 25 cents after counting [safety](../robotaxi-safety-vs-delay/README.md). We haven't added this benefit to that comparison.
+
 **What Zoox can't do yet.** Its December 2026 application to carry paying riders in San Francisco rules out things this needs:
 
 | Need | Zoox's plan |
@@ -150,7 +163,8 @@ Total minutes in the morning rush, with a minute of waiting counted as two:
     - **$12 an hour:** the robotaxi's 72 cents a mile, at 17 miles an hour.
     - **$22 an hour:** 19 rides a day, or about 1.1 an hour at rush hour. Each brings in $19.79 and costs about $1.72 for energy, wear and cleaning. Add about $2.60 an hour for the same costs on the line.
     - **$30 an hour:** the $12, plus one remote worker for every five pods, as for vans.
-10. **Average of 40 simulated runs.** The random error is about 0.2 to 0.3 minutes, and more where vans overflow.
+10. **With a charge:** the low and high prices assume either that companies absorb it or that riders pay it. If riders pay, 21% of private rides go away at 25 cents and 33% at $1, from our [charge estimates](../robotaxi-charge-revenue/README.md) for morning commutes. pods.py prints the prices.
+11. **Average of 40 simulated runs.** The random error is about 0.2 to 0.3 minutes, and more where vans overflow.
 
 ## Local fit
 
@@ -181,7 +195,7 @@ From the repository folder, about two and a half minutes in all. The second step
 3. `python library/analysis/driverless-van-line-tiers/pods.py`, about a minute more
 4. `python library/analysis/driverless-van-line-tiers/chart.py`
 
-It writes tiers.csv, what_ifs.csv, van_price.csv and pods.csv.
+It writes tiers.csv, what_ifs.csv, van_price.csv, pods.csv and pod_price.csv.
 
 ## Sources
 
@@ -204,3 +218,4 @@ It writes tiers.csv, what_ifs.csv, van_price.csv and pods.csv.
 | New vehicles for a public fixed route must be accessible; contractors must meet the agency's standard | 49 CFR 37.71 and 37.23: https://www.law.cornell.edu/cfr/text/49/37.71 and https://www.law.cornell.edu/cfr/text/49/37.23 | Paragraph (a) of each | 2026-12-29 | TODO |
 | Uber and Lyft rides by hour; 5.5% agreed to share | [Dataset](../../datasets/chicago-pooled-rides/README.md) | by_hour.csv, Monday to Friday; by_year.csv | 2026-12-29 | TODO |
 | 19 rides a day per car; $19.79 a ride | [Analysis](../driverless-taxi-cost-outlook/README.md) | The assumptions; fare table, 2025 | 2026-12-29 | TODO |
+| Charge of 10 to 25 cents; robotaxi commutes lost: 21% at 25 cents, 33% at $1; who is exempt | [Proposal](../../questions/robotaxi-congestion-charge-and-shuttles/README.md) and [analysis](../robotaxi-charge-revenue/README.md) | Proposal steps 3 and 4; table by price | 2026-12-30 | TODO |
