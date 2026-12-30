@@ -114,7 +114,7 @@ def cases():
                     move.append(max(10, trip[i + 1][2] - trip[i][2] - (1 - math.exp(-busy)) * vans.BASE["stop_loss"] - vans.BASE["bus_rider"] * busy / 2))
                 fast = any(y[4] - x[4] > 5280 and (y[4] - x[4]) / 5280 / max(30, y[2] - x[3]) * 3600 > 30 for x, y in zip(trip, trip[1:]))
                 aboard = max(sum(v for (i, j), v in od.items() if i <= k < j) for k in range(n - 1))
-                out.append(dict(route=route, direction=d, part=part, counts=period, trips=len(trips), minutes=sum(t[-1][2] - t[0][3] for t in trips) / len(trips) / 60, often=often, riders=boardings, aboard=aboard, highway=fast, od=od, move=move))
+                out.append(dict(route=route, direction=d, part=part, path=path, counts=period, trips=len(trips), minutes=sum(t[-1][2] - t[0][3] for t in trips) / len(trips) / 60, often=often, riders=boardings, aboard=aboard, highway=fast, od=od, move=move))
     return out, left
 
 

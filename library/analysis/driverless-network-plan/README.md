@@ -13,7 +13,7 @@ level: county
 kind: applied
 framework: Transit corridor design that weighs riders' waiting and riding time against operating cost, tested by simulation on each route
 framework_source: Huang, Kockelman and Truong (2021), Journal of Advanced Transportation, 5577500 (size and frequency of driverless vehicles on a bus corridor); Mei, Gu, Cassidy and Fan (corridor simulation, arXiv 2011.12674)
-code: [simulate.py, plan.py, map.py]
+code: [simulate.py, plan.py, map.py, model_data.py]
 ---
 
 ## Bottom line
@@ -79,8 +79,13 @@ So don't buy vans for the busy routes until it's clear which comes first, cheap 
 
 **5. Downtown.** From 5 to 6 p.m., 4 stops see more than 60 buses an hour today, all on Third Avenue. With all vans, 31 stops would. With the cautious plan, 10 would (stops.csv).
 
+**6. A 3D model of the plan.** [model/](model/index.html) shows the 98 routes on a relief map, with vehicles moving on the weekday timetable. You can switch between today, the van plan, all vans and twice the service, and change the van price. It's a simulation, not live bus positions. Seen from a copy of the library, the buildings appear only after rebuilding them.
+
+Its numbers differ a little from the tables above, because it moves each vehicle separately. From 5 a.m. to 10 p.m., its costs are within 1% for today, 4% for the cautious plan at $80 and 7% for all vans at $40. Vans take the same scheduled time as buses in the model, though our simulation has them riding a little faster.
+
 ## Data
 
+- [Terrain, water and buildings](../../datasets/king-county-3d-map-layers/README.md) for the 3D model.
 - [Metro's timetable](../../datasets/king-county-metro-stops-and-schedules/README.md), December 2026. The scripts read the full download in its raw folder.
 - Riders by stop and part of the day, from [Seattle Transit Blog's ridership tool](https://seattletransitridership.com): March 28 to August 28, 2026 for most routes. The site states no terms for sharing the data, so the files aren't committed.
 
@@ -120,8 +125,12 @@ From the repository folder, about 3 minutes in all:
 3. `python library/analysis/driverless-network-plan/simulate.py`
 4. `python library/analysis/driverless-network-plan/plan.py`
 5. `python library/analysis/driverless-network-plan/map.py`
+6. For the 3D model: `python library/datasets/king-county-3d-map-layers/fetch.py`, then `python library/analysis/driverless-network-plan/model_data.py`
+7. To see it: `python -m http.server --directory library/analysis/driverless-network-plan/model`, then open http://localhost:8000
 
-It writes order.csv, routes.csv, summary.csv and stops.csv. The results for each case go in the raw folder and aren't committed, because they hold rider counts by route.
+It writes order.csv, routes.csv, summary.csv and stops.csv. The results for each case go in the raw folder and aren't committed, because they hold rider counts by route. The 3D model shows riders only in rough steps.
+
+Transit scheduling, geographic, and real-time data provided by permission of King County.
 
 ## Sources
 

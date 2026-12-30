@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metro van plan in 3D</title>
+<meta name="claude:search" content="An interactive 3D relief map of western King County with 98 King County Metro bus routes and their vehicles moving on a weekday timetable. Switch between today's buses, a plan that mixes buses and driverless vans, all vans, or twice the service, and change the van price to see routes flip. Looks like a paper tabletop model with orange buses and blue vans. Also: transit simulator, bus network map, digital twin.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0f2029);--ink:light-dark(#13242e,#eef4f2);--soft:light-dark(#4b606b,#a9bcc3);--line:light-dark(#cbd6d3,#2c444f);--field:light-dark(#fff,#18303b);--bus:light-dark(#c8480f,#ff8a4c);--van:light-dark(#125fb0,#66b4ff);--pod:light-dark(#9c1a72,#f08acb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Overpass,"Segoe UI",sans-serif;display:grid;grid-template-columns:340px minmax(0,1fr);overflow:hidden}
+aside{overflow-y:auto;padding:20px 20px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+h1{font-size:30px;line-height:1.05;font-weight:800;margin:0 0 8px}
+p{margin:0}.soft{color:var(--soft);font-size:14px}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+legend,.lab{font-weight:600;padding:0;margin-bottom:6px;display:block}
+.pick{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:center;padding:8px 10px;min-height:52px;font-size:15px;line-height:1.2;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer}
+.pick:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pick input{margin:0;width:18px;height:18px;accent-color:var(--ink)}
+.pick b{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
+.now{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.now div{border-top:6px solid;padding-top:6px}.now b{display:block;font-size:32px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:10px}.bars>div{display:grid;gap:3px}
+.bar{display:grid;grid-template-columns:46px 1fr 66px;gap:8px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.bar i{display:block;height:12px;background:var(--soft);border-radius:0 3px 3px 0}.bar.plan i{background:var(--ink)}.bar.plan{font-weight:600}.bar span:last-child{text-align:right}
+select,button{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:8px 12px}
+button{cursor:pointer;font-weight:600}button:hover{border-color:var(--ink)}select{width:100%;font-size:16px}
+:focus-visible{outline:3px solid var(--van);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.check input{width:20px;height:20px;accent-color:var(--ink)}
+main{position:relative;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.clock{position:absolute;left:16px;right:16px;bottom:16px;max-width:760px;margin:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:auto auto minmax(90px,1fr) auto auto;gap:12px;align-items:center}
+.clock output{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;width:112px}
+.clock select{width:auto}#play{width:84px}
+.tag{position:absolute;top:0;left:0;pointer-events:none;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;padding:3px 8px;border-radius:6px;white-space:nowrap;display:none}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:20px;font-weight:600;padding:24px;background:var(--bg)}
+#wait[hidden]{display:none}
+.views{position:absolute;top:14px;left:16px;right:16px}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}details p,details li{font-size:14px;margin-bottom:8px}details ul{padding-left:18px;margin:0}a{color:var(--van)}
+@media(max-width:760px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:56% 44%}main{order:-1}aside{border:0;border-top:1px solid var(--line);padding:16px}
+.clock{grid-template-columns:62px 80px minmax(0,1fr) minmax(0,1fr);gap:2px 6px;left:8px;right:8px;bottom:8px;padding:8px 10px}.clock #time{grid-column:1/-1;order:-1;height:32px}.clock output{font-size:17px;width:auto}.clock select,.clock button{padding:6px 4px;font-size:14px;width:100%}#play{width:auto}.views{left:8px;right:8px;top:8px;overflow-x:auto;flex-wrap:nowrap}.views button{flex:none}}
+</style>
+</head>
+<body>
+<aside>
+  <header><h1>Metro van plan in 3D</h1><p class="soft">Every vehicle on 98 Metro routes, on a December 2026 weekday. A simulation from the timetable, not live positions.</p></header>
+  <fieldset id="scenes"><legend>What's running</legend></fieldset>
+  <p class="soft" id="what" style="margin-top:-8px"></p>
+  <div><label class="lab" for="price">Van price: <output id="priceOut"></output> an hour</label><input id="price" type="range" min="30" max="180" step="5" value="80"><p class="soft" id="priceNote"></p></div>
+  <section aria-label="On the road now"><div class="now"><div style="border-color:var(--bus)"><b id="nBus">0</b>buses</div><div style="border-color:var(--van)"><b id="nVan">0</b>vans</div><div style="border-color:var(--pod)"><b id="nPod">0</b>pods</div></div></section>
+  <section class="bars" id="bars" aria-label="Compared with today"></section>
+  <div><label class="lab" for="route">Follow a route</label><select id="route"><option value="">All routes</option></select><p id="info" class="soft" style="margin-top:8px"></p><div class="row" style="margin-top:8px"><button id="ride" type="button" hidden>Ride along</button></div></div>
+  <label class="check"><input id="walls" type="checkbox" checked> Show riders as walls, taller where more people are aboard (rough steps)</label>
+  <details><summary>How this works, and what it leaves out</summary>
+    <ul>
+      <li>Buses follow Metro's weekday timetable from 5 a.m. to 10 p.m. Vans follow the same paths and trip times, spaced between today's buses. A few late or early trips we didn't model stay as buses.</li>
+      <li>The number of vans comes from our simulation of each route: the fewest that give trips as good as today's.</li>
+      <li>In the van plan, a route keeps standard buses at any time of day when they'd be cheaper at the van price you pick.</li>
+      <li>Costs are for time on the street: $174 an hour for a bus with a driver. The van price is our guess, and a pod costs 55% as much. Buying vehicles, garages and planning aren't counted.</li>
+      <li>Trip times are averages for that part of the day, waiting plus riding.</li>
+      <li>Sound Transit, shuttles and routes too new for rider counts, such as the 270, aren't shown. Traffic isn't simulated.</li>
+      <li>Hills and buildings are drawn 2.5 times their height. Vehicles are drawn larger than life when you zoom out. Building shapes are from 2015 and cover Seattle only.</li>
+    </ul>
+    <p>Internal draft of the Seattle New Liberal Policy Institute (working name). Not yet reviewed by a person.</p>
+    <p>Sources: <a href="https://metro.kingcounty.gov/GTFS/google_transit.zip">King County Metro timetable</a>; riders from <a href="https://seattletransitridership.com">Seattle Transit Blog's ridership tool</a>, rounded; terrain from the US Geological Survey; water from the Census Bureau; buildings from the City of Seattle.</p>
+    <p>Transit scheduling, geographic, and real-time data provided by permission of King County.</p>
+  </details>
+</aside>
+<main>
+  <canvas id="view" aria-label="3D map of Metro routes with moving vehicles. Drag to turn, scroll or pinch to zoom."></canvas>
+  <div class="views row" id="views"></div>
+  <div class="tag" id="tag"></div>
+  <div class="clock"><button id="play" type="button">Pause</button><output id="clock"></output><input id="time" type="range" min="300" max="1319" step="1" value="1020" aria-label="Time of day"><select id="speed" aria-label="Speed"><option value="0.0166667">Real time</option><option value="0.1666667">10× speed</option><option value="1" selected>60× speed</option><option value="5">300× speed</option></select><button id="live" type="button">Seattle now</button></div>
+  <div id="wait" role="status">Loading the map…</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
