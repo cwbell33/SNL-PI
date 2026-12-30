@@ -23,6 +23,7 @@ code: [route44.py, chart.py]
 - **On paper, vans win.** For today's operating cost, 12-seat vans would cut the average evening trip to Ballard from 19 minutes to 15. A van would come every 2 minutes, against a bus every 10.
 - **The evening rush leaves little room for error.** Vans start losing to driverless buses if they cost $60 an hour instead of $40, or if ridership grows by half. Four-seat pods can't carry the evening rush alone.
 - **A first step:** keep every bus and add 8 vans an hour in the evening rush. We estimate that saves riders about 2 minutes each, for about $410 an hour.
+- **The end goal a member proposed works for most of the day:** a van every 10 minutes and pods for everyone else. It costs about a fifth to a quarter less than today's buses outside the evening rush, and trips are 5 to 6 minutes shorter. In the evening rush it needs about 80 pods and costs 40% more, so we'd run more vans then.
 - **How sure we are:** medium that size matters in the evening rush. Low on costs, which are our guesses.
 
 ## Question
@@ -86,6 +87,36 @@ Faster service usually draws more riders, so the crowding case is a real risk.
 - **Pods buy about the same time for the same money,** if one can be hired for $22 an hour. But today they can't take most wheelchairs, so vans should come first.
 - **If the trial fails, riders still have today's service.**
 
+**5. The end goal: a van every 10 minutes all day, and pods for the rest.** No buses. A member proposed this on December 30, 2026. We picked enough pods that no more than about 1 van in 10 fills up along the way:
+
+| Period, one direction | Pods an hour | Pods on the road | Average trip, today → plan | Operating cost an hour, today → plan |
+| --- | --- | --- | --- | --- |
+| Morning rush to the U District | 30 | 31 | 19.6 → 14.7 | $1,247 → $925 |
+| Midday to the U District | 25 | 27 | 19.9 → 14.2 | $1,095 → $861 |
+| **Evening rush to Ballard** | **70** | **81** | 19.4 → 13.1 | **$1,459 → $2,054** |
+| After 7 p.m. to Ballard | 15 | 15 | 19.0 → 12.7 | $810 → $580 |
+
+- **From 5 a.m. to 10 p.m. it comes out about even:** $18,800 a weekday against $19,800 for the buses, in these directions (day.csv). That charges every hour at its period's busiest-hour cost, so both totals run high.
+- **The schedule isn't what makes it work. The pods are.** Six vans an hour have 72 seats, and the evening rush has about 260 people aboard at the busiest point. With 40 pods, the average wait is 12 minutes. With 60 it's under 2.
+- **A full van is an access problem.** Most pods can't take wheelchairs, so a rider who needs the van could be passed by. With 60 pods in the evening, about 1 van in 3 fills up. Vans should hold their wheelchair space open.
+- **Vans every 10 minutes nearly match today's buses.** At a few busy hours there are 7 buses an hour now, not 6.
+
+**Ways to fix the evening rush to Ballard:**
+
+| Vans an hour | Pods an hour | Average trip | Vans that fill up | Cost an hour |
+| --- | --- | --- | --- | --- |
+| Today's 6 buses | | 19.4 | | $1,459 |
+| 6 | 60 | 13.6 | 35% | $1,816 |
+| 6 | 70 | 13.1 | 11% | $2,054 |
+| 6, with 20 seats | 50 | 14.2 | 19% | $1,578 |
+| 12 | 40 | 14.1 | 53% | $1,614 |
+| **18** | **20** | **14.8** | 67% | **$1,414** |
+
+- **More vans is the only fix here that costs no more than today.** With 18 vans, one comes about every 3 minutes, so a full one matters less.
+- **Cheaper pods would also do it.** At 70 pods an hour, the price would have to fall from $22 to about $15. A 25¢-a-mile congestion charge alone gets it to [$19 to $21](../driverless-van-line-tiers/README.md).
+- **The 20-seat van is priced like a 12-seat one,** which may be too kind.
+- **If ridership grew by half,** the evening rush would need about 110 pods an hour.
+
 ## Data
 
 - [Stops and schedules](../../datasets/king-county-metro-stops-and-schedules/README.md), December 2026
@@ -99,7 +130,8 @@ The simulator, costs and assumptions are the same as in our [test on two other l
 1. **The counts and timetable list the same 27 stops each way,** so no matching was needed.
 2. **Busiest hour:** the average hour of the rush, raised 22%, the same step as for the E Line.
 3. **Half the vans** means 14 an hour.
-4. **The trial** adds vehicles to today's schedule. Riders take whichever comes first and has room.
+4. **A van every 10 minutes:** 6 vans an hour, with pods spread evenly between them. After 7 p.m. we use the average of 4 buses an hour and cut 5 p.m. driving times by 20%, to match the timetable.
+5. **The trial** adds vehicles to today's schedule. Riders take whichever comes first and has room.
 
 ## Local fit
 
@@ -111,10 +143,11 @@ The simulator, costs and assumptions are the same as in our [test on two other l
 - **The counts end before the latest service changes.** Riders may have shifted since March 2026.
 - **The 22% step is borrowed.** We have no riders by hour for this route. A sharper peak would hurt vans.
 - **Costs are Metro's bus average.** Route 44 uses electric trolley buses. Federal data puts them at $268 an hour in service, close to $271 for other buses. Vans wouldn't use the wires, and we haven't counted that.
-- **Traffic isn't modeled.** Thirty vans an hour each way would add to 45th and Market streets. With 8 it matters less.
+- **Traffic and curb space aren't modeled.** Six vans and 70 pods an hour is more than one vehicle a minute at every stop, against a bus every 10 minutes. We haven't checked that the stops can hold them.
+- **Only one direction is tested at each time of day.** We chose the busier one in each rush. Pods also have to get back.
 - **Riders are held fixed.** Better service would draw more.
 - **Real buses are less regular than ours.** Metro says 12% of weekday Route 44 trips run late.
-- **Vehicles, garages and curb space aren't counted.**
+- **Vehicles and garages aren't counted.**
 
 ## How to rerun this
 
@@ -124,7 +157,7 @@ From the repository folder, about 30 seconds in all:
 2. `python library/analysis/route-44-driverless-test/route44.py`
 3. `python library/analysis/route-44-driverless-test/chart.py`
 
-It writes riders.csv, same_budget.csv, with_pods.csv and trial.csv.
+It writes riders.csv, same_budget.csv, with_pods.csv, trial.csv, every_ten_minutes.csv and day.csv.
 
 ## Sources
 

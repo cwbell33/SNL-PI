@@ -1,0 +1,5 @@
+period,hours,vans_an_hour,pods_an_hour,vans_running,pods_running,total_minutes,todays_total_minutes,cost,todays_cost
+5 to 9 a.m.,4,6,30,6.3,30.6,14.7,19.6,3700,4988
+9 a.m. to 3 p.m.,6,6,25,6.6,27.1,14.2,19.9,5166,6570
+3 to 7 p.m.,4,6,70,7.1,80.5,13.1,19.4,8216,5836
+7 to 10 p.m.,3,6,15,6.2,15.2,12.7,19.0,1740,2430

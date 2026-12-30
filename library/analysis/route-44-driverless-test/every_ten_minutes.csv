@@ -1,0 +1,28 @@
+line,case,vans_an_hour,pods_an_hour,wait_minutes,wait_worst_tenth,ride_minutes,total_minutes,weighted_minutes,vans_full_pct,vans_running,pods_running,cost_an_hour,todays_total_minutes,todays_cost
+Evening rush to Ballard,Base,6,40,12.2,44.0,12.1,24.3,36.5,100,7.6,46.8,1333,19.4,1459
+Evening rush to Ballard,Base,6,50,3.3,8.8,12.0,15.3,18.5,81,7.4,58.3,1579,19.4,1459
+Evening rush to Ballard,Base,6,60,1.7,3.8,11.9,13.6,15.3,35,7.2,69.4,1816,19.4,1459
+Evening rush to Ballard,Base,6,70,1.3,2.7,11.8,13.1,14.4,11,7.1,80.5,2054,19.4,1459
+Evening rush to Ballard,Base,6,80,1.1,2.2,11.8,12.8,13.9,4,6.9,91.5,2290,19.4,1459
+Morning rush to the U District,Base,6,15,6.9,18.3,13.1,20.0,26.9,88,6.8,15.6,613,19.6,1247
+Morning rush to the U District,Base,6,20,3.4,7.7,12.9,16.3,19.8,50,6.6,20.6,718,19.6,1247
+Morning rush to the U District,Base,6,30,2.1,4.6,12.6,14.7,16.8,8,6.3,30.6,925,19.6,1247
+Morning rush to the U District,Base,6,40,1.5,3.2,12.4,14.0,15.5,2,6.1,40.4,1130,19.6,1247
+Midday to the U District,Base,6,15,3.9,8.3,12.3,16.2,20.1,43,7.0,16.5,641,19.9,1095
+Midday to the U District,Base,6,20,2.7,5.8,12.2,14.9,17.6,14,6.8,21.8,752,19.9,1095
+Midday to the U District,Base,6,25,2.2,4.7,12.0,14.2,16.4,4,6.6,27.1,861,19.9,1095
+Midday to the U District,Base,6,30,1.9,3.9,11.9,13.8,15.6,1,6.5,32.3,970,19.9,1095
+After 7 p.m. to Ballard,Base,6,0,15.2,46.0,10.8,26.0,41.2,97,6.8,0,271,19.0,810
+After 7 p.m. to Ballard,Base,6,5,5.5,11.0,10.4,15.9,21.4,56,6.6,5.1,376,19.0,810
+After 7 p.m. to Ballard,Base,6,10,3.7,7.3,10.1,13.7,17.4,20,6.4,10.2,478,19.0,810
+After 7 p.m. to Ballard,Base,6,15,2.8,5.8,9.9,12.7,15.5,5,6.2,15.2,580,19.0,810
+Evening rush to Ballard,Half again as many riders,6,70,11.3,40.1,12.0,23.3,34.6,100,7.6,81.9,2104,27.0,1513
+Evening rush to Ballard,Half again as many riders,6,90,1.6,3.9,11.9,13.5,15.1,59,7.3,104.4,2591,27.0,1513
+Evening rush to Ballard,Half again as many riders,6,110,1.0,2.0,11.8,12.8,13.7,12,7.1,126.4,3064,27.0,1513
+Evening rush to Ballard,20-seat vans,6,40,3.3,8.1,12.4,15.6,18.9,64,7.8,46.7,1338,19.4,1459
+Evening rush to Ballard,20-seat vans,6,50,2.1,4.8,12.1,14.2,16.3,19,7.5,58.2,1578,19.4,1459
+Evening rush to Ballard,20-seat vans,6,60,1.6,3.5,11.9,13.5,15.1,4,7.3,69.4,1816,19.4,1459
+Evening rush to Ballard,More vans at rush hour,12,40,1.9,4.1,12.2,14.1,16.0,53,14.8,46.5,1614,19.4,1459
+Evening rush to Ballard,More vans at rush hour,12,50,1.5,3.1,12.0,13.5,14.9,26,14.5,57.8,1851,19.4,1459
+Evening rush to Ballard,More vans at rush hour,18,20,2.3,4.8,12.5,14.8,17.0,67,22.5,23.3,1414,19.4,1459
+Evening rush to Ballard,More vans at rush hour,18,30,1.7,3.4,12.3,14.0,15.6,40,22.1,34.9,1650,19.4,1459

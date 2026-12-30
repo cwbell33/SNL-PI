@@ -176,7 +176,7 @@ def run(kind, tiers, rates, q, dem, move, seed, hours=2.5):
             arrivals.append((t, a, b))
             t += rng.expovariate(rate / 3600)
     arrivals.sort()
-    heap, onboard, info = [], [], []
+    heap, onboard, info, filled = [], [], [], {}
     for of, (up, down), rate in zip(kinds, tiers, rates):
         gap = 3600 / rate
         t = rng.random() * gap
@@ -188,6 +188,7 @@ def run(kind, tiers, rates, q, dem, move, seed, hours=2.5):
     heapq.heapify(heap)
     waiting, last_out = [[] for _ in range(n)], [0] * n
     berths = [[0] * (1 if kind == "bus" else q["van_berths"]) for _ in range(n)]
+    full = {k: [0, 0] for k in kinds}  # trips with no room left at some point, and all trips
     done, nxt, spent, ran, made, passed_mid = [], 0, dict.fromkeys(kinds, 0), 0, 0, []
     while heap:
         t, u, k = heapq.heappop(heap)
@@ -217,12 +218,15 @@ def run(kind, tiers, rates, q, dem, move, seed, hours=2.5):
             leave = max(leave, last_out[here])
         last_out[here] = max(last_out[here], leave)
         onboard[u] = stay
+        filled[u] = filled.get(u, 0) or len(stay) >= places
         if here == middle and 2700 < t < end:
             passed_mid.append(t)
         if k + 1 < len(stops):
             heapq.heappush(heap, (leave + sum(move[here:stops[k + 1]]) * math.exp(rng.gauss(-q["noise"] ** 2 / 2, q["noise"])), u, k + 1))
         elif counted:
             spent[of] += leave - t0
+            full[of][0] += filled[u]
+            full[of][1] += 1
             ran += 1
     good = [r for r in done if 2700 < r[0] < end - 1800]
     wait = [(r[1] - r[0]) / 60 for r in good]
@@ -230,7 +234,7 @@ def run(kind, tiers, rates, q, dem, move, seed, hours=2.5):
     window = (end - 1800) / 3600
     passed_mid.sort()
     gaps = [b - a for a, b in zip(passed_mid, passed_mid[1:])] or [1]
-    return dict(wait=st.mean(wait), ride=st.mean(ride), wait90=st.quantiles(wait, n=10)[8], long=100 * sum(w > 10 for w in wait) / len(wait), hours=2 * sum(spent.values()) / 3600 / window, **{"hours_" + k: 2 * v / 3600 / window for k, v in spent.items()}, trips=ran / window,
+    return dict(wait=st.mean(wait), ride=st.mean(ride), wait90=st.quantiles(wait, n=10)[8], long=100 * sum(w > 10 for w in wait) / len(wait), hours=2 * sum(spent.values()) / 3600 / window, **{"hours_" + k: 2 * v / 3600 / window for k, v in spent.items()}, **{"full_" + k: 100 * a / max(1, b) for k, (a, b) in full.items()}, trips=ran / window,
                 stops=made / max(1, ran), bunched=100 * sum(g < st.mean(gaps) / 4 for g in gaps) / len(gaps))
 
 

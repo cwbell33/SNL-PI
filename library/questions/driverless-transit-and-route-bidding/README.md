@@ -105,6 +105,11 @@ In [our test on two lines](../../analysis/driverless-van-line-tiers/README.md), 
 | **C. Take bids** | Other companies add rush-hour seats under the rules above | A bid beats Metro's own cost |
 | **D. Decide** | Midday first: swap some bus trips for more frequent vans, only as drivers retire or leave | Riders are no worse off, and vans aren't leaving people behind |
 
+**The goal for the line, if the trial works:** an accessible van every 10 minutes all day, and pods for everyone else. A member set this target on December 30, 2026. [Our test](../../analysis/route-44-driverless-test/README.md) found it beats today's buses on time and cost except in the evening rush. There it needs about 70 pods an hour and costs 40% more. So treat 10 minutes as the least service, and run more vans in the evening rush: about 18 an hour with 20 pods costs no more than today. Two conditions:
+
+- **Vans hold their wheelchair space open,** so riders who need it aren't passed by.
+- **Vans run at least as often as buses do now.** At a few busy hours that means 7 an hour, not 6.
+
 Keep big vehicles in the evening rush until vans prove they can carry it. Stage B needs a change in state law to carry paying riders without a driver, and talks with the union. The stages and tests are our judgment, for members to set.
 
 **Rules for private express buses:**
