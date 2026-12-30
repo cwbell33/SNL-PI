@@ -108,7 +108,7 @@ What if pods like Zoox's gave private rides most of the day and joined the line 
 - **The proposal now exempts it.** As of December 30, 2026, any vehicle running a public route under contract is free of the charge. Before, only buses, vanpools and large shuttles were.
 - **This isn't a reason for a $1 charge by itself.** We chose 25 cents after counting [safety](../robotaxi-safety-vs-delay/README.md). We haven't added this benefit to that comparison.
 
-**What Zoox can't do yet.** Its December 2026 application to carry paying riders in San Francisco rules out things this needs:
+**What Zoox can't do yet.** These look like early limits, not permanent ones, but we found no dates for lifting them. Its December 2026 application to carry paying riders in San Francisco rules out things this needs:
 
 | Need | Zoox's plan |
 | --- | --- |
@@ -117,7 +117,7 @@ What if pods like Zoox's gave private rides most of the day and joined the line 
 | Strangers sharing a pod | No shared rides |
 | Wheelchair users | Directed to other companies with accessible vehicles. Folding wheelchairs can ride |
 
-Wheelchair access is the hardest one. Federal rules say new vehicles that a transit agency buys or leases for a fixed route must be accessible, and companies it hires must meet the agency's standard. `TODO`: a lawyer should say whether accessible vans on the same line would be enough.
+Wheelchair access is the hardest one, because it takes a legal answer as well as a better vehicle. Federal rules say new vehicles that a transit agency buys or leases for a fixed route must be accessible, and companies it hires must meet the agency's standard. `TODO`: a lawyer should say whether accessible vans on the same line would be enough.
 
 ### When does it change?
 

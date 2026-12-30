@@ -85,11 +85,16 @@ In [our test on two lines](../../analysis/driverless-van-line-tiers/README.md), 
 2. **Set a top price:** what it would cost the agency to buy and run its own extra vehicles. If no bid beats that, the agency adds its own.
 3. **Sign up for a season, not a day.** Charge a penalty for not showing up. Private fares rise when traffic is worst, which is when companies would be tempted to leave.
 4. **Same stops, fares, app and transfers.** Strangers share the vehicle. It must be allowed on every road on the route.
-5. **Every added vehicle must take wheelchairs,** unless a lawyer confirms that accessible vans on the same line are enough. Federal rules appear to require it of contractors too.
+5. **Small pods may join without taking wheelchairs, as long as accessible vans run on the same line.** A member chose this on December 30, 2026.
+    - **Vans come first.** Accessible vans must run at least as often as buses do today, all day. Pods add to them and never replace them. In our Route 270 test, a van came about every 7 minutes, against a bus every 15.
+    - **Wheelchair users would still wait longer than others,** who could also take a pod. Measure the gap and publish it.
+    - **The law may not allow it yet.** Read plainly, the rules cover each new vehicle bought for a public route, contractors' included. The agency should ask the Federal Transit Administration before taking bids.
 6. **No robotaxi charge while on the line.** Private rides still pay. See the [charge design](../robotaxi-congestion-charge-and-shuttles/README.md).
 7. **Count it toward the union contract's limit** on contracted work, unless bargaining says otherwise.
 
-**Not ready yet:** Zoox's December 2026 application for San Francisco covers only roads posted at 45 mph or less, with no shared rides. Start with small buses or vans whose companies can meet the rules, on one line. **How sure we are:** low on price. We guess about $22 an hour for a pod, and no company has quoted one.
+**Zoox's limits today look like early safety limits, not permanent ones.** Its December 2026 application for San Francisco covers only roads posted at 45 mph or less, with no shared rides. The vehicle can reach 75 mph. We found no date for lifting either limit. Progress can also reverse: Waymo gave freeway rides from November 2025, then [stopped them everywhere](../../analysis/driverless-taxi-landscape/README.md) a year later, after California barred it. So write the bids for any vehicle, and let each company join a line once it is cleared for those roads. Start on street routes with lower limits.
+
+**How sure we are:** low on price. We guess about $22 an hour for a pod, and no company has quoted one.
 
 **Rules for private express buses:**
 
@@ -117,7 +122,7 @@ They could take cars off the road. In San Francisco's 2014-15 pilot, 47% of empl
 | State law, RCW 81.68.040 | A company running a set route between cities also needs a state certificate | An exemption or a faster path |
 | Metro's 2022-2025 union contract | No contracting out that shrinks union work. Dial-a-ride may be contracted, up to 5% of hours | Bargaining. We did not find the contract that follows it |
 | Federal law, 49 U.S.C. 5333(b) | Agencies that take federal money must protect workers' bargaining rights and jobs | Agreements with the union, before starting |
-| Federal rules, 49 CFR 37.71 and 37.23 | New vehicles for a public fixed route must be accessible to wheelchair users. Contractors must meet the same standard | Nothing, if every vehicle is accessible. `TODO`: a lawyer's view on adding small pods to an accessible line |
+| Federal rules, 49 CFR 37.71 and 37.23 | New vehicles for a public fixed route must be accessible to wheelchair users. Contractors must meet the same standard | A federal ruling, waiver or rule change, if pods that can't take wheelchairs join a line. `TODO`: a lawyer's view |
 | Federal rules, 49 CFR 37.165 | Staff must help riders who use wheelchairs with ramps and securement when needed | Someone on board, or equipment that does it |
 | House Bill 1984 (2025-26) | Would have required a person in every driverless vehicle. The last action we found was January 2026 | Watch for a new version in 2027 |
 | H.R. 8870, in Congress | A House committee's version requires a person on driverless school buses. Unions want that for transit too | Watch |
@@ -170,6 +175,7 @@ They could take cars off the road. In San Francisco's 2014-15 pilot, 47% of empl
 | Limits on contracting out; dial-a-ride up to 5% of hours | Metro and ATU Local 587, contract for November 2022 to October 2025: https://atu587.org/wp-content/uploads/2023/10/KCM-2022-2025-Bus-contract-Final-with-signatures.pdf | Section 3.10, pages 15 and 16 | 2026-12-29 | TODO |
 | Federal protections for transit workers | 49 U.S.C. 5333(b): https://www.law.cornell.edu/uscode/text/49/5333 | Subsection (b) | 2026-12-29 | TODO |
 | Accessible vehicles on fixed routes, contractors included | 49 CFR 37.71 and 37.23: https://www.law.cornell.edu/cfr/text/49/37.71 and https://www.law.cornell.edu/cfr/text/49/37.23 | Paragraphs (a) and (b) | 2026-12-29 | TODO |
+| Waymo began freeway rides for some public riders in November 2025 | Waymo: https://waymo.com/blog/2025/11/taking-riders-further-safely-with-freeways/ | Post | 2026-12-30 | TODO |
 | Vans and pods needed; $22 an hour; Zoox's limits | [Analysis](../../analysis/driverless-van-line-tiers/README.md) | "Smaller still", pods.csv, and its sources | 2026-12-30 | TODO |
 | Help with ramps and securement | 49 CFR 37.165: https://www.law.cornell.edu/cfr/text/49/37.165 | Paragraph (f) | 2026-12-29 | TODO |
 | House Bill 1984 would require a human safety operator | Washington Legislature: https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1984.pdf; history at https://app.leg.wa.gov/billsummary/?BillNumber=1984&Chamber=House&Year=2025 | Section 1; 2026 session history | 2026-12-29 | TODO |
