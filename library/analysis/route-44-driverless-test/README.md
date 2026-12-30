@@ -23,7 +23,7 @@ code: [route44.py, chart.py]
 - **On paper, vans win.** For today's operating cost, 12-seat vans would cut the average evening trip to Ballard from 19 minutes to 15. A van would come every 2 minutes, against a bus every 10.
 - **The evening rush leaves little room for error.** Vans start losing to driverless buses if they cost $60 an hour instead of $40, or if ridership grows by half. Four-seat pods can't carry the evening rush alone.
 - **A first step:** keep every bus and add 8 vans an hour in the evening rush. We estimate that saves riders about 2 minutes each, for about $410 an hour.
-- **The end goal a member proposed works for most of the day:** a van every 10 minutes and pods for everyone else. It costs about a fifth to a quarter less than today's buses outside the evening rush, and trips are 5 to 6 minutes shorter. In the evening rush it needs about 80 pods and costs 40% more, so we'd run more vans then.
+- **The end goal a member proposed works for most of the day:** a van every 10 minutes and pods for everyone else. Outside the evening rush, it costs 20 to 30% less than today's buses, and trips are 5 to 6 minutes shorter. In the evening rush it needs about 80 pods and costs 40% more, so we'd run more vans then.
 - **How sure we are:** medium that size matters in the evening rush. Low on costs, which are our guesses.
 
 ## Question
