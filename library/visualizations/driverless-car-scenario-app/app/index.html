@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driverless traffic model</title>
+<meta name="claude:search" content="An interactive traffic model of the Seattle area's morning rush hour with driverless cars and robotaxis. Set how many trips are driverless, how far they drive empty and what road charge applies, then see the change in delay on a zoomable road map and in a sortable table of popular commutes. Also a congestion pricing calculator and scenario simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#14161a,#eceef2);--mute:light-dark(#59606e,#a0a7b4);--line:light-dark(#dfe2e8,#2a303b);--panel:light-dark(#f4f5f7,#151922);--up:light-dark(#b3261e,#ff9a8f);--down:light-dark(#1757ac,#84b9f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:340px minmax(0,1fr);align-items:start}
+.controls{background:var(--panel);border-right:1px solid var(--line);padding:18px 20px 28px;position:sticky;top:0;height:100vh;overflow-y:auto}
+h1{font-weight:800;font-size:26px;line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-weight:800;font-size:20px;line-height:1.2;margin:0 0 4px}
+h3{font-weight:800;font-size:16px;margin:22px 0 8px}
+p{margin:0 0 8px;max-width:70ch}.note{font-size:14px;color:var(--mute)}
+label,legend{display:block;font-size:14px;font-weight:600;padding:0}
+fieldset{border:0;margin:0;padding:0}
+.f{margin:0 0 12px}.f label{display:flex;justify-content:space-between;gap:10px}.f output{font-variant-numeric:tabular-nums;white-space:nowrap}
+.f small{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--ink);cursor:pointer}
+select{width:100%;min-height:44px;font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:8px;padding:0 10px;margin-top:4px}
+button{font:600 15px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--down);outline-offset:2px}
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.starts button{padding:6px;font-size:14px;line-height:1.2;min-height:56px}
+main{padding:0}
+.top{padding:18px 24px 14px}
+#say{font-weight:800;font-size:clamp(24px,3vw,36px);line-height:1.08;letter-spacing:-.02em;margin:0 0 4px;text-wrap:balance}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px 20px;margin-top:12px}
+.figs b{display:block;font-size:24px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}.figs span{display:block;font-size:14px}.figs small{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+.busy .out{opacity:.45}.out{transition:opacity .2s}
+#bar{height:4px;background:var(--line)}#bar i{display:block;height:100%;width:0;background:var(--ink)}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;padding:12px 24px;border-top:1px solid var(--line)}.mapbar>div{flex:1 1 210px}
+.map{position:relative;height:min(64vh,680px);min-height:380px;overflow:hidden;border-block:1px solid var(--line)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:7px 10px;border-radius:7px;max-width:270px;display:none}#tip b,#tip span{display:block}
+.zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}.zoom button{width:44px;padding:0;font-size:20px}
+.key{position:absolute;left:12px;bottom:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;max-width:calc(100% - 24px)}
+.key b{display:block;margin-bottom:4px}.key div{display:flex}.key div span{flex:1 1 0;min-width:38px;text-align:center;line-height:1.2;font-variant-numeric:tabular-nums}.key i{display:block;height:9px;margin-bottom:3px}
+.src{padding:8px 24px 0;font-size:13px;color:var(--mute)}
+.trips{padding:24px}
+.filters{display:flex;flex-wrap:wrap;gap:8px 12px;margin:12px 0}.filters>div{flex:1 1 180px;max-width:280px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{vertical-align:bottom;font-size:14px;padding-block:4px}th button{border:0;background:none;padding:4px 0;font-size:14px;text-align:inherit;line-height:1.25;white-space:normal;min-width:78px}
+th[aria-sort=ascending] button::after{content:" ▲"}th[aria-sort=descending] button::after{content:" ▼"}
+.name{text-align:left;white-space:normal;position:sticky;left:0;background:var(--bg);min-width:150px}
+.name button{border:0;background:none;padding:0;min-height:32px;text-align:left;font-weight:600;line-height:1.25;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+tr.on td{background:var(--panel)}.name button[aria-pressed=true]{background:none;color:var(--ink);text-decoration-color:var(--ink)}
+.up{color:var(--up)}.down{color:var(--down)}
+.about{padding:8px 24px 48px;border-top:1px solid var(--line)}.about h2{margin:20px 0 6px}.about li{max-width:70ch;margin-bottom:6px}.about ul{padding-left:20px;margin:0}
+a{color:inherit}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.controls{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding-inline:16px}.top,.mapbar,.trips,.about,.src{padding-inline:16px}main{display:contents}.top{order:-1;position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}.top .figs,.top .note{display:none}.figs.low{display:grid;padding:0 16px 14px}}
+@media(min-width:901px){.figs.low{display:none}}
+@media(max-width:600px){table{font-size:14px}.name{width:38vw;min-width:0}th,td{padding-inline:7px}.map{height:62svh}.key div span{min-width:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<form class="controls" id="controls">
+<h1>Driverless traffic model</h1>
+<p class="note">What driverless cars and road charges could do to weekday morning traffic, 5 to 10 a.m., in King, Pierce and Snohomish counties. A what-if, not a forecast.</p>
+<h3 id="hs">Start from</h3>
+<div class="starts" role="group" aria-labelledby="hs">
+<button type="button" id="s-few" data-start="few">Few robotaxis</button><button type="button" id="s-many" data-start="many">Many robotaxis</button><button type="button" id="s-own" data-start="own">Everyone owns one</button>
+</div>
+<h3>Driverless cars</h3>
+<div class="f"><label for="share">Commute car trips that are driverless<output id="o-share"></output></label><input type="range" id="share" min="0" max="100" step="5" value="30"></div>
+<div class="f"><label for="empty">Miles driven with nobody inside<output id="o-empty"></output></label><input type="range" id="empty" min="0" max="50" step="1" value="45"><small>45% is about what robotaxis log in California; 18% if you own the car and it runs errands.</small></div>
+<div class="f"><label for="ease">A minute riding feels like<output id="o-ease"></output></label><input type="range" id="ease" min="50" max="100" step="5" value="65"><small>Of a minute behind the wheel. Lower means people mind traffic less, so they travel more.</small></div>
+<div class="f"><label for="cap">Cars each road can carry<output id="o-cap"></output></label><input type="range" id="cap" min="90" max="150" step="5" value="100"><small>Closer following and quicker starts at lights could raise it. How much is unknown.</small></div>
+<div class="f"><label for="new">New trips because riding is easier</label><select id="new"><option value="0">None</option><option value="0.125" selected>Middle guess</option><option value="0.25">Twice the middle guess</option></select></div>
+<h3>Road charge</h3>
+<div class="f"><label for="where">Where</label><select id="where"><option value="none">No charge</option><option value="points100">100 worst bottlenecks</option><option value="points300">300 worst bottlenecks</option><option value="highways">Highways</option><option value="main">Highways and main streets</option><option value="all">All roads</option></select></div>
+<div id="priced">
+<div class="f"><label for="who">Who pays</label><select id="who"><option value="av">Driverless cars</option><option value="all">All cars</option></select></div>
+<div class="f"><label for="price">The rate follows</label><select id="price"><option value="delay">The delay each car causes others</option><option value="full">How full the road is</option><option value="lost">Time lost per mile</option><option value="flat">Nothing: a flat rate</option></select></div>
+<div class="f"><label for="top"><span id="toplabel">Most it can cost</span><output id="o-top"></output></label><input type="range" id="top" min="10" max="200" step="10" value="100"></div>
+</div>
+<p class="note" id="far" hidden></p>
+<button type="button" id="reset">Reset</button>
+</form>
+<main id="main">
+<section class="top" aria-live="polite"><p id="say" class="out">Loading the road network…</p><p class="note" id="status">Getting about 9 MB of roads and commutes.</p><div class="figs out" id="figs"></div></section>
+<section>
+<div id="bar" role="progressbar" aria-label="Model progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+<div class="figs low out" id="figs2" style="padding-top:12px"></div>
+<div class="mapbar">
+<div><label for="show">Color roads by</label><select id="show"><option value="delay">Change in time lost</option><option value="cars">Change in traffic</option><option value="full">How full they are</option><option value="fee">Charge per mile</option></select></div>
+<div><label for="slot">For people leaving home</label><select id="slot"><option value="0">5 to 6 a.m.</option><option value="1">6 to 6:30</option><option value="2">6:30 to 7</option><option value="3">7 to 7:30</option><option value="4" selected>7:30 to 8</option><option value="5">8 to 8:30</option><option value="6">8:30 to 9</option><option value="7">9 to 10 a.m.</option></select></div>
+</div>
+<div class="map" id="map"><canvas id="cv" tabindex="0" aria-label="Road map of the Seattle area, colored by the chosen measure. The table below gives results for popular trips as text."></canvas><div class="key out" id="key"></div><div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zfit" aria-label="Show the whole region">⤢</button></div><div id="tip"></div></div>
+<p class="src">Modeled roads only, two directions drawn on one line. Roads © OpenStreetMap contributors, ODbL. Commutes: Census LODES 2024 and ACS 2020–2024. Not yet reviewed by a person.</p>
+</section>
+<section class="trips">
+<h2>Popular trips</h2>
+<p class="note" id="tnote"></p>
+<div class="filters"><div><label for="from">From</label><select id="from"><option value="">Anywhere</option></select></div><div><label for="to">To</label><select id="to"><option value="">Anywhere</option></select></div></div>
+<div class="scroll out"><table><thead><tr id="heads"></tr></thead><tbody id="rows"></tbody></table></div>
+<p style="margin-top:12px"><button type="button" id="more">Show more trips</button></p>
+</section>
+<section class="about">
+<h2>How far to trust this</h2>
+<ul>
+<li>This is a smaller copy of the institute's full rush-hour model, which takes 13 minutes per scenario. In 24 scenarios run on both, the change in total delay differs by 1.5 percentage points on average, 6 at most.</li>
+<li>Charging at set bottlenecks is its weak spot. It knows too few ways around each point, so it overstates the income two to four times. The app leaves that figure out.</li>
+<li>The full model is itself a simplification. It covers trips to work, treats other traffic as a fixed pattern, and has not been checked against real driverless traffic, because there isn't enough of it yet.</li>
+<li>Bus effects are a rule of thumb fitted to the full model's bus results. Shuttles and pooled rides are not modeled.</li>
+<li>Each trip in the table is averaged from up to six sampled commutes between those areas, so read differences under a minute or 1% as no change.</li>
+</ul>
+</section>
+</main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), T = 8, HOURS = [1, .5, .5, .5, .5, .5, .5, 1], BG = [.3, .6, .6, 1, 1, 1, 1, 1], KM = 1.609344;
+const STARTS = { few: { share: 5, empty: 45, ease: 65, cap: 100 }, many: { share: 30, empty: 45, ease: 65, cap: 100 }, own: { share: 100, empty: 18, ease: 65, cap: 100 } };
+const FIELDS = ['share', 'empty', 'ease', 'cap', 'new', 'where', 'who', 'price', 'top', 'show', 'slot', 'from', 'to'], MODEL = FIELDS.slice(0, 9);
+const comma = d3.format(',.0f'), signed = (v, d = 0) => { const s = Math.abs(v).toFixed(d); return +s === 0 ? '0' : (v > 0 ? '+' : '−') + s; };
+const money = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(v < 1e7 ? 1 : 0) + ' million' : '$' + comma(Math.round(v / 10000) * 10000);
+let base = null, roads = null, now = null, id = 0, running = false, shown = 15, sort = { by: 'people', down: true }, picked = null, route = null, usual = null;
+const seen = new Map();
+
+// ---- controls ----
+const read = () => Object.fromEntries(FIELDS.map(f => [f, $(f).value]));
+function settings() {
+  const v = read(), points = v.where.startsWith('points');
+  return { share: v.share / 100, empty: v.empty / 100, ease: v.ease / 100, capacity: v.cap / 100, comfort: +v.new, who: v.who, where: points ? 'points' : v.where, points: points ? +v.where.slice(6) : 100, price: v.price, cap: v.top / 100 };
+}
+function labels() {
+  const v = read();
+  $('o-share').textContent = v.share + '%'; $('o-empty').textContent = v.empty + '%'; $('o-ease').textContent = v.ease + '%';
+  $('o-cap').textContent = v.cap === '100' ? 'as today' : signed(v.cap - 100) + '%'; $('o-top').textContent = '$' + (v.top / 100).toFixed(2) + ' a mile';
+  $('toplabel').textContent = v.price === 'flat' ? 'Rate' : 'Most it can cost'; $('priced').hidden = v.where === 'none';
+  for (const b of document.querySelectorAll('[data-start]')) b.setAttribute('aria-pressed', String(Object.entries(STARTS[b.dataset.start]).every(([k, x]) => +v[k] === x)));
+  const far = [];
+  if (v.ease < 65) far.push('riding this easy'); if (v.cap < 100) far.push('less road capacity');
+  if (v.where !== 'none') { if (v.top !== '100') far.push('this price level'); if (v.price === 'flat') far.push('a flat rate'); if (v.who === 'all' && v.where !== 'highways') far.push('charging all cars beyond highways'); }
+  $('far').hidden = !far.length; $('far').textContent = far.length ? `Not compared with the full model: ${far.join(', ')}. Treat results as rougher.` : '';
+}
+const save = () => { try { localStorage.setItem('driverless-traffic', JSON.stringify(read())); } catch (e) {} };
+let wait;
+function changed() { labels(); save(); clearTimeout(wait); wait = setTimeout(start, 350); }
+for (const f of MODEL) $(f).addEventListener('input', changed);
+for (const f of ['show', 'slot', 'from', 'to']) $(f).addEventListener('input', () => { save(); if (f === 'from' || f === 'to') { shown = 15; table(); } else { paint(); table(); if (f === 'slot' && picked !== null) ask(); } });
+for (const b of document.querySelectorAll('[data-start]')) b.onclick = () => { for (const [k, v] of Object.entries(STARTS[b.dataset.start])) $(k).value = v; changed(); };
+$('controls').addEventListener('submit', e => e.preventDefault());
+$('reset').onclick = () => { for (const f of MODEL) $(f).value = usual[f]; changed(); };
+
+// ---- the model, in its own thread ----
+const worker = new Worker('worker.js');
+function fail(text) { $('say').textContent = 'The model could not run'; $('status').textContent = text; busy(false); }
+worker.onerror = e => fail(e.message || 'The browser stopped it. Try reloading.');
+let got = 0, mine = 0;
+const loading = () => { $('status').textContent = `${((got + mine) / 1e6).toFixed(1)} MB of about 9 MB received.`; progress(100 * Math.min((got + mine) / 9e6, 1)); };
+function progress(p) { $('bar').firstElementChild.style.width = p + '%'; $('bar').setAttribute('aria-valuenow', Math.round(p)); }
+function busy(on) { running = on; $('app').classList.toggle('busy', on); if (!on) progress(0); }
+worker.onmessage = ({ data: m }) => {
+  if (m.failed) return fail(m.failed);
+  if (m.loaded) { got = m.loaded; return loading(); }
+  if (m.ready) { base = m.ready; begin(); return; }
+  if (m.routes) { if (m.pair === picked && m.slot === +$('slot').value) { route = m; draw(); } return; }
+  if (m.id !== id) return;
+  if (m.round) { progress(Math.min(100, 100 * Math.log(.6 / Math.max(m.moving, .01)) / Math.log(60))); $('status').textContent = `Round ${m.round}: drivers are still changing routes and departure times.`; return; }
+  now = m.done; now.key = JSON.stringify(settings()); seen.set(now.key, now); if (seen.size > 12) seen.delete(seen.keys().next().value);
+  busy(false); show();
+};
+function start() {
+  if (!base) return;
+  id++;
+  route = null;
+  worker.postMessage({ run: settings(), id });  // also reruns settings seen before, so routes match; the saved answer shows at once
+  busy(true);
+  const old = seen.get(JSON.stringify(settings()));
+  if (old) { now = old; show(); }
+}
+async function getRoads() {
+  const r = await fetch('roads.json');
+  if (!r.ok) throw new Error('The road map did not load.');
+  const parts = [], reader = r.body.getReader();
+  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); mine += value.length; loading(); }
+  return JSON.parse(await new Blob(parts).text());
+}
+getRoads().then(r => { roads = r; begin(); }).catch(e => fail(e.message));
+
+// ---- results ----
+function show() { summary(); paint(); table(); if (picked !== null) ask(); }
+function summary() {
+  const a = now.now, b = now.was, pct = k => 100 * (a[k] / b[k] - 1), delay = pct('delay'), S = JSON.parse(now.key), size = Math.abs(Math.round(delay));
+  $('say').textContent = size < 1 ? 'Rush-hour delay stays about the same' : `Rush-hour delay ${delay > 0 ? 'rises' : 'falls'} ${size}%`;
+  $('status').textContent = `Compared with today: ${comma(Math.round(b.delay / 1000) * 1000)} hours lost to traffic on a weekday morning.`;
+  const bus = base.bus.highway * pct('highway') + base.bus.street * pct('street'), riders = a.transit + base.bus.riders * bus;
+  const cards = [[signed(pct('highway')) + '%', 'Delay on highways', ''], [signed(pct('street')) + '%', 'Delay on other roads', ''], [signed(pct('miles')) + '%', 'Miles driven', 'Including empty driving'],
+    [signed(pct('cars'), 1) + '%', 'Commutes by car', `About ${comma(Math.abs(Math.round((a.cars - b.cars) / 1000) * 1000))} ${a.cars < b.cars ? 'fewer' : 'more'} a morning`],
+    [signed(100 * riders / base.bus.today, 1) + '%', 'Transit commuters', `About ${comma(Math.abs(Math.round(riders / 100) * 100))} ${riders < 0 ? 'fewer' : 'more'}; buses ${Math.abs(bus) < .05 ? 'as fast as today' : Math.abs(bus).toFixed(1) + '% ' + (bus > 0 ? 'slower' : 'faster')}`]];
+  if (S.where === 'points') cards.push(['Not shown', 'Charges paid', 'This app overstates them for bottlenecks']);
+  else if (S.where !== 'none') cards.push([money(a.paid), 'Charges paid each morning', `About ${money(a.paid * 250)} over 250 workdays`]);
+  for (const el of [$('figs'), $('figs2')]) el.replaceChildren(...cards.map(([v, k, n]) => { const d = document.createElement('div'); for (const [t, x] of [['b', v], ['span', k], ['small', n]]) { if (!x) continue; const e = document.createElement(t); e.textContent = x; d.append(e); } return d; }));
+}
+
+// ---- table ----
+const place = i => base.places[i];
+const COLS = [
+  ['people', 'Car commutes today', r => r.cars, r => comma(Math.round(r.cars / 10) * 10)],
+  ['demand', 'Change in car commutes', r => r.demand, r => signed(r.demand, 1) + '%', 0],
+  ['now', 'Minutes today', r => r.now, r => r.now.toFixed(0)],
+  ['then', 'Minutes then', r => r.then, r => r.then.toFixed(0)],
+  ['diff', 'Change in minutes', r => r.then - r.now, r => signed(r.then - r.now, 1), 1],
+  ['transit', 'Transit commutes today', r => r.transit, r => comma(Math.round(r.transit / 10) * 10)],
+  ['ride', 'Change in transit commutes', r => r.ride, r => r.transit < 50 ? 'too few' : signed(r.ride, 1) + '%', 0],
+  ['fee', 'Charge per paying trip', r => r.fee, r => '$' + r.fee.toFixed(2)]];
+function table() {
+  if (!now) return;
+  const t = +$('slot').value, S = JSON.parse(now.key), paying = S.who === 'all' ? 1 : S.share, cols = COLS.filter(c => c[0] !== 'fee' || (S.where !== 'none' && S.where !== 'points' && paying > 0));
+  $('tnote').textContent = `Driving minutes door to door for people leaving home ${$('slot').selectedOptions[0].textContent}. Commutes are for the whole morning. Choose a trip to see its routes on the map.${S.where !== 'none' && S.who === 'av' ? ' Charges include the miles the car drives empty.' : ''}`;
+  if (!cols.some(c => c[0] === sort.by)) sort = { by: 'people', down: true };
+  $('heads').replaceChildren(...[['trip', 'Trip'], ...cols].map(([k, name]) => {
+    const th = document.createElement('th'), b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.dataset.sort = k; th.append(b); th.scope = 'col'; if (k === 'trip') th.className = 'name';
+    if (sort.by === k) th.setAttribute('aria-sort', sort.down ? 'descending' : 'ascending');
+    b.onclick = () => { sort = { by: k, down: sort.by === k ? !sort.down : k !== 'trip' }; table(); document.querySelector(`[data-sort="${k}"]`).focus(); };
+    return th;
+  }));
+  const from = $('from').value, to = $('to').value;
+  let rows = now.pairs.map((p, i) => ({ i, name: `${place(p.from)} to ${place(p.to)}`, from: p.from, to: p.to, cars: p.cars0, transit: p.transit0, demand: 100 * (p.cars1 / p.cars0 - 1), now: p.now[t], then: p.then[t], ride: 100 * p.moved / p.transit0, fee: p.paid[t] / paying }))
+    .filter(r => (!from || r.from === +from) && (!to || r.to === +to));
+  const key = sort.by === 'trip' ? r => r.name : COLS.find(c => c[0] === sort.by)[2];
+  rows.sort((a, b) => (sort.down ? -1 : 1) * d3.ascending(key(a), key(b)));
+  $('more').hidden = rows.length <= shown;
+  const all = rows.length; rows = rows.slice(0, shown);
+  $('rows').replaceChildren(...rows.map(r => {
+    const tr = document.createElement('tr'), td = document.createElement('td'), b = document.createElement('button');
+    td.className = 'name'; b.type = 'button'; b.textContent = r.name; b.setAttribute('aria-pressed', String(picked === r.i)); b.onclick = () => choose(r.i); td.append(b); tr.append(td); if (picked === r.i) tr.className = 'on';
+    for (const [, , value, text, tone] of cols) { const c = document.createElement('td'), s = text(r); c.textContent = s; if (tone !== undefined && s !== '0' && s !== '0%' && s !== 'too few') c.className = value(r) > 0 === !!tone ? 'up' : 'down'; if (tone === 0) c.className = ''; tr.append(c); }
+    return tr;
+  }));
+  if (!all) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = cols.length + 1; td.style.textAlign = 'left'; td.textContent = 'Not among the 400 busiest pairs of areas. Try another start or end.'; tr.append(td); $('rows').append(tr); }
+  $('more').textContent = `Show more of ${all} trips`;
+}
+$('more').onclick = () => { shown += 25; table(); };
+const ask = () => { route = null; draw(); if (!running) worker.postMessage({ pair: picked, slot: +$('slot').value }); };
+function choose(i) {
+  picked = picked === i ? null : i; route = null; table();
+  if (picked === null) return draw();
+  ask();
+  const p = now.pairs[i], a = spot(base.placeAt[p.from]), b = spot(base.placeAt[p.to]), k = Math.min(W / (Math.abs(a[0] - b[0]) * fit.k * 1.7 + 1), H / (Math.abs(a[1] - b[1]) * fit.k * 1.7 + 1), 9);
+  go(d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-fit.x - fit.k * (a[0] + b[0]) / 2, -fit.y - fit.k * (a[1] + b[1]) / 2));
+  $('map').scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
+}
+
+// ---- map: longitude scaled to true width at 47.5 degrees north ----
+const cv = $('cv'), g = cv.getContext('2d'), SQUEEZE = Math.cos(47.5 * Math.PI / 180), spot = ([la, lo]) => [(lo + 122.3) * SQUEEZE, 47.6 - la], calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W = 0, H = 0, fit = null, zt = d3.zoomIdentity, xy = null, box = null, paths = [], order = [], pending = false, tone = null;
+const night = () => getComputedStyle(document.documentElement).colorScheme === 'dark' || (getComputedStyle(document.documentElement).colorScheme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+const SPLIT = { day: ['#1757ac', '#338ced', '#9dc8f7', '#d5d7dc', '#f2aaa2', '#df5650', '#9c1c1c'], night: ['#b6d5f8', '#519ced', '#1f5a99', '#343a45', '#7d3b38', '#e8625b', '#ffb9b0'] };
+const RAMP = { day: ['#d5d7dc', '#9dc8f7', '#519ced', '#2370cd', '#0e3d7e'], night: ['#343a45', '#1757ac', '#338ced', '#84b9f3', '#cce3fd'] };
+const SHOW = {
+  delay: { title: 'Change in time lost, seconds a mile', cuts: [-30, -10, -3, 3, 10, 30], names: ['−30', '−10', '−3', 'same', '+3', '+10', '+30'], value: (i, t) => 60 * (now.min[i * T + t] - base.min[i * T + t]) / (base.km[i] / KM) },
+  cars: { title: 'Change in cars, percent', cuts: [-25, -10, -3, 3, 10, 25], names: ['−25', '−10', '−3', 'same', '+3', '+10', '+25'], value: (i, t) => { const b = base.bg[i] * BG[t] * HOURS[t], w = base.cars[i * T + t] + b; return w * (1 / HOURS[t]) < 20 ? 0 : 100 * ((now.cars[i * T + t] + b * now.other) / w - 1); } },
+  full: { title: 'Cars as a percent of what the road can carry', cuts: [50, 70, 90, 100], names: ['under 50', '50', '70', '90', 'over 100'], value: (i, t) => 100 * now.full[i * T + t] },
+  fee: { title: 'Charge per mile for one car', cuts: [.01, .15, .4, .8], names: ['none', '1¢', '15¢', '40¢', '80¢'], value: (i, t) => now.fee[i * T + t] / (base.km[i] / KM) } };
+const spec = () => SHOW[$('show').value], colors = () => (spec().cuts.length === 6 ? SPLIT : RAMP)[night() ? 'night' : 'day'];
+function build() {
+  const n = roads.shape.length; xy = new Array(n); box = new Float32Array(n * 4); let a = 9, b = 9, c = -9, d = -9;
+  for (let i = 0; i < n; i++) {
+    const s = roads.shape[i], q = new Float32Array(s.length); let la = s[0], lo = s[1], x0 = 9, y0 = 9, x1 = -9, y1 = -9;
+    for (let j = 0; j < s.length; j += 2) { if (j) { la += s[j]; lo += s[j + 1]; } const [x, y] = spot([la / 1e5, lo / 1e5]); q[j] = x; q[j + 1] = y; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    xy[i] = q; box.set([x0, y0, x1, y1], i * 4);
+  }
+  for (const p of base.placeAt) { const [x, y] = spot(p); a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); }
+  fit = { box: [a, b, c, d] };
+}
+function size() {
+  const r = $('map').getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr;
+  if (fit) { const [a, b, c, d] = fit.box, k = .9 * Math.min(W / (c - a), H / (d - b)); Object.assign(fit, { k, x: W / 2 - k * (a + c) / 2, y: H / 2 - k * (b + d) / 2 }); draw(); }
+}
+function trace(p, i) { const q = xy[i]; p.moveTo(q[0], q[1]); for (let j = 2; j < q.length; j += 2) p.lineTo(q[j], q[j + 1]); }
+function paint() {  // sort roads into colors
+  if (!xy || !now) return;
+  const s = spec(), t = +$('slot').value, n = xy.length, bins = s.cuts.length + 1; paths = Array.from({ length: bins * 3 }, () => new Path2D()); tone = new Uint8Array(n);
+  for (let i = 0; i < n; i++) { const b = d3.bisectRight(s.cuts, s.value(i, t)); tone[i] = b; trace(paths[b * 3 + base.kind[i]], i); }
+  order = d3.range(bins).sort((a, b) => bins === 7 ? Math.abs(a - 3) - Math.abs(b - 3) : a - b);
+  const c = colors(), key = $('key'), title = document.createElement('b'), row = document.createElement('div'); title.textContent = s.title;
+  row.append(...s.names.map((x, i) => { const e = document.createElement('span'), k = document.createElement('i'); k.style.background = c[i]; e.append(k, x); return e; })); key.replaceChildren(title, row);
+  draw();
+}
+function draw() { if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; render(); }); } }
+function render() {
+  if (!fit || !fit.k || !xy) return;
+  const dpr = cv.width / W, css = getComputedStyle(document.documentElement), dark = night(), ink = dark ? '#eceef2' : '#14161a', bg = dark ? '#0e1116' : '#fff', k = zt.k * fit.k, c = now ? colors() : null;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const world = () => g.setTransform(dpr * k, 0, 0, dpr * k, dpr * (zt.x + zt.k * fit.x), dpr * (zt.y + zt.k * fit.y)), grow = Math.min(2.6, zt.k ** .45), wide = [2.1, 1.05, .6];
+  world(); g.lineJoin = 'round'; g.lineCap = 'round';
+  if (now) for (const b of order) for (const h of [2, 1, 0]) { g.strokeStyle = c[b]; g.lineWidth = wide[h] * grow / k; g.stroke(paths[b * 3 + h]); }
+  if (route) {
+    const bands = [new Path2D(), new Path2D(), new Path2D()]; for (const [i, w] of route.routes) trace(bands[w > .4 ? 2 : w > .1 ? 1 : 0], i);
+    bands.forEach((p, i) => { g.strokeStyle = bg; g.lineWidth = (3.5 + 2.5 * i + 3) / k; g.stroke(p); }); bands.forEach((p, i) => { g.strokeStyle = ink; g.lineWidth = (1.5 + 2.2 * i) / k; g.stroke(p); });
+  }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.font = '600 13px Figtree, sans-serif'; g.textAlign = 'center'; g.lineWidth = 4;
+  const used = [], pair = picked !== null && now ? now.pairs[picked] : null, first = pair ? [pair.from, pair.to] : [], names = [...first, ...[0, 23, 15, 34, 27, 22, 32, 30, 33, 12, 21, 25, 19, 16, 36, 39].filter(i => !first.includes(i)), ...d3.range(base.places.length)];
+  const done = new Set();
+  for (const i of names) {
+    if (done.has(i)) continue; done.add(i);
+    const [x, y] = spot(base.placeAt[i]), sx = zt.applyX(fit.x + fit.k * x), sy = zt.applyY(fit.y + fit.k * y), text = base.places[i], w = g.measureText(text).width / 2 + 5, r = [sx - w, sy - 11, sx + w, sy + 7];
+    if (r[2] < 0 || r[0] > W || r[3] < 0 || r[1] > H || used.some(u => u[0] < r[2] && u[2] > r[0] && u[1] < r[3] && u[3] > r[1])) continue;
+    used.push(r); g.strokeStyle = bg; g.strokeText(text, sx, sy); g.fillStyle = ink; g.fillText(text, sx, sy);
+  }
+}
+const zoom = d3.zoom().scaleExtent([.7, 60]).on('zoom', e => { zt = e.transform; $('tip').style.display = 'none'; draw(); });
+const go = t => d3.select(cv).transition().duration(calm() ? 0 : 500).call(zoom.transform, t);
+d3.select(cv).call(zoom);
+$('zin').onclick = () => d3.select(cv).transition().duration(calm() ? 0 : 200).call(zoom.scaleBy, 1.8);
+$('zout').onclick = () => d3.select(cv).transition().duration(calm() ? 0 : 200).call(zoom.scaleBy, 1 / 1.8);
+$('zfit').onclick = () => go(d3.zoomIdentity);
+function near(px, py) {  // the closest road; of two directions on one line, the one with the stronger color
+  const x = (zt.invertX(px) - fit.x) / fit.k, y = (zt.invertY(py) - fit.y) / fit.k, reach = 10 / (zt.k * fit.k), edge = reach / 8, mid = spec().cuts.length === 6 ? 3 : 0; let best = null, least = reach;
+  for (let i = 0; i < xy.length; i++) {
+    if (box[i * 4] - reach > x || box[i * 4 + 2] + reach < x || box[i * 4 + 1] - reach > y || box[i * 4 + 3] + reach < y) continue;
+    const q = xy[i]; let d = 9;
+    for (let j = 2; j < q.length; j += 2) { const ax = q[j - 2], ay = q[j - 1], bx = q[j] - ax, by = q[j + 1] - ay, u = Math.max(0, Math.min(1, ((x - ax) * bx + (y - ay) * by) / (bx * bx + by * by || 1))); d = Math.min(d, Math.hypot(x - ax - u * bx, y - ay - u * by)); }
+    if (d < least - edge || (d < least + edge && best !== null && Math.abs(tone[i] - mid) > Math.abs(tone[best] - mid))) { best = i; least = Math.min(least, d); }
+  }
+  return best;
+}
+function point(e) {
+  if (!now || !tone) return;
+  const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, i = near(px, py), tip = $('tip');
+  if (i === null) { tip.style.display = 'none'; return; }
+  const t = +$('slot').value, o = i * T + t, miles = base.km[i] / KM, mph = a => 60 * miles / a[o], q = xy[i], a = Math.atan2(q[0] === undefined ? 0 : q[q.length - 2] - q[0], q[1] - q[q.length - 1]), way = ['north', 'east', 'south', 'west'][((Math.round(a / (Math.PI / 2)) % 4) + 4) % 4], v = spec().value(i, t);
+  const lines = [`${mph(base.min).toFixed(0)} mph today, ${mph(now.min).toFixed(0)} mph then`, `${(100 * base.full[o]).toFixed(0)}% full today, ${(100 * now.full[o]).toFixed(0)}% then`]; if (now.fee[o] > 0) lines.push(JSON.parse(now.key).where === 'points' ? `Charge at this point: $${now.fee[o].toFixed(2)}` : `Charge: $${(now.fee[o] / miles).toFixed(2)} a mile`);
+  if ($('show').value === 'cars') lines.push(`Cars: ${signed(v)}%`); if ($('show').value === 'delay') lines.push(`Time lost: ${signed(v)} seconds a mile`);
+  const b = document.createElement('b'); b.textContent = `${roads.names[roads.name[i]] || 'Unnamed road'}, heading ${way}`; tip.replaceChildren(b, ...lines.map(x => { const s = document.createElement('span'); s.textContent = x; return s; }));
+  tip.style.display = 'block'; tip.style.left = Math.max(4, Math.min(px + 14, W - tip.offsetWidth - 6)) + 'px'; tip.style.top = (py + 18 + tip.offsetHeight > H ? py - tip.offsetHeight - 12 : py + 18) + 'px';
+}
+cv.addEventListener('pointermove', e => { if (!e.buttons && e.pointerType === 'mouse') point(e); }); cv.addEventListener('click', point); cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') $('tip').style.display = 'none'; });
+const sizer = new ResizeObserver(size); sizer.observe($('map'));
+const themer = new MutationObserver(paint); themer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+
+// ---- begin ----
+function begin() {
+  if (!base || !roads) return;
+  const sorted = d3.range(base.places.length).sort((a, b) => d3.ascending(base.places[a], base.places[b]));
+  for (const f of ['from', 'to']) for (const i of sorted) $(f).add(new Option(base.places[i], i));
+  for (const f of ['from', 'to']) if (kept[f]) $(f).value = kept[f];
+  build(); size(); $('say').textContent = 'Working out the traffic…'; start();
+}
+let kept = {};
+function restore(d) { for (const f of FIELDS) if (d[f] !== undefined) { const old = $(f).value; $(f).value = d[f]; if ($(f).value === '') $(f).value = old; } kept = d; }
+usual = read();
+try { restore(JSON.parse(localStorage.getItem('driverless-traffic')) || {}); } catch (e) {}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => read());
+if (hot?.ready) hot.ready(d => { if (d && Object.keys(d).length) { restore(d); labels(); if (base) start(); } });
+labels();
+}
+</script>
+</body>
+</html>

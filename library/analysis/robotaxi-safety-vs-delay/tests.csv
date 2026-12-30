@@ -1,0 +1,33 @@
+robotaxi_share_of_car_trips,price,test,delay_saved_million,crash_costs_added_million,delay_less_crashes_million,travelers_net_gain_million,travelers_less_crashes_million
+0.05,0.10 to 1.00,Our middle case,30.5,28.0,2.6,37.9,9.9
+0.05,0.10 to 1.00,Robotaxis no safer than people on highways,30.5,-0.8,31.3,37.9,38.7
+0.05,0.10 to 1.00,Crash rates at the study's less favorable end,30.5,19.1,11.5,37.9,18.8
+0.05,0.10 to 1.00,Crash rates at the study's more favorable end,30.5,33.6,-3.0,37.9,4.3
+0.05,0.10 to 1.00,Leave out deaths,30.5,15.1,15.4,37.9,22.8
+0.05,0.10 to 1.00,Each car removed prevents every crash it would be in,30.5,46.0,-15.5,37.9,-8.1
+0.05,0.10 to 1.00,One person per car,23.5,28.0,-4.5,36.3,8.3
+0.05,0.10 to 1.00,An hour is worth twice as much,61.1,28.0,33.1,44.8,16.9
+0.05,0.10 to 0.25,Our middle case,18.3,18.8,-0.5,35.9,17.1
+0.05,0.10 to 0.25,Robotaxis no safer than people on highways,18.3,-1.9,20.2,35.9,37.8
+0.05,0.10 to 0.25,Crash rates at the study's less favorable end,18.3,12.6,5.7,35.9,23.3
+0.05,0.10 to 0.25,Crash rates at the study's more favorable end,18.3,22.7,-4.4,35.9,13.2
+0.05,0.10 to 0.25,Leave out deaths,18.3,10.2,8.1,35.9,25.7
+0.05,0.10 to 0.25,Each car removed prevents every crash it would be in,18.3,30.9,-12.6,35.9,4.9
+0.05,0.10 to 0.25,One person per car,14.1,18.8,-4.7,34.9,16.1
+0.05,0.10 to 0.25,An hour is worth twice as much,36.6,18.8,17.8,40.1,21.3
+0.3,0.10 to 1.00,Our middle case,181.5,115.3,66.2,209.5,94.2
+0.3,0.10 to 1.00,Robotaxis no safer than people on highways,181.5,-23.7,205.3,209.5,233.2
+0.3,0.10 to 1.00,Crash rates at the study's less favorable end,181.5,71.7,109.8,209.5,137.7
+0.3,0.10 to 1.00,Crash rates at the study's more favorable end,181.5,142.8,38.7,209.5,66.7
+0.3,0.10 to 1.00,Leave out deaths,181.5,62.0,119.5,209.5,147.5
+0.3,0.10 to 1.00,Each car removed prevents every crash it would be in,181.5,189.7,-8.2,209.5,19.7
+0.3,0.10 to 1.00,One person per car,139.6,115.3,24.3,199.2,83.9
+0.3,0.10 to 1.00,An hour is worth twice as much,363.0,115.3,247.7,254.0,138.6
+0.3,0.10 to 0.25,Our middle case,110.5,74.8,35.7,189.8,115.0
+0.3,0.10 to 0.25,Robotaxis no safer than people on highways,110.5,-23.6,134.1,189.8,213.5
+0.3,0.10 to 0.25,Crash rates at the study's less favorable end,110.5,44.2,66.3,189.8,145.6
+0.3,0.10 to 0.25,Crash rates at the study's more favorable end,110.5,94.1,16.4,189.8,95.7
+0.3,0.10 to 0.25,Leave out deaths,110.5,40.1,70.4,189.8,149.7
+0.3,0.10 to 0.25,Each car removed prevents every crash it would be in,110.5,123.1,-12.6,189.8,66.7
+0.3,0.10 to 0.25,One person per car,85.0,74.8,10.2,183.5,108.7
+0.3,0.10 to 0.25,An hour is worth twice as much,220.9,74.8,146.1,217.0,142.2

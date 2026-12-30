@@ -1,0 +1,8 @@
+trips,survey_years,trips_in_survey,households,average_miles,median_miles,average_minutes,median_minutes,miles_per_hour
+All bus and train trips,2023-2025,2814,982,7.3,4.5,51,44,9
+All bus and train trips,2023,1605,622,8.0,6.3,63,57,8
+All bus and train trips,2025,1209,360,6.7,3.3,42,35,10
+Bus only,2023-2025,2275,861,6.2,3.4,50,40,7
+Any train,2023-2025,539,196,12.2,9.0,55,50,13
+Starts in Seattle,2023-2025,2010,772,6.5,3.6,47,40,8
+Starts elsewhere,2023-2025,804,404,8.2,6.0,55,45,9

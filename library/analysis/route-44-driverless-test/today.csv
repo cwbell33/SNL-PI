@@ -1,0 +1,5 @@
+line,most_aboard_an_hour,buses_an_hour,buses_running,wait_minutes,wait_worst_tenth,total_minutes,cost_an_hour
+Morning rush to the U District,130,6,7.2,5.3,9.5,19.6,1247
+Midday to the U District,111,5,6.3,6.3,11.2,19.9,1095
+Evening rush to Ballard,260,6,8.4,5.3,9.4,19.4,1459
+After 7 p.m. to Ballard,79,4,4.7,7.8,13.8,19.0,810

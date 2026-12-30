@@ -1,0 +1,11 @@
+source,place,worst_injury,waymo_crashes,waymo_per_million_miles,human_per_million_miles,ratio,ratio_low,ratio_high
+IIHS,all,all,64,1.28,4.06,0.32,0.25,0.40
+IIHS,all,none,43,0.86,2.35,0.37,0.27,0.49
+IIHS,all,nonfatal injury,14,0.28,1.49,0.19,0.11,0.32
+IIHS,all,fatal,0,0.00,0.02,0.00,,
+IIHS,Phoenix,all,31,1.10,4.63,,,
+IIHS,San Francisco,all,25,1.56,2.40,,,
+IIHS,Los Angeles,all,6,1.16,4.01,,,
+IIHS,Austin,all,2,3.60,3.48,,,
+Waymo,all,serious injury or worse,,0.01,0.23,,,
+Waymo,all,any injury,,0.63,4.00,,,

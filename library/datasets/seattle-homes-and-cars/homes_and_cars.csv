@@ -1,0 +1,19 @@
+home,cars,homes_in_survey,homes,homes_plus_or_minus,share_of_homes_with_these_cars,share_plus_or_minus
+House,No car,189,3942,659,0.056,0.010
+House,One car,2167,41765,2036,0.254,0.011
+House,Two or more cars,4676,93173,2557,0.724,0.013
+Townhouse,No car,63,1334,359,0.019,0.005
+Townhouse,One car,558,12124,1118,0.074,0.007
+Townhouse,Two or more cars,380,8700,1079,0.068,0.008
+Building with 2 to 4 homes,No car,93,2600,713,0.037,0.010
+Building with 2 to 4 homes,One car,394,9692,1294,0.059,0.008
+Building with 2 to 4 homes,Two or more cars,234,6346,980,0.049,0.007
+Building with 5 or more homes,No car,1985,62607,3095,0.887,0.015
+Building with 5 or more homes,One car,3360,100224,3056,0.610,0.015
+Building with 5 or more homes,Two or more cars,743,19865,1402,0.154,0.011
+Other,No car,2,83,123,0.001,0.002
+Other,One car,16,410,261,0.002,0.002
+Other,Two or more cars,20,587,328,0.005,0.003
+All homes,No car,2332,70566,3172,1.000,0.000
+All homes,One car,6495,164215,3379,1.000,0.000
+All homes,Two or more cars,6053,128671,2673,1.000,0.000

@@ -1,0 +1,1153 @@
+case,commute,departure,minutes_before,minutes_after,added_toll
+toll100,I-5 Federal Way to Seattle,5:00-6:00,35.3,30.1,6.32
+toll100,I-5 Federal Way to Seattle,6:00-6:30,42.9,34.9,10.12
+toll100,I-5 Federal Way to Seattle,6:30-7:00,46.4,36.4,12.54
+toll100,I-5 Federal Way to Seattle,7:00-7:30,57.9,45.9,15.16
+toll100,I-5 Federal Way to Seattle,7:30-8:00,52.8,40.3,17.12
+toll100,I-5 Federal Way to Seattle,8:00-8:30,50.5,37.3,18.41
+toll100,I-5 Federal Way to Seattle,8:30-9:00,39.0,28.7,18.36
+toll100,I-5 Federal Way to Seattle,9:00-10:00,34.0,25.5,15.38
+toll100,I-5 Everett to Seattle,5:00-6:00,37.5,34.7,3.71
+toll100,I-5 Everett to Seattle,6:00-6:30,45.0,39.2,7.64
+toll100,I-5 Everett to Seattle,6:30-7:00,50.8,43.0,10.31
+toll100,I-5 Everett to Seattle,7:00-7:30,57.4,48.4,12.68
+toll100,I-5 Everett to Seattle,7:30-8:00,57.7,46.9,14.51
+toll100,I-5 Everett to Seattle,8:00-8:30,55.7,44.2,15.4
+toll100,I-5 Everett to Seattle,8:30-9:00,44.9,36.5,14.78
+toll100,I-5 Everett to Seattle,9:00-10:00,35.2,30.4,11.24
+toll100,I-5 Seattle to Everett,5:00-6:00,27.6,27.5,0.0
+toll100,I-5 Seattle to Everett,6:00-6:30,28.3,28.1,0.0
+toll100,I-5 Seattle to Everett,6:30-7:00,29.7,29.5,0.0
+toll100,I-5 Seattle to Everett,7:00-7:30,32.0,31.7,0.0
+toll100,I-5 Seattle to Everett,7:30-8:00,32.3,32.0,0.0
+toll100,I-5 Seattle to Everett,8:00-8:30,31.9,31.6,0.0
+toll100,I-5 Seattle to Everett,8:30-9:00,29.7,29.4,0.0
+toll100,I-5 Seattle to Everett,9:00-10:00,27.7,27.6,0.0
+toll100,I-5 Seattle to Federal Way,5:00-6:00,22.0,22.0,0.0
+toll100,I-5 Seattle to Federal Way,6:00-6:30,22.0,22.0,0.0
+toll100,I-5 Seattle to Federal Way,6:30-7:00,22.1,22.1,0.0
+toll100,I-5 Seattle to Federal Way,7:00-7:30,22.2,22.2,0.0
+toll100,I-5 Seattle to Federal Way,7:30-8:00,22.3,22.3,0.0
+toll100,I-5 Seattle to Federal Way,8:00-8:30,22.3,22.3,0.0
+toll100,I-5 Seattle to Federal Way,8:30-9:00,22.2,22.2,0.0
+toll100,I-5 Seattle to Federal Way,9:00-10:00,22.1,22.1,0.0
+toll100,I-90 Issaquah to Seattle,5:00-6:00,13.8,13.8,0.38
+toll100,I-90 Issaquah to Seattle,6:00-6:30,14.1,14.1,0.9
+toll100,I-90 Issaquah to Seattle,6:30-7:00,16.1,15.4,2.09
+toll100,I-90 Issaquah to Seattle,7:00-7:30,21.5,19.5,3.47
+toll100,I-90 Issaquah to Seattle,7:30-8:00,23.9,21.1,4.78
+toll100,I-90 Issaquah to Seattle,8:00-8:30,23.7,20.3,5.66
+toll100,I-90 Issaquah to Seattle,8:30-9:00,19.5,17.1,5.82
+toll100,I-90 Issaquah to Seattle,9:00-10:00,15.3,14.4,4.39
+toll100,I-90 Seattle to Issaquah,5:00-6:00,14.1,14.1,0.0
+toll100,I-90 Seattle to Issaquah,6:00-6:30,14.2,14.1,0.0
+toll100,I-90 Seattle to Issaquah,6:30-7:00,14.6,14.5,0.0
+toll100,I-90 Seattle to Issaquah,7:00-7:30,15.8,15.8,0.0
+toll100,I-90 Seattle to Issaquah,7:30-8:00,16.4,16.3,0.0
+toll100,I-90 Seattle to Issaquah,8:00-8:30,16.5,16.6,0.0
+toll100,I-90 Seattle to Issaquah,8:30-9:00,15.7,15.7,0.0
+toll100,I-90 Seattle to Issaquah,9:00-10:00,14.4,14.4,0.0
+toll100,I-405 Lynnwood to Bellevue,5:00-6:00,25.5,25.5,0.0
+toll100,I-405 Lynnwood to Bellevue,6:00-6:30,31.9,32.0,0.0
+toll100,I-405 Lynnwood to Bellevue,6:30-7:00,35.9,36.0,0.0
+toll100,I-405 Lynnwood to Bellevue,7:00-7:30,43.7,43.7,0.0
+toll100,I-405 Lynnwood to Bellevue,7:30-8:00,41.7,41.6,0.0
+toll100,I-405 Lynnwood to Bellevue,8:00-8:30,42.6,42.5,0.0
+toll100,I-405 Lynnwood to Bellevue,8:30-9:00,34.1,34.0,0.0
+toll100,I-405 Lynnwood to Bellevue,9:00-10:00,27.2,27.2,0.0
+toll100,I-405 Bellevue to Lynnwood,5:00-6:00,16.5,16.5,0.0
+toll100,I-405 Bellevue to Lynnwood,6:00-6:30,16.5,16.5,0.0
+toll100,I-405 Bellevue to Lynnwood,6:30-7:00,16.5,16.5,0.0
+toll100,I-405 Bellevue to Lynnwood,7:00-7:30,16.7,16.7,0.0
+toll100,I-405 Bellevue to Lynnwood,7:30-8:00,16.8,16.8,0.0
+toll100,I-405 Bellevue to Lynnwood,8:00-8:30,16.8,16.8,0.0
+toll100,I-405 Bellevue to Lynnwood,8:30-9:00,16.7,16.7,0.0
+toll100,I-405 Bellevue to Lynnwood,9:00-10:00,16.6,16.6,0.0
+toll100,I-405 Tukwila to Bellevue,5:00-6:00,24.1,24.1,0.0
+toll100,I-405 Tukwila to Bellevue,6:00-6:30,29.3,29.4,0.0
+toll100,I-405 Tukwila to Bellevue,6:30-7:00,31.7,32.1,0.0
+toll100,I-405 Tukwila to Bellevue,7:00-7:30,39.3,39.6,0.0
+toll100,I-405 Tukwila to Bellevue,7:30-8:00,38.0,37.2,0.0
+toll100,I-405 Tukwila to Bellevue,8:00-8:30,35.8,35.8,0.0
+toll100,I-405 Tukwila to Bellevue,8:30-9:00,28.2,28.7,0.0
+toll100,I-405 Tukwila to Bellevue,9:00-10:00,22.8,23.0,0.0
+toll100,I-405 Bellevue to Tukwila,5:00-6:00,13.9,13.9,0.0
+toll100,I-405 Bellevue to Tukwila,6:00-6:30,15.2,15.3,0.0
+toll100,I-405 Bellevue to Tukwila,6:30-7:00,16.3,16.4,0.0
+toll100,I-405 Bellevue to Tukwila,7:00-7:30,18.1,18.1,0.0
+toll100,I-405 Bellevue to Tukwila,7:30-8:00,18.6,18.6,0.0
+toll100,I-405 Bellevue to Tukwila,8:00-8:30,19.2,19.3,0.0
+toll100,I-405 Bellevue to Tukwila,8:30-9:00,17.9,17.8,0.0
+toll100,I-405 Bellevue to Tukwila,9:00-10:00,15.6,15.6,0.0
+toll100,SR 520 Redmond to Seattle,5:00-6:00,12.5,12.5,0.0
+toll100,SR 520 Redmond to Seattle,6:00-6:30,12.5,12.5,0.0
+toll100,SR 520 Redmond to Seattle,6:30-7:00,12.5,12.5,0.0
+toll100,SR 520 Redmond to Seattle,7:00-7:30,12.5,12.5,0.0
+toll100,SR 520 Redmond to Seattle,7:30-8:00,12.6,12.6,0.0
+toll100,SR 520 Redmond to Seattle,8:00-8:30,12.6,12.6,0.0
+toll100,SR 520 Redmond to Seattle,8:30-9:00,12.6,12.6,0.0
+toll100,SR 520 Redmond to Seattle,9:00-10:00,12.5,12.5,0.0
+toll100,SR 520 Seattle to Redmond,5:00-6:00,12.3,12.3,0.0
+toll100,SR 520 Seattle to Redmond,6:00-6:30,12.3,12.3,0.0
+toll100,SR 520 Seattle to Redmond,6:30-7:00,12.3,12.3,0.0
+toll100,SR 520 Seattle to Redmond,7:00-7:30,12.4,12.4,0.0
+toll100,SR 520 Seattle to Redmond,7:30-8:00,12.4,12.4,0.0
+toll100,SR 520 Seattle to Redmond,8:00-8:30,12.5,12.5,0.0
+toll100,SR 520 Seattle to Redmond,8:30-9:00,12.4,12.4,0.0
+toll100,SR 520 Seattle to Redmond,9:00-10:00,12.3,12.3,0.0
+toll50,I-5 Federal Way to Seattle,5:00-6:00,35.3,32.5,3.16
+toll50,I-5 Federal Way to Seattle,6:00-6:30,42.9,38.8,5.06
+toll50,I-5 Federal Way to Seattle,6:30-7:00,46.4,41.3,6.27
+toll50,I-5 Federal Way to Seattle,7:00-7:30,57.9,51.5,7.58
+toll50,I-5 Federal Way to Seattle,7:30-8:00,52.8,46.1,8.56
+toll50,I-5 Federal Way to Seattle,8:00-8:30,50.5,43.4,9.21
+toll50,I-5 Federal Way to Seattle,8:30-9:00,39.0,33.2,9.18
+toll50,I-5 Federal Way to Seattle,9:00-10:00,34.0,29.2,7.69
+toll50,I-5 Everett to Seattle,5:00-6:00,37.5,36.1,1.85
+toll50,I-5 Everett to Seattle,6:00-6:30,45.0,41.9,3.82
+toll50,I-5 Everett to Seattle,6:30-7:00,50.8,46.6,5.15
+toll50,I-5 Everett to Seattle,7:00-7:30,57.4,52.9,6.34
+toll50,I-5 Everett to Seattle,7:30-8:00,57.7,52.2,7.26
+toll50,I-5 Everett to Seattle,8:00-8:30,55.7,49.3,7.7
+toll50,I-5 Everett to Seattle,8:30-9:00,44.9,40.1,7.39
+toll50,I-5 Everett to Seattle,9:00-10:00,35.2,32.6,5.62
+toll50,I-5 Seattle to Everett,5:00-6:00,27.6,27.5,0.0
+toll50,I-5 Seattle to Everett,6:00-6:30,28.3,28.2,0.0
+toll50,I-5 Seattle to Everett,6:30-7:00,29.7,29.5,0.0
+toll50,I-5 Seattle to Everett,7:00-7:30,32.0,31.8,0.0
+toll50,I-5 Seattle to Everett,7:30-8:00,32.3,32.2,0.0
+toll50,I-5 Seattle to Everett,8:00-8:30,31.9,31.7,0.0
+toll50,I-5 Seattle to Everett,8:30-9:00,29.7,29.6,0.0
+toll50,I-5 Seattle to Everett,9:00-10:00,27.7,27.7,0.0
+toll50,I-5 Seattle to Federal Way,5:00-6:00,22.0,22.0,0.0
+toll50,I-5 Seattle to Federal Way,6:00-6:30,22.0,22.0,0.0
+toll50,I-5 Seattle to Federal Way,6:30-7:00,22.1,22.1,0.0
+toll50,I-5 Seattle to Federal Way,7:00-7:30,22.2,22.2,0.0
+toll50,I-5 Seattle to Federal Way,7:30-8:00,22.3,22.3,0.0
+toll50,I-5 Seattle to Federal Way,8:00-8:30,22.3,22.3,0.0
+toll50,I-5 Seattle to Federal Way,8:30-9:00,22.2,22.2,0.0
+toll50,I-5 Seattle to Federal Way,9:00-10:00,22.1,22.1,0.0
+toll50,I-90 Issaquah to Seattle,5:00-6:00,13.8,13.8,0.19
+toll50,I-90 Issaquah to Seattle,6:00-6:30,14.1,14.1,0.45
+toll50,I-90 Issaquah to Seattle,6:30-7:00,16.1,15.8,1.04
+toll50,I-90 Issaquah to Seattle,7:00-7:30,21.5,20.4,1.74
+toll50,I-90 Issaquah to Seattle,7:30-8:00,23.9,22.5,2.39
+toll50,I-90 Issaquah to Seattle,8:00-8:30,23.7,22.0,2.83
+toll50,I-90 Issaquah to Seattle,8:30-9:00,19.5,18.2,2.91
+toll50,I-90 Issaquah to Seattle,9:00-10:00,15.3,14.8,2.2
+toll50,I-90 Seattle to Issaquah,5:00-6:00,14.1,14.1,0.0
+toll50,I-90 Seattle to Issaquah,6:00-6:30,14.2,14.2,0.0
+toll50,I-90 Seattle to Issaquah,6:30-7:00,14.6,14.5,0.0
+toll50,I-90 Seattle to Issaquah,7:00-7:30,15.8,15.8,0.0
+toll50,I-90 Seattle to Issaquah,7:30-8:00,16.4,16.3,0.0
+toll50,I-90 Seattle to Issaquah,8:00-8:30,16.5,16.5,0.0
+toll50,I-90 Seattle to Issaquah,8:30-9:00,15.7,15.7,0.0
+toll50,I-90 Seattle to Issaquah,9:00-10:00,14.4,14.4,0.0
+toll50,I-405 Lynnwood to Bellevue,5:00-6:00,25.5,25.5,0.0
+toll50,I-405 Lynnwood to Bellevue,6:00-6:30,31.9,31.9,0.0
+toll50,I-405 Lynnwood to Bellevue,6:30-7:00,35.9,35.9,0.0
+toll50,I-405 Lynnwood to Bellevue,7:00-7:30,43.7,43.6,0.0
+toll50,I-405 Lynnwood to Bellevue,7:30-8:00,41.7,41.5,0.0
+toll50,I-405 Lynnwood to Bellevue,8:00-8:30,42.6,42.5,0.0
+toll50,I-405 Lynnwood to Bellevue,8:30-9:00,34.1,34.0,0.0
+toll50,I-405 Lynnwood to Bellevue,9:00-10:00,27.2,27.2,0.0
+toll50,I-405 Bellevue to Lynnwood,5:00-6:00,16.5,16.5,0.0
+toll50,I-405 Bellevue to Lynnwood,6:00-6:30,16.5,16.5,0.0
+toll50,I-405 Bellevue to Lynnwood,6:30-7:00,16.5,16.5,0.0
+toll50,I-405 Bellevue to Lynnwood,7:00-7:30,16.7,16.7,0.0
+toll50,I-405 Bellevue to Lynnwood,7:30-8:00,16.8,16.8,0.0
+toll50,I-405 Bellevue to Lynnwood,8:00-8:30,16.8,16.8,0.0
+toll50,I-405 Bellevue to Lynnwood,8:30-9:00,16.7,16.7,0.0
+toll50,I-405 Bellevue to Lynnwood,9:00-10:00,16.6,16.6,0.0
+toll50,I-405 Tukwila to Bellevue,5:00-6:00,24.1,24.1,0.0
+toll50,I-405 Tukwila to Bellevue,6:00-6:30,29.3,29.3,0.0
+toll50,I-405 Tukwila to Bellevue,6:30-7:00,31.7,31.6,0.0
+toll50,I-405 Tukwila to Bellevue,7:00-7:30,39.3,39.7,0.0
+toll50,I-405 Tukwila to Bellevue,7:30-8:00,38.0,38.5,0.0
+toll50,I-405 Tukwila to Bellevue,8:00-8:30,35.8,36.0,0.0
+toll50,I-405 Tukwila to Bellevue,8:30-9:00,28.2,28.1,0.0
+toll50,I-405 Tukwila to Bellevue,9:00-10:00,22.8,22.7,0.0
+toll50,I-405 Bellevue to Tukwila,5:00-6:00,13.9,13.9,0.0
+toll50,I-405 Bellevue to Tukwila,6:00-6:30,15.2,15.2,0.0
+toll50,I-405 Bellevue to Tukwila,6:30-7:00,16.3,16.4,0.0
+toll50,I-405 Bellevue to Tukwila,7:00-7:30,18.1,18.1,0.0
+toll50,I-405 Bellevue to Tukwila,7:30-8:00,18.6,18.6,0.0
+toll50,I-405 Bellevue to Tukwila,8:00-8:30,19.2,19.3,0.0
+toll50,I-405 Bellevue to Tukwila,8:30-9:00,17.9,17.9,0.0
+toll50,I-405 Bellevue to Tukwila,9:00-10:00,15.6,15.7,0.0
+toll50,SR 520 Redmond to Seattle,5:00-6:00,12.5,12.5,0.0
+toll50,SR 520 Redmond to Seattle,6:00-6:30,12.5,12.5,0.0
+toll50,SR 520 Redmond to Seattle,6:30-7:00,12.5,12.5,0.0
+toll50,SR 520 Redmond to Seattle,7:00-7:30,12.5,12.5,0.0
+toll50,SR 520 Redmond to Seattle,7:30-8:00,12.6,12.6,0.0
+toll50,SR 520 Redmond to Seattle,8:00-8:30,12.6,12.6,0.0
+toll50,SR 520 Redmond to Seattle,8:30-9:00,12.6,12.6,0.0
+toll50,SR 520 Redmond to Seattle,9:00-10:00,12.5,12.5,0.0
+toll50,SR 520 Seattle to Redmond,5:00-6:00,12.3,12.3,0.0
+toll50,SR 520 Seattle to Redmond,6:00-6:30,12.3,12.3,0.0
+toll50,SR 520 Seattle to Redmond,6:30-7:00,12.3,12.3,0.0
+toll50,SR 520 Seattle to Redmond,7:00-7:30,12.4,12.4,0.0
+toll50,SR 520 Seattle to Redmond,7:30-8:00,12.4,12.4,0.0
+toll50,SR 520 Seattle to Redmond,8:00-8:30,12.5,12.5,0.0
+toll50,SR 520 Seattle to Redmond,8:30-9:00,12.4,12.4,0.0
+toll50,SR 520 Seattle to Redmond,9:00-10:00,12.3,12.3,0.0
+toll25,I-5 Federal Way to Seattle,5:00-6:00,35.3,33.9,1.58
+toll25,I-5 Federal Way to Seattle,6:00-6:30,42.9,40.9,2.53
+toll25,I-5 Federal Way to Seattle,6:30-7:00,46.4,43.9,3.14
+toll25,I-5 Federal Way to Seattle,7:00-7:30,57.9,54.5,3.79
+toll25,I-5 Federal Way to Seattle,7:30-8:00,52.8,49.3,4.28
+toll25,I-5 Federal Way to Seattle,8:00-8:30,50.5,46.8,4.6
+toll25,I-5 Federal Way to Seattle,8:30-9:00,39.0,36.0,4.59
+toll25,I-5 Federal Way to Seattle,9:00-10:00,34.0,31.4,3.85
+toll25,I-5 Everett to Seattle,5:00-6:00,37.5,36.7,0.93
+toll25,I-5 Everett to Seattle,6:00-6:30,45.0,43.3,1.91
+toll25,I-5 Everett to Seattle,6:30-7:00,50.8,48.9,2.58
+toll25,I-5 Everett to Seattle,7:00-7:30,57.4,55.3,3.17
+toll25,I-5 Everett to Seattle,7:30-8:00,57.7,53.5,3.63
+toll25,I-5 Everett to Seattle,8:00-8:30,55.7,51.2,3.85
+toll25,I-5 Everett to Seattle,8:30-9:00,44.9,42.9,3.69
+toll25,I-5 Everett to Seattle,9:00-10:00,35.2,34.3,2.81
+toll25,I-5 Seattle to Everett,5:00-6:00,27.6,27.6,0.0
+toll25,I-5 Seattle to Everett,6:00-6:30,28.3,28.2,0.0
+toll25,I-5 Seattle to Everett,6:30-7:00,29.7,29.6,0.0
+toll25,I-5 Seattle to Everett,7:00-7:30,32.0,31.9,0.0
+toll25,I-5 Seattle to Everett,7:30-8:00,32.3,32.2,0.0
+toll25,I-5 Seattle to Everett,8:00-8:30,31.9,31.8,0.0
+toll25,I-5 Seattle to Everett,8:30-9:00,29.7,29.6,0.0
+toll25,I-5 Seattle to Everett,9:00-10:00,27.7,27.7,0.0
+toll25,I-5 Seattle to Federal Way,5:00-6:00,22.0,22.0,0.0
+toll25,I-5 Seattle to Federal Way,6:00-6:30,22.0,22.0,0.0
+toll25,I-5 Seattle to Federal Way,6:30-7:00,22.1,22.1,0.0
+toll25,I-5 Seattle to Federal Way,7:00-7:30,22.2,22.2,0.0
+toll25,I-5 Seattle to Federal Way,7:30-8:00,22.3,22.3,0.0
+toll25,I-5 Seattle to Federal Way,8:00-8:30,22.3,22.3,0.0
+toll25,I-5 Seattle to Federal Way,8:30-9:00,22.2,22.2,0.0
+toll25,I-5 Seattle to Federal Way,9:00-10:00,22.1,22.1,0.0
+toll25,I-90 Issaquah to Seattle,5:00-6:00,13.8,13.8,0.09
+toll25,I-90 Issaquah to Seattle,6:00-6:30,14.1,14.1,0.22
+toll25,I-90 Issaquah to Seattle,6:30-7:00,16.1,15.9,0.52
+toll25,I-90 Issaquah to Seattle,7:00-7:30,21.5,21.0,0.87
+toll25,I-90 Issaquah to Seattle,7:30-8:00,23.9,23.2,1.2
+toll25,I-90 Issaquah to Seattle,8:00-8:30,23.7,22.8,1.42
+toll25,I-90 Issaquah to Seattle,8:30-9:00,19.5,18.9,1.45
+toll25,I-90 Issaquah to Seattle,9:00-10:00,15.3,15.0,1.1
+toll25,I-90 Seattle to Issaquah,5:00-6:00,14.1,14.1,0.0
+toll25,I-90 Seattle to Issaquah,6:00-6:30,14.2,14.2,0.0
+toll25,I-90 Seattle to Issaquah,6:30-7:00,14.6,14.6,0.0
+toll25,I-90 Seattle to Issaquah,7:00-7:30,15.8,15.8,0.0
+toll25,I-90 Seattle to Issaquah,7:30-8:00,16.4,16.3,0.0
+toll25,I-90 Seattle to Issaquah,8:00-8:30,16.5,16.6,0.0
+toll25,I-90 Seattle to Issaquah,8:30-9:00,15.7,15.7,0.0
+toll25,I-90 Seattle to Issaquah,9:00-10:00,14.4,14.4,0.0
+toll25,I-405 Lynnwood to Bellevue,5:00-6:00,25.5,25.5,0.0
+toll25,I-405 Lynnwood to Bellevue,6:00-6:30,31.9,31.9,0.0
+toll25,I-405 Lynnwood to Bellevue,6:30-7:00,35.9,35.8,0.0
+toll25,I-405 Lynnwood to Bellevue,7:00-7:30,43.7,43.6,0.0
+toll25,I-405 Lynnwood to Bellevue,7:30-8:00,41.7,41.6,0.0
+toll25,I-405 Lynnwood to Bellevue,8:00-8:30,42.6,42.5,0.0
+toll25,I-405 Lynnwood to Bellevue,8:30-9:00,34.1,34.0,0.0
+toll25,I-405 Lynnwood to Bellevue,9:00-10:00,27.2,27.2,0.0
+toll25,I-405 Bellevue to Lynnwood,5:00-6:00,16.5,16.5,0.0
+toll25,I-405 Bellevue to Lynnwood,6:00-6:30,16.5,16.5,0.0
+toll25,I-405 Bellevue to Lynnwood,6:30-7:00,16.5,16.5,0.0
+toll25,I-405 Bellevue to Lynnwood,7:00-7:30,16.7,16.7,0.0
+toll25,I-405 Bellevue to Lynnwood,7:30-8:00,16.8,16.8,0.0
+toll25,I-405 Bellevue to Lynnwood,8:00-8:30,16.8,16.8,0.0
+toll25,I-405 Bellevue to Lynnwood,8:30-9:00,16.7,16.7,0.0
+toll25,I-405 Bellevue to Lynnwood,9:00-10:00,16.6,16.6,0.0
+toll25,I-405 Tukwila to Bellevue,5:00-6:00,24.1,24.1,0.0
+toll25,I-405 Tukwila to Bellevue,6:00-6:30,29.3,29.3,0.0
+toll25,I-405 Tukwila to Bellevue,6:30-7:00,31.7,31.7,0.0
+toll25,I-405 Tukwila to Bellevue,7:00-7:30,39.3,39.5,0.0
+toll25,I-405 Tukwila to Bellevue,7:30-8:00,38.0,38.6,0.0
+toll25,I-405 Tukwila to Bellevue,8:00-8:30,35.8,36.7,0.0
+toll25,I-405 Tukwila to Bellevue,8:30-9:00,28.2,28.6,0.0
+toll25,I-405 Tukwila to Bellevue,9:00-10:00,22.8,22.9,0.0
+toll25,I-405 Bellevue to Tukwila,5:00-6:00,13.9,13.9,0.0
+toll25,I-405 Bellevue to Tukwila,6:00-6:30,15.2,15.2,0.0
+toll25,I-405 Bellevue to Tukwila,6:30-7:00,16.3,16.4,0.0
+toll25,I-405 Bellevue to Tukwila,7:00-7:30,18.1,18.1,0.0
+toll25,I-405 Bellevue to Tukwila,7:30-8:00,18.6,18.6,0.0
+toll25,I-405 Bellevue to Tukwila,8:00-8:30,19.2,19.3,0.0
+toll25,I-405 Bellevue to Tukwila,8:30-9:00,17.9,17.9,0.0
+toll25,I-405 Bellevue to Tukwila,9:00-10:00,15.6,15.6,0.0
+toll25,SR 520 Redmond to Seattle,5:00-6:00,12.5,12.5,0.0
+toll25,SR 520 Redmond to Seattle,6:00-6:30,12.5,12.5,0.0
+toll25,SR 520 Redmond to Seattle,6:30-7:00,12.5,12.5,0.0
+toll25,SR 520 Redmond to Seattle,7:00-7:30,12.5,12.5,0.0
+toll25,SR 520 Redmond to Seattle,7:30-8:00,12.6,12.6,0.0
+toll25,SR 520 Redmond to Seattle,8:00-8:30,12.6,12.6,0.0
+toll25,SR 520 Redmond to Seattle,8:30-9:00,12.6,12.6,0.0
+toll25,SR 520 Redmond to Seattle,9:00-10:00,12.5,12.5,0.0
+toll25,SR 520 Seattle to Redmond,5:00-6:00,12.3,12.3,0.0
+toll25,SR 520 Seattle to Redmond,6:00-6:30,12.3,12.3,0.0
+toll25,SR 520 Seattle to Redmond,6:30-7:00,12.3,12.3,0.0
+toll25,SR 520 Seattle to Redmond,7:00-7:30,12.4,12.4,0.0
+toll25,SR 520 Seattle to Redmond,7:30-8:00,12.4,12.4,0.0
+toll25,SR 520 Seattle to Redmond,8:00-8:30,12.5,12.5,0.0
+toll25,SR 520 Seattle to Redmond,8:30-9:00,12.4,12.4,0.0
+toll25,SR 520 Seattle to Redmond,9:00-10:00,12.3,12.3,0.0
+toll75,I-5 Federal Way to Seattle,5:00-6:00,35.3,31.3,4.74
+toll75,I-5 Federal Way to Seattle,6:00-6:30,42.9,36.8,7.59
+toll75,I-5 Federal Way to Seattle,6:30-7:00,46.4,38.8,9.41
+toll75,I-5 Federal Way to Seattle,7:00-7:30,57.9,48.6,11.37
+toll75,I-5 Federal Way to Seattle,7:30-8:00,52.8,43.1,12.84
+toll75,I-5 Federal Way to Seattle,8:00-8:30,50.5,40.2,13.81
+toll75,I-5 Federal Way to Seattle,8:30-9:00,39.0,30.7,13.77
+toll75,I-5 Federal Way to Seattle,9:00-10:00,34.0,27.1,11.54
+toll75,I-5 Everett to Seattle,5:00-6:00,37.5,35.4,2.78
+toll75,I-5 Everett to Seattle,6:00-6:30,45.0,40.6,5.73
+toll75,I-5 Everett to Seattle,6:30-7:00,50.8,44.8,7.73
+toll75,I-5 Everett to Seattle,7:00-7:30,57.4,50.4,9.51
+toll75,I-5 Everett to Seattle,7:30-8:00,57.7,49.4,10.88
+toll75,I-5 Everett to Seattle,8:00-8:30,55.7,47.0,11.55
+toll75,I-5 Everett to Seattle,8:30-9:00,44.9,38.4,11.08
+toll75,I-5 Everett to Seattle,9:00-10:00,35.2,31.4,8.43
+toll75,I-5 Seattle to Everett,5:00-6:00,27.6,27.5,0.0
+toll75,I-5 Seattle to Everett,6:00-6:30,28.3,28.2,0.0
+toll75,I-5 Seattle to Everett,6:30-7:00,29.7,29.5,0.0
+toll75,I-5 Seattle to Everett,7:00-7:30,32.0,31.8,0.0
+toll75,I-5 Seattle to Everett,7:30-8:00,32.3,32.1,0.0
+toll75,I-5 Seattle to Everett,8:00-8:30,31.9,31.7,0.0
+toll75,I-5 Seattle to Everett,8:30-9:00,29.7,29.5,0.0
+toll75,I-5 Seattle to Everett,9:00-10:00,27.7,27.6,0.0
+toll75,I-5 Seattle to Federal Way,5:00-6:00,22.0,22.0,0.0
+toll75,I-5 Seattle to Federal Way,6:00-6:30,22.0,22.0,0.0
+toll75,I-5 Seattle to Federal Way,6:30-7:00,22.1,22.1,0.0
+toll75,I-5 Seattle to Federal Way,7:00-7:30,22.2,22.2,0.0
+toll75,I-5 Seattle to Federal Way,7:30-8:00,22.3,22.3,0.0
+toll75,I-5 Seattle to Federal Way,8:00-8:30,22.3,22.3,0.0
+toll75,I-5 Seattle to Federal Way,8:30-9:00,22.2,22.2,0.0
+toll75,I-5 Seattle to Federal Way,9:00-10:00,22.1,22.1,0.0
+toll75,I-90 Issaquah to Seattle,5:00-6:00,13.8,13.8,0.28
+toll75,I-90 Issaquah to Seattle,6:00-6:30,14.1,14.1,0.67
+toll75,I-90 Issaquah to Seattle,6:30-7:00,16.1,15.6,1.56
+toll75,I-90 Issaquah to Seattle,7:00-7:30,21.5,19.9,2.6
+toll75,I-90 Issaquah to Seattle,7:30-8:00,23.9,21.8,3.59
+toll75,I-90 Issaquah to Seattle,8:00-8:30,23.7,21.2,4.25
+toll75,I-90 Issaquah to Seattle,8:30-9:00,19.5,17.7,4.36
+toll75,I-90 Issaquah to Seattle,9:00-10:00,15.3,14.5,3.3
+toll75,I-90 Seattle to Issaquah,5:00-6:00,14.1,14.1,0.0
+toll75,I-90 Seattle to Issaquah,6:00-6:30,14.2,14.2,0.0
+toll75,I-90 Seattle to Issaquah,6:30-7:00,14.6,14.5,0.0
+toll75,I-90 Seattle to Issaquah,7:00-7:30,15.8,15.8,0.0
+toll75,I-90 Seattle to Issaquah,7:30-8:00,16.4,16.3,0.0
+toll75,I-90 Seattle to Issaquah,8:00-8:30,16.5,16.5,0.0
+toll75,I-90 Seattle to Issaquah,8:30-9:00,15.7,15.7,0.0
+toll75,I-90 Seattle to Issaquah,9:00-10:00,14.4,14.4,0.0
+toll75,I-405 Lynnwood to Bellevue,5:00-6:00,25.5,25.5,0.0
+toll75,I-405 Lynnwood to Bellevue,6:00-6:30,31.9,31.9,0.0
+toll75,I-405 Lynnwood to Bellevue,6:30-7:00,35.9,35.8,0.0
+toll75,I-405 Lynnwood to Bellevue,7:00-7:30,43.7,43.6,0.0
+toll75,I-405 Lynnwood to Bellevue,7:30-8:00,41.7,41.6,0.0
+toll75,I-405 Lynnwood to Bellevue,8:00-8:30,42.6,42.6,0.0
+toll75,I-405 Lynnwood to Bellevue,8:30-9:00,34.1,34.1,0.0
+toll75,I-405 Lynnwood to Bellevue,9:00-10:00,27.2,27.2,0.0
+toll75,I-405 Bellevue to Lynnwood,5:00-6:00,16.5,16.5,0.0
+toll75,I-405 Bellevue to Lynnwood,6:00-6:30,16.5,16.5,0.0
+toll75,I-405 Bellevue to Lynnwood,6:30-7:00,16.5,16.5,0.0
+toll75,I-405 Bellevue to Lynnwood,7:00-7:30,16.7,16.7,0.0
+toll75,I-405 Bellevue to Lynnwood,7:30-8:00,16.8,16.8,0.0
+toll75,I-405 Bellevue to Lynnwood,8:00-8:30,16.8,16.8,0.0
+toll75,I-405 Bellevue to Lynnwood,8:30-9:00,16.7,16.7,0.0
+toll75,I-405 Bellevue to Lynnwood,9:00-10:00,16.6,16.6,0.0
+toll75,I-405 Tukwila to Bellevue,5:00-6:00,24.1,24.1,0.0
+toll75,I-405 Tukwila to Bellevue,6:00-6:30,29.3,29.3,0.0
+toll75,I-405 Tukwila to Bellevue,6:30-7:00,31.7,31.7,0.0
+toll75,I-405 Tukwila to Bellevue,7:00-7:30,39.3,39.8,0.0
+toll75,I-405 Tukwila to Bellevue,7:30-8:00,38.0,38.7,0.0
+toll75,I-405 Tukwila to Bellevue,8:00-8:30,35.8,36.3,0.0
+toll75,I-405 Tukwila to Bellevue,8:30-9:00,28.2,28.3,0.0
+toll75,I-405 Tukwila to Bellevue,9:00-10:00,22.8,22.8,0.0
+toll75,I-405 Bellevue to Tukwila,5:00-6:00,13.9,13.9,0.0
+toll75,I-405 Bellevue to Tukwila,6:00-6:30,15.2,15.3,0.0
+toll75,I-405 Bellevue to Tukwila,6:30-7:00,16.3,16.4,0.0
+toll75,I-405 Bellevue to Tukwila,7:00-7:30,18.1,18.1,0.0
+toll75,I-405 Bellevue to Tukwila,7:30-8:00,18.6,18.6,0.0
+toll75,I-405 Bellevue to Tukwila,8:00-8:30,19.2,19.3,0.0
+toll75,I-405 Bellevue to Tukwila,8:30-9:00,17.9,17.9,0.0
+toll75,I-405 Bellevue to Tukwila,9:00-10:00,15.6,15.7,0.0
+toll75,SR 520 Redmond to Seattle,5:00-6:00,12.5,12.5,0.0
+toll75,SR 520 Redmond to Seattle,6:00-6:30,12.5,12.5,0.0
+toll75,SR 520 Redmond to Seattle,6:30-7:00,12.5,12.5,0.0
+toll75,SR 520 Redmond to Seattle,7:00-7:30,12.5,12.5,0.0
+toll75,SR 520 Redmond to Seattle,7:30-8:00,12.6,12.6,0.0
+toll75,SR 520 Redmond to Seattle,8:00-8:30,12.6,12.6,0.0
+toll75,SR 520 Redmond to Seattle,8:30-9:00,12.6,12.6,0.0
+toll75,SR 520 Redmond to Seattle,9:00-10:00,12.5,12.5,0.0
+toll75,SR 520 Seattle to Redmond,5:00-6:00,12.3,12.3,0.0
+toll75,SR 520 Seattle to Redmond,6:00-6:30,12.3,12.3,0.0
+toll75,SR 520 Seattle to Redmond,6:30-7:00,12.3,12.3,0.0
+toll75,SR 520 Seattle to Redmond,7:00-7:30,12.4,12.4,0.0
+toll75,SR 520 Seattle to Redmond,7:30-8:00,12.4,12.4,0.0
+toll75,SR 520 Seattle to Redmond,8:00-8:30,12.5,12.5,0.0
+toll75,SR 520 Seattle to Redmond,8:30-9:00,12.4,12.4,0.0
+toll75,SR 520 Seattle to Redmond,9:00-10:00,12.3,12.3,0.0
+toll150,I-5 Federal Way to Seattle,5:00-6:00,35.3,27.8,9.48
+toll150,I-5 Federal Way to Seattle,6:00-6:30,42.9,31.5,15.19
+toll150,I-5 Federal Way to Seattle,6:30-7:00,46.4,32.1,18.81
+toll150,I-5 Federal Way to Seattle,7:00-7:30,57.9,40.7,22.74
+toll150,I-5 Federal Way to Seattle,7:30-8:00,52.8,35.4,25.68
+toll150,I-5 Federal Way to Seattle,8:00-8:30,50.5,32.3,27.62
+toll150,I-5 Federal Way to Seattle,8:30-9:00,39.0,26.0,27.55
+toll150,I-5 Federal Way to Seattle,9:00-10:00,34.0,23.6,23.07
+toll150,I-5 Everett to Seattle,5:00-6:00,37.5,33.5,5.56
+toll150,I-5 Everett to Seattle,6:00-6:30,45.0,36.6,11.46
+toll150,I-5 Everett to Seattle,6:30-7:00,50.8,39.2,15.46
+toll150,I-5 Everett to Seattle,7:00-7:30,57.4,44.0,19.01
+toll150,I-5 Everett to Seattle,7:30-8:00,57.7,42.4,21.77
+toll150,I-5 Everett to Seattle,8:00-8:30,55.7,40.0,23.1
+toll150,I-5 Everett to Seattle,8:30-9:00,44.9,33.6,22.17
+toll150,I-5 Everett to Seattle,9:00-10:00,35.2,28.8,16.86
+toll150,I-5 Seattle to Everett,5:00-6:00,27.6,27.4,0.0
+toll150,I-5 Seattle to Everett,6:00-6:30,28.3,28.1,0.0
+toll150,I-5 Seattle to Everett,6:30-7:00,29.7,29.3,0.0
+toll150,I-5 Seattle to Everett,7:00-7:30,32.0,31.6,0.0
+toll150,I-5 Seattle to Everett,7:30-8:00,32.3,31.8,0.0
+toll150,I-5 Seattle to Everett,8:00-8:30,31.9,31.5,0.0
+toll150,I-5 Seattle to Everett,8:30-9:00,29.7,29.3,0.0
+toll150,I-5 Seattle to Everett,9:00-10:00,27.7,27.5,0.0
+toll150,I-5 Seattle to Federal Way,5:00-6:00,22.0,22.0,0.0
+toll150,I-5 Seattle to Federal Way,6:00-6:30,22.0,22.0,0.0
+toll150,I-5 Seattle to Federal Way,6:30-7:00,22.1,22.0,0.0
+toll150,I-5 Seattle to Federal Way,7:00-7:30,22.2,22.2,0.0
+toll150,I-5 Seattle to Federal Way,7:30-8:00,22.3,22.3,0.0
+toll150,I-5 Seattle to Federal Way,8:00-8:30,22.3,22.3,0.0
+toll150,I-5 Seattle to Federal Way,8:30-9:00,22.2,22.2,0.0
+toll150,I-5 Seattle to Federal Way,9:00-10:00,22.1,22.1,0.0
+toll150,I-90 Issaquah to Seattle,5:00-6:00,13.8,13.8,0.57
+toll150,I-90 Issaquah to Seattle,6:00-6:30,14.1,14.0,1.34
+toll150,I-90 Issaquah to Seattle,6:30-7:00,16.1,15.1,3.13
+toll150,I-90 Issaquah to Seattle,7:00-7:30,21.5,18.5,5.21
+toll150,I-90 Issaquah to Seattle,7:30-8:00,23.9,19.9,7.17
+toll150,I-90 Issaquah to Seattle,8:00-8:30,23.7,18.9,8.49
+toll150,I-90 Issaquah to Seattle,8:30-9:00,19.5,16.2,8.73
+toll150,I-90 Issaquah to Seattle,9:00-10:00,15.3,14.2,6.59
+toll150,I-90 Seattle to Issaquah,5:00-6:00,14.1,14.1,0.0
+toll150,I-90 Seattle to Issaquah,6:00-6:30,14.2,14.1,0.0
+toll150,I-90 Seattle to Issaquah,6:30-7:00,14.6,14.5,0.0
+toll150,I-90 Seattle to Issaquah,7:00-7:30,15.8,15.8,0.0
+toll150,I-90 Seattle to Issaquah,7:30-8:00,16.4,16.3,0.0
+toll150,I-90 Seattle to Issaquah,8:00-8:30,16.5,16.5,0.0
+toll150,I-90 Seattle to Issaquah,8:30-9:00,15.7,15.6,0.0
+toll150,I-90 Seattle to Issaquah,9:00-10:00,14.4,14.4,0.0
+toll150,I-405 Lynnwood to Bellevue,5:00-6:00,25.5,25.5,0.0
+toll150,I-405 Lynnwood to Bellevue,6:00-6:30,31.9,31.8,0.0
+toll150,I-405 Lynnwood to Bellevue,6:30-7:00,35.9,35.8,0.0
+toll150,I-405 Lynnwood to Bellevue,7:00-7:30,43.7,43.7,0.0
+toll150,I-405 Lynnwood to Bellevue,7:30-8:00,41.7,40.9,0.0
+toll150,I-405 Lynnwood to Bellevue,8:00-8:30,42.6,41.6,0.0
+toll150,I-405 Lynnwood to Bellevue,8:30-9:00,34.1,34.0,0.0
+toll150,I-405 Lynnwood to Bellevue,9:00-10:00,27.2,27.3,0.0
+toll150,I-405 Bellevue to Lynnwood,5:00-6:00,16.5,16.5,0.0
+toll150,I-405 Bellevue to Lynnwood,6:00-6:30,16.5,16.5,0.0
+toll150,I-405 Bellevue to Lynnwood,6:30-7:00,16.5,16.5,0.0
+toll150,I-405 Bellevue to Lynnwood,7:00-7:30,16.7,16.7,0.0
+toll150,I-405 Bellevue to Lynnwood,7:30-8:00,16.8,16.8,0.0
+toll150,I-405 Bellevue to Lynnwood,8:00-8:30,16.8,16.8,0.0
+toll150,I-405 Bellevue to Lynnwood,8:30-9:00,16.7,16.7,0.0
+toll150,I-405 Bellevue to Lynnwood,9:00-10:00,16.6,16.6,0.0
+toll150,I-405 Tukwila to Bellevue,5:00-6:00,24.1,24.2,0.0
+toll150,I-405 Tukwila to Bellevue,6:00-6:30,29.3,29.4,0.0
+toll150,I-405 Tukwila to Bellevue,6:30-7:00,31.7,32.7,0.0
+toll150,I-405 Tukwila to Bellevue,7:00-7:30,39.3,41.3,0.0
+toll150,I-405 Tukwila to Bellevue,7:30-8:00,38.0,37.7,0.0
+toll150,I-405 Tukwila to Bellevue,8:00-8:30,35.8,34.2,0.0
+toll150,I-405 Tukwila to Bellevue,8:30-9:00,28.2,26.9,0.0
+toll150,I-405 Tukwila to Bellevue,9:00-10:00,22.8,22.5,0.0
+toll150,I-405 Bellevue to Tukwila,5:00-6:00,13.9,13.9,0.0
+toll150,I-405 Bellevue to Tukwila,6:00-6:30,15.2,15.3,0.0
+toll150,I-405 Bellevue to Tukwila,6:30-7:00,16.3,16.5,0.0
+toll150,I-405 Bellevue to Tukwila,7:00-7:30,18.1,18.2,0.0
+toll150,I-405 Bellevue to Tukwila,7:30-8:00,18.6,18.6,0.0
+toll150,I-405 Bellevue to Tukwila,8:00-8:30,19.2,19.2,0.0
+toll150,I-405 Bellevue to Tukwila,8:30-9:00,17.9,17.8,0.0
+toll150,I-405 Bellevue to Tukwila,9:00-10:00,15.6,15.6,0.0
+toll150,SR 520 Redmond to Seattle,5:00-6:00,12.5,12.5,0.0
+toll150,SR 520 Redmond to Seattle,6:00-6:30,12.5,12.5,0.0
+toll150,SR 520 Redmond to Seattle,6:30-7:00,12.5,12.5,0.0
+toll150,SR 520 Redmond to Seattle,7:00-7:30,12.5,12.5,0.0
+toll150,SR 520 Redmond to Seattle,7:30-8:00,12.6,12.6,0.0
+toll150,SR 520 Redmond to Seattle,8:00-8:30,12.6,12.6,0.0
+toll150,SR 520 Redmond to Seattle,8:30-9:00,12.6,12.6,0.0
+toll150,SR 520 Redmond to Seattle,9:00-10:00,12.5,12.5,0.0
+toll150,SR 520 Seattle to Redmond,5:00-6:00,12.3,12.3,0.0
+toll150,SR 520 Seattle to Redmond,6:00-6:30,12.3,12.3,0.0
+toll150,SR 520 Seattle to Redmond,6:30-7:00,12.3,12.3,0.0
+toll150,SR 520 Seattle to Redmond,7:00-7:30,12.4,12.4,0.0
+toll150,SR 520 Seattle to Redmond,7:30-8:00,12.4,12.4,0.0
+toll150,SR 520 Seattle to Redmond,8:00-8:30,12.5,12.5,0.0
+toll150,SR 520 Seattle to Redmond,8:30-9:00,12.4,12.4,0.0
+toll150,SR 520 Seattle to Redmond,9:00-10:00,12.3,12.3,0.0
+flat,I-5 Federal Way to Seattle,5:00-6:00,35.3,25.3,13.51
+flat,I-5 Federal Way to Seattle,6:00-6:30,42.9,32.2,13.51
+flat,I-5 Federal Way to Seattle,6:30-7:00,46.4,36.0,13.51
+flat,I-5 Federal Way to Seattle,7:00-7:30,57.9,46.8,13.51
+flat,I-5 Federal Way to Seattle,7:30-8:00,52.8,43.0,13.51
+flat,I-5 Federal Way to Seattle,8:00-8:30,50.5,39.9,13.51
+flat,I-5 Federal Way to Seattle,8:30-9:00,39.0,31.3,13.51
+flat,I-5 Federal Way to Seattle,9:00-10:00,34.0,26.2,13.51
+flat,I-5 Everett to Seattle,5:00-6:00,37.5,30.4,10.52
+flat,I-5 Everett to Seattle,6:00-6:30,45.0,37.1,10.52
+flat,I-5 Everett to Seattle,6:30-7:00,50.8,43.1,10.52
+flat,I-5 Everett to Seattle,7:00-7:30,57.4,49.8,10.52
+flat,I-5 Everett to Seattle,7:30-8:00,57.7,49.9,10.52
+flat,I-5 Everett to Seattle,8:00-8:30,55.7,47.2,10.52
+flat,I-5 Everett to Seattle,8:30-9:00,44.9,38.9,10.52
+flat,I-5 Everett to Seattle,9:00-10:00,35.2,30.6,10.52
+flat,I-5 Seattle to Everett,5:00-6:00,27.6,27.4,0.0
+flat,I-5 Seattle to Everett,6:00-6:30,28.3,28.1,0.0
+flat,I-5 Seattle to Everett,6:30-7:00,29.7,29.5,0.0
+flat,I-5 Seattle to Everett,7:00-7:30,32.0,31.8,0.0
+flat,I-5 Seattle to Everett,7:30-8:00,32.3,32.1,0.0
+flat,I-5 Seattle to Everett,8:00-8:30,31.9,31.7,0.0
+flat,I-5 Seattle to Everett,8:30-9:00,29.7,29.5,0.0
+flat,I-5 Seattle to Everett,9:00-10:00,27.7,27.6,0.0
+flat,I-5 Seattle to Federal Way,5:00-6:00,22.0,22.0,0.0
+flat,I-5 Seattle to Federal Way,6:00-6:30,22.0,22.0,0.0
+flat,I-5 Seattle to Federal Way,6:30-7:00,22.1,22.1,0.0
+flat,I-5 Seattle to Federal Way,7:00-7:30,22.2,22.2,0.0
+flat,I-5 Seattle to Federal Way,7:30-8:00,22.3,22.3,0.0
+flat,I-5 Seattle to Federal Way,8:00-8:30,22.3,22.3,0.0
+flat,I-5 Seattle to Federal Way,8:30-9:00,22.2,22.2,0.0
+flat,I-5 Seattle to Federal Way,9:00-10:00,22.1,22.1,0.0
+flat,I-90 Issaquah to Seattle,5:00-6:00,13.8,13.8,3.23
+flat,I-90 Issaquah to Seattle,6:00-6:30,14.1,13.9,3.23
+flat,I-90 Issaquah to Seattle,6:30-7:00,16.1,14.8,3.23
+flat,I-90 Issaquah to Seattle,7:00-7:30,21.5,19.5,3.23
+flat,I-90 Issaquah to Seattle,7:30-8:00,23.9,21.9,3.23
+flat,I-90 Issaquah to Seattle,8:00-8:30,23.7,21.8,3.23
+flat,I-90 Issaquah to Seattle,8:30-9:00,19.5,18.2,3.23
+flat,I-90 Issaquah to Seattle,9:00-10:00,15.3,14.6,3.23
+flat,I-90 Seattle to Issaquah,5:00-6:00,14.1,14.1,0.0
+flat,I-90 Seattle to Issaquah,6:00-6:30,14.2,14.1,0.0
+flat,I-90 Seattle to Issaquah,6:30-7:00,14.6,14.5,0.0
+flat,I-90 Seattle to Issaquah,7:00-7:30,15.8,15.8,0.0
+flat,I-90 Seattle to Issaquah,7:30-8:00,16.4,16.3,0.0
+flat,I-90 Seattle to Issaquah,8:00-8:30,16.5,16.5,0.0
+flat,I-90 Seattle to Issaquah,8:30-9:00,15.7,15.7,0.0
+flat,I-90 Seattle to Issaquah,9:00-10:00,14.4,14.4,0.0
+flat,I-405 Lynnwood to Bellevue,5:00-6:00,25.5,25.3,0.0
+flat,I-405 Lynnwood to Bellevue,6:00-6:30,31.9,31.8,0.0
+flat,I-405 Lynnwood to Bellevue,6:30-7:00,35.9,35.8,0.0
+flat,I-405 Lynnwood to Bellevue,7:00-7:30,43.7,43.6,0.0
+flat,I-405 Lynnwood to Bellevue,7:30-8:00,41.7,41.3,0.0
+flat,I-405 Lynnwood to Bellevue,8:00-8:30,42.6,42.3,0.0
+flat,I-405 Lynnwood to Bellevue,8:30-9:00,34.1,34.1,0.0
+flat,I-405 Lynnwood to Bellevue,9:00-10:00,27.2,27.2,0.0
+flat,I-405 Bellevue to Lynnwood,5:00-6:00,16.5,16.5,0.0
+flat,I-405 Bellevue to Lynnwood,6:00-6:30,16.5,16.5,0.0
+flat,I-405 Bellevue to Lynnwood,6:30-7:00,16.5,16.5,0.0
+flat,I-405 Bellevue to Lynnwood,7:00-7:30,16.7,16.7,0.0
+flat,I-405 Bellevue to Lynnwood,7:30-8:00,16.8,16.8,0.0
+flat,I-405 Bellevue to Lynnwood,8:00-8:30,16.8,16.8,0.0
+flat,I-405 Bellevue to Lynnwood,8:30-9:00,16.7,16.7,0.0
+flat,I-405 Bellevue to Lynnwood,9:00-10:00,16.6,16.6,0.0
+flat,I-405 Tukwila to Bellevue,5:00-6:00,24.1,24.1,0.0
+flat,I-405 Tukwila to Bellevue,6:00-6:30,29.3,29.4,0.0
+flat,I-405 Tukwila to Bellevue,6:30-7:00,31.7,32.1,0.0
+flat,I-405 Tukwila to Bellevue,7:00-7:30,39.3,39.9,0.0
+flat,I-405 Tukwila to Bellevue,7:30-8:00,38.0,37.6,0.0
+flat,I-405 Tukwila to Bellevue,8:00-8:30,35.8,35.5,0.0
+flat,I-405 Tukwila to Bellevue,8:30-9:00,28.2,28.3,0.0
+flat,I-405 Tukwila to Bellevue,9:00-10:00,22.8,22.8,0.0
+flat,I-405 Bellevue to Tukwila,5:00-6:00,13.9,14.0,0.0
+flat,I-405 Bellevue to Tukwila,6:00-6:30,15.2,15.4,0.0
+flat,I-405 Bellevue to Tukwila,6:30-7:00,16.3,16.5,0.0
+flat,I-405 Bellevue to Tukwila,7:00-7:30,18.1,18.1,0.0
+flat,I-405 Bellevue to Tukwila,7:30-8:00,18.6,18.6,0.0
+flat,I-405 Bellevue to Tukwila,8:00-8:30,19.2,19.3,0.0
+flat,I-405 Bellevue to Tukwila,8:30-9:00,17.9,17.9,0.0
+flat,I-405 Bellevue to Tukwila,9:00-10:00,15.6,15.6,0.0
+flat,SR 520 Redmond to Seattle,5:00-6:00,12.5,12.5,0.0
+flat,SR 520 Redmond to Seattle,6:00-6:30,12.5,12.5,0.0
+flat,SR 520 Redmond to Seattle,6:30-7:00,12.5,12.5,0.0
+flat,SR 520 Redmond to Seattle,7:00-7:30,12.5,12.5,0.0
+flat,SR 520 Redmond to Seattle,7:30-8:00,12.6,12.6,0.0
+flat,SR 520 Redmond to Seattle,8:00-8:30,12.6,12.6,0.0
+flat,SR 520 Redmond to Seattle,8:30-9:00,12.6,12.6,0.0
+flat,SR 520 Redmond to Seattle,9:00-10:00,12.5,12.5,0.0
+flat,SR 520 Seattle to Redmond,5:00-6:00,12.3,12.3,0.0
+flat,SR 520 Seattle to Redmond,6:00-6:30,12.3,12.3,0.0
+flat,SR 520 Seattle to Redmond,6:30-7:00,12.3,12.3,0.0
+flat,SR 520 Seattle to Redmond,7:00-7:30,12.4,12.4,0.0
+flat,SR 520 Seattle to Redmond,7:30-8:00,12.4,12.4,0.0
+flat,SR 520 Seattle to Redmond,8:00-8:30,12.5,12.5,0.0
+flat,SR 520 Seattle to Redmond,8:30-9:00,12.4,12.4,0.0
+flat,SR 520 Seattle to Redmond,9:00-10:00,12.3,12.3,0.0
+with405,I-5 Federal Way to Seattle,5:00-6:00,35.3,30.1,6.32
+with405,I-5 Federal Way to Seattle,6:00-6:30,42.9,34.9,10.12
+with405,I-5 Federal Way to Seattle,6:30-7:00,46.4,36.4,12.54
+with405,I-5 Federal Way to Seattle,7:00-7:30,57.9,45.9,15.16
+with405,I-5 Federal Way to Seattle,7:30-8:00,52.8,40.3,17.12
+with405,I-5 Federal Way to Seattle,8:00-8:30,50.5,37.3,18.41
+with405,I-5 Federal Way to Seattle,8:30-9:00,39.0,28.7,18.36
+with405,I-5 Federal Way to Seattle,9:00-10:00,34.0,25.5,15.38
+with405,I-5 Everett to Seattle,5:00-6:00,37.5,34.7,3.71
+with405,I-5 Everett to Seattle,6:00-6:30,45.0,39.3,7.64
+with405,I-5 Everett to Seattle,6:30-7:00,50.8,43.2,10.31
+with405,I-5 Everett to Seattle,7:00-7:30,57.4,48.4,12.68
+with405,I-5 Everett to Seattle,7:30-8:00,57.7,45.4,14.51
+with405,I-5 Everett to Seattle,8:00-8:30,55.7,43.8,15.4
+with405,I-5 Everett to Seattle,8:30-9:00,44.9,37.7,14.78
+with405,I-5 Everett to Seattle,9:00-10:00,35.2,30.8,11.24
+with405,I-5 Seattle to Everett,5:00-6:00,27.6,27.5,0.0
+with405,I-5 Seattle to Everett,6:00-6:30,28.3,28.1,0.0
+with405,I-5 Seattle to Everett,6:30-7:00,29.7,29.5,0.0
+with405,I-5 Seattle to Everett,7:00-7:30,32.0,31.8,0.0
+with405,I-5 Seattle to Everett,7:30-8:00,32.3,32.1,0.0
+with405,I-5 Seattle to Everett,8:00-8:30,31.9,31.7,0.0
+with405,I-5 Seattle to Everett,8:30-9:00,29.7,29.4,0.0
+with405,I-5 Seattle to Everett,9:00-10:00,27.7,27.6,0.0
+with405,I-5 Seattle to Federal Way,5:00-6:00,22.0,22.0,0.0
+with405,I-5 Seattle to Federal Way,6:00-6:30,22.0,22.0,0.0
+with405,I-5 Seattle to Federal Way,6:30-7:00,22.1,22.1,0.0
+with405,I-5 Seattle to Federal Way,7:00-7:30,22.2,22.2,0.0
+with405,I-5 Seattle to Federal Way,7:30-8:00,22.3,22.3,0.0
+with405,I-5 Seattle to Federal Way,8:00-8:30,22.3,22.3,0.0
+with405,I-5 Seattle to Federal Way,8:30-9:00,22.2,22.2,0.0
+with405,I-5 Seattle to Federal Way,9:00-10:00,22.1,22.1,0.0
+with405,I-90 Issaquah to Seattle,5:00-6:00,13.8,13.8,0.38
+with405,I-90 Issaquah to Seattle,6:00-6:30,14.1,14.0,0.9
+with405,I-90 Issaquah to Seattle,6:30-7:00,16.1,15.3,2.09
+with405,I-90 Issaquah to Seattle,7:00-7:30,21.5,19.4,3.47
+with405,I-90 Issaquah to Seattle,7:30-8:00,23.9,21.0,4.78
+with405,I-90 Issaquah to Seattle,8:00-8:30,23.7,20.3,5.66
+with405,I-90 Issaquah to Seattle,8:30-9:00,19.5,17.0,5.82
+with405,I-90 Issaquah to Seattle,9:00-10:00,15.3,14.3,4.39
+with405,I-90 Seattle to Issaquah,5:00-6:00,14.1,14.1,0.0
+with405,I-90 Seattle to Issaquah,6:00-6:30,14.2,14.2,0.0
+with405,I-90 Seattle to Issaquah,6:30-7:00,14.6,14.6,0.0
+with405,I-90 Seattle to Issaquah,7:00-7:30,15.8,15.8,0.0
+with405,I-90 Seattle to Issaquah,7:30-8:00,16.4,16.3,0.0
+with405,I-90 Seattle to Issaquah,8:00-8:30,16.5,16.6,0.0
+with405,I-90 Seattle to Issaquah,8:30-9:00,15.7,15.8,0.0
+with405,I-90 Seattle to Issaquah,9:00-10:00,14.4,14.4,0.0
+with405,I-405 Lynnwood to Bellevue,5:00-6:00,25.5,22.8,3.51
+with405,I-405 Lynnwood to Bellevue,6:00-6:30,31.9,27.0,6.15
+with405,I-405 Lynnwood to Bellevue,6:30-7:00,35.9,29.6,7.88
+with405,I-405 Lynnwood to Bellevue,7:00-7:30,43.7,36.4,9.59
+with405,I-405 Lynnwood to Bellevue,7:30-8:00,41.7,33.7,10.89
+with405,I-405 Lynnwood to Bellevue,8:00-8:30,42.6,33.9,11.65
+with405,I-405 Lynnwood to Bellevue,8:30-9:00,34.1,26.7,11.44
+with405,I-405 Lynnwood to Bellevue,9:00-10:00,27.2,21.5,9.23
+with405,I-405 Bellevue to Lynnwood,5:00-6:00,16.5,16.5,0.0
+with405,I-405 Bellevue to Lynnwood,6:00-6:30,16.5,16.5,0.0
+with405,I-405 Bellevue to Lynnwood,6:30-7:00,16.5,16.5,0.0
+with405,I-405 Bellevue to Lynnwood,7:00-7:30,16.7,16.7,0.0
+with405,I-405 Bellevue to Lynnwood,7:30-8:00,16.8,16.8,0.0
+with405,I-405 Bellevue to Lynnwood,8:00-8:30,16.8,16.8,0.0
+with405,I-405 Bellevue to Lynnwood,8:30-9:00,16.7,16.7,0.0
+with405,I-405 Bellevue to Lynnwood,9:00-10:00,16.6,16.6,0.0
+with405,I-405 Tukwila to Bellevue,5:00-6:00,24.1,21.9,2.66
+with405,I-405 Tukwila to Bellevue,6:00-6:30,29.3,25.8,4.66
+with405,I-405 Tukwila to Bellevue,6:30-7:00,31.7,27.3,5.97
+with405,I-405 Tukwila to Bellevue,7:00-7:30,39.3,33.4,7.27
+with405,I-405 Tukwila to Bellevue,7:30-8:00,38.0,30.5,8.25
+with405,I-405 Tukwila to Bellevue,8:00-8:30,35.8,29.3,8.83
+with405,I-405 Tukwila to Bellevue,8:30-9:00,28.2,23.4,8.67
+with405,I-405 Tukwila to Bellevue,9:00-10:00,22.8,18.4,6.99
+with405,I-405 Bellevue to Tukwila,5:00-6:00,13.9,13.7,0.0
+with405,I-405 Bellevue to Tukwila,6:00-6:30,15.2,15.0,0.0
+with405,I-405 Bellevue to Tukwila,6:30-7:00,16.3,16.1,0.0
+with405,I-405 Bellevue to Tukwila,7:00-7:30,18.1,17.9,0.0
+with405,I-405 Bellevue to Tukwila,7:30-8:00,18.6,18.3,0.0
+with405,I-405 Bellevue to Tukwila,8:00-8:30,19.2,19.0,0.0
+with405,I-405 Bellevue to Tukwila,8:30-9:00,17.9,17.4,0.0
+with405,I-405 Bellevue to Tukwila,9:00-10:00,15.6,15.2,0.0
+with405,SR 520 Redmond to Seattle,5:00-6:00,12.5,12.5,0.0
+with405,SR 520 Redmond to Seattle,6:00-6:30,12.5,12.5,0.0
+with405,SR 520 Redmond to Seattle,6:30-7:00,12.5,12.5,0.0
+with405,SR 520 Redmond to Seattle,7:00-7:30,12.5,12.5,0.0
+with405,SR 520 Redmond to Seattle,7:30-8:00,12.6,12.6,0.0
+with405,SR 520 Redmond to Seattle,8:00-8:30,12.6,12.6,0.0
+with405,SR 520 Redmond to Seattle,8:30-9:00,12.6,12.6,0.0
+with405,SR 520 Redmond to Seattle,9:00-10:00,12.5,12.5,0.0
+with405,SR 520 Seattle to Redmond,5:00-6:00,12.3,12.3,0.0
+with405,SR 520 Seattle to Redmond,6:00-6:30,12.3,12.3,0.0
+with405,SR 520 Seattle to Redmond,6:30-7:00,12.3,12.3,0.0
+with405,SR 520 Seattle to Redmond,7:00-7:30,12.4,12.4,0.0
+with405,SR 520 Seattle to Redmond,7:30-8:00,12.4,12.4,0.0
+with405,SR 520 Seattle to Redmond,8:00-8:30,12.5,12.5,0.0
+with405,SR 520 Seattle to Redmond,8:30-9:00,12.4,12.4,0.0
+with405,SR 520 Seattle to Redmond,9:00-10:00,12.3,12.3,0.0
+quit_less,I-5 Federal Way to Seattle,5:00-6:00,35.3,30.2,6.32
+quit_less,I-5 Federal Way to Seattle,6:00-6:30,42.9,35.1,10.12
+quit_less,I-5 Federal Way to Seattle,6:30-7:00,46.4,36.6,12.54
+quit_less,I-5 Federal Way to Seattle,7:00-7:30,57.9,46.1,15.16
+quit_less,I-5 Federal Way to Seattle,7:30-8:00,52.8,40.6,17.12
+quit_less,I-5 Federal Way to Seattle,8:00-8:30,50.5,37.6,18.41
+quit_less,I-5 Federal Way to Seattle,8:30-9:00,39.0,28.9,18.36
+quit_less,I-5 Federal Way to Seattle,9:00-10:00,34.0,25.8,15.38
+quit_less,I-5 Everett to Seattle,5:00-6:00,37.5,34.8,3.71
+quit_less,I-5 Everett to Seattle,6:00-6:30,45.0,39.4,7.64
+quit_less,I-5 Everett to Seattle,6:30-7:00,50.8,43.0,10.31
+quit_less,I-5 Everett to Seattle,7:00-7:30,57.4,48.4,12.68
+quit_less,I-5 Everett to Seattle,7:30-8:00,57.7,47.5,14.51
+quit_less,I-5 Everett to Seattle,8:00-8:30,55.7,45.3,15.4
+quit_less,I-5 Everett to Seattle,8:30-9:00,44.9,37.0,14.78
+quit_less,I-5 Everett to Seattle,9:00-10:00,35.2,30.6,11.24
+quit_less,I-5 Seattle to Everett,5:00-6:00,27.6,27.5,0.0
+quit_less,I-5 Seattle to Everett,6:00-6:30,28.3,28.2,0.0
+quit_less,I-5 Seattle to Everett,6:30-7:00,29.7,29.5,0.0
+quit_less,I-5 Seattle to Everett,7:00-7:30,32.0,31.7,0.0
+quit_less,I-5 Seattle to Everett,7:30-8:00,32.3,32.0,0.0
+quit_less,I-5 Seattle to Everett,8:00-8:30,31.9,31.7,0.0
+quit_less,I-5 Seattle to Everett,8:30-9:00,29.7,29.4,0.0
+quit_less,I-5 Seattle to Everett,9:00-10:00,27.7,27.6,0.0
+quit_less,I-5 Seattle to Federal Way,5:00-6:00,22.0,22.0,0.0
+quit_less,I-5 Seattle to Federal Way,6:00-6:30,22.0,22.0,0.0
+quit_less,I-5 Seattle to Federal Way,6:30-7:00,22.1,22.1,0.0
+quit_less,I-5 Seattle to Federal Way,7:00-7:30,22.2,22.2,0.0
+quit_less,I-5 Seattle to Federal Way,7:30-8:00,22.3,22.3,0.0
+quit_less,I-5 Seattle to Federal Way,8:00-8:30,22.3,22.3,0.0
+quit_less,I-5 Seattle to Federal Way,8:30-9:00,22.2,22.2,0.0
+quit_less,I-5 Seattle to Federal Way,9:00-10:00,22.1,22.1,0.0
+quit_less,I-90 Issaquah to Seattle,5:00-6:00,13.8,13.8,0.38
+quit_less,I-90 Issaquah to Seattle,6:00-6:30,14.1,14.1,0.9
+quit_less,I-90 Issaquah to Seattle,6:30-7:00,16.1,15.6,2.09
+quit_less,I-90 Issaquah to Seattle,7:00-7:30,21.5,19.7,3.47
+quit_less,I-90 Issaquah to Seattle,7:30-8:00,23.9,21.4,4.78
+quit_less,I-90 Issaquah to Seattle,8:00-8:30,23.7,20.7,5.66
+quit_less,I-90 Issaquah to Seattle,8:30-9:00,19.5,17.3,5.82
+quit_less,I-90 Issaquah to Seattle,9:00-10:00,15.3,14.5,4.39
+quit_less,I-90 Seattle to Issaquah,5:00-6:00,14.1,14.1,0.0
+quit_less,I-90 Seattle to Issaquah,6:00-6:30,14.2,14.1,0.0
+quit_less,I-90 Seattle to Issaquah,6:30-7:00,14.6,14.5,0.0
+quit_less,I-90 Seattle to Issaquah,7:00-7:30,15.8,15.8,0.0
+quit_less,I-90 Seattle to Issaquah,7:30-8:00,16.4,16.3,0.0
+quit_less,I-90 Seattle to Issaquah,8:00-8:30,16.5,16.5,0.0
+quit_less,I-90 Seattle to Issaquah,8:30-9:00,15.7,15.7,0.0
+quit_less,I-90 Seattle to Issaquah,9:00-10:00,14.4,14.4,0.0
+quit_less,I-405 Lynnwood to Bellevue,5:00-6:00,25.5,25.6,0.0
+quit_less,I-405 Lynnwood to Bellevue,6:00-6:30,31.9,32.0,0.0
+quit_less,I-405 Lynnwood to Bellevue,6:30-7:00,35.9,35.8,0.0
+quit_less,I-405 Lynnwood to Bellevue,7:00-7:30,43.7,43.6,0.0
+quit_less,I-405 Lynnwood to Bellevue,7:30-8:00,41.7,41.8,0.0
+quit_less,I-405 Lynnwood to Bellevue,8:00-8:30,42.6,42.7,0.0
+quit_less,I-405 Lynnwood to Bellevue,8:30-9:00,34.1,34.0,0.0
+quit_less,I-405 Lynnwood to Bellevue,9:00-10:00,27.2,27.3,0.0
+quit_less,I-405 Bellevue to Lynnwood,5:00-6:00,16.5,16.5,0.0
+quit_less,I-405 Bellevue to Lynnwood,6:00-6:30,16.5,16.5,0.0
+quit_less,I-405 Bellevue to Lynnwood,6:30-7:00,16.5,16.5,0.0
+quit_less,I-405 Bellevue to Lynnwood,7:00-7:30,16.7,16.7,0.0
+quit_less,I-405 Bellevue to Lynnwood,7:30-8:00,16.8,16.8,0.0
+quit_less,I-405 Bellevue to Lynnwood,8:00-8:30,16.8,16.8,0.0
+quit_less,I-405 Bellevue to Lynnwood,8:30-9:00,16.7,16.7,0.0
+quit_less,I-405 Bellevue to Lynnwood,9:00-10:00,16.6,16.6,0.0
+quit_less,I-405 Tukwila to Bellevue,5:00-6:00,24.1,24.2,0.0
+quit_less,I-405 Tukwila to Bellevue,6:00-6:30,29.3,29.4,0.0
+quit_less,I-405 Tukwila to Bellevue,6:30-7:00,31.7,31.9,0.0
+quit_less,I-405 Tukwila to Bellevue,7:00-7:30,39.3,41.1,0.0
+quit_less,I-405 Tukwila to Bellevue,7:30-8:00,38.0,39.8,0.0
+quit_less,I-405 Tukwila to Bellevue,8:00-8:30,35.8,35.6,0.0
+quit_less,I-405 Tukwila to Bellevue,8:30-9:00,28.2,27.6,0.0
+quit_less,I-405 Tukwila to Bellevue,9:00-10:00,22.8,22.8,0.0
+quit_less,I-405 Bellevue to Tukwila,5:00-6:00,13.9,13.9,0.0
+quit_less,I-405 Bellevue to Tukwila,6:00-6:30,15.2,15.3,0.0
+quit_less,I-405 Bellevue to Tukwila,6:30-7:00,16.3,16.5,0.0
+quit_less,I-405 Bellevue to Tukwila,7:00-7:30,18.1,18.2,0.0
+quit_less,I-405 Bellevue to Tukwila,7:30-8:00,18.6,18.7,0.0
+quit_less,I-405 Bellevue to Tukwila,8:00-8:30,19.2,19.4,0.0
+quit_less,I-405 Bellevue to Tukwila,8:30-9:00,17.9,17.9,0.0
+quit_less,I-405 Bellevue to Tukwila,9:00-10:00,15.6,15.7,0.0
+quit_less,SR 520 Redmond to Seattle,5:00-6:00,12.5,12.5,0.0
+quit_less,SR 520 Redmond to Seattle,6:00-6:30,12.5,12.5,0.0
+quit_less,SR 520 Redmond to Seattle,6:30-7:00,12.5,12.5,0.0
+quit_less,SR 520 Redmond to Seattle,7:00-7:30,12.5,12.5,0.0
+quit_less,SR 520 Redmond to Seattle,7:30-8:00,12.6,12.6,0.0
+quit_less,SR 520 Redmond to Seattle,8:00-8:30,12.6,12.6,0.0
+quit_less,SR 520 Redmond to Seattle,8:30-9:00,12.6,12.6,0.0
+quit_less,SR 520 Redmond to Seattle,9:00-10:00,12.5,12.5,0.0
+quit_less,SR 520 Seattle to Redmond,5:00-6:00,12.3,12.3,0.0
+quit_less,SR 520 Seattle to Redmond,6:00-6:30,12.3,12.3,0.0
+quit_less,SR 520 Seattle to Redmond,6:30-7:00,12.3,12.3,0.0
+quit_less,SR 520 Seattle to Redmond,7:00-7:30,12.4,12.4,0.0
+quit_less,SR 520 Seattle to Redmond,7:30-8:00,12.4,12.4,0.0
+quit_less,SR 520 Seattle to Redmond,8:00-8:30,12.5,12.5,0.0
+quit_less,SR 520 Seattle to Redmond,8:30-9:00,12.4,12.4,0.0
+quit_less,SR 520 Seattle to Redmond,9:00-10:00,12.3,12.3,0.0
+quit_more,I-5 Federal Way to Seattle,5:00-6:00,35.3,30.0,6.32
+quit_more,I-5 Federal Way to Seattle,6:00-6:30,42.9,34.8,10.12
+quit_more,I-5 Federal Way to Seattle,6:30-7:00,46.4,36.3,12.54
+quit_more,I-5 Federal Way to Seattle,7:00-7:30,57.9,45.7,15.16
+quit_more,I-5 Federal Way to Seattle,7:30-8:00,52.8,40.1,17.12
+quit_more,I-5 Federal Way to Seattle,8:00-8:30,50.5,37.1,18.41
+quit_more,I-5 Federal Way to Seattle,8:30-9:00,39.0,28.5,18.36
+quit_more,I-5 Federal Way to Seattle,9:00-10:00,34.0,25.2,15.38
+quit_more,I-5 Everett to Seattle,5:00-6:00,37.5,34.7,3.71
+quit_more,I-5 Everett to Seattle,6:00-6:30,45.0,39.2,7.64
+quit_more,I-5 Everett to Seattle,6:30-7:00,50.8,42.8,10.31
+quit_more,I-5 Everett to Seattle,7:00-7:30,57.4,47.7,12.68
+quit_more,I-5 Everett to Seattle,7:30-8:00,57.7,46.1,14.51
+quit_more,I-5 Everett to Seattle,8:00-8:30,55.7,44.8,15.4
+quit_more,I-5 Everett to Seattle,8:30-9:00,44.9,37.0,14.78
+quit_more,I-5 Everett to Seattle,9:00-10:00,35.2,30.2,11.24
+quit_more,I-5 Seattle to Everett,5:00-6:00,27.6,27.5,0.0
+quit_more,I-5 Seattle to Everett,6:00-6:30,28.3,28.1,0.0
+quit_more,I-5 Seattle to Everett,6:30-7:00,29.7,29.4,0.0
+quit_more,I-5 Seattle to Everett,7:00-7:30,32.0,31.7,0.0
+quit_more,I-5 Seattle to Everett,7:30-8:00,32.3,32.0,0.0
+quit_more,I-5 Seattle to Everett,8:00-8:30,31.9,31.6,0.0
+quit_more,I-5 Seattle to Everett,8:30-9:00,29.7,29.4,0.0
+quit_more,I-5 Seattle to Everett,9:00-10:00,27.7,27.6,0.0
+quit_more,I-5 Seattle to Federal Way,5:00-6:00,22.0,22.0,0.0
+quit_more,I-5 Seattle to Federal Way,6:00-6:30,22.0,22.0,0.0
+quit_more,I-5 Seattle to Federal Way,6:30-7:00,22.1,22.1,0.0
+quit_more,I-5 Seattle to Federal Way,7:00-7:30,22.2,22.2,0.0
+quit_more,I-5 Seattle to Federal Way,7:30-8:00,22.3,22.3,0.0
+quit_more,I-5 Seattle to Federal Way,8:00-8:30,22.3,22.3,0.0
+quit_more,I-5 Seattle to Federal Way,8:30-9:00,22.2,22.2,0.0
+quit_more,I-5 Seattle to Federal Way,9:00-10:00,22.1,22.1,0.0
+quit_more,I-90 Issaquah to Seattle,5:00-6:00,13.8,13.8,0.38
+quit_more,I-90 Issaquah to Seattle,6:00-6:30,14.1,14.0,0.9
+quit_more,I-90 Issaquah to Seattle,6:30-7:00,16.1,15.3,2.09
+quit_more,I-90 Issaquah to Seattle,7:00-7:30,21.5,19.3,3.47
+quit_more,I-90 Issaquah to Seattle,7:30-8:00,23.9,20.9,4.78
+quit_more,I-90 Issaquah to Seattle,8:00-8:30,23.7,20.0,5.66
+quit_more,I-90 Issaquah to Seattle,8:30-9:00,19.5,16.8,5.82
+quit_more,I-90 Issaquah to Seattle,9:00-10:00,15.3,14.3,4.39
+quit_more,I-90 Seattle to Issaquah,5:00-6:00,14.1,14.1,0.0
+quit_more,I-90 Seattle to Issaquah,6:00-6:30,14.2,14.1,0.0
+quit_more,I-90 Seattle to Issaquah,6:30-7:00,14.6,14.5,0.0
+quit_more,I-90 Seattle to Issaquah,7:00-7:30,15.8,15.8,0.0
+quit_more,I-90 Seattle to Issaquah,7:30-8:00,16.4,16.3,0.0
+quit_more,I-90 Seattle to Issaquah,8:00-8:30,16.5,16.6,0.0
+quit_more,I-90 Seattle to Issaquah,8:30-9:00,15.7,15.7,0.0
+quit_more,I-90 Seattle to Issaquah,9:00-10:00,14.4,14.4,0.0
+quit_more,I-405 Lynnwood to Bellevue,5:00-6:00,25.5,25.4,0.0
+quit_more,I-405 Lynnwood to Bellevue,6:00-6:30,31.9,31.9,0.0
+quit_more,I-405 Lynnwood to Bellevue,6:30-7:00,35.9,35.8,0.0
+quit_more,I-405 Lynnwood to Bellevue,7:00-7:30,43.7,43.6,0.0
+quit_more,I-405 Lynnwood to Bellevue,7:30-8:00,41.7,41.6,0.0
+quit_more,I-405 Lynnwood to Bellevue,8:00-8:30,42.6,42.6,0.0
+quit_more,I-405 Lynnwood to Bellevue,8:30-9:00,34.1,34.0,0.0
+quit_more,I-405 Lynnwood to Bellevue,9:00-10:00,27.2,27.1,0.0
+quit_more,I-405 Bellevue to Lynnwood,5:00-6:00,16.5,16.5,0.0
+quit_more,I-405 Bellevue to Lynnwood,6:00-6:30,16.5,16.5,0.0
+quit_more,I-405 Bellevue to Lynnwood,6:30-7:00,16.5,16.5,0.0
+quit_more,I-405 Bellevue to Lynnwood,7:00-7:30,16.7,16.7,0.0
+quit_more,I-405 Bellevue to Lynnwood,7:30-8:00,16.8,16.8,0.0
+quit_more,I-405 Bellevue to Lynnwood,8:00-8:30,16.8,16.8,0.0
+quit_more,I-405 Bellevue to Lynnwood,8:30-9:00,16.7,16.7,0.0
+quit_more,I-405 Bellevue to Lynnwood,9:00-10:00,16.6,16.6,0.0
+quit_more,I-405 Tukwila to Bellevue,5:00-6:00,24.1,24.1,0.0
+quit_more,I-405 Tukwila to Bellevue,6:00-6:30,29.3,29.4,0.0
+quit_more,I-405 Tukwila to Bellevue,6:30-7:00,31.7,32.0,0.0
+quit_more,I-405 Tukwila to Bellevue,7:00-7:30,39.3,40.2,0.0
+quit_more,I-405 Tukwila to Bellevue,7:30-8:00,38.0,39.0,0.0
+quit_more,I-405 Tukwila to Bellevue,8:00-8:30,35.8,37.3,0.0
+quit_more,I-405 Tukwila to Bellevue,8:30-9:00,28.2,28.9,0.0
+quit_more,I-405 Tukwila to Bellevue,9:00-10:00,22.8,22.9,0.0
+quit_more,I-405 Bellevue to Tukwila,5:00-6:00,13.9,13.9,0.0
+quit_more,I-405 Bellevue to Tukwila,6:00-6:30,15.2,15.3,0.0
+quit_more,I-405 Bellevue to Tukwila,6:30-7:00,16.3,16.4,0.0
+quit_more,I-405 Bellevue to Tukwila,7:00-7:30,18.1,18.1,0.0
+quit_more,I-405 Bellevue to Tukwila,7:30-8:00,18.6,18.6,0.0
+quit_more,I-405 Bellevue to Tukwila,8:00-8:30,19.2,19.2,0.0
+quit_more,I-405 Bellevue to Tukwila,8:30-9:00,17.9,17.8,0.0
+quit_more,I-405 Bellevue to Tukwila,9:00-10:00,15.6,15.6,0.0
+quit_more,SR 520 Redmond to Seattle,5:00-6:00,12.5,12.5,0.0
+quit_more,SR 520 Redmond to Seattle,6:00-6:30,12.5,12.5,0.0
+quit_more,SR 520 Redmond to Seattle,6:30-7:00,12.5,12.5,0.0
+quit_more,SR 520 Redmond to Seattle,7:00-7:30,12.5,12.5,0.0
+quit_more,SR 520 Redmond to Seattle,7:30-8:00,12.6,12.6,0.0
+quit_more,SR 520 Redmond to Seattle,8:00-8:30,12.6,12.6,0.0
+quit_more,SR 520 Redmond to Seattle,8:30-9:00,12.6,12.6,0.0
+quit_more,SR 520 Redmond to Seattle,9:00-10:00,12.5,12.5,0.0
+quit_more,SR 520 Seattle to Redmond,5:00-6:00,12.3,12.3,0.0
+quit_more,SR 520 Seattle to Redmond,6:00-6:30,12.3,12.3,0.0
+quit_more,SR 520 Seattle to Redmond,6:30-7:00,12.3,12.3,0.0
+quit_more,SR 520 Seattle to Redmond,7:00-7:30,12.4,12.4,0.0
+quit_more,SR 520 Seattle to Redmond,7:30-8:00,12.4,12.4,0.0
+quit_more,SR 520 Seattle to Redmond,8:00-8:30,12.5,12.5,0.0
+quit_more,SR 520 Seattle to Redmond,8:30-9:00,12.4,12.4,0.0
+quit_more,SR 520 Seattle to Redmond,9:00-10:00,12.3,12.3,0.0
+toll100_fullweight,I-5 Federal Way to Seattle,5:00-6:00,35.2,25.1,6.32
+toll100_fullweight,I-5 Federal Way to Seattle,6:00-6:30,42.7,27.4,10.12
+toll100_fullweight,I-5 Federal Way to Seattle,6:30-7:00,46.2,27.1,12.54
+toll100_fullweight,I-5 Federal Way to Seattle,7:00-7:30,58.1,34.9,15.16
+toll100_fullweight,I-5 Federal Way to Seattle,7:30-8:00,52.7,30.4,17.12
+toll100_fullweight,I-5 Federal Way to Seattle,8:00-8:30,50.8,27.3,18.41
+toll100_fullweight,I-5 Federal Way to Seattle,8:30-9:00,39.1,24.5,18.36
+toll100_fullweight,I-5 Federal Way to Seattle,9:00-10:00,34.3,23.1,15.38
+toll100_fullweight,I-5 Everett to Seattle,5:00-6:00,36.4,31.0,3.71
+toll100_fullweight,I-5 Everett to Seattle,6:00-6:30,43.2,32.0,7.64
+toll100_fullweight,I-5 Everett to Seattle,6:30-7:00,49.0,33.3,10.31
+toll100_fullweight,I-5 Everett to Seattle,7:00-7:30,55.6,37.4,12.68
+toll100_fullweight,I-5 Everett to Seattle,7:30-8:00,55.4,36.2,14.51
+toll100_fullweight,I-5 Everett to Seattle,8:00-8:30,53.0,34.5,15.4
+toll100_fullweight,I-5 Everett to Seattle,8:30-9:00,43.0,29.6,14.78
+toll100_fullweight,I-5 Everett to Seattle,9:00-10:00,34.1,27.1,11.24
+toll100_fullweight,I-5 Seattle to Everett,5:00-6:00,27.4,27.3,0.0
+toll100_fullweight,I-5 Seattle to Everett,6:00-6:30,27.8,27.6,0.0
+toll100_fullweight,I-5 Seattle to Everett,6:30-7:00,28.7,28.3,0.0
+toll100_fullweight,I-5 Seattle to Everett,7:00-7:30,30.3,29.9,0.0
+toll100_fullweight,I-5 Seattle to Everett,7:30-8:00,30.7,30.0,0.0
+toll100_fullweight,I-5 Seattle to Everett,8:00-8:30,30.4,29.8,0.0
+toll100_fullweight,I-5 Seattle to Everett,8:30-9:00,28.8,28.4,0.0
+toll100_fullweight,I-5 Seattle to Everett,9:00-10:00,27.5,27.3,0.0
+toll100_fullweight,I-5 Seattle to Federal Way,5:00-6:00,22.0,22.0,0.0
+toll100_fullweight,I-5 Seattle to Federal Way,6:00-6:30,22.0,22.0,0.0
+toll100_fullweight,I-5 Seattle to Federal Way,6:30-7:00,22.1,22.0,0.0
+toll100_fullweight,I-5 Seattle to Federal Way,7:00-7:30,22.2,22.2,0.0
+toll100_fullweight,I-5 Seattle to Federal Way,7:30-8:00,22.3,22.2,0.0
+toll100_fullweight,I-5 Seattle to Federal Way,8:00-8:30,22.3,22.2,0.0
+toll100_fullweight,I-5 Seattle to Federal Way,8:30-9:00,22.2,22.1,0.0
+toll100_fullweight,I-5 Seattle to Federal Way,9:00-10:00,22.1,22.0,0.0
+toll100_fullweight,I-90 Issaquah to Seattle,5:00-6:00,13.9,13.9,0.38
+toll100_fullweight,I-90 Issaquah to Seattle,6:00-6:30,15.0,14.7,0.9
+toll100_fullweight,I-90 Issaquah to Seattle,6:30-7:00,18.5,16.3,2.09
+toll100_fullweight,I-90 Issaquah to Seattle,7:00-7:30,23.8,19.0,3.47
+toll100_fullweight,I-90 Issaquah to Seattle,7:30-8:00,26.1,19.8,4.78
+toll100_fullweight,I-90 Issaquah to Seattle,8:00-8:30,25.3,18.3,5.66
+toll100_fullweight,I-90 Issaquah to Seattle,8:30-9:00,20.8,15.7,5.82
+toll100_fullweight,I-90 Issaquah to Seattle,9:00-10:00,16.0,14.1,4.39
+toll100_fullweight,I-90 Seattle to Issaquah,5:00-6:00,14.1,14.1,0.0
+toll100_fullweight,I-90 Seattle to Issaquah,6:00-6:30,14.3,14.2,0.0
+toll100_fullweight,I-90 Seattle to Issaquah,6:30-7:00,15.0,14.8,0.0
+toll100_fullweight,I-90 Seattle to Issaquah,7:00-7:30,16.6,16.5,0.0
+toll100_fullweight,I-90 Seattle to Issaquah,7:30-8:00,17.1,17.0,0.0
+toll100_fullweight,I-90 Seattle to Issaquah,8:00-8:30,17.3,17.2,0.0
+toll100_fullweight,I-90 Seattle to Issaquah,8:30-9:00,16.3,16.2,0.0
+toll100_fullweight,I-90 Seattle to Issaquah,9:00-10:00,14.6,14.5,0.0
+toll100_fullweight,I-405 Lynnwood to Bellevue,5:00-6:00,25.4,25.4,0.0
+toll100_fullweight,I-405 Lynnwood to Bellevue,6:00-6:30,31.4,31.4,0.0
+toll100_fullweight,I-405 Lynnwood to Bellevue,6:30-7:00,35.5,35.3,0.0
+toll100_fullweight,I-405 Lynnwood to Bellevue,7:00-7:30,42.0,41.5,0.0
+toll100_fullweight,I-405 Lynnwood to Bellevue,7:30-8:00,40.7,40.7,0.0
+toll100_fullweight,I-405 Lynnwood to Bellevue,8:00-8:30,41.1,42.4,0.0
+toll100_fullweight,I-405 Lynnwood to Bellevue,8:30-9:00,33.0,33.8,0.0
+toll100_fullweight,I-405 Lynnwood to Bellevue,9:00-10:00,25.8,25.9,0.0
+toll100_fullweight,I-405 Bellevue to Lynnwood,5:00-6:00,16.5,16.5,0.0
+toll100_fullweight,I-405 Bellevue to Lynnwood,6:00-6:30,16.5,16.5,0.0
+toll100_fullweight,I-405 Bellevue to Lynnwood,6:30-7:00,16.5,16.5,0.0
+toll100_fullweight,I-405 Bellevue to Lynnwood,7:00-7:30,16.7,16.7,0.0
+toll100_fullweight,I-405 Bellevue to Lynnwood,7:30-8:00,16.8,16.8,0.0
+toll100_fullweight,I-405 Bellevue to Lynnwood,8:00-8:30,16.7,16.7,0.0
+toll100_fullweight,I-405 Bellevue to Lynnwood,8:30-9:00,16.7,16.6,0.0
+toll100_fullweight,I-405 Bellevue to Lynnwood,9:00-10:00,16.5,16.5,0.0
+toll100_fullweight,I-405 Tukwila to Bellevue,5:00-6:00,23.3,23.2,0.0
+toll100_fullweight,I-405 Tukwila to Bellevue,6:00-6:30,27.9,27.7,0.0
+toll100_fullweight,I-405 Tukwila to Bellevue,6:30-7:00,30.4,30.0,0.0
+toll100_fullweight,I-405 Tukwila to Bellevue,7:00-7:30,37.7,39.7,0.0
+toll100_fullweight,I-405 Tukwila to Bellevue,7:30-8:00,37.0,40.1,0.0
+toll100_fullweight,I-405 Tukwila to Bellevue,8:00-8:30,34.7,35.6,0.0
+toll100_fullweight,I-405 Tukwila to Bellevue,8:30-9:00,27.3,26.2,0.0
+toll100_fullweight,I-405 Tukwila to Bellevue,9:00-10:00,21.4,20.5,0.0
+toll100_fullweight,I-405 Bellevue to Tukwila,5:00-6:00,13.3,13.3,0.0
+toll100_fullweight,I-405 Bellevue to Tukwila,6:00-6:30,14.3,14.3,0.0
+toll100_fullweight,I-405 Bellevue to Tukwila,6:30-7:00,15.4,15.5,0.0
+toll100_fullweight,I-405 Bellevue to Tukwila,7:00-7:30,16.7,16.8,0.0
+toll100_fullweight,I-405 Bellevue to Tukwila,7:30-8:00,17.2,17.3,0.0
+toll100_fullweight,I-405 Bellevue to Tukwila,8:00-8:30,17.6,17.8,0.0
+toll100_fullweight,I-405 Bellevue to Tukwila,8:30-9:00,16.5,16.5,0.0
+toll100_fullweight,I-405 Bellevue to Tukwila,9:00-10:00,14.6,14.6,0.0
+toll100_fullweight,SR 520 Redmond to Seattle,5:00-6:00,12.5,12.5,0.0
+toll100_fullweight,SR 520 Redmond to Seattle,6:00-6:30,12.5,12.5,0.0
+toll100_fullweight,SR 520 Redmond to Seattle,6:30-7:00,12.6,12.6,0.0
+toll100_fullweight,SR 520 Redmond to Seattle,7:00-7:30,12.9,12.9,0.0
+toll100_fullweight,SR 520 Redmond to Seattle,7:30-8:00,13.2,13.2,0.0
+toll100_fullweight,SR 520 Redmond to Seattle,8:00-8:30,13.5,13.6,0.0
+toll100_fullweight,SR 520 Redmond to Seattle,8:30-9:00,13.1,13.3,0.0
+toll100_fullweight,SR 520 Redmond to Seattle,9:00-10:00,12.6,12.7,0.0
+toll100_fullweight,SR 520 Seattle to Redmond,5:00-6:00,12.3,12.3,0.0
+toll100_fullweight,SR 520 Seattle to Redmond,6:00-6:30,12.3,12.3,0.0
+toll100_fullweight,SR 520 Seattle to Redmond,6:30-7:00,12.3,12.3,0.0
+toll100_fullweight,SR 520 Seattle to Redmond,7:00-7:30,12.4,12.4,0.0
+toll100_fullweight,SR 520 Seattle to Redmond,7:30-8:00,12.6,12.6,0.0
+toll100_fullweight,SR 520 Seattle to Redmond,8:00-8:30,12.7,12.7,0.0
+toll100_fullweight,SR 520 Seattle to Redmond,8:30-9:00,12.5,12.5,0.0
+toll100_fullweight,SR 520 Seattle to Redmond,9:00-10:00,12.3,12.3,0.0
+toll100_sharp,I-5 Federal Way to Seattle,5:00-6:00,32.3,26.7,6.32
+toll100_sharp,I-5 Federal Way to Seattle,6:00-6:30,40.8,32.3,10.12
+toll100_sharp,I-5 Federal Way to Seattle,6:30-7:00,44.3,34.4,12.54
+toll100_sharp,I-5 Federal Way to Seattle,7:00-7:30,58.6,44.9,15.16
+toll100_sharp,I-5 Federal Way to Seattle,7:30-8:00,54.9,37.9,17.12
+toll100_sharp,I-5 Federal Way to Seattle,8:00-8:30,51.3,35.2,18.41
+toll100_sharp,I-5 Federal Way to Seattle,8:30-9:00,33.1,24.0,18.36
+toll100_sharp,I-5 Federal Way to Seattle,9:00-10:00,29.3,22.4,15.38
+toll100_sharp,I-5 Everett to Seattle,5:00-6:00,32.7,30.0,3.71
+toll100_sharp,I-5 Everett to Seattle,6:00-6:30,40.1,34.1,7.64
+toll100_sharp,I-5 Everett to Seattle,6:30-7:00,45.1,37.1,10.31
+toll100_sharp,I-5 Everett to Seattle,7:00-7:30,50.0,44.9,12.68
+toll100_sharp,I-5 Everett to Seattle,7:30-8:00,56.2,49.3,14.51
+toll100_sharp,I-5 Everett to Seattle,8:00-8:30,58.7,42.2,15.4
+toll100_sharp,I-5 Everett to Seattle,8:30-9:00,42.2,31.9,14.78
+toll100_sharp,I-5 Everett to Seattle,9:00-10:00,31.0,27.4,11.24
+toll100_sharp,I-5 Seattle to Everett,5:00-6:00,27.2,27.2,0.0
+toll100_sharp,I-5 Seattle to Everett,6:00-6:30,27.5,27.4,0.0
+toll100_sharp,I-5 Seattle to Everett,6:30-7:00,28.5,28.4,0.0
+toll100_sharp,I-5 Seattle to Everett,7:00-7:30,30.1,30.0,0.0
+toll100_sharp,I-5 Seattle to Everett,7:30-8:00,30.5,30.2,0.0
+toll100_sharp,I-5 Seattle to Everett,8:00-8:30,30.2,30.1,0.0
+toll100_sharp,I-5 Seattle to Everett,8:30-9:00,28.0,27.8,0.0
+toll100_sharp,I-5 Seattle to Everett,9:00-10:00,27.2,27.2,0.0
+toll100_sharp,I-5 Seattle to Federal Way,5:00-6:00,22.0,22.0,0.0
+toll100_sharp,I-5 Seattle to Federal Way,6:00-6:30,22.0,22.0,0.0
+toll100_sharp,I-5 Seattle to Federal Way,6:30-7:00,22.0,22.0,0.0
+toll100_sharp,I-5 Seattle to Federal Way,7:00-7:30,22.2,22.2,0.0
+toll100_sharp,I-5 Seattle to Federal Way,7:30-8:00,22.3,22.3,0.0
+toll100_sharp,I-5 Seattle to Federal Way,8:00-8:30,22.3,22.3,0.0
+toll100_sharp,I-5 Seattle to Federal Way,8:30-9:00,22.2,22.1,0.0
+toll100_sharp,I-5 Seattle to Federal Way,9:00-10:00,22.0,22.0,0.0
+toll100_sharp,I-90 Issaquah to Seattle,5:00-6:00,13.8,13.8,0.38
+toll100_sharp,I-90 Issaquah to Seattle,6:00-6:30,13.8,13.8,0.9
+toll100_sharp,I-90 Issaquah to Seattle,6:30-7:00,14.3,14.0,2.09
+toll100_sharp,I-90 Issaquah to Seattle,7:00-7:30,19.5,17.0,3.47
+toll100_sharp,I-90 Issaquah to Seattle,7:30-8:00,21.6,18.9,4.78
+toll100_sharp,I-90 Issaquah to Seattle,8:00-8:30,21.1,18.1,5.66
+toll100_sharp,I-90 Issaquah to Seattle,8:30-9:00,17.1,15.4,5.82
+toll100_sharp,I-90 Issaquah to Seattle,9:00-10:00,14.2,13.8,4.39
+toll100_sharp,I-90 Seattle to Issaquah,5:00-6:00,14.1,14.1,0.0
+toll100_sharp,I-90 Seattle to Issaquah,6:00-6:30,14.1,14.1,0.0
+toll100_sharp,I-90 Seattle to Issaquah,6:30-7:00,14.1,14.1,0.0
+toll100_sharp,I-90 Seattle to Issaquah,7:00-7:30,15.0,14.9,0.0
+toll100_sharp,I-90 Seattle to Issaquah,7:30-8:00,15.4,15.4,0.0
+toll100_sharp,I-90 Seattle to Issaquah,8:00-8:30,15.6,15.6,0.0
+toll100_sharp,I-90 Seattle to Issaquah,8:30-9:00,14.8,14.8,0.0
+toll100_sharp,I-90 Seattle to Issaquah,9:00-10:00,14.1,14.1,0.0
+toll100_sharp,I-405 Lynnwood to Bellevue,5:00-6:00,22.7,22.7,0.0
+toll100_sharp,I-405 Lynnwood to Bellevue,6:00-6:30,28.7,28.6,0.0
+toll100_sharp,I-405 Lynnwood to Bellevue,6:30-7:00,34.2,33.0,0.0
+toll100_sharp,I-405 Lynnwood to Bellevue,7:00-7:30,39.6,36.3,0.0
+toll100_sharp,I-405 Lynnwood to Bellevue,7:30-8:00,36.8,39.8,0.0
+toll100_sharp,I-405 Lynnwood to Bellevue,8:00-8:30,35.3,46.1,0.0
+toll100_sharp,I-405 Lynnwood to Bellevue,8:30-9:00,29.1,30.7,0.0
+toll100_sharp,I-405 Lynnwood to Bellevue,9:00-10:00,21.5,20.7,0.0
+toll100_sharp,I-405 Bellevue to Lynnwood,5:00-6:00,16.5,16.5,0.0
+toll100_sharp,I-405 Bellevue to Lynnwood,6:00-6:30,16.5,16.5,0.0
+toll100_sharp,I-405 Bellevue to Lynnwood,6:30-7:00,16.5,16.5,0.0
+toll100_sharp,I-405 Bellevue to Lynnwood,7:00-7:30,16.6,16.6,0.0
+toll100_sharp,I-405 Bellevue to Lynnwood,7:30-8:00,16.8,16.8,0.0
+toll100_sharp,I-405 Bellevue to Lynnwood,8:00-8:30,16.7,16.7,0.0
+toll100_sharp,I-405 Bellevue to Lynnwood,8:30-9:00,16.6,16.5,0.0
+toll100_sharp,I-405 Bellevue to Lynnwood,9:00-10:00,16.5,16.5,0.0
+toll100_sharp,I-405 Tukwila to Bellevue,5:00-6:00,18.6,18.6,0.0
+toll100_sharp,I-405 Tukwila to Bellevue,6:00-6:30,23.4,23.3,0.0
+toll100_sharp,I-405 Tukwila to Bellevue,6:30-7:00,26.3,25.9,0.0
+toll100_sharp,I-405 Tukwila to Bellevue,7:00-7:30,33.5,35.1,0.0
+toll100_sharp,I-405 Tukwila to Bellevue,7:30-8:00,32.1,36.3,0.0
+toll100_sharp,I-405 Tukwila to Bellevue,8:00-8:30,27.8,29.7,0.0
+toll100_sharp,I-405 Tukwila to Bellevue,8:30-9:00,20.6,20.3,0.0
+toll100_sharp,I-405 Tukwila to Bellevue,9:00-10:00,15.6,15.5,0.0
+toll100_sharp,I-405 Bellevue to Tukwila,5:00-6:00,12.9,12.9,0.0
+toll100_sharp,I-405 Bellevue to Tukwila,6:00-6:30,13.4,13.5,0.0
+toll100_sharp,I-405 Bellevue to Tukwila,6:30-7:00,14.3,14.4,0.0
+toll100_sharp,I-405 Bellevue to Tukwila,7:00-7:30,15.9,15.7,0.0
+toll100_sharp,I-405 Bellevue to Tukwila,7:30-8:00,16.9,17.1,0.0
+toll100_sharp,I-405 Bellevue to Tukwila,8:00-8:30,17.2,18.1,0.0
+toll100_sharp,I-405 Bellevue to Tukwila,8:30-9:00,15.9,16.0,0.0
+toll100_sharp,I-405 Bellevue to Tukwila,9:00-10:00,13.7,13.7,0.0
+toll100_sharp,SR 520 Redmond to Seattle,5:00-6:00,12.5,12.5,0.0
+toll100_sharp,SR 520 Redmond to Seattle,6:00-6:30,12.5,12.5,0.0
+toll100_sharp,SR 520 Redmond to Seattle,6:30-7:00,12.5,12.5,0.0
+toll100_sharp,SR 520 Redmond to Seattle,7:00-7:30,12.5,12.5,0.0
+toll100_sharp,SR 520 Redmond to Seattle,7:30-8:00,12.5,12.5,0.0
+toll100_sharp,SR 520 Redmond to Seattle,8:00-8:30,12.5,12.6,0.0
+toll100_sharp,SR 520 Redmond to Seattle,8:30-9:00,12.5,12.5,0.0
+toll100_sharp,SR 520 Redmond to Seattle,9:00-10:00,12.5,12.5,0.0
+toll100_sharp,SR 520 Seattle to Redmond,5:00-6:00,12.3,12.3,0.0
+toll100_sharp,SR 520 Seattle to Redmond,6:00-6:30,12.3,12.3,0.0
+toll100_sharp,SR 520 Seattle to Redmond,6:30-7:00,12.3,12.3,0.0
+toll100_sharp,SR 520 Seattle to Redmond,7:00-7:30,12.3,12.3,0.0
+toll100_sharp,SR 520 Seattle to Redmond,7:30-8:00,12.3,12.3,0.0
+toll100_sharp,SR 520 Seattle to Redmond,8:00-8:30,12.4,12.4,0.0
+toll100_sharp,SR 520 Seattle to Redmond,8:30-9:00,12.3,12.3,0.0
+toll100_sharp,SR 520 Seattle to Redmond,9:00-10:00,12.3,12.3,0.0
+two_toll100,I-5 Federal Way to Seattle,5:00-6:00,35.8,30.5,6.32
+two_toll100,I-5 Federal Way to Seattle,6:00-6:30,44.2,36.2,10.12
+two_toll100,I-5 Federal Way to Seattle,6:30-7:00,46.8,37.0,12.54
+two_toll100,I-5 Federal Way to Seattle,7:00-7:30,58.4,46.3,15.16
+two_toll100,I-5 Federal Way to Seattle,7:30-8:00,53.7,41.2,17.12
+two_toll100,I-5 Federal Way to Seattle,8:00-8:30,51.0,37.7,18.41
+two_toll100,I-5 Federal Way to Seattle,8:30-9:00,40.0,29.3,18.36
+two_toll100,I-5 Federal Way to Seattle,9:00-10:00,35.4,26.3,15.38
+two_toll100,I-5 Everett to Seattle,5:00-6:00,36.6,33.8,3.71
+two_toll100,I-5 Everett to Seattle,6:00-6:30,43.3,37.6,7.64
+two_toll100,I-5 Everett to Seattle,6:30-7:00,49.3,41.1,10.31
+two_toll100,I-5 Everett to Seattle,7:00-7:30,55.7,46.1,12.68
+two_toll100,I-5 Everett to Seattle,7:30-8:00,55.1,44.7,14.51
+two_toll100,I-5 Everett to Seattle,8:00-8:30,52.9,42.6,15.4
+two_toll100,I-5 Everett to Seattle,8:30-9:00,43.9,35.7,14.78
+two_toll100,I-5 Everett to Seattle,9:00-10:00,34.8,30.0,11.24
+two_toll100,I-5 Seattle to Everett,5:00-6:00,27.5,27.4,0.0
+two_toll100,I-5 Seattle to Everett,6:00-6:30,28.0,27.9,0.0
+two_toll100,I-5 Seattle to Everett,6:30-7:00,29.0,28.8,0.0
+two_toll100,I-5 Seattle to Everett,7:00-7:30,30.5,30.3,0.0
+two_toll100,I-5 Seattle to Everett,7:30-8:00,30.9,30.6,0.0
+two_toll100,I-5 Seattle to Everett,8:00-8:30,30.5,30.2,0.0
+two_toll100,I-5 Seattle to Everett,8:30-9:00,28.9,28.7,0.0
+two_toll100,I-5 Seattle to Everett,9:00-10:00,27.6,27.5,0.0
+two_toll100,I-5 Seattle to Federal Way,5:00-6:00,22.0,22.0,0.0
+two_toll100,I-5 Seattle to Federal Way,6:00-6:30,22.0,22.0,0.0
+two_toll100,I-5 Seattle to Federal Way,6:30-7:00,22.1,22.0,0.0
+two_toll100,I-5 Seattle to Federal Way,7:00-7:30,22.2,22.2,0.0
+two_toll100,I-5 Seattle to Federal Way,7:30-8:00,22.3,22.3,0.0
+two_toll100,I-5 Seattle to Federal Way,8:00-8:30,22.3,22.3,0.0
+two_toll100,I-5 Seattle to Federal Way,8:30-9:00,22.2,22.2,0.0
+two_toll100,I-5 Seattle to Federal Way,9:00-10:00,22.1,22.1,0.0
+two_toll100,I-90 Issaquah to Seattle,5:00-6:00,13.9,13.9,0.38
+two_toll100,I-90 Issaquah to Seattle,6:00-6:30,14.8,14.6,0.9
+two_toll100,I-90 Issaquah to Seattle,6:30-7:00,17.4,16.4,2.09
+two_toll100,I-90 Issaquah to Seattle,7:00-7:30,21.9,19.6,3.47
+two_toll100,I-90 Issaquah to Seattle,7:30-8:00,24.1,20.9,4.78
+two_toll100,I-90 Issaquah to Seattle,8:00-8:30,23.3,19.9,5.66
+two_toll100,I-90 Issaquah to Seattle,8:30-9:00,19.5,16.9,5.82
+two_toll100,I-90 Issaquah to Seattle,9:00-10:00,15.6,14.6,4.39
+two_toll100,I-90 Seattle to Issaquah,5:00-6:00,14.1,14.1,0.0
+two_toll100,I-90 Seattle to Issaquah,6:00-6:30,14.2,14.2,0.0
+two_toll100,I-90 Seattle to Issaquah,6:30-7:00,14.8,14.7,0.0
+two_toll100,I-90 Seattle to Issaquah,7:00-7:30,16.0,16.0,0.0
+two_toll100,I-90 Seattle to Issaquah,7:30-8:00,16.4,16.4,0.0
+two_toll100,I-90 Seattle to Issaquah,8:00-8:30,16.7,16.6,0.0
+two_toll100,I-90 Seattle to Issaquah,8:30-9:00,15.7,15.7,0.0
+two_toll100,I-90 Seattle to Issaquah,9:00-10:00,14.4,14.4,0.0
+two_toll100,I-405 Lynnwood to Bellevue,5:00-6:00,23.9,23.9,0.0
+two_toll100,I-405 Lynnwood to Bellevue,6:00-6:30,30.4,30.4,0.0
+two_toll100,I-405 Lynnwood to Bellevue,6:30-7:00,34.8,34.8,0.0
+two_toll100,I-405 Lynnwood to Bellevue,7:00-7:30,42.1,42.2,0.0
+two_toll100,I-405 Lynnwood to Bellevue,7:30-8:00,40.9,40.9,0.0
+two_toll100,I-405 Lynnwood to Bellevue,8:00-8:30,40.7,40.8,0.0
+two_toll100,I-405 Lynnwood to Bellevue,8:30-9:00,32.8,32.7,0.0
+two_toll100,I-405 Lynnwood to Bellevue,9:00-10:00,25.4,25.4,0.0
+two_toll100,I-405 Bellevue to Lynnwood,5:00-6:00,16.5,16.5,0.0
+two_toll100,I-405 Bellevue to Lynnwood,6:00-6:30,16.5,16.5,0.0
+two_toll100,I-405 Bellevue to Lynnwood,6:30-7:00,16.5,16.5,0.0
+two_toll100,I-405 Bellevue to Lynnwood,7:00-7:30,16.7,16.7,0.0
+two_toll100,I-405 Bellevue to Lynnwood,7:30-8:00,16.7,16.7,0.0
+two_toll100,I-405 Bellevue to Lynnwood,8:00-8:30,16.7,16.8,0.0
+two_toll100,I-405 Bellevue to Lynnwood,8:30-9:00,16.6,16.6,0.0
+two_toll100,I-405 Bellevue to Lynnwood,9:00-10:00,16.5,16.5,0.0
+two_toll100,I-405 Tukwila to Bellevue,5:00-6:00,23.0,23.0,0.0
+two_toll100,I-405 Tukwila to Bellevue,6:00-6:30,27.8,27.9,0.0
+two_toll100,I-405 Tukwila to Bellevue,6:30-7:00,30.4,30.2,0.0
+two_toll100,I-405 Tukwila to Bellevue,7:00-7:30,36.6,35.6,0.0
+two_toll100,I-405 Tukwila to Bellevue,7:30-8:00,36.1,36.1,0.0
+two_toll100,I-405 Tukwila to Bellevue,8:00-8:30,34.0,36.8,0.0
+two_toll100,I-405 Tukwila to Bellevue,8:30-9:00,27.0,28.4,0.0
+two_toll100,I-405 Tukwila to Bellevue,9:00-10:00,21.3,21.3,0.0
+two_toll100,I-405 Bellevue to Tukwila,5:00-6:00,13.2,13.2,0.0
+two_toll100,I-405 Bellevue to Tukwila,6:00-6:30,13.9,13.9,0.0
+two_toll100,I-405 Bellevue to Tukwila,6:30-7:00,15.1,15.2,0.0
+two_toll100,I-405 Bellevue to Tukwila,7:00-7:30,16.6,16.6,0.0
+two_toll100,I-405 Bellevue to Tukwila,7:30-8:00,17.1,17.1,0.0
+two_toll100,I-405 Bellevue to Tukwila,8:00-8:30,17.7,17.6,0.0
+two_toll100,I-405 Bellevue to Tukwila,8:30-9:00,16.3,16.2,0.0
+two_toll100,I-405 Bellevue to Tukwila,9:00-10:00,14.3,14.3,0.0
+two_toll100,SR 520 Redmond to Seattle,5:00-6:00,12.5,12.5,0.0
+two_toll100,SR 520 Redmond to Seattle,6:00-6:30,12.5,12.5,0.0
+two_toll100,SR 520 Redmond to Seattle,6:30-7:00,12.5,12.5,0.0
+two_toll100,SR 520 Redmond to Seattle,7:00-7:30,12.5,12.5,0.0
+two_toll100,SR 520 Redmond to Seattle,7:30-8:00,12.6,12.6,0.0
+two_toll100,SR 520 Redmond to Seattle,8:00-8:30,12.7,12.7,0.0
+two_toll100,SR 520 Redmond to Seattle,8:30-9:00,12.6,12.6,0.0
+two_toll100,SR 520 Redmond to Seattle,9:00-10:00,12.5,12.5,0.0
+two_toll100,SR 520 Seattle to Redmond,5:00-6:00,12.3,12.3,0.0
+two_toll100,SR 520 Seattle to Redmond,6:00-6:30,12.3,12.3,0.0
+two_toll100,SR 520 Seattle to Redmond,6:30-7:00,12.3,12.3,0.0
+two_toll100,SR 520 Seattle to Redmond,7:00-7:30,12.4,12.4,0.0
+two_toll100,SR 520 Seattle to Redmond,7:30-8:00,12.5,12.5,0.0
+two_toll100,SR 520 Seattle to Redmond,8:00-8:30,12.6,12.6,0.0
+two_toll100,SR 520 Seattle to Redmond,8:30-9:00,12.4,12.4,0.0
+two_toll100,SR 520 Seattle to Redmond,9:00-10:00,12.3,12.3,0.0

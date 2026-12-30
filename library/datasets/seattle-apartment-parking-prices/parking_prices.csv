@@ -1,0 +1,81 @@
+parcel,building,kind_of_housing,outcome,price_low,price_high,space,evidence,source_url,source_says,note,looked_up
+0695000215,3016 1st Avenue,market,"parking, no price",,,,search excerpt only,https://www.rentler.com/places-for-rent/wa/seattle/3016-1st-avenue/11212372,Parking Available,,2026-12-28
+8590400790,Bay Ridge Court,market,"parking, no price",,,,search excerpt only,https://www.rentable.co/seattle-wa/bay-ridge-court,,Listings say there are 16 uncovered spaces,2026-12-28
+0656000450,Centennial Tower and Court,market,"parking, no price",,,,search excerpt only,https://www.whereipark.com/best-parking/belltown,,"Parking websites rent spaces here for $225 to $375 a month. That may not be what residents pay, so it isn't used",2026-12-28
+0653000480,Olympus,market,price,220,220,"garage, unassigned",search excerpt only,https://www.apartmentfinder.com/Washington/Seattle-Apartments/Olympus-Apartments,$220 Unassigned Covered Parking,The excerpt doesn't say 'per month',2026-12-28
+0660000040,Via6,market,"parking, no price",,,,listing page read,https://parkchirp.com/facilities/via6-apartments-parking,Non-Resident ($350),"$350 a month is the price for people who don't live there, so it isn't used",2026-12-28
+1977200960,Sequel,market,price,300,300,garage,building or manager page read,https://www.greystar.com/properties/seattle-wa/sequel-apartments,Parking - Garage: 300 monthly,"Electric car space $350. A second 'Parking' line, $350, is listed elsewhere as valet",2026-12-28
+8590900291,Red Cedar,restricted,nothing found,,,,search excerpt only,https://www.seattlehousing.org/properties/red-cedar,,Seattle Housing Authority,2026-12-28
+0696000070,Kaye,market,price,325,475,garage,building or manager page read,https://www.greystar.com/properties/seattle-wa/kaye,Parking - Covered: 325 to 475 monthly,,2026-12-28
+3879900685,921 1st Avenue W,market,price,175,175,"garage, if available",listing page read,https://www.rentable.co/seattle-wa/921-1st-ave-w,Parking If Available: $175,,2026-12-28
+5036300640,2601 W Manor Place,market,nothing found,,,,,,,,2026-12-28
+1990200375,Five 2 Five,market,"parking, no price",,,,listing page read,https://www.rentable.co/seattle-wa/five-2-five-1st-ave-west,Garage - Attached,,2026-12-28
+1794501130,7 Hills,market,"parking, no price",,,,search excerpt only,https://www.apartments.com/1919-queen-anne-ave-n-seattle-wa/rjzbrk3,,Underground garage,2026-12-28
+2925049038,AMLI South Lake Union,market,price,200,270,"garage, reserved",building or manager page read,https://www.amli.com/amli-south-lake-union/floorplans,| Reserved Parking | $200 - $270 | Optional,"Matched by street corner, year and size. Electric car space $255 to $285",2026-12-28
+2467400050,Cascade,market,price,225,225,"garage, unreserved",listing page read,https://www.sunny.com/wa/seattle/cascade-apartments,"Underground garage, $225/month unreserved.",,2026-12-28
+1989200655,Zella,market,price,250,250,garage,listing page read,https://www.sunny.com/wa/seattle/zella,$250 for regular space and $275 for EV space.,Another listing said there was a waiting list,2026-12-28
+5457800296,Kristin Benson Place,restricted,nothing found,,,,search excerpt only,https://plymouthhousing.org/what-we-do/our-buildings/,,"Plymouth Housing, for people who were homeless",2026-12-28
+2925049060,Scandia,market,price,150,150,not stated,search excerpt only,https://www.rentler.com/places-for-rent/wa/seattle/205-summit-ave-e/12267601,Parking: $150.00,"The excerpt doesn't say 'per month', and the listing page is gone",2026-12-28
+7449500005,The Biltmore,market,no parking,,,,search excerpt only,https://edge.apartmentiq.io/seattle-wa/biltmore-apartments,,Street parking only,2026-12-28
+2025049035,Villa Capri,market,price,35,60,surface lot,search excerpt only,https://www.forrent.com/wa/seattle/villa-capri-at-eastlake-seattle/ey041cq,Surface Lot - Parking Fee $35 / mo,Another listing says about $60 for an assigned space,2026-12-28
+6850700316,400 Harvard,market,no parking,,,,listing page read,https://www.apartmentlist.com/wa/seattle/400-harvard--1,"No, 400 Harvard does not offer parking.",Page last updated in September 2021,2026-12-28
+7948300005,Douglas,market,nothing found,,,,,,,,2026-12-28
+6003000310,Beryl,market,"parking, no price",,,,listing page read,https://www.apartmentlist.com/wa/seattle/beryl,Parking,,2026-12-28
+7228500570,East Union,market,price,225,225,garage,search excerpt only,https://www.apartments.com/east-union-seattle-wa/8sbxhc0/,$225 / mo,"Other listings have said $160 and, in an old review, $125",2026-12-28
+2198100005,Cityscape Broadway,market,no parking,,,,building or manager page read,https://www.cityscapebroadway.com/,Parking 0,The assessor calls it congregate housing (small rooms),2026-12-28
+1972200855,Falen,market,price,90,90,"on site, if available",listing page read,https://www.padmapper.com/buildings/p550250/falen-apartments-at-3817-evanston-ave-n-seattle-wa-98103,"Parking available for $90/month, subject to availability",A search excerpt said $100,2026-12-28
+2767604310,Kristine,market,"parking, no price",,,,listing page read,https://www.rentable.co/seattle-wa/5800-22nd-ave-nw,Rent includes on parking spot in garage,"The rent on the page ($1,200) looks years old, so it isn't counted as free parking",2026-12-28
+1825049039,Portofino,market,"parking, no price",,,,listing page read,https://www.sunny.com/wa/seattle/portofino,On-site Parking,,2026-12-28
+1825049044,Velo and Ray,market,price,150,150,"garage, assigned",search excerpt only,https://prd00.essexapartmenthomes.com/apartments/seattle/velo-and-ray/amenities,Assigned Parking Garage spaces for $150 per month,"Two joined buildings, Velo and Ray, rented together. Two spaces end to end cost $225",2026-12-28
+2767700160,The Commons at Ballard,market,price,185,185,"garage, assigned",building or manager page read,https://www.commonsatballard.com/faqs/,$185/month per car.,Listed at 5621 22nd Avenue NW. Matched by name and its 84 homes,2026-12-28
+8033700140,The Hayes on Stone Way,market,"parking, no price",,,,listing page read,https://www.sunny.com/wa/seattle/the-hayes-on-stone-way,On-site Parking,,2026-12-28
+6431500361,EdgePoint,market,"parking, no price",,,,search excerpt only,https://www.trulia.com/building/edgepoint-320-n-85th-st-seattle-wa-98103-2750930589,Parking Lot,Another listing says 'None',2026-12-28
+2768100605,Lagom,market,nothing found,,,,,,,,2026-12-28
+4206900845,201 NE 40th Street,market,"parking, no price",,,,search excerpt only,https://hotpads.com/201-ne-40th-st-seattle-wa-98105-sntege/204/pad,,,2026-12-28
+8823902055,The Barclay,market,"parking, no price",,,,listing page read,https://www.apartmentlist.com/wa/seattle/barclay-apartments-llc,,,2026-12-28
+6746701106,Sunrise Cascade,market,"parking, no price",,,,search excerpt only,https://hotpads.com/sunrise-cascade-seattle-wa-98105-skfdcu/pad,,Small rooms. Underground garage,2026-12-28
+8816400655,Muriel's Landing,market,price,225,225,"garage, limited",building or manager page read,https://www.craigslist.org/view/d/seattle-ho-ho-ho-be-merry-at-muriels/ob1X2AhamwJQHAfm7NfEwD,Garage parking available – $225/month (limited availability),"The building's own advertisement, December 8, 2026. sunny.com says $175",2026-12-28
+9528102640,Eleanor,market,price,125,150,garage,search excerpt only,https://www.sunny.com/wa/seattle/eleanor,Underground parking garage: $125/month,Zillow's excerpt said $150 for an on-site space. The sunny.com page no longer shows a price,2026-12-28
+9528102865,RISE on 67th,market,no parking,,,,listing page read,https://www.apartmentlist.com/wa/seattle/829-ne-67th-st,"No, 829 NE 67th St does not offer parking.",Page last updated in March 2024,2026-12-28
+9528104735,Woodlawn East,market,nothing found,,,,,,,,2026-12-28
+9221400445,Corner 63,market,"parking, no price",,,,listing page read,https://www.sunny.com/wa/seattle/corner-63,On-site Parking,,2026-12-28
+2926049021,The Galleria,market,price,100,125,"surface lot, assigned",search excerpt only,https://www.apartments.com/the-galleria-seattle-wa/qctzxyz/,$125 / mo,ForRent's excerpt says $100,2026-12-28
+1785500003,Broadview,market,"parking, no price",,,,search excerpt only,https://www.zillow.com/apartments/seattle-wa/broadview/5XkPZh,,Parking lot,2026-12-28
+1453602441,Spring Lake,market,"parking, no price",,,,search excerpt only,https://hotpads.com/spring-lake-apartments-seattle-wa-98125-tutajt/pad,,,2026-12-28
+2426039052,Ida Culver House Broadview,restricted,nothing found,,,,search excerpt only,https://www.aplaceformom.com/community/ida-culver-house-broadview-71458,,Senior living,2026-12-28
+1453601380,Solara,market,price,150,150,garage,building or manager page read,https://www.greystar.com/solara-seattle/p_18624,Parking - Garage: 150 monthly,Another listing says $100 to $150,2026-12-28
+3626039001,Leilani,market,"parking, no price",,,,listing page read,https://www.sunny.com/wa/seattle/leilani-on-greenwood,Garage.,A review site says assigned garage parking costs extra,2026-12-28
+4358700230,Courtyard by Marriott Northgate,restricted,nothing found,,,,,,,A hotel,2026-12-28
+2926049409,Modera Northgate,market,price,225,250,"garage, regular",search excerpt only,https://www.forrentuniversity.com/wa/seattle/modera-northgate/wsryhvk,$225 to $250,"Two spaces end to end $350 to $375, off site $150. The PadMapper page we read shows only $375",2026-12-28
+0570000295,Westview,market,price,100,100,surface lot,search excerpt only,https://www.forrentuniversity.com/wa/seattle/westview-apartment-homes/vdtgqfg,$100 / mo,,2026-12-28
+3679400060,The Columbian,market,nothing found,,,,,,,,2026-12-28
+7129304945,Barton Place,restricted,"parking, no price",,,,search excerpt only,https://www.apartmentfinder.com/Washington/Seattle-Apartments/Barton-Place-Apartments,Surface Lot,Seattle Housing Authority,2026-12-28
+3646100480,402 22nd Avenue S,restricted,nothing found,,,,,,,Seattle Housing Authority,2026-12-28
+7132300350,999 Hiawatha,market,"parking, no price",,,,building or manager page read,https://www.999hiawatha.com/,Parking,,2026-12-28
+7319900020,Jefferson Station,market,nothing found,,,,search excerpt only,https://forrent.com/wa/seattle/jefferson-station/szyp847,,,2026-12-28
+3646100390,Jackson,market,"parking, no price",,,,listing page read,https://parking.com/seattle/lot/jackson-apartments,,Public hourly garage on site. ApartmentList says the building doesn't offer parking,2026-12-28
+7548301125,Grand Street Commons,market,"parking, no price",,,,listing page read,https://apartmentlist.com/wa/seattle/grand-street-commons--3,"Yes, Grand Street Commons offers parking.",A manager's reply elsewhere says parking costs extra,2026-12-28
+7579201085,San Juan,market,"parking, no price",,,,search excerpt only,https://www.zillow.com/apartments/seattle-wa-san-juan-5jDzvV,,Parking garage for residents,2026-12-28
+0952006465,Alaska House,restricted,"parking, no price",,,,search excerpt only,https://www.after55.com/wa/seattle/alaska-house-apartments/gkkrlsx,assigned parking,Senior housing with income limits,2026-12-28
+6882300020,Village Green,restricted,nothing found,,,,search excerpt only,https://www.caring.com/senior-living/washington/seattle/village-green-senior-living-west-seattle,,Senior living,2026-12-28
+3278601900,Sgt. Jose Cangas Senior Apartments,restricted,nothing found,,,,,,,Seattle Housing Authority,2026-12-28
+3124049205,Arrowhead Gardens South,restricted,"parking, no price",,,,search excerpt only,https://hotpads.com/arrowhead-gardens-senior-living-seattle-wa-98106-skjb1g/pad,,Senior housing with income limits,2026-12-28
+9297302015,Marq West Seattle,market,"parking, no price",,,,building or manager page read,https://www.marqwestseattle.com/amenities,"Multi-Level, Controlled Access Parking Garage",,2026-12-28
+9276200910,Aegis Living West Seattle,restricted,nothing found,,,,search excerpt only,https://www.aegisliving.com/aegis-of-west-seattle/,,Assisted living,2026-12-28
+8010100270,Admiral Station,market,price,150,175,"garage, assigned",search excerpt only,https://www.apartmentfinder.com/Washington/Seattle-Apartments/Admiral-Station-Apartments-5b9x3zp,$150 - $175,Three listing sites agree,2026-12-28
+7954000005,Mt. Baker Village,restricted,"parking, no price",,,,listing page read,https://www.apartmentlist.com/wa/seattle/mt-baker-village-apartments,"Yes, Mt. Baker Village Apartments offers parking.",Income limits,2026-12-28
+1105000460,The Brighton,restricted,nothing found,,,,search excerpt only,https://www.after55.com/wa/seattle/the-brighton/gr4rv6w,,Senior housing,2026-12-28
+2724049002,Seattle Senior Housing Program,restricted,nothing found,,,,,,,Seattle Housing Authority,2026-12-28
+3319500785,Pratt Park,market,price,150,175,"garage, reserved",building or manager page read,https://www.greystar.com/pratt-park-apartments-seattle-wa/p_22630,Parking - Reserved: 150 to 175 monthly,,2026-12-28
+2224049089,CityLine,market,price,215,225,"garage, reserved",building or manager page read,https://www.udr.com/seattle-apartments/columbia-city/cityline/faq/parking-storage/,$215/month,"$215 for a compact space in one building, $225 in the other. Outdoor space $155 to $160",2026-12-28
+9822000290,Emerson Seattle,market,price,260,260,"garage, reserved",listing page read,https://www.rentable.co/seattle-wa/emerson-seattle,Reserved Garage Parking: $260.00 Monthly due with rent,Another listing's excerpt says $240,2026-12-28
+9822000330,Mason & Main,market,price,275,365,garage,building or manager page read,https://www.greystar.com/mason-main-seattle-wa/p_19143,Parking: 275 to 365 monthly,Two spaces end to end $575 to $610,2026-12-28
+3333001126,Koz at Othello Station,market,no parking,,,,search excerpt only,https://www.apartmentlist.com/wa/seattle/3803-south-warsaw-street,,ApartmentList's excerpt says it doesn't offer parking,2026-12-28
+9297300765,The Edge,market,"parking, no price",,,,search excerpt only,https://www.apartments.com/the-edge-seattle-wa/zw5r1fw/,Surface Lot,,2026-12-28
+3624039128,Westwood Heights,restricted,nothing found,,,,,,,Seattle Housing Authority,2026-12-28
+7621700015,2770 Alki,market,"parking, no price",,,,search excerpt only,https://www.apartmentlist.com/wa/seattle/2770-alki-ave-sw--1,,One listing's excerpt calls a space a courtesy that comes with the lease,2026-12-28
+3438501950,Croft Place Townhomes,restricted,nothing found,,,,search excerpt only,https://affordablehousingonline.com/housing-search/Washington/Seattle/Croft-Place-Townhomes/10043610,,Income limits,2026-12-28
+3124049216,Arrowhead Gardens North,restricted,"parking, no price",,,,search excerpt only,https://hotpads.com/arrowhead-gardens-senior-living-seattle-wa-98106-skjb1g/pad,,Senior housing with income limits,2026-12-28
+0952004280,Forge West Seattle,market,price,150,250,garage,building or manager page read,https://www.greystar.com/forge-west-seattle-seattle-wa/p_14952,Parking - Covered: 150 to 250 monthly,,2026-12-28
+6126600370,The Huxley,market,price,125,180,garage,listing page read,https://apartmentlist.com/wa/seattle/the-huxley,"Underground Garage: $125/month (small), $180/month (large). Garage lot.",,2026-12-28
+0952006275,Junction Central,market,nothing found,,,,search excerpt only,https://www.point2homes.com/US/Apartment-Buildings/WA/Seattle/Junction-Central.html,,,2026-12-28

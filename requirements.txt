@@ -12,6 +12,7 @@ numpy
 pandas
 scipy
 matplotlib
+pymupdf
 pyproj
 pypdf
 shapely

@@ -1,0 +1,10 @@
+highway,commute,time_of_day,wsdot_slow_minutes,queue_slow_minutes,steep_slow_minutes,gradual_slow_minutes
+I-5,Federal Way to Seattle,Morning,225,300,315,360
+I-5,Everett to Seattle,Morning,110,185,195,230
+I-5,Seattle to Everett,Evening,165,160,170,205
+I-5,Seattle to Federal Way,Evening,150,155,170,200
+I-5,Everett to Seattle,Evening,220,195,205,240
+I-405,Lynnwood to Bellevue,Morning,170,235,250,295
+I-405,Tukwila to Bellevue,Morning,280,275,290,345
+I-405,Bellevue to Lynnwood,Evening,155,175,190,225
+I-405,Bellevue to Tukwila,Evening,375,265,285,335

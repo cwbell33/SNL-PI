@@ -1,0 +1,36 @@
+area,year,pay_lots_with_a_monthly_price,average_dollars_a_month,lowest,highest
+Central Seattle,2002,176,176,50,320
+Central Seattle,2004,152,159,13,395
+Central Seattle,2006,160,183,26,307
+Central Seattle,2010,186,191,64,385
+Central Seattle,2013,198,215,40,492
+Central Seattle,2018,170,276,10,403
+Central Seattle,2022,186,271,18,475
+University District,2002,14,82,60,94
+University District,2004,31,70,50,95
+University District,2006,21,79,50,113
+University District,2010,29,107,65,142
+University District,2013,38,130,50,141
+University District,2018,78,149,80,250
+University District,2022,65,177,40,293
+Bellevue,2002,29,113,35,180
+Bellevue,2004,17,99,45,175
+Bellevue,2006,20,125,25,185
+Bellevue,2010,41,157,100,245
+Bellevue,2013,32,173,100,295
+Bellevue,2018,22,200,135,250
+Bellevue,2022,27,222,90,350
+Tacoma,2002,18,69,15,115
+Tacoma,2004,17,88,20,160
+Tacoma,2006,28,63,15,163
+Tacoma,2010,46,96,20,157
+Tacoma,2013,40,74,22,140
+Tacoma,2018,65,96,30,198
+Tacoma,2022,49,107,5,180
+Everett,2002,3,57,35,80
+Everett,2004,10,67,42,90
+Everett,2006,19,60,40,90
+Everett,2010,12,65,35,100
+Everett,2013,16,70,38,100
+Everett,2018,13,64,40,75
+Everett,2022,9,68,50,100

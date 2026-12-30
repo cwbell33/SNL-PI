@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="Manrope, Arial, sans-serif" font-size="13" fill="#101418">
+<rect width="760" height="500" fill="#fff"/>
+<text x="16" y="26" font-size="17" font-weight="700">What Seattle apartment buildings charge for a parking space</text>
+<text x="16" y="47" fill="#4a5560">Dollars per month. Each dot is one of 26 buildings with a posted price. The bar marks the middle.</text>
+<line x1="250.0" x2="250.0" y1="66" y2="426" stroke="#e3e7ea"/><text x="250.0" y="444" text-anchor="middle" fill="#4a5560">$0</text>
+<line x1="356.7" x2="356.7" y1="66" y2="426" stroke="#e3e7ea"/><text x="356.7" y="444" text-anchor="middle" fill="#4a5560">$100</text>
+<line x1="463.3" x2="463.3" y1="66" y2="426" stroke="#e3e7ea"/><text x="463.3" y="444" text-anchor="middle" fill="#4a5560">$200</text>
+<line x1="570.0" x2="570.0" y1="66" y2="426" stroke="#e3e7ea"/><text x="570.0" y="444" text-anchor="middle" fill="#4a5560">$300</text>
+<line x1="676.7" x2="676.7" y1="66" y2="426" stroke="#e3e7ea"/><text x="676.7" y="444" text-anchor="middle" fill="#4a5560">$400</text>
+<text x="16" y="94.0">Downtown and Belltown</text><text x="16" y="110.0" font-size="11" fill="#4a5560">3 of 7 posted a price</text>
+<rect x="568.0" y="81.0" width="4" height="30" rx="2" fill="#101418"/>
+<circle cx="484.7" cy="96.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Olympus: $220</title></circle>
+<circle cx="570.0" cy="96.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Sequel: $300</title></circle>
+<circle cx="676.7" cy="96.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Kaye: $400</title></circle>
+<text x="16" y="138.0">South Lake Union, Queen Anne</text><text x="16" y="154.0" font-size="11" fill="#4a5560">4 of 7 posted a price</text>
+<rect x="493.3" y="125.0" width="4" height="30" rx="2" fill="#101418"/>
+<circle cx="436.7" cy="140.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>921 1st Avenue W: $175</title></circle>
+<circle cx="490.0" cy="140.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Cascade: $225</title></circle>
+<circle cx="500.7" cy="140.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>AMLI South Lake Union: $235</title></circle>
+<circle cx="516.7" cy="140.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Zella: $250</title></circle>
+<text x="16" y="182.0">Capitol Hill and Central Area</text><text x="16" y="198.0" font-size="11" fill="#4a5560">3 of 8 posted a price</text>
+<rect x="408.0" y="169.0" width="4" height="30" rx="2" fill="#101418"/>
+<circle cx="300.7" cy="184.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Villa Capri: $47.5</title></circle>
+<circle cx="410.0" cy="184.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Scandia: $150</title></circle>
+<circle cx="490.0" cy="184.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>East Union: $225</title></circle>
+<text x="16" y="226.0">Ballard, Fremont and Greenwood</text><text x="16" y="242.0" font-size="11" fill="#4a5560">3 of 8 posted a price</text>
+<rect x="408.0" y="213.0" width="4" height="30" rx="2" fill="#101418"/>
+<circle cx="346.0" cy="228.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Falen: $90</title></circle>
+<circle cx="410.0" cy="228.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Velo and Ray: $150</title></circle>
+<circle cx="447.3" cy="228.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>The Commons at Ballard: $185</title></circle>
+<text x="16" y="270.0">University District and Ravenna</text><text x="16" y="286.0" font-size="11" fill="#4a5560">2 of 8 posted a price</text>
+<rect x="441.3" y="257.0" width="4" height="30" rx="2" fill="#101418"/>
+<circle cx="396.7" cy="272.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Eleanor: $137.5</title></circle>
+<circle cx="490.0" cy="272.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Muriel&#x27;s Landing: $225</title></circle>
+<text x="16" y="314.0">Northgate, Lake City and Bitter Lake</text><text x="16" y="330.0" font-size="11" fill="#4a5560">3 of 6 posted a price</text>
+<rect x="408.0" y="301.0" width="4" height="30" rx="2" fill="#101418"/>
+<circle cx="370.0" cy="316.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>The Galleria: $112.5</title></circle>
+<circle cx="410.0" cy="316.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Solara: $150</title></circle>
+<circle cx="503.3" cy="316.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Modera Northgate: $237.5</title></circle>
+<text x="16" y="358.0">Beacon Hill and Rainier Valley</text><text x="16" y="374.0" font-size="11" fill="#4a5560">5 of 11 posted a price</text>
+<rect x="482.7" y="345.0" width="4" height="30" rx="2" fill="#101418"/>
+<circle cx="356.7" cy="360.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Westview: $100</title></circle>
+<circle cx="423.3" cy="360.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Pratt Park: $162.5</title></circle>
+<circle cx="484.7" cy="360.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>CityLine: $220</title></circle>
+<circle cx="527.3" cy="360.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Emerson Seattle: $260</title></circle>
+<circle cx="591.3" cy="360.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Mason &amp; Main: $320</title></circle>
+<text x="16" y="402.0">West Seattle and Delridge</text><text x="16" y="418.0" font-size="11" fill="#4a5560">3 of 8 posted a price</text>
+<rect x="421.3" y="389.0" width="4" height="30" rx="2" fill="#101418"/>
+<circle cx="412.7" cy="404.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>The Huxley: $152.5</title></circle>
+<circle cx="423.3" cy="404.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Admiral Station: $162.5</title></circle>
+<circle cx="463.3" cy="404.0" r="6" fill="#2a78d6" fill-opacity=".9" stroke="#fff" stroke-width="2"><title>Forge West Seattle: $200</title></circle>
+<text x="16" y="472" font-size="11" fill="#4a5560">A random sample of 80 buildings with 20 or more homes; 63 are ordinary apartments. Prices looked up December 28, 2026.</text>
+<text x="16" y="488" font-size="11" fill="#4a5560">Sources: building and rental listing pages; King County Assessor for the list of buildings.</text></svg>

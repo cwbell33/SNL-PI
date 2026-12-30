@@ -1,0 +1,31 @@
+city,company,public_rides_since,who_can_ride,driver,area_sq_mi,area_as_of,airport,who_runs_the_depot,note,source_kind,source_url,page_says
+Phoenix,Waymo,2020-10-08,anyone,none,315,2025,yes,Moove,The source measures about 350 on Waymo's current map,press,https://www.robotaxiatlas.com/phoenix/waymo/,Waymo cited 315 sq mi
+San Francisco Bay Area,Waymo,2024-06-25,anyone,none,260,2025-11,San Jose yes; SFO limited riders,,Date is when the waitlist ended,press,https://www.robotaxiatlas.com/san-francisco/waymo/,the waitlist was removed
+Los Angeles,Waymo,2024-11-12,anyone,none,120,2025-06,no,,Date is when it opened to anyone,press,https://www.robotaxiatlas.com/los-angeles/waymo/,"Waymo has been open to anyone in Los Angeles since Nov 12, 2024"
+Austin,Waymo,2025-03,"anyone, only through Uber",none,,,no,Uber,"Sizes reported from 90 to 140 square miles. Rides may be matched, not requested",company,https://waymo.com/blog/2024/09/waymo-and-uber-expand-partnership/,Uber will provide fleet management services
+Atlanta,Waymo,2025-06-24,"anyone, only through Uber",none,65,2025-06,not listed,Uber,"Paused May 20 to 27, 2026 after a car got stuck in floodwater",press,https://www.robotaxiatlas.com/atlanta/waymo/,65 sq mi
+Miami,Waymo,2026-01-22,anyone since 2026-04-15,none,60,2026-01,announced,Moove,A larger area now appears on Waymo's map; the size is unclear,press,https://www.robotaxiatlas.com/miami/waymo/,"Waymo has been open to everyone in Miami since Apr 15, 2026"
+Dallas,Waymo,2026-02-24,anyone since 2026-08-04,none,50,2026,testing at Love Field,Avis,,press,https://www.robotaxiatlas.com/dallas/waymo/,in about 50 sq mi of the central city
+Houston,Waymo,2026-02-24,anyone since 2026-08-20,none,50,2026-05,not listed,,,press,https://www.robotaxiatlas.com/houston/waymo/,nearly 50 sq mi
+San Antonio,Waymo,2026-02-24,anyone since 2026-10-14,none,,,yes,,Paused April 2026 after a flood incident; restarted September 17,press,https://www.robotaxiatlas.com/san-antonio/waymo/,"open to everyone in San Antonio since Oct 14, 2026"
+Orlando,Waymo,2026-02-24,anyone since 2026-04-15,none,60,2026-04,no,,,press,https://www.robotaxiatlas.com/orlando/waymo/,about 60 sq mi
+Nashville,Waymo,2026-04-07,anyone; also through Lyft,none,60,2026-04,limited riders,Flexdrive (Lyft),,company,https://www.lyft.com/blog/posts/waymo-rides-now-available-on-the-lyft-app-in-nashville,Flexdrive is providing fleet management for Waymo in Nashville
+Denver,Waymo,2026-09-01,people let in gradually,none,60,2026-09,not listed,,,company,https://support.google.com/waymo/answer/9059119?hl=en,Gradually adding riders
+San Diego,Waymo,2026-09-01,anyone since 2026-10-14,none,50,2026-09,announced,Element,Later enlarged,press,https://www.robotaxiatlas.com/san-diego/waymo/,"Waymo has been open to everyone in San Diego since Oct 14, 2026"
+Tampa,Waymo,2026-09-01,anyone since 2026-10-14,none,50,2026-09,not listed,,,press,https://www.robotaxiatlas.com/tampa/waymo/,50 sq mi
+Las Vegas,Waymo,2026-09-14,people let in gradually,none,24,2026-09,limited riders,,,press,https://www.robotaxiatlas.com/las-vegas/waymo/,nearly 24 sq mi
+Las Vegas,Zoox,2025-09-10,anyone,none,,,yes,,"Runs between fixed stops, 6 a.m. to 3 a.m. Charging since August 10, 2026; on Uber since November 16",press,https://www.robotaxiatlas.com/operators/zoox/,Trips run between fixed destinations rather than to any address
+San Francisco,Zoox,2025-11-18,"waitlist, free",none,,,not listed,,State permit does not allow fares,press,https://www.robotaxiatlas.com/operators/zoox/,pilot permits bar fares
+Austin,Tesla,2025-06-22,anyone,none in some cars; a monitor in others,443,2026-11,no,,,press,https://www.robotaxiatlas.com/operators/tesla/,Robotaxi Tracker puts it at about 443 sq mi
+Dallas,Tesla,2026-04-18,anyone,none,,,no,,"Reported sizes conflict, from 31 to 81 square miles",press,https://www.robotaxiatlas.com/operators/tesla/,"Dallas and Houston (both from Apr 18, 2026)"
+Houston,Tesla,2026-04-18,anyone,none,,,no,,"Reported sizes conflict, from 229 to 254 square miles",press,https://www.robotaxiatlas.com/operators/tesla/,"Dallas and Houston (both from Apr 18, 2026)"
+Miami,Tesla,2026-07-03,anyone,none,59,2026-11,no,,,press,https://www.robotaxiatlas.com/operators/tesla/,at about 59 sq mi
+Orlando,Tesla,2026-07-21,anyone,none,,,no,,,press,https://www.robotaxiatlas.com/operators/tesla/,"Orlando and Tampa (Jul 21, 2026)"
+Tampa,Tesla,2026-07-21,anyone,none,,,no,,,press,https://www.robotaxiatlas.com/operators/tesla/,"Orlando and Tampa (Jul 21, 2026)"
+Fort Worth,Tesla,2026-11-02,anyone,none,143,2026-11,no,,,press,https://www.robotaxiatlas.com/operators/tesla/,in a zone of about 143 to 145 sq mi
+San Antonio,Tesla,2026-11-09,anyone,none,274,2026-11,no,,,press,https://www.robotaxiatlas.com/operators/tesla/,in a zone of about 274 sq mi
+San Francisco Bay Area,Tesla,,anyone,a person drives every ride,,,"SFO, with a human driver",,Not driverless. Tesla has no California permit for driverless rides,press,https://www.robotaxiatlas.com/operators/tesla/,A human drives every ride in the Bay Area
+Las Vegas,Motional,2026-03-13,Uber riders who opt in,none since 2026-12-02,,,no,,"Set pickup zones, not the whole city",press,https://electrek.co/2026/12/02/motional-driverless-robotaxi-uber-las-vegas/,"Starting today, Uber riders in the city can be matched with a Motional vehicle"
+Dallas,Avride,2025-12-03,Uber riders may be matched,person behind the wheel,9,2025-12,no,,,company,https://investor.uber.com/news-events/news/press-release-details/2025/Uber-and-Avride-Launch-Robotaxi-Rides-in-Dallas/default.aspx,9 square miles of Dallas
+Atlanta,May Mobility,2025-09-10,Lyft riders may be matched,operator aboard,,,not listed,,"Weekdays, limited hours",press,https://www.robotaxiatlas.com/operators/may-mobility/,It runs Monday to Friday in limited hours
+Seattle,Waymo,,no public rides,person behind the wheel (testing),,,,,Testing since September 2025. A 2026 state bill to allow driverless service did not leave committee,press,https://www.geekwire.com/2026/this-is-way-mo-fun-boxy-baby-blue-ojai-spotted-in-seattle-adding-to-robotaxi-test-fleet/,The measure failed to pass out of committee

@@ -1,0 +1,385 @@
+road,direction,after_period,time,before_vehicles_per_hour,after_vehicles_per_hour
+SR 520,Westbound,March 2012,00:00,356,282
+SR 520,Westbound,March 2012,00:15,332,264
+SR 520,Westbound,March 2012,00:30,275,192
+SR 520,Westbound,March 2012,00:45,234,170
+SR 520,Westbound,March 2012,01:00,186,158
+SR 520,Westbound,March 2012,01:15,178,131
+SR 520,Westbound,March 2012,01:30,163,126
+SR 520,Westbound,March 2012,01:45,135,114
+SR 520,Westbound,March 2012,02:00,134,114
+SR 520,Westbound,March 2012,02:15,144,116
+SR 520,Westbound,March 2012,02:30,153,112
+SR 520,Westbound,March 2012,02:45,114,86
+SR 520,Westbound,March 2012,03:00,87,73
+SR 520,Westbound,March 2012,03:15,105,84
+SR 520,Westbound,March 2012,03:30,127,86
+SR 520,Westbound,March 2012,03:45,127,93
+SR 520,Westbound,March 2012,04:00,124,91
+SR 520,Westbound,March 2012,04:15,161,137
+SR 520,Westbound,March 2012,04:30,245,224
+SR 520,Westbound,March 2012,04:45,333,364
+SR 520,Westbound,March 2012,05:00,413,150
+SR 520,Westbound,March 2012,05:15,592,236
+SR 520,Westbound,March 2012,05:30,1119,492
+SR 520,Westbound,March 2012,05:45,1330,720
+SR 520,Westbound,March 2012,06:00,1503,582
+SR 520,Westbound,March 2012,06:15,2127,931
+SR 520,Westbound,March 2012,06:30,2664,1455
+SR 520,Westbound,March 2012,06:45,2798,1892
+SR 520,Westbound,March 2012,07:00,3081,1845
+SR 520,Westbound,March 2012,07:15,3470,2420
+SR 520,Westbound,March 2012,07:30,3543,2943
+SR 520,Westbound,March 2012,07:45,3512,2937
+SR 520,Westbound,March 2012,08:00,3465,2833
+SR 520,Westbound,March 2012,08:15,3424,2735
+SR 520,Westbound,March 2012,08:30,3418,2711
+SR 520,Westbound,March 2012,08:45,3315,2287
+SR 520,Westbound,March 2012,09:00,3266,2314
+SR 520,Westbound,March 2012,09:15,3149,2237
+SR 520,Westbound,March 2012,09:30,3178,2130
+SR 520,Westbound,March 2012,09:45,2986,1870
+SR 520,Westbound,March 2012,10:00,2727,1699
+SR 520,Westbound,March 2012,10:15,2790,1667
+SR 520,Westbound,March 2012,10:30,2865,1668
+SR 520,Westbound,March 2012,10:45,2733,1589
+SR 520,Westbound,March 2012,11:00,2717,1563
+SR 520,Westbound,March 2012,11:15,2896,1627
+SR 520,Westbound,March 2012,11:30,2955,1650
+SR 520,Westbound,March 2012,11:45,2862,1618
+SR 520,Westbound,March 2012,12:00,2786,1493
+SR 520,Westbound,March 2012,12:15,2919,1607
+SR 520,Westbound,March 2012,12:30,2932,1607
+SR 520,Westbound,March 2012,12:45,2823,1509
+SR 520,Westbound,March 2012,13:00,2794,1485
+SR 520,Westbound,March 2012,13:15,2906,1609
+SR 520,Westbound,March 2012,13:30,2989,1637
+SR 520,Westbound,March 2012,13:45,2870,1600
+SR 520,Westbound,March 2012,14:00,2938,1627
+SR 520,Westbound,March 2012,14:15,3166,1757
+SR 520,Westbound,March 2012,14:30,3276,1867
+SR 520,Westbound,March 2012,14:45,3251,1920
+SR 520,Westbound,March 2012,15:00,3278,1910
+SR 520,Westbound,March 2012,15:15,3465,2144
+SR 520,Westbound,March 2012,15:30,3479,2232
+SR 520,Westbound,March 2012,15:45,3400,2335
+SR 520,Westbound,March 2012,16:00,3388,2638
+SR 520,Westbound,March 2012,16:15,3460,3103
+SR 520,Westbound,March 2012,16:30,3475,3181
+SR 520,Westbound,March 2012,16:45,3443,3311
+SR 520,Westbound,March 2012,17:00,3445,3446
+SR 520,Westbound,March 2012,17:15,3497,3594
+SR 520,Westbound,March 2012,17:30,3509,3533
+SR 520,Westbound,March 2012,17:45,3438,3307
+SR 520,Westbound,March 2012,18:00,3452,3312
+SR 520,Westbound,March 2012,18:15,3384,3124
+SR 520,Westbound,March 2012,18:30,3345,2802
+SR 520,Westbound,March 2012,18:45,3281,2302
+SR 520,Westbound,March 2012,19:00,3167,2072
+SR 520,Westbound,March 2012,19:15,3045,1893
+SR 520,Westbound,March 2012,19:30,2694,1582
+SR 520,Westbound,March 2012,19:45,2422,1391
+SR 520,Westbound,March 2012,20:00,2238,1270
+SR 520,Westbound,March 2012,20:15,2166,1231
+SR 520,Westbound,March 2012,20:30,2001,1100
+SR 520,Westbound,March 2012,20:45,2066,1064
+SR 520,Westbound,March 2012,21:00,1949,1081
+SR 520,Westbound,March 2012,21:15,1921,1040
+SR 520,Westbound,March 2012,21:30,1693,914
+SR 520,Westbound,March 2012,21:45,1563,816
+SR 520,Westbound,March 2012,22:00,1484,754
+SR 520,Westbound,March 2012,22:15,1419,673
+SR 520,Westbound,March 2012,22:30,1273,599
+SR 520,Westbound,March 2012,22:45,1063,501
+SR 520,Westbound,March 2012,23:00,917,639
+SR 520,Westbound,March 2012,23:15,823,545
+SR 520,Westbound,March 2012,23:30,667,480
+SR 520,Westbound,March 2012,23:45,586,377
+SR 520,Eastbound,March 2012,00:00,492,330
+SR 520,Eastbound,March 2012,00:15,431,313
+SR 520,Eastbound,March 2012,00:30,321,256
+SR 520,Eastbound,March 2012,00:45,301,247
+SR 520,Eastbound,March 2012,01:00,242,195
+SR 520,Eastbound,March 2012,01:15,205,169
+SR 520,Eastbound,March 2012,01:30,221,169
+SR 520,Eastbound,March 2012,01:45,185,153
+SR 520,Eastbound,March 2012,02:00,176,135
+SR 520,Eastbound,March 2012,02:15,174,120
+SR 520,Eastbound,March 2012,02:30,153,103
+SR 520,Eastbound,March 2012,02:45,112,93
+SR 520,Eastbound,March 2012,03:00,115,85
+SR 520,Eastbound,March 2012,03:15,105,85
+SR 520,Eastbound,March 2012,03:30,135,106
+SR 520,Eastbound,March 2012,03:45,121,92
+SR 520,Eastbound,March 2012,04:00,145,110
+SR 520,Eastbound,March 2012,04:15,183,146
+SR 520,Eastbound,March 2012,04:30,295,278
+SR 520,Eastbound,March 2012,04:45,303,352
+SR 520,Eastbound,March 2012,05:00,343,137
+SR 520,Eastbound,March 2012,05:15,494,229
+SR 520,Eastbound,March 2012,05:30,785,431
+SR 520,Eastbound,March 2012,05:45,1060,743
+SR 520,Eastbound,March 2012,06:00,1129,522
+SR 520,Eastbound,March 2012,06:15,1685,833
+SR 520,Eastbound,March 2012,06:30,2432,1344
+SR 520,Eastbound,March 2012,06:45,3195,2263
+SR 520,Eastbound,March 2012,07:00,3345,1876
+SR 520,Eastbound,March 2012,07:15,3672,2489
+SR 520,Eastbound,March 2012,07:30,3726,3041
+SR 520,Eastbound,March 2012,07:45,3594,3367
+SR 520,Eastbound,March 2012,08:00,3421,3289
+SR 520,Eastbound,March 2012,08:15,3374,3455
+SR 520,Eastbound,March 2012,08:30,3372,3435
+SR 520,Eastbound,March 2012,08:45,3428,3323
+SR 520,Eastbound,March 2012,09:00,3441,2945
+SR 520,Eastbound,March 2012,09:15,3377,2792
+SR 520,Eastbound,March 2012,09:30,3380,2620
+SR 520,Eastbound,March 2012,09:45,3305,2484
+SR 520,Eastbound,March 2012,10:00,3066,1973
+SR 520,Eastbound,March 2012,10:15,3087,1907
+SR 520,Eastbound,March 2012,10:30,3003,1856
+SR 520,Eastbound,March 2012,10:45,2925,1825
+SR 520,Eastbound,March 2012,11:00,2717,1632
+SR 520,Eastbound,March 2012,11:15,2836,1656
+SR 520,Eastbound,March 2012,11:30,2882,1639
+SR 520,Eastbound,March 2012,11:45,2871,1698
+SR 520,Eastbound,March 2012,12:00,2689,1558
+SR 520,Eastbound,March 2012,12:15,2831,1643
+SR 520,Eastbound,March 2012,12:30,2954,1657
+SR 520,Eastbound,March 2012,12:45,2895,1663
+SR 520,Eastbound,March 2012,13:00,2692,1480
+SR 520,Eastbound,March 2012,13:15,2865,1654
+SR 520,Eastbound,March 2012,13:30,2963,1699
+SR 520,Eastbound,March 2012,13:45,2923,1731
+SR 520,Eastbound,March 2012,14:00,2830,1589
+SR 520,Eastbound,March 2012,14:15,3018,1731
+SR 520,Eastbound,March 2012,14:30,3022,1736
+SR 520,Eastbound,March 2012,14:45,3090,1874
+SR 520,Eastbound,March 2012,15:00,3068,1812
+SR 520,Eastbound,March 2012,15:15,3210,1938
+SR 520,Eastbound,March 2012,15:30,3238,2006
+SR 520,Eastbound,March 2012,15:45,3209,2002
+SR 520,Eastbound,March 2012,16:00,3081,2023
+SR 520,Eastbound,March 2012,16:15,3248,2329
+SR 520,Eastbound,March 2012,16:30,3223,2309
+SR 520,Eastbound,March 2012,16:45,3235,2379
+SR 520,Eastbound,March 2012,17:00,3181,2477
+SR 520,Eastbound,March 2012,17:15,3204,2635
+SR 520,Eastbound,March 2012,17:30,3201,2551
+SR 520,Eastbound,March 2012,17:45,3170,2479
+SR 520,Eastbound,March 2012,18:00,3107,2327
+SR 520,Eastbound,March 2012,18:15,2970,2111
+SR 520,Eastbound,March 2012,18:30,2827,1952
+SR 520,Eastbound,March 2012,18:45,2520,1698
+SR 520,Eastbound,March 2012,19:00,2324,1411
+SR 520,Eastbound,March 2012,19:15,2178,1361
+SR 520,Eastbound,March 2012,19:30,2064,1147
+SR 520,Eastbound,March 2012,19:45,1924,1062
+SR 520,Eastbound,March 2012,20:00,1730,969
+SR 520,Eastbound,March 2012,20:15,1835,1008
+SR 520,Eastbound,March 2012,20:30,1734,960
+SR 520,Eastbound,March 2012,20:45,1791,968
+SR 520,Eastbound,March 2012,21:00,1833,1006
+SR 520,Eastbound,March 2012,21:15,1940,1042
+SR 520,Eastbound,March 2012,21:30,1778,1067
+SR 520,Eastbound,March 2012,21:45,1777,929
+SR 520,Eastbound,March 2012,22:00,1587,812
+SR 520,Eastbound,March 2012,22:15,1420,774
+SR 520,Eastbound,March 2012,22:30,1314,658
+SR 520,Eastbound,March 2012,22:45,1167,557
+SR 520,Eastbound,March 2012,23:00,996,672
+SR 520,Eastbound,March 2012,23:15,932,607
+SR 520,Eastbound,March 2012,23:30,798,547
+SR 520,Eastbound,March 2012,23:45,771,487
+I-90,Westbound,March 2012,00:00,401,463
+I-90,Westbound,March 2012,00:15,388,412
+I-90,Westbound,March 2012,00:30,320,374
+I-90,Westbound,March 2012,00:45,263,296
+I-90,Westbound,March 2012,01:00,228,262
+I-90,Westbound,March 2012,01:15,201,208
+I-90,Westbound,March 2012,01:30,198,202
+I-90,Westbound,March 2012,01:45,202,206
+I-90,Westbound,March 2012,02:00,200,206
+I-90,Westbound,March 2012,02:15,213,211
+I-90,Westbound,March 2012,02:30,285,278
+I-90,Westbound,March 2012,02:45,248,221
+I-90,Westbound,March 2012,03:00,173,194
+I-90,Westbound,March 2012,03:15,183,179
+I-90,Westbound,March 2012,03:30,223,206
+I-90,Westbound,March 2012,03:45,269,262
+I-90,Westbound,March 2012,04:00,259,250
+I-90,Westbound,March 2012,04:15,353,343
+I-90,Westbound,March 2012,04:30,503,531
+I-90,Westbound,March 2012,04:45,651,649
+I-90,Westbound,March 2012,05:00,814,903
+I-90,Westbound,March 2012,05:15,1187,1395
+I-90,Westbound,March 2012,05:30,1960,2179
+I-90,Westbound,March 2012,05:45,2332,2662
+I-90,Westbound,March 2012,06:00,2406,2858
+I-90,Westbound,March 2012,06:15,3272,3927
+I-90,Westbound,March 2012,06:30,4237,4962
+I-90,Westbound,March 2012,06:45,4682,5365
+I-90,Westbound,March 2012,07:00,4939,5386
+I-90,Westbound,March 2012,07:15,5509,5608
+I-90,Westbound,March 2012,07:30,5719,5452
+I-90,Westbound,March 2012,07:45,5447,5146
+I-90,Westbound,March 2012,08:00,5060,4939
+I-90,Westbound,March 2012,08:15,5136,4997
+I-90,Westbound,March 2012,08:30,5127,5028
+I-90,Westbound,March 2012,08:45,4802,4689
+I-90,Westbound,March 2012,09:00,4250,4447
+I-90,Westbound,March 2012,09:15,4031,4524
+I-90,Westbound,March 2012,09:30,4030,4537
+I-90,Westbound,March 2012,09:45,3691,4180
+I-90,Westbound,March 2012,10:00,3238,3739
+I-90,Westbound,March 2012,10:15,3245,3845
+I-90,Westbound,March 2012,10:30,3328,3891
+I-90,Westbound,March 2012,10:45,3097,3760
+I-90,Westbound,March 2012,11:00,2977,3662
+I-90,Westbound,March 2012,11:15,3121,3793
+I-90,Westbound,March 2012,11:30,3216,4022
+I-90,Westbound,March 2012,11:45,3153,3829
+I-90,Westbound,March 2012,12:00,3043,3706
+I-90,Westbound,March 2012,12:15,3163,3945
+I-90,Westbound,March 2012,12:30,3309,4075
+I-90,Westbound,March 2012,12:45,3347,4068
+I-90,Westbound,March 2012,13:00,3230,3935
+I-90,Westbound,March 2012,13:15,3431,4194
+I-90,Westbound,March 2012,13:30,3546,4376
+I-90,Westbound,March 2012,13:45,3497,4165
+I-90,Westbound,March 2012,14:00,3469,4153
+I-90,Westbound,March 2012,14:15,3727,4503
+I-90,Westbound,March 2012,14:30,3988,4652
+I-90,Westbound,March 2012,14:45,4080,4672
+I-90,Westbound,March 2012,15:00,4117,4691
+I-90,Westbound,March 2012,15:15,4557,5148
+I-90,Westbound,March 2012,15:30,4693,4916
+I-90,Westbound,March 2012,15:45,5022,5124
+I-90,Westbound,March 2012,16:00,5090,5066
+I-90,Westbound,March 2012,16:15,5321,5146
+I-90,Westbound,March 2012,16:30,5052,4913
+I-90,Westbound,March 2012,16:45,5101,4835
+I-90,Westbound,March 2012,17:00,5040,4867
+I-90,Westbound,March 2012,17:15,5083,4875
+I-90,Westbound,March 2012,17:30,4908,4829
+I-90,Westbound,March 2012,17:45,4721,4703
+I-90,Westbound,March 2012,18:00,4583,4660
+I-90,Westbound,March 2012,18:15,4517,4729
+I-90,Westbound,March 2012,18:30,4259,4507
+I-90,Westbound,March 2012,18:45,3814,4084
+I-90,Westbound,March 2012,19:00,3382,3821
+I-90,Westbound,March 2012,19:15,3109,3727
+I-90,Westbound,March 2012,19:30,2655,3366
+I-90,Westbound,March 2012,19:45,2400,3055
+I-90,Westbound,March 2012,20:00,2022,2685
+I-90,Westbound,March 2012,20:15,1982,2678
+I-90,Westbound,March 2012,20:30,1882,2471
+I-90,Westbound,March 2012,20:45,1798,2366
+I-90,Westbound,March 2012,21:00,1828,2331
+I-90,Westbound,March 2012,21:15,1883,2418
+I-90,Westbound,March 2012,21:30,1710,2216
+I-90,Westbound,March 2012,21:45,1580,2116
+I-90,Westbound,March 2012,22:00,1435,1886
+I-90,Westbound,March 2012,22:15,1406,1791
+I-90,Westbound,March 2012,22:30,1170,1533
+I-90,Westbound,March 2012,22:45,976,1233
+I-90,Westbound,March 2012,23:00,851,1077
+I-90,Westbound,March 2012,23:15,773,970
+I-90,Westbound,March 2012,23:30,663,820
+I-90,Westbound,March 2012,23:45,582,707
+I-90,Westbound,March to November 2012,00:00,401,513
+I-90,Westbound,March to November 2012,00:15,389,462
+I-90,Westbound,March to November 2012,00:30,320,392
+I-90,Westbound,March to November 2012,00:45,263,323
+I-90,Westbound,March to November 2012,01:00,230,272
+I-90,Westbound,March to November 2012,01:15,202,230
+I-90,Westbound,March to November 2012,01:30,199,220
+I-90,Westbound,March to November 2012,01:45,202,230
+I-90,Westbound,March to November 2012,02:00,202,220
+I-90,Westbound,March to November 2012,02:15,214,214
+I-90,Westbound,March to November 2012,02:30,287,275
+I-90,Westbound,March to November 2012,02:45,248,275
+I-90,Westbound,March to November 2012,03:00,172,199
+I-90,Westbound,March to November 2012,03:15,184,202
+I-90,Westbound,March to November 2012,03:30,223,242
+I-90,Westbound,March to November 2012,03:45,272,275
+I-90,Westbound,March to November 2012,04:00,260,260
+I-90,Westbound,March to November 2012,04:15,353,371
+I-90,Westbound,March to November 2012,04:30,504,570
+I-90,Westbound,March to November 2012,04:45,652,715
+I-90,Westbound,March to November 2012,05:00,814,932
+I-90,Westbound,March to November 2012,05:15,1188,1469
+I-90,Westbound,March to November 2012,05:30,1963,2322
+I-90,Westbound,March to November 2012,05:45,2334,2672
+I-90,Westbound,March to November 2012,06:00,2406,2862
+I-90,Westbound,March to November 2012,06:15,3275,3875
+I-90,Westbound,March to November 2012,06:30,4237,5011
+I-90,Westbound,March to November 2012,06:45,4683,5292
+I-90,Westbound,March to November 2012,07:00,4939,5349
+I-90,Westbound,March to November 2012,07:15,5512,5512
+I-90,Westbound,March to November 2012,07:30,5720,5337
+I-90,Westbound,March to November 2012,07:45,5449,5045
+I-90,Westbound,March to November 2012,08:00,5063,4834
+I-90,Westbound,March to November 2012,08:15,5138,4803
+I-90,Westbound,March to November 2012,08:30,5129,4812
+I-90,Westbound,March to November 2012,08:45,4803,4589
+I-90,Westbound,March to November 2012,09:00,4252,4402
+I-90,Westbound,March to November 2012,09:15,4032,4411
+I-90,Westbound,March to November 2012,09:30,4032,4490
+I-90,Westbound,March to November 2012,09:45,3691,4122
+I-90,Westbound,March to November 2012,10:00,3239,3769
+I-90,Westbound,March to November 2012,10:15,3245,3857
+I-90,Westbound,March to November 2012,10:30,3329,3986
+I-90,Westbound,March to November 2012,10:45,3100,3808
+I-90,Westbound,March to November 2012,11:00,2979,3682
+I-90,Westbound,March to November 2012,11:15,3124,3890
+I-90,Westbound,March to November 2012,11:30,3217,4019
+I-90,Westbound,March to November 2012,11:45,3154,3860
+I-90,Westbound,March to November 2012,12:00,3046,3718
+I-90,Westbound,March to November 2012,12:15,3166,3941
+I-90,Westbound,March to November 2012,12:30,3311,4152
+I-90,Westbound,March to November 2012,12:45,3350,4161
+I-90,Westbound,March to November 2012,13:00,3233,4038
+I-90,Westbound,March to November 2012,13:15,3435,4297
+I-90,Westbound,March to November 2012,13:30,3549,4433
+I-90,Westbound,March to November 2012,13:45,3498,4270
+I-90,Westbound,March to November 2012,14:00,3471,4261
+I-90,Westbound,March to November 2012,14:15,3730,4556
+I-90,Westbound,March to November 2012,14:30,3989,4665
+I-90,Westbound,March to November 2012,14:45,4083,4656
+I-90,Westbound,March to November 2012,15:00,4119,4731
+I-90,Westbound,March to November 2012,15:15,4559,5017
+I-90,Westbound,March to November 2012,15:30,4695,4918
+I-90,Westbound,March to November 2012,15:45,5023,4957
+I-90,Westbound,March to November 2012,16:00,5093,4873
+I-90,Westbound,March to November 2012,16:15,5322,4903
+I-90,Westbound,March to November 2012,16:30,5054,4852
+I-90,Westbound,March to November 2012,16:45,5102,4821
+I-90,Westbound,March to November 2012,17:00,5042,4824
+I-90,Westbound,March to November 2012,17:15,5084,4827
+I-90,Westbound,March to November 2012,17:30,4909,4764
+I-90,Westbound,March to November 2012,17:45,4722,4731
+I-90,Westbound,March to November 2012,18:00,4583,4656
+I-90,Westbound,March to November 2012,18:15,4520,4647
+I-90,Westbound,March to November 2012,18:30,4261,4535
+I-90,Westbound,March to November 2012,18:45,3814,4294
+I-90,Westbound,March to November 2012,19:00,3383,4047
+I-90,Westbound,March to November 2012,19:15,3112,3863
+I-90,Westbound,March to November 2012,19:30,2657,3453
+I-90,Westbound,March to November 2012,19:45,2400,3103
+I-90,Westbound,March to November 2012,20:00,2023,2768
+I-90,Westbound,March to November 2012,20:15,1984,2732
+I-90,Westbound,March to November 2012,20:30,1885,2539
+I-90,Westbound,March to November 2012,20:45,1800,2443
+I-90,Westbound,March to November 2012,21:00,1827,2424
+I-90,Westbound,March to November 2012,21:15,1885,2500
+I-90,Westbound,March to November 2012,21:30,1710,2286
+I-90,Westbound,March to November 2012,21:45,1580,2141
+I-90,Westbound,March to November 2012,22:00,1436,1999
+I-90,Westbound,March to November 2012,22:15,1408,1870
+I-90,Westbound,March to November 2012,22:30,1170,1586
+I-90,Westbound,March to November 2012,22:45,977,1345
+I-90,Westbound,March to November 2012,23:00,854,1119
+I-90,Westbound,March to November 2012,23:15,775,1013
+I-90,Westbound,March to November 2012,23:30,664,826
+I-90,Westbound,March to November 2012,23:45,582,709

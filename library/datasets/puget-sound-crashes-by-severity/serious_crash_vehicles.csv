@@ -1,0 +1,10 @@
+county,year,fatal_crashes,serious_injury_crashes,vehicles_in_them,people_killed,people_seriously_injured
+King,2022,148,703,1415,153,786
+King,2023,151,773,1482,168,923
+King,2024,141,750,1475,153,874
+Pierce,2022,85,318,718,86,369
+Pierce,2023,94,375,815,115,445
+Pierce,2024,95,325,708,103,386
+Snohomish,2022,56,228,468,59,258
+Snohomish,2023,41,266,500,43,299
+Snohomish,2024,60,261,560,65,295

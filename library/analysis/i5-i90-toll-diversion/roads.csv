@@ -1,0 +1,265 @@
+case,road,direction,before,change,change_pct
+toll100,SR 520 bridge,eastbound,10848,-54,-0.5
+toll100,SR 520 bridge,westbound,7729,474,6.1
+toll100,I-90 bridge,eastbound,17223,-341,-2.0
+toll100,I-90 bridge,westbound,20102,-1878,-9.3
+toll100,SR 522 at Kenmore,eastbound,5377,-48,-0.9
+toll100,SR 522 at Kenmore,westbound,5801,86,1.5
+toll100,I-405 in Bellevue,northbound,22055,-40,-0.2
+toll100,I-405 in Bellevue,southbound,30202,-178,-0.6
+toll100,I-405 at Renton,northbound,16562,51,0.3
+toll100,I-405 at Renton,southbound,22738,201,0.9
+toll100,I-5 at the Ship Canal,northbound,22579,-897,-4.0
+toll100,I-5 at the Ship Canal,southbound,33777,-2728,-8.1
+toll100,I-5 south of downtown,northbound,36641,-5535,-15.1
+toll100,I-5 south of downtown,southbound,32918,-1353,-4.1
+toll100,SR 99 at the Ship Canal,northbound,1981,-16,-0.8
+toll100,SR 99 at the Ship Canal,southbound,15674,297,1.9
+toll100,SR 99 south of downtown,northbound,12108,657,5.4
+toll100,SR 99 south of downtown,southbound,1122,-6,-0.5
+toll100,SR 167 at Kent,northbound,26311,1076,4.1
+toll100,SR 167 at Kent,southbound,6561,14,0.2
+toll100,SR 509 at Burien,northbound,11661,748,6.4
+toll100,SR 509 at Burien,southbound,1523,-5,-0.3
+toll50,SR 520 bridge,eastbound,10848,-19,-0.2
+toll50,SR 520 bridge,westbound,7729,202,2.6
+toll50,I-90 bridge,eastbound,17223,-190,-1.1
+toll50,I-90 bridge,westbound,20102,-899,-4.5
+toll50,SR 522 at Kenmore,eastbound,5377,-28,-0.5
+toll50,SR 522 at Kenmore,westbound,5801,48,0.8
+toll50,I-405 in Bellevue,northbound,22055,-34,-0.2
+toll50,I-405 in Bellevue,southbound,30202,-71,-0.2
+toll50,I-405 at Renton,northbound,16562,33,0.2
+toll50,I-405 at Renton,southbound,22738,140,0.6
+toll50,I-5 at the Ship Canal,northbound,22579,-413,-1.8
+toll50,I-5 at the Ship Canal,southbound,33777,-1294,-3.8
+toll50,I-5 south of downtown,northbound,36641,-2508,-6.8
+toll50,I-5 south of downtown,southbound,32918,-661,-2.0
+toll50,SR 99 at the Ship Canal,northbound,1981,-10,-0.5
+toll50,SR 99 at the Ship Canal,southbound,15674,123,0.8
+toll50,SR 99 south of downtown,northbound,12108,302,2.5
+toll50,SR 99 south of downtown,southbound,1122,-3,-0.3
+toll50,SR 167 at Kent,northbound,26311,521,2.0
+toll50,SR 167 at Kent,southbound,6561,2,0.0
+toll50,SR 509 at Burien,northbound,11661,301,2.6
+toll50,SR 509 at Burien,southbound,1523,-3,-0.2
+toll25,SR 520 bridge,eastbound,10848,-6,-0.1
+toll25,SR 520 bridge,westbound,7729,94,1.2
+toll25,I-90 bridge,eastbound,17223,-101,-0.6
+toll25,I-90 bridge,westbound,20102,-418,-2.1
+toll25,SR 522 at Kenmore,eastbound,5377,-18,-0.3
+toll25,SR 522 at Kenmore,westbound,5801,31,0.5
+toll25,I-405 in Bellevue,northbound,22055,2,0.0
+toll25,I-405 in Bellevue,southbound,30202,-16,-0.1
+toll25,I-405 at Renton,northbound,16562,45,0.3
+toll25,I-405 at Renton,southbound,22738,62,0.3
+toll25,I-5 at the Ship Canal,northbound,22579,-187,-0.8
+toll25,I-5 at the Ship Canal,southbound,33777,-633,-1.9
+toll25,I-5 south of downtown,northbound,36641,-1204,-3.3
+toll25,I-5 south of downtown,southbound,32918,-320,-1.0
+toll25,SR 99 at the Ship Canal,northbound,1981,-7,-0.3
+toll25,SR 99 at the Ship Canal,southbound,15674,74,0.5
+toll25,SR 99 south of downtown,northbound,12108,150,1.2
+toll25,SR 99 south of downtown,southbound,1122,-1,-0.1
+toll25,SR 167 at Kent,northbound,26311,248,0.9
+toll25,SR 167 at Kent,southbound,6561,4,0.1
+toll25,SR 509 at Burien,northbound,11661,114,1.0
+toll25,SR 509 at Burien,southbound,1523,-1,-0.1
+toll75,SR 520 bridge,eastbound,10848,-39,-0.4
+toll75,SR 520 bridge,westbound,7729,320,4.1
+toll75,I-90 bridge,eastbound,17223,-266,-1.5
+toll75,I-90 bridge,westbound,20102,-1390,-6.9
+toll75,SR 522 at Kenmore,eastbound,5377,-38,-0.7
+toll75,SR 522 at Kenmore,westbound,5801,73,1.3
+toll75,I-405 in Bellevue,northbound,22055,-22,-0.1
+toll75,I-405 in Bellevue,southbound,30202,-116,-0.4
+toll75,I-405 at Renton,northbound,16562,44,0.3
+toll75,I-405 at Renton,southbound,22738,177,0.8
+toll75,I-5 at the Ship Canal,northbound,22579,-653,-2.9
+toll75,I-5 at the Ship Canal,southbound,33777,-1948,-5.8
+toll75,I-5 south of downtown,northbound,36641,-4011,-10.9
+toll75,I-5 south of downtown,southbound,32918,-995,-3.0
+toll75,SR 99 at the Ship Canal,northbound,1981,-12,-0.6
+toll75,SR 99 at the Ship Canal,southbound,15674,198,1.3
+toll75,SR 99 south of downtown,northbound,12108,489,4.0
+toll75,SR 99 south of downtown,southbound,1122,-4,-0.3
+toll75,SR 167 at Kent,northbound,26311,821,3.1
+toll75,SR 167 at Kent,southbound,6561,6,0.1
+toll75,SR 509 at Burien,northbound,11661,539,4.6
+toll75,SR 509 at Burien,southbound,1523,-4,-0.3
+toll150,SR 520 bridge,eastbound,10848,-77,-0.7
+toll150,SR 520 bridge,westbound,7729,831,10.8
+toll150,I-90 bridge,eastbound,17223,-478,-2.8
+toll150,I-90 bridge,westbound,20102,-2821,-14.0
+toll150,SR 522 at Kenmore,eastbound,5377,-70,-1.3
+toll150,SR 522 at Kenmore,westbound,5801,124,2.1
+toll150,I-405 in Bellevue,northbound,22055,-105,-0.5
+toll150,I-405 in Bellevue,southbound,30202,-305,-1.0
+toll150,I-405 at Renton,northbound,16562,17,0.1
+toll150,I-405 at Renton,southbound,22738,237,1.0
+toll150,I-5 at the Ship Canal,northbound,22579,-1391,-6.2
+toll150,I-5 at the Ship Canal,southbound,33777,-4318,-12.8
+toll150,I-5 south of downtown,northbound,36641,-8895,-24.3
+toll150,I-5 south of downtown,southbound,32918,-2098,-6.4
+toll150,SR 99 at the Ship Canal,northbound,1981,-25,-1.3
+toll150,SR 99 at the Ship Canal,southbound,15674,489,3.1
+toll150,SR 99 south of downtown,northbound,12108,1119,9.2
+toll150,SR 99 south of downtown,southbound,1122,-7,-0.6
+toll150,SR 167 at Kent,northbound,26311,1550,5.9
+toll150,SR 167 at Kent,southbound,6561,29,0.4
+toll150,SR 509 at Burien,northbound,11661,1257,10.8
+toll150,SR 509 at Burien,southbound,1523,-13,-0.8
+flat,SR 520 bridge,eastbound,10848,-45,-0.4
+flat,SR 520 bridge,westbound,7729,430,5.6
+flat,I-90 bridge,eastbound,17223,-412,-2.4
+flat,I-90 bridge,westbound,20102,-2056,-10.2
+flat,SR 522 at Kenmore,eastbound,5377,-59,-1.1
+flat,SR 522 at Kenmore,westbound,5801,94,1.6
+flat,I-405 in Bellevue,northbound,22055,-86,-0.4
+flat,I-405 in Bellevue,southbound,30202,-184,-0.6
+flat,I-405 at Renton,northbound,16562,17,0.1
+flat,I-405 at Renton,southbound,22738,306,1.3
+flat,I-5 at the Ship Canal,northbound,22579,-1018,-4.5
+flat,I-5 at the Ship Canal,southbound,33777,-3022,-8.9
+flat,I-5 south of downtown,northbound,36641,-5846,-16.0
+flat,I-5 south of downtown,southbound,32918,-1433,-4.4
+flat,SR 99 at the Ship Canal,northbound,1981,-12,-0.6
+flat,SR 99 at the Ship Canal,southbound,15674,330,2.1
+flat,SR 99 south of downtown,northbound,12108,798,6.6
+flat,SR 99 south of downtown,southbound,1122,-2,-0.2
+flat,SR 167 at Kent,northbound,26311,1117,4.2
+flat,SR 167 at Kent,southbound,6561,2,0.0
+flat,SR 509 at Burien,northbound,11661,868,7.4
+flat,SR 509 at Burien,southbound,1523,-4,-0.3
+with405,SR 520 bridge,eastbound,10848,257,2.4
+with405,SR 520 bridge,westbound,7729,306,4.0
+with405,I-90 bridge,eastbound,17223,32,0.2
+with405,I-90 bridge,westbound,20102,-2138,-10.6
+with405,SR 522 at Kenmore,eastbound,5377,-81,-1.5
+with405,SR 522 at Kenmore,westbound,5801,177,3.1
+with405,I-405 in Bellevue,northbound,22055,-2184,-9.9
+with405,I-405 in Bellevue,southbound,30202,-1577,-5.2
+with405,I-405 at Renton,northbound,16562,-1824,-11.0
+with405,I-405 at Renton,southbound,22738,-356,-1.6
+with405,I-5 at the Ship Canal,northbound,22579,-740,-3.3
+with405,I-5 at the Ship Canal,southbound,33777,-2430,-7.2
+with405,I-5 south of downtown,northbound,36641,-5453,-14.9
+with405,I-5 south of downtown,southbound,32918,-1216,-3.7
+with405,SR 99 at the Ship Canal,northbound,1981,-9,-0.4
+with405,SR 99 at the Ship Canal,southbound,15674,487,3.1
+with405,SR 99 south of downtown,northbound,12108,747,6.2
+with405,SR 99 south of downtown,southbound,1122,5,0.4
+with405,SR 167 at Kent,northbound,26311,1105,4.2
+with405,SR 167 at Kent,southbound,6561,-115,-1.7
+with405,SR 509 at Burien,northbound,11661,819,7.0
+with405,SR 509 at Burien,southbound,1523,-15,-1.0
+quit_less,SR 520 bridge,eastbound,10848,-68,-0.6
+quit_less,SR 520 bridge,westbound,7729,678,8.8
+quit_less,I-90 bridge,eastbound,17223,-337,-2.0
+quit_less,I-90 bridge,westbound,20102,-1478,-7.4
+quit_less,SR 522 at Kenmore,eastbound,5377,-53,-1.0
+quit_less,SR 522 at Kenmore,westbound,5801,132,2.3
+quit_less,I-405 in Bellevue,northbound,22055,-24,-0.1
+quit_less,I-405 in Bellevue,southbound,30202,-95,-0.3
+quit_less,I-405 at Renton,northbound,16562,63,0.4
+quit_less,I-405 at Renton,southbound,22738,328,1.4
+quit_less,I-5 at the Ship Canal,northbound,22579,-679,-3.0
+quit_less,I-5 at the Ship Canal,southbound,33777,-2490,-7.4
+quit_less,I-5 south of downtown,northbound,36641,-5317,-14.5
+quit_less,I-5 south of downtown,southbound,32918,-1099,-3.3
+quit_less,SR 99 at the Ship Canal,northbound,1981,-2,-0.1
+quit_less,SR 99 at the Ship Canal,southbound,15674,538,3.4
+quit_less,SR 99 south of downtown,northbound,12108,903,7.5
+quit_less,SR 99 south of downtown,southbound,1122,-2,-0.2
+quit_less,SR 167 at Kent,northbound,26311,1421,5.4
+quit_less,SR 167 at Kent,southbound,6561,23,0.4
+quit_less,SR 509 at Burien,northbound,11661,960,8.2
+quit_less,SR 509 at Burien,southbound,1523,-2,-0.1
+quit_more,SR 520 bridge,eastbound,10848,-13,-0.1
+quit_more,SR 520 bridge,westbound,7729,334,4.3
+quit_more,I-90 bridge,eastbound,17223,-323,-1.9
+quit_more,I-90 bridge,westbound,20102,-2242,-11.2
+quit_more,SR 522 at Kenmore,eastbound,5377,-46,-0.9
+quit_more,SR 522 at Kenmore,westbound,5801,59,1.0
+quit_more,I-405 in Bellevue,northbound,22055,-29,-0.1
+quit_more,I-405 in Bellevue,southbound,30202,-249,-0.8
+quit_more,I-405 at Renton,northbound,16562,135,0.8
+quit_more,I-405 at Renton,southbound,22738,115,0.5
+quit_more,I-5 at the Ship Canal,northbound,22579,-1116,-4.9
+quit_more,I-5 at the Ship Canal,southbound,33777,-2748,-8.1
+quit_more,I-5 south of downtown,northbound,36641,-5725,-15.6
+quit_more,I-5 south of downtown,southbound,32918,-1607,-4.9
+quit_more,SR 99 at the Ship Canal,northbound,1981,-24,-1.2
+quit_more,SR 99 at the Ship Canal,southbound,15674,151,1.0
+quit_more,SR 99 south of downtown,northbound,12108,456,3.8
+quit_more,SR 99 south of downtown,southbound,1122,-5,-0.5
+quit_more,SR 167 at Kent,northbound,26311,839,3.2
+quit_more,SR 167 at Kent,southbound,6561,14,0.2
+quit_more,SR 509 at Burien,northbound,11661,555,4.8
+quit_more,SR 509 at Burien,southbound,1523,-7,-0.5
+toll100_fullweight,SR 520 bridge,eastbound,12540,-147,-1.2
+toll100_fullweight,SR 520 bridge,westbound,10788,1440,13.3
+toll100_fullweight,I-90 bridge,eastbound,18966,-781,-4.1
+toll100_fullweight,I-90 bridge,westbound,22435,-4306,-19.2
+toll100_fullweight,SR 522 at Kenmore,eastbound,5595,-49,-0.9
+toll100_fullweight,SR 522 at Kenmore,westbound,6359,191,3.0
+toll100_fullweight,I-405 in Bellevue,northbound,22170,-247,-1.1
+toll100_fullweight,I-405 in Bellevue,southbound,31271,-503,-1.6
+toll100_fullweight,I-405 at Renton,northbound,16415,68,0.4
+toll100_fullweight,I-405 at Renton,southbound,23765,203,0.9
+toll100_fullweight,I-5 at the Ship Canal,northbound,22398,-1985,-8.9
+toll100_fullweight,I-5 at the Ship Canal,southbound,32047,-7081,-22.1
+toll100_fullweight,I-5 south of downtown,northbound,36450,-12988,-35.6
+toll100_fullweight,I-5 south of downtown,southbound,32965,-3271,-9.9
+toll100_fullweight,SR 99 at the Ship Canal,northbound,1936,-36,-1.8
+toll100_fullweight,SR 99 at the Ship Canal,southbound,16017,710,4.4
+toll100_fullweight,SR 99 south of downtown,northbound,12239,1470,12.0
+toll100_fullweight,SR 99 south of downtown,southbound,1069,11,1.0
+toll100_fullweight,SR 167 at Kent,northbound,26638,2030,7.6
+toll100_fullweight,SR 167 at Kent,southbound,6934,76,1.1
+toll100_fullweight,SR 509 at Burien,northbound,11838,1607,13.6
+toll100_fullweight,SR 509 at Burien,southbound,1466,-7,-0.5
+toll100_sharp,SR 520 bridge,eastbound,10405,-65,-0.6
+toll100_sharp,SR 520 bridge,westbound,8782,601,6.8
+toll100_sharp,I-90 bridge,eastbound,17715,-397,-2.2
+toll100_sharp,I-90 bridge,westbound,22264,-2083,-9.4
+toll100_sharp,SR 522 at Kenmore,eastbound,5758,-59,-1.0
+toll100_sharp,SR 522 at Kenmore,westbound,6270,100,1.6
+toll100_sharp,I-405 in Bellevue,northbound,26822,-102,-0.4
+toll100_sharp,I-405 in Bellevue,southbound,24866,-168,-0.7
+toll100_sharp,I-405 at Renton,northbound,19899,77,0.4
+toll100_sharp,I-405 at Renton,southbound,19660,224,1.1
+toll100_sharp,I-5 at the Ship Canal,northbound,20763,-930,-4.5
+toll100_sharp,I-5 at the Ship Canal,southbound,33580,-2426,-7.2
+toll100_sharp,I-5 south of downtown,northbound,37069,-4928,-13.3
+toll100_sharp,I-5 south of downtown,southbound,31998,-1456,-4.6
+toll100_sharp,SR 99 at the Ship Canal,northbound,2265,-32,-1.4
+toll100_sharp,SR 99 at the Ship Canal,southbound,15516,125,0.8
+toll100_sharp,SR 99 south of downtown,northbound,11790,459,3.9
+toll100_sharp,SR 99 south of downtown,southbound,1351,5,0.4
+toll100_sharp,SR 167 at Kent,northbound,25307,1098,4.3
+toll100_sharp,SR 167 at Kent,southbound,8367,45,0.5
+toll100_sharp,SR 509 at Burien,northbound,11289,781,6.9
+toll100_sharp,SR 509 at Burien,southbound,1698,-8,-0.5
+two_toll100,SR 520 bridge,eastbound,11526,9,0.1
+two_toll100,SR 520 bridge,westbound,9069,530,5.8
+two_toll100,I-90 bridge,eastbound,18394,-325,-1.8
+two_toll100,I-90 bridge,westbound,21524,-1941,-9.0
+two_toll100,SR 522 at Kenmore,eastbound,5601,-41,-0.7
+two_toll100,SR 522 at Kenmore,westbound,6448,187,2.9
+two_toll100,I-405 in Bellevue,northbound,21939,18,0.1
+two_toll100,I-405 in Bellevue,southbound,30535,47,0.2
+two_toll100,I-405 at Renton,northbound,16412,89,0.5
+two_toll100,I-405 at Renton,southbound,24088,-6,-0.0
+two_toll100,I-5 at the Ship Canal,northbound,23298,-856,-3.7
+two_toll100,I-5 at the Ship Canal,southbound,32038,-2606,-8.1
+two_toll100,I-5 south of downtown,northbound,37258,-5374,-14.4
+two_toll100,I-5 south of downtown,southbound,32242,-1352,-4.2
+two_toll100,SR 99 at the Ship Canal,northbound,2079,-35,-1.7
+two_toll100,SR 99 at the Ship Canal,southbound,16070,295,1.8
+two_toll100,SR 99 south of downtown,northbound,11994,695,5.8
+two_toll100,SR 99 south of downtown,southbound,1391,-1,-0.1
+two_toll100,SR 167 at Kent,northbound,26392,881,3.3
+two_toll100,SR 167 at Kent,southbound,7320,14,0.2
+two_toll100,SR 509 at Burien,northbound,11793,833,7.1
+two_toll100,SR 509 at Burien,southbound,1629,-15,-0.9

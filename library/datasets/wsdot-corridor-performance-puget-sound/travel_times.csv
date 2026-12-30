@@ -1,0 +1,310 @@
+year,highway,commute,time_of_day,lane_type,lane_note,average_peak_minutes,p95_peak_minutes,posted_speed_minutes,max_throughput_speed_minutes
+2019,I-405,I-405 Bellevue to Lynnwood,Evening,ETL,,20,27,16,19
+2019,I-405,I-405 Bellevue to Lynnwood,Evening,GP,,35,52,16,19
+2019,I-405,I-405 Bellevue to Lynnwood,Evening,Transit,,68,83,16,19
+2019,I-405,I-405 Bellevue to Lynnwood,Morning,GP,,16,16,16,19
+2019,I-405,I-405 Bellevue to Tukwila,Evening,ETL,,24,33,13,16
+2019,I-405,I-405 Bellevue to Tukwila,Evening,GP,,38,49,13,16
+2019,I-405,I-405 Bellevue to Tukwila,Evening,Transit,,31,40,13,16
+2019,I-405,I-405 Bellevue to Tukwila,Morning,ETL,,14,15,13,16
+2019,I-405,I-405 Bellevue to Tukwila,Morning,GP,,19,24,13,16
+2019,I-405,I-405 Bellevue to Tukwila,Morning,Transit,,21,23,13,16
+2019,I-405,I-405 Lynnwood to Bellevue,Evening,GP,,27,43,16,19
+2019,I-405,I-405 Lynnwood to Bellevue,Morning,ETL,,26,43,16,19
+2019,I-405,I-405 Lynnwood to Bellevue,Morning,GP,,44,63,16,19
+2019,I-405,I-405 Lynnwood to Bellevue,Morning,Transit,,69,86,16,19
+2019,I-405,I-405 Tukwila to Bellevue,Evening,ETL,,15,22,13,16
+2019,I-405,I-405 Tukwila to Bellevue,Evening,GP,,23,37,13,16
+2019,I-405,I-405 Tukwila to Bellevue,Evening,Transit,,24,29,13,16
+2019,I-405,I-405 Tukwila to Bellevue,Morning,ETL,,20,30,13,16
+2019,I-405,I-405 Tukwila to Bellevue,Morning,GP,,43,62,13,16
+2019,I-405,I-405 Tukwila to Bellevue,Morning,Transit,,28,38,13,16
+2019,I-90,I-90 Issaquah to Seattle,Evening,GP,,26,37,15,19
+2019,I-90,I-90 Issaquah to Seattle,Evening,HOV,,16,22,14,17
+2019,I-90,I-90 Issaquah to Seattle,Evening,Transit,,57,68,14,17
+2019,I-90,I-90 Issaquah to Seattle,Morning,GP,,31,49,15,19
+2019,I-90,I-90 Issaquah to Seattle,Morning,HOV,,16,21,14,17
+2019,I-90,I-90 Issaquah to Seattle,Morning,Transit,,45,61,14,17
+2019,I-90,I-90 Seattle to Issaquah,Evening,GP,,22,32,16,19
+2019,I-90,I-90 Seattle to Issaquah,Evening,HOV,,15,17,14,16
+2019,I-90,I-90 Seattle to Issaquah,Evening,Transit,,50,58,14,17
+2019,I-90,I-90 Seattle to Issaquah,Morning,GP,,20,26,16,19
+2019,I-90,I-90 Seattle to Issaquah,Morning,HOV,,14,14,14,16
+2019,I-90,I-90 Seattle to Issaquah,Morning,Transit,,57,71,14,17
+2020,I-405,I-405 Bellevue to Lynnwood,Evening,ETL,,17,20,16,19
+2020,I-405,I-405 Bellevue to Lynnwood,Evening,GP,,22,41,16,19
+2020,I-405,I-405 Bellevue to Lynnwood,Evening,Transit,,63,68,16,19
+2020,I-405,I-405 Bellevue to Lynnwood,Morning,ETL,,16,16,16,19
+2020,I-405,I-405 Bellevue to Lynnwood,Morning,GP,,16,16,16,19
+2020,I-405,I-405 Bellevue to Tukwila,Evening,ETL,,17,25,12,15
+2020,I-405,I-405 Bellevue to Tukwila,Evening,GP,,30,43,13,16
+2020,I-405,I-405 Bellevue to Tukwila,Evening,Transit,,43,48,13,16
+2020,I-405,I-405 Bellevue to Tukwila,Morning,ETL,,13,13,12,15
+2020,I-405,I-405 Bellevue to Tukwila,Morning,GP,,15,23,13,16
+2020,I-405,I-405 Bellevue to Tukwila,Morning,Transit,,24,27,13,16
+2020,I-405,I-405 Lynnwood to Bellevue,Evening,ETL,,17,19,16,19
+2020,I-405,I-405 Lynnwood to Bellevue,Evening,GP,,19,31,16,19
+2020,I-405,I-405 Lynnwood to Bellevue,Morning,ETL,,19,35,16,19
+2020,I-405,I-405 Lynnwood to Bellevue,Morning,GP,,23,56,16,19
+2020,I-405,I-405 Lynnwood to Bellevue,Morning,Transit,,57,61,16,19
+2020,I-405,I-405 Tukwila to Bellevue,Evening,ETL,,14,15,13,16
+2020,I-405,I-405 Tukwila to Bellevue,Evening,GP,,16,29,13,16
+2020,I-405,I-405 Tukwila to Bellevue,Evening,Transit,,28,35,13,16
+2020,I-405,I-405 Tukwila to Bellevue,Morning,ETL,,16,26,13,16
+2020,I-405,I-405 Tukwila to Bellevue,Morning,GP,,25,50,13,16
+2020,I-405,I-405 Tukwila to Bellevue,Morning,Transit,,21,24,13,16
+2020,I-5,I-5 Everett to Seattle,Evening,GP,,35,53,24,29
+2020,I-5,I-5 Everett to Seattle,Evening,HOV,Regular HOV lane,33,49,24,28
+2020,I-5,I-5 Everett to Seattle,Evening,Transit,Regular HOV lane,67,75,24,28
+2020,I-5,I-5 Everett to Seattle,Morning,GP,,34,77,24,29
+2020,I-5,I-5 Everett to Seattle,Morning,HOV,Regular HOV lane,32,78,24,28
+2020,I-5,I-5 Everett to Seattle,Morning,HOV/Reversible,Reversible lanes,28,55,24,28
+2020,I-5,I-5 Everett to Seattle,Morning,Transit,Reversible lanes,47,51,24,28
+2020,I-5,I-5 Federal Way to Seattle,Evening,GP,,25,35,22,27
+2020,I-5,I-5 Federal Way to Seattle,Evening,HOV,,23,28,22,27
+2020,I-5,I-5 Federal Way to Seattle,Morning,GP,,38,71,22,27
+2020,I-5,I-5 Federal Way to Seattle,Morning,HOV,,30,54,22,27
+2020,I-5,I-5 Federal Way to Seattle,Morning,Transit,,33,39,22,27
+2020,I-5,I-5 Seattle to Everett,Evening,GP,,36,57,23,28
+2020,I-5,I-5 Seattle to Everett,Evening,HOV,Regular HOV lane,30,47,23,28
+2020,I-5,I-5 Seattle to Everett,Evening,HOV/Reversible,Reversible lanes,28,38,23,28
+2020,I-5,I-5 Seattle to Everett,Evening,Transit,Reversible lanes,58,69,23,28
+2020,I-5,I-5 Seattle to Everett,Morning,GP,,24,29,23,28
+2020,I-5,I-5 Seattle to Everett,Morning,HOV,,24,25,23,28
+2020,I-5,I-5 Seattle to Federal Way,Evening,GP,,31,50,22,26
+2020,I-5,I-5 Seattle to Federal Way,Evening,HOV,,27,40,22,27
+2020,I-5,I-5 Seattle to Federal Way,Evening,Transit,,37,45,22,27
+2020,I-5,I-5 Seattle to Federal Way,Morning,GP,,22,24,22,26
+2020,I-5,I-5 Seattle to Federal Way,Morning,HOV,,22,23,22,27
+2020,I-90,I-90 Issaquah to Seattle,Evening,GP,,19,29,15,19
+2020,I-90,I-90 Issaquah to Seattle,Evening,HOV,,14,15,14,17
+2020,I-90,I-90 Issaquah to Seattle,Evening,Transit,,50,55,14,17
+2020,I-90,I-90 Issaquah to Seattle,Morning,GP,,20,44,15,19
+2020,I-90,I-90 Issaquah to Seattle,Morning,HOV,,15,23,14,17
+2020,I-90,I-90 Issaquah to Seattle,Morning,Transit,,31,34,14,17
+2020,I-90,I-90 Seattle to Issaquah,Evening,GP,,18,25,16,19
+2020,I-90,I-90 Seattle to Issaquah,Evening,HOV,,14,17,14,17
+2020,I-90,I-90 Seattle to Issaquah,Evening,Transit,,33,41,14,17
+2020,I-90,I-90 Seattle to Issaquah,Morning,GP,,18,21,16,19
+2020,I-90,I-90 Seattle to Issaquah,Morning,HOV,,14,14,14,17
+2020,I-90,I-90 Seattle to Issaquah,Morning,Transit,,52,70,14,17
+2021,I-405,I-405 Bellevue to Lynnwood,Evening,ETL,,17,19,16,19
+2021,I-405,I-405 Bellevue to Lynnwood,Evening,GP,,25,39,16,19
+2021,I-405,I-405 Bellevue to Lynnwood,Evening,Transit,,63,68,16,19.116
+2021,I-405,I-405 Bellevue to Lynnwood,Morning,ETL,,16,16,16,19
+2021,I-405,I-405 Bellevue to Lynnwood,Morning,GP,,16,16,16,19
+2021,I-405,I-405 Bellevue to Tukwila,Evening,ETL,,22,35,12,15
+2021,I-405,I-405 Bellevue to Tukwila,Evening,GP,,36,48,13,16
+2021,I-405,I-405 Bellevue to Tukwila,Evening,Transit,,43,50,13,15.864
+2021,I-405,I-405 Bellevue to Tukwila,Morning,ETL,,13,13,12,15
+2021,I-405,I-405 Bellevue to Tukwila,Morning,GP,,15,18,13,16
+2021,I-405,I-405 Bellevue to Tukwila,Morning,Transit,,24,27,13,15.864
+2021,I-405,I-405 Lynnwood to Bellevue,Evening,ETL,,17,21,16,19
+2021,I-405,I-405 Lynnwood to Bellevue,Evening,GP,,23,34,16,19
+2021,I-405,I-405 Lynnwood to Bellevue,Morning,ETL,,18,23,16,19
+2021,I-405,I-405 Lynnwood to Bellevue,Morning,GP,,27,43,16,19
+2021,I-405,I-405 Lynnwood to Bellevue,Morning,Transit,,57,61,16,19.44
+2021,I-405,I-405 Tukwila to Bellevue,Evening,ETL,,14,16,13,16
+2021,I-405,I-405 Tukwila to Bellevue,Evening,GP,,18,24,13,16
+2021,I-405,I-405 Tukwila to Bellevue,Evening,Transit,,26,30,13,16.188
+2021,I-405,I-405 Tukwila to Bellevue,Morning,ETL,,17,25,13,16
+2021,I-405,I-405 Tukwila to Bellevue,Morning,GP,,31,48,13,16
+2021,I-405,I-405 Tukwila to Bellevue,Morning,Transit,,29,34,13,16.188
+2021,I-5,I-5 Everett to Seattle,Evening,GP,,45,65,24,29
+2021,I-5,I-5 Everett to Seattle,Evening,HOV,Regular HOV lane,43,61,24,29
+2021,I-5,I-5 Everett to Seattle,Morning,GP,,38,58,24,29
+2021,I-5,I-5 Everett to Seattle,Morning,HOV,Regular HOV lane,28,39,24,29
+2021,I-5,I-5 Everett to Seattle,Morning,HOV/Reversible,Reversible lanes,28,39,24,29
+2021,I-5,I-5 Everett to Seattle,Morning,Transit,Reversible lanes,57,70,24,28
+2021,I-5,I-5 Federal Way to Seattle,Evening,GP,,26,34,22,27
+2021,I-5,I-5 Federal Way to Seattle,Evening,HOV,,24,29,22,27
+2021,I-5,I-5 Federal Way to Seattle,Morning,GP,,43,61,22,27
+2021,I-5,I-5 Federal Way to Seattle,Morning,HOV,,32,44,22,27
+2021,I-5,I-5 Federal Way to Seattle,Morning,Transit,,38,45,22,27
+2021,I-5,I-5 Seattle to Everett,Evening,GP,,42,58,23,28
+2021,I-5,I-5 Seattle to Everett,Evening,HOV,Regular HOV lane,33,46,23,28
+2021,I-5,I-5 Seattle to Everett,Evening,HOV/Reversible,Reversible lanes,33,46,23,28
+2021,I-5,I-5 Seattle to Everett,Evening,Transit,Reversible lanes,59,72,23,28.188
+2021,I-5,I-5 Seattle to Everett,Morning,GP,,24,26,23,28
+2021,I-5,I-5 Seattle to Everett,Morning,HOV,,24,26,23,28
+2021,I-5,I-5 Seattle to Federal Way,Evening,GP,,36,53,22,26
+2021,I-5,I-5 Seattle to Federal Way,Evening,HOV,,30,41,22,26
+2021,I-5,I-5 Seattle to Federal Way,Evening,Transit,,39,55,22,26.628
+2021,I-5,I-5 Seattle to Federal Way,Morning,GP,,23,24,22,26
+2021,I-5,I-5 Seattle to Federal Way,Morning,HOV,,22,23,22,26
+2021,I-90,I-90 Issaquah to Seattle,Evening,GP,,19,26,15,19
+2021,I-90,I-90 Issaquah to Seattle,Evening,HOV,,15,17,14,17
+2021,I-90,I-90 Issaquah to Seattle,Evening,Transit,,54,65,14,16.728
+2021,I-90,I-90 Issaquah to Seattle,Morning,GP,,19,22,15,19
+2021,I-90,I-90 Issaquah to Seattle,Morning,HOV,,14,14,14,17
+2021,I-90,I-90 Issaquah to Seattle,Morning,Transit,,49,55,14,17
+2021,I-90,I-90 Seattle to Issaquah,Evening,GP,,18,20,16,19
+2021,I-90,I-90 Seattle to Issaquah,Evening,HOV,,14,15,14,17
+2021,I-90,I-90 Seattle to Issaquah,Evening,Transit,,52,59,14,16.728
+2021,I-90,I-90 Seattle to Issaquah,Morning,GP,,17,18,16,19
+2021,I-90,I-90 Seattle to Issaquah,Morning,HOV,,14,15,14,17
+2021,I-90,I-90 Seattle to Issaquah,Morning,Transit,,48,54,14,16.728
+2022,I-405,I-405 Bellevue to Lynnwood,Evening,ETL,,17,23,16,19
+2022,I-405,I-405 Bellevue to Lynnwood,Evening,GP,,27,43,16,19
+2022,I-405,I-405 Bellevue to Lynnwood,Evening,Transit,,61,69,16,19.116
+2022,I-405,I-405 Bellevue to Lynnwood,Morning,ETL,,16,16,16,19
+2022,I-405,I-405 Bellevue to Lynnwood,Morning,GP,,16,16,16,19
+2022,I-405,I-405 Bellevue to Tukwila,Evening,ETL,,26,37,12,15
+2022,I-405,I-405 Bellevue to Tukwila,Evening,GP,,39,51,13,16
+2022,I-405,I-405 Bellevue to Tukwila,Evening,Transit,,41,55,13,15.864
+2022,I-405,I-405 Bellevue to Tukwila,Morning,ETL,,13,13,12,15
+2022,I-405,I-405 Bellevue to Tukwila,Morning,GP,,16,19,13,16
+2022,I-405,I-405 Bellevue to Tukwila,Morning,Transit,,23,25,13,15.864
+2022,I-405,I-405 Lynnwood to Bellevue,Evening,ETL,,18,24,16,19
+2022,I-405,I-405 Lynnwood to Bellevue,Evening,GP,,23,36,16,19
+2022,I-405,I-405 Lynnwood to Bellevue,Morning,ETL,,21,31,16,19
+2022,I-405,I-405 Lynnwood to Bellevue,Morning,GP,,33,49,16,19
+2022,I-405,I-405 Lynnwood to Bellevue,Morning,Transit,,61,74,16,19.44
+2022,I-405,I-405 Tukwila to Bellevue,Evening,ETL,,15,22,13,16
+2022,I-405,I-405 Tukwila to Bellevue,Evening,GP,,19,35,13,16
+2022,I-405,I-405 Tukwila to Bellevue,Evening,Transit,,25,28,13,16.188
+2022,I-405,I-405 Tukwila to Bellevue,Morning,ETL,,21,31,13,16
+2022,I-405,I-405 Tukwila to Bellevue,Morning,GP,,37,52,13,16
+2022,I-405,I-405 Tukwila to Bellevue,Morning,Transit,,33,37,13,16.188
+2022,I-5,I-5 Everett to Seattle,Evening,GP,,42,64,24,29
+2022,I-5,I-5 Everett to Seattle,Evening,HOV,Regular HOV lane,40,58,24,29
+2022,I-5,I-5 Everett to Seattle,Morning,GP,,46,73,24,29
+2022,I-5,I-5 Everett to Seattle,Morning,HOV,Regular HOV lane,32,49,24,29
+2022,I-5,I-5 Everett to Seattle,Morning,HOV/Reversible,Reversible lanes,32,49,24,29
+2022,I-5,I-5 Everett to Seattle,Morning,Transit,Reversible lanes,67,81,24,28.332
+2022,I-5,I-5 Federal Way to Seattle,Evening,GP,,29,37,22,27
+2022,I-5,I-5 Federal Way to Seattle,Evening,HOV,,26,31,22,27
+2022,I-5,I-5 Federal Way to Seattle,Morning,GP,,51,74,22,27
+2022,I-5,I-5 Federal Way to Seattle,Morning,HOV,,38,53,22,27
+2022,I-5,I-5 Federal Way to Seattle,Morning,Transit,,48,58,22,27
+2022,I-5,I-5 Seattle to Everett,Evening,GP,,41,58,23,28
+2022,I-5,I-5 Seattle to Everett,Evening,HOV,Regular HOV lane,35,49,23,28
+2022,I-5,I-5 Seattle to Everett,Evening,HOV/Reversible,Reversible lanes,35,49,23,28
+2022,I-5,I-5 Seattle to Everett,Evening,Transit,Reversible lanes,62,75,22,26.628
+2022,I-5,I-5 Seattle to Everett,Morning,GP,,25,31,23,28
+2022,I-5,I-5 Seattle to Everett,Morning,HOV,,25,29,23,28
+2022,I-5,I-5 Seattle to Federal Way,Evening,GP,,40,55,22,26
+2022,I-5,I-5 Seattle to Federal Way,Evening,HOV,,33,45,22,26
+2022,I-5,I-5 Seattle to Federal Way,Evening,Transit,,44,52,22,26.628
+2022,I-5,I-5 Seattle to Federal Way,Morning,GP,,23,23,22,26
+2022,I-5,I-5 Seattle to Federal Way,Morning,HOV,,22,22,22,26
+2022,I-90,I-90 Issaquah to Seattle,Evening,GP,,21,32,15,19
+2022,I-90,I-90 Issaquah to Seattle,Evening,HOV,,15,20,14,17
+2022,I-90,I-90 Issaquah to Seattle,Evening,Transit,,56,68,14,16.728
+2022,I-90,I-90 Issaquah to Seattle,Morning,GP,,21,32,15,19
+2022,I-90,I-90 Issaquah to Seattle,Morning,HOV,,14,15,14,17
+2022,I-90,I-90 Issaquah to Seattle,Morning,Transit,,52,60,14,17
+2022,I-90,I-90 Seattle to Issaquah,Evening,GP,,18,21,16,19
+2022,I-90,I-90 Seattle to Issaquah,Evening,HOV,,14,14,14,17
+2022,I-90,I-90 Seattle to Issaquah,Evening,Transit,,50,55,14,16.728
+2022,I-90,I-90 Seattle to Issaquah,Morning,GP,,17,19,16,19
+2022,I-90,I-90 Seattle to Issaquah,Morning,HOV,,14,14,14,17
+2022,I-90,I-90 Seattle to Issaquah,Morning,Transit,,51,57,14,16.728
+2023,I-405,I-405 Bellevue to Lynnwood,Evening,ETL,,19,25,16,19
+2023,I-405,I-405 Bellevue to Lynnwood,Evening,GP,,32,50,16,19
+2023,I-405,I-405 Bellevue to Lynnwood,Evening,Transit,,65,76,16,19.116
+2023,I-405,I-405 Bellevue to Lynnwood,Morning,ETL,,16,16,16,19
+2023,I-405,I-405 Bellevue to Lynnwood,Morning,GP,,16,17,16,19
+2023,I-405,I-405 Bellevue to Tukwila,Evening,ETL,,29,39,12,15
+2023,I-405,I-405 Bellevue to Tukwila,Evening,GP,,41,53,13,16
+2023,I-405,I-405 Bellevue to Tukwila,Evening,Transit,,42,52,13,15.864
+2023,I-405,I-405 Bellevue to Tukwila,Morning,ETL,,14,16,12,15
+2023,I-405,I-405 Bellevue to Tukwila,Morning,GP,,18,27,13,16
+2023,I-405,I-405 Bellevue to Tukwila,Morning,Transit,,22,25,13,15.864
+2023,I-405,I-405 Lynnwood to Bellevue,Evening,ETL,,18,25,16,19
+2023,I-405,I-405 Lynnwood to Bellevue,Evening,GP,,26,42,16,19
+2023,I-405,I-405 Lynnwood to Bellevue,Morning,ETL,,24,35,16,19
+2023,I-405,I-405 Lynnwood to Bellevue,Morning,GP,,37,56,16,19
+2023,I-405,I-405 Lynnwood to Bellevue,Morning,Transit,,63,77,16,19.44
+2023,I-405,I-405 Tukwila to Bellevue,Evening,ETL,,16,22,13,16
+2023,I-405,I-405 Tukwila to Bellevue,Evening,GP,,21,34,13,16
+2023,I-405,I-405 Tukwila to Bellevue,Evening,Transit,,24,26,13,16.188
+2023,I-405,I-405 Tukwila to Bellevue,Morning,ETL,,21,31,13,16
+2023,I-405,I-405 Tukwila to Bellevue,Morning,GP,,38,52,13,16
+2023,I-405,I-405 Tukwila to Bellevue,Morning,Transit,,24,26,13,16.188
+2023,I-5,I-5 Everett to Seattle,Evening,GP,,48,71,24,29
+2023,I-5,I-5 Everett to Seattle,Evening,HOV,Regular HOV lane,44,62,24,29
+2023,I-5,I-5 Everett to Seattle,Morning,GP,,51,79,24,29
+2023,I-5,I-5 Everett to Seattle,Morning,HOV,Regular HOV lane,38,60,24,29
+2023,I-5,I-5 Everett to Seattle,Morning,HOV,Reversible lanes,38,60,24,29
+2023,I-5,I-5 Everett to Seattle,Morning,Transit,Reversible lanes,69,85,24,28.332
+2023,I-5,I-5 Federal Way to Seattle,Evening,GP,,29,38,22,27
+2023,I-5,I-5 Federal Way to Seattle,Evening,HOV,,27,31,22,27
+2023,I-5,I-5 Federal Way to Seattle,Morning,GP,,56,80,22,27
+2023,I-5,I-5 Federal Way to Seattle,Morning,HOV,,41,58,22,27
+2023,I-5,I-5 Federal Way to Seattle,Morning,Transit,,51,,22,27
+2023,I-5,I-5 Seattle to Everett,Evening,GP,,47,64,23,28
+2023,I-5,I-5 Seattle to Everett,Evening,HOV,Regular HOV lane,40,55,23,28
+2023,I-5,I-5 Seattle to Everett,Evening,HOV,Reversible lanes,40,55,23,28
+2023,I-5,I-5 Seattle to Everett,Morning,GP,,26,34,23,28
+2023,I-5,I-5 Seattle to Everett,Morning,HOV,,26,33,23,28
+2023,I-5,I-5 Seattle to Federal Way,Evening,GP,,45,65,22,26
+2023,I-5,I-5 Seattle to Federal Way,Evening,HOV,,38,52,22,26
+2023,I-5,I-5 Seattle to Federal Way,Morning,GP,,22,24,22,26
+2023,I-5,I-5 Seattle to Federal Way,Morning,HOV,,22,22,22,26
+2023,I-90,I-90 Issaquah to Seattle,Evening,GP,,24,39,15,19
+2023,I-90,I-90 Issaquah to Seattle,Evening,HOV,,17,25,14,17
+2023,I-90,I-90 Issaquah to Seattle,Evening,Transit,,56,70,14,16.728
+2023,I-90,I-90 Issaquah to Seattle,Morning,GP,,26,45,15,19
+2023,I-90,I-90 Issaquah to Seattle,Morning,HOV,,16,23,14,17
+2023,I-90,I-90 Issaquah to Seattle,Morning,Transit,,52,61,14,16.728
+2023,I-90,I-90 Seattle to Issaquah,Evening,GP,,19,24,16,19
+2023,I-90,I-90 Seattle to Issaquah,Evening,HOV,,14,16,14,17
+2023,I-90,I-90 Seattle to Issaquah,Evening,Transit,,54,66,14,16.728
+2023,I-90,I-90 Seattle to Issaquah,Morning,GP,,18,20,16,19
+2023,I-90,I-90 Seattle to Issaquah,Morning,HOV,,14,14,14,17
+2023,I-90,I-90 Seattle to Issaquah,Morning,Transit,,51,57,14,16.728
+2024,I-405,I-405 Bellevue to Lynnwood,Evening,ETL,,18,24,16,19
+2024,I-405,I-405 Bellevue to Lynnwood,Evening,GP,,35,56,16,19
+2024,I-405,I-405 Bellevue to Lynnwood,Evening,Transit,,70,86,16,19.116
+2024,I-405,I-405 Bellevue to Lynnwood,Morning,ETL,,16,16,16,19
+2024,I-405,I-405 Bellevue to Lynnwood,Morning,GP,,16,17,16,19
+2024,I-405,I-405 Bellevue to Tukwila,Evening,ETL,,25,34,12,15
+2024,I-405,I-405 Bellevue to Tukwila,Evening,GP,,39,49,13,16
+2024,I-405,I-405 Bellevue to Tukwila,Evening,Transit,,42,44,13,15.864
+2024,I-405,I-405 Bellevue to Tukwila,Morning,ETL,,16,19,12,15
+2024,I-405,I-405 Bellevue to Tukwila,Morning,GP,,18,26,13,16
+2024,I-405,I-405 Bellevue to Tukwila,Morning,Transit,,22,23,13,15.864
+2024,I-405,I-405 Lynnwood to Bellevue,Evening,ETL,,19,25,16,19
+2024,I-405,I-405 Lynnwood to Bellevue,Evening,GP,,26,40,16,19
+2024,I-405,I-405 Lynnwood to Bellevue,Morning,ETL,,24,35,16,19
+2024,I-405,I-405 Lynnwood to Bellevue,Morning,GP,,41,61,16,19
+2024,I-405,I-405 Lynnwood to Bellevue,Morning,Transit,,65,77,16,19.44
+2024,I-405,I-405 Tukwila to Bellevue,Evening,ETL,,17,23,13,16
+2024,I-405,I-405 Tukwila to Bellevue,Evening,GP,,22,33,13,16
+2024,I-405,I-405 Tukwila to Bellevue,Evening,Transit,,24,26,13,16.188
+2024,I-405,I-405 Tukwila to Bellevue,Morning,ETL,,24,37,13,16
+2024,I-405,I-405 Tukwila to Bellevue,Morning,GP,,40,56,13,16
+2024,I-405,I-405 Tukwila to Bellevue,Morning,Transit,,28,36,13,16.188
+2024,I-5,I-5 Everett to Seattle,Evening,GP,,51,74,24,29
+2024,I-5,I-5 Everett to Seattle,Evening,HOV,Regular HOV lane,47,64,24,29
+2024,I-5,I-5 Everett to Seattle,Morning,GP,,50,79,24,29
+2024,I-5,I-5 Everett to Seattle,Morning,HOV,Regular HOV lane,37,55,24,29
+2024,I-5,I-5 Everett to Seattle,Morning,HOV,Reversible lanes,37,55,24,29
+2024,I-5,I-5 Everett to Seattle,Morning,Transit,Reversible lanes,70,88,24,28.332
+2024,I-5,I-5 Federal Way to Seattle,Evening,GP,,32,43,23,27
+2024,I-5,I-5 Federal Way to Seattle,Evening,HOV,,28,34,23,27
+2024,I-5,I-5 Federal Way to Seattle,Morning,GP,,61,85,23,27
+2024,I-5,I-5 Federal Way to Seattle,Morning,HOV,,44,61,23,27
+2024,I-5,I-5 Federal Way to Seattle,Morning,Transit,,61,81,22,26.628
+2024,I-5,I-5 Seattle to Everett,Evening,GP,,46,66,23,28
+2024,I-5,I-5 Seattle to Everett,Evening,HOV,Regular HOV lane,40,55,23,28
+2024,I-5,I-5 Seattle to Everett,Evening,HOV,Reversible lanes,40,55,23,28
+2024,I-5,I-5 Seattle to Everett,Morning,GP,,26,30,23,28
+2024,I-5,I-5 Seattle to Everett,Morning,HOV,,26,29,23,28
+2024,I-5,I-5 Seattle to Federal Way,Evening,GP,,44,59,22,26
+2024,I-5,I-5 Seattle to Federal Way,Evening,HOV,,35,47,22,26
+2024,I-5,I-5 Seattle to Federal Way,Morning,GP,,22,26,22,26
+2024,I-5,I-5 Seattle to Federal Way,Morning,HOV,,22,23,22,26
+2024,I-90,I-90 Issaquah to Seattle,Evening,GP,,27,42,16,19
+2024,I-90,I-90 Issaquah to Seattle,Evening,HOV,,18,26,14,17
+2024,I-90,I-90 Issaquah to Seattle,Evening,Transit,,59,75,14,16.728
+2024,I-90,I-90 Issaquah to Seattle,Morning,GP,,28,46,16,19
+2024,I-90,I-90 Issaquah to Seattle,Morning,HOV,,15,18,14,17
+2024,I-90,I-90 Issaquah to Seattle,Morning,Transit,,56,67,14,16.728
+2024,I-90,I-90 Seattle to Issaquah,Evening,GP,,20,29,16,19
+2024,I-90,I-90 Seattle to Issaquah,Evening,HOV,,15,19,14,17
+2024,I-90,I-90 Seattle to Issaquah,Evening,Transit,,53,61,14,16.728
+2024,I-90,I-90 Seattle to Issaquah,Morning,GP,,19,26,16,19
+2024,I-90,I-90 Seattle to Issaquah,Morning,HOV,,14,14,14,17
+2024,I-90,I-90 Seattle to Issaquah,Morning,Transit,,51,58,14,16.728

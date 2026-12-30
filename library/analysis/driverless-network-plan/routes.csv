@@ -1,0 +1,360 @@
+route,part_of_day,most_aboard_per_bus,highway,today_cost,same_trip_choice,same_trip_cost,same_trip_choice_if_buses_driverless,van_price_where_standard_bus_wins,better_trip_choice,better_trip_cost,better_trip_choice_if_buses_driverless
+A Line,AM,15.7,False,4408,Vans,1360,Vans,130,Vans,1907,Vans
+A Line,MID,13.3,False,8937,Vans,2854,Vans,125,Vans,4225,Vans
+A Line,PM,20.0,False,6390,Vans,2535,Vans,101,Vans,3317,Vans
+A Line,XEV,12.8,False,3489,Vans,990,Vans,141,Vans,1515,Vans
+B Line,AM,17.2,False,4498,Vans,1559,Vans,115,Vans,2132,Vans
+B Line,MID,20.7,False,6234,Vans,2501,Vans,100,Vans,3091,Vans
+B Line,PM,27.7,False,6035,Vans,2775,Vans,87,Vans,3118,Vans
+B Line,XEV,15.9,False,2371,Vans,703,Vans,135,Vans,1028,Vans
+C Line,AM,33.1,False,8175,Vans,4337,Vans,75,Vans,5369,Vans
+C Line,MID,18.1,False,11369,Vans,4492,Vans,101,Vans,5704,Vans
+C Line,PM,46.8,False,8303,Vans,5627,Driverless standard bus,59,Vans,6285,Vans
+C Line,XEV,24.2,False,3612,Vans,1396,Vans,103,Vans,1742,Vans
+D Line,AM,28.2,False,6664,Vans,3470,Vans,77,Vans,3782,Vans
+D Line,MID,23.5,False,10008,Vans,4954,Vans,81,Vans,5580,Vans
+D Line,PM,37.9,False,7824,Vans,5150,Driverless standard bus,61,Vans,5568,Vans
+D Line,XEV,25.4,False,3042,Vans,1385,Vans,88,Vans,1555,Vans
+E Line,AM,30.9,False,8055,Vans,4515,Vans,71,Vans,4924,Vans
+E Line,MID,19.2,False,14702,Vans,6493,Vans,91,Vans,7247,Vans
+E Line,PM,31.5,False,10972,Vans,6420,Vans,68,Vans,6957,Vans
+E Line,XEV,21.6,False,4826,Vans,1961,Vans,98,Vans,2367,Vans
+F Line,AM,11.1,False,5323,Vans,1392,Vans,153,Vans,2343,Vans
+F Line,MID,17.6,False,7385,Vans,2655,Vans,111,Vans,3509,Vans
+F Line,PM,19.5,False,6496,Vans,2725,Vans,95,Vans,3538,Vans
+F Line,XEV,16.9,False,3303,Vans,1029,Vans,128,Vans,1503,Vans
+G Line,AM,17.8,False,3560,Vans,1336,Vans,107,Vans,1687,Vans
+G Line,MID,13.5,False,6734,Vans,1998,Vans,135,Vans plus pods,2898,Vans plus pods
+G Line,PM,26.8,False,4524,Vans,2763,Driverless standard bus,65,Vans,2983,Vans
+G Line,XEV,18.3,False,1291,Vans,527,Vans,98,Vans,615,Vans
+H Line,AM,30.8,False,6736,Vans,3388,Vans,80,Vans,4105,Vans
+H Line,MID,17.9,False,10283,Vans,4005,Vans,103,Vans,5063,Vans
+H Line,PM,36.0,False,7658,Vans,4091,Vans,75,Vans,4652,Vans
+H Line,XEV,22.8,False,3236,Vans,1140,Vans,114,Vans,1520,Vans
+1,AM,7.0,False,2071,Vans,480,Vans,172,Vans,904,Vans
+1,MID,7.9,False,3445,Vans,849,Vans,162,Vans,1499,Vans
+1,PM,16.9,False,2820,Vans,872,Vans,129,Vans,1282,Vans
+1,XEV,14.8,False,847,Vans,235,Vans,145,Vans,379,Vans
+2,AM,12.5,False,3481,Vans,1020,Vans,136,Vans,1640,Vans
+2,MID,14.2,False,5283,Vans,1716,Vans,123,Vans,2274,Vans
+2,PM,12.3,False,4257,Vans,1225,Vans,139,Vans,1852,Vans
+2,XEV,17.2,False,1939,Vans,693,Vans,112,Vans,882,Vans
+3,AM,15.9,False,1480,Vans,514,Vans,115,Vans,707,Vans
+3,MID,16.6,False,2861,Vans,913,Vans,125,Vans,1298,Vans
+3,PM,22.2,False,1981,Vans,794,Vans,100,Vans,966,Vans
+3,XEV,11.7,False,919,Vans,241,Vans,153,Vans,398,Vans
+4,AM,24.1,False,5366,Vans,2248,Vans,95,Vans,2850,Vans
+4,MID,17.5,False,8595,Vans,3026,Vans,114,Vans,4011,Vans
+4,PM,24.9,False,5983,Vans,3062,Vans,78,Vans,3447,Vans
+4,XEV,14.1,False,1891,Vans,649,Vans,116,Vans,885,Vans
+5,AM,17.4,False,4232,Vans,1478,Vans,115,Vans,1979,Vans
+5,MID,13.7,False,7134,Vans,2125,Vans,134,Vans,3212,Vans
+5,PM,35.9,False,5104,Vans,2827,Vans,72,Vans,3285,Vans
+5,XEV,15.8,False,2498,Vans,762,Vans,131,Vans,1155,Vans
+7,AM,24.3,False,7566,Vans,2834,Vans,107,Vans,3659,Vans
+7,MID,22.8,False,12424,Vans,6252,Vans,79,Vans,7064,Vans
+7,PM,28.5,False,10685,Vans,6049,Vans,71,Vans,6461,Vans
+7,XEV,21.0,False,4125,Vans,1687,Vans,98,Vans,2048,Vans
+8,AM,25.4,False,3724,Vans,1664,Vans,90,Vans,2012,Vans
+8,MID,22.7,False,7001,Vans,3334,Vans,84,Vans,3732,Vans
+8,PM,49.6,False,5620,Vans,4326,Driverless standard bus,52,Vans,4470,Vans
+8,XEV,27.1,False,2538,Vans,1158,Vans,88,Vans,1399,Vans
+9,PM,13.2,False,800,Vans,235,Vans,136,Vans,383,Vans
+9,AM,13.8,False,708,Vans,245,Vans,116,Vans,337,Vans
+10,AM,6.6,False,1388,Vans,339,Vans,164,Vans,601,Vans
+10,MID,14.5,False,2365,Vans,681,Vans,139,Vans,1078,Vans
+10,PM,26.8,False,1768,Vans,760,Vans,93,Vans,970,Vans
+10,XEV,13.7,False,727,Vans,210,Vans,138,Vans,323,Vans
+11,AM,9.6,False,1844,Vans,459,Vans,161,Vans,793,Vans
+11,MID,14.0,False,3216,Vans,993,Vans,130,Vans,1391,Vans
+11,PM,24.6,False,2335,Vans,1023,Vans,91,Vans,1251,Vans
+11,XEV,12.6,False,1425,Vans,386,Vans,148,Vans,642,Vans
+12,AM,6.4,False,1210,Vans,294,Vans,165,Vans,518,Vans
+12,MID,9.8,False,2281,Vans,588,Vans,155,Vans,960,Vans
+12,PM,19.3,False,1660,Vans,567,Vans,117,Vans,780,Vans
+12,XEV,9.3,False,731,Vans,199,Vans,147,Vans,313,Vans
+13,AM,10.1,False,1727,Vans,409,Vans,169,Vans plus pods,778,Vans plus pods
+13,MID,12.6,False,1747,Vans,466,Vans,150,Vans,755,Vans
+13,PM,21.4,False,2528,Vans,934,Vans,108,Vans,1216,Vans
+13,XEV,14.3,False,728,Vans,215,Vans,135,Vans,324,Vans
+14,AM,7.0,False,2670,Vans,617,Vans,173,Vans,1182,Vans
+14,MID,14.7,False,5102,Vans,1596,Vans,128,Vans,2379,Vans
+14,PM,21.2,False,3364,Vans,1268,Vans,106,Vans,1656,Vans
+14,XEV,17.9,False,1172,Vans,348,Vans,135,Vans,540,Vans
+17,PM,34.9,False,543,Vans,351,Driverless standard bus,62,Vans,384,Vans
+17,AM,37.2,False,466,Vans,300,Driverless standard bus,62,Vans,353,Vans
+21,AM,10.1,False,3786,Vans,913,Vans,166,Vans,1727,Vans
+21,MID,5.4,False,5643,Vans,1306,Vans,173,Vans,2470,Vans
+21,PM,13.2,False,4422,Vans,1299,Vans,136,Vans,1937,Vans
+21,XEV,5.2,False,1858,Vans,430,Vans,173,Vans,811,Vans
+22,MID,3.4,False,841,Vans,193,Vans,174,Vans plus pods,383,Vans plus pods
+22,PM,4.1,False,612,Vans,141,Vans,174,Vans,268,Vans
+22,AM,5.2,False,311,Vans,84,Vans,147,Vans,149,Vans
+24,AM,14.4,False,1789,Vans,519,Vans,138,Vans,804,Vans
+24,MID,9.7,False,2676,Vans,671,Vans,160,Vans,1213,Vans
+24,PM,31.7,False,1877,Vans,832,Vans,90,Vans,1079,Vans
+24,XEV,9.7,False,992,Vans,250,Vans,159,Vans,448,Vans
+27,AM,21.9,False,1072,Vans,387,Vans,111,Vans,504,Vans
+27,MID,14.2,False,1743,Vans,490,Vans,142,Vans,776,Vans
+27,PM,26.4,False,1257,Vans,523,Vans,96,Vans,629,Vans
+27,XEV,10.3,False,667,Vans,161,Vans,165,Vans,287,Vans
+28,AM,15.3,False,2027,Vans,622,Vans,130,Vans,926,Vans
+28,MID,10.6,False,2279,Vans,575,Vans,159,Vans,990,Vans
+28,PM,29.5,False,2424,Vans,1271,Vans,76,Vans,1466,Vans
+28,XEV,12.2,False,1042,Vans,268,Vans,155,Vans,450,Vans
+31,AM,11.7,False,1835,Vans,538,Vans,136,Vans,857,Vans
+31,MID,11.8,False,3246,Vans,938,Vans,138,Vans,1451,Vans
+31,PM,20.8,False,2842,Vans,1095,Vans,104,Vans,1438,Vans
+31,XEV,15.3,False,1409,Vans,413,Vans,136,Vans,635,Vans
+32,AM,12.5,False,1928,Vans,590,Vans,131,Vans,865,Vans
+32,MID,13.4,False,3055,Vans,924,Vans,132,Vans,1361,Vans
+32,PM,21.6,False,2985,Vans,1194,Vans,100,Vans,1507,Vans
+32,XEV,15.8,False,1401,Vans,440,Vans,127,Vans,649,Vans
+33,AM,13.1,False,1371,Vans,368,Vans,149,Vans,593,Vans
+33,MID,9.3,False,2213,Vans,537,Vans,165,Vans,954,Vans
+33,PM,26.1,False,1582,Vans,647,Vans,98,Vans,855,Vans
+33,XEV,8.4,False,893,Vans,228,Vans,157,Vans plus pods,427,Vans plus pods
+36,AM,24.6,False,4870,Vans,1803,Vans,108,Vans,2356,Vans
+36,MID,20.0,False,8300,Vans,3454,Vans,96,Vans,4186,Vans
+36,PM,23.1,False,7122,Vans,2931,Vans,97,Vans,3640,Vans
+36,XEV,21.2,False,2937,Vans,1056,Vans,111,Vans,1366,Vans
+40,AM,27.5,False,7630,Vans,4094,Vans,75,Vans,4855,Vans
+40,MID,26.6,False,10066,Vans,5557,Vans,72,Vans,6510,Vans
+40,PM,45.4,False,10001,Vans,8062,Driverless standard bus,50,Vans,8645,Vans
+40,XEV,16.3,False,4881,Vans,1798,Vans,109,Vans,2273,Vans
+43,AM,6.7,False,1095,Vans,263,Vans,167,Vans,473,Vans
+43,MID,7.0,False,371,Vans,89,Vans,168,Vans,159,Vans
+43,XEV,4.8,False,867,Vans,200,Vans,173,Vans,375,Vans
+44,AM,21.1,False,3947,Vans,1433,Vans,110,Vans,1842,Vans
+44,MID,21.1,False,6725,Vans,2945,Vans,91,Vans,3296,Vans
+44,PM,36.7,False,5464,Vans,3473,Driverless standard bus,63,Vans,3755,Vans
+44,XEV,20.8,False,2583,Vans,939,Vans,110,Vans,1213,Vans
+45,AM,9.4,False,4228,Vans,1060,Vans,160,Vans,1842,Vans
+45,MID,8.0,False,6354,Vans,1597,Vans,159,Vans,2776,Vans
+45,PM,24.8,False,5835,Vans,2253,Vans,104,Vans,2819,Vans
+45,XEV,8.2,False,2920,Vans,736,Vans,159,Vans,1283,Vans
+48,AM,21.9,False,3124,Vans,1201,Vans,104,Vans,1464,Vans
+48,MID,16.5,False,5450,Vans,1795,Vans,121,Vans,2538,Vans
+48,PM,34.4,False,4051,Vans,2036,Vans,80,Vans,2277,Vans
+48,XEV,11.6,False,2003,Vans,522,Vans,154,Vans,854,Vans
+49,AM,12.9,False,1890,Vans,518,Vans,146,Vans,884,Vans
+49,MID,11.7,False,3268,Vans,923,Vans,142,Vans,1409,Vans
+49,PM,20.5,False,2731,Vans,1015,Vans,108,Vans,1299,Vans
+49,XEV,9.6,False,1761,Vans,440,Vans,160,Vans,791,Vans
+50,AM,11.0,False,4287,Vans,1208,Vans,142,Vans,1948,Vans
+50,MID,11.3,False,7076,Vans,2126,Vans,133,Vans,3191,Vans
+50,PM,16.2,False,4621,Vans,1699,Vans,109,Vans,2234,Vans
+50,XEV,12.2,False,2237,Vans,657,Vans,136,Vans,971,Vans
+56,PM,18.1,False,357,Vans,130,Vans,110,Vans,168,Vans
+56,AM,27.1,False,278,Vans,136,Vans,82,Vans,162,Vans
+57,PM,25.1,False,557,Vans,294,Vans,76,Vans,314,Vans
+57,AM,28.9,False,348,Vans,193,Vans,72,Vans,227,Vans
+60,AM,19.2,False,5973,Vans,2660,Vans,90,Vans,3230,Vans
+60,MID,12.9,False,11649,Vans,4271,Vans,109,Vans,5991,Vans
+60,PM,20.8,False,7934,Vans,4252,Vans,75,Vans,5048,Vans
+60,XEV,13.4,False,3015,Vans,889,Vans,136,Vans,1363,Vans
+61,AM,10.8,False,2138,Vans,553,Vans,155,Vans,932,Vans
+61,MID,9.5,False,4362,Vans,1134,Vans,154,Vans,1892,Vans
+61,PM,14.8,False,3304,Vans,1036,Vans,128,Vans,1510,Vans
+61,XEV,7.7,False,1880,Vans,458,Vans,164,Vans plus pods,834,Vans plus pods
+62,AM,24.9,False,6729,Vans,3594,Vans,75,Vans,4438,Vans
+62,MID,26.3,False,9960,Vans,4654,Vans,86,Vans,5787,Vans
+62,PM,38.0,False,8028,Vans,5650,Driverless standard bus,57,Vans,6012,Vans
+62,XEV,16.8,False,3396,Vans,1156,Vans,117,Vans,1581,Vans
+65,AM,9.4,False,3661,Vans,886,Vans,165,Vans,1581,Vans
+65,MID,9.3,False,6334,Vans,1545,Vans,164,Vans,2736,Vans
+65,PM,29.4,False,4654,Vans,1989,Vans,94,Vans,2458,Vans
+65,XEV,8.6,False,2851,Vans,694,Vans,164,Vans,1230,Vans
+67,AM,9.1,False,2397,Vans,572,Vans,168,Vans,1034,Vans
+67,MID,8.0,False,4475,Vans,1101,Vans,163,Vans,1932,Vans
+67,PM,22.8,False,3276,Vans,1405,Vans,93,Vans,1813,Vans
+67,XEV,9.0,False,2094,Vans,515,Vans,163,Vans,919,Vans
+70,AM,24.7,False,4160,Vans,1698,Vans,98,Vans,2091,Vans
+70,MID,23.9,False,5704,Vans,2263,Vans,101,Vans,2904,Vans
+70,PM,36.4,False,5264,Vans,3227,Driverless standard bus,65,Vans,3430,Vans
+70,XEV,14.7,False,2747,Vans,739,Vans,149,Vans,1211,Vans
+75,AM,12.4,False,3095,Vans,932,Vans,133,Vans,1407,Vans
+75,MID,8.4,False,5714,Vans,1473,Vans,155,Vans,2606,Vans
+75,PM,22.6,False,4116,Vans,1727,Vans,95,Vans,2075,Vans
+75,XEV,15.6,False,1439,Vans,405,Vans,142,Vans,629,Vans
+79,AM,11.1,False,1183,Vans,310,Vans,153,Vans,513,Vans
+79,MID,9.7,False,1371,Vans,357,Vans,154,Vans,614,Vans
+79,PM,14.2,False,1493,Vans,439,Vans,136,Vans,641,Vans
+79,XEV,8.8,False,516,Vans,125,Vans,166,Vans plus pods,232,Vans plus pods
+101,AM,24.4,True,3616,Vans,1510,Vans,96,Vans,1844,Vans
+101,MID,14.9,True,6925,Vans,2219,Vans,125,Vans,3194,Vans
+101,PM,24.9,True,4415,Vans,2008,Vans,88,Vans,2341,Vans
+101,XEV,18.1,True,1412,Vans,556,Vans,102,Vans,713,Vans
+102,PM,16.9,True,1786,Vans,622,Vans,115,Vans,865,Vans
+102,AM,28.2,True,1281,Vans,1114,Driverless standard bus,46,Vans,1316,Vans
+105,AM,8.2,False,1436,Vans,346,Vans,166,Vans,623,Vans
+105,MID,10.8,False,1478,Vans,386,Vans,153,Vans,667,Vans
+105,PM,10.6,False,1784,Vans,450,Vans,158,Vans,801,Vans
+105,XEV,9.5,False,611,Vans,166,Vans,147,Vans,271,Vans
+106,AM,12.7,False,4535,Vans,1416,Vans,128,Vans,2041,Vans
+106,MID,15.2,False,8108,Vans,3010,Vans,108,Vans,3782,Vans
+106,PM,17.6,False,5677,Vans,2245,Vans,101,Vans,2776,Vans
+106,XEV,13.3,False,1752,Vans,551,Vans,127,Vans,775,Vans
+107,AM,10.6,False,4102,Vans,1116,Vans,147,Vans,1789,Vans
+107,MID,7.2,False,7644,Vans,1846,Vans,166,Vans plus pods,3435,Vans plus pods
+107,PM,11.6,False,5345,Vans,1468,Vans,146,Vans,2313,Vans
+107,XEV,8.0,False,1893,Vans,498,Vans,152,Vans,852,Vans
+111,AM,10.7,False,1904,Vans,608,Vans,125,Vans,848,Vans
+113,AM,9.8,False,415,Vans,105,Vans,159,Vans,186,Vans
+118,AM,9.0,True,647,Vans,153,Vans,169,Vans,292,Vans
+118,MID,4.4,True,1360,Vans,342,Vans,159,Vans plus pods,634,Vans plus pods
+118,PM,11.6,True,676,Vans,183,Vans,148,Vans,314,Vans
+119,PM,15.2,True,188,Vans,55,Vans,138,Vans,90,Vans
+119,AM,10.2,True,287,Vans,72,Vans,160,Vans,139,Vans
+119,MID,5.5,True,162,Vans,41,Vans,157,Vans,75,Vans
+124,AM,8.9,False,3831,Vans,927,Vans,165,Vans,1679,Vans
+124,MID,7.1,False,6299,Vans,1520,Vans,166,Vans,2750,Vans
+124,PM,10.6,False,4257,Vans,1143,Vans,149,Vans,1948,Vans
+124,XEV,6.6,False,1719,Vans,420,Vans,164,Vans,755,Vans
+125,AM,6.3,False,1905,Vans,442,Vans,172,Vans,837,Vans
+125,MID,7.2,False,2297,Vans,576,Vans,160,Vans,998,Vans
+125,PM,18.0,False,2049,Vans,815,Vans,101,Vans,1107,Vans
+125,XEV,7.8,False,1039,Vans,252,Vans,165,Vans,493,Vans
+128,AM,12.0,False,4379,Vans,1686,Vans,104,Vans,2330,Vans
+128,MID,13.1,False,8154,Vans,3062,Vans,107,Vans,4187,Vans
+128,PM,20.3,False,5875,Vans,2589,Vans,91,Vans,3281,Vans
+128,XEV,14.3,False,2433,Vans,680,Vans,143,Vans,1046,Vans
+131,AM,20.9,False,2313,Vans,878,Vans,105,Vans,1145,Vans
+131,MID,18.2,False,3577,Vans,1140,Vans,126,Vans,1688,Vans
+131,PM,31.8,False,2457,Vans,1286,Vans,76,Vans,1464,Vans
+131,XEV,10.9,False,1556,Vans,425,Vans,146,Vans,701,Vans
+132,AM,27.2,False,2865,Vans,1366,Vans,84,Vans,1653,Vans
+132,MID,22.1,False,4427,Vans,1791,Vans,99,Vans,2327,Vans
+132,PM,23.4,False,2863,Vans,1242,Vans,92,Vans,1495,Vans
+132,XEV,9.1,False,1945,Vans,488,Vans,159,Vans,875,Vans
+148,AM,9.2,False,1255,Vans,301,Vans,167,Vans,594,Vans
+148,MID,7.9,False,2189,Vans,527,Vans,166,Vans,960,Vans
+148,PM,12.0,False,1566,Vans,392,Vans,160,Vans,678,Vans
+148,XEV,11.6,False,429,Vans,107,Vans,160,Vans,194,Vans
+150,AM,19.6,True,6220,Vans,2492,Vans,100,Vans,3215,Vans
+150,MID,17.5,True,9758,Vans,3639,Vans,107,Vans,4852,Vans
+150,PM,27.8,True,6134,Vans,3201,Vans,77,Vans,4042,Vans
+150,XEV,25.1,True,2149,Vans,952,Vans,90,Vans,1162,Vans
+153,AM,12.4,False,1238,Vans,338,Vans,146,Vans,540,Vans
+153,MID,5.3,False,2445,Vans,586,Vans,167,Vans,1072,Vans
+153,PM,10.8,False,1566,Vans,409,Vans,153,Vans,713,Vans
+156,AM,8.0,False,2135,Vans,512,Vans,167,Vans,932,Vans
+156,MID,7.4,False,3358,Vans,803,Vans,167,Vans,1511,Vans
+156,PM,9.9,False,2239,Vans,558,Vans,160,Vans,976,Vans
+156,XEV,7.3,False,1277,Vans,309,Vans,165,Vans plus pods,581,Vans plus pods
+160,AM,14.2,False,5501,Vans,2221,Vans,99,Vans,2818,Vans
+160,MID,13.2,False,10208,Vans,4008,Vans,102,Vans,5271,Vans
+160,PM,18.0,False,6090,Vans,3068,Vans,79,Vans,4085,Vans
+160,XEV,17.4,False,1964,Vans,722,Vans,109,Vans,944,Vans
+161,AM,11.5,False,2719,Vans,707,Vans,154,Vans,1232,Vans
+161,MID,11.1,False,3122,Vans,844,Vans,148,Vans,1354,Vans
+161,PM,12.5,False,3291,Vans,930,Vans,142,Vans,1499,Vans
+161,XEV,8.8,False,1307,Vans,314,Vans,166,Vans,590,Vans
+168,AM,10.2,False,2309,Vans,602,Vans,154,Vans,1054,Vans
+168,MID,12.4,False,3082,Vans,998,Vans,124,Vans,1401,Vans
+168,PM,11.6,False,3490,Vans,988,Vans,141,Vans,1537,Vans
+168,XEV,15.1,False,1050,Vans,311,Vans,135,Vans,494,Vans
+181,AM,9.1,False,4233,Vans,1062,Vans,159,Vans plus pods,1947,Vans plus pods
+181,MID,6.5,False,7691,Vans,1857,Vans,166,Vans plus pods,3514,Vans plus pods
+181,PM,9.2,False,5239,Vans,1480,Vans,142,Vans,2406,Vans
+181,XEV,8.9,False,1971,Vans,543,Vans,145,Vans,868,Vans
+182,AM,7.2,False,903,Vans,209,Vans,173,Vans,392,Vans
+182,MID,6.7,False,1667,Vans,386,Vans,173,Vans,732,Vans
+182,PM,13.3,False,1015,Vans,285,Vans,142,Vans,455,Vans
+182,XEV,3.9,False,710,Vans,163,Vans,174,Vans plus pods,323,Vans plus pods
+183,AM,13.1,False,1840,Vans,506,Vans,145,Vans,843,Vans
+183,MID,9.1,False,2864,Vans,712,Vans,161,Vans,1275,Vans
+183,PM,17.9,False,2116,Vans,611,Vans,138,Vans,948,Vans
+183,XEV,9.2,False,804,Vans,186,Vans,173,Vans,367,Vans
+184,AM,11.7,False,983,Vans,245,Vans,161,Vans,409,Vans
+184,MID,11.4,False,1263,Vans,330,Vans,153,Vans,534,Vans
+184,PM,13.4,False,989,Vans,273,Vans,145,Vans,423,Vans
+184,XEV,11.0,False,532,Vans,150,Vans,142,Vans,227,Vans
+187,MID,2.0,False,713,Vans,164,Vans,174,Vans plus pods,329,Vans plus pods
+187,PM,10.6,False,383,Vans,105,Vans,146,Vans,181,Vans
+187,XEV,4.8,False,276,Vans,64,Vans,171,Vans,121,Vans
+193,PM,18.6,False,1549,Vans,597,Vans,104,Vans,743,Vans
+193,AM,19.9,True,1328,Vans,541,Vans,98,Vans,688,Vans
+203,AM,4.8,False,1849,Vans,430,Vans,172,Vans,825,Vans
+203,MID,4.6,False,3141,Vans,726,Vans,173,Vans,1392,Vans
+203,PM,9.1,False,2220,Vans,551,Vans,161,Vans,985,Vans
+203,XEV,4.5,False,687,Vans,189,Vans,145,Vans,308,Vans
+218,AM,21.3,True,455,Vans,200,Vans,91,Vans,239,Vans
+222,AM,5.2,False,2041,Vans,469,Vans,174,Vans plus pods,937,Vans plus pods
+222,MID,6.2,False,3859,Vans,926,Vans,167,Vans,1757,Vans
+222,PM,7.8,False,2798,Vans,698,Vans,160,Vans,1228,Vans
+222,XEV,4.5,False,867,Vans,218,Vans,159,Vans,400,Vans
+223,AM,5.3,False,2755,Vans,683,Vans,161,Vans,1217,Vans
+223,MID,6.6,False,4605,Vans,1156,Vans,159,Vans,2010,Vans
+223,PM,8.8,False,3515,Vans,915,Vans,154,Vans,1592,Vans
+223,XEV,6.0,False,1366,Vans,329,Vans,166,Vans plus pods,617,Vans plus pods
+225,AM,8.8,False,2607,Vans,627,Vans,166,Vans,1105,Vans
+225,MID,5.9,False,4423,Vans,1065,Vans,166,Vans,2022,Vans
+225,PM,11.3,False,3120,Vans,843,Vans,148,Vans,1475,Vans
+225,XEV,5.3,False,1096,Vans,254,Vans,173,Vans,508,Vans
+226,AM,7.3,False,3111,Vans,746,Vans,167,Vans,1495,Vans
+226,MID,10.9,False,3919,Vans,1029,Vans,152,Vans,1702,Vans
+226,PM,16.6,False,3913,Vans,1196,Vans,131,Vans,1855,Vans
+226,XEV,7.8,False,838,Vans,202,Vans,166,Vans,364,Vans
+230,AM,4.3,False,635,Vans,146,Vans,174,Vans,278,Vans
+230,MID,3.9,False,1279,Vans,294,Vans,174,Vans,590,Vans
+230,PM,6.7,False,914,Vans,221,Vans,166,Vans,435,Vans
+230,XEV,2.6,False,563,Vans,129,Vans,174,Vans plus pods,290,Vans plus pods
+231,AM,5.3,False,667,Vans,153,Vans,174,Vans,297,Vans
+231,MID,4.9,False,1173,Vans,294,Vans,160,Vans plus pods,530,Vans plus pods
+231,PM,7.6,False,841,Vans,203,Vans,166,Vans,384,Vans
+231,XEV,4.0,False,528,Vans,121,Vans,174,Vans,233,Vans
+239,AM,5.4,False,1735,Vans,421,Vans,165,Vans plus pods,799,Vans plus pods
+239,MID,5.9,False,3021,Vans,754,Vans,160,Vans,1377,Vans
+239,PM,11.5,False,2100,Vans,569,Vans,148,Vans,909,Vans
+239,XEV,5.0,False,937,Vans,226,Vans,166,Vans plus pods,422,Vans plus pods
+240,AM,13.0,False,4968,Vans,1464,Vans,136,Vans,2375,Vans
+240,MID,11.3,False,8985,Vans,2757,Vans,130,Vans,4284,Vans
+240,PM,18.0,False,6626,Vans,2803,Vans,95,Vans,3558,Vans
+240,XEV,12.8,False,1959,Vans,554,Vans,141,Vans,890,Vans
+245,AM,8.3,False,3703,Vans,927,Vans,160,Vans,1604,Vans
+245,MID,9.8,False,6883,Vans,1860,Vans,148,Vans,2953,Vans
+245,PM,13.2,False,5099,Vans,1678,Vans,122,Vans,2284,Vans
+245,XEV,9.2,False,1476,Vans,369,Vans,160,Vans,657,Vans
+250,AM,8.1,False,4694,Vans,1227,Vans,153,Vans,2068,Vans
+250,MID,7.6,False,8303,Vans,2177,Vans,153,Vans,3790,Vans
+250,PM,13.8,False,6101,Vans,2024,Vans,121,Vans,3019,Vans
+250,XEV,6.5,False,2215,Vans,538,Vans,165,Vans,955,Vans
+255,AM,18.2,True,4813,Vans,1917,Vans,100,Vans,2404,Vans
+255,MID,14.6,True,6400,Vans,2065,Vans,124,Vans,3042,Vans
+255,PM,19.7,False,6328,Vans,2670,Vans,95,Vans,3127,Vans
+255,XEV,15.1,True,1543,Vans,473,Vans,131,Vans,725,Vans
+256,PM,28.0,False,1703,Vans,982,Vans,69,Vans,1060,Vans
+256,AM,33.2,True,1259,Vans,846,Driverless standard bus,59,Vans,990,Vans
+269,AM,3.6,True,4054,Vans,928,Vans,175,Vans,1908,Vans
+269,MID,4.6,True,4290,Vans,1036,Vans,166,Vans plus pods,1840,Vans plus pods
+269,PM,5.7,True,5211,Vans,1252,Vans,166,Vans plus pods,2200,Vans plus pods
+303,PM,33.0,False,783,Vans,500,Driverless standard bus,63,Vans,588,Vans
+303,XEV,10.2,True,281,Vans,76,Vans,148,Vans plus pods,146,Vans plus pods
+303,AM,13.4,False,1067,Vans,352,Vans,121,Vans,580,Vans
+322,PM,30.4,False,1596,Vans,1158,Driverless standard bus,55,Vans,1262,Vans
+322,AM,27.9,False,1423,Vans,815,Vans,70,Vans,877,Vans
+331,AM,5.6,False,3289,Vans,756,Vans,174,Vans plus pods,1523,Vans plus pods
+331,MID,6.8,False,3880,Vans,931,Vans,167,Vans plus pods,1785,Vans plus pods
+331,PM,7.5,False,3802,Vans,952,Vans,160,Vans,1686,Vans
+331,XEV,4.2,False,1693,Vans,390,Vans,173,Vans,755,Vans
+333,AM,4.9,False,2877,Vans,692,Vans,166,Vans plus pods,1327,Vans plus pods
+333,MID,4.4,False,5466,Vans,1259,Vans,174,Vans plus pods,2341,Vans plus pods
+333,PM,9.2,False,3763,Vans,907,Vans,166,Vans,1653,Vans
+333,XEV,5.2,False,1166,Vans,268,Vans,174,Vans,510,Vans
+345,AM,6.1,False,1932,Vans,467,Vans,166,Vans,852,Vans
+345,MID,8.0,False,2767,Vans,692,Vans,160,Vans,1206,Vans
+345,PM,9.6,False,2756,Vans,721,Vans,153,Vans,1202,Vans
+345,XEV,4.5,False,1159,Vans,268,Vans,173,Vans,510,Vans
+346,MID,2.9,False,933,Vans,214,Vans,174,Vans plus pods,419,Vans plus pods
+346,PM,4.8,False,680,Vans,156,Vans,174,Vans plus pods,301,Vans plus pods
+346,XEV,2.0,False,409,Vans,107,Vans,153,Vans plus pods,160,Vans plus pods
+346,AM,5.0,False,262,Vans,60,Vans,174,Vans,112,Vans
+348,AM,10.8,False,2904,Vans,767,Vans,152,Vans,1369,Vans
+348,MID,7.5,False,5334,Vans,1332,Vans,160,Vans,2305,Vans
+348,PM,11.6,False,3573,Vans,937,Vans,153,Vans,1615,Vans
+348,XEV,8.6,False,1134,Vans,273,Vans,166,Vans,508,Vans
+365,AM,5.3,False,1874,Vans,452,Vans,166,Vans,827,Vans
+365,MID,6.5,False,2210,Vans,573,Vans,154,Vans,963,Vans
+365,PM,6.2,False,2233,Vans,516,Vans,173,Vans,981,Vans
+365,XEV,4.0,False,1018,Vans,235,Vans,173,Vans,434,Vans

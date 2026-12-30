@@ -1,0 +1,11 @@
+service,riders_per_run,with_driver,driverless
+ST Express as it runs now,,18.21,13.88
+"Rush-hour bus, one full direction, empty back",20,21.09,16.07
+"Rush-hour bus, one full direction, empty back",40,10.54,8.04
+"Rush-hour bus, one full direction, empty back",55,7.67,5.84
+"Driverless van at Waymo's estimated cost per mile, $1.16",4,,8.12
+"Driverless van at Waymo's estimated cost per mile, $1.16",8,,4.06
+"Driverless van at Waymo's estimated cost per mile, $1.16",12,,2.71
+Driverless van at twice that,4,,16.24
+Driverless van at twice that,8,,8.12
+Driverless van at twice that,12,,5.41

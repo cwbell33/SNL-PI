@@ -1,0 +1,7 @@
+place,household,households_in_survey,weighted_households,cars_per_household,miles_a_year_per_household,miles_a_year_per_car,low,high
+Seattle,1 car,860,183039,1.00,7519,7519,6123,8851
+Seattle,2 or more cars,362,120078,2.25,13956,6204,5131,7304
+Seattle,Any car,1222,303117,1.50,10069,6735,5886,7614
+Rest of the region,1 car,831,391533,1.00,7471,7471,6177,8894
+Rest of the region,2 or more cars,1170,894340,2.57,20292,7898,6922,9082
+Rest of the region,Any car,2001,1285873,2.09,16388,7836,6908,8865

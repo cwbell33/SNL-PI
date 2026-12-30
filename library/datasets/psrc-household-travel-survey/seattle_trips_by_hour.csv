@@ -1,0 +1,25 @@
+hour,car,walk,transit,bike,other,"Uber, Lyft or taxi"
+0,2900,3000,<10 in survey,<10 in survey,<10 in survey,<10 in survey
+1,1200,<10 in survey,<10 in survey,<10 in survey,<10 in survey,<10 in survey
+2,5800,<10 in survey,<10 in survey,<10 in survey,<10 in survey,<10 in survey
+3,1100,<10 in survey,<10 in survey,<10 in survey,<10 in survey,<10 in survey
+4,6700,<10 in survey,<10 in survey,<10 in survey,<10 in survey,<10 in survey
+5,8900,2200,2000,<10 in survey,<10 in survey,<10 in survey
+6,20000,13000,4900,<10 in survey,<10 in survey,<10 in survey
+7,109600,34100,14300,7800,2600,<10 in survey
+8,139300,45500,17600,8700,7900,<10 in survey
+9,52900,29000,10200,4200,<10 in survey,<10 in survey
+10,45200,37700,10800,2300,1500,<10 in survey
+11,65700,47500,10000,3300,<10 in survey,<10 in survey
+12,84300,57800,17600,3600,500,<10 in survey
+13,60600,39700,13200,3700,700,<10 in survey
+14,95900,53700,10000,3400,4700,<10 in survey
+15,110200,54300,22300,14400,6200,<10 in survey
+16,139600,61400,22800,16500,2000,<10 in survey
+17,168600,82100,17900,13800,3500,<10 in survey
+18,100700,63200,11300,4300,<10 in survey,<10 in survey
+19,77100,51200,5700,4900,<10 in survey,<10 in survey
+20,63500,28200,4000,3700,1500,<10 in survey
+21,31500,14500,4100,400,<10 in survey,900
+22,21400,12000,2400,1100,<10 in survey,<10 in survey
+23,5100,7500,1200,<10 in survey,<10 in survey,<10 in survey

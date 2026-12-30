@@ -1,0 +1,897 @@
+case,agency,route,trips_5_to_10,scheduled_minutes_a_trip,added_minutes_a_trip
+taxi30,Community Transit,101,20,35.7,+0.1
+taxi30,Community Transit,102,20,22.4,+0.2
+taxi30,Community Transit,103,20,56.2,+0.4
+taxi30,Community Transit,106,10,50.2,+0.8
+taxi30,Community Transit,109,10,63.1,+0.9
+taxi30,Community Transit,111,2,13.0,+0.2
+taxi30,Community Transit,112,25,33.6,+0.5
+taxi30,Community Transit,114,20,24.9,+0.3
+taxi30,Community Transit,117,18,31.1,+0.2
+taxi30,Community Transit,119,18,39.8,+0.4
+taxi30,Community Transit,120,20,45.4,+0.7
+taxi30,Community Transit,121,20,38.1,+0.9
+taxi30,Community Transit,130,21,39.6,+0.3
+taxi30,Community Transit,166,22,71.0,+0.8
+taxi30,Community Transit,201,19,68.9,+1.0
+taxi30,Community Transit,202,19,72.6,+0.9
+taxi30,Community Transit,209,10,46.2,+0.3
+taxi30,Community Transit,220,10,23.4,+0.0
+taxi30,Community Transit,222,10,55.1,+0.3
+taxi30,Community Transit,230,2,59.5,+0.2
+taxi30,Community Transit,240,10,45.4,+0.1
+taxi30,Community Transit,270,5,52.2,+0.4
+taxi30,Community Transit,271,10,70.6,+0.4
+taxi30,Community Transit,280,14,45.7,+0.6
+taxi30,Community Transit,510,13,78.5,+3.9
+taxi30,Community Transit,512,39,26.6,+0.6
+taxi30,Community Transit,513,14,29.2,+0.6
+taxi30,Community Transit,532,11,75.5,+4.9
+taxi30,Community Transit,535,19,61.8,+2.0
+taxi30,Community Transit,901,8,41.1,+1.1
+taxi30,Community Transit,903,6,39.7,+2.0
+taxi30,Community Transit,904,8,34.4,+1.6
+taxi30,Community Transit,905,12,66.2,+0.9
+taxi30,Community Transit,907,2,63.5,+1.2
+taxi30,Community Transit,908,4,82.8,+3.4
+taxi30,Community Transit,909,12,20.5,+0.0
+taxi30,Community Transit,Swift Blue,56,57.1,+0.4
+taxi30,Community Transit,Swift Green,58,41.1,+0.6
+taxi30,Community Transit,Swift Orange,57,43.9,+0.7
+taxi30,Everett Transit,12,20,19.6,+0.1
+taxi30,Everett Transit,18,9,33.0,+0.2
+taxi30,Everett Transit,19,12,15.2,+0.1
+taxi30,Everett Transit,2,15,11.1,+0.1
+taxi30,Everett Transit,29,18,54.1,+0.4
+taxi30,Everett Transit,3,12,30.9,+0.2
+taxi30,Everett Transit,4,14,19.1,+0.1
+taxi30,Everett Transit,6,12,12.3,+0.0
+taxi30,Everett Transit,7,34,45.4,+0.3
+taxi30,Everett Transit,8,10,42.1,+0.3
+taxi30,King County Metro,1,37,24.7,+0.3
+taxi30,King County Metro,10,28,21.9,+0.1
+taxi30,King County Metro,101,33,49.7,+1.1
+taxi30,King County Metro,102,7,63.1,+2.4
+taxi30,King County Metro,105,31,19.0,+0.4
+taxi30,King County Metro,106,37,54.3,+0.9
+taxi30,King County Metro,107,34,54.0,+0.6
+taxi30,King County Metro,11,29,28.0,+0.1
+taxi30,King County Metro,111,33,38.0,+1.1
+taxi30,King County Metro,113,4,35.8,+1.1
+taxi30,King County Metro,118,12,24.9,+0.0
+taxi30,King County Metro,119,7,28.4,+0.0
+taxi30,King County Metro,12,27,20.2,+0.1
+taxi30,King County Metro,121,8,33.4,+0.7
+taxi30,King County Metro,124,36,45.6,+0.8
+taxi30,King County Metro,125,24,32.9,+0.5
+taxi30,King County Metro,128,26,75.3,+0.6
+taxi30,King County Metro,13,26,26.6,+0.3
+taxi30,King County Metro,131,20,50.0,+0.8
+taxi30,King County Metro,132,20,61.9,+0.8
+taxi30,King County Metro,14,37,32.5,+0.3
+taxi30,King County Metro,148,18,30.8,+0.3
+taxi30,King County Metro,150,40,66.8,+1.4
+taxi30,King County Metro,153,17,32.6,+0.6
+taxi30,King County Metro,156,22,41.0,+0.8
+taxi30,King County Metro,160,38,65.6,+1.0
+taxi30,King County Metro,161,27,40.6,+0.7
+taxi30,King County Metro,164,37,50.7,+0.5
+taxi30,King County Metro,166,33,25.4,+0.5
+taxi30,King County Metro,168,25,38.1,+0.8
+taxi30,King County Metro,17,4,40.2,+1.4
+taxi30,King County Metro,181,37,50.5,+0.5
+taxi30,King County Metro,182,18,22.4,+0.2
+taxi30,King County Metro,183,19,41.8,+0.5
+taxi30,King County Metro,184,24,17.0,+0.1
+taxi30,King County Metro,187,18,19.4,+0.0
+taxi30,King County Metro,193,7,65.4,+4.2
+taxi30,King County Metro,2,39,37.6,+0.2
+taxi30,King County Metro,203,20,40.2,+0.9
+taxi30,King County Metro,204,14,18.5,+0.1
+taxi30,King County Metro,21,41,40.6,+0.6
+taxi30,King County Metro,215,17,33.1,+0.8
+taxi30,King County Metro,218,8,19.6,+1.3
+taxi30,King County Metro,22,7,30.4,+0.2
+taxi30,King County Metro,220,32,21.2,+0.4
+taxi30,King County Metro,222,17,54.5,+1.3
+taxi30,King County Metro,223,29,42.3,+0.8
+taxi30,King County Metro,224,10,50.7,+0.9
+taxi30,King County Metro,225,19,60.4,+1.5
+taxi30,King County Metro,226,25,51.5,+0.9
+taxi30,King County Metro,230,8,36.4,+1.0
+taxi30,King County Metro,231,9,32.8,+0.7
+taxi30,King County Metro,239,18,42.5,+1.2
+taxi30,King County Metro,24,20,38.6,+0.3
+taxi30,King County Metro,240,35,63.2,+1.7
+taxi30,King County Metro,245,36,46.4,+1.1
+taxi30,King County Metro,249,16,36.3,+0.6
+taxi30,King County Metro,250,36,56.2,+1.3
+taxi30,King County Metro,255,43,47.3,+1.3
+taxi30,King County Metro,256,8,63.1,+2.7
+taxi30,King County Metro,269,29,58.2,+1.7
+taxi30,King County Metro,27,18,26.1,+0.2
+taxi30,King County Metro,270,37,29.4,+0.4
+taxi30,King County Metro,28,27,30.7,+0.8
+taxi30,King County Metro,3,20,33.7,+0.2
+taxi30,King County Metro,303,6,61.3,+2.4
+taxi30,King County Metro,31,20,42.3,+0.5
+taxi30,King County Metro,32,20,41.9,+0.5
+taxi30,King County Metro,322,7,70.1,+2.3
+taxi30,King County Metro,33,19,31.6,+0.3
+taxi30,King County Metro,331,25,54.1,+0.8
+taxi30,King County Metro,333,36,37.0,+0.4
+taxi30,King County Metro,345,23,35.2,+0.5
+taxi30,King County Metro,346,18,12.7,+0.3
+taxi30,King County Metro,348,36,35.9,+0.5
+taxi30,King County Metro,36,59,36.3,+0.6
+taxi30,King County Metro,365,25,30.7,+0.6
+taxi30,King County Metro,4,62,38.1,+0.3
+taxi30,King County Metro,40,49,66.3,+1.0
+taxi30,King County Metro,43,15,27.5,+0.5
+taxi30,King County Metro,44,57,31.8,+0.2
+taxi30,King County Metro,45,44,41.0,+0.4
+taxi30,King County Metro,48,38,36.4,+0.6
+taxi30,King County Metro,49,29,28.8,+0.5
+taxi30,King County Metro,5,37,50.1,+1.0
+taxi30,King County Metro,50,29,64.3,+0.6
+taxi30,King County Metro,522,39,34.9,+0.6
+taxi30,King County Metro,542,23,31.6,+0.5
+taxi30,King County Metro,545,51,50.9,+0.6
+taxi30,King County Metro,547,1,57.0,+0.2
+taxi30,King County Metro,556,36,40.0,+0.8
+taxi30,King County Metro,56,3,32.0,+0.7
+taxi30,King County Metro,566,12,75.6,+3.5
+taxi30,King County Metro,57,3,40.0,+0.8
+taxi30,King County Metro,60,42,64.6,+0.8
+taxi30,King County Metro,61,35,27.7,+0.3
+taxi30,King County Metro,62,43,66.4,+1.1
+taxi30,King County Metro,630,5,41.0,+1.5
+taxi30,King County Metro,631,13,10.2,+0.0
+taxi30,King County Metro,635,18,11.2,+0.2
+taxi30,King County Metro,65,39,41.5,+0.6
+taxi30,King County Metro,67,38,28.1,+0.4
+taxi30,King County Metro,7,66,49.6,+0.7
+taxi30,King County Metro,70,51,36.4,+0.6
+taxi30,King County Metro,72,54,41.8,+0.5
+taxi30,King County Metro,75,35,39.8,+0.5
+taxi30,King County Metro,77,35,46.3,+0.6
+taxi30,King County Metro,773,12,14.4,+0.1
+taxi30,King County Metro,775,14,9.1,+0.1
+taxi30,King County Metro,79,12,40.2,+0.4
+taxi30,King County Metro,8,39,43.3,+0.4
+taxi30,King County Metro,9,6,48.8,+1.5
+taxi30,King County Metro,902,20,27.3,+0.1
+taxi30,King County Metro,903,20,21.5,+0.1
+taxi30,King County Metro,906,22,37.0,+0.6
+taxi30,King County Metro,907,5,38.2,+0.7
+taxi30,King County Metro,914,2,75.0,+0.1
+taxi30,King County Metro,915,11,36.4,+0.4
+taxi30,King County Metro,917,18,20.5,+0.1
+taxi30,King County Metro,930,15,36.3,+0.9
+taxi30,King County Metro,931,12,40.3,+1.0
+taxi30,King County Metro,982,1,60.0,+0.8
+taxi30,King County Metro,986,1,52.0,+1.4
+taxi30,King County Metro,987,1,91.0,+2.4
+taxi30,King County Metro,988,1,50.0,+0.6
+taxi30,King County Metro,989,1,86.0,+3.1
+taxi30,King County Metro,A Line,51,39.1,+0.8
+taxi30,King County Metro,B Line,51,38.7,+0.7
+taxi30,King County Metro,C Line,65,53.2,+0.5
+taxi30,King County Metro,D Line,65,43.9,+0.8
+taxi30,King County Metro,Duvall-Monroe Shuttle,6,25.0,+0.9
+taxi30,King County Metro,E Line,70,51.7,+0.7
+taxi30,King County Metro,Easy Loop,4,33.0,+0.4
+taxi30,King County Metro,F Line,46,48.7,+0.5
+taxi30,King County Metro,G Line,46,34.5,+0.2
+taxi30,King County Metro,H Line,60,48.3,+0.7
+taxi30,King County Metro,Valley Shuttle,9,72.6,+0.9
+taxi30,Pierce Transit,1,37,85.4,+0.9
+taxi30,Pierce Transit,10,19,22.9,+0.1
+taxi30,Pierce Transit,100,7,53.7,+0.2
+taxi30,Pierce Transit,11,9,34.3,+0.1
+taxi30,Pierce Transit,16,9,31.8,+0.1
+taxi30,Pierce Transit,2,18,55.3,+0.1
+taxi30,Pierce Transit,202,19,27.8,+0.2
+taxi30,Pierce Transit,206,19,36.3,+0.1
+taxi30,Pierce Transit,212,15,24.8,+0.1
+taxi30,Pierce Transit,214,17,39.1,+0.1
+taxi30,Pierce Transit,28,14,22.9,+0.2
+taxi30,Pierce Transit,3,35,53.1,+0.3
+taxi30,Pierce Transit,4,18,54.6,+0.3
+taxi30,Pierce Transit,400,16,43.9,+0.6
+taxi30,Pierce Transit,402,12,79.6,+1.3
+taxi30,Pierce Transit,409,8,19.0,+0.3
+taxi30,Pierce Transit,41,19,42.1,+0.2
+taxi30,Pierce Transit,42,19,24.8,+0.3
+taxi30,Pierce Transit,45,18,30.7,+0.3
+taxi30,Pierce Transit,48,19,47.3,+0.4
+taxi30,Pierce Transit,497,8,15.9,+0.8
+taxi30,Pierce Transit,500,10,48.0,+0.4
+taxi30,Pierce Transit,501,11,58.6,+0.6
+taxi30,Pierce Transit,52,17,20.4,+0.1
+taxi30,Pierce Transit,53,19,39.6,+0.2
+taxi30,Pierce Transit,54,18,25.7,+0.3
+taxi30,Pierce Transit,55,17,24.7,+0.2
+taxi30,Pierce Transit,560,20,73.1,+1.7
+taxi30,Pierce Transit,57,15,34.5,+0.2
+taxi30,Pierce Transit,574,34,42.2,+1.0
+taxi30,Pierce Transit,577,23,55.6,+3.5
+taxi30,Pierce Transit,578,13,96.3,+2.1
+taxi30,Pierce Transit,590,19,86.0,+4.8
+taxi30,Pierce Transit,592,6,106.7,+6.0
+taxi30,Pierce Transit,594,13,94.5,+1.7
+taxi30,Pierce Transit,595,3,109.3,+5.6
+taxi30,Pierce Transit,596,8,13.0,+0.2
+taxi30,Pierce Transit,STCL,14,56.5,+1.0
+taxi30_100_points,Community Transit,101,20,35.7,+0.1
+taxi30_100_points,Community Transit,102,20,22.4,+0.3
+taxi30_100_points,Community Transit,103,20,56.2,+0.5
+taxi30_100_points,Community Transit,106,10,50.2,+0.8
+taxi30_100_points,Community Transit,109,10,63.1,+1.0
+taxi30_100_points,Community Transit,111,2,13.0,+0.2
+taxi30_100_points,Community Transit,112,25,33.6,+0.7
+taxi30_100_points,Community Transit,114,20,24.9,+0.4
+taxi30_100_points,Community Transit,117,18,31.1,+0.3
+taxi30_100_points,Community Transit,119,18,39.8,+0.5
+taxi30_100_points,Community Transit,120,20,45.4,+0.7
+taxi30_100_points,Community Transit,121,20,38.1,+0.9
+taxi30_100_points,Community Transit,130,21,39.6,+0.5
+taxi30_100_points,Community Transit,166,22,71.0,+1.0
+taxi30_100_points,Community Transit,201,19,68.9,+0.6
+taxi30_100_points,Community Transit,202,19,72.6,+0.5
+taxi30_100_points,Community Transit,209,10,46.2,+0.3
+taxi30_100_points,Community Transit,220,10,23.4,+0.0
+taxi30_100_points,Community Transit,222,10,55.1,+0.3
+taxi30_100_points,Community Transit,230,2,59.5,+0.2
+taxi30_100_points,Community Transit,240,10,45.4,+0.1
+taxi30_100_points,Community Transit,270,5,52.2,+0.4
+taxi30_100_points,Community Transit,271,10,70.6,+0.4
+taxi30_100_points,Community Transit,280,14,45.7,+0.7
+taxi30_100_points,Community Transit,510,13,78.5,-1.0
+taxi30_100_points,Community Transit,512,39,26.6,-0.1
+taxi30_100_points,Community Transit,513,14,29.2,+0.0
+taxi30_100_points,Community Transit,532,11,75.5,-0.3
+taxi30_100_points,Community Transit,535,19,61.8,+0.5
+taxi30_100_points,Community Transit,901,8,41.1,+0.3
+taxi30_100_points,Community Transit,903,6,39.7,-0.0
+taxi30_100_points,Community Transit,904,8,34.4,-0.5
+taxi30_100_points,Community Transit,905,12,66.2,-0.1
+taxi30_100_points,Community Transit,907,2,63.5,+0.7
+taxi30_100_points,Community Transit,908,4,82.8,+0.5
+taxi30_100_points,Community Transit,909,12,20.5,+0.0
+taxi30_100_points,Community Transit,Swift Blue,56,57.1,+0.5
+taxi30_100_points,Community Transit,Swift Green,58,41.1,+0.7
+taxi30_100_points,Community Transit,Swift Orange,57,43.9,+0.9
+taxi30_100_points,Everett Transit,12,20,19.6,+0.1
+taxi30_100_points,Everett Transit,18,9,33.0,+0.2
+taxi30_100_points,Everett Transit,19,12,15.2,+0.1
+taxi30_100_points,Everett Transit,2,15,11.1,+0.1
+taxi30_100_points,Everett Transit,29,18,54.1,+0.5
+taxi30_100_points,Everett Transit,3,12,30.9,+0.2
+taxi30_100_points,Everett Transit,4,14,19.1,+0.1
+taxi30_100_points,Everett Transit,6,12,12.3,+0.0
+taxi30_100_points,Everett Transit,7,34,45.4,+0.4
+taxi30_100_points,Everett Transit,8,10,42.1,+0.5
+taxi30_100_points,King County Metro,1,37,24.7,+0.3
+taxi30_100_points,King County Metro,10,28,21.9,+0.1
+taxi30_100_points,King County Metro,101,33,49.7,+0.7
+taxi30_100_points,King County Metro,102,7,63.1,+1.6
+taxi30_100_points,King County Metro,105,31,19.0,+0.4
+taxi30_100_points,King County Metro,106,37,54.3,+1.1
+taxi30_100_points,King County Metro,107,34,54.0,+0.8
+taxi30_100_points,King County Metro,11,29,28.0,+0.1
+taxi30_100_points,King County Metro,111,33,38.0,+0.2
+taxi30_100_points,King County Metro,113,4,35.8,+1.2
+taxi30_100_points,King County Metro,118,12,24.9,+0.0
+taxi30_100_points,King County Metro,119,7,28.4,+0.0
+taxi30_100_points,King County Metro,12,27,20.2,+0.1
+taxi30_100_points,King County Metro,121,8,33.4,+0.5
+taxi30_100_points,King County Metro,124,36,45.6,+1.0
+taxi30_100_points,King County Metro,125,24,32.9,+0.6
+taxi30_100_points,King County Metro,128,26,75.3,+0.7
+taxi30_100_points,King County Metro,13,26,26.6,+0.3
+taxi30_100_points,King County Metro,131,20,50.0,+0.8
+taxi30_100_points,King County Metro,132,20,61.9,+0.9
+taxi30_100_points,King County Metro,14,37,32.5,+0.3
+taxi30_100_points,King County Metro,148,18,30.8,+0.4
+taxi30_100_points,King County Metro,150,40,66.8,+1.0
+taxi30_100_points,King County Metro,153,17,32.6,+0.7
+taxi30_100_points,King County Metro,156,22,41.0,+0.9
+taxi30_100_points,King County Metro,160,38,65.6,+1.3
+taxi30_100_points,King County Metro,161,27,40.6,+0.7
+taxi30_100_points,King County Metro,164,37,50.7,+0.6
+taxi30_100_points,King County Metro,166,33,25.4,+0.6
+taxi30_100_points,King County Metro,168,25,38.1,+0.8
+taxi30_100_points,King County Metro,17,4,40.2,+1.1
+taxi30_100_points,King County Metro,181,37,50.5,+0.7
+taxi30_100_points,King County Metro,182,18,22.4,+0.3
+taxi30_100_points,King County Metro,183,19,41.8,+0.7
+taxi30_100_points,King County Metro,184,24,17.0,+0.1
+taxi30_100_points,King County Metro,187,18,19.4,+0.1
+taxi30_100_points,King County Metro,193,7,65.4,+0.4
+taxi30_100_points,King County Metro,2,39,37.6,+0.2
+taxi30_100_points,King County Metro,203,20,40.2,+1.1
+taxi30_100_points,King County Metro,204,14,18.5,+0.1
+taxi30_100_points,King County Metro,21,41,40.6,+0.7
+taxi30_100_points,King County Metro,215,17,33.1,+0.2
+taxi30_100_points,King County Metro,218,8,19.6,+0.2
+taxi30_100_points,King County Metro,22,7,30.4,+0.2
+taxi30_100_points,King County Metro,220,32,21.2,+0.4
+taxi30_100_points,King County Metro,222,17,54.5,+1.5
+taxi30_100_points,King County Metro,223,29,42.3,+0.8
+taxi30_100_points,King County Metro,224,10,50.7,+1.1
+taxi30_100_points,King County Metro,225,19,60.4,+1.9
+taxi30_100_points,King County Metro,226,25,51.5,+0.8
+taxi30_100_points,King County Metro,230,8,36.4,+1.0
+taxi30_100_points,King County Metro,231,9,32.8,+0.8
+taxi30_100_points,King County Metro,239,18,42.5,+1.6
+taxi30_100_points,King County Metro,24,20,38.6,+0.3
+taxi30_100_points,King County Metro,240,35,63.2,+2.0
+taxi30_100_points,King County Metro,245,36,46.4,+1.1
+taxi30_100_points,King County Metro,249,16,36.3,+0.4
+taxi30_100_points,King County Metro,250,36,56.2,+1.5
+taxi30_100_points,King County Metro,255,43,47.3,+1.5
+taxi30_100_points,King County Metro,256,8,63.1,+0.3
+taxi30_100_points,King County Metro,269,29,58.2,+0.8
+taxi30_100_points,King County Metro,27,18,26.1,+0.3
+taxi30_100_points,King County Metro,270,37,29.4,+0.5
+taxi30_100_points,King County Metro,28,27,30.7,+0.7
+taxi30_100_points,King County Metro,3,20,33.7,+0.3
+taxi30_100_points,King County Metro,303,6,61.3,+0.5
+taxi30_100_points,King County Metro,31,20,42.3,+0.7
+taxi30_100_points,King County Metro,32,20,41.9,+0.8
+taxi30_100_points,King County Metro,322,7,70.1,+1.4
+taxi30_100_points,King County Metro,33,19,31.6,+0.3
+taxi30_100_points,King County Metro,331,25,54.1,+0.9
+taxi30_100_points,King County Metro,333,36,37.0,+0.4
+taxi30_100_points,King County Metro,345,23,35.2,+0.6
+taxi30_100_points,King County Metro,346,18,12.7,+0.3
+taxi30_100_points,King County Metro,348,36,35.9,+0.6
+taxi30_100_points,King County Metro,36,59,36.3,+0.6
+taxi30_100_points,King County Metro,365,25,30.7,+0.6
+taxi30_100_points,King County Metro,4,62,38.1,+0.3
+taxi30_100_points,King County Metro,40,49,66.3,+1.4
+taxi30_100_points,King County Metro,43,15,27.5,+0.7
+taxi30_100_points,King County Metro,44,57,31.8,+0.2
+taxi30_100_points,King County Metro,45,44,41.0,+0.5
+taxi30_100_points,King County Metro,48,38,36.4,+0.9
+taxi30_100_points,King County Metro,49,29,28.8,+0.6
+taxi30_100_points,King County Metro,5,37,50.1,+1.0
+taxi30_100_points,King County Metro,50,29,64.3,+0.6
+taxi30_100_points,King County Metro,522,39,34.9,+0.7
+taxi30_100_points,King County Metro,542,23,31.6,+0.7
+taxi30_100_points,King County Metro,545,51,50.9,+0.5
+taxi30_100_points,King County Metro,547,1,57.0,+0.2
+taxi30_100_points,King County Metro,556,36,40.0,+0.3
+taxi30_100_points,King County Metro,56,3,32.0,+0.7
+taxi30_100_points,King County Metro,566,12,75.6,+0.1
+taxi30_100_points,King County Metro,57,3,40.0,+0.8
+taxi30_100_points,King County Metro,60,42,64.6,+0.9
+taxi30_100_points,King County Metro,61,35,27.7,+0.3
+taxi30_100_points,King County Metro,62,43,66.4,+1.6
+taxi30_100_points,King County Metro,630,5,41.0,+0.4
+taxi30_100_points,King County Metro,631,13,10.2,+0.0
+taxi30_100_points,King County Metro,635,18,11.2,+0.3
+taxi30_100_points,King County Metro,65,39,41.5,+0.7
+taxi30_100_points,King County Metro,67,38,28.1,+0.4
+taxi30_100_points,King County Metro,7,66,49.6,+0.8
+taxi30_100_points,King County Metro,70,51,36.4,+0.7
+taxi30_100_points,King County Metro,72,54,41.8,+0.6
+taxi30_100_points,King County Metro,75,35,39.8,+0.7
+taxi30_100_points,King County Metro,77,35,46.3,+0.6
+taxi30_100_points,King County Metro,773,12,14.4,+0.1
+taxi30_100_points,King County Metro,775,14,9.1,+0.1
+taxi30_100_points,King County Metro,79,12,40.2,+0.4
+taxi30_100_points,King County Metro,8,39,43.3,+0.5
+taxi30_100_points,King County Metro,9,6,48.8,+1.8
+taxi30_100_points,King County Metro,902,20,27.3,+0.2
+taxi30_100_points,King County Metro,903,20,21.5,+0.1
+taxi30_100_points,King County Metro,906,22,37.0,+0.6
+taxi30_100_points,King County Metro,907,5,38.2,+0.7
+taxi30_100_points,King County Metro,914,2,75.0,+0.1
+taxi30_100_points,King County Metro,915,11,36.4,+0.3
+taxi30_100_points,King County Metro,917,18,20.5,+0.1
+taxi30_100_points,King County Metro,930,15,36.3,+0.4
+taxi30_100_points,King County Metro,931,12,40.3,+1.2
+taxi30_100_points,King County Metro,982,1,60.0,+0.8
+taxi30_100_points,King County Metro,986,1,52.0,+1.7
+taxi30_100_points,King County Metro,987,1,91.0,+2.6
+taxi30_100_points,King County Metro,988,1,50.0,+0.7
+taxi30_100_points,King County Metro,989,1,86.0,+1.3
+taxi30_100_points,King County Metro,A Line,51,39.1,+1.0
+taxi30_100_points,King County Metro,B Line,51,38.7,+0.7
+taxi30_100_points,King County Metro,C Line,65,53.2,+0.5
+taxi30_100_points,King County Metro,D Line,65,43.9,+0.7
+taxi30_100_points,King County Metro,Duvall-Monroe Shuttle,6,25.0,+1.0
+taxi30_100_points,King County Metro,E Line,70,51.7,+0.6
+taxi30_100_points,King County Metro,Easy Loop,4,33.0,+0.4
+taxi30_100_points,King County Metro,F Line,46,48.7,+0.5
+taxi30_100_points,King County Metro,G Line,46,34.5,+0.3
+taxi30_100_points,King County Metro,H Line,60,48.3,+0.8
+taxi30_100_points,King County Metro,Valley Shuttle,9,72.6,+1.0
+taxi30_100_points,Pierce Transit,1,37,85.4,+0.9
+taxi30_100_points,Pierce Transit,10,19,22.9,+0.1
+taxi30_100_points,Pierce Transit,100,7,53.7,+0.2
+taxi30_100_points,Pierce Transit,11,9,34.3,+0.1
+taxi30_100_points,Pierce Transit,16,9,31.8,+0.1
+taxi30_100_points,Pierce Transit,2,18,55.3,+0.1
+taxi30_100_points,Pierce Transit,202,19,27.8,+0.1
+taxi30_100_points,Pierce Transit,206,19,36.3,+0.1
+taxi30_100_points,Pierce Transit,212,15,24.8,+0.1
+taxi30_100_points,Pierce Transit,214,17,39.1,+0.1
+taxi30_100_points,Pierce Transit,28,14,22.9,+0.2
+taxi30_100_points,Pierce Transit,3,35,53.1,+0.3
+taxi30_100_points,Pierce Transit,4,18,54.6,+0.3
+taxi30_100_points,Pierce Transit,400,16,43.9,+0.6
+taxi30_100_points,Pierce Transit,402,12,79.6,+1.6
+taxi30_100_points,Pierce Transit,409,8,19.0,+0.4
+taxi30_100_points,Pierce Transit,41,19,42.1,+0.2
+taxi30_100_points,Pierce Transit,42,19,24.8,+0.3
+taxi30_100_points,Pierce Transit,45,18,30.7,+0.3
+taxi30_100_points,Pierce Transit,48,19,47.3,+0.4
+taxi30_100_points,Pierce Transit,497,8,15.9,+1.1
+taxi30_100_points,Pierce Transit,500,10,48.0,+0.7
+taxi30_100_points,Pierce Transit,501,11,58.6,+1.0
+taxi30_100_points,Pierce Transit,52,17,20.4,+0.1
+taxi30_100_points,Pierce Transit,53,19,39.6,+0.2
+taxi30_100_points,Pierce Transit,54,18,25.7,+0.3
+taxi30_100_points,Pierce Transit,55,17,24.7,+0.2
+taxi30_100_points,Pierce Transit,560,20,73.1,+0.5
+taxi30_100_points,Pierce Transit,57,15,34.5,+0.2
+taxi30_100_points,Pierce Transit,574,34,42.2,+0.2
+taxi30_100_points,Pierce Transit,577,23,55.6,+0.4
+taxi30_100_points,Pierce Transit,578,13,96.3,+0.8
+taxi30_100_points,Pierce Transit,590,19,86.0,+0.1
+taxi30_100_points,Pierce Transit,592,6,106.7,+0.1
+taxi30_100_points,Pierce Transit,594,13,94.5,+0.9
+taxi30_100_points,Pierce Transit,595,3,109.3,+0.2
+taxi30_100_points,Pierce Transit,596,8,13.0,+0.2
+taxi30_100_points,Pierce Transit,STCL,14,56.5,+1.0
+taxi30_av_fee,Community Transit,101,20,35.7,+0.0
+taxi30_av_fee,Community Transit,102,20,22.4,+0.0
+taxi30_av_fee,Community Transit,103,20,56.2,+0.1
+taxi30_av_fee,Community Transit,106,10,50.2,-0.0
+taxi30_av_fee,Community Transit,109,10,63.1,-0.1
+taxi30_av_fee,Community Transit,111,2,13.0,+0.1
+taxi30_av_fee,Community Transit,112,25,33.6,+0.0
+taxi30_av_fee,Community Transit,114,20,24.9,+0.0
+taxi30_av_fee,Community Transit,117,18,31.1,+0.0
+taxi30_av_fee,Community Transit,119,18,39.8,+0.1
+taxi30_av_fee,Community Transit,120,20,45.4,+0.1
+taxi30_av_fee,Community Transit,121,20,38.1,-0.0
+taxi30_av_fee,Community Transit,130,21,39.6,+0.1
+taxi30_av_fee,Community Transit,166,22,71.0,+0.1
+taxi30_av_fee,Community Transit,201,19,68.9,-0.2
+taxi30_av_fee,Community Transit,202,19,72.6,-0.1
+taxi30_av_fee,Community Transit,209,10,46.2,+0.0
+taxi30_av_fee,Community Transit,220,10,23.4,+0.0
+taxi30_av_fee,Community Transit,222,10,55.1,+0.1
+taxi30_av_fee,Community Transit,230,2,59.5,+0.2
+taxi30_av_fee,Community Transit,240,10,45.4,+0.0
+taxi30_av_fee,Community Transit,270,5,52.2,+0.1
+taxi30_av_fee,Community Transit,271,10,70.6,+0.1
+taxi30_av_fee,Community Transit,280,14,45.7,-0.0
+taxi30_av_fee,Community Transit,510,13,78.5,-2.1
+taxi30_av_fee,Community Transit,512,39,26.6,-0.4
+taxi30_av_fee,Community Transit,513,14,29.2,-0.3
+taxi30_av_fee,Community Transit,532,11,75.5,-2.1
+taxi30_av_fee,Community Transit,535,19,61.8,-0.4
+taxi30_av_fee,Community Transit,901,8,41.1,-0.5
+taxi30_av_fee,Community Transit,903,6,39.7,-1.2
+taxi30_av_fee,Community Transit,904,8,34.4,-0.9
+taxi30_av_fee,Community Transit,905,12,66.2,-0.4
+taxi30_av_fee,Community Transit,907,2,63.5,+0.1
+taxi30_av_fee,Community Transit,908,4,82.8,-0.6
+taxi30_av_fee,Community Transit,909,12,20.5,+0.0
+taxi30_av_fee,Community Transit,Swift Blue,56,57.1,+0.1
+taxi30_av_fee,Community Transit,Swift Green,58,41.1,+0.0
+taxi30_av_fee,Community Transit,Swift Orange,57,43.9,+0.0
+taxi30_av_fee,Everett Transit,12,20,19.6,+0.0
+taxi30_av_fee,Everett Transit,18,9,33.0,+0.1
+taxi30_av_fee,Everett Transit,19,12,15.2,+0.0
+taxi30_av_fee,Everett Transit,2,15,11.1,+0.0
+taxi30_av_fee,Everett Transit,29,18,54.1,+0.0
+taxi30_av_fee,Everett Transit,3,12,30.9,+0.1
+taxi30_av_fee,Everett Transit,4,14,19.1,+0.0
+taxi30_av_fee,Everett Transit,6,12,12.3,+0.0
+taxi30_av_fee,Everett Transit,7,34,45.4,+0.1
+taxi30_av_fee,Everett Transit,8,10,42.1,+0.2
+taxi30_av_fee,King County Metro,1,37,24.7,+0.0
+taxi30_av_fee,King County Metro,10,28,21.9,+0.1
+taxi30_av_fee,King County Metro,101,33,49.7,-0.1
+taxi30_av_fee,King County Metro,102,7,63.1,-0.4
+taxi30_av_fee,King County Metro,105,31,19.0,-0.0
+taxi30_av_fee,King County Metro,106,37,54.3,-0.0
+taxi30_av_fee,King County Metro,107,34,54.0,+0.0
+taxi30_av_fee,King County Metro,11,29,28.0,+0.0
+taxi30_av_fee,King County Metro,111,33,38.0,-0.3
+taxi30_av_fee,King County Metro,113,4,35.8,+0.1
+taxi30_av_fee,King County Metro,118,12,24.9,+0.0
+taxi30_av_fee,King County Metro,119,7,28.4,+0.0
+taxi30_av_fee,King County Metro,12,27,20.2,+0.1
+taxi30_av_fee,King County Metro,121,8,33.4,+0.0
+taxi30_av_fee,King County Metro,124,36,45.6,-0.0
+taxi30_av_fee,King County Metro,125,24,32.9,+0.1
+taxi30_av_fee,King County Metro,128,26,75.3,+0.2
+taxi30_av_fee,King County Metro,13,26,26.6,-0.0
+taxi30_av_fee,King County Metro,131,20,50.0,+0.1
+taxi30_av_fee,King County Metro,132,20,61.9,+0.0
+taxi30_av_fee,King County Metro,14,37,32.5,+0.1
+taxi30_av_fee,King County Metro,148,18,30.8,+0.1
+taxi30_av_fee,King County Metro,150,40,66.8,-0.1
+taxi30_av_fee,King County Metro,153,17,32.6,+0.0
+taxi30_av_fee,King County Metro,156,22,41.0,+0.1
+taxi30_av_fee,King County Metro,160,38,65.6,-0.1
+taxi30_av_fee,King County Metro,161,27,40.6,+0.1
+taxi30_av_fee,King County Metro,164,37,50.7,+0.1
+taxi30_av_fee,King County Metro,166,33,25.4,+0.2
+taxi30_av_fee,King County Metro,168,25,38.1,-0.1
+taxi30_av_fee,King County Metro,17,4,40.2,+0.3
+taxi30_av_fee,King County Metro,181,37,50.5,+0.1
+taxi30_av_fee,King County Metro,182,18,22.4,+0.1
+taxi30_av_fee,King County Metro,183,19,41.8,+0.0
+taxi30_av_fee,King County Metro,184,24,17.0,+0.0
+taxi30_av_fee,King County Metro,187,18,19.4,+0.0
+taxi30_av_fee,King County Metro,193,7,65.4,-1.3
+taxi30_av_fee,King County Metro,2,39,37.6,+0.1
+taxi30_av_fee,King County Metro,203,20,40.2,+0.1
+taxi30_av_fee,King County Metro,204,14,18.5,+0.0
+taxi30_av_fee,King County Metro,21,41,40.6,+0.0
+taxi30_av_fee,King County Metro,215,17,33.1,-0.0
+taxi30_av_fee,King County Metro,218,8,19.6,-0.2
+taxi30_av_fee,King County Metro,22,7,30.4,+0.1
+taxi30_av_fee,King County Metro,220,32,21.2,+0.0
+taxi30_av_fee,King County Metro,222,17,54.5,-0.1
+taxi30_av_fee,King County Metro,223,29,42.3,+0.0
+taxi30_av_fee,King County Metro,224,10,50.7,-0.1
+taxi30_av_fee,King County Metro,225,19,60.4,-0.0
+taxi30_av_fee,King County Metro,226,25,51.5,+0.2
+taxi30_av_fee,King County Metro,230,8,36.4,+0.0
+taxi30_av_fee,King County Metro,231,9,32.8,+0.1
+taxi30_av_fee,King County Metro,239,18,42.5,+0.0
+taxi30_av_fee,King County Metro,24,20,38.6,+0.0
+taxi30_av_fee,King County Metro,240,35,63.2,-0.0
+taxi30_av_fee,King County Metro,245,36,46.4,-0.1
+taxi30_av_fee,King County Metro,249,16,36.3,+0.0
+taxi30_av_fee,King County Metro,250,36,56.2,+0.1
+taxi30_av_fee,King County Metro,255,43,47.3,+0.3
+taxi30_av_fee,King County Metro,256,8,63.1,-0.7
+taxi30_av_fee,King County Metro,269,29,58.2,+0.1
+taxi30_av_fee,King County Metro,27,18,26.1,+0.0
+taxi30_av_fee,King County Metro,270,37,29.4,+0.2
+taxi30_av_fee,King County Metro,28,27,30.7,-0.0
+taxi30_av_fee,King County Metro,3,20,33.7,+0.0
+taxi30_av_fee,King County Metro,303,6,61.3,-0.8
+taxi30_av_fee,King County Metro,31,20,42.3,+0.2
+taxi30_av_fee,King County Metro,32,20,41.9,+0.2
+taxi30_av_fee,King County Metro,322,7,70.1,-0.7
+taxi30_av_fee,King County Metro,33,19,31.6,+0.0
+taxi30_av_fee,King County Metro,331,25,54.1,+0.0
+taxi30_av_fee,King County Metro,333,36,37.0,-0.0
+taxi30_av_fee,King County Metro,345,23,35.2,-0.1
+taxi30_av_fee,King County Metro,346,18,12.7,-0.1
+taxi30_av_fee,King County Metro,348,36,35.9,-0.1
+taxi30_av_fee,King County Metro,36,59,36.3,-0.0
+taxi30_av_fee,King County Metro,365,25,30.7,-0.2
+taxi30_av_fee,King County Metro,4,62,38.1,+0.0
+taxi30_av_fee,King County Metro,40,49,66.3,+0.1
+taxi30_av_fee,King County Metro,43,15,27.5,+0.1
+taxi30_av_fee,King County Metro,44,57,31.8,+0.1
+taxi30_av_fee,King County Metro,45,44,41.0,+0.0
+taxi30_av_fee,King County Metro,48,38,36.4,+0.2
+taxi30_av_fee,King County Metro,49,29,28.8,+0.1
+taxi30_av_fee,King County Metro,5,37,50.1,-0.2
+taxi30_av_fee,King County Metro,50,29,64.3,+0.0
+taxi30_av_fee,King County Metro,522,39,34.9,+0.1
+taxi30_av_fee,King County Metro,542,23,31.6,+0.2
+taxi30_av_fee,King County Metro,545,51,50.9,-0.0
+taxi30_av_fee,King County Metro,547,1,57.0,+0.2
+taxi30_av_fee,King County Metro,556,36,40.0,+0.1
+taxi30_av_fee,King County Metro,56,3,32.0,+0.1
+taxi30_av_fee,King County Metro,566,12,75.6,-1.0
+taxi30_av_fee,King County Metro,57,3,40.0,+0.1
+taxi30_av_fee,King County Metro,60,42,64.6,+0.0
+taxi30_av_fee,King County Metro,61,35,27.7,-0.0
+taxi30_av_fee,King County Metro,62,43,66.4,+0.1
+taxi30_av_fee,King County Metro,630,5,41.0,-0.2
+taxi30_av_fee,King County Metro,631,13,10.2,+0.0
+taxi30_av_fee,King County Metro,635,18,11.2,+0.1
+taxi30_av_fee,King County Metro,65,39,41.5,-0.1
+taxi30_av_fee,King County Metro,67,38,28.1,-0.2
+taxi30_av_fee,King County Metro,7,66,49.6,-0.0
+taxi30_av_fee,King County Metro,70,51,36.4,+0.1
+taxi30_av_fee,King County Metro,72,54,41.8,-0.0
+taxi30_av_fee,King County Metro,75,35,39.8,-0.0
+taxi30_av_fee,King County Metro,77,35,46.3,-0.0
+taxi30_av_fee,King County Metro,773,12,14.4,+0.0
+taxi30_av_fee,King County Metro,775,14,9.1,+0.0
+taxi30_av_fee,King County Metro,79,12,40.2,+0.0
+taxi30_av_fee,King County Metro,8,39,43.3,+0.1
+taxi30_av_fee,King County Metro,9,6,48.8,-0.3
+taxi30_av_fee,King County Metro,902,20,27.3,+0.0
+taxi30_av_fee,King County Metro,903,20,21.5,+0.1
+taxi30_av_fee,King County Metro,906,22,37.0,+0.1
+taxi30_av_fee,King County Metro,907,5,38.2,-0.1
+taxi30_av_fee,King County Metro,914,2,75.0,+0.0
+taxi30_av_fee,King County Metro,915,11,36.4,+0.2
+taxi30_av_fee,King County Metro,917,18,20.5,+0.0
+taxi30_av_fee,King County Metro,930,15,36.3,-0.0
+taxi30_av_fee,King County Metro,931,12,40.3,+0.1
+taxi30_av_fee,King County Metro,982,1,60.0,+0.2
+taxi30_av_fee,King County Metro,986,1,52.0,+0.0
+taxi30_av_fee,King County Metro,987,1,91.0,-0.4
+taxi30_av_fee,King County Metro,988,1,50.0,+0.3
+taxi30_av_fee,King County Metro,989,1,86.0,-1.2
+taxi30_av_fee,King County Metro,A Line,51,39.1,-0.0
+taxi30_av_fee,King County Metro,B Line,51,38.7,-0.0
+taxi30_av_fee,King County Metro,C Line,65,53.2,+0.1
+taxi30_av_fee,King County Metro,D Line,65,43.9,+0.1
+taxi30_av_fee,King County Metro,Duvall-Monroe Shuttle,6,25.0,-0.3
+taxi30_av_fee,King County Metro,E Line,70,51.7,+0.2
+taxi30_av_fee,King County Metro,Easy Loop,4,33.0,+0.1
+taxi30_av_fee,King County Metro,F Line,46,48.7,+0.1
+taxi30_av_fee,King County Metro,G Line,46,34.5,+0.1
+taxi30_av_fee,King County Metro,H Line,60,48.3,+0.1
+taxi30_av_fee,King County Metro,Valley Shuttle,9,72.6,+0.0
+taxi30_av_fee,Pierce Transit,1,37,85.4,-0.1
+taxi30_av_fee,Pierce Transit,10,19,22.9,+0.0
+taxi30_av_fee,Pierce Transit,100,7,53.7,+0.1
+taxi30_av_fee,Pierce Transit,11,9,34.3,+0.0
+taxi30_av_fee,Pierce Transit,16,9,31.8,+0.1
+taxi30_av_fee,Pierce Transit,2,18,55.3,+0.1
+taxi30_av_fee,Pierce Transit,202,19,27.8,+0.0
+taxi30_av_fee,Pierce Transit,206,19,36.3,+0.0
+taxi30_av_fee,Pierce Transit,212,15,24.8,+0.0
+taxi30_av_fee,Pierce Transit,214,17,39.1,+0.0
+taxi30_av_fee,Pierce Transit,28,14,22.9,+0.0
+taxi30_av_fee,Pierce Transit,3,35,53.1,+0.2
+taxi30_av_fee,Pierce Transit,4,18,54.6,+0.1
+taxi30_av_fee,Pierce Transit,400,16,43.9,+0.2
+taxi30_av_fee,Pierce Transit,402,12,79.6,-0.2
+taxi30_av_fee,Pierce Transit,409,8,19.0,+0.1
+taxi30_av_fee,Pierce Transit,41,19,42.1,+0.0
+taxi30_av_fee,Pierce Transit,42,19,24.8,+0.0
+taxi30_av_fee,Pierce Transit,45,18,30.7,+0.1
+taxi30_av_fee,Pierce Transit,48,19,47.3,+0.2
+taxi30_av_fee,Pierce Transit,497,8,15.9,+0.0
+taxi30_av_fee,Pierce Transit,500,10,48.0,+0.2
+taxi30_av_fee,Pierce Transit,501,11,58.6,+0.1
+taxi30_av_fee,Pierce Transit,52,17,20.4,+0.0
+taxi30_av_fee,Pierce Transit,53,19,39.6,+0.1
+taxi30_av_fee,Pierce Transit,54,18,25.7,+0.0
+taxi30_av_fee,Pierce Transit,55,17,24.7,+0.1
+taxi30_av_fee,Pierce Transit,560,20,73.1,-0.3
+taxi30_av_fee,Pierce Transit,57,15,34.5,+0.1
+taxi30_av_fee,Pierce Transit,574,34,42.2,+0.1
+taxi30_av_fee,Pierce Transit,577,23,55.6,-0.9
+taxi30_av_fee,Pierce Transit,578,13,96.3,+0.1
+taxi30_av_fee,Pierce Transit,590,19,86.0,-1.4
+taxi30_av_fee,Pierce Transit,592,6,106.7,-1.8
+taxi30_av_fee,Pierce Transit,594,13,94.5,+0.5
+taxi30_av_fee,Pierce Transit,595,3,109.3,-1.6
+taxi30_av_fee,Pierce Transit,596,8,13.0,+0.1
+taxi30_av_fee,Pierce Transit,STCL,14,56.5,-0.2
+taxi30_highway_fee,Community Transit,101,20,35.7,+0.1
+taxi30_highway_fee,Community Transit,102,20,22.4,+0.2
+taxi30_highway_fee,Community Transit,103,20,56.2,+0.6
+taxi30_highway_fee,Community Transit,106,10,50.2,+0.8
+taxi30_highway_fee,Community Transit,109,10,63.1,+1.1
+taxi30_highway_fee,Community Transit,111,2,13.0,+0.2
+taxi30_highway_fee,Community Transit,112,25,33.6,+0.7
+taxi30_highway_fee,Community Transit,114,20,24.9,+0.4
+taxi30_highway_fee,Community Transit,117,18,31.1,+0.3
+taxi30_highway_fee,Community Transit,119,18,39.8,+0.6
+taxi30_highway_fee,Community Transit,120,20,45.4,+0.8
+taxi30_highway_fee,Community Transit,121,20,38.1,+0.9
+taxi30_highway_fee,Community Transit,130,21,39.6,+0.5
+taxi30_highway_fee,Community Transit,166,22,71.0,+1.0
+taxi30_highway_fee,Community Transit,201,19,68.9,+0.1
+taxi30_highway_fee,Community Transit,202,19,72.6,+0.1
+taxi30_highway_fee,Community Transit,209,10,46.2,+0.2
+taxi30_highway_fee,Community Transit,220,10,23.4,+0.0
+taxi30_highway_fee,Community Transit,222,10,55.1,+0.2
+taxi30_highway_fee,Community Transit,230,2,59.5,+0.2
+taxi30_highway_fee,Community Transit,240,10,45.4,+0.0
+taxi30_highway_fee,Community Transit,270,5,52.2,+0.3
+taxi30_highway_fee,Community Transit,271,10,70.6,+0.3
+taxi30_highway_fee,Community Transit,280,14,45.7,+0.4
+taxi30_highway_fee,Community Transit,510,13,78.5,-6.5
+taxi30_highway_fee,Community Transit,512,39,26.6,-1.1
+taxi30_highway_fee,Community Transit,513,14,29.2,-1.0
+taxi30_highway_fee,Community Transit,532,11,75.5,-9.1
+taxi30_highway_fee,Community Transit,535,19,61.8,-2.5
+taxi30_highway_fee,Community Transit,901,8,41.1,-1.2
+taxi30_highway_fee,Community Transit,903,6,39.7,-3.1
+taxi30_highway_fee,Community Transit,904,8,34.4,-2.7
+taxi30_highway_fee,Community Transit,905,12,66.2,-1.5
+taxi30_highway_fee,Community Transit,907,2,63.5,+0.0
+taxi30_highway_fee,Community Transit,908,4,82.8,-4.3
+taxi30_highway_fee,Community Transit,909,12,20.5,+0.1
+taxi30_highway_fee,Community Transit,Swift Blue,56,57.1,+0.5
+taxi30_highway_fee,Community Transit,Swift Green,58,41.1,+0.7
+taxi30_highway_fee,Community Transit,Swift Orange,57,43.9,+1.0
+taxi30_highway_fee,Everett Transit,12,20,19.6,+0.1
+taxi30_highway_fee,Everett Transit,18,9,33.0,+0.2
+taxi30_highway_fee,Everett Transit,19,12,15.2,+0.1
+taxi30_highway_fee,Everett Transit,2,15,11.1,+0.1
+taxi30_highway_fee,Everett Transit,29,18,54.1,+0.5
+taxi30_highway_fee,Everett Transit,3,12,30.9,+0.2
+taxi30_highway_fee,Everett Transit,4,14,19.1,+0.1
+taxi30_highway_fee,Everett Transit,6,12,12.3,+0.0
+taxi30_highway_fee,Everett Transit,7,34,45.4,+0.4
+taxi30_highway_fee,Everett Transit,8,10,42.1,+0.5
+taxi30_highway_fee,King County Metro,1,37,24.7,+0.3
+taxi30_highway_fee,King County Metro,10,28,21.9,+0.2
+taxi30_highway_fee,King County Metro,101,33,49.7,-0.4
+taxi30_highway_fee,King County Metro,102,7,63.1,-1.2
+taxi30_highway_fee,King County Metro,105,31,19.0,+0.5
+taxi30_highway_fee,King County Metro,106,37,54.3,+1.3
+taxi30_highway_fee,King County Metro,107,34,54.0,+0.9
+taxi30_highway_fee,King County Metro,11,29,28.0,+0.1
+taxi30_highway_fee,King County Metro,111,33,38.0,-1.1
+taxi30_highway_fee,King County Metro,113,4,35.8,+0.1
+taxi30_highway_fee,King County Metro,118,12,24.9,+0.0
+taxi30_highway_fee,King County Metro,119,7,28.4,+0.0
+taxi30_highway_fee,King County Metro,12,27,20.2,+0.2
+taxi30_highway_fee,King County Metro,121,8,33.4,-0.1
+taxi30_highway_fee,King County Metro,124,36,45.6,+1.3
+taxi30_highway_fee,King County Metro,125,24,32.9,+0.3
+taxi30_highway_fee,King County Metro,128,26,75.3,+0.7
+taxi30_highway_fee,King County Metro,13,26,26.6,+0.3
+taxi30_highway_fee,King County Metro,131,20,50.0,+0.7
+taxi30_highway_fee,King County Metro,132,20,61.9,+0.9
+taxi30_highway_fee,King County Metro,14,37,32.5,+0.4
+taxi30_highway_fee,King County Metro,148,18,30.8,+0.4
+taxi30_highway_fee,King County Metro,150,40,66.8,-0.4
+taxi30_highway_fee,King County Metro,153,17,32.6,+0.8
+taxi30_highway_fee,King County Metro,156,22,41.0,+1.0
+taxi30_highway_fee,King County Metro,160,38,65.6,+1.4
+taxi30_highway_fee,King County Metro,161,27,40.6,+0.8
+taxi30_highway_fee,King County Metro,164,37,50.7,+0.6
+taxi30_highway_fee,King County Metro,166,33,25.4,+0.7
+taxi30_highway_fee,King County Metro,168,25,38.1,+0.7
+taxi30_highway_fee,King County Metro,17,4,40.2,+2.0
+taxi30_highway_fee,King County Metro,181,37,50.5,+0.5
+taxi30_highway_fee,King County Metro,182,18,22.4,+0.2
+taxi30_highway_fee,King County Metro,183,19,41.8,+0.8
+taxi30_highway_fee,King County Metro,184,24,17.0,+0.1
+taxi30_highway_fee,King County Metro,187,18,19.4,+0.1
+taxi30_highway_fee,King County Metro,193,7,65.4,-8.7
+taxi30_highway_fee,King County Metro,2,39,37.6,+0.3
+taxi30_highway_fee,King County Metro,203,20,40.2,+1.0
+taxi30_highway_fee,King County Metro,204,14,18.5,+0.1
+taxi30_highway_fee,King County Metro,21,41,40.6,+0.6
+taxi30_highway_fee,King County Metro,215,17,33.1,-0.4
+taxi30_highway_fee,King County Metro,218,8,19.6,-0.8
+taxi30_highway_fee,King County Metro,22,7,30.4,+0.2
+taxi30_highway_fee,King County Metro,220,32,21.2,+0.4
+taxi30_highway_fee,King County Metro,222,17,54.5,+1.4
+taxi30_highway_fee,King County Metro,223,29,42.3,+0.9
+taxi30_highway_fee,King County Metro,224,10,50.7,+0.9
+taxi30_highway_fee,King County Metro,225,19,60.4,+1.8
+taxi30_highway_fee,King County Metro,226,25,51.5,+0.6
+taxi30_highway_fee,King County Metro,230,8,36.4,+1.5
+taxi30_highway_fee,King County Metro,231,9,32.8,+1.2
+taxi30_highway_fee,King County Metro,239,18,42.5,+1.4
+taxi30_highway_fee,King County Metro,24,20,38.6,+0.3
+taxi30_highway_fee,King County Metro,240,35,63.2,+2.0
+taxi30_highway_fee,King County Metro,245,36,46.4,+1.1
+taxi30_highway_fee,King County Metro,249,16,36.3,+0.5
+taxi30_highway_fee,King County Metro,250,36,56.2,+1.4
+taxi30_highway_fee,King County Metro,255,43,47.3,+1.9
+taxi30_highway_fee,King County Metro,256,8,63.1,-3.7
+taxi30_highway_fee,King County Metro,269,29,58.2,+0.5
+taxi30_highway_fee,King County Metro,27,18,26.1,+0.3
+taxi30_highway_fee,King County Metro,270,37,29.4,+0.5
+taxi30_highway_fee,King County Metro,28,27,30.7,+0.6
+taxi30_highway_fee,King County Metro,3,20,33.7,+0.2
+taxi30_highway_fee,King County Metro,303,6,61.3,-3.1
+taxi30_highway_fee,King County Metro,31,20,42.3,+0.6
+taxi30_highway_fee,King County Metro,32,20,41.9,+0.7
+taxi30_highway_fee,King County Metro,322,7,70.1,-0.5
+taxi30_highway_fee,King County Metro,33,19,31.6,+0.4
+taxi30_highway_fee,King County Metro,331,25,54.1,+1.0
+taxi30_highway_fee,King County Metro,333,36,37.0,+0.5
+taxi30_highway_fee,King County Metro,345,23,35.2,+0.7
+taxi30_highway_fee,King County Metro,346,18,12.7,+0.4
+taxi30_highway_fee,King County Metro,348,36,35.9,+0.7
+taxi30_highway_fee,King County Metro,36,59,36.3,+0.7
+taxi30_highway_fee,King County Metro,365,25,30.7,+0.7
+taxi30_highway_fee,King County Metro,4,62,38.1,+0.3
+taxi30_highway_fee,King County Metro,40,49,66.3,+1.3
+taxi30_highway_fee,King County Metro,43,15,27.5,+0.7
+taxi30_highway_fee,King County Metro,44,57,31.8,+0.2
+taxi30_highway_fee,King County Metro,45,44,41.0,+0.5
+taxi30_highway_fee,King County Metro,48,38,36.4,+0.9
+taxi30_highway_fee,King County Metro,49,29,28.8,+0.7
+taxi30_highway_fee,King County Metro,5,37,50.1,+1.2
+taxi30_highway_fee,King County Metro,50,29,64.3,+0.6
+taxi30_highway_fee,King County Metro,522,39,34.9,+0.7
+taxi30_highway_fee,King County Metro,542,23,31.6,+0.5
+taxi30_highway_fee,King County Metro,545,51,50.9,+0.0
+taxi30_highway_fee,King County Metro,547,1,57.0,+0.2
+taxi30_highway_fee,King County Metro,556,36,40.0,+0.1
+taxi30_highway_fee,King County Metro,56,3,32.0,+0.2
+taxi30_highway_fee,King County Metro,566,12,75.6,-4.2
+taxi30_highway_fee,King County Metro,57,3,40.0,+0.2
+taxi30_highway_fee,King County Metro,60,42,64.6,+1.1
+taxi30_highway_fee,King County Metro,61,35,27.7,+0.3
+taxi30_highway_fee,King County Metro,62,43,66.4,+1.4
+taxi30_highway_fee,King County Metro,630,5,41.0,-0.3
+taxi30_highway_fee,King County Metro,631,13,10.2,+0.0
+taxi30_highway_fee,King County Metro,635,18,11.2,+0.3
+taxi30_highway_fee,King County Metro,65,39,41.5,+0.9
+taxi30_highway_fee,King County Metro,67,38,28.1,+0.5
+taxi30_highway_fee,King County Metro,7,66,49.6,+0.9
+taxi30_highway_fee,King County Metro,70,51,36.4,+0.8
+taxi30_highway_fee,King County Metro,72,54,41.8,+0.7
+taxi30_highway_fee,King County Metro,75,35,39.8,+0.8
+taxi30_highway_fee,King County Metro,77,35,46.3,+0.8
+taxi30_highway_fee,King County Metro,773,12,14.4,+0.1
+taxi30_highway_fee,King County Metro,775,14,9.1,+0.1
+taxi30_highway_fee,King County Metro,79,12,40.2,+0.5
+taxi30_highway_fee,King County Metro,8,39,43.3,+0.5
+taxi30_highway_fee,King County Metro,9,6,48.8,+2.0
+taxi30_highway_fee,King County Metro,902,20,27.3,+0.2
+taxi30_highway_fee,King County Metro,903,20,21.5,+0.1
+taxi30_highway_fee,King County Metro,906,22,37.0,+0.7
+taxi30_highway_fee,King County Metro,907,5,38.2,+0.8
+taxi30_highway_fee,King County Metro,914,2,75.0,+0.1
+taxi30_highway_fee,King County Metro,915,11,36.4,+0.3
+taxi30_highway_fee,King County Metro,917,18,20.5,+0.1
+taxi30_highway_fee,King County Metro,930,15,36.3,+0.9
+taxi30_highway_fee,King County Metro,931,12,40.3,+1.1
+taxi30_highway_fee,King County Metro,982,1,60.0,+0.4
+taxi30_highway_fee,King County Metro,986,1,52.0,+2.0
+taxi30_highway_fee,King County Metro,987,1,91.0,+1.1
+taxi30_highway_fee,King County Metro,988,1,50.0,+0.9
+taxi30_highway_fee,King County Metro,989,1,86.0,-2.8
+taxi30_highway_fee,King County Metro,A Line,51,39.1,+1.1
+taxi30_highway_fee,King County Metro,B Line,51,38.7,+0.8
+taxi30_highway_fee,King County Metro,C Line,65,53.2,+0.3
+taxi30_highway_fee,King County Metro,D Line,65,43.9,+1.1
+taxi30_highway_fee,King County Metro,Duvall-Monroe Shuttle,6,25.0,+1.1
+taxi30_highway_fee,King County Metro,E Line,70,51.7,+0.2
+taxi30_highway_fee,King County Metro,Easy Loop,4,33.0,+0.4
+taxi30_highway_fee,King County Metro,F Line,46,48.7,+0.7
+taxi30_highway_fee,King County Metro,G Line,46,34.5,+0.3
+taxi30_highway_fee,King County Metro,H Line,60,48.3,+0.6
+taxi30_highway_fee,King County Metro,Valley Shuttle,9,72.6,+1.0
+taxi30_highway_fee,Pierce Transit,1,37,85.4,+0.8
+taxi30_highway_fee,Pierce Transit,10,19,22.9,+0.1
+taxi30_highway_fee,Pierce Transit,100,7,53.7,+0.1
+taxi30_highway_fee,Pierce Transit,11,9,34.3,+0.1
+taxi30_highway_fee,Pierce Transit,16,9,31.8,+0.1
+taxi30_highway_fee,Pierce Transit,2,18,55.3,+0.1
+taxi30_highway_fee,Pierce Transit,202,19,27.8,+0.1
+taxi30_highway_fee,Pierce Transit,206,19,36.3,+0.0
+taxi30_highway_fee,Pierce Transit,212,15,24.8,+0.1
+taxi30_highway_fee,Pierce Transit,214,17,39.1,+0.1
+taxi30_highway_fee,Pierce Transit,28,14,22.9,+0.2
+taxi30_highway_fee,Pierce Transit,3,35,53.1,+0.3
+taxi30_highway_fee,Pierce Transit,4,18,54.6,+0.4
+taxi30_highway_fee,Pierce Transit,400,16,43.9,+0.8
+taxi30_highway_fee,Pierce Transit,402,12,79.6,+1.8
+taxi30_highway_fee,Pierce Transit,409,8,19.0,+0.4
+taxi30_highway_fee,Pierce Transit,41,19,42.1,+0.2
+taxi30_highway_fee,Pierce Transit,42,19,24.8,+0.3
+taxi30_highway_fee,Pierce Transit,45,18,30.7,+0.4
+taxi30_highway_fee,Pierce Transit,48,19,47.3,+0.4
+taxi30_highway_fee,Pierce Transit,497,8,15.9,+1.1
+taxi30_highway_fee,Pierce Transit,500,10,48.0,+0.5
+taxi30_highway_fee,Pierce Transit,501,11,58.6,+0.9
+taxi30_highway_fee,Pierce Transit,52,17,20.4,+0.1
+taxi30_highway_fee,Pierce Transit,53,19,39.6,+0.2
+taxi30_highway_fee,Pierce Transit,54,18,25.7,+0.3
+taxi30_highway_fee,Pierce Transit,55,17,24.7,+0.2
+taxi30_highway_fee,Pierce Transit,560,20,73.1,-1.7
+taxi30_highway_fee,Pierce Transit,57,15,34.5,+0.2
+taxi30_highway_fee,Pierce Transit,574,34,42.2,-0.5
+taxi30_highway_fee,Pierce Transit,577,23,55.6,-7.7
+taxi30_highway_fee,Pierce Transit,578,13,96.3,-1.9
+taxi30_highway_fee,Pierce Transit,590,19,86.0,-9.1
+taxi30_highway_fee,Pierce Transit,592,6,106.7,-11.7
+taxi30_highway_fee,Pierce Transit,594,13,94.5,-0.5
+taxi30_highway_fee,Pierce Transit,595,3,109.3,-9.6
+taxi30_highway_fee,Pierce Transit,596,8,13.0,+0.0
+taxi30_highway_fee,Pierce Transit,STCL,14,56.5,+0.9

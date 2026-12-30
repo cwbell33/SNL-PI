@@ -1,0 +1,8 @@
+line,added,added_an_hour,wait_minutes,wait_worst_tenth,ride_minutes,total_minutes,weighted_minutes,added_running,buses_running,extra_cost_an_hour
+Evening rush to Ballard,nothing,0,5.3,9.4,14.2,19.4,24.7,0,8.4,0
+Evening rush to Ballard,12-seat vans,4,4.6,8.9,13.8,18.4,23.1,5.1,8.2,205
+Evening rush to Ballard,12-seat vans,8,3.9,7.4,13.4,17.3,21.2,10.2,8.0,410
+Evening rush to Ballard,12-seat vans,12,3.2,6.3,13.2,16.3,19.5,15.2,7.8,610
+Evening rush to Ballard,4-seat pods,8,4.6,8.8,13.7,18.4,23.0,9.5,8.2,208
+Evening rush to Ballard,4-seat pods,16,4.0,8.0,13.3,17.3,21.3,18.8,8.1,414
+Evening rush to Ballard,4-seat pods,24,3.5,7.3,12.9,16.3,19.8,28.2,7.9,619

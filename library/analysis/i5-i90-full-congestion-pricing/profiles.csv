@@ -1,0 +1,937 @@
+highway,commute,time_of_day,departure,minutes_now,minutes_priced,toll,cars_per_lane_hour_now,cars_per_lane_hour_priced
+I-5,Federal Way to Seattle,Morning,04:00,21.87,21.59,0.93,1361,372
+I-5,Federal Way to Seattle,Morning,04:05,22.48,21.59,0.93,1523,530
+I-5,Federal Way to Seattle,Morning,04:10,23.26,21.59,0.93,1592,759
+I-5,Federal Way to Seattle,Morning,04:15,24.12,21.63,0.93,1624,1076
+I-5,Federal Way to Seattle,Morning,04:20,25.00,21.94,0.93,1644,1396
+I-5,Federal Way to Seattle,Morning,04:25,25.89,22.73,0.93,1665,1553
+I-5,Federal Way to Seattle,Morning,04:30,26.75,21.59,2.87,1714,807
+I-5,Federal Way to Seattle,Morning,04:35,27.33,21.65,2.87,1974,1139
+I-5,Federal Way to Seattle,Morning,04:40,28.29,22.05,2.87,1976,1436
+I-5,Federal Way to Seattle,Morning,04:45,29.26,22.90,2.87,1981,1568
+I-5,Federal Way to Seattle,Morning,04:50,30.24,23.95,2.87,1986,1619
+I-5,Federal Way to Seattle,Morning,04:55,31.24,25.08,2.87,1992,1646
+I-5,Federal Way to Seattle,Morning,05:00,32.25,21.68,5.35,1998,1184
+I-5,Federal Way to Seattle,Morning,05:05,33.28,22.14,5.35,2003,1459
+I-5,Federal Way to Seattle,Morning,05:10,34.33,23.01,5.35,2009,1576
+I-5,Federal Way to Seattle,Morning,05:15,35.40,24.05,5.35,2015,1622
+I-5,Federal Way to Seattle,Morning,05:20,36.49,25.16,5.35,2021,1648
+I-5,Federal Way to Seattle,Morning,05:25,37.59,26.30,5.35,2026,1678
+I-5,Federal Way to Seattle,Morning,05:30,38.71,22.12,7.87,2030,1446
+I-5,Federal Way to Seattle,Morning,05:35,39.83,22.94,7.87,2034,1572
+I-5,Federal Way to Seattle,Morning,05:40,40.97,23.95,7.87,2038,1619
+I-5,Federal Way to Seattle,Morning,05:45,42.12,25.01,7.87,2040,1645
+I-5,Federal Way to Seattle,Morning,05:50,43.27,26.10,7.87,2040,1671
+I-5,Federal Way to Seattle,Morning,05:55,44.42,26.96,7.87,2039,1828
+I-5,Federal Way to Seattle,Morning,06:00,45.57,22.49,10.59,2037,1475
+I-5,Federal Way to Seattle,Morning,06:05,46.70,23.28,10.59,2034,1593
+I-5,Federal Way to Seattle,Morning,06:10,47.83,24.25,10.59,2029,1627
+I-5,Federal Way to Seattle,Morning,06:15,48.94,25.25,10.59,2021,1650
+I-5,Federal Way to Seattle,Morning,06:20,50.02,26.26,10.59,2014,1676
+I-5,Federal Way to Seattle,Morning,06:25,51.08,27.00,10.59,2005,1844
+I-5,Federal Way to Seattle,Morning,06:30,52.11,22.89,13.12,1994,1523
+I-5,Federal Way to Seattle,Morning,06:35,53.10,23.67,13.12,1981,1605
+I-5,Federal Way to Seattle,Morning,06:40,54.06,24.55,13.12,1966,1634
+I-5,Federal Way to Seattle,Morning,06:45,54.96,25.45,13.12,1952,1654
+I-5,Federal Way to Seattle,Morning,06:50,55.83,26.33,13.12,1936,1679
+I-5,Federal Way to Seattle,Morning,06:55,56.64,26.98,13.12,1919,1822
+I-5,Federal Way to Seattle,Morning,07:00,57.40,22.53,15.86,1900,1480
+I-5,Federal Way to Seattle,Morning,07:05,58.09,23.13,15.86,1878,1583
+I-5,Federal Way to Seattle,Morning,07:10,58.72,23.84,15.86,1856,1616
+I-5,Federal Way to Seattle,Morning,07:15,59.28,24.56,15.86,1833,1635
+I-5,Federal Way to Seattle,Morning,07:20,59.77,25.27,15.86,1809,1650
+I-5,Federal Way to Seattle,Morning,07:25,60.19,25.94,15.86,1784,1666
+I-5,Federal Way to Seattle,Morning,07:30,60.53,22.63,17.91,1757,1541
+I-5,Federal Way to Seattle,Morning,07:35,60.79,23.16,17.91,1730,1586
+I-5,Federal Way to Seattle,Morning,07:40,60.94,23.68,17.91,1709,1610
+I-5,Federal Way to Seattle,Morning,07:45,60.99,24.18,17.91,1695,1625
+I-5,Federal Way to Seattle,Morning,07:50,60.95,24.65,17.91,1685,1637
+I-5,Federal Way to Seattle,Morning,07:55,60.82,25.06,17.91,1676,1646
+I-5,Federal Way to Seattle,Morning,08:00,60.61,22.96,19.26,1667,1573
+I-5,Federal Way to Seattle,Morning,08:05,60.32,23.25,19.26,1659,1592
+I-5,Federal Way to Seattle,Morning,08:10,59.97,23.50,19.26,1651,1603
+I-5,Federal Way to Seattle,Morning,08:15,59.55,23.68,19.26,1643,1610
+I-5,Federal Way to Seattle,Morning,08:20,59.08,23.80,19.26,1634,1614
+I-5,Federal Way to Seattle,Morning,08:25,58.57,23.84,19.26,1623,1616
+I-5,Federal Way to Seattle,Morning,08:30,58.01,23.90,19.21,1610,1618
+I-5,Federal Way to Seattle,Morning,08:35,57.42,23.80,19.21,1591,1614
+I-5,Federal Way to Seattle,Morning,08:40,56.81,23.63,19.21,1566,1608
+I-5,Federal Way to Seattle,Morning,08:45,56.17,23.40,19.21,1534,1599
+I-5,Federal Way to Seattle,Morning,08:50,55.50,23.11,19.21,1498,1583
+I-5,Federal Way to Seattle,Morning,08:55,54.81,22.78,19.21,1465,1558
+I-5,Federal Way to Seattle,Morning,09:00,54.08,25.06,17.45,1437,1646
+I-5,Federal Way to Seattle,Morning,09:05,53.32,24.55,17.45,1416,1634
+I-5,Federal Way to Seattle,Morning,09:10,52.52,24.01,17.45,1399,1621
+I-5,Federal Way to Seattle,Morning,09:15,51.69,23.45,17.45,1387,1601
+I-5,Federal Way to Seattle,Morning,09:20,50.84,22.89,17.45,1377,1567
+I-5,Federal Way to Seattle,Morning,09:25,49.97,22.34,17.45,1370,1501
+I-5,Federal Way to Seattle,Morning,09:30,49.08,25.68,14.73,1365,1660
+I-5,Federal Way to Seattle,Morning,09:35,48.18,24.95,14.73,1360,1643
+I-5,Federal Way to Seattle,Morning,09:40,47.27,24.21,14.73,1356,1626
+I-5,Federal Way to Seattle,Morning,09:45,46.34,23.47,14.73,1352,1602
+I-5,Federal Way to Seattle,Morning,09:50,45.41,22.75,14.73,1349,1555
+I-5,Federal Way to Seattle,Morning,09:55,44.47,22.11,14.73,1347,1452
+I-5,Federal Way to Seattle,Morning,10:00,43.53,25.92,11.52,1346,1666
+I-5,Federal Way to Seattle,Morning,10:05,42.58,25.07,11.52,1344,1646
+I-5,Federal Way to Seattle,Morning,10:10,41.63,24.21,11.52,1343,1626
+I-5,Federal Way to Seattle,Morning,10:15,40.68,23.37,11.52,1343,1597
+I-5,Federal Way to Seattle,Morning,10:20,39.73,22.58,11.52,1343,1536
+I-5,Federal Way to Seattle,Morning,10:25,38.79,21.92,11.52,1344,1385
+I-5,Federal Way to Seattle,Morning,10:30,37.84,25.87,8.07,1345,1664
+I-5,Federal Way to Seattle,Morning,10:35,36.90,24.93,8.07,1346,1643
+I-5,Federal Way to Seattle,Morning,10:40,35.96,24.01,8.07,1347,1621
+I-5,Federal Way to Seattle,Morning,10:45,35.03,23.12,8.07,1349,1584
+I-5,Federal Way to Seattle,Morning,10:50,34.10,22.31,8.07,1351,1495
+I-5,Federal Way to Seattle,Morning,10:55,33.18,21.73,8.07,1353,1260
+I-5,Federal Way to Seattle,Morning,11:00,32.27,25.21,4.76,1355,1649
+I-5,Federal Way to Seattle,Morning,11:05,31.36,24.25,4.76,1357,1627
+I-5,Federal Way to Seattle,Morning,11:10,30.46,23.31,4.76,1359,1595
+I-5,Federal Way to Seattle,Morning,11:15,29.57,22.45,4.76,1362,1519
+I-5,Federal Way to Seattle,Morning,11:20,28.68,21.80,4.76,1365,1317
+I-5,Federal Way to Seattle,Morning,11:25,27.81,21.60,4.76,1367,913
+I-5,Federal Way to Seattle,Morning,11:30,26.94,23.38,2.15,1370,1598
+I-5,Federal Way to Seattle,Morning,11:35,26.08,22.51,2.15,1373,1528
+I-5,Federal Way to Seattle,Morning,11:40,25.23,21.84,2.15,1376,1347
+I-5,Federal Way to Seattle,Morning,11:45,24.40,21.61,2.15,1380,979
+I-5,Federal Way to Seattle,Morning,11:50,23.58,21.59,2.15,1385,661
+I-5,Federal Way to Seattle,Morning,11:55,22.78,21.59,2.15,1392,463
+I-5,Everett to Seattle,Morning,04:00,22.52,22.52,0.32,64,56
+I-5,Everett to Seattle,Morning,04:05,22.52,22.52,0.32,84,72
+I-5,Everett to Seattle,Morning,04:10,22.52,22.52,0.32,113,95
+I-5,Everett to Seattle,Morning,04:15,22.52,22.52,0.32,155,129
+I-5,Everett to Seattle,Morning,04:20,22.52,22.52,0.32,214,177
+I-5,Everett to Seattle,Morning,04:25,22.52,22.52,0.32,300,246
+I-5,Everett to Seattle,Morning,04:30,22.52,22.52,0.61,421,279
+I-5,Everett to Seattle,Morning,04:35,22.53,22.52,0.61,594,390
+I-5,Everett to Seattle,Morning,04:40,22.53,22.53,0.61,838,548
+I-5,Everett to Seattle,Morning,04:45,22.60,22.53,0.61,1158,770
+I-5,Everett to Seattle,Morning,04:50,22.98,22.57,0.61,1425,1072
+I-5,Everett to Seattle,Morning,04:55,23.69,22.86,0.61,1550,1381
+I-5,Everett to Seattle,Morning,05:00,24.53,22.53,2.24,1604,674
+I-5,Everett to Seattle,Morning,05:05,25.44,22.55,2.24,1630,948
+I-5,Everett to Seattle,Morning,05:10,26.37,22.69,2.24,1650,1276
+I-5,Everett to Seattle,Morning,05:15,27.31,23.27,2.24,1673,1495
+I-5,Everett to Seattle,Morning,05:20,28.09,24.18,2.24,1800,1587
+I-5,Everett to Seattle,Morning,05:25,28.79,25.22,2.24,1984,1625
+I-5,Everett to Seattle,Morning,05:30,29.78,22.58,4.43,1989,1092
+I-5,Everett to Seattle,Morning,05:35,30.78,22.88,4.43,1992,1389
+I-5,Everett to Seattle,Morning,05:40,31.79,23.60,4.43,1994,1541
+I-5,Everett to Seattle,Morning,05:45,32.81,24.53,4.43,1996,1604
+I-5,Everett to Seattle,Morning,05:50,33.83,25.54,4.43,1996,1633
+I-5,Everett to Seattle,Morning,05:55,34.85,26.59,4.43,1996,1655
+I-5,Everett to Seattle,Morning,06:00,35.86,22.74,6.87,1995,1313
+I-5,Everett to Seattle,Morning,06:05,36.88,23.31,6.87,1993,1501
+I-5,Everett to Seattle,Morning,06:10,37.88,24.12,6.87,1989,1583
+I-5,Everett to Seattle,Morning,06:15,38.87,25.02,6.87,1983,1620
+I-5,Everett to Seattle,Morning,06:20,39.84,25.96,6.87,1977,1642
+I-5,Everett to Seattle,Morning,06:25,40.79,26.90,6.87,1970,1662
+I-5,Everett to Seattle,Morning,06:30,41.72,22.95,9.27,1962,1412
+I-5,Everett to Seattle,Morning,06:35,42.61,23.56,9.27,1951,1536
+I-5,Everett to Seattle,Morning,06:40,43.48,24.30,9.27,1938,1593
+I-5,Everett to Seattle,Morning,06:45,44.30,25.09,9.27,1925,1622
+I-5,Everett to Seattle,Morning,06:50,45.09,25.88,9.27,1912,1640
+I-5,Everett to Seattle,Morning,06:55,45.83,26.65,9.27,1897,1656
+I-5,Everett to Seattle,Morning,07:00,46.53,23.16,11.40,1881,1471
+I-5,Everett to Seattle,Morning,07:05,47.17,23.70,11.40,1863,1551
+I-5,Everett to Seattle,Morning,07:10,47.76,24.30,11.40,1844,1594
+I-5,Everett to Seattle,Morning,07:15,48.29,24.91,11.40,1823,1617
+I-5,Everett to Seattle,Morning,07:20,48.75,25.49,11.40,1801,1632
+I-5,Everett to Seattle,Morning,07:25,49.15,26.05,11.40,1779,1644
+I-5,Everett to Seattle,Morning,07:30,49.48,23.42,13.05,1756,1518
+I-5,Everett to Seattle,Morning,07:35,49.74,23.82,13.05,1732,1562
+I-5,Everett to Seattle,Morning,07:40,49.91,24.21,13.05,1712,1589
+I-5,Everett to Seattle,Morning,07:45,49.99,24.57,13.05,1699,1605
+I-5,Everett to Seattle,Morning,07:50,49.99,24.88,13.05,1689,1616
+I-5,Everett to Seattle,Morning,07:55,49.91,25.14,13.05,1680,1623
+I-5,Everett to Seattle,Morning,08:00,49.75,23.93,13.85,1672,1571
+I-5,Everett to Seattle,Morning,08:05,49.52,24.08,13.85,1665,1581
+I-5,Everett to Seattle,Morning,08:10,49.22,24.17,13.85,1657,1587
+I-5,Everett to Seattle,Morning,08:15,48.87,24.21,13.85,1650,1589
+I-5,Everett to Seattle,Morning,08:20,48.46,24.18,13.85,1642,1587
+I-5,Everett to Seattle,Morning,08:25,48.01,24.09,13.85,1634,1582
+I-5,Everett to Seattle,Morning,08:30,47.51,24.86,13.29,1624,1615
+I-5,Everett to Seattle,Morning,08:35,46.97,24.63,13.29,1612,1607
+I-5,Everett to Seattle,Morning,08:40,46.40,24.36,13.29,1596,1596
+I-5,Everett to Seattle,Morning,08:45,45.81,24.04,13.29,1575,1579
+I-5,Everett to Seattle,Morning,08:50,45.20,23.69,13.29,1548,1551
+I-5,Everett to Seattle,Morning,08:55,44.57,23.33,13.29,1517,1505
+I-5,Everett to Seattle,Morning,09:00,43.92,25.73,11.42,1487,1637
+I-5,Everett to Seattle,Morning,09:05,43.24,25.18,11.42,1460,1624
+I-5,Everett to Seattle,Morning,09:10,42.52,24.61,11.42,1438,1607
+I-5,Everett to Seattle,Morning,09:15,41.77,24.04,11.42,1420,1578
+I-5,Everett to Seattle,Morning,09:20,41.00,23.48,11.42,1407,1527
+I-5,Everett to Seattle,Morning,09:25,40.21,22.98,11.42,1398,1426
+I-5,Everett to Seattle,Morning,09:30,39.39,26.16,8.80,1391,1646
+I-5,Everett to Seattle,Morning,09:35,38.57,25.42,8.80,1386,1630
+I-5,Everett to Seattle,Morning,09:40,37.73,24.68,8.80,1382,1609
+I-5,Everett to Seattle,Morning,09:45,36.88,23.96,8.80,1377,1573
+I-5,Everett to Seattle,Morning,09:50,36.02,23.29,8.80,1374,1498
+I-5,Everett to Seattle,Morning,09:55,35.16,22.76,8.80,1372,1329
+I-5,Everett to Seattle,Morning,10:00,34.29,26.10,5.86,1370,1645
+I-5,Everett to Seattle,Morning,10:05,33.42,25.25,5.86,1369,1626
+I-5,Everett to Seattle,Morning,10:10,32.54,24.42,5.86,1368,1599
+I-5,Everett to Seattle,Morning,10:15,31.67,23.63,5.86,1367,1544
+I-5,Everett to Seattle,Morning,10:20,30.79,22.96,5.86,1367,1418
+I-5,Everett to Seattle,Morning,10:25,29.91,22.59,5.86,1367,1125
+I-5,Everett to Seattle,Morning,10:30,29.04,25.10,3.16,1368,1622
+I-5,Everett to Seattle,Morning,10:35,28.17,24.23,3.16,1369,1590
+I-5,Everett to Seattle,Morning,10:40,27.30,23.43,3.16,1371,1519
+I-5,Everett to Seattle,Morning,10:45,26.44,22.79,3.16,1372,1348
+I-5,Everett to Seattle,Morning,10:50,25.59,22.55,3.16,1374,997
+I-5,Everett to Seattle,Morning,10:55,24.74,22.53,3.16,1377,667
+I-5,Everett to Seattle,Morning,11:00,23.90,23.06,1.15,1380,1449
+I-5,Everett to Seattle,Morning,11:05,23.12,22.62,1.15,1354,1186
+I-5,Everett to Seattle,Morning,11:10,22.61,22.53,1.15,1163,830
+I-5,Everett to Seattle,Morning,11:15,22.53,22.53,1.15,804,567
+I-5,Everett to Seattle,Morning,11:20,22.53,22.52,1.15,547,392
+I-5,Everett to Seattle,Morning,11:25,22.52,22.52,1.15,378,275
+I-5,Everett to Seattle,Morning,11:30,22.52,22.52,0.69,268,275
+I-5,Everett to Seattle,Morning,11:35,22.52,22.52,0.69,196,201
+I-5,Everett to Seattle,Morning,11:40,22.52,22.52,0.69,148,152
+I-5,Everett to Seattle,Morning,11:45,22.52,22.52,0.69,117,120
+I-5,Everett to Seattle,Morning,11:50,22.52,22.52,0.69,97,99
+I-5,Everett to Seattle,Morning,11:55,22.52,22.52,0.69,86,88
+I-5,Seattle to Everett,Evening,12:00,21.59,21.59,0.44,11,10
+I-5,Seattle to Everett,Evening,12:05,21.59,21.59,0.44,13,12
+I-5,Seattle to Everett,Evening,12:10,21.59,21.59,0.44,16,15
+I-5,Seattle to Everett,Evening,12:15,21.59,21.59,0.44,21,19
+I-5,Seattle to Everett,Evening,12:20,21.59,21.59,0.44,27,25
+I-5,Seattle to Everett,Evening,12:25,21.59,21.59,0.44,37,33
+I-5,Seattle to Everett,Evening,12:30,21.59,21.59,0.37,49,46
+I-5,Seattle to Everett,Evening,12:35,21.59,21.59,0.37,66,61
+I-5,Seattle to Everett,Evening,12:40,21.59,21.59,0.37,90,82
+I-5,Seattle to Everett,Evening,12:45,21.59,21.59,0.37,123,112
+I-5,Seattle to Everett,Evening,12:50,21.59,21.59,0.37,168,152
+I-5,Seattle to Everett,Evening,12:55,21.59,21.59,0.37,232,208
+I-5,Seattle to Everett,Evening,13:00,21.59,21.59,0.51,320,259
+I-5,Seattle to Everett,Evening,13:05,21.59,21.59,0.51,444,357
+I-5,Seattle to Everett,Evening,13:10,21.59,21.59,0.51,619,495
+I-5,Seattle to Everett,Evening,13:15,21.60,21.59,0.51,862,686
+I-5,Seattle to Everett,Evening,13:20,21.67,21.61,0.51,1176,951
+I-5,Seattle to Everett,Evening,13:25,22.05,21.74,0.51,1435,1271
+I-5,Seattle to Everett,Evening,13:30,22.76,21.59,2.01,1555,636
+I-5,Seattle to Everett,Evening,13:35,23.60,21.60,2.01,1607,886
+I-5,Seattle to Everett,Evening,13:40,24.51,21.69,2.01,1633,1203
+I-5,Seattle to Everett,Evening,13:45,25.43,22.13,2.01,1654,1457
+I-5,Seattle to Everett,Evening,13:50,26.35,22.94,2.01,1680,1572
+I-5,Seattle to Everett,Evening,13:55,27.03,23.92,2.01,1855,1618
+I-5,Seattle to Everett,Evening,14:00,27.81,21.63,4.07,1979,1061
+I-5,Seattle to Everett,Evening,14:05,28.78,21.87,4.07,1982,1361
+I-5,Seattle to Everett,Evening,14:10,29.76,22.52,4.07,1983,1528
+I-5,Seattle to Everett,Evening,14:15,30.74,23.39,4.07,1984,1598
+I-5,Seattle to Everett,Evening,14:20,31.72,24.35,4.07,1983,1630
+I-5,Seattle to Everett,Evening,14:25,32.70,25.34,4.07,1981,1652
+I-5,Seattle to Everett,Evening,14:30,33.67,21.78,6.39,1978,1302
+I-5,Seattle to Everett,Evening,14:35,34.63,22.29,6.39,1974,1493
+I-5,Seattle to Everett,Evening,14:40,35.57,23.05,6.39,1969,1579
+I-5,Seattle to Everett,Evening,14:45,36.50,23.89,6.39,1964,1617
+I-5,Seattle to Everett,Evening,14:50,37.41,24.77,6.39,1956,1639
+I-5,Seattle to Everett,Evening,14:55,38.30,25.64,6.39,1946,1659
+I-5,Seattle to Everett,Evening,15:00,39.15,21.98,8.65,1935,1409
+I-5,Seattle to Everett,Evening,15:05,39.97,22.54,8.65,1924,1531
+I-5,Seattle to Everett,Evening,15:10,40.75,23.22,8.65,1913,1590
+I-5,Seattle to Everett,Evening,15:15,41.50,23.93,8.65,1899,1618
+I-5,Seattle to Everett,Evening,15:20,42.20,24.64,8.65,1884,1637
+I-5,Seattle to Everett,Evening,15:25,42.86,25.34,8.65,1867,1652
+I-5,Seattle to Everett,Evening,15:30,43.46,22.19,10.60,1849,1472
+I-5,Seattle to Everett,Evening,15:35,44.01,22.68,10.60,1830,1547
+I-5,Seattle to Everett,Evening,15:40,44.50,23.20,10.60,1811,1589
+I-5,Seattle to Everett,Evening,15:45,44.93,23.71,10.60,1790,1611
+I-5,Seattle to Everett,Evening,15:50,45.29,24.20,10.60,1769,1626
+I-5,Seattle to Everett,Evening,15:55,45.59,24.66,10.60,1746,1637
+I-5,Seattle to Everett,Evening,16:00,45.82,22.50,11.98,1724,1527
+I-5,Seattle to Everett,Evening,16:05,45.96,22.82,11.98,1707,1562
+I-5,Seattle to Everett,Evening,16:10,46.01,23.12,11.98,1695,1584
+I-5,Seattle to Everett,Evening,16:15,45.99,23.37,11.98,1686,1597
+I-5,Seattle to Everett,Evening,16:20,45.89,23.57,11.98,1677,1606
+I-5,Seattle to Everett,Evening,16:25,45.71,23.72,11.98,1670,1611
+I-5,Seattle to Everett,Evening,16:30,45.47,23.13,12.36,1662,1585
+I-5,Seattle to Everett,Evening,16:35,45.17,23.17,12.36,1655,1587
+I-5,Seattle to Everett,Evening,16:40,44.81,23.15,12.36,1647,1586
+I-5,Seattle to Everett,Evening,16:45,44.41,23.07,12.36,1639,1581
+I-5,Seattle to Everett,Evening,16:50,43.96,22.94,12.36,1631,1572
+I-5,Seattle to Everett,Evening,16:55,43.47,22.76,12.36,1620,1556
+I-5,Seattle to Everett,Evening,17:00,42.95,24.07,11.40,1608,1622
+I-5,Seattle to Everett,Evening,17:05,42.39,23.74,11.40,1591,1612
+I-5,Seattle to Everett,Evening,17:10,41.82,23.38,11.40,1568,1598
+I-5,Seattle to Everett,Evening,17:15,41.22,22.99,11.40,1540,1575
+I-5,Seattle to Everett,Evening,17:20,40.60,22.58,11.40,1510,1536
+I-5,Seattle to Everett,Evening,17:25,39.95,22.18,11.40,1481,1470
+I-5,Seattle to Everett,Evening,17:30,39.28,24.78,9.34,1457,1640
+I-5,Seattle to Everett,Evening,17:35,38.57,24.18,9.34,1438,1625
+I-5,Seattle to Everett,Evening,17:40,37.84,23.57,9.34,1423,1606
+I-5,Seattle to Everett,Evening,17:45,37.08,22.96,9.34,1412,1573
+I-5,Seattle to Everett,Evening,17:50,36.30,22.39,9.34,1403,1510
+I-5,Seattle to Everett,Evening,17:55,35.51,21.90,9.34,1397,1379
+I-5,Seattle to Everett,Evening,18:00,34.70,25.02,6.70,1392,1645
+I-5,Seattle to Everett,Evening,18:05,33.89,24.26,6.70,1388,1627
+I-5,Seattle to Everett,Evening,18:10,33.06,23.51,6.70,1385,1604
+I-5,Seattle to Everett,Evening,18:15,32.22,22.79,6.70,1382,1558
+I-5,Seattle to Everett,Evening,18:20,31.38,22.14,6.70,1379,1460
+I-5,Seattle to Everett,Evening,18:25,30.54,21.71,6.70,1378,1234
+I-5,Seattle to Everett,Evening,18:30,29.69,24.52,4.01,1377,1634
+I-5,Seattle to Everett,Evening,18:35,28.84,23.69,4.01,1377,1610
+I-5,Seattle to Everett,Evening,18:40,27.99,22.89,4.01,1376,1567
+I-5,Seattle to Everett,Evening,18:45,27.14,22.18,4.01,1377,1470
+I-5,Seattle to Everett,Evening,18:50,26.29,21.71,4.01,1377,1238
+I-5,Seattle to Everett,Evening,18:55,25.45,21.60,4.01,1378,882
+I-5,Seattle to Everett,Evening,19:00,24.61,22.87,1.84,1380,1566
+I-5,Seattle to Everett,Evening,19:05,23.78,22.16,1.84,1383,1465
+I-5,Seattle to Everett,Evening,19:10,22.96,21.70,1.84,1386,1229
+I-5,Seattle to Everett,Evening,19:15,22.19,21.60,1.84,1365,883
+I-5,Seattle to Everett,Evening,19:20,21.68,21.59,1.84,1192,612
+I-5,Seattle to Everett,Evening,19:25,21.60,21.59,1.84,849,425
+I-5,Seattle to Everett,Evening,19:30,21.59,21.59,0.73,593,659
+I-5,Seattle to Everett,Evening,19:35,21.59,21.59,0.73,420,466
+I-5,Seattle to Everett,Evening,19:40,21.59,21.59,0.73,304,334
+I-5,Seattle to Everett,Evening,19:45,21.59,21.59,0.73,223,242
+I-5,Seattle to Everett,Evening,19:50,21.59,21.59,0.73,167,178
+I-5,Seattle to Everett,Evening,19:55,21.59,21.59,0.73,126,133
+I-5,Seattle to Everett,Evening,20:00,21.59,21.59,0.69,97,103
+I-5,Seattle to Everett,Evening,20:05,21.59,21.59,0.69,75,78
+I-5,Seattle to Everett,Evening,20:10,21.59,21.59,0.69,58,60
+I-5,Seattle to Everett,Evening,20:15,21.59,21.59,0.69,46,46
+I-5,Seattle to Everett,Evening,20:20,21.59,21.59,0.69,36,36
+I-5,Seattle to Everett,Evening,20:25,21.59,21.59,0.69,28,28
+I-5,Seattle to Everett,Evening,20:30,21.59,21.59,0.59,22,24
+I-5,Seattle to Everett,Evening,20:35,21.59,21.59,0.59,18,19
+I-5,Seattle to Everett,Evening,20:40,21.59,21.59,0.59,15,15
+I-5,Seattle to Everett,Evening,20:45,21.59,21.59,0.59,12,12
+I-5,Seattle to Everett,Evening,20:50,21.59,21.59,0.59,11,11
+I-5,Seattle to Everett,Evening,20:55,21.59,21.59,0.59,9,9
+I-5,Seattle to Federal Way,Evening,12:00,20.65,20.65,0.39,42,41
+I-5,Seattle to Federal Way,Evening,12:05,20.65,20.65,0.39,51,49
+I-5,Seattle to Federal Way,Evening,12:10,20.65,20.65,0.39,64,61
+I-5,Seattle to Federal Way,Evening,12:15,20.65,20.65,0.39,83,79
+I-5,Seattle to Federal Way,Evening,12:20,20.65,20.65,0.39,109,104
+I-5,Seattle to Federal Way,Evening,12:25,20.65,20.65,0.39,146,138
+I-5,Seattle to Federal Way,Evening,12:30,20.65,20.65,0.39,198,185
+I-5,Seattle to Federal Way,Evening,12:35,20.65,20.65,0.39,269,250
+I-5,Seattle to Federal Way,Evening,12:40,20.65,20.65,0.39,368,341
+I-5,Seattle to Federal Way,Evening,12:45,20.65,20.65,0.39,507,468
+I-5,Seattle to Federal Way,Evening,12:50,20.65,20.65,0.39,701,645
+I-5,Seattle to Federal Way,Evening,12:55,20.67,20.66,0.39,969,889
+I-5,Seattle to Federal Way,Evening,13:00,20.81,20.65,1.57,1283,534
+I-5,Seattle to Federal Way,Evening,13:05,21.31,20.65,1.57,1491,740
+I-5,Seattle to Federal Way,Evening,13:10,22.08,20.68,1.57,1581,1019
+I-5,Seattle to Federal Way,Evening,13:15,22.94,20.87,1.57,1620,1330
+I-5,Seattle to Federal Way,Evening,13:20,23.85,21.48,1.57,1643,1520
+I-5,Seattle to Federal Way,Evening,13:25,24.76,22.37,1.57,1665,1598
+I-5,Seattle to Federal Way,Evening,13:30,25.62,20.67,3.47,1724,972
+I-5,Seattle to Federal Way,Evening,13:35,26.19,20.81,3.47,1967,1285
+I-5,Seattle to Federal Way,Evening,13:40,27.14,21.34,3.47,1978,1496
+I-5,Seattle to Federal Way,Evening,13:45,28.11,22.16,3.47,1978,1587
+I-5,Seattle to Federal Way,Evening,13:50,29.07,23.11,3.47,1978,1625
+I-5,Seattle to Federal Way,Evening,13:55,30.04,24.09,3.47,1978,1648
+I-5,Seattle to Federal Way,Evening,14:00,31.00,20.79,5.72,1977,1263
+I-5,Seattle to Federal Way,Evening,14:05,31.95,21.25,5.72,1974,1477
+I-5,Seattle to Federal Way,Evening,14:10,32.90,21.98,5.72,1969,1574
+I-5,Seattle to Federal Way,Evening,14:15,33.83,22.82,5.72,1963,1616
+I-5,Seattle to Federal Way,Evening,14:20,34.74,23.70,5.72,1957,1640
+I-5,Seattle to Federal Way,Evening,14:25,35.63,24.57,5.72,1950,1660
+I-5,Seattle to Federal Way,Evening,14:30,36.50,20.99,7.96,1942,1392
+I-5,Seattle to Federal Way,Evening,14:35,37.34,21.53,7.96,1931,1527
+I-5,Seattle to Federal Way,Evening,14:40,38.14,22.20,7.96,1919,1589
+I-5,Seattle to Federal Way,Evening,14:45,38.91,22.93,7.96,1906,1620
+I-5,Seattle to Federal Way,Evening,14:50,39.64,23.65,7.96,1892,1638
+I-5,Seattle to Federal Way,Evening,14:55,40.32,24.36,7.96,1878,1655
+I-5,Seattle to Federal Way,Evening,15:00,40.96,21.19,9.92,1862,1463
+I-5,Seattle to Federal Way,Evening,15:05,41.55,21.68,9.92,1845,1546
+I-5,Seattle to Federal Way,Evening,15:10,42.09,22.21,9.92,1827,1590
+I-5,Seattle to Federal Way,Evening,15:15,42.57,22.75,9.92,1807,1614
+I-5,Seattle to Federal Way,Evening,15:20,42.98,23.26,9.92,1786,1629
+I-5,Seattle to Federal Way,Evening,15:25,43.34,23.73,9.92,1764,1640
+I-5,Seattle to Federal Way,Evening,15:30,43.62,21.48,11.36,1741,1520
+I-5,Seattle to Federal Way,Evening,15:35,43.83,21.81,11.36,1720,1560
+I-5,Seattle to Federal Way,Evening,15:40,43.96,22.13,11.36,1705,1585
+I-5,Seattle to Federal Way,Evening,15:45,44.00,22.41,11.36,1693,1600
+I-5,Seattle to Federal Way,Evening,15:50,43.97,22.64,11.36,1684,1610
+I-5,Seattle to Federal Way,Evening,15:55,43.86,22.82,11.36,1676,1616
+I-5,Seattle to Federal Way,Evening,16:00,43.68,22.06,11.86,1668,1580
+I-5,Seattle to Federal Way,Evening,16:05,43.44,22.13,11.86,1661,1585
+I-5,Seattle to Federal Way,Evening,16:10,43.14,22.14,11.86,1653,1586
+I-5,Seattle to Federal Way,Evening,16:15,42.78,22.11,11.86,1646,1583
+I-5,Seattle to Federal Way,Evening,16:20,42.38,22.01,11.86,1638,1577
+I-5,Seattle to Federal Way,Evening,16:25,41.92,21.86,11.86,1628,1565
+I-5,Seattle to Federal Way,Evening,16:30,41.43,22.97,11.05,1617,1621
+I-5,Seattle to Federal Way,Evening,16:35,40.91,22.68,11.05,1603,1611
+I-5,Seattle to Federal Way,Evening,16:40,40.36,22.36,11.05,1584,1598
+I-5,Seattle to Federal Way,Evening,16:45,39.79,22.00,11.05,1560,1576
+I-5,Seattle to Federal Way,Evening,16:50,39.21,21.62,11.05,1531,1539
+I-5,Seattle to Federal Way,Evening,16:55,38.59,21.25,11.05,1502,1478
+I-5,Seattle to Federal Way,Evening,17:00,37.95,23.72,9.12,1475,1640
+I-5,Seattle to Federal Way,Evening,17:05,37.27,23.15,9.12,1453,1626
+I-5,Seattle to Federal Way,Evening,17:10,36.57,22.56,9.12,1435,1607
+I-5,Seattle to Federal Way,Evening,17:15,35.84,21.98,9.12,1422,1574
+I-5,Seattle to Federal Way,Evening,17:20,35.08,21.43,9.12,1412,1512
+I-5,Seattle to Federal Way,Evening,17:25,34.31,20.96,9.12,1405,1384
+I-5,Seattle to Federal Way,Evening,17:30,33.53,23.98,6.57,1399,1646
+I-5,Seattle to Federal Way,Evening,17:35,32.73,23.25,6.57,1395,1629
+I-5,Seattle to Federal Way,Evening,17:40,31.92,22.52,6.57,1390,1605
+I-5,Seattle to Federal Way,Evening,17:45,31.09,21.81,6.57,1387,1560
+I-5,Seattle to Federal Way,Evening,17:50,30.27,21.18,6.57,1384,1461
+I-5,Seattle to Federal Way,Evening,17:55,29.44,20.77,6.57,1383,1238
+I-5,Seattle to Federal Way,Evening,18:00,28.60,23.51,3.95,1381,1635
+I-5,Seattle to Federal Way,Evening,18:05,27.76,22.69,3.95,1380,1612
+I-5,Seattle to Federal Way,Evening,18:10,26.92,21.91,3.95,1380,1569
+I-5,Seattle to Federal Way,Evening,18:15,26.08,21.22,3.95,1380,1471
+I-5,Seattle to Federal Way,Evening,18:20,25.24,20.77,3.95,1380,1239
+I-5,Seattle to Federal Way,Evening,18:25,24.41,20.66,3.95,1382,889
+I-5,Seattle to Federal Way,Evening,18:30,23.58,21.90,1.83,1383,1568
+I-5,Seattle to Federal Way,Evening,18:35,22.77,21.20,1.83,1386,1466
+I-5,Seattle to Federal Way,Evening,18:40,21.96,20.76,1.83,1389,1231
+I-5,Seattle to Federal Way,Evening,18:45,21.21,20.66,1.83,1361,892
+I-5,Seattle to Federal Way,Evening,18:50,20.73,20.65,1.83,1176,625
+I-5,Seattle to Federal Way,Evening,18:55,20.66,20.65,1.83,843,438
+I-5,Seattle to Federal Way,Evening,19:00,20.65,20.65,0.75,596,672
+I-5,Seattle to Federal Way,Evening,19:05,20.65,20.65,0.75,428,480
+I-5,Seattle to Federal Way,Evening,19:10,20.65,20.65,0.75,314,347
+I-5,Seattle to Federal Way,Evening,19:15,20.65,20.65,0.75,234,255
+I-5,Seattle to Federal Way,Evening,19:20,20.65,20.65,0.75,177,189
+I-5,Seattle to Federal Way,Evening,19:25,20.65,20.65,0.75,135,142
+I-5,Seattle to Federal Way,Evening,19:30,20.65,20.65,0.70,105,112
+I-5,Seattle to Federal Way,Evening,19:35,20.65,20.65,0.70,81,86
+I-5,Seattle to Federal Way,Evening,19:40,20.65,20.65,0.70,64,66
+I-5,Seattle to Federal Way,Evening,19:45,20.65,20.65,0.70,50,51
+I-5,Seattle to Federal Way,Evening,19:50,20.65,20.65,0.70,39,39
+I-5,Seattle to Federal Way,Evening,19:55,20.65,20.65,0.70,31,31
+I-5,Seattle to Federal Way,Evening,20:00,20.65,20.65,0.61,24,25
+I-5,Seattle to Federal Way,Evening,20:05,20.65,20.65,0.61,19,19
+I-5,Seattle to Federal Way,Evening,20:10,20.65,20.65,0.61,15,15
+I-5,Seattle to Federal Way,Evening,20:15,20.65,20.65,0.61,12,11
+I-5,Seattle to Federal Way,Evening,20:20,20.65,20.65,0.61,9,9
+I-5,Seattle to Federal Way,Evening,20:25,20.65,20.65,0.61,7,7
+I-5,Seattle to Federal Way,Evening,20:30,20.65,20.65,0.10,6,7
+I-5,Seattle to Federal Way,Evening,20:35,20.65,20.65,0.10,4,5
+I-5,Seattle to Federal Way,Evening,20:40,20.65,20.65,0.10,3,4
+I-5,Seattle to Federal Way,Evening,20:45,20.65,20.65,0.10,3,3
+I-5,Seattle to Federal Way,Evening,20:50,20.65,20.65,0.10,2,3
+I-5,Seattle to Federal Way,Evening,20:55,20.65,20.65,0.10,2,2
+I-5,Everett to Seattle,Evening,12:00,22.52,22.52,0.29,30,26
+I-5,Everett to Seattle,Evening,12:05,22.52,22.52,0.29,40,34
+I-5,Everett to Seattle,Evening,12:10,22.52,22.52,0.29,54,45
+I-5,Everett to Seattle,Evening,12:15,22.52,22.52,0.29,74,61
+I-5,Everett to Seattle,Evening,12:20,22.52,22.52,0.29,102,84
+I-5,Everett to Seattle,Evening,12:25,22.52,22.52,0.29,143,116
+I-5,Everett to Seattle,Evening,12:30,22.52,22.52,0.31,201,159
+I-5,Everett to Seattle,Evening,12:35,22.52,22.52,0.31,283,224
+I-5,Everett to Seattle,Evening,12:40,22.52,22.52,0.31,401,314
+I-5,Everett to Seattle,Evening,12:45,22.53,22.52,0.31,568,443
+I-5,Everett to Seattle,Evening,12:50,22.53,22.53,0.31,805,626
+I-5,Everett to Seattle,Evening,12:55,22.59,22.54,0.31,1121,883
+I-5,Everett to Seattle,Evening,13:00,22.92,22.53,1.58,1405,508
+I-5,Everett to Seattle,Evening,13:05,23.61,22.53,1.58,1541,718
+I-5,Everett to Seattle,Evening,13:10,24.45,22.56,1.58,1600,1010
+I-5,Everett to Seattle,Evening,13:15,25.35,22.77,1.58,1628,1334
+I-5,Everett to Seattle,Evening,13:20,26.28,23.45,1.58,1649,1522
+I-5,Everett to Seattle,Evening,13:25,27.22,24.41,1.58,1670,1599
+I-5,Everett to Seattle,Evening,13:30,28.04,22.55,3.60,1773,958
+I-5,Everett to Seattle,Evening,13:35,28.70,22.70,3.60,1985,1286
+I-5,Everett to Seattle,Evening,13:40,29.70,23.30,3.60,1990,1499
+I-5,Everett to Seattle,Evening,13:45,30.70,24.19,3.60,1993,1588
+I-5,Everett to Seattle,Evening,13:50,31.72,25.22,3.60,1997,1625
+I-5,Everett to Seattle,Evening,13:55,32.74,26.30,3.60,1999,1649
+I-5,Everett to Seattle,Evening,14:00,33.77,22.67,6.02,2000,1254
+I-5,Everett to Seattle,Evening,14:05,34.80,23.19,6.02,2000,1478
+I-5,Everett to Seattle,Evening,14:10,35.83,24.01,6.02,2000,1576
+I-5,Everett to Seattle,Evening,14:15,36.86,24.95,6.02,1999,1618
+I-5,Everett to Seattle,Evening,14:20,37.89,25.95,6.02,1996,1642
+I-5,Everett to Seattle,Evening,14:25,38.90,26.95,6.02,1991,1663
+I-5,Everett to Seattle,Evening,14:30,39.90,22.88,8.51,1986,1383
+I-5,Everett to Seattle,Evening,14:35,40.88,23.50,8.51,1981,1529
+I-5,Everett to Seattle,Evening,14:40,41.84,24.30,8.51,1973,1593
+I-5,Everett to Seattle,Evening,14:45,42.77,25.16,8.51,1963,1623
+I-5,Everett to Seattle,Evening,14:50,43.68,26.03,8.51,1952,1643
+I-5,Everett to Seattle,Evening,14:55,44.54,26.90,8.51,1940,1662
+I-5,Everett to Seattle,Evening,15:00,45.37,23.08,10.82,1927,1451
+I-5,Everett to Seattle,Evening,15:05,46.16,23.68,10.82,1913,1549
+I-5,Everett to Seattle,Evening,15:10,46.91,24.36,10.82,1898,1596
+I-5,Everett to Seattle,Evening,15:15,47.61,25.07,10.82,1880,1621
+I-5,Everett to Seattle,Evening,15:20,48.25,25.77,10.82,1861,1638
+I-5,Everett to Seattle,Evening,15:25,48.83,26.45,10.82,1842,1652
+I-5,Everett to Seattle,Evening,15:30,49.35,23.30,12.76,1821,1499
+I-5,Everett to Seattle,Evening,15:35,49.81,23.79,12.76,1800,1560
+I-5,Everett to Seattle,Evening,15:40,50.20,24.31,12.76,1777,1594
+I-5,Everett to Seattle,Evening,15:45,50.53,24.80,12.76,1753,1613
+I-5,Everett to Seattle,Evening,15:50,50.78,25.27,12.76,1729,1626
+I-5,Everett to Seattle,Evening,15:55,50.94,25.69,12.76,1710,1636
+I-5,Everett to Seattle,Evening,16:00,51.00,23.64,14.07,1697,1545
+I-5,Everett to Seattle,Evening,16:05,50.99,23.94,14.07,1687,1571
+I-5,Everett to Seattle,Evening,16:10,50.89,24.20,14.07,1679,1588
+I-5,Everett to Seattle,Evening,16:15,50.71,24.41,14.07,1671,1599
+I-5,Everett to Seattle,Evening,16:20,50.47,24.56,14.07,1663,1605
+I-5,Everett to Seattle,Evening,16:25,50.15,24.65,14.07,1656,1608
+I-5,Everett to Seattle,Evening,16:30,49.79,24.38,14.24,1648,1597
+I-5,Everett to Seattle,Evening,16:35,49.36,24.35,14.24,1640,1596
+I-5,Everett to Seattle,Evening,16:40,48.90,24.26,14.24,1631,1592
+I-5,Everett to Seattle,Evening,16:45,48.39,24.12,14.24,1621,1583
+I-5,Everett to Seattle,Evening,16:50,47.85,23.92,14.24,1609,1570
+I-5,Everett to Seattle,Evening,16:55,47.27,23.67,14.24,1591,1548
+I-5,Everett to Seattle,Evening,17:00,46.67,25.40,12.95,1568,1629
+I-5,Everett to Seattle,Evening,17:05,46.05,24.98,12.95,1540,1619
+I-5,Everett to Seattle,Evening,17:10,45.41,24.54,12.95,1508,1604
+I-5,Everett to Seattle,Evening,17:15,44.75,24.07,12.95,1478,1581
+I-5,Everett to Seattle,Evening,17:20,44.05,23.60,12.95,1452,1541
+I-5,Everett to Seattle,Evening,17:25,43.32,23.15,12.95,1431,1470
+I-5,Everett to Seattle,Evening,17:30,42.57,26.06,10.62,1415,1644
+I-5,Everett to Seattle,Evening,17:35,41.78,25.39,10.62,1403,1629
+I-5,Everett to Seattle,Evening,17:40,40.98,24.72,10.62,1394,1611
+I-5,Everett to Seattle,Evening,17:45,40.15,24.06,10.62,1387,1580
+I-5,Everett to Seattle,Evening,17:50,39.32,23.43,10.62,1382,1519
+I-5,Everett to Seattle,Evening,17:55,38.47,22.89,10.62,1378,1392
+I-5,Everett to Seattle,Evening,18:00,37.61,26.28,7.74,1375,1649
+I-5,Everett to Seattle,Evening,18:05,36.75,25.47,7.74,1371,1631
+I-5,Everett to Seattle,Evening,18:10,35.87,24.67,7.74,1369,1609
+I-5,Everett to Seattle,Evening,18:15,34.99,23.90,7.74,1367,1568
+I-5,Everett to Seattle,Evening,18:20,34.11,23.20,7.74,1366,1480
+I-5,Everett to Seattle,Evening,18:25,33.23,22.69,7.74,1365,1271
+I-5,Everett to Seattle,Evening,18:30,32.34,25.89,4.77,1365,1640
+I-5,Everett to Seattle,Evening,18:35,31.46,25.01,4.77,1364,1620
+I-5,Everett to Seattle,Evening,18:40,30.57,24.16,4.77,1365,1586
+I-5,Everett to Seattle,Evening,18:45,29.69,23.37,4.77,1366,1511
+I-5,Everett to Seattle,Evening,18:50,28.81,22.76,4.77,1367,1327
+I-5,Everett to Seattle,Evening,18:55,27.94,22.55,4.77,1368,965
+I-5,Everett to Seattle,Evening,19:00,27.07,24.39,2.28,1369,1598
+I-5,Everett to Seattle,Evening,19:05,26.21,23.56,2.28,1371,1536
+I-5,Everett to Seattle,Evening,19:10,25.35,22.87,2.28,1373,1387
+I-5,Everett to Seattle,Evening,19:15,24.50,22.57,2.28,1376,1054
+I-5,Everett to Seattle,Evening,19:20,23.66,22.53,2.28,1379,707
+I-5,Everett to Seattle,Evening,19:25,22.93,22.52,2.28,1314,468
+I-5,Everett to Seattle,Evening,19:30,22.56,22.55,0.62,1043,999
+I-5,Everett to Seattle,Evening,19:35,22.53,22.53,0.62,702,676
+I-5,Everett to Seattle,Evening,19:40,22.53,22.52,0.62,472,458
+I-5,Everett to Seattle,Evening,19:45,22.52,22.52,0.62,322,315
+I-5,Everett to Seattle,Evening,19:50,22.52,22.52,0.62,224,219
+I-5,Everett to Seattle,Evening,19:55,22.52,22.52,0.62,158,155
+I-5,Everett to Seattle,Evening,20:00,22.52,22.52,0.61,113,113
+I-5,Everett to Seattle,Evening,20:05,22.52,22.52,0.61,83,82
+I-5,Everett to Seattle,Evening,20:10,22.52,22.52,0.61,61,61
+I-5,Everett to Seattle,Evening,20:15,22.52,22.52,0.61,46,45
+I-5,Everett to Seattle,Evening,20:20,22.52,22.52,0.61,35,34
+I-5,Everett to Seattle,Evening,20:25,22.52,22.52,0.61,27,26
+I-5,Everett to Seattle,Evening,20:30,22.52,22.52,0.56,21,21
+I-5,Everett to Seattle,Evening,20:35,22.52,22.52,0.56,16,16
+I-5,Everett to Seattle,Evening,20:40,22.52,22.52,0.56,13,13
+I-5,Everett to Seattle,Evening,20:45,22.52,22.52,0.56,10,11
+I-5,Everett to Seattle,Evening,20:50,22.52,22.52,0.56,9,9
+I-5,Everett to Seattle,Evening,20:55,22.52,22.52,0.56,8,8
+I-5,Federal Way to Seattle,Evening,12:00,21.59,21.59,0.01,1,1
+I-5,Federal Way to Seattle,Evening,12:05,21.59,21.59,0.01,1,1
+I-5,Federal Way to Seattle,Evening,12:10,21.59,21.59,0.01,1,1
+I-5,Federal Way to Seattle,Evening,12:15,21.59,21.59,0.01,1,1
+I-5,Federal Way to Seattle,Evening,12:20,21.59,21.59,0.01,2,2
+I-5,Federal Way to Seattle,Evening,12:25,21.59,21.59,0.01,2,2
+I-5,Federal Way to Seattle,Evening,12:30,21.59,21.59,0.08,3,3
+I-5,Federal Way to Seattle,Evening,12:35,21.59,21.59,0.08,3,4
+I-5,Federal Way to Seattle,Evening,12:40,21.59,21.59,0.08,4,5
+I-5,Federal Way to Seattle,Evening,12:45,21.59,21.59,0.08,6,6
+I-5,Federal Way to Seattle,Evening,12:50,21.59,21.59,0.08,7,8
+I-5,Federal Way to Seattle,Evening,12:55,21.59,21.59,0.08,9,10
+I-5,Federal Way to Seattle,Evening,13:00,21.59,21.59,0.28,11,11
+I-5,Federal Way to Seattle,Evening,13:05,21.59,21.59,0.28,14,14
+I-5,Federal Way to Seattle,Evening,13:10,21.59,21.59,0.28,18,18
+I-5,Federal Way to Seattle,Evening,13:15,21.59,21.59,0.28,23,23
+I-5,Federal Way to Seattle,Evening,13:20,21.59,21.59,0.28,28,29
+I-5,Federal Way to Seattle,Evening,13:25,21.59,21.59,0.28,35,36
+I-5,Federal Way to Seattle,Evening,13:30,21.59,21.59,0.33,43,43
+I-5,Federal Way to Seattle,Evening,13:35,21.59,21.59,0.33,53,53
+I-5,Federal Way to Seattle,Evening,13:40,21.59,21.59,0.33,65,66
+I-5,Federal Way to Seattle,Evening,13:45,21.59,21.59,0.33,80,82
+I-5,Federal Way to Seattle,Evening,13:50,21.59,21.59,0.33,97,100
+I-5,Federal Way to Seattle,Evening,13:55,21.59,21.59,0.33,119,123
+I-5,Federal Way to Seattle,Evening,14:00,21.59,21.59,0.39,144,145
+I-5,Federal Way to Seattle,Evening,14:05,21.59,21.59,0.39,174,178
+I-5,Federal Way to Seattle,Evening,14:10,21.59,21.59,0.39,211,218
+I-5,Federal Way to Seattle,Evening,14:15,21.59,21.59,0.39,255,268
+I-5,Federal Way to Seattle,Evening,14:20,21.59,21.59,0.39,309,329
+I-5,Federal Way to Seattle,Evening,14:25,21.59,21.59,0.39,374,405
+I-5,Federal Way to Seattle,Evening,14:30,21.59,21.59,0.56,455,442
+I-5,Federal Way to Seattle,Evening,14:35,21.59,21.59,0.56,555,547
+I-5,Federal Way to Seattle,Evening,14:40,21.59,21.59,0.56,680,680
+I-5,Federal Way to Seattle,Evening,14:45,21.60,21.60,0.56,838,847
+I-5,Federal Way to Seattle,Evening,14:50,21.62,21.62,0.56,1032,1053
+I-5,Federal Way to Seattle,Evening,14:55,21.72,21.75,0.56,1247,1276
+I-5,Federal Way to Seattle,Evening,15:00,22.01,21.59,1.63,1421,790
+I-5,Federal Way to Seattle,Evening,15:05,22.49,21.61,1.63,1524,992
+I-5,Federal Way to Seattle,Evening,15:10,23.07,21.70,1.63,1581,1218
+I-5,Federal Way to Seattle,Evening,15:15,23.71,21.97,1.63,1611,1405
+I-5,Federal Way to Seattle,Evening,15:20,24.37,22.43,1.63,1630,1517
+I-5,Federal Way to Seattle,Evening,15:25,25.03,23.01,1.63,1645,1577
+I-5,Federal Way to Seattle,Evening,15:30,25.67,21.65,3.03,1659,1130
+I-5,Federal Way to Seattle,Evening,15:35,26.29,21.82,3.03,1677,1331
+I-5,Federal Way to Seattle,Evening,15:40,26.83,22.17,3.03,1727,1467
+I-5,Federal Way to Seattle,Evening,15:45,27.23,22.64,3.03,1850,1543
+I-5,Federal Way to Seattle,Evening,15:50,27.81,23.15,3.03,1851,1586
+I-5,Federal Way to Seattle,Evening,15:55,28.38,23.69,3.03,1842,1610
+I-5,Federal Way to Seattle,Evening,16:00,28.92,21.82,4.42,1832,1334
+I-5,Federal Way to Seattle,Evening,16:05,29.43,22.10,4.42,1821,1448
+I-5,Federal Way to Seattle,Evening,16:10,29.90,22.44,4.42,1808,1518
+I-5,Federal Way to Seattle,Evening,16:15,30.33,22.81,4.42,1795,1561
+I-5,Federal Way to Seattle,Evening,16:20,30.72,23.18,4.42,1781,1587
+I-5,Federal Way to Seattle,Evening,16:25,31.07,23.52,4.42,1765,1604
+I-5,Federal Way to Seattle,Evening,16:30,31.37,22.11,5.41,1749,1453
+I-5,Federal Way to Seattle,Evening,16:35,31.61,22.33,5.41,1732,1499
+I-5,Federal Way to Seattle,Evening,16:40,31.80,22.53,5.41,1717,1530
+I-5,Federal Way to Seattle,Evening,16:45,31.93,22.70,5.41,1705,1550
+I-5,Federal Way to Seattle,Evening,16:50,31.99,22.84,5.41,1696,1563
+I-5,Federal Way to Seattle,Evening,16:55,32.00,22.94,5.41,1688,1572
+I-5,Federal Way to Seattle,Evening,17:00,31.95,22.59,5.66,1681,1537
+I-5,Federal Way to Seattle,Evening,17:05,31.84,22.61,5.66,1674,1540
+I-5,Federal Way to Seattle,Evening,17:10,31.69,22.59,5.66,1668,1537
+I-5,Federal Way to Seattle,Evening,17:15,31.48,22.53,5.66,1662,1530
+I-5,Federal Way to Seattle,Evening,17:20,31.23,22.43,5.66,1655,1517
+I-5,Federal Way to Seattle,Evening,17:25,30.94,22.31,5.66,1649,1495
+I-5,Federal Way to Seattle,Evening,17:30,30.60,23.18,4.98,1643,1587
+I-5,Federal Way to Seattle,Evening,17:35,30.24,22.94,4.98,1636,1571
+I-5,Federal Way to Seattle,Evening,17:40,29.84,22.67,4.98,1628,1547
+I-5,Federal Way to Seattle,Evening,17:45,29.41,22.40,4.98,1620,1511
+I-5,Federal Way to Seattle,Evening,17:50,28.97,22.12,4.98,1609,1455
+I-5,Federal Way to Seattle,Evening,17:55,28.50,21.88,4.98,1597,1367
+I-5,Federal Way to Seattle,Evening,18:00,28.01,23.47,3.60,1581,1602
+I-5,Federal Way to Seattle,Evening,18:05,27.51,23.02,3.60,1562,1577
+I-5,Federal Way to Seattle,Evening,18:10,26.99,22.59,3.60,1542,1537
+I-5,Federal Way to Seattle,Evening,18:15,26.45,22.18,3.60,1523,1469
+I-5,Federal Way to Seattle,Evening,18:20,25.90,21.85,3.60,1505,1352
+I-5,Federal Way to Seattle,Evening,18:25,25.34,21.66,3.60,1491,1162
+I-5,Federal Way to Seattle,Evening,18:30,24.77,22.98,2.07,1480,1574
+I-5,Federal Way to Seattle,Evening,18:35,24.19,22.47,2.07,1473,1522
+I-5,Federal Way to Seattle,Evening,18:40,23.61,22.03,2.07,1469,1429
+I-5,Federal Way to Seattle,Evening,18:45,23.03,21.74,2.07,1468,1265
+I-5,Federal Way to Seattle,Evening,18:50,22.46,21.62,2.07,1468,1037
+I-5,Federal Way to Seattle,Evening,18:55,22.00,21.59,2.07,1416,818
+I-5,Federal Way to Seattle,Evening,19:00,21.74,21.86,0.86,1266,1356
+I-5,Federal Way to Seattle,Evening,19:05,21.63,21.66,0.86,1072,1156
+I-5,Federal Way to Seattle,Evening,19:10,21.60,21.60,0.86,890,936
+I-5,Federal Way to Seattle,Evening,19:15,21.59,21.59,0.86,740,752
+I-5,Federal Way to Seattle,Evening,19:20,21.59,21.59,0.86,619,606
+I-5,Federal Way to Seattle,Evening,19:25,21.59,21.59,0.86,521,491
+I-5,Federal Way to Seattle,Evening,19:30,21.59,21.59,0.54,439,502
+I-5,Federal Way to Seattle,Evening,19:35,21.59,21.59,0.54,371,409
+I-5,Federal Way to Seattle,Evening,19:40,21.59,21.59,0.54,313,335
+I-5,Federal Way to Seattle,Evening,19:45,21.59,21.59,0.54,265,275
+I-5,Federal Way to Seattle,Evening,19:50,21.59,21.59,0.54,223,227
+I-5,Federal Way to Seattle,Evening,19:55,21.59,21.59,0.54,187,186
+I-5,Federal Way to Seattle,Evening,20:00,21.59,21.59,0.44,157,164
+I-5,Federal Way to Seattle,Evening,20:05,21.59,21.59,0.44,131,135
+I-5,Federal Way to Seattle,Evening,20:10,21.59,21.59,0.44,109,111
+I-5,Federal Way to Seattle,Evening,20:15,21.59,21.59,0.44,91,91
+I-5,Federal Way to Seattle,Evening,20:20,21.59,21.59,0.44,75,75
+I-5,Federal Way to Seattle,Evening,20:25,21.59,21.59,0.44,63,61
+I-5,Federal Way to Seattle,Evening,20:30,21.59,21.59,0.38,52,53
+I-5,Federal Way to Seattle,Evening,20:35,21.59,21.59,0.38,44,44
+I-5,Federal Way to Seattle,Evening,20:40,21.59,21.59,0.38,37,37
+I-5,Federal Way to Seattle,Evening,20:45,21.59,21.59,0.38,32,32
+I-5,Federal Way to Seattle,Evening,20:50,21.59,21.59,0.38,29,28
+I-5,Federal Way to Seattle,Evening,20:55,21.59,21.59,0.38,27,26
+I-90,Issaquah to Seattle,Morning,04:00,15.02,15.02,0.12,5,5
+I-90,Issaquah to Seattle,Morning,04:05,15.02,15.02,0.12,6,6
+I-90,Issaquah to Seattle,Morning,04:10,15.02,15.02,0.12,7,7
+I-90,Issaquah to Seattle,Morning,04:15,15.02,15.02,0.12,8,9
+I-90,Issaquah to Seattle,Morning,04:20,15.02,15.02,0.12,10,12
+I-90,Issaquah to Seattle,Morning,04:25,15.02,15.02,0.12,13,15
+I-90,Issaquah to Seattle,Morning,04:30,15.02,15.02,0.37,16,15
+I-90,Issaquah to Seattle,Morning,04:35,15.02,15.02,0.37,20,19
+I-90,Issaquah to Seattle,Morning,04:40,15.02,15.02,0.37,25,25
+I-90,Issaquah to Seattle,Morning,04:45,15.02,15.02,0.37,31,31
+I-90,Issaquah to Seattle,Morning,04:50,15.02,15.02,0.37,38,39
+I-90,Issaquah to Seattle,Morning,04:55,15.02,15.02,0.37,48,49
+I-90,Issaquah to Seattle,Morning,05:00,15.02,15.02,0.41,59,59
+I-90,Issaquah to Seattle,Morning,05:05,15.02,15.02,0.41,73,74
+I-90,Issaquah to Seattle,Morning,05:10,15.02,15.02,0.41,90,92
+I-90,Issaquah to Seattle,Morning,05:15,15.02,15.02,0.41,110,115
+I-90,Issaquah to Seattle,Morning,05:20,15.02,15.02,0.41,136,142
+I-90,Issaquah to Seattle,Morning,05:25,15.02,15.02,0.41,167,177
+I-90,Issaquah to Seattle,Morning,05:30,15.02,15.02,0.47,205,212
+I-90,Issaquah to Seattle,Morning,05:35,15.02,15.02,0.47,252,264
+I-90,Issaquah to Seattle,Morning,05:40,15.02,15.02,0.47,312,331
+I-90,Issaquah to Seattle,Morning,05:45,15.02,15.02,0.47,386,416
+I-90,Issaquah to Seattle,Morning,05:50,15.02,15.02,0.47,481,525
+I-90,Issaquah to Seattle,Morning,05:55,15.02,15.02,0.47,602,666
+I-90,Issaquah to Seattle,Morning,06:00,15.02,15.02,1.04,758,562
+I-90,Issaquah to Seattle,Morning,06:05,15.03,15.02,1.04,959,717
+I-90,Issaquah to Seattle,Morning,06:10,15.09,15.03,1.04,1203,914
+I-90,Issaquah to Seattle,Morning,06:15,15.32,15.07,1.04,1427,1156
+I-90,Issaquah to Seattle,Morning,06:20,15.82,15.26,1.04,1555,1395
+I-90,Issaquah to Seattle,Morning,06:25,16.48,15.74,1.04,1611,1541
+I-90,Issaquah to Seattle,Morning,06:30,17.20,15.03,2.42,1638,936
+I-90,Issaquah to Seattle,Morning,06:35,17.93,15.08,2.42,1662,1186
+I-90,Issaquah to Seattle,Morning,06:40,18.61,15.30,2.42,1706,1416
+I-90,Issaquah to Seattle,Morning,06:45,19.06,15.78,2.42,1887,1549
+I-90,Issaquah to Seattle,Morning,06:50,19.77,16.42,2.42,1904,1607
+I-90,Issaquah to Seattle,Morning,06:55,20.51,17.11,2.42,1901,1636
+I-90,Issaquah to Seattle,Morning,07:00,21.24,15.11,4.03,1897,1244
+I-90,Issaquah to Seattle,Morning,07:05,21.95,15.35,4.03,1890,1441
+I-90,Issaquah to Seattle,Morning,07:10,22.64,15.80,4.03,1882,1551
+I-90,Issaquah to Seattle,Morning,07:15,23.29,16.35,4.03,1872,1603
+I-90,Issaquah to Seattle,Morning,07:20,23.92,16.92,4.03,1861,1629
+I-90,Issaquah to Seattle,Morning,07:25,24.52,17.48,4.03,1850,1647
+I-90,Issaquah to Seattle,Morning,07:30,25.08,15.28,5.55,1838,1403
+I-90,Issaquah to Seattle,Morning,07:35,25.60,15.59,5.55,1824,1512
+I-90,Issaquah to Seattle,Morning,07:40,26.08,15.96,5.55,1810,1572
+I-90,Issaquah to Seattle,Morning,07:45,26.51,16.36,5.55,1794,1604
+I-90,Issaquah to Seattle,Morning,07:50,26.90,16.74,5.55,1777,1622
+I-90,Issaquah to Seattle,Morning,07:55,27.23,17.09,5.55,1759,1635
+I-90,Issaquah to Seattle,Morning,08:00,27.51,15.55,6.57,1741,1505
+I-90,Issaquah to Seattle,Morning,08:05,27.73,15.77,6.57,1723,1547
+I-90,Issaquah to Seattle,Morning,08:10,27.88,15.97,6.57,1708,1573
+I-90,Issaquah to Seattle,Morning,08:15,27.96,16.14,6.57,1696,1589
+I-90,Issaquah to Seattle,Morning,08:20,27.98,16.27,6.57,1687,1598
+I-90,Issaquah to Seattle,Morning,08:25,27.94,16.36,6.57,1678,1604
+I-90,Issaquah to Seattle,Morning,08:30,27.84,16.09,6.75,1671,1584
+I-90,Issaquah to Seattle,Morning,08:35,27.69,16.08,6.75,1663,1584
+I-90,Issaquah to Seattle,Morning,08:40,27.48,16.03,6.75,1656,1579
+I-90,Issaquah to Seattle,Morning,08:45,27.22,15.95,6.75,1648,1570
+I-90,Issaquah to Seattle,Morning,08:50,26.92,15.82,6.75,1640,1554
+I-90,Issaquah to Seattle,Morning,08:55,26.58,15.66,6.75,1631,1528
+I-90,Issaquah to Seattle,Morning,09:00,26.19,16.81,5.90,1620,1625
+I-90,Issaquah to Seattle,Morning,09:05,25.78,16.51,5.90,1607,1612
+I-90,Issaquah to Seattle,Morning,09:10,25.34,16.19,5.90,1589,1593
+I-90,Issaquah to Seattle,Morning,09:15,24.88,15.86,5.90,1568,1560
+I-90,Issaquah to Seattle,Morning,09:20,24.40,15.55,5.90,1544,1503
+I-90,Issaquah to Seattle,Morning,09:25,23.89,15.27,5.90,1520,1402
+I-90,Issaquah to Seattle,Morning,09:30,23.35,17.18,4.30,1500,1638
+I-90,Issaquah to Seattle,Morning,09:35,22.79,16.67,4.30,1483,1619
+I-90,Issaquah to Seattle,Morning,09:40,22.20,16.16,4.30,1469,1591
+I-90,Issaquah to Seattle,Morning,09:45,21.58,15.69,4.30,1459,1533
+I-90,Issaquah to Seattle,Morning,09:50,20.95,15.30,4.30,1451,1416
+I-90,Issaquah to Seattle,Morning,09:55,20.30,15.09,4.30,1446,1206
+I-90,Issaquah to Seattle,Morning,10:00,19.65,16.72,2.55,1442,1621
+I-90,Issaquah to Seattle,Morning,10:05,18.99,16.13,2.55,1439,1588
+I-90,Issaquah to Seattle,Morning,10:10,18.32,15.60,2.55,1438,1515
+I-90,Issaquah to Seattle,Morning,10:15,17.66,15.21,2.55,1438,1361
+I-90,Issaquah to Seattle,Morning,10:20,17.00,15.05,2.55,1438,1108
+I-90,Issaquah to Seattle,Morning,10:25,16.34,15.02,2.55,1441,853
+I-90,Issaquah to Seattle,Morning,10:30,15.71,15.46,1.13,1445,1479
+I-90,Issaquah to Seattle,Morning,10:35,15.23,15.14,1.13,1365,1294
+I-90,Issaquah to Seattle,Morning,10:40,15.06,15.04,1.13,1140,1042
+I-90,Issaquah to Seattle,Morning,10:45,15.03,15.02,1.13,914,818
+I-90,Issaquah to Seattle,Morning,10:50,15.02,15.02,1.13,734,644
+I-90,Issaquah to Seattle,Morning,10:55,15.02,15.02,1.13,597,509
+I-90,Issaquah to Seattle,Morning,11:00,15.02,15.02,0.67,490,563
+I-90,Issaquah to Seattle,Morning,11:05,15.02,15.02,0.67,405,451
+I-90,Issaquah to Seattle,Morning,11:10,15.02,15.02,0.67,337,364
+I-90,Issaquah to Seattle,Morning,11:15,15.02,15.02,0.67,282,296
+I-90,Issaquah to Seattle,Morning,11:20,15.02,15.02,0.67,237,242
+I-90,Issaquah to Seattle,Morning,11:25,15.02,15.02,0.67,200,200
+I-90,Issaquah to Seattle,Morning,11:30,15.02,15.02,0.56,170,180
+I-90,Issaquah to Seattle,Morning,11:35,15.02,15.02,0.56,147,152
+I-90,Issaquah to Seattle,Morning,11:40,15.02,15.02,0.56,128,131
+I-90,Issaquah to Seattle,Morning,11:45,15.02,15.02,0.56,115,116
+I-90,Issaquah to Seattle,Morning,11:50,15.02,15.02,0.56,107,106
+I-90,Issaquah to Seattle,Morning,11:55,15.02,15.02,0.56,104,102
+I-90,Issaquah to Seattle,Evening,12:00,15.02,15.02,0.00,0,0
+I-90,Issaquah to Seattle,Evening,12:05,15.02,15.02,0.00,0,0
+I-90,Issaquah to Seattle,Evening,12:10,15.02,15.02,0.00,1,1
+I-90,Issaquah to Seattle,Evening,12:15,15.02,15.02,0.00,1,1
+I-90,Issaquah to Seattle,Evening,12:20,15.02,15.02,0.00,1,1
+I-90,Issaquah to Seattle,Evening,12:25,15.02,15.02,0.00,1,1
+I-90,Issaquah to Seattle,Evening,12:30,15.02,15.02,0.01,2,2
+I-90,Issaquah to Seattle,Evening,12:35,15.02,15.02,0.01,2,2
+I-90,Issaquah to Seattle,Evening,12:40,15.02,15.02,0.01,3,3
+I-90,Issaquah to Seattle,Evening,12:45,15.02,15.02,0.01,3,4
+I-90,Issaquah to Seattle,Evening,12:50,15.02,15.02,0.01,4,5
+I-90,Issaquah to Seattle,Evening,12:55,15.02,15.02,0.01,6,6
+I-90,Issaquah to Seattle,Evening,13:00,15.02,15.02,0.10,7,8
+I-90,Issaquah to Seattle,Evening,13:05,15.02,15.02,0.10,9,10
+I-90,Issaquah to Seattle,Evening,13:10,15.02,15.02,0.10,12,13
+I-90,Issaquah to Seattle,Evening,13:15,15.02,15.02,0.10,15,16
+I-90,Issaquah to Seattle,Evening,13:20,15.02,15.02,0.10,18,21
+I-90,Issaquah to Seattle,Evening,13:25,15.02,15.02,0.10,23,26
+I-90,Issaquah to Seattle,Evening,13:30,15.02,15.02,0.37,29,28
+I-90,Issaquah to Seattle,Evening,13:35,15.02,15.02,0.37,36,35
+I-90,Issaquah to Seattle,Evening,13:40,15.02,15.02,0.37,44,44
+I-90,Issaquah to Seattle,Evening,13:45,15.02,15.02,0.37,55,55
+I-90,Issaquah to Seattle,Evening,13:50,15.02,15.02,0.37,68,68
+I-90,Issaquah to Seattle,Evening,13:55,15.02,15.02,0.37,83,85
+I-90,Issaquah to Seattle,Evening,14:00,15.02,15.02,0.40,102,103
+I-90,Issaquah to Seattle,Evening,14:05,15.02,15.02,0.40,125,127
+I-90,Issaquah to Seattle,Evening,14:10,15.02,15.02,0.40,152,157
+I-90,Issaquah to Seattle,Evening,14:15,15.02,15.02,0.40,186,194
+I-90,Issaquah to Seattle,Evening,14:20,15.02,15.02,0.40,227,240
+I-90,Issaquah to Seattle,Evening,14:25,15.02,15.02,0.40,277,297
+I-90,Issaquah to Seattle,Evening,14:30,15.02,15.02,0.48,340,348
+I-90,Issaquah to Seattle,Evening,14:35,15.02,15.02,0.48,417,434
+I-90,Issaquah to Seattle,Evening,14:40,15.02,15.02,0.48,515,543
+I-90,Issaquah to Seattle,Evening,14:45,15.02,15.02,0.48,638,683
+I-90,Issaquah to Seattle,Evening,14:50,15.02,15.02,0.48,796,863
+I-90,Issaquah to Seattle,Evening,14:55,15.04,15.05,0.48,997,1088
+I-90,Issaquah to Seattle,Evening,15:00,15.10,15.02,1.45,1234,703
+I-90,Issaquah to Seattle,Evening,15:05,15.36,15.03,1.45,1441,895
+I-90,Issaquah to Seattle,Evening,15:10,15.85,15.06,1.45,1558,1130
+I-90,Issaquah to Seattle,Evening,15:15,16.49,15.22,1.45,1611,1368
+I-90,Issaquah to Seattle,Evening,15:20,17.18,15.64,1.45,1638,1523
+I-90,Issaquah to Seattle,Evening,15:25,17.88,16.25,1.45,1660,1597
+I-90,Issaquah to Seattle,Evening,15:30,18.54,15.05,2.88,1696,1074
+I-90,Issaquah to Seattle,Evening,15:35,18.98,15.16,2.88,1861,1313
+I-90,Issaquah to Seattle,Evening,15:40,19.64,15.49,2.88,1892,1487
+I-90,Issaquah to Seattle,Evening,15:45,20.34,16.01,2.88,1889,1576
+I-90,Issaquah to Seattle,Evening,15:50,21.03,16.61,2.88,1884,1617
+I-90,Issaquah to Seattle,Evening,15:55,21.70,17.23,2.88,1877,1639
+I-90,Issaquah to Seattle,Evening,16:00,22.35,15.16,4.43,1868,1317
+I-90,Issaquah to Seattle,Evening,16:05,22.96,15.44,4.43,1858,1472
+I-90,Issaquah to Seattle,Evening,16:10,23.55,15.84,4.43,1846,1557
+I-90,Issaquah to Seattle,Evening,16:15,24.10,16.31,4.43,1834,1601
+I-90,Issaquah to Seattle,Evening,16:20,24.61,16.78,4.43,1821,1624
+I-90,Issaquah to Seattle,Evening,16:25,25.08,17.24,4.43,1807,1640
+I-90,Issaquah to Seattle,Evening,16:30,25.51,15.37,5.70,1792,1449
+I-90,Issaquah to Seattle,Evening,16:35,25.89,15.64,5.70,1776,1523
+I-90,Issaquah to Seattle,Evening,16:40,26.22,15.93,5.70,1759,1567
+I-90,Issaquah to Seattle,Evening,16:45,26.50,16.20,5.70,1741,1594
+I-90,Issaquah to Seattle,Evening,16:50,26.72,16.46,5.70,1724,1609
+I-90,Issaquah to Seattle,Evening,16:55,26.87,16.67,5.70,1709,1619
+I-90,Issaquah to Seattle,Evening,17:00,26.96,15.76,6.32,1697,1544
+I-90,Issaquah to Seattle,Evening,17:05,26.99,15.87,6.32,1688,1561
+I-90,Issaquah to Seattle,Evening,17:10,26.96,15.95,6.32,1679,1571
+I-90,Issaquah to Seattle,Evening,17:15,26.87,15.99,6.32,1672,1575
+I-90,Issaquah to Seattle,Evening,17:20,26.73,15.99,6.32,1664,1575
+I-90,Issaquah to Seattle,Evening,17:25,26.53,15.94,6.32,1657,1569
+I-90,Issaquah to Seattle,Evening,17:30,26.28,16.39,5.99,1649,1606
+I-90,Issaquah to Seattle,Evening,17:35,25.99,16.24,5.99,1641,1596
+I-90,Issaquah to Seattle,Evening,17:40,25.66,16.06,5.99,1633,1582
+I-90,Issaquah to Seattle,Evening,17:45,25.29,15.85,5.99,1623,1558
+I-90,Issaquah to Seattle,Evening,17:50,24.90,15.63,5.99,1610,1521
+I-90,Issaquah to Seattle,Evening,17:55,24.47,15.40,5.99,1595,1460
+I-90,Issaquah to Seattle,Evening,18:00,24.03,16.97,4.74,1575,1631
+I-90,Issaquah to Seattle,Evening,18:05,23.56,16.57,4.74,1553,1615
+I-90,Issaquah to Seattle,Evening,18:10,23.06,16.15,4.74,1529,1590
+I-90,Issaquah to Seattle,Evening,18:15,22.54,15.75,4.74,1508,1543
+I-90,Issaquah to Seattle,Evening,18:20,21.99,15.40,4.74,1490,1457
+I-90,Issaquah to Seattle,Evening,18:25,21.42,15.15,4.74,1476,1302
+I-90,Issaquah to Seattle,Evening,18:30,20.82,16.91,3.08,1466,1629
+I-90,Issaquah to Seattle,Evening,18:35,20.21,16.36,3.08,1458,1604
+I-90,Issaquah to Seattle,Evening,18:40,19.59,15.84,3.08,1453,1556
+I-90,Issaquah to Seattle,Evening,18:45,18.96,15.40,3.08,1450,1458
+I-90,Issaquah to Seattle,Evening,18:50,18.32,15.12,3.08,1447,1270
+I-90,Issaquah to Seattle,Evening,18:55,17.68,15.04,3.08,1446,1016
+I-90,Issaquah to Seattle,Evening,19:00,17.04,15.93,1.57,1447,1568
+I-90,Issaquah to Seattle,Evening,19:05,16.41,15.45,1.57,1448,1476
+I-90,Issaquah to Seattle,Evening,19:10,15.79,15.14,1.57,1452,1296
+I-90,Issaquah to Seattle,Evening,19:15,15.31,15.04,1.57,1391,1049
+I-90,Issaquah to Seattle,Evening,19:20,15.09,15.02,1.57,1200,823
+I-90,Issaquah to Seattle,Evening,19:25,15.03,15.02,1.57,977,643
+I-90,Issaquah to Seattle,Evening,19:30,15.02,15.03,0.66,793,955
+I-90,Issaquah to Seattle,Evening,19:35,15.02,15.02,0.66,649,755
+I-90,Issaquah to Seattle,Evening,19:40,15.02,15.02,0.66,536,601
+I-90,Issaquah to Seattle,Evening,19:45,15.02,15.02,0.66,445,482
+I-90,Issaquah to Seattle,Evening,19:50,15.02,15.02,0.66,372,389
+I-90,Issaquah to Seattle,Evening,19:55,15.02,15.02,0.66,311,316
+I-90,Issaquah to Seattle,Evening,20:00,15.02,15.02,0.55,261,279
+I-90,Issaquah to Seattle,Evening,20:05,15.02,15.02,0.55,218,228
+I-90,Issaquah to Seattle,Evening,20:10,15.02,15.02,0.55,183,187
+I-90,Issaquah to Seattle,Evening,20:15,15.02,15.02,0.55,153,154
+I-90,Issaquah to Seattle,Evening,20:20,15.02,15.02,0.55,128,126
+I-90,Issaquah to Seattle,Evening,20:25,15.02,15.02,0.55,107,104
+I-90,Issaquah to Seattle,Evening,20:30,15.02,15.02,0.43,90,95
+I-90,Issaquah to Seattle,Evening,20:35,15.02,15.02,0.43,77,79
+I-90,Issaquah to Seattle,Evening,20:40,15.02,15.02,0.43,66,67
+I-90,Issaquah to Seattle,Evening,20:45,15.02,15.02,0.43,58,59
+I-90,Issaquah to Seattle,Evening,20:50,15.02,15.02,0.43,53,53
+I-90,Issaquah to Seattle,Evening,20:55,15.02,15.02,0.43,51,50
+I-90,Seattle to Issaquah,Evening,12:00,15.02,15.02,0.00,0,0
+I-90,Seattle to Issaquah,Evening,12:05,15.02,15.02,0.00,0,0
+I-90,Seattle to Issaquah,Evening,12:10,15.02,15.02,0.00,1,1
+I-90,Seattle to Issaquah,Evening,12:15,15.02,15.02,0.00,1,1
+I-90,Seattle to Issaquah,Evening,12:20,15.02,15.02,0.00,1,1
+I-90,Seattle to Issaquah,Evening,12:25,15.02,15.02,0.00,1,1
+I-90,Seattle to Issaquah,Evening,12:30,15.02,15.02,0.01,2,2
+I-90,Seattle to Issaquah,Evening,12:35,15.02,15.02,0.01,2,2
+I-90,Seattle to Issaquah,Evening,12:40,15.02,15.02,0.01,3,3
+I-90,Seattle to Issaquah,Evening,12:45,15.02,15.02,0.01,3,3
+I-90,Seattle to Issaquah,Evening,12:50,15.02,15.02,0.01,4,4
+I-90,Seattle to Issaquah,Evening,12:55,15.02,15.02,0.01,5,6
+I-90,Seattle to Issaquah,Evening,13:00,15.02,15.02,0.08,7,7
+I-90,Seattle to Issaquah,Evening,13:05,15.02,15.02,0.08,9,9
+I-90,Seattle to Issaquah,Evening,13:10,15.02,15.02,0.08,11,11
+I-90,Seattle to Issaquah,Evening,13:15,15.02,15.02,0.08,14,14
+I-90,Seattle to Issaquah,Evening,13:20,15.02,15.02,0.08,17,17
+I-90,Seattle to Issaquah,Evening,13:25,15.02,15.02,0.08,21,22
+I-90,Seattle to Issaquah,Evening,13:30,15.02,15.02,0.18,26,25
+I-90,Seattle to Issaquah,Evening,13:35,15.02,15.02,0.18,32,31
+I-90,Seattle to Issaquah,Evening,13:40,15.02,15.02,0.18,39,39
+I-90,Seattle to Issaquah,Evening,13:45,15.02,15.02,0.18,48,47
+I-90,Seattle to Issaquah,Evening,13:50,15.02,15.02,0.18,58,58
+I-90,Seattle to Issaquah,Evening,13:55,15.02,15.02,0.18,70,70
+I-90,Seattle to Issaquah,Evening,14:00,15.02,15.02,0.20,84,83
+I-90,Seattle to Issaquah,Evening,14:05,15.02,15.02,0.20,100,100
+I-90,Seattle to Issaquah,Evening,14:10,15.02,15.02,0.20,120,121
+I-90,Seattle to Issaquah,Evening,14:15,15.02,15.02,0.20,142,144
+I-90,Seattle to Issaquah,Evening,14:20,15.02,15.02,0.20,168,172
+I-90,Seattle to Issaquah,Evening,14:25,15.02,15.02,0.20,198,204
+I-90,Seattle to Issaquah,Evening,14:30,15.02,15.02,0.25,232,233
+I-90,Seattle to Issaquah,Evening,14:35,15.02,15.02,0.25,272,276
+I-90,Seattle to Issaquah,Evening,14:40,15.02,15.02,0.25,317,325
+I-90,Seattle to Issaquah,Evening,14:45,15.02,15.02,0.25,368,383
+I-90,Seattle to Issaquah,Evening,14:50,15.02,15.02,0.25,426,450
+I-90,Seattle to Issaquah,Evening,14:55,15.02,15.02,0.25,493,529
+I-90,Seattle to Issaquah,Evening,15:00,15.02,15.02,0.39,569,564
+I-90,Seattle to Issaquah,Evening,15:05,15.02,15.02,0.39,657,664
+I-90,Seattle to Issaquah,Evening,15:10,15.02,15.02,0.39,758,782
+I-90,Seattle to Issaquah,Evening,15:15,15.02,15.03,0.39,876,921
+I-90,Seattle to Issaquah,Evening,15:20,15.04,15.05,0.39,1011,1084
+I-90,Seattle to Issaquah,Evening,15:25,15.07,15.12,0.39,1163,1258
+I-90,Seattle to Issaquah,Evening,15:30,15.16,15.03,1.14,1315,897
+I-90,Seattle to Issaquah,Evening,15:35,15.35,15.04,1.14,1441,1058
+I-90,Seattle to Issaquah,Evening,15:40,15.65,15.10,1.14,1526,1229
+I-90,Seattle to Issaquah,Evening,15:45,16.02,15.24,1.14,1578,1382
+I-90,Seattle to Issaquah,Evening,15:50,16.43,15.50,1.14,1608,1490
+I-90,Seattle to Issaquah,Evening,15:55,16.85,15.84,1.14,1626,1557
+I-90,Seattle to Issaquah,Evening,16:00,17.26,15.08,2.08,1640,1197
+I-90,Seattle to Issaquah,Evening,16:05,17.65,15.19,2.08,1653,1341
+I-90,Seattle to Issaquah,Evening,16:10,18.02,15.37,2.08,1665,1449
+I-90,Seattle to Issaquah,Evening,16:15,18.36,15.62,2.08,1679,1520
+I-90,Seattle to Issaquah,Evening,16:20,18.66,15.90,2.08,1701,1564
+I-90,Seattle to Issaquah,Evening,16:25,18.89,16.18,2.08,1739,1592
+I-90,Seattle to Issaquah,Evening,16:30,19.15,15.26,2.86,1746,1395
+I-90,Seattle to Issaquah,Evening,16:35,19.39,15.40,2.86,1735,1460
+I-90,Seattle to Issaquah,Evening,16:40,19.60,15.56,2.86,1723,1505
+I-90,Seattle to Issaquah,Evening,16:45,19.77,15.70,2.86,1712,1535
+I-90,Seattle to Issaquah,Evening,16:50,19.89,15.82,2.86,1702,1554
+I-90,Seattle to Issaquah,Evening,16:55,19.97,15.92,2.86,1694,1567
+I-90,Seattle to Issaquah,Evening,17:00,20.00,15.60,3.11,1687,1514
+I-90,Seattle to Issaquah,Evening,17:05,19.99,15.63,3.11,1680,1521
+I-90,Seattle to Issaquah,Evening,17:10,19.93,15.63,3.11,1673,1522
+I-90,Seattle to Issaquah,Evening,17:15,19.83,15.60,3.11,1667,1516
+I-90,Seattle to Issaquah,Evening,17:20,19.69,15.55,3.11,1661,1504
+I-90,Seattle to Issaquah,Evening,17:25,19.52,15.47,3.11,1655,1482
+I-90,Seattle to Issaquah,Evening,17:30,19.30,15.99,2.67,1649,1575
+I-90,Seattle to Issaquah,Evening,17:35,19.06,15.83,2.67,1642,1555
+I-90,Seattle to Issaquah,Evening,17:40,18.79,15.65,2.67,1636,1525
+I-90,Seattle to Issaquah,Evening,17:45,18.50,15.47,2.67,1628,1481
+I-90,Seattle to Issaquah,Evening,17:50,18.18,15.30,2.67,1620,1416
+I-90,Seattle to Issaquah,Evening,17:55,17.84,15.17,2.67,1610,1320
+I-90,Seattle to Issaquah,Evening,18:00,17.49,16.01,1.76,1599,1577
+I-90,Seattle to Issaquah,Evening,18:05,17.13,15.70,1.76,1587,1536
+I-90,Seattle to Issaquah,Evening,18:10,16.76,15.43,1.76,1574,1470
+I-90,Seattle to Issaquah,Evening,18:15,16.39,15.22,1.76,1562,1366
+I-90,Seattle to Issaquah,Evening,18:20,16.02,15.09,1.76,1553,1221
+I-90,Seattle to Issaquah,Evening,18:25,15.67,15.04,1.76,1526,1053
+I-90,Seattle to Issaquah,Evening,18:30,15.41,15.43,0.84,1461,1469
+I-90,Seattle to Issaquah,Evening,18:35,15.21,15.20,0.84,1363,1352
+I-90,Seattle to Issaquah,Evening,18:40,15.10,15.08,0.84,1237,1193
+I-90,Seattle to Issaquah,Evening,18:45,15.05,15.04,0.84,1101,1024
+I-90,Seattle to Issaquah,Evening,18:50,15.03,15.02,0.84,972,870
+I-90,Seattle to Issaquah,Evening,18:55,15.02,15.02,0.84,856,736
+I-90,Seattle to Issaquah,Evening,19:00,15.02,15.02,0.36,753,874
+I-90,Seattle to Issaquah,Evening,19:05,15.02,15.02,0.36,662,741
+I-90,Seattle to Issaquah,Evening,19:10,15.02,15.02,0.36,581,628
+I-90,Seattle to Issaquah,Evening,19:15,15.02,15.02,0.36,509,534
+I-90,Seattle to Issaquah,Evening,19:20,15.02,15.02,0.36,444,455
+I-90,Seattle to Issaquah,Evening,19:25,15.02,15.02,0.36,386,387
+I-90,Seattle to Issaquah,Evening,19:30,15.02,15.02,0.27,335,351
+I-90,Seattle to Issaquah,Evening,19:35,15.02,15.02,0.27,289,298
+I-90,Seattle to Issaquah,Evening,19:40,15.02,15.02,0.27,248,253
+I-90,Seattle to Issaquah,Evening,19:45,15.02,15.02,0.27,213,214
+I-90,Seattle to Issaquah,Evening,19:50,15.02,15.02,0.27,181,180
+I-90,Seattle to Issaquah,Evening,19:55,15.02,15.02,0.27,154,151
+I-90,Seattle to Issaquah,Evening,20:00,15.02,15.02,0.20,130,132
+I-90,Seattle to Issaquah,Evening,20:05,15.02,15.02,0.20,109,110
+I-90,Seattle to Issaquah,Evening,20:10,15.02,15.02,0.20,92,92
+I-90,Seattle to Issaquah,Evening,20:15,15.02,15.02,0.20,77,76
+I-90,Seattle to Issaquah,Evening,20:20,15.02,15.02,0.20,64,63
+I-90,Seattle to Issaquah,Evening,20:25,15.02,15.02,0.20,53,52
+I-90,Seattle to Issaquah,Evening,20:30,15.02,15.02,0.15,45,45
+I-90,Seattle to Issaquah,Evening,20:35,15.02,15.02,0.15,38,38
+I-90,Seattle to Issaquah,Evening,20:40,15.02,15.02,0.15,32,32
+I-90,Seattle to Issaquah,Evening,20:45,15.02,15.02,0.15,28,28
+I-90,Seattle to Issaquah,Evening,20:50,15.02,15.02,0.15,25,25
+I-90,Seattle to Issaquah,Evening,20:55,15.02,15.02,0.15,23,23

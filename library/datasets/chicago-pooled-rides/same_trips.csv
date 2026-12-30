@@ -1,0 +1,4 @@
+year,matched_rides_compared,area_pairs,matched_miles,alone_miles,matched_minutes,alone_minutes,extra_minutes,matched_fare,alone_fare,fare_discount
+2019,72737,1920,7.43,5.34,22.5,17.7,4.8,8.49,11.11,0.236
+2024,23621,2192,6.18,5.28,22.6,17.1,5.5,9.27,14.08,0.342
+2025,22913,2200,5.72,4.77,21.5,15.3,6.1,4.85,12.96,0.626

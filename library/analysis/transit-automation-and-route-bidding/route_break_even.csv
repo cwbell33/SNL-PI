@@ -1,0 +1,9 @@
+cost_basis,cost_per_vehicle_hour,average_revenue_per_ride,routes,routes_covering_cost,rides_per_hour_needed
+"agency, all costs",245,0.88,122,0,278
+"agency, all costs",245,3.0,122,0,82
+"agency, driverless, all costs",172,0.88,122,0,196
+"agency, driverless, all costs",172,3.0,122,0,57
+"agency, on-street costs only",174,0.88,122,0,198
+"agency, on-street costs only",174,3.0,122,0,58
+"agency, driverless, on-street costs only",102,0.88,122,0,116
+"agency, driverless, on-street costs only",102,3.0,122,9,34

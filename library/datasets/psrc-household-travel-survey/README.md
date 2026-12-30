@@ -33,7 +33,15 @@ It is here to answer what the commute-only data cannot: when transit riders actu
 - **Boardings are not counted.** A trip on transit is one record whatever the transfers; I did not check how PSRC records them (the table has linked-trip fields that were not downloaded).
 - Weights are PSRC's; I have not checked how they were built.
 
-Used by: [the existing-riders off-peak estimate](../../analysis/puget-sound-transit-service-priorities/README.md) (timing of transit trips by part of the day). Next: a non-commute mode-choice model.
+**Uber, Lyft and taxi trips** ([ride_hail_trips.csv](ride_hail_trips.csv), weighted): those starting in Seattle in 2023 and 2025 averaged 5.7 miles, and half were under 3.3. That is only 123 trips by 77 households, and times are as people reported them. `trip_length.py` rebuilds it in seconds.
+
+**Length of bus and train trips** ([transit_trip_length.csv](transit_trip_length.csv), weighted, 2,814 trips): 7.3 miles on average in 2023 and 2025, and half were under 4.5. The two years differ: 8.0 miles in 2023, 6.7 in 2025.
+
+**How far household cars go** ([car_miles_by_household.csv](car_miles_by_household.csv), weighted, 2023): about 6,700 miles a year per car in Seattle (95% range 5,900 to 7,600) and 7,800 in the rest of the region. One-car Seattle homes average 7,500; homes with two or more average 6,200 per car. Probably low: the weights cover Monday to Thursday only, trips over 200 miles are left out, and people forget trips. By home type ([car_miles_by_home_type.csv](car_miles_by_home_type.csv)), one-car apartment homes average 8,300 miles and one-car houses 6,800, but the ranges overlap too much to call that a real gap. `car_miles.py` rebuilds both in about 30 seconds.
+
+**Trips inside Seattle** ([seattle_trips_by_hour.csv](seattle_trips_by_hour.csv), weighted, 2023 and 2025): about 1.4 million trips by car, 740,000 on foot and 200,000 by transit on a weekday, counting each person. Hours are as people reported them, and cells from fewer than 10 survey trips are hidden. `seattle_trips.py` rebuilds it in seconds.
+
+Used by: [what pooling robotaxi rides would do](../../analysis/pooled-robotaxi-tradeoffs/README.md), [what Seattle households might do](../../analysis/seattle-household-car-choices/README.md), [what rides cost in Seattle](../../analysis/driverless-fleet-vs-ownership/README.md) and [the existing-riders off-peak estimate](../../analysis/puget-sound-transit-service-priorities/README.md) (timing of transit trips by part of the day). Next: a non-commute mode-choice model.
 
 To rerun: `python library/datasets/psrc-household-travel-survey/fetch.py` from the repository folder (about 20 minutes, 126 MB into `raw/`; `--summarise` rebuilds the three summary tables from `raw/` alone). Tested 2026-12-13.
 

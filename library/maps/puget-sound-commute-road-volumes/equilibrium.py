@@ -47,6 +47,7 @@ import math
 import pickle
 import re
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -196,6 +197,42 @@ def read(path):
         return list(csv.DictReader(f))
 
 
+_shared = {}
+
+
+def _start_worker(ev, indptr, n, keys):
+    _shared.update(ev=ev, indptr=indptr, n=n, keys=keys)
+
+
+def _load_part(job):
+    """All-or-nothing volumes for some of the home points, in a worker process (--workers)."""
+    cost, demand = job
+    n, keys = _shared["n"], _shared["keys"]
+    G = csr_matrix((cost, _shared["ev"], _shared["indptr"]), shape=(n, n))
+    return load_paths(G, demand, keys, n)
+
+
+def load_paths(G, demand, keys, n):
+    """Every trip on its fastest route at the costs in G. Returns volumes by road direction."""
+    load = np.zeros(len(keys))
+    for src, dests in demand.items():
+        dist, pred = dijkstra(G, indices=src, return_predecessors=True)
+        cur = np.array(list(dests.keys()))
+        w = np.array(list(dests.values()))
+        ok = np.isfinite(dist[cur]) & (cur != src)
+        cur, w = cur[ok], w[ok]
+        sf, st, sw = [], [], []
+        while len(cur):
+            p = pred[cur]
+            sf.append(p); st.append(cur); sw.append(w)
+            more = p != src
+            cur, w = p[more], w[more]
+        if sf:
+            f_, t_ = np.concatenate(sf), np.concatenate(st)
+            np.add.at(load, np.searchsorted(keys, f_.astype(np.int64) * n + t_), np.concatenate(sw))
+    return load
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--scale", type=float, default=1.0, help="multiply demand (default 1)")
@@ -215,7 +252,15 @@ def main():
     ap.add_argument("--external", action="store_true", help="with --skims-only: write raw/external_delay<suffix>.npz, "
                     "for each tract pair the minutes of delay one more vehicle on its fastest route adds for all the "
                     "other vehicles (commuters and background) at that run's equilibrium")
+    ap.add_argument("--toll-refs", default="", help="freeways to toll, comma-separated, for example \"I 5,I 90\" "
+                    "(needs --toll-min-per-km and --out)")
+    ap.add_argument("--toll-min-per-km", type=float, default=0.0, help="toll on their main lanes, as the minutes per "
+                    "km a driver would trade for it (toll divided by value of time). It changes the routes drivers "
+                    "choose, and is not counted as driving time in any output")
+    ap.add_argument("--workers", type=int, default=1, help="processes to share the routing between (default 1)")
     args = ap.parse_args()
+    if args.toll_min_per_km and not (args.toll_refs and args.out):
+        ap.error("--toll-min-per-km needs --toll-refs, and --out so the untolled results aren't overwritten")
     args.skims = args.skims or args.skims_only
     with open(RAW / "graph.pickle", "rb") as f:  # our own file, written by assign.py
         segs, lines_, coords = pickle.load(f)
@@ -271,26 +316,17 @@ def main():
     total = sum(sum(d.values()) for d in demand.values())
     print(f"{len(eu):,} road directions; peak-hour commute car trips {total:,.0f}")
 
+    pool, homes = None, list(demand.items())
+    if args.workers > 1:
+        parts = [dict(homes[i::args.workers]) for i in range(args.workers)]
+        pool = ProcessPoolExecutor(args.workers, initializer=_start_worker, initargs=(ev, G.indptr, n, keys))
+
     def aon(cost):
         """All-or-nothing: every trip on its fastest route at these times. Returns edge volumes."""
-        G.data = cost
-        load = np.zeros(len(eu))
-        for src, dests in demand.items():
-            dist, pred = dijkstra(G, indices=src, return_predecessors=True)
-            cur = np.array(list(dests.keys()))
-            w = np.array(list(dests.values()))
-            ok = np.isfinite(dist[cur]) & (cur != src)
-            cur, w = cur[ok], w[ok]
-            sf, st, sw = [], [], []
-            while len(cur):
-                p = pred[cur]
-                sf.append(p); st.append(cur); sw.append(w)
-                more = p != src
-                cur, w = p[more], w[more]
-            if sf:
-                f_, t_ = np.concatenate(sf), np.concatenate(st)
-                np.add.at(load, np.searchsorted(keys, f_.astype(np.int64) * n + t_), np.concatenate(sw))
-        return load
+        if pool is None:
+            G.data = cost
+            return load_paths(G, demand, keys, n)
+        return sum(pool.map(_load_part, [(cost, part) for part in parts]))
 
     congests = np.array([segs[i]["hw"] not in UNCONGESTED for i in eseg])
     lanes_e = np.array([cap[e] / CAPACITY_PER_LANE[segs[eseg[e]]["hw"]] for e in range(len(eseg))])
@@ -322,22 +358,28 @@ def main():
         write_lot_skims(G, t0, t_eq, names, left_out, home_points, tree, main_part, suffix)
         return
 
-    x = aon(t0.copy())
+    tolled = {r_.strip() for r_ in args.toll_refs.split(",") if r_.strip()}
+    toll = np.array([args.toll_min_per_km * segs[i]["km"] if segs[i]["hw"] == "motorway"
+                     and tolled & set((segs[i]["ref"] or "").split(";")) else 0.0 for i in eseg])
+    if args.toll_min_per_km:
+        print(f"Tolling {sum(segs[i]['km'] for i, c in zip(eseg, toll) if c):,.0f} direction-km of {sorted(tolled)}")
+
+    x = aon(t0 + toll)
     x_aon = x.copy()
     hist = []
     for it in range(1, args.max_iter + 1):
-        t = time(x)
+        t = time(x) + toll  # what drivers weigh up: minutes, plus any toll in minutes
         y = aon(t.copy())
         gap = float((x @ t - y @ t) / (x @ t))
-        hist.append({"iteration": it, "relative_gap": f"{gap:.5f}", "vehicle_hours": f"{x @ t / 60:.0f}"})
-        print(f"  round {it}: relative gap {gap:.4f}, vehicle-hours {x @ t / 60:,.0f}")
+        hist.append({"iteration": it, "relative_gap": f"{gap:.5f}", "vehicle_hours": f"{x @ (t - toll) / 60:.0f}"})
+        print(f"  round {it}: relative gap {gap:.4f}, vehicle-hours {x @ (t - toll) / 60:,.0f}")
         if gap < GAP:
             break
         d = y - x
         lo, hi = 0.0, 1.0  # line search on the Beckmann objective: find where its slope is zero
         for _ in range(25):
             mid = (lo + hi) / 2
-            if d @ time(x + mid * d) > 0:
+            if d @ (time(x + mid * d) + toll) > 0:
                 hi = mid
             else:
                 lo = mid

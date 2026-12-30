@@ -1,0 +1,13 @@
+month,area,cars,note,source_url
+2024-02,California pilot filing,146,"Different cars listed, December 2023 to February 2024. Counted by this script",https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/2024-av-pilot---1201-0229.zip
+2024-05,California pilot filing,289,"Different cars listed, March to May 2024. Counted by this script",https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/2024-av-pilot---0301-0531(1).zip
+2024-08,California pilot filing,458,"Different cars listed, June to August 2024. Counted by this script",https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/av-pilot_jun_aug_2024_public.zip
+2024-11,California pilot filing,642,"Different cars listed, September to November 2024. Counted by this script",https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/sep_nov-2024-quarterly-pilot-data-reports.zip
+2025-03,California pilot filing,808,"Different cars listed, January to March 2025. Counted by this script",https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/av-pilot---2025-q1.zip
+2025-08,San Francisco depot,875,"State filing, as reported by Vital City",https://vitalcity-nyc.github.io/waymo-map/methodology.md
+2025-09,San Francisco Bay Area,800,"'More than'. Trade press, citing Waymo through TechCrunch; month is approximate",https://www.automotiveworld.com/analysis/waymo-confirms-fleet-size-now-exceeds-2000-robotaxis/
+2025-09,Phoenix,400,'More than'. Same article,https://www.automotiveworld.com/analysis/waymo-confirms-fleet-size-now-exceeds-2000-robotaxis/
+2025-11,Phoenix,500,"Press estimate, not from Waymo",https://carboncredits.com/?p=39367
+2026-06,United States,3871,"Federal recall filing, as reported in a preprint",https://doi.org/10.21203/rs.3.rs-11092430/v1
+2026-06,San Francisco Bay Area,1618,"Researchers' estimate from miles, assuming the 808 cars were all in the Bay Area",https://doi.org/10.21203/rs.3.rs-11092430/v1
+2026-12,United States,7000,'Over'. Company statement,https://waymo.com/blog/2026/12/2026-year-in-review/

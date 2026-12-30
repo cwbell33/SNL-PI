@@ -1,0 +1,1921 @@
+year,highway,location,time,pct_of_highest_flow
+2023,I-405,Southbound I-405 at SR 169 (MP4),05:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),05:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),05:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),05:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),05:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),05:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),05:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),05:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),05:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),05:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),05:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),05:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),06:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),06:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),06:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),06:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),06:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),06:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),06:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),06:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),06:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),06:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),06:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),06:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),07:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),07:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),07:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),07:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),07:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),07:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),07:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),07:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),07:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),07:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),07:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),07:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),08:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),08:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),08:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),08:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),08:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),08:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),08:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),08:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),08:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),08:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),08:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),08:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),09:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),09:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),09:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),09:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),09:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),09:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),09:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),09:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),09:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),09:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),09:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),09:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),10:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),10:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),10:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),10:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),10:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),10:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),10:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),10:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),10:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),10:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),10:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),10:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),11:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),11:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),11:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),11:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),11:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),11:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),11:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),11:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),11:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),11:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),11:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),11:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),12:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),12:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),12:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),12:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),12:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),12:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),12:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),12:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),12:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),12:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),12:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),12:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),13:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),13:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),13:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),13:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),13:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),13:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),13:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),13:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),13:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),13:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),13:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),13:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),14:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),14:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),14:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),14:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),14:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),14:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),14:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),14:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),14:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),14:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),14:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),14:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),15:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),15:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),15:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),15:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),15:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),15:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),15:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),15:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),15:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),15:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),15:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),15:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),16:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),16:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),16:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),16:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),16:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),16:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),16:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),16:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),16:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),16:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),16:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),16:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),17:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),17:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),17:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),17:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),17:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),17:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),17:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),17:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),17:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),17:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),17:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),17:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),18:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),18:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),18:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),18:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),18:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),18:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),18:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),18:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),18:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),18:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),18:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),18:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),19:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),19:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),19:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),19:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),19:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),19:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),19:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),19:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),19:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),19:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),19:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),19:55,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),20:00,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),20:05,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),20:10,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),20:15,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),20:20,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),20:25,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),20:30,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),20:35,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),20:40,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),20:45,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),20:50,100
+2023,I-405,Southbound I-405 at SR 169 (MP4),20:55,100
+2023,I-5,Southbound I-5 at I-90 (MP164),05:00,100
+2023,I-5,Southbound I-5 at I-90 (MP164),05:05,100
+2023,I-5,Southbound I-5 at I-90 (MP164),05:10,100
+2023,I-5,Southbound I-5 at I-90 (MP164),05:15,100
+2023,I-5,Southbound I-5 at I-90 (MP164),05:20,100
+2023,I-5,Southbound I-5 at I-90 (MP164),05:25,100
+2023,I-5,Southbound I-5 at I-90 (MP164),05:30,100
+2023,I-5,Southbound I-5 at I-90 (MP164),05:35,100
+2023,I-5,Southbound I-5 at I-90 (MP164),05:40,100
+2023,I-5,Southbound I-5 at I-90 (MP164),05:45,100
+2023,I-5,Southbound I-5 at I-90 (MP164),05:50,100
+2023,I-5,Southbound I-5 at I-90 (MP164),05:55,100
+2023,I-5,Southbound I-5 at I-90 (MP164),06:00,100
+2023,I-5,Southbound I-5 at I-90 (MP164),06:05,100
+2023,I-5,Southbound I-5 at I-90 (MP164),06:10,100
+2023,I-5,Southbound I-5 at I-90 (MP164),06:15,100
+2023,I-5,Southbound I-5 at I-90 (MP164),06:20,100
+2023,I-5,Southbound I-5 at I-90 (MP164),06:25,100
+2023,I-5,Southbound I-5 at I-90 (MP164),06:30,100
+2023,I-5,Southbound I-5 at I-90 (MP164),06:35,100
+2023,I-5,Southbound I-5 at I-90 (MP164),06:40,100
+2023,I-5,Southbound I-5 at I-90 (MP164),06:45,100
+2023,I-5,Southbound I-5 at I-90 (MP164),06:50,100
+2023,I-5,Southbound I-5 at I-90 (MP164),06:55,100
+2023,I-5,Southbound I-5 at I-90 (MP164),07:00,100
+2023,I-5,Southbound I-5 at I-90 (MP164),07:05,100
+2023,I-5,Southbound I-5 at I-90 (MP164),07:10,100
+2023,I-5,Southbound I-5 at I-90 (MP164),07:15,100
+2023,I-5,Southbound I-5 at I-90 (MP164),07:20,100
+2023,I-5,Southbound I-5 at I-90 (MP164),07:25,100
+2023,I-5,Southbound I-5 at I-90 (MP164),07:30,100
+2023,I-5,Southbound I-5 at I-90 (MP164),07:35,100
+2023,I-5,Southbound I-5 at I-90 (MP164),07:40,100
+2023,I-5,Southbound I-5 at I-90 (MP164),07:45,100
+2023,I-5,Southbound I-5 at I-90 (MP164),07:50,100
+2023,I-5,Southbound I-5 at I-90 (MP164),07:55,100
+2023,I-5,Southbound I-5 at I-90 (MP164),08:00,100
+2023,I-5,Southbound I-5 at I-90 (MP164),08:05,100
+2023,I-5,Southbound I-5 at I-90 (MP164),08:10,100
+2023,I-5,Southbound I-5 at I-90 (MP164),08:15,100
+2023,I-5,Southbound I-5 at I-90 (MP164),08:20,100
+2023,I-5,Southbound I-5 at I-90 (MP164),08:25,100
+2023,I-5,Southbound I-5 at I-90 (MP164),08:30,100
+2023,I-5,Southbound I-5 at I-90 (MP164),08:35,100
+2023,I-5,Southbound I-5 at I-90 (MP164),08:40,100
+2023,I-5,Southbound I-5 at I-90 (MP164),08:45,100
+2023,I-5,Southbound I-5 at I-90 (MP164),08:50,100
+2023,I-5,Southbound I-5 at I-90 (MP164),08:55,100
+2023,I-5,Southbound I-5 at I-90 (MP164),09:00,100
+2023,I-5,Southbound I-5 at I-90 (MP164),09:05,100
+2023,I-5,Southbound I-5 at I-90 (MP164),09:10,100
+2023,I-5,Southbound I-5 at I-90 (MP164),09:15,100
+2023,I-5,Southbound I-5 at I-90 (MP164),09:20,100
+2023,I-5,Southbound I-5 at I-90 (MP164),09:25,100
+2023,I-5,Southbound I-5 at I-90 (MP164),09:30,100
+2023,I-5,Southbound I-5 at I-90 (MP164),09:35,100
+2023,I-5,Southbound I-5 at I-90 (MP164),09:40,100
+2023,I-5,Southbound I-5 at I-90 (MP164),09:45,100
+2023,I-5,Southbound I-5 at I-90 (MP164),09:50,100
+2023,I-5,Southbound I-5 at I-90 (MP164),09:55,100
+2023,I-5,Southbound I-5 at I-90 (MP164),10:00,100
+2023,I-5,Southbound I-5 at I-90 (MP164),10:05,100
+2023,I-5,Southbound I-5 at I-90 (MP164),10:10,100
+2023,I-5,Southbound I-5 at I-90 (MP164),10:15,100
+2023,I-5,Southbound I-5 at I-90 (MP164),10:20,73
+2023,I-5,Southbound I-5 at I-90 (MP164),10:25,73
+2023,I-5,Southbound I-5 at I-90 (MP164),10:30,74
+2023,I-5,Southbound I-5 at I-90 (MP164),10:35,74
+2023,I-5,Southbound I-5 at I-90 (MP164),10:40,75
+2023,I-5,Southbound I-5 at I-90 (MP164),10:45,75
+2023,I-5,Southbound I-5 at I-90 (MP164),10:50,74
+2023,I-5,Southbound I-5 at I-90 (MP164),10:55,74
+2023,I-5,Southbound I-5 at I-90 (MP164),11:00,73
+2023,I-5,Southbound I-5 at I-90 (MP164),11:05,72
+2023,I-5,Southbound I-5 at I-90 (MP164),11:10,72
+2023,I-5,Southbound I-5 at I-90 (MP164),11:15,73
+2023,I-5,Southbound I-5 at I-90 (MP164),11:20,73
+2023,I-5,Southbound I-5 at I-90 (MP164),11:25,73
+2023,I-5,Southbound I-5 at I-90 (MP164),11:30,100
+2023,I-5,Southbound I-5 at I-90 (MP164),11:35,100
+2023,I-5,Southbound I-5 at I-90 (MP164),11:40,100
+2023,I-5,Southbound I-5 at I-90 (MP164),11:45,100
+2023,I-5,Southbound I-5 at I-90 (MP164),11:50,100
+2023,I-5,Southbound I-5 at I-90 (MP164),11:55,100
+2023,I-5,Southbound I-5 at I-90 (MP164),12:00,100
+2023,I-5,Southbound I-5 at I-90 (MP164),12:05,100
+2023,I-5,Southbound I-5 at I-90 (MP164),12:10,76
+2023,I-5,Southbound I-5 at I-90 (MP164),12:15,77
+2023,I-5,Southbound I-5 at I-90 (MP164),12:20,76
+2023,I-5,Southbound I-5 at I-90 (MP164),12:25,76
+2023,I-5,Southbound I-5 at I-90 (MP164),12:30,76
+2023,I-5,Southbound I-5 at I-90 (MP164),12:35,77
+2023,I-5,Southbound I-5 at I-90 (MP164),12:40,76
+2023,I-5,Southbound I-5 at I-90 (MP164),12:45,76
+2023,I-5,Southbound I-5 at I-90 (MP164),12:50,76
+2023,I-5,Southbound I-5 at I-90 (MP164),12:55,76
+2023,I-5,Southbound I-5 at I-90 (MP164),13:00,76
+2023,I-5,Southbound I-5 at I-90 (MP164),13:05,77
+2023,I-5,Southbound I-5 at I-90 (MP164),13:10,77
+2023,I-5,Southbound I-5 at I-90 (MP164),13:15,77
+2023,I-5,Southbound I-5 at I-90 (MP164),13:20,76
+2023,I-5,Southbound I-5 at I-90 (MP164),13:25,77
+2023,I-5,Southbound I-5 at I-90 (MP164),13:30,76
+2023,I-5,Southbound I-5 at I-90 (MP164),13:35,77
+2023,I-5,Southbound I-5 at I-90 (MP164),13:40,77
+2023,I-5,Southbound I-5 at I-90 (MP164),13:45,77
+2023,I-5,Southbound I-5 at I-90 (MP164),13:50,76
+2023,I-5,Southbound I-5 at I-90 (MP164),13:55,76
+2023,I-5,Southbound I-5 at I-90 (MP164),14:00,75
+2023,I-5,Southbound I-5 at I-90 (MP164),14:05,75
+2023,I-5,Southbound I-5 at I-90 (MP164),14:10,75
+2023,I-5,Southbound I-5 at I-90 (MP164),14:15,75
+2023,I-5,Southbound I-5 at I-90 (MP164),14:20,75
+2023,I-5,Southbound I-5 at I-90 (MP164),14:25,74
+2023,I-5,Southbound I-5 at I-90 (MP164),14:30,74
+2023,I-5,Southbound I-5 at I-90 (MP164),14:35,75
+2023,I-5,Southbound I-5 at I-90 (MP164),14:40,75
+2023,I-5,Southbound I-5 at I-90 (MP164),14:45,75
+2023,I-5,Southbound I-5 at I-90 (MP164),14:50,74
+2023,I-5,Southbound I-5 at I-90 (MP164),14:55,73
+2023,I-5,Southbound I-5 at I-90 (MP164),15:00,73
+2023,I-5,Southbound I-5 at I-90 (MP164),15:05,73
+2023,I-5,Southbound I-5 at I-90 (MP164),15:10,73
+2023,I-5,Southbound I-5 at I-90 (MP164),15:15,74
+2023,I-5,Southbound I-5 at I-90 (MP164),15:20,74
+2023,I-5,Southbound I-5 at I-90 (MP164),15:25,74
+2023,I-5,Southbound I-5 at I-90 (MP164),15:30,74
+2023,I-5,Southbound I-5 at I-90 (MP164),15:35,74
+2023,I-5,Southbound I-5 at I-90 (MP164),15:40,74
+2023,I-5,Southbound I-5 at I-90 (MP164),15:45,74
+2023,I-5,Southbound I-5 at I-90 (MP164),15:50,73
+2023,I-5,Southbound I-5 at I-90 (MP164),15:55,74
+2023,I-5,Southbound I-5 at I-90 (MP164),16:00,74
+2023,I-5,Southbound I-5 at I-90 (MP164),16:05,74
+2023,I-5,Southbound I-5 at I-90 (MP164),16:10,74
+2023,I-5,Southbound I-5 at I-90 (MP164),16:15,75
+2023,I-5,Southbound I-5 at I-90 (MP164),16:20,75
+2023,I-5,Southbound I-5 at I-90 (MP164),16:25,75
+2023,I-5,Southbound I-5 at I-90 (MP164),16:30,74
+2023,I-5,Southbound I-5 at I-90 (MP164),16:35,74
+2023,I-5,Southbound I-5 at I-90 (MP164),16:40,75
+2023,I-5,Southbound I-5 at I-90 (MP164),16:45,75
+2023,I-5,Southbound I-5 at I-90 (MP164),16:50,75
+2023,I-5,Southbound I-5 at I-90 (MP164),16:55,75
+2023,I-5,Southbound I-5 at I-90 (MP164),17:00,75
+2023,I-5,Southbound I-5 at I-90 (MP164),17:05,75
+2023,I-5,Southbound I-5 at I-90 (MP164),17:10,76
+2023,I-5,Southbound I-5 at I-90 (MP164),17:15,76
+2023,I-5,Southbound I-5 at I-90 (MP164),17:20,76
+2023,I-5,Southbound I-5 at I-90 (MP164),17:25,76
+2023,I-5,Southbound I-5 at I-90 (MP164),17:30,76
+2023,I-5,Southbound I-5 at I-90 (MP164),17:35,76
+2023,I-5,Southbound I-5 at I-90 (MP164),17:40,76
+2023,I-5,Southbound I-5 at I-90 (MP164),17:45,76
+2023,I-5,Southbound I-5 at I-90 (MP164),17:50,76
+2023,I-5,Southbound I-5 at I-90 (MP164),17:55,76
+2023,I-5,Southbound I-5 at I-90 (MP164),18:00,76
+2023,I-5,Southbound I-5 at I-90 (MP164),18:05,76
+2023,I-5,Southbound I-5 at I-90 (MP164),18:10,76
+2023,I-5,Southbound I-5 at I-90 (MP164),18:15,77
+2023,I-5,Southbound I-5 at I-90 (MP164),18:20,76
+2023,I-5,Southbound I-5 at I-90 (MP164),18:25,75
+2023,I-5,Southbound I-5 at I-90 (MP164),18:30,75
+2023,I-5,Southbound I-5 at I-90 (MP164),18:35,75
+2023,I-5,Southbound I-5 at I-90 (MP164),18:40,74
+2023,I-5,Southbound I-5 at I-90 (MP164),18:45,74
+2023,I-5,Southbound I-5 at I-90 (MP164),18:50,73
+2023,I-5,Southbound I-5 at I-90 (MP164),18:55,72
+2023,I-5,Southbound I-5 at I-90 (MP164),19:00,100
+2023,I-5,Southbound I-5 at I-90 (MP164),19:05,100
+2023,I-5,Southbound I-5 at I-90 (MP164),19:10,100
+2023,I-5,Southbound I-5 at I-90 (MP164),19:15,100
+2023,I-5,Southbound I-5 at I-90 (MP164),19:20,100
+2023,I-5,Southbound I-5 at I-90 (MP164),19:25,100
+2023,I-5,Southbound I-5 at I-90 (MP164),19:30,100
+2023,I-5,Southbound I-5 at I-90 (MP164),19:35,100
+2023,I-5,Southbound I-5 at I-90 (MP164),19:40,100
+2023,I-5,Southbound I-5 at I-90 (MP164),19:45,100
+2023,I-5,Southbound I-5 at I-90 (MP164),19:50,100
+2023,I-5,Southbound I-5 at I-90 (MP164),19:55,100
+2023,I-5,Southbound I-5 at I-90 (MP164),20:00,100
+2023,I-5,Southbound I-5 at I-90 (MP164),20:05,100
+2023,I-5,Southbound I-5 at I-90 (MP164),20:10,100
+2023,I-5,Southbound I-5 at I-90 (MP164),20:15,100
+2023,I-5,Southbound I-5 at I-90 (MP164),20:20,100
+2023,I-5,Southbound I-5 at I-90 (MP164),20:25,100
+2023,I-5,Southbound I-5 at I-90 (MP164),20:30,100
+2023,I-5,Southbound I-5 at I-90 (MP164),20:35,100
+2023,I-5,Southbound I-5 at I-90 (MP164),20:40,100
+2023,I-5,Southbound I-5 at I-90 (MP164),20:45,100
+2023,I-5,Southbound I-5 at I-90 (MP164),20:50,100
+2023,I-5,Southbound I-5 at I-90 (MP164),20:55,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),05:00,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),05:05,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),05:10,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),05:15,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),05:20,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),05:25,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),05:30,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),05:35,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),05:40,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),05:45,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),05:50,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),05:55,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),06:00,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),06:05,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),06:10,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),06:15,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),06:20,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),06:25,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),06:30,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),06:35,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),06:40,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),06:45,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),06:50,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),06:55,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),07:00,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),07:05,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),07:10,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),07:15,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),07:20,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),07:25,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),07:30,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),07:35,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),07:40,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),07:45,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),07:50,90
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),07:55,87
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),08:00,85
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),08:05,85
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),08:10,87
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),08:15,88
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),08:20,89
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),08:25,89
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),08:30,89
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),08:35,89
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),08:40,90
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),08:45,89
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),08:50,88
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),08:55,86
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),09:00,84
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),09:05,84
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),09:10,84
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),09:15,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),09:20,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),09:25,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),09:30,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),09:35,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),09:40,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),09:45,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),09:50,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),09:55,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),10:00,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),10:05,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),10:10,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),10:15,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),10:20,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),10:25,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),10:30,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),10:35,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),10:40,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),10:45,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),10:50,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),10:55,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),11:00,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),11:05,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),11:10,98
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),11:15,97
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),11:20,96
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),11:25,95
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),11:30,95
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),11:35,94
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),11:40,94
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),11:45,93
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),11:50,93
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),11:55,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),12:00,91
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),12:05,91
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),12:10,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),12:15,91
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),12:20,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),12:25,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),12:30,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),12:35,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),12:40,93
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),12:45,91
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),12:50,90
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),12:55,90
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),13:00,89
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),13:05,90
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),13:10,90
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),13:15,91
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),13:20,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),13:25,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),13:30,93
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),13:35,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),13:40,93
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),13:45,94
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),13:50,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),13:55,90
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),14:00,89
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),14:05,91
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),14:10,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),14:15,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),14:20,93
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),14:25,93
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),14:30,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),14:35,92
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),14:40,93
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),14:45,91
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),14:50,89
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),14:55,86
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),15:00,86
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),15:05,87
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),15:10,90
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),15:15,89
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),15:20,89
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),15:25,87
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),15:30,86
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),15:35,86
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),15:40,86
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),15:45,85
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),15:50,84
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),15:55,83
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),16:00,83
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),16:05,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),16:10,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),16:15,83
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),16:20,83
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),16:25,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),16:30,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),16:35,81
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),16:40,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),16:45,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),16:50,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),16:55,81
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),17:00,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),17:05,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),17:10,83
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),17:15,84
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),17:20,83
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),17:25,83
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),17:30,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),17:35,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),17:40,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),17:45,83
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),17:50,81
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),17:55,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),18:00,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),18:05,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),18:10,82
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),18:15,83
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),18:20,84
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),18:25,83
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),18:30,84
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),18:35,83
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),18:40,80
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),18:45,79
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),18:50,77
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),18:55,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),19:00,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),19:05,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),19:10,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),19:15,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),19:20,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),19:25,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),19:30,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),19:35,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),19:40,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),19:45,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),19:50,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),19:55,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),20:00,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),20:05,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),20:10,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),20:15,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),20:20,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),20:25,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),20:30,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),20:35,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),20:40,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),20:45,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),20:50,100
+2023,I-5,Southbound I-5 at NE 103rd Street (MP172),20:55,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),05:00,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),05:05,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),05:10,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),05:15,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),05:20,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),05:25,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),05:30,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),05:35,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),05:40,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),05:45,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),05:50,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),05:55,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),06:00,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),06:05,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),06:10,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),06:15,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),06:20,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),06:25,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),06:30,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),06:35,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),06:40,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),06:45,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),06:50,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),06:55,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),07:00,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),07:05,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),07:10,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),07:15,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),07:20,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),07:25,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),07:30,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),07:35,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),07:40,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),07:45,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),07:50,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),07:55,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),08:00,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),08:05,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),08:10,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),08:15,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),08:20,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),08:25,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),08:30,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),08:35,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),08:40,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),08:45,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),08:50,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),08:55,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),09:00,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),09:05,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),09:10,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),09:15,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),09:20,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),09:25,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),09:30,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),09:35,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),09:40,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),09:45,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),09:50,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),09:55,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),10:00,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),10:05,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),10:10,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),10:15,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),10:20,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),10:25,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),10:30,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),10:35,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),10:40,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),10:45,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),10:50,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),10:55,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),11:00,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),11:05,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),11:10,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),11:15,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),11:20,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),11:25,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),11:30,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),11:35,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),11:40,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),11:45,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),11:50,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),11:55,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),12:00,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),12:05,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),12:10,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),12:15,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),12:20,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),12:25,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),12:30,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),12:35,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),12:40,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),12:45,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),12:50,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),12:55,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),13:00,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),13:05,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),13:10,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),13:15,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),13:20,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),13:25,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),13:30,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),13:35,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),13:40,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),13:45,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),13:50,93
+2023,I-5,Southbound I-5 at S 188th Street (MP153),13:55,90
+2023,I-5,Southbound I-5 at S 188th Street (MP153),14:00,89
+2023,I-5,Southbound I-5 at S 188th Street (MP153),14:05,91
+2023,I-5,Southbound I-5 at S 188th Street (MP153),14:10,92
+2023,I-5,Southbound I-5 at S 188th Street (MP153),14:15,90
+2023,I-5,Southbound I-5 at S 188th Street (MP153),14:20,86
+2023,I-5,Southbound I-5 at S 188th Street (MP153),14:25,85
+2023,I-5,Southbound I-5 at S 188th Street (MP153),14:30,84
+2023,I-5,Southbound I-5 at S 188th Street (MP153),14:35,84
+2023,I-5,Southbound I-5 at S 188th Street (MP153),14:40,83
+2023,I-5,Southbound I-5 at S 188th Street (MP153),14:45,83
+2023,I-5,Southbound I-5 at S 188th Street (MP153),14:50,82
+2023,I-5,Southbound I-5 at S 188th Street (MP153),14:55,81
+2023,I-5,Southbound I-5 at S 188th Street (MP153),15:00,79
+2023,I-5,Southbound I-5 at S 188th Street (MP153),15:05,79
+2023,I-5,Southbound I-5 at S 188th Street (MP153),15:10,78
+2023,I-5,Southbound I-5 at S 188th Street (MP153),15:15,77
+2023,I-5,Southbound I-5 at S 188th Street (MP153),15:20,77
+2023,I-5,Southbound I-5 at S 188th Street (MP153),15:25,77
+2023,I-5,Southbound I-5 at S 188th Street (MP153),15:30,76
+2023,I-5,Southbound I-5 at S 188th Street (MP153),15:35,76
+2023,I-5,Southbound I-5 at S 188th Street (MP153),15:40,76
+2023,I-5,Southbound I-5 at S 188th Street (MP153),15:45,75
+2023,I-5,Southbound I-5 at S 188th Street (MP153),15:50,75
+2023,I-5,Southbound I-5 at S 188th Street (MP153),15:55,75
+2023,I-5,Southbound I-5 at S 188th Street (MP153),16:00,74
+2023,I-5,Southbound I-5 at S 188th Street (MP153),16:05,74
+2023,I-5,Southbound I-5 at S 188th Street (MP153),16:10,74
+2023,I-5,Southbound I-5 at S 188th Street (MP153),16:15,74
+2023,I-5,Southbound I-5 at S 188th Street (MP153),16:20,74
+2023,I-5,Southbound I-5 at S 188th Street (MP153),16:25,75
+2023,I-5,Southbound I-5 at S 188th Street (MP153),16:30,74
+2023,I-5,Southbound I-5 at S 188th Street (MP153),16:35,74
+2023,I-5,Southbound I-5 at S 188th Street (MP153),16:40,75
+2023,I-5,Southbound I-5 at S 188th Street (MP153),16:45,75
+2023,I-5,Southbound I-5 at S 188th Street (MP153),16:50,75
+2023,I-5,Southbound I-5 at S 188th Street (MP153),16:55,76
+2023,I-5,Southbound I-5 at S 188th Street (MP153),17:00,75
+2023,I-5,Southbound I-5 at S 188th Street (MP153),17:05,76
+2023,I-5,Southbound I-5 at S 188th Street (MP153),17:10,76
+2023,I-5,Southbound I-5 at S 188th Street (MP153),17:15,76
+2023,I-5,Southbound I-5 at S 188th Street (MP153),17:20,76
+2023,I-5,Southbound I-5 at S 188th Street (MP153),17:25,76
+2023,I-5,Southbound I-5 at S 188th Street (MP153),17:30,76
+2023,I-5,Southbound I-5 at S 188th Street (MP153),17:35,76
+2023,I-5,Southbound I-5 at S 188th Street (MP153),17:40,77
+2023,I-5,Southbound I-5 at S 188th Street (MP153),17:45,77
+2023,I-5,Southbound I-5 at S 188th Street (MP153),17:50,77
+2023,I-5,Southbound I-5 at S 188th Street (MP153),17:55,77
+2023,I-5,Southbound I-5 at S 188th Street (MP153),18:00,77
+2023,I-5,Southbound I-5 at S 188th Street (MP153),18:05,77
+2023,I-5,Southbound I-5 at S 188th Street (MP153),18:10,79
+2023,I-5,Southbound I-5 at S 188th Street (MP153),18:15,79
+2023,I-5,Southbound I-5 at S 188th Street (MP153),18:20,79
+2023,I-5,Southbound I-5 at S 188th Street (MP153),18:25,78
+2023,I-5,Southbound I-5 at S 188th Street (MP153),18:30,78
+2023,I-5,Southbound I-5 at S 188th Street (MP153),18:35,77
+2023,I-5,Southbound I-5 at S 188th Street (MP153),18:40,76
+2023,I-5,Southbound I-5 at S 188th Street (MP153),18:45,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),18:50,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),18:55,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),19:00,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),19:05,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),19:10,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),19:15,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),19:20,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),19:25,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),19:30,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),19:35,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),19:40,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),19:45,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),19:50,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),19:55,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),20:00,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),20:05,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),20:10,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),20:15,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),20:20,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),20:25,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),20:30,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),20:35,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),20:40,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),20:45,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),20:50,100
+2023,I-5,Southbound I-5 at S 188th Street (MP153),20:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),05:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),05:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),05:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),05:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),05:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),05:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),05:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),05:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),05:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),05:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),05:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),05:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),06:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),06:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),06:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),06:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),06:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),06:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),06:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),06:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),06:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),06:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),06:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),06:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),07:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),07:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),07:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),07:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),07:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),07:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),07:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),07:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),07:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),07:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),07:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),07:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),08:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),08:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),08:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),08:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),08:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),08:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),08:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),08:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),08:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),08:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),08:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),08:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),09:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),09:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),09:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),09:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),09:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),09:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),09:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),09:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),09:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),09:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),09:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),09:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),10:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),10:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),10:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),10:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),10:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),10:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),10:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),10:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),10:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),10:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),10:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),10:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),11:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),11:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),11:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),11:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),11:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),11:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),11:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),11:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),11:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),11:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),11:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),11:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),12:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),12:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),12:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),12:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),12:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),12:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),12:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),12:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),12:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),12:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),12:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),12:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),13:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),13:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),13:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),13:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),13:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),13:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),13:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),13:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),13:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),13:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),13:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),13:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),14:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),14:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),14:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),14:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),14:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),14:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),14:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),14:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),14:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),14:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),14:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),14:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),15:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),15:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),15:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),15:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),15:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),15:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),15:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),15:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),15:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),15:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),15:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),15:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),16:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),16:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),16:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),16:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),16:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),16:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),16:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),16:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),16:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),16:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),16:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),16:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),17:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),17:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),17:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),17:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),17:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),17:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),17:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),17:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),17:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),17:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),17:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),17:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),18:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),18:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),18:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),18:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),18:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),18:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),18:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),18:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),18:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),18:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),18:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),18:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),19:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),19:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),19:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),19:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),19:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),19:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),19:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),19:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),19:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),19:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),19:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),19:55,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),20:00,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),20:05,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),20:10,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),20:15,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),20:20,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),20:25,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),20:30,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),20:35,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),20:40,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),20:45,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),20:50,100
+2023,I-90,Westbound I-90 at SR 900 (MP16.5),20:55,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),05:00,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),05:05,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),05:10,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),05:15,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),05:20,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),05:25,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),05:30,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),05:35,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),05:40,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),05:45,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),05:50,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),05:55,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),06:00,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),06:05,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),06:10,80
+2024,I-405,Southbound I-405 at SR 169 (MP4),06:15,83
+2024,I-405,Southbound I-405 at SR 169 (MP4),06:20,83
+2024,I-405,Southbound I-405 at SR 169 (MP4),06:25,83
+2024,I-405,Southbound I-405 at SR 169 (MP4),06:30,85
+2024,I-405,Southbound I-405 at SR 169 (MP4),06:35,87
+2024,I-405,Southbound I-405 at SR 169 (MP4),06:40,88
+2024,I-405,Southbound I-405 at SR 169 (MP4),06:45,90
+2024,I-405,Southbound I-405 at SR 169 (MP4),06:50,88
+2024,I-405,Southbound I-405 at SR 169 (MP4),06:55,86
+2024,I-405,Southbound I-405 at SR 169 (MP4),07:00,85
+2024,I-405,Southbound I-405 at SR 169 (MP4),07:05,86
+2024,I-405,Southbound I-405 at SR 169 (MP4),07:10,88
+2024,I-405,Southbound I-405 at SR 169 (MP4),07:15,90
+2024,I-405,Southbound I-405 at SR 169 (MP4),07:20,90
+2024,I-405,Southbound I-405 at SR 169 (MP4),07:25,90
+2024,I-405,Southbound I-405 at SR 169 (MP4),07:30,88
+2024,I-405,Southbound I-405 at SR 169 (MP4),07:35,89
+2024,I-405,Southbound I-405 at SR 169 (MP4),07:40,89
+2024,I-405,Southbound I-405 at SR 169 (MP4),07:45,88
+2024,I-405,Southbound I-405 at SR 169 (MP4),07:50,88
+2024,I-405,Southbound I-405 at SR 169 (MP4),07:55,86
+2024,I-405,Southbound I-405 at SR 169 (MP4),08:00,85
+2024,I-405,Southbound I-405 at SR 169 (MP4),08:05,84
+2024,I-405,Southbound I-405 at SR 169 (MP4),08:10,86
+2024,I-405,Southbound I-405 at SR 169 (MP4),08:15,86
+2024,I-405,Southbound I-405 at SR 169 (MP4),08:20,86
+2024,I-405,Southbound I-405 at SR 169 (MP4),08:25,86
+2024,I-405,Southbound I-405 at SR 169 (MP4),08:30,86
+2024,I-405,Southbound I-405 at SR 169 (MP4),08:35,87
+2024,I-405,Southbound I-405 at SR 169 (MP4),08:40,87
+2024,I-405,Southbound I-405 at SR 169 (MP4),08:45,87
+2024,I-405,Southbound I-405 at SR 169 (MP4),08:50,86
+2024,I-405,Southbound I-405 at SR 169 (MP4),08:55,85
+2024,I-405,Southbound I-405 at SR 169 (MP4),09:00,84
+2024,I-405,Southbound I-405 at SR 169 (MP4),09:05,82
+2024,I-405,Southbound I-405 at SR 169 (MP4),09:10,84
+2024,I-405,Southbound I-405 at SR 169 (MP4),09:15,84
+2024,I-405,Southbound I-405 at SR 169 (MP4),09:20,85
+2024,I-405,Southbound I-405 at SR 169 (MP4),09:25,86
+2024,I-405,Southbound I-405 at SR 169 (MP4),09:30,86
+2024,I-405,Southbound I-405 at SR 169 (MP4),09:35,86
+2024,I-405,Southbound I-405 at SR 169 (MP4),09:40,86
+2024,I-405,Southbound I-405 at SR 169 (MP4),09:45,87
+2024,I-405,Southbound I-405 at SR 169 (MP4),09:50,86
+2024,I-405,Southbound I-405 at SR 169 (MP4),09:55,85
+2024,I-405,Southbound I-405 at SR 169 (MP4),10:00,85
+2024,I-405,Southbound I-405 at SR 169 (MP4),10:05,85
+2024,I-405,Southbound I-405 at SR 169 (MP4),10:10,88
+2024,I-405,Southbound I-405 at SR 169 (MP4),10:15,88
+2024,I-405,Southbound I-405 at SR 169 (MP4),10:20,88
+2024,I-405,Southbound I-405 at SR 169 (MP4),10:25,89
+2024,I-405,Southbound I-405 at SR 169 (MP4),10:30,89
+2024,I-405,Southbound I-405 at SR 169 (MP4),10:35,90
+2024,I-405,Southbound I-405 at SR 169 (MP4),10:40,91
+2024,I-405,Southbound I-405 at SR 169 (MP4),10:45,90
+2024,I-405,Southbound I-405 at SR 169 (MP4),10:50,90
+2024,I-405,Southbound I-405 at SR 169 (MP4),10:55,89
+2024,I-405,Southbound I-405 at SR 169 (MP4),11:00,88
+2024,I-405,Southbound I-405 at SR 169 (MP4),11:05,89
+2024,I-405,Southbound I-405 at SR 169 (MP4),11:10,90
+2024,I-405,Southbound I-405 at SR 169 (MP4),11:15,91
+2024,I-405,Southbound I-405 at SR 169 (MP4),11:20,90
+2024,I-405,Southbound I-405 at SR 169 (MP4),11:25,91
+2024,I-405,Southbound I-405 at SR 169 (MP4),11:30,91
+2024,I-405,Southbound I-405 at SR 169 (MP4),11:35,91
+2024,I-405,Southbound I-405 at SR 169 (MP4),11:40,93
+2024,I-405,Southbound I-405 at SR 169 (MP4),11:45,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),11:50,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),11:55,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),12:00,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),12:05,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),12:10,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),12:15,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),12:20,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),12:25,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),12:30,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),12:35,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),12:40,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),12:45,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),12:50,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),12:55,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),13:00,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),13:05,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),13:10,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),13:15,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),13:20,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),13:25,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),13:30,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),13:35,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),13:40,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),13:45,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),13:50,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),13:55,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),14:00,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),14:05,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),14:10,96
+2024,I-405,Southbound I-405 at SR 169 (MP4),14:15,96
+2024,I-405,Southbound I-405 at SR 169 (MP4),14:20,97
+2024,I-405,Southbound I-405 at SR 169 (MP4),14:25,96
+2024,I-405,Southbound I-405 at SR 169 (MP4),14:30,96
+2024,I-405,Southbound I-405 at SR 169 (MP4),14:35,97
+2024,I-405,Southbound I-405 at SR 169 (MP4),14:40,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),14:45,97
+2024,I-405,Southbound I-405 at SR 169 (MP4),14:50,97
+2024,I-405,Southbound I-405 at SR 169 (MP4),14:55,96
+2024,I-405,Southbound I-405 at SR 169 (MP4),15:00,96
+2024,I-405,Southbound I-405 at SR 169 (MP4),15:05,95
+2024,I-405,Southbound I-405 at SR 169 (MP4),15:10,97
+2024,I-405,Southbound I-405 at SR 169 (MP4),15:15,97
+2024,I-405,Southbound I-405 at SR 169 (MP4),15:20,96
+2024,I-405,Southbound I-405 at SR 169 (MP4),15:25,96
+2024,I-405,Southbound I-405 at SR 169 (MP4),15:30,95
+2024,I-405,Southbound I-405 at SR 169 (MP4),15:35,95
+2024,I-405,Southbound I-405 at SR 169 (MP4),15:40,97
+2024,I-405,Southbound I-405 at SR 169 (MP4),15:45,96
+2024,I-405,Southbound I-405 at SR 169 (MP4),15:50,95
+2024,I-405,Southbound I-405 at SR 169 (MP4),15:55,94
+2024,I-405,Southbound I-405 at SR 169 (MP4),16:00,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),16:05,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),16:10,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),16:15,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),16:20,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),16:25,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),16:30,95
+2024,I-405,Southbound I-405 at SR 169 (MP4),16:35,95
+2024,I-405,Southbound I-405 at SR 169 (MP4),16:40,96
+2024,I-405,Southbound I-405 at SR 169 (MP4),16:45,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),16:50,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),16:55,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),17:00,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),17:05,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),17:10,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),17:15,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),17:20,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),17:25,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),17:30,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),17:35,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),17:40,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),17:45,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),17:50,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),17:55,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),18:00,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),18:05,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),18:10,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),18:15,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),18:20,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),18:25,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),18:30,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),18:35,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),18:40,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),18:45,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),18:50,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),18:55,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),19:00,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),19:05,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),19:10,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),19:15,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),19:20,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),19:25,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),19:30,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),19:35,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),19:40,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),19:45,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),19:50,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),19:55,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),20:00,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),20:05,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),20:10,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),20:15,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),20:20,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),20:25,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),20:30,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),20:35,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),20:40,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),20:45,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),20:50,100
+2024,I-405,Southbound I-405 at SR 169 (MP4),20:55,100
+2024,I-5,Southbound I-5 at I-90 (MP164),05:00,100
+2024,I-5,Southbound I-5 at I-90 (MP164),05:05,100
+2024,I-5,Southbound I-5 at I-90 (MP164),05:10,100
+2024,I-5,Southbound I-5 at I-90 (MP164),05:15,100
+2024,I-5,Southbound I-5 at I-90 (MP164),05:20,100
+2024,I-5,Southbound I-5 at I-90 (MP164),05:25,100
+2024,I-5,Southbound I-5 at I-90 (MP164),05:30,100
+2024,I-5,Southbound I-5 at I-90 (MP164),05:35,100
+2024,I-5,Southbound I-5 at I-90 (MP164),05:40,100
+2024,I-5,Southbound I-5 at I-90 (MP164),05:45,100
+2024,I-5,Southbound I-5 at I-90 (MP164),05:50,100
+2024,I-5,Southbound I-5 at I-90 (MP164),05:55,100
+2024,I-5,Southbound I-5 at I-90 (MP164),06:00,100
+2024,I-5,Southbound I-5 at I-90 (MP164),06:05,100
+2024,I-5,Southbound I-5 at I-90 (MP164),06:10,100
+2024,I-5,Southbound I-5 at I-90 (MP164),06:15,100
+2024,I-5,Southbound I-5 at I-90 (MP164),06:20,100
+2024,I-5,Southbound I-5 at I-90 (MP164),06:25,100
+2024,I-5,Southbound I-5 at I-90 (MP164),06:30,100
+2024,I-5,Southbound I-5 at I-90 (MP164),06:35,100
+2024,I-5,Southbound I-5 at I-90 (MP164),06:40,100
+2024,I-5,Southbound I-5 at I-90 (MP164),06:45,100
+2024,I-5,Southbound I-5 at I-90 (MP164),06:50,100
+2024,I-5,Southbound I-5 at I-90 (MP164),06:55,100
+2024,I-5,Southbound I-5 at I-90 (MP164),07:00,100
+2024,I-5,Southbound I-5 at I-90 (MP164),07:05,100
+2024,I-5,Southbound I-5 at I-90 (MP164),07:10,100
+2024,I-5,Southbound I-5 at I-90 (MP164),07:15,100
+2024,I-5,Southbound I-5 at I-90 (MP164),07:20,100
+2024,I-5,Southbound I-5 at I-90 (MP164),07:25,100
+2024,I-5,Southbound I-5 at I-90 (MP164),07:30,100
+2024,I-5,Southbound I-5 at I-90 (MP164),07:35,100
+2024,I-5,Southbound I-5 at I-90 (MP164),07:40,100
+2024,I-5,Southbound I-5 at I-90 (MP164),07:45,100
+2024,I-5,Southbound I-5 at I-90 (MP164),07:50,100
+2024,I-5,Southbound I-5 at I-90 (MP164),07:55,100
+2024,I-5,Southbound I-5 at I-90 (MP164),08:00,100
+2024,I-5,Southbound I-5 at I-90 (MP164),08:05,100
+2024,I-5,Southbound I-5 at I-90 (MP164),08:10,100
+2024,I-5,Southbound I-5 at I-90 (MP164),08:15,100
+2024,I-5,Southbound I-5 at I-90 (MP164),08:20,100
+2024,I-5,Southbound I-5 at I-90 (MP164),08:25,100
+2024,I-5,Southbound I-5 at I-90 (MP164),08:30,100
+2024,I-5,Southbound I-5 at I-90 (MP164),08:35,100
+2024,I-5,Southbound I-5 at I-90 (MP164),08:40,100
+2024,I-5,Southbound I-5 at I-90 (MP164),08:45,100
+2024,I-5,Southbound I-5 at I-90 (MP164),08:50,100
+2024,I-5,Southbound I-5 at I-90 (MP164),08:55,100
+2024,I-5,Southbound I-5 at I-90 (MP164),09:00,100
+2024,I-5,Southbound I-5 at I-90 (MP164),09:05,100
+2024,I-5,Southbound I-5 at I-90 (MP164),09:10,100
+2024,I-5,Southbound I-5 at I-90 (MP164),09:15,100
+2024,I-5,Southbound I-5 at I-90 (MP164),09:20,100
+2024,I-5,Southbound I-5 at I-90 (MP164),09:25,100
+2024,I-5,Southbound I-5 at I-90 (MP164),09:30,100
+2024,I-5,Southbound I-5 at I-90 (MP164),09:35,100
+2024,I-5,Southbound I-5 at I-90 (MP164),09:40,100
+2024,I-5,Southbound I-5 at I-90 (MP164),09:45,100
+2024,I-5,Southbound I-5 at I-90 (MP164),09:50,100
+2024,I-5,Southbound I-5 at I-90 (MP164),09:55,100
+2024,I-5,Southbound I-5 at I-90 (MP164),10:00,100
+2024,I-5,Southbound I-5 at I-90 (MP164),10:05,100
+2024,I-5,Southbound I-5 at I-90 (MP164),10:10,100
+2024,I-5,Southbound I-5 at I-90 (MP164),10:15,100
+2024,I-5,Southbound I-5 at I-90 (MP164),10:20,100
+2024,I-5,Southbound I-5 at I-90 (MP164),10:25,100
+2024,I-5,Southbound I-5 at I-90 (MP164),10:30,100
+2024,I-5,Southbound I-5 at I-90 (MP164),10:35,100
+2024,I-5,Southbound I-5 at I-90 (MP164),10:40,100
+2024,I-5,Southbound I-5 at I-90 (MP164),10:45,100
+2024,I-5,Southbound I-5 at I-90 (MP164),10:50,100
+2024,I-5,Southbound I-5 at I-90 (MP164),10:55,100
+2024,I-5,Southbound I-5 at I-90 (MP164),11:00,100
+2024,I-5,Southbound I-5 at I-90 (MP164),11:05,100
+2024,I-5,Southbound I-5 at I-90 (MP164),11:10,100
+2024,I-5,Southbound I-5 at I-90 (MP164),11:15,100
+2024,I-5,Southbound I-5 at I-90 (MP164),11:20,100
+2024,I-5,Southbound I-5 at I-90 (MP164),11:25,100
+2024,I-5,Southbound I-5 at I-90 (MP164),11:30,100
+2024,I-5,Southbound I-5 at I-90 (MP164),11:35,100
+2024,I-5,Southbound I-5 at I-90 (MP164),11:40,100
+2024,I-5,Southbound I-5 at I-90 (MP164),11:45,100
+2024,I-5,Southbound I-5 at I-90 (MP164),11:50,100
+2024,I-5,Southbound I-5 at I-90 (MP164),11:55,100
+2024,I-5,Southbound I-5 at I-90 (MP164),12:00,100
+2024,I-5,Southbound I-5 at I-90 (MP164),12:05,100
+2024,I-5,Southbound I-5 at I-90 (MP164),12:10,100
+2024,I-5,Southbound I-5 at I-90 (MP164),12:15,100
+2024,I-5,Southbound I-5 at I-90 (MP164),12:20,100
+2024,I-5,Southbound I-5 at I-90 (MP164),12:25,100
+2024,I-5,Southbound I-5 at I-90 (MP164),12:30,100
+2024,I-5,Southbound I-5 at I-90 (MP164),12:35,100
+2024,I-5,Southbound I-5 at I-90 (MP164),12:40,100
+2024,I-5,Southbound I-5 at I-90 (MP164),12:45,100
+2024,I-5,Southbound I-5 at I-90 (MP164),12:50,100
+2024,I-5,Southbound I-5 at I-90 (MP164),12:55,100
+2024,I-5,Southbound I-5 at I-90 (MP164),13:00,61
+2024,I-5,Southbound I-5 at I-90 (MP164),13:05,62
+2024,I-5,Southbound I-5 at I-90 (MP164),13:10,62
+2024,I-5,Southbound I-5 at I-90 (MP164),13:15,62
+2024,I-5,Southbound I-5 at I-90 (MP164),13:20,62
+2024,I-5,Southbound I-5 at I-90 (MP164),13:25,61
+2024,I-5,Southbound I-5 at I-90 (MP164),13:30,60
+2024,I-5,Southbound I-5 at I-90 (MP164),13:35,61
+2024,I-5,Southbound I-5 at I-90 (MP164),13:40,61
+2024,I-5,Southbound I-5 at I-90 (MP164),13:45,61
+2024,I-5,Southbound I-5 at I-90 (MP164),13:50,61
+2024,I-5,Southbound I-5 at I-90 (MP164),13:55,61
+2024,I-5,Southbound I-5 at I-90 (MP164),14:00,60
+2024,I-5,Southbound I-5 at I-90 (MP164),14:05,61
+2024,I-5,Southbound I-5 at I-90 (MP164),14:10,61
+2024,I-5,Southbound I-5 at I-90 (MP164),14:15,61
+2024,I-5,Southbound I-5 at I-90 (MP164),14:20,61
+2024,I-5,Southbound I-5 at I-90 (MP164),14:25,61
+2024,I-5,Southbound I-5 at I-90 (MP164),14:30,60
+2024,I-5,Southbound I-5 at I-90 (MP164),14:35,60
+2024,I-5,Southbound I-5 at I-90 (MP164),14:40,61
+2024,I-5,Southbound I-5 at I-90 (MP164),14:45,61
+2024,I-5,Southbound I-5 at I-90 (MP164),14:50,61
+2024,I-5,Southbound I-5 at I-90 (MP164),14:55,60
+2024,I-5,Southbound I-5 at I-90 (MP164),15:00,60
+2024,I-5,Southbound I-5 at I-90 (MP164),15:05,60
+2024,I-5,Southbound I-5 at I-90 (MP164),15:10,60
+2024,I-5,Southbound I-5 at I-90 (MP164),15:15,60
+2024,I-5,Southbound I-5 at I-90 (MP164),15:20,60
+2024,I-5,Southbound I-5 at I-90 (MP164),15:25,61
+2024,I-5,Southbound I-5 at I-90 (MP164),15:30,60
+2024,I-5,Southbound I-5 at I-90 (MP164),15:35,60
+2024,I-5,Southbound I-5 at I-90 (MP164),15:40,61
+2024,I-5,Southbound I-5 at I-90 (MP164),15:45,61
+2024,I-5,Southbound I-5 at I-90 (MP164),15:50,60
+2024,I-5,Southbound I-5 at I-90 (MP164),15:55,60
+2024,I-5,Southbound I-5 at I-90 (MP164),16:00,60
+2024,I-5,Southbound I-5 at I-90 (MP164),16:05,60
+2024,I-5,Southbound I-5 at I-90 (MP164),16:10,60
+2024,I-5,Southbound I-5 at I-90 (MP164),16:15,60
+2024,I-5,Southbound I-5 at I-90 (MP164),16:20,60
+2024,I-5,Southbound I-5 at I-90 (MP164),16:25,60
+2024,I-5,Southbound I-5 at I-90 (MP164),16:30,60
+2024,I-5,Southbound I-5 at I-90 (MP164),16:35,60
+2024,I-5,Southbound I-5 at I-90 (MP164),16:40,60
+2024,I-5,Southbound I-5 at I-90 (MP164),16:45,60
+2024,I-5,Southbound I-5 at I-90 (MP164),16:50,60
+2024,I-5,Southbound I-5 at I-90 (MP164),16:55,60
+2024,I-5,Southbound I-5 at I-90 (MP164),17:00,61
+2024,I-5,Southbound I-5 at I-90 (MP164),17:05,60
+2024,I-5,Southbound I-5 at I-90 (MP164),17:10,61
+2024,I-5,Southbound I-5 at I-90 (MP164),17:15,61
+2024,I-5,Southbound I-5 at I-90 (MP164),17:20,61
+2024,I-5,Southbound I-5 at I-90 (MP164),17:25,61
+2024,I-5,Southbound I-5 at I-90 (MP164),17:30,61
+2024,I-5,Southbound I-5 at I-90 (MP164),17:35,61
+2024,I-5,Southbound I-5 at I-90 (MP164),17:40,61
+2024,I-5,Southbound I-5 at I-90 (MP164),17:45,60
+2024,I-5,Southbound I-5 at I-90 (MP164),17:50,60
+2024,I-5,Southbound I-5 at I-90 (MP164),17:55,61
+2024,I-5,Southbound I-5 at I-90 (MP164),18:00,60
+2024,I-5,Southbound I-5 at I-90 (MP164),18:05,60
+2024,I-5,Southbound I-5 at I-90 (MP164),18:10,60
+2024,I-5,Southbound I-5 at I-90 (MP164),18:15,60
+2024,I-5,Southbound I-5 at I-90 (MP164),18:20,61
+2024,I-5,Southbound I-5 at I-90 (MP164),18:25,60
+2024,I-5,Southbound I-5 at I-90 (MP164),18:30,100
+2024,I-5,Southbound I-5 at I-90 (MP164),18:35,100
+2024,I-5,Southbound I-5 at I-90 (MP164),18:40,100
+2024,I-5,Southbound I-5 at I-90 (MP164),18:45,100
+2024,I-5,Southbound I-5 at I-90 (MP164),18:50,100
+2024,I-5,Southbound I-5 at I-90 (MP164),18:55,100
+2024,I-5,Southbound I-5 at I-90 (MP164),19:00,100
+2024,I-5,Southbound I-5 at I-90 (MP164),19:05,100
+2024,I-5,Southbound I-5 at I-90 (MP164),19:10,100
+2024,I-5,Southbound I-5 at I-90 (MP164),19:15,100
+2024,I-5,Southbound I-5 at I-90 (MP164),19:20,100
+2024,I-5,Southbound I-5 at I-90 (MP164),19:25,100
+2024,I-5,Southbound I-5 at I-90 (MP164),19:30,100
+2024,I-5,Southbound I-5 at I-90 (MP164),19:35,100
+2024,I-5,Southbound I-5 at I-90 (MP164),19:40,100
+2024,I-5,Southbound I-5 at I-90 (MP164),19:45,100
+2024,I-5,Southbound I-5 at I-90 (MP164),19:50,100
+2024,I-5,Southbound I-5 at I-90 (MP164),19:55,100
+2024,I-5,Southbound I-5 at I-90 (MP164),20:00,100
+2024,I-5,Southbound I-5 at I-90 (MP164),20:05,100
+2024,I-5,Southbound I-5 at I-90 (MP164),20:10,100
+2024,I-5,Southbound I-5 at I-90 (MP164),20:15,100
+2024,I-5,Southbound I-5 at I-90 (MP164),20:20,100
+2024,I-5,Southbound I-5 at I-90 (MP164),20:25,100
+2024,I-5,Southbound I-5 at I-90 (MP164),20:30,100
+2024,I-5,Southbound I-5 at I-90 (MP164),20:35,100
+2024,I-5,Southbound I-5 at I-90 (MP164),20:40,100
+2024,I-5,Southbound I-5 at I-90 (MP164),20:45,100
+2024,I-5,Southbound I-5 at I-90 (MP164),20:50,100
+2024,I-5,Southbound I-5 at I-90 (MP164),20:55,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),05:00,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),05:05,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),05:10,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),05:15,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),05:20,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),05:25,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),05:30,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),05:35,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),05:40,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),05:45,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),05:50,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),05:55,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),06:00,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),06:05,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),06:10,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),06:15,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),06:20,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),06:25,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),06:30,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),06:35,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),06:40,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),06:45,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),06:50,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),06:55,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),07:00,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),07:05,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),07:10,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),07:15,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),07:20,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),07:25,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),07:30,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),07:35,93
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),07:40,92
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),07:45,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),07:50,88
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),07:55,86
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),08:00,84
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),08:05,84
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),08:10,84
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),08:15,84
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),08:20,85
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),08:25,85
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),08:30,86
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),08:35,86
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),08:40,87
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),08:45,87
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),08:50,85
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),08:55,84
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),09:00,83
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),09:05,83
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),09:10,83
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),09:15,85
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),09:20,86
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),09:25,87
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),09:30,87
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),09:35,89
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),09:40,89
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),09:45,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),09:50,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),09:55,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),10:00,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),10:05,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),10:10,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),10:15,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),10:20,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),10:25,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),10:30,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),10:35,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),10:40,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),10:45,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),10:50,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),10:55,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),11:00,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),11:05,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),11:10,99
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),11:15,97
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),11:20,95
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),11:25,95
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),11:30,94
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),11:35,94
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),11:40,93
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),11:45,94
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),11:50,92
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),11:55,92
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),12:00,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),12:05,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),12:10,90
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),12:15,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),12:20,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),12:25,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),12:30,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),12:35,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),12:40,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),12:45,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),12:50,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),12:55,89
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),13:00,89
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),13:05,88
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),13:10,90
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),13:15,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),13:20,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),13:25,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),13:30,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),13:35,92
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),13:40,92
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),13:45,92
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),13:50,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),13:55,89
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),14:00,89
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),14:05,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),14:10,92
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),14:15,93
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),14:20,93
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),14:25,93
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),14:30,92
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),14:35,91
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),14:40,92
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),14:45,89
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),14:50,88
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),14:55,86
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),15:00,86
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),15:05,87
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),15:10,89
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),15:15,90
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),15:20,90
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),15:25,88
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),15:30,87
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),15:35,88
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),15:40,89
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),15:45,88
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),15:50,86
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),15:55,84
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),16:00,84
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),16:05,84
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),16:10,83
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),16:15,83
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),16:20,82
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),16:25,83
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),16:30,81
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),16:35,81
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),16:40,81
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),16:45,81
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),16:50,81
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),16:55,81
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),17:00,80
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),17:05,81
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),17:10,83
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),17:15,82
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),17:20,82
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),17:25,82
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),17:30,82
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),17:35,80
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),17:40,81
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),17:45,81
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),17:50,80
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),17:55,80
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),18:00,79
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),18:05,79
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),18:10,82
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),18:15,83
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),18:20,83
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),18:25,82
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),18:30,82
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),18:35,81
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),18:40,79
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),18:45,78
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),18:50,78
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),18:55,77
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),19:00,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),19:05,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),19:10,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),19:15,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),19:20,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),19:25,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),19:30,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),19:35,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),19:40,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),19:45,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),19:50,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),19:55,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),20:00,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),20:05,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),20:10,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),20:15,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),20:20,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),20:25,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),20:30,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),20:35,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),20:40,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),20:45,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),20:50,100
+2024,I-5,Southbound I-5 at NE 103rd Street (MP172),20:55,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),05:00,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),05:05,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),05:10,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),05:15,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),05:20,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),05:25,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),05:30,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),05:35,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),05:40,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),05:45,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),05:50,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),05:55,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),06:00,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),06:05,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),06:10,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),06:15,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),06:20,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),06:25,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),06:30,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),06:35,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),06:40,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),06:45,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),06:50,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),06:55,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),07:00,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),07:05,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),07:10,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),07:15,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),07:20,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),07:25,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),07:30,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),07:35,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),07:40,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),07:45,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),07:50,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),07:55,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),08:00,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),08:05,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),08:10,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),08:15,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),08:20,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),08:25,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),08:30,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),08:35,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),08:40,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),08:45,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),08:50,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),08:55,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),09:00,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),09:05,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),09:10,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),09:15,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),09:20,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),09:25,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),09:30,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),09:35,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),09:40,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),09:45,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),09:50,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),09:55,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),10:00,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),10:05,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),10:10,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),10:15,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),10:20,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),10:25,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),10:30,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),10:35,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),10:40,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),10:45,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),10:50,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),10:55,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),11:00,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),11:05,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),11:10,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),11:15,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),11:20,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),11:25,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),11:30,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),11:35,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),11:40,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),11:45,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),11:50,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),11:55,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),12:00,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),12:05,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),12:10,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),12:15,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),12:20,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),12:25,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),12:30,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),12:35,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),12:40,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),12:45,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),12:50,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),12:55,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),13:00,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),13:05,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),13:10,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),13:15,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),13:20,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),13:25,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),13:30,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),13:35,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),13:40,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),13:45,98
+2024,I-5,Southbound I-5 at S 188th Street (MP153),13:50,95
+2024,I-5,Southbound I-5 at S 188th Street (MP153),13:55,92
+2024,I-5,Southbound I-5 at S 188th Street (MP153),14:00,91
+2024,I-5,Southbound I-5 at S 188th Street (MP153),14:05,92
+2024,I-5,Southbound I-5 at S 188th Street (MP153),14:10,91
+2024,I-5,Southbound I-5 at S 188th Street (MP153),14:15,89
+2024,I-5,Southbound I-5 at S 188th Street (MP153),14:20,86
+2024,I-5,Southbound I-5 at S 188th Street (MP153),14:25,84
+2024,I-5,Southbound I-5 at S 188th Street (MP153),14:30,84
+2024,I-5,Southbound I-5 at S 188th Street (MP153),14:35,84
+2024,I-5,Southbound I-5 at S 188th Street (MP153),14:40,83
+2024,I-5,Southbound I-5 at S 188th Street (MP153),14:45,82
+2024,I-5,Southbound I-5 at S 188th Street (MP153),14:50,83
+2024,I-5,Southbound I-5 at S 188th Street (MP153),14:55,82
+2024,I-5,Southbound I-5 at S 188th Street (MP153),15:00,80
+2024,I-5,Southbound I-5 at S 188th Street (MP153),15:05,78
+2024,I-5,Southbound I-5 at S 188th Street (MP153),15:10,78
+2024,I-5,Southbound I-5 at S 188th Street (MP153),15:15,79
+2024,I-5,Southbound I-5 at S 188th Street (MP153),15:20,78
+2024,I-5,Southbound I-5 at S 188th Street (MP153),15:25,78
+2024,I-5,Southbound I-5 at S 188th Street (MP153),15:30,77
+2024,I-5,Southbound I-5 at S 188th Street (MP153),15:35,77
+2024,I-5,Southbound I-5 at S 188th Street (MP153),15:40,77
+2024,I-5,Southbound I-5 at S 188th Street (MP153),15:45,77
+2024,I-5,Southbound I-5 at S 188th Street (MP153),15:50,76
+2024,I-5,Southbound I-5 at S 188th Street (MP153),15:55,76
+2024,I-5,Southbound I-5 at S 188th Street (MP153),16:00,76
+2024,I-5,Southbound I-5 at S 188th Street (MP153),16:05,76
+2024,I-5,Southbound I-5 at S 188th Street (MP153),16:10,76
+2024,I-5,Southbound I-5 at S 188th Street (MP153),16:15,76
+2024,I-5,Southbound I-5 at S 188th Street (MP153),16:20,77
+2024,I-5,Southbound I-5 at S 188th Street (MP153),16:25,77
+2024,I-5,Southbound I-5 at S 188th Street (MP153),16:30,76
+2024,I-5,Southbound I-5 at S 188th Street (MP153),16:35,77
+2024,I-5,Southbound I-5 at S 188th Street (MP153),16:40,76
+2024,I-5,Southbound I-5 at S 188th Street (MP153),16:45,77
+2024,I-5,Southbound I-5 at S 188th Street (MP153),16:50,77
+2024,I-5,Southbound I-5 at S 188th Street (MP153),16:55,78
+2024,I-5,Southbound I-5 at S 188th Street (MP153),17:00,77
+2024,I-5,Southbound I-5 at S 188th Street (MP153),17:05,77
+2024,I-5,Southbound I-5 at S 188th Street (MP153),17:10,78
+2024,I-5,Southbound I-5 at S 188th Street (MP153),17:15,79
+2024,I-5,Southbound I-5 at S 188th Street (MP153),17:20,79
+2024,I-5,Southbound I-5 at S 188th Street (MP153),17:25,78
+2024,I-5,Southbound I-5 at S 188th Street (MP153),17:30,79
+2024,I-5,Southbound I-5 at S 188th Street (MP153),17:35,78
+2024,I-5,Southbound I-5 at S 188th Street (MP153),17:40,79
+2024,I-5,Southbound I-5 at S 188th Street (MP153),17:45,79
+2024,I-5,Southbound I-5 at S 188th Street (MP153),17:50,79
+2024,I-5,Southbound I-5 at S 188th Street (MP153),17:55,80
+2024,I-5,Southbound I-5 at S 188th Street (MP153),18:00,79
+2024,I-5,Southbound I-5 at S 188th Street (MP153),18:05,80
+2024,I-5,Southbound I-5 at S 188th Street (MP153),18:10,82
+2024,I-5,Southbound I-5 at S 188th Street (MP153),18:15,82
+2024,I-5,Southbound I-5 at S 188th Street (MP153),18:20,82
+2024,I-5,Southbound I-5 at S 188th Street (MP153),18:25,81
+2024,I-5,Southbound I-5 at S 188th Street (MP153),18:30,80
+2024,I-5,Southbound I-5 at S 188th Street (MP153),18:35,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),18:40,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),18:45,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),18:50,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),18:55,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),19:00,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),19:05,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),19:10,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),19:15,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),19:20,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),19:25,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),19:30,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),19:35,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),19:40,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),19:45,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),19:50,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),19:55,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),20:00,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),20:05,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),20:10,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),20:15,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),20:20,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),20:25,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),20:30,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),20:35,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),20:40,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),20:45,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),20:50,100
+2024,I-5,Southbound I-5 at S 188th Street (MP153),20:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),05:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),05:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),05:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),05:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),05:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),05:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),05:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),05:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),05:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),05:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),05:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),05:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),06:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),06:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),06:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),06:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),06:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),06:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),06:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),06:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),06:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),06:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),06:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),06:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),07:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),07:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),07:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),07:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),07:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),07:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),07:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),07:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),07:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),07:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),07:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),07:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),08:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),08:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),08:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),08:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),08:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),08:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),08:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),08:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),08:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),08:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),08:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),08:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),09:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),09:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),09:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),09:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),09:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),09:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),09:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),09:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),09:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),09:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),09:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),09:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),10:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),10:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),10:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),10:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),10:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),10:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),10:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),10:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),10:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),10:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),10:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),10:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),11:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),11:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),11:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),11:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),11:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),11:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),11:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),11:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),11:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),11:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),11:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),11:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),12:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),12:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),12:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),12:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),12:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),12:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),12:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),12:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),12:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),12:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),12:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),12:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),13:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),13:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),13:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),13:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),13:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),13:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),13:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),13:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),13:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),13:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),13:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),13:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),14:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),14:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),14:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),14:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),14:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),14:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),14:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),14:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),14:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),14:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),14:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),14:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),15:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),15:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),15:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),15:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),15:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),15:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),15:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),15:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),15:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),15:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),15:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),15:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),16:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),16:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),16:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),16:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),16:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),16:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),16:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),16:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),16:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),16:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),16:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),16:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),17:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),17:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),17:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),17:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),17:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),17:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),17:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),17:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),17:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),17:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),17:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),17:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),18:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),18:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),18:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),18:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),18:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),18:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),18:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),18:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),18:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),18:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),18:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),18:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),19:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),19:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),19:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),19:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),19:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),19:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),19:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),19:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),19:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),19:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),19:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),19:55,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),20:00,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),20:05,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),20:10,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),20:15,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),20:20,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),20:25,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),20:30,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),20:35,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),20:40,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),20:45,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),20:50,100
+2024,I-90,Westbound I-90 at SR 900 (MP16.5),20:55,100

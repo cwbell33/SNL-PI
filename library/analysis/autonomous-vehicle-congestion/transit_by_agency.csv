@@ -1,0 +1,61 @@
+case,agency,bus_hours_a_morning,bus_time_change,extra_bus_cost_a_morning
+taxi5,King County Metro,2433,+0.28%,1701
+taxi5,Community Transit,519,+0.29%,441
+taxi5,Pierce Transit,490,+0.29%,325
+taxi5,Everett Transit,79,+0.09%,14
+taxi5_100_points,King County Metro,2433,+0.26%,1632
+taxi5_100_points,Community Transit,519,+0.17%,261
+taxi5_100_points,Pierce Transit,490,+0.16%,172
+taxi5_100_points,Everett Transit,79,+0.12%,18
+taxi5_fee,King County Metro,2433,+0.00%,10
+taxi5_fee,Community Transit,519,-0.04%,-57
+taxi5_fee,Pierce Transit,490,-0.02%,-24
+taxi5_fee,Everett Transit,79,+0.02%,3
+taxi30,King County Metro,2433,+1.57%,9711
+taxi30,Community Transit,519,+1.65%,2494
+taxi30,Pierce Transit,490,+1.73%,1903
+taxi30,Everett Transit,79,+0.61%,93
+taxi30_low_empty,King County Metro,2433,+0.68%,4175
+taxi30_low_empty,Community Transit,519,+0.66%,997
+taxi30_low_empty,Pierce Transit,490,+0.70%,766
+taxi30_low_empty,Everett Transit,79,+0.23%,35
+taxi30_100_points,King County Metro,2433,+1.59%,9810
+taxi30_100_points,Community Transit,519,+0.94%,1423
+taxi30_100_points,Pierce Transit,490,+0.78%,855
+taxi30_100_points,Everett Transit,79,+0.79%,120
+taxi30_300_points,King County Metro,2433,+1.37%,8451
+taxi30_300_points,Community Transit,519,+0.74%,1118
+taxi30_300_points,Pierce Transit,490,+0.57%,633
+taxi30_300_points,Everett Transit,79,+0.76%,116
+taxi30_main_roads,King County Metro,2433,+0.36%,2197
+taxi30_main_roads,Community Transit,519,+0.05%,82
+taxi30_main_roads,Pierce Transit,490,-0.01%,-14
+taxi30_main_roads,Everett Transit,79,+0.42%,64
+taxi30_percent_full,King County Metro,2433,+0.25%,1557
+taxi30_percent_full,Community Transit,519,+0.44%,659
+taxi30_percent_full,Pierce Transit,490,+0.17%,185
+taxi30_percent_full,Everett Transit,79,+0.10%,15
+taxi30_seconds_lost,King County Metro,2433,+0.03%,199
+taxi30_seconds_lost,Community Transit,519,-0.28%,-423
+taxi30_seconds_lost,Pierce Transit,490,-0.13%,-142
+taxi30_seconds_lost,Everett Transit,79,+0.16%,25
+taxi30_av_fee,King County Metro,2433,+0.05%,317
+taxi30_av_fee,Community Transit,519,-0.25%,-381
+taxi30_av_fee,Pierce Transit,490,-0.11%,-125
+taxi30_av_fee,Everett Transit,79,+0.18%,27
+taxi30_highway_fee,King County Metro,2433,+1.38%,8527
+taxi30_highway_fee,Community Transit,519,-0.29%,-433
+taxi30_highway_fee,Pierce Transit,490,-1.21%,-1329
+taxi30_highway_fee,Everett Transit,79,+0.75%,115
+owned,King County Metro,2433,+2.20%,13556
+owned,Community Transit,519,+2.17%,3283
+owned,Pierce Transit,490,+2.28%,2507
+owned,Everett Transit,79,+0.79%,120
+owned_highway_fee,King County Metro,2433,+2.14%,13191
+owned_highway_fee,Community Transit,519,+0.24%,360
+owned_highway_fee,Pierce Transit,490,-0.81%,-887
+owned_highway_fee,Everett Transit,79,+0.98%,150
+owned_fee,King County Metro,2433,-0.18%,-1097
+owned_fee,Community Transit,519,-1.10%,-1666
+owned_fee,Pierce Transit,490,-1.52%,-1675
+owned_fee,Everett Transit,79,+0.19%,29
