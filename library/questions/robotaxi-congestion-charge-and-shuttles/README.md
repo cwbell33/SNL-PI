@@ -222,7 +222,11 @@ Options for members to debate, drafted by an AI assistant.
 1. **A state tax on driverless ride companies, by the mile, empty miles included.** Members could include Uber and Lyft rides too. Our [policy proposals](../autonomous-vehicle-policy/README.md) leave them on today's flat charge.
 2. **Cover all roads, and set the rate by how much traffic has slowed.** Charge 10 cents a mile on clear roads and 25 cents on slow ones. In our test, 59% of morning commuter miles were on roads clear enough to pay only the minimum. If live data on small streets is missing at first, use typical speeds by time of day there.
 3. **Charge per car, not per passenger, with no discount for sharing.** Riders who share already split one charge. Few do today: 5.5% of Uber and Lyft riders in Chicago [agreed to share](../../analysis/pooled-robotaxi-tradeoffs/README.md) in 2025. New York gave shared trips a lower fee, and an early analysis found their use rose compared with trips outside the zone.
-4. **Exempt true group transport:** buses, vanpools and large shuttles, as I-405's toll lanes already do for the first two.
+4. **Exempt true group transport:** buses, vanpools and large shuttles, as I-405's toll lanes already do for the first two. **Also exempt any vehicle, whatever its size, while it runs a public route for a transit agency.**
+    - **Why:** a four-seat pod could give private rides and join a bus line at rush hour. The charge makes that cheaper, by lowering what private rides earn. Without the exemption, a pod would pay more on the line than off it, [wiping out that gain](../../analysis/driverless-van-line-tiers/README.md).
+    - **What still pays:** private rides, and empty miles between them and the route.
+    - **How to keep it honest:** the exemption needs a contract with the agency. The agency's own schedule and vehicle records decide which miles count, not the company's report.
+    - Added December 30, 2026, at a member's request.
 5. **Pay a set amount per rider carried at rush hour on the busiest routes.** Open it to any operator: vanpools, employer shuttles, private vans or driverless ones. Pay more for wheelchair users and lower-income riders.
 6. **Don't pay for trips that duplicate frequent buses or light rail.**
 7. **Cover transit's losses first, and don't tie all the money to shuttles.** Slower buses cost agencies up to about $11 million a year in our worst robotaxi test. Beyond that, good shuttle projects may run out before the money does. Bus lanes, bus service and credits for lower-income travelers are also sound uses.
@@ -237,6 +241,8 @@ Robotaxis can't carry paying passengers here yet, so a charge could be in place 
 - [Try your own settings in the app](../../visualizations/driverless-car-scenario-app/README.md), with a map and popular trips
 - [What driverless cars could do to rush-hour traffic](../../analysis/autonomous-vehicle-congestion/README.md): the model, the tables and the shuttle arithmetic.
 - [How should driverless cars be regulated?](../autonomous-vehicle-policy/README.md)
+- [Driverless vans and pods on a bus line](../../analysis/driverless-van-line-tiers/README.md): how the charge changes the price of rush-hour help.
+- [Who should run driverless transit here?](../driverless-transit-and-route-bidding/README.md)
 - [Can Washington legally put congestion pricing on I-5, I-90 and I-405?](../interstate-congestion-pricing-legal-authority/README.md)
 - [What it costs to run each Metro service](../../datasets/ntd-king-county-metro-cost-per-hour/README.md)
 

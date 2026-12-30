@@ -20,7 +20,7 @@ next_date: 2027-01-11
 ## Bottom line
 
 - **Question:** As buses go driverless, should King County Metro and Sound Transit automate their own service, or pay private companies to run it?
-- **Answer so far:** Let companies bid for routes the agencies plan, with the agencies free to bid too. Start small, on service contractors already run. Let private express buses run on their own under a simple permit.
+- **Answer so far:** Let companies bid for routes the agencies plan, with the agencies free to bid too. Start small, on service contractors already run. Let private express buses run on their own under a simple permit. Take bids for extra seats at rush hour.
 - **Why bid out routes:** London bids out routes. The rest of Britain opened its market in 1986. A long-run study found gains per person five times greater in London, though the authors call the result sensitive.
 - **Why not hand over everything:** no Metro route covers its cost from fares, [even without a driver](../../analysis/transit-automation-and-route-bidding/README.md). The public will still be paying, so it should set the routes, fares and hours.
 - **What's at stake:** drivers are about 37% of what a Metro bus costs to run. Going driverless could buy up to about 40% more service on the same budget, before equipment costs. It would also end or change about 2,100 full-time driving jobs at Metro.
@@ -77,12 +77,26 @@ The 10% limit and one-year test are our judgment, for members to set.
 4. **Publish the agency's own cost** for the same routes, so everyone can see whether bidding won.
 5. **Protect current drivers.** Offer remote and on-board jobs first, with paid retraining.
 
+**Bids for extra rush-hour seats.** Added December 30, 2026, at a member's request. The agency runs accessible vans or buses all day, enough for midday. At rush hour it pays other companies to add seats on the same line. Those vehicles can earn money elsewhere the rest of the day, so the public doesn't buy vehicles that sit idle.
+
+In [our test on two lines](../../analysis/driverless-van-line-tiers/README.md), half the vans plus hired four-seat pods gave about the same trip times as a full set of vans. In one evening rush, about 10 vans and 20 pods did the work of 22 vans.
+
+1. **Pay for seats delivered on time,** by line and hour. Any size of vehicle may bid, with or without a driver.
+2. **Set a top price:** what it would cost the agency to buy and run its own extra vehicles. If no bid beats that, the agency adds its own.
+3. **Sign up for a season, not a day.** Charge a penalty for not showing up. Private fares rise when traffic is worst, which is when companies would be tempted to leave.
+4. **Same stops, fares, app and transfers.** Strangers share the vehicle. It must be allowed on every road on the route.
+5. **Every added vehicle must take wheelchairs,** unless a lawyer confirms that accessible vans on the same line are enough. Federal rules appear to require it of contractors too.
+6. **No robotaxi charge while on the line.** Private rides still pay. See the [charge design](../robotaxi-congestion-charge-and-shuttles/README.md).
+7. **Count it toward the union contract's limit** on contracted work, unless bargaining says otherwise.
+
+**Not ready yet:** Zoox's December 2026 application for San Francisco covers only roads posted at 45 mph or less, with no shared rides. Start with small buses or vans whose companies can meet the rules, on one line. **How sure we are:** low on price. We guess about $22 an hour for a pod, and no company has quoted one.
+
 **Rules for private express buses:**
 
 - **Companies set routes and fares and keep the money,** with no subsidy. A nearly full driverless bus would need [about $6 to $8 a rider](../../analysis/transit-automation-and-route-bidding/README.md).
 - **They pay to use public stops.** Seattle already has a permit program for employer shuttles.
 - **They share ridership data** and accept the same safety rules.
-- **Well-filled buses skip the robotaxi mileage charge.** Our [charge design](../robotaxi-congestion-charge-and-shuttles/README.md) already exempts buses, vanpools and large shuttles. We would add that near-empty vans pay.
+- **Well-filled buses skip the robotaxi mileage charge.** Our [charge design](../robotaxi-congestion-charge-and-shuttles/README.md) exempts buses, vanpools, large shuttles and any vehicle running a public route under contract. We would add that near-empty private vans pay.
 - **Agencies can say no only for a stated reason,** such as copying a frequent route.
 
 They could take cars off the road. In San Francisco's 2014-15 pilot, 47% of employer shuttle riders said they would otherwise drive alone. Some of the rest would leave public transit, so ridership needs watching.
@@ -103,6 +117,7 @@ They could take cars off the road. In San Francisco's 2014-15 pilot, 47% of empl
 | State law, RCW 81.68.040 | A company running a set route between cities also needs a state certificate | An exemption or a faster path |
 | Metro's 2022-2025 union contract | No contracting out that shrinks union work. Dial-a-ride may be contracted, up to 5% of hours | Bargaining. We did not find the contract that follows it |
 | Federal law, 49 U.S.C. 5333(b) | Agencies that take federal money must protect workers' bargaining rights and jobs | Agreements with the union, before starting |
+| Federal rules, 49 CFR 37.71 and 37.23 | New vehicles for a public fixed route must be accessible to wheelchair users. Contractors must meet the same standard | Nothing, if every vehicle is accessible. `TODO`: a lawyer's view on adding small pods to an accessible line |
 | Federal rules, 49 CFR 37.165 | Staff must help riders who use wheelchairs with ramps and securement when needed | Someone on board, or equipment that does it |
 | House Bill 1984 (2025-26) | Would have required a person in every driverless vehicle. The last action we found was January 2026 | Watch for a new version in 2027 |
 | H.R. 8870, in Congress | A House committee's version requires a person on driverless school buses. Unions want that for transit too | Watch |
@@ -133,6 +148,7 @@ They could take cars off the road. In San Francisco's 2014-15 pilot, 47% of empl
 - **Metro's current union contract** and what it says on contracting out.
 - **A lawyer's reading** of whether driverless vans on set routes count as taxis or as bus service.
 - **The full studies on bidding.** We read only the abstracts.
+- **What companies would charge for rush-hour seats.** A request for prices on one line would show it.
 - **How riders respond** to private express buses, and how many leave transit for them.
 
 ## Sources
@@ -153,6 +169,8 @@ They could take cars off the road. In San Francisco's 2014-15 pilot, 47% of empl
 | State certificate for set routes | RCW 81.68.040: https://app.leg.wa.gov/RCW/default.aspx?cite=81.68.040, and 81.68.010 for who is covered | First paragraph | 2026-12-29 | TODO |
 | Limits on contracting out; dial-a-ride up to 5% of hours | Metro and ATU Local 587, contract for November 2022 to October 2025: https://atu587.org/wp-content/uploads/2023/10/KCM-2022-2025-Bus-contract-Final-with-signatures.pdf | Section 3.10, pages 15 and 16 | 2026-12-29 | TODO |
 | Federal protections for transit workers | 49 U.S.C. 5333(b): https://www.law.cornell.edu/uscode/text/49/5333 | Subsection (b) | 2026-12-29 | TODO |
+| Accessible vehicles on fixed routes, contractors included | 49 CFR 37.71 and 37.23: https://www.law.cornell.edu/cfr/text/49/37.71 and https://www.law.cornell.edu/cfr/text/49/37.23 | Paragraphs (a) and (b) | 2026-12-29 | TODO |
+| Vans and pods needed; $22 an hour; Zoox's limits | [Analysis](../../analysis/driverless-van-line-tiers/README.md) | "Smaller still", pods.csv, and its sources | 2026-12-30 | TODO |
 | Help with ramps and securement | 49 CFR 37.165: https://www.law.cornell.edu/cfr/text/49/37.165 | Paragraph (f) | 2026-12-29 | TODO |
 | House Bill 1984 would require a human safety operator | Washington Legislature: https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1984.pdf; history at https://app.leg.wa.gov/billsummary/?BillNumber=1984&Chamber=House&Year=2025 | Section 1; 2026 session history | 2026-12-29 | TODO |
 | H.R. 8870 as the committee wrote it: a person on vehicles carrying minors or hazardous goods | ITS America summary (secondary): https://itsa.org/wp-content/uploads/2026/05/Surface-Transportation-Reauthorization.pdf | Automated vehicles section | 2026-12-29 | TODO |

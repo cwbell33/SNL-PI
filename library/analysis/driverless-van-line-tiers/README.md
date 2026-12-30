@@ -105,7 +105,7 @@ What if pods like Zoox's gave private rides most of the day and joined the line 
 
 - **The mix of vans and pods gains less.** It already works at $22, and each $2 off saves riders about 20 seconds.
 - **The exemption matters more than the price.** A pod on the line drives about 17 miles an hour, against 9 for private rides. Charged 25 cents a mile, it would pay about $4.25 an hour. That would wipe out the discount.
-- **The proposal as written wouldn't exempt it.** It exempts buses, vanpools and large shuttles, and gives small shared cars no discount. An exemption for any vehicle while it runs a public route would fix that.
+- **The proposal now exempts it.** As of December 30, 2026, any vehicle running a public route under contract is free of the charge. Before, only buses, vanpools and large shuttles were.
 - **This isn't a reason for a $1 charge by itself.** We chose 25 cents after counting [safety](../robotaxi-safety-vs-delay/README.md). We haven't added this benefit to that comparison.
 
 **What Zoox can't do yet.** Its December 2026 application to carry paying riders in San Francisco rules out things this needs:
