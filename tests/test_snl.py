@@ -671,10 +671,8 @@ class Checks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "site"
             home = self.library(out)
-            self.assertLess(home.index('id="pinned"'), home.index("MHA fee cut"))
-            self.assertLess(home.index("MHA fee cut"), home.index('id="directory"'))
-            ids = [home.index(f'id="topic-{key}"') for key in snl.TOPICS]
-            self.assertEqual(ids, sorted(ids))
+            self.assertIn("MHA fee cut", home)
+            self.assertIn('<span class="badge pin">Pinned</span>', home)
             page = (out / "pages" / "library--datasets--d.html").read_text(encoding="utf-8")
             self.assertIn("<td>1200</td>", page)
             self.assertIn('<img src="../files/library/datasets/d/chart.png"', page)
@@ -703,13 +701,33 @@ class Checks(unittest.TestCase):
         self.assertIn("<th>a</th>", html)
         self.assertIn("<ul><li>one</li><li>two</li></ul>", html)
 
-    def test_big_topics_split_by_level(self):
-        for n, level in enumerate(["city", "city", "state", "state", "county", "regional"]):
-            self.put(f"library/questions/q{n}/README.md", question(extra=f"level: {level}\n"))
+    def test_library_splits_work_by_kind(self):
+        line = "## Bottom line\n\n- **Question:** Why?\n- **Answer so far:** %s\n\n"
+        self.put("library/questions/q/README.md", question().replace("## Scope", line % "Yes, a little." + "## Scope"))
+        self.put("library/questions/r/README.md", question().replace("## Scope", line % "None yet." + "## Scope"))
+        self.put_dataset()
+        self.put("library/datasets/d/riders.csv", "year,riders\n2020,5\n2021,7\n")
+        self.put("library/maps/m/README.md", question().replace("type: question", "type: map"))
+        self.put("library/maps/m/figure.png", "x")
+        self.put("library/maps/m/map-region.png", "x")
+        self.put("library/visualizations/v/README.md", question().replace("type: question", "type: visualization"))
+        self.put("library/visualizations/v/app/index.html", "<!doctype html>")
         with tempfile.TemporaryDirectory() as tmp:
-            home = self.library(Path(tmp) / "site")
-            for label in ("<h4>City</h4>", "<h4>State</h4>", "<h4>Regional &amp; transit agencies</h4>"):
-                self.assertIn(label, home)
+            out = Path(tmp) / "site"
+            page = self.library(out)
+            home = (out / "index.html").read_text(encoding="utf-8")
+            one = (out / "pages" / "library--datasets--d.html").read_text(encoding="utf-8")
+        parts = {key: page.split(f'id="kind-{key}"')[1].split("</section>")[0] for key, *_ in website.KINDS}
+        self.assertEqual({key: part.count("<li class=") for key, part in parts.items()},
+                         {"question": 2, "analysis": 0, "publication": 0, "map": 1, "visualization": 1, "dataset": 1})
+        self.assertIn("Answer so far:</strong> Yes, a little.", parts["question"])
+        self.assertIn("No answer yet.</strong> <", parts["question"])
+        self.assertIn("2020–2021 · 2 rows", parts["dataset"])
+        self.assertIn('src="files/library/maps/m/map-region.png"', parts["map"])
+        self.assertIn('href="files/library/visualizations/v/app/index.html">Open it', parts["visualization"])
+        self.assertIn('href="library.html#kind-map"', home)
+        self.assertNotIn('href="library.html#kind-analysis"', home)  # nothing of that kind yet
+        self.assertIn('href="../library.html#kind-dataset">Datasets</a>', one)
 
     def test_site_shows_notes_files_and_links_within_the_folder(self):
         self.put("library/questions/q/README.md", question().replace(

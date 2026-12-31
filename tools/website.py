@@ -28,11 +28,23 @@ TABLES = {".csv": ",", ".tsv": "\t"}
 PREVIEW_ROWS = 50
 EMBED_ROWS = 5000  # rows a page carries for searching, sorting and charts; the download has all
 DEFAULT_REPO = "https://github.com/cwbell33/SNL-PI"
-SPLIT_AT = 6  # a topic with this many items is split by level
-TYPE_LABELS = {"question": "Question", "dataset": "Dataset", "analysis": "Analysis",
-               "visualization": "Visualization", "map": "Map", "publication": "Public brief"}
-FILTERS = (("", "All"), ("question", "Questions"), ("dataset", "Datasets"), ("analysis", "Analysis"),
-           ("visualization", "Visualizations"), ("map", "Maps"), ("publication", "Briefs"))
+OVERVIEW_ROWS = 4  # how many of each kind the Library page opens with, before "See all"
+# The kinds of work, in the order people meet them: (type, one, several, what it is, icon strokes on a 24 by 24
+# drawing). Each has its own color in STYLE (.k-question and so on) and its own look on the Library page.
+KINDS = (
+    ("question", "Question", "Questions", "What we want to find out before a decision, and the answer so far.",
+     "M9 9a3 3 0 1 1 4.2 2.8c-.8.4-1.2 1-1.2 2M12 17.2v.1M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0"),
+    ("analysis", "Research", "Research", "What the data shows, and how we worked it out.",
+     "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"),
+    ("publication", "Brief", "Briefs", "Finished recommendations, reviewed and signed off.",
+     "M4 5h16v14H4zM8 9h8M8 13h8M8 16h4"),
+    ("map", "Map", "Maps", "Where things happen around Puget Sound.",
+     "M9 4l6 2 5-2v14l-5 2-6-2-5 2V6zM9 4v14M15 6v14"),
+    ("visualization", "Chart or tool", "Charts and tools", "Models and charts you can open and explore.",
+     "M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"),
+    ("dataset", "Dataset", "Datasets", "The numbers behind the work, ready to download and reuse.",
+     "M5 6a7 2.5 0 1 0 14 0a7 2.5 0 1 0-14 0M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"))
+TYPE_LABELS = {key: one for key, one, _, _, _ in KINDS}
 SUMMARY_SECTIONS = ("Scope", "Finding", "Summary", "What it shows", "Recommendation")
 FACT_LABELS = {"owner": "Owner", "human_cleaned_by": "Read and cleaned by", "priority": "Mission priority",
                "queue": "Queue", "bill": "Bill or ordinance", "deciding_body": "Deciding body",
@@ -218,7 +230,7 @@ def enrich(root, items, errors):
         item["page"] = page_name(item["path"])
         item["text"] = all_text(root, item)
         words = [item["title"], item["summary"], snl.TOPICS[item["topic"]], snl.LEVELS.get(item["level"], ""),
-                 TYPE_LABELS.get(item["type"], ""), str(item["meta"].get("owner", "")),
+                 TYPE_LABELS.get(item["type"], ""), item["type"], str(item["meta"].get("owner", "")),
                  str(item["meta"].get("bill", ""))] + [snl.REVIEW_TAGS[t] for t in item.get("review", [])]
         item["search"] = " ".join(words + [plain(item["text"], 10 ** 7)]).lower()
     return items
@@ -237,8 +249,22 @@ def badge(text, kind):
     return f'<span class="badge {kind}">{esc(text)}</span>'
 
 
+def kind_of(item):
+    return item["type"] if item["type"] in TYPE_LABELS else "other"
+
+
+def kind_icon(key):
+    strokes = next((icon for kind, _, _, _, icon in KINDS if kind == key), "M5 5h14v14H5z")
+    return f'<span class="kicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{strokes}"/></svg></span>'
+
+
+def where_of(item):
+    level = snl.LEVELS.get(item["level"], "").split(" & ")[0]
+    return " · ".join(x for x in (snl.TOPICS[item["topic"]], level) if x)
+
+
 def badges(item):
-    out = [badge(TYPE_LABELS.get(item["type"], item["type"] or "Unknown"), "type")]
+    out = [badge(TYPE_LABELS.get(item["type"], item["type"] or "Unknown"), f"type k-{esc(kind_of(item))}")]
     if item["stage"] != "internal":
         out.append(badge(snl.STAGE_LABELS[item["stage"]], "stage"))
     if item["problems"]:
@@ -299,43 +325,111 @@ def foot(note):
 # ---------- Library page: every project, by topic ----------
 
 def card(item):
-    where = " · ".join(x for x in (snl.TOPICS[item["topic"]], snl.LEVELS.get(item["level"], "")) if x)
+    where = where_of(item)
     when = f'Decision {item["next_date"]}' if item["next_date"] else (
         f'Updated {item["updated"]}' if item["updated"] else "")
     summary = f'<span class="summary">{esc(item["summary"])}</span>' if item["summary"] else ""
-    return (f'<a class="card item" href="pages/{esc(item["page"])}" data-type="{esc(item["type"])}" '
+    return (f'<a class="card item k-{esc(kind_of(item))}" href="pages/{esc(item["page"])}" data-type="{esc(item["type"])}" '
             f'data-path="{esc(item["path"])}" data-search="{esc(item["search"])}"><span class="kicker">{esc(where)}</span>'
             f'<strong class="title">{esc(item["title"])}</strong>{summary}'
             f'<span class="meta">{badges(item)}<span class="when">{esc(when)}</span></span></a>')
 
 
-def row(item):
-    when = f'Updated {item["updated"]}' if item["updated"] else ""
-    return (f'<li class="row item" data-type="{esc(item["type"])}" data-path="{esc(item["path"])}" '
-            f'data-search="{esc(item["search"])}">'
-            f'<a href="pages/{esc(item["page"])}">{esc(item["title"])}</a>'
-            f'<span class="meta">{badges(item)}<span class="when">{esc(when)}</span></span></li>')
+def dataset_facts(root, item):
+    """(years covered, rows, where it came from), read from the files once per build."""
+    if "dataset_facts" not in item:
+        item["dataset_facts"] = coverage(root, item), row_count(root, item), first_source(item)
+    return item["dataset_facts"]
 
 
-def newest_first(items):
-    return sorted(items, key=lambda i: (i["updated"], i["title"].lower()), reverse=True)
+def picture_of(root, item):
+    """A map's picture for the Library page: the plainest-named map, or else its first image."""
+    folder = root / item["path"]
+    images = sorted((p.relative_to(folder).as_posix() for p in folder.rglob("*")
+                     if p.suffix.lower() in IMAGES and "raw" not in p.relative_to(folder).parts and not p.is_symlink()),
+                    key=lambda name: (not name.split("/")[-1].startswith("map"), len(name), name))
+    return images[0] if images else ""
 
 
-def topic_section(key, label, items):
-    out = [f'<section class="topic" id="topic-{key}"><h3>{esc(label)} <span class="count">{len(items)}</span></h3>']
-    if not items:
-        out.append('<p class="empty">Nothing here yet.</p>')
+def opens_at(root, item):
+    """The page of an interactive tool, such as app/index.html, or ''."""
+    pages = sorted(p.relative_to(root / item["path"]).as_posix() for p in (root / item["path"]).glob("*/index.html")
+                   if not p.is_symlink())
+    return pages[0] if pages else ""
+
+
+def review_note(item):
+    """One tag in a list, where every item has some; the item's own page says what is missing."""
+    tags = item.get("review", [])
+    out = [badge(snl.REVIEW_TAGS[tag], "ok") for tag in tags if tag in snl.GOOD_TAGS]
+    if item["stage"] != "internal":
+        out.append(badge(snl.STAGE_LABELS[item["stage"]], "stage"))
+    if item["problems"]:
+        out.append(badge("Fails checks", "draft"))
+    if any(tag not in snl.GOOD_TAGS for tag in tags):
+        out.append(badge("Not fully reviewed", "review"))
+    if item["pinned"]:
+        out.insert(0, badge("Pinned", "pin"))
+    return "".join(out)
+
+
+def entry(root, item):
+    """One item on the Library page, showing what matters for its kind."""
+    page, kind, media, line, extra = f'pages/{esc(item["page"])}', item["type"], "", "", ""
+    if kind == "dataset":
+        years, rows, source = dataset_facts(root, item)
+        source = re.sub(r"[\s:;,]*…$", "…", source)
+        facts = [years, plural(rows, "row") if rows else "", f"From {source}" if source else ""]
+        line = esc(" · ".join(f for f in facts if f))
+    elif kind == "question":
+        answer = item["summary"] if answer_of(item["body"]) else ""
+        none = not answer or re.match(r"(?i)none yet\b", answer)
+        rest = re.sub(r"(?i)^none yet\.?\s*", "", answer) if none else answer
+        line = f'<strong>{"No answer yet." if none else "Answer so far:"}</strong> {esc(rest)}'
+        if item["next_date"]:
+            line += f' <strong>Decision {esc(item["next_date"])}.</strong>'
     else:
-        levels = {i["level"] for i in items}
-        if len(items) >= SPLIT_AT and len(levels) > 1:
-            for level_key, level_label in list(snl.LEVELS.items()) + [("", "Level not set")]:
-                group = [i for i in items if i["level"] == level_key]
-                if group:
-                    out.append(f'<h4>{esc(level_label)}</h4><ul class="rows">'
-                               + "".join(row(i) for i in newest_first(group)) + "</ul>")
-        else:
-            out.append('<ul class="rows">' + "".join(row(i) for i in newest_first(items)) + "</ul>")
-    return "".join(out) + "</section>"
+        line = esc(item["summary"])
+    if kind == "map":
+        picture = picture_of(root, item)
+        if picture:
+            media = (f'<a class="shot" href="{page}" tabindex="-1" aria-hidden="true">'
+                     f'<img src="{esc(file_link(item["path"], picture)[3:])}" alt="" loading="lazy"></a>')
+    if kind == "visualization":
+        start = opens_at(root, item)
+        if start:
+            extra = (f'<a class="button small primary" href="{esc(file_link(item["path"], start)[3:])}">Open it'
+                     f'<span class="sr">: {esc(item["title"])}</span></a>')
+    when = f'<span class="when">Updated {esc(item["updated"])}</span>' if item["updated"] else ""
+    return (f'<li class="entry item" data-type="{esc(kind_of(item))}" data-topic="{esc(item["topic"])}" '
+            f'data-path="{esc(item["path"])}" data-search="{esc(item["search"])}">{media}<div class="about">'
+            f'<span class="kicker">{esc(where_of(item))}</span><a class="name" href="{page}">{esc(item["title"])}</a>'
+            + (f'<p class="line">{line}</p>' if line else "")
+            + f'<span class="meta">{extra}{review_note(item)}{when}</span></div></li>')
+
+
+def kind_tiles(items, href, empty=True):
+    """A tile for each kind, with how many there are. On the Library page app.js makes them filters."""
+    tiles = []
+    for key, _, several, _, _ in KINDS:
+        count = sum(kind_of(i) == key for i in items)
+        if count or empty:
+            tiles.append(f'<a class="kind-tile k-{key}{"" if count else " none"}" href="{href}#kind-{key}" '
+                         f'data-kind="{key}">{kind_icon(key)}<span>{esc(several)}</span>'
+                         f'<span class="count">{count}</span></a>')
+    return "".join(tiles)
+
+
+def kind_section(root, key, several, about, items):
+    items = sorted(items, key=lambda i: (i["updated"], i["title"].lower()), reverse=True)
+    items.sort(key=lambda i: not i["pinned"])
+    more = ' <a href="data.html">Compare them in the data catalog</a>' if key == "dataset" else ""
+    body = (f'<ul class="entries">{"".join(entry(root, i) for i in items)}</ul>'
+            f'<a class="button small" data-more hidden href="#kind-{key}">See all</a>'
+            if items else '<p class="empty">None yet.</p>')
+    return (f'<section class="kind k-{key}" id="kind-{key}" data-kind="{key}" data-name="{esc(several.lower())}">'
+            f'<h2>{kind_icon(key)}{esc(several)} <span class="count">{len(items)}</span></h2>'
+            f'<p class="hint">{esc(about)}{more}</p>{body}</section>')
 
 
 def issue_link(repo, template, title, page=""):
@@ -417,38 +511,29 @@ def ics(events, repo):
     return "\r\n".join(ics_fold(line) for line in lines) + "\r\n"
 
 
-def library_page(items, repo=DEFAULT_REPO):
-    pinned = sorted([i for i in items if i["pinned"]],
-                    key=lambda i: (i["next_date"] or "9999", "" if i["updated"] else "~", i["title"].lower()))
-    by_topic = {key: [i for i in items if i["topic"] == key] for key in snl.TOPICS}
-    nav = [f'<li><a href="#coming-up">Coming up <span class="count">{len(upcoming(items))}</span></a></li>',
-           f'<li><a href="#pinned">Pinned <span class="count">{len(pinned)}</span></a></li>']
-    for key, label in snl.TOPICS.items():
-        empty = "" if by_topic[key] else ' class="none"'
-        nav.append(f'<li{empty}><a href="#topic-{key}">{esc(label)} <span class="count">{len(by_topic[key])}</span></a></li>')
-    chips = "".join(f'<button type="button" class="chip" data-filter="{key}" aria-pressed="{str(not key).lower()}">'
-                    f'{label}</button>' for key, label in FILTERS)
-    cards = "".join(card(i) for i in pinned) or '<p class="empty">Nothing pinned right now.</p>'
-    topics = "".join(topic_section(key, label, by_topic[key]) for key, label in snl.TOPICS.items())
+def library_page(root, items, repo=DEFAULT_REPO):
+    """Everything in the library, split by kind. The tiles, topic and saved filters work through app.js; without
+    it the tiles jump to each section."""
+    sections = [kind_section(root, key, several, about, [i for i in items if kind_of(i) == key])
+                for key, _, several, about, _ in KINDS]
+    other = [i for i in items if kind_of(i) == "other"]
+    if other:
+        sections.append(kind_section(root, "other", "Other", "Work whose type isn't set yet.", other))
+    topics = "".join(f'<option value="{key}">{esc(label)}</option>' for key, label in snl.TOPICS.items()
+                     if any(i["topic"] == key for i in items))
     return (head("Library · Seattle New Liberal Policy Institute", "") + top("", True, "library.html")
-            + '<div class="wrap layout">'
-            # app.js folds this away on phones, so the research comes first there.
-            + '<nav class="side" aria-label="Topics"><details id="filters" open><summary>Topics and filters</summary>'
-            + f'<h2>Topics</h2><ul>{"".join(nav)}</ul>'
-            + f'<h2>Show</h2><div class="chips" role="group" aria-label="Type">{chips}</div>'
-            + '<h2>Your list</h2><div class="chips"><button type="button" class="chip" data-saved-filter '
+            + '<main id="main" class="wrap"><h1>Library</h1>'
+            + f'<nav class="kinds" aria-label="Kinds of work"><a class="kind-tile k-all" href="#kind-all" data-kind="" '
+              f'aria-current="true">{kind_icon("all")}<span>All</span><span class="count">{len(items)}</span></a>'
+            + kind_tiles(items, "") + "</nav>"
+            + '<div class="filterbar" id="filterbar" hidden><label>Topic <select id="topic"><option value="">All topics'
+              f'</option>{topics}</select></label><button type="button" class="chip" data-saved-filter '
               'aria-pressed="false">Saved for later</button></div>'
-            + '<p class="hint">Saved and read marks stay in this browser only.</p>'
-            + '<h2>Take part</h2><p><a class="button small primary" href="join.html">Get involved</a></p>'
+            + '<p id="nomatch" class="empty" role="status" hidden>No matches. Try fewer or different words.</p>'
+            + "".join(sections)
             + f'<p><a class="button small" href="{esc(issue_link(repo, "question.yml", "[Question idea] "))}">'
-              'Suggest a research question</a></p></details></nav>'
-            + '<main id="main">' + coming_up(items)
-            + '<section id="pinned"><h2>Pinned</h2><p class="hint">Urgent questions on live bills, and work a '
-              'maintainer pinned.</p>' + f'<div class="cards">{cards}</div></section>'
-            + f'<section id="directory"><h2>Directory</h2><p class="hint">Every project by topic, newest first. '
-              f'Big topics split by level of government.</p>{topics}</section>'
-            + '<p id="nomatch" class="empty" hidden>No matches. Try fewer or different words.</p>'
-            + "</main></div>" + foot(f"{len(items)} contribution(s)") + '<script src="app.js"></script>\n</body>\n</html>\n')
+              'Suggest a research question</a></p>'
+            + "</main>" + foot(plural(len(items), "project")) + '<script src="app.js"></script>\n</body>\n</html>\n')
 
 
 # ---------- Project pages ----------
@@ -753,11 +838,14 @@ def project(root, item, out, pages=None, repo=DEFAULT_REPO, glossary=None):
     def md(text):
         return define(markdown(text, link), glossary or {}, used)
 
-    topic = snl.TOPICS[item["topic"]]
+    kind = kind_of(item)
+    several = next((name for key, _, name, _, _ in KINDS if key == kind), "Other")
     parts = [head(f"{item['title']} · Library", "../") + top("../"),
              '<main id="main" class="wrap narrow">',
              f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../library.html">Library</a> › '
-             f'<a href="../library.html#topic-{item["topic"]}">{esc(topic)}</a> › <span>{esc(item["title"])}</span></nav>',
+             f'<a href="../library.html#kind-{kind}">{esc(several)}</a></nav>',
+             f'<p class="kicker kindline k-{kind}">{kind_icon(kind)}<a href="../library.html#topic-{item["topic"]}">'
+             f'{esc(where_of(item))}</a></p>',
              f'<h1>{esc(item["title"])}</h1><p class="badges">{badges(item)}'
              + (' <span class="badge pin">Pinned</span>' if item["pinned"] else "") + "</p>",
              actions(item), define(bottom_line(item, link), glossary or {}, used)]
@@ -1178,7 +1266,8 @@ def start_page(root, items, repo):
     if pinned:
         body.append('<section><h2>What we&#x27;re working on</h2><div class="cards">'
                     + "".join(card(i) for i in pinned[:3]) + "</div></section>")
-    body.append(f'<p><a class="button" href="library.html">See all {plural(len(items), "project")}</a></p>')
+    body.append('<section><h2>In the library</h2><nav class="kinds" aria-label="Kinds of work">'
+                + kind_tiles(items, "library.html", empty=False) + "</nav></section>")
     return site_page("Home", "index.html", "".join(body), plural(len(items), "project") + " in the library")
 
 
@@ -1386,11 +1475,12 @@ def data_page(root, items):
     rows = []
     for d in datasets:
         users = used_by(d, items)
+        years, count, source = dataset_facts(root, d)
         rows.append(
             f'<tr class="item" data-search="{esc(d["search"][:4000])}"><td>{link_to(d)}</td>'
-            f'<td>{esc(coverage(root, d) or "—")}</td><td>{esc(snl.LEVELS.get(d["level"], "—"))}</td>'
-            f'<td>{esc(first_source(d) or "—")}</td><td>{terms(d["meta"].get("license"))}</td>'
-            f'<td>{esc(d["meta"].get("retrieved") or "—")}</td><td class="num">{row_count(root, d):,}</td>'
+            f'<td>{esc(years or "—")}</td><td>{esc(snl.LEVELS.get(d["level"], "—"))}</td>'
+            f'<td>{esc(source or "—")}</td><td>{terms(d["meta"].get("license"))}</td>'
+            f'<td>{esc(d["meta"].get("retrieved") or "—")}</td><td class="num">{count:,}</td>'
             f'<td>{review_fact(d.get("reviews", {}).get("data"))}</td>'
             f'<td>{", ".join(link_to(u) for u in users) or "—"}</td></tr>')
     table = ('<div class="tablewrap"><table class="catalog"><thead><tr><th>Dataset</th><th>Years</th>'
@@ -1462,7 +1552,7 @@ def build(root, out):
     for item in items:
         snl.write(out / "pages" / item["page"], project(root, item, out, pages, repo, glossary))
     snl.write(out / "index.html", start_page(root, items, repo))
-    snl.write(out / "library.html", library_page(items, repo))
+    snl.write(out / "library.html", library_page(root, items, repo))
     snl.write(out / "more.html", more_page(repo))
     snl.write(out / "offline.html", offline_page())
     snl.write(out / "todo.html", todo_page(items, snl.read_people_safely(root)))
@@ -1476,7 +1566,7 @@ def build(root, out):
     for item in events:
         snl.write(out / calendar_name(item), ics([item], repo))
     snl.write(out / "style.css", STYLE)
-    snl.write(out / "app.js", SCRIPT)
+    snl.write(out / "app.js", SCRIPT.replace("__OVERVIEW__", str(OVERVIEW_ROWS)))
     shutil.copytree(str(ICONS), str(out / "icons"))
     snl.write(out / "manifest.webmanifest", manifest())
     snl.write(out / "sw.js", service_worker(out))
@@ -1547,7 +1637,7 @@ SCRIPT = r"""(function () {
     }
   } catch (e) { /* refused inside some embedded pages: the site works without it */ }
   // Links from before the library had its own page: index.html#topic-housing.
-  if (document.querySelector('.startcard') && /^#(topic-|pinned$|directory$)/.test(location.hash)) {
+  if (document.querySelector('.startcard') && /^#(topic-|directory$)/.test(location.hash)) {
     location.replace('library.html' + location.hash);
     return;
   }
@@ -1562,9 +1652,6 @@ SCRIPT = r"""(function () {
       if (offer) { offer.prompt(); offer = null; installBox.hidden = true; }
     });
   }
-  // On phones the library's topics and filters start folded, so the research comes first.
-  var filters = document.getElementById('filters');
-  if (filters && window.matchMedia('(max-width: 820px)').matches) { filters.open = false; }
 
   // Everything shown from the data is set with textContent, never as HTML.
   function el(tag, cls, text) {
@@ -1624,9 +1711,10 @@ SCRIPT = r"""(function () {
     });
   }
 
-  // ---------- Home page: search, type filter, saved filter ----------
-  var q = document.getElementById('q'), chips = document.querySelectorAll('[data-filter]'),
-      savedChip = document.querySelector('[data-saved-filter]'), type = '', onlySaved = false;
+  // ---------- Library and data pages: search, kind, topic and saved filters ----------
+  var q = document.getElementById('q'), savedChip = document.querySelector('[data-saved-filter]'),
+      topicBox = document.getElementById('topic'), tiles = document.querySelectorAll('#main > .kinds [data-kind]'),
+      OVERVIEW = __OVERVIEW__, kind = '', onlySaved = false;
   function decorate() {
     var saved = marks('saved'), read = marks('read');
     document.querySelectorAll('.item[data-path]').forEach(function (item) {
@@ -1640,35 +1728,63 @@ SCRIPT = r"""(function () {
   }
   function apply() {
     if (!q) { return; }
-    var words = (q.value || '').toLowerCase().split(/\s+/).filter(Boolean),
-        active = words.length || type || onlySaved, shown = 0, saved = marks('saved');
+    var words = (q.value || '').toLowerCase().split(/\s+/).filter(Boolean), topic = topicBox ? topicBox.value : '',
+        saved = marks('saved'), counts = {}, total = 0, shown = 0;
+    // The first few of each kind, unless the reader asked for one kind or is looking for something.
+    var short = !kind && !words.length && !onlySaved;
     document.querySelectorAll('.item').forEach(function (item) {
-      var ok = (!type || item.getAttribute('data-type') === type) &&
-               (!onlySaved || saved[item.getAttribute('data-path')]) &&
-               words.every(function (w) { return item.getAttribute('data-search').indexOf(w) >= 0; });
-      item.hidden = !ok; if (ok) { shown++; }
+      var is = item.getAttribute('data-type') || '', ok = (!topic || item.getAttribute('data-topic') === topic) &&
+        (!onlySaved || saved[item.getAttribute('data-path')]) &&
+        words.every(function (w) { return item.getAttribute('data-search').indexOf(w) >= 0; });
+      if (ok) { counts[is] = (counts[is] || 0) + 1; total++; }
+      ok = ok && (!kind || is === kind);
+      if (ok) { shown++; }
+      item.hidden = !ok || (short && tiles.length > 0 && counts[is] > OVERVIEW);
     });
-    var upcoming = document.getElementById('coming-up');
-    if (upcoming) { upcoming.hidden = !!active; }
-    document.querySelectorAll('.topic, #pinned').forEach(function (sec) {
-      sec.hidden = active && !sec.querySelector('.item:not([hidden])');
+    tiles.forEach(function (tile) {
+      var is = tile.getAttribute('data-kind');
+      tile.querySelector('.count').textContent = is ? counts[is] || 0 : total;
+      tile.classList.toggle('none', !(is ? counts[is] : total));
+      if (is === kind) { tile.setAttribute('aria-current', 'true'); } else { tile.removeAttribute('aria-current'); }
+    });
+    document.querySelectorAll('.kind').forEach(function (sec) {
+      var is = sec.getAttribute('data-kind'), n = counts[is] || 0, more = sec.querySelector('[data-more]');
+      sec.hidden = kind ? is !== kind : !n;
+      sec.querySelector('h2 .count').textContent = n;
+      if (more) { more.hidden = !short || n <= OVERVIEW; more.textContent = 'See all ' + n; more.setAttribute('aria-label', 'See all ' + n + ': ' + sec.getAttribute('data-name')); }
     });
     var none = document.getElementById('nomatch');
-    none.textContent = onlySaved && !words.length && !type
-      ? 'Nothing saved yet. Open a project and choose Save for later.'
-      : 'No matches. Try fewer or different words.';
-    none.hidden = !active || shown > 0;
+    none.textContent = onlySaved && !words.length && !topic
+      ? 'Nothing saved here yet. Open something and choose Save for later.'
+      : 'No matches. Try another topic, or fewer or different words.';
+    none.hidden = shown > 0 || !(words.length || topic || onlySaved);
+  }
+  function fromHash() {
+    var found = /^#(kind|topic)-([a-z-]+)$/.exec(location.hash);
+    if (!tiles.length) { return; }
+    kind = found && found[1] === 'kind' && found[2] !== 'all' ? found[2] : '';
+    if (found && found[1] === 'topic') { topicBox.value = found[2]; if (topicBox.selectedIndex < 0) { topicBox.value = ''; } }
+    apply();
   }
   if (q) { q.addEventListener('input', apply); }
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      type = chip.getAttribute('data-filter');
-      chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === chip)); });
-      apply();
+  if (topicBox) {
+    document.getElementById('filterbar').hidden = false;
+    topicBox.addEventListener('change', apply);
+    document.querySelectorAll('#main > .kinds [data-kind], [data-more]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        try { history.pushState(null, '', link.getAttribute('href')); } catch (e) { /* some embedded pages refuse */ }
+        kind = /^#kind-(.*)$/.exec(link.getAttribute('href'))[1].replace(/^all$/, '');
+        apply();
+        if (link.hasAttribute('data-more')) { window.scrollTo(0, 0); }
+      });
     });
-  });
+    window.addEventListener('popstate', fromHash);
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  }
   if (savedChip) {
-    if (!canStore) { savedChip.parentNode.hidden = true; }
+    if (!canStore) { savedChip.hidden = true; }
     savedChip.addEventListener('click', function () {
       onlySaved = !onlySaved; savedChip.setAttribute('aria-pressed', String(onlySaved)); apply();
     });
@@ -2163,13 +2279,6 @@ code { font-family: Consolas, Menlo, monospace; font-size: .9em; background: var
 .brand span { display: block; font-weight: 400; color: var(--muted); font-size: .85rem; }
 .search input { width: min(420px, 80vw); padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 1rem; background: var(--bg); color: var(--ink); }
 .back { text-decoration: none; font-weight: 600; }
-.layout { display: grid; grid-template-columns: 230px 1fr; gap: 32px; padding-top: 24px; }
-.side { position: sticky; top: 90px; align-self: start; }
-.side h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
-.side ul { list-style: none; margin: 0 0 24px; padding: 0; }
-.side li a { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
-.side li a:hover { background: var(--accent-soft); }
-.side li.none a { color: var(--muted); }
 .count { color: var(--muted); font-weight: 400; font-size: .85em; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; font: inherit; font-size: .9rem; }
@@ -2190,8 +2299,6 @@ main h2 { font-size: 1.4rem; margin: 8px 0 4px; }
 .badge.ok { background: var(--line); color: var(--ink); }
 .badge.pin { background: var(--pin-soft); color: var(--pin); }
 .badge.stage { background: var(--line); color: var(--ink); }
-.topic { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 18px 12px; margin: 14px 0; }
-.topic h3 { font-size: 1.1rem; margin: 10px 0 6px; } .topic h4 { margin: 12px 0 4px; color: var(--muted); font-size: .9rem; }
 .rows { list-style: none; margin: 0; padding: 0; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
 .row:first-child { border-top: 0; } .row > a { font-weight: 600; text-decoration: none; }
@@ -2294,6 +2401,42 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .way .lead { font-size: 1rem; margin: 0 0 8px; }
 .way dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0 0 6px; font-size: .92rem; }
 .way dt { color: var(--muted); } .way dd { margin: 0; }
+.k-question { --k: #6b3fa0; } .k-analysis { --k: #0b5cad; } .k-publication { --k: #9b2c2c; } .k-map { --k: #2d6a1f; }
+.k-visualization { --k: #a3286b; } .k-dataset { --k: #0a6670; } .k-all, .k-other { --k: #5a6273; }
+@media (prefers-color-scheme: dark) {
+  .k-question { --k: #c9a7f2; } .k-analysis { --k: #7ab4f5; } .k-publication { --k: #f2a0a0; } .k-map { --k: #9bd487; }
+  .k-visualization { --k: #f29bc8; } .k-dataset { --k: #6fd0da; } .k-all, .k-other { --k: #a3aab8; }
+}
+.badge.type { color: var(--k); background: color-mix(in srgb, var(--k) 13%, var(--panel)); }
+.card { border-left-color: var(--k); }
+.kicon { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; color: var(--k); background: color-mix(in srgb, var(--k) 13%, var(--panel)); }
+.kicon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 12px 0; }
+.kind-tile { display: flex; align-items: center; gap: 9px; min-height: 52px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); text-decoration: none; font-weight: 600; line-height: 1.2; }
+.kind-tile .count { margin-left: auto; }
+.kind-tile:hover { border-color: var(--k); }
+.kind-tile[aria-current] { border-color: var(--k); box-shadow: 0 0 0 1px var(--k); background: color-mix(in srgb, var(--k) 8%, var(--panel)); }
+.kind-tile.none { opacity: .6; }
+.filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 8px; }
+.filterbar select { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+.kind { margin: 30px 0; }
+.kind h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; }
+.entries { list-style: none; margin: 0 0 12px; padding: 0; }
+.entry { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--k); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 8px; }
+.entry .about { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.entry .name { font-weight: 600; text-decoration: none; color: var(--ink); font-size: 1.05rem; line-height: 1.35; }
+.entry .name:hover { color: var(--accent); text-decoration: underline; }
+.entry .line { margin: 0; color: var(--muted); font-size: .93rem; } .entry .line strong { color: var(--ink); }
+.entry .meta { margin-top: 4px; } .entry .when { margin-left: 0; }
+.entry.is-read .name { color: var(--muted); }
+.k-map .entries, .k-visualization .entries { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.k-map .entry, .k-visualization .entry { border-left-width: 1px; border-top: 4px solid var(--k); margin: 0; padding: 0; overflow: hidden; }
+.k-map .about, .k-visualization .about { padding: 12px 16px; }
+.shot img { display: block; width: 100%; height: 190px; object-fit: cover; background: #fff; }
+.k-dataset .entries { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--k); border-radius: var(--radius); padding: 0 16px; }
+.k-dataset .entry { border: 0; border-radius: 0; padding: 10px 0; margin: 0; } .k-dataset .entry + .entry { border-top: 1px solid var(--line); }
+.k-dataset .entry .name { font-size: 1rem; }
+.kindline { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; } .kindline a { color: inherit; }
 .big { padding: 12px 22px; font-size: 1.05rem; }
 .linkbutton { all: unset; cursor: pointer; color: var(--accent); text-decoration: underline; }
 .linkbutton:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -2331,7 +2474,6 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .problem { color: var(--draft); background: var(--draft-soft); border-radius: 8px; padding: 8px 12px; font-weight: 600; }
 .sent { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 16px; margin: 12px 0; outline: 0; }
 .sent h2 { font-size: 1.15rem; }
-.side summary { display: none; }
 .tabs { display: none; }
 .way .buttons { margin-top: auto; padding-top: 8px; }
 .way details summary { cursor: pointer; color: var(--accent); }
@@ -2358,20 +2500,16 @@ abbr.term:focus::after { content: attr(data-def); position: absolute; left: 0; t
   .sitenav, .brand span { display: none; }
   .bar { gap: 8px; padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: 10px; }
   .brand { font-size: .98rem; }
+  .kinds { grid-template-columns: 1fr 1fr; }
+  .kind-tile { font-size: .95rem; }
   .search, .search input { width: 100%; }
   .tabs { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--panel); border-top: 1px solid var(--line); padding: 4px env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   .tabs a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px 8px; font-size: .75rem; text-decoration: none; color: var(--muted); }
   .tabs a[aria-current="page"] { color: var(--accent); font-weight: 600; }
   .tabs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .side summary { display: list-item; list-style-position: inside; cursor: pointer; font-weight: 600; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
-  .side details[open] summary { margin-bottom: 8px; }
   main > h1:first-child, .hello { margin-top: 18px; }
   .button { padding: 9px 16px; } .button.small { padding: 7px 13px; } .button.big { padding: 13px 22px; }
   .claimnav .button { padding: 7px 14px; }
-  .layout { grid-template-columns: 1fr; gap: 8px; }
-  .side { position: static; }
-  .side ul { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
-  .side li a { border: 1px solid var(--line); background: var(--panel); gap: 6px; }
   .row .meta { justify-content: flex-start; }
   .when { margin-left: 0; }
   h1 { font-size: 1.6rem; }
