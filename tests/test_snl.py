@@ -238,6 +238,17 @@ class Checks(unittest.TestCase):
 
     # Fix 6: Windows encodings
 
+    def test_the_assistants_search_list_covers_every_project(self):
+        listed = {item["path"]: item for item in website.search_list(snl.DEFAULT_ROOT)}
+        self.assertEqual(set(listed), {item["path"] for item in snl.catalog(snl.DEFAULT_ROOT)})
+        for item in listed.values():
+            self.assertTrue(item["title"] and item["kind"] and item["topic"], item["path"])
+
+    def test_hidden_characters_are_named_and_cannot_break_the_website(self):
+        self.put("library/questions/q/n.md", "A first line that is long enough\nsome text \x00 more text\n")
+        self.assertIn("n.md: line 2 has a hidden character", "\n".join(snl.check(self.root)))
+        self.assertNotIn("\x00", website.inline("a \x007\x00 b `code` c"))
+
     def test_utf16_files_are_read_and_flagged(self):
         self.put("library/questions/q/README.md", question())
         self.put("library/questions/q/d.csv", "voter_id,dob\r\n1,2\r\n".encode("utf-16"))

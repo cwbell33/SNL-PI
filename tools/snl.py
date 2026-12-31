@@ -149,6 +149,9 @@ PERSONAL_PARTS = ("voterid", "voterregistrationnumber", "birthdate", "dateofbirt
                   "ownername", "taxpayer", "applicantname", "contactname", "tenantname", "landlordname",
                   "plaintiff", "defendant", "complainant", "victimname", "suspectname", "respondentname")
 
+# Invisible characters that don't belong in text and can break the website or hide something.
+HIDDEN = re.compile(r"[\x00-\x08\x0b\x0e-\x1f\x7f]")
+
 # Names Windows cannot check out. Members use Windows, Mac and Linux.
 WINDOWS_RESERVED = {"con", "prn", "aux", "nul"} | {f"{d}{i}" for d in ("com", "lpt") for i in range(1, 10)}
 BAD_NAME_CHARS = re.compile(r'[<>:"\\|?*\x00-\x1f]')
@@ -566,6 +569,9 @@ def scan_file(root, rel, errors):
     text, utf16 = decode(path.read_bytes())
     if utf16 and suffix in TEXT_SUFFIXES:
         errors.append(f"{rel}: saved as UTF-16; save it as UTF-8")
+    elif suffix in TEXT_SUFFIXES and HIDDEN.search(text):
+        line = text.count("\n", 0, HIDDEN.search(text).start()) + 1
+        errors.append(f"{rel}: line {line} has a hidden character that isn't text; delete it and type the line again")
     if has_secret(text):
         errors.append(f"{rel}: looks like it contains a key or password")
     if suffix in (".csv", ".tsv") or (suffix == ".txt" and "\t" in text[:2000]):
@@ -1564,7 +1570,17 @@ def cmd_site(args):
     print(f"Built the website. Open this file in your browser:\n  {page}")
 
 
-SKIP_WATCHING = {".git", "site", "raw", "__pycache__", "node_modules", "worktrees"}
+def cmd_searchlist(args):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import website  # tools/website.py, next to this file
+    out = Path(args.out).resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    found = website.search_list(Path(args.root).resolve())
+    write(out, json.dumps(found, ensure_ascii=False) + "\n")
+    print(f"Listed {len(found)} projects in {out}")
+
+
+SKIP_WATCHING = {".git", "site", "catalog", "raw", "__pycache__", "node_modules", "worktrees"}
 
 
 def site_stamp(root):
@@ -1692,6 +1708,8 @@ def main(argv=None):
     sub.add_parser("doctor").set_defaults(func=cmd_doctor)
     p = sub.add_parser("site"); p.add_argument("--root", default=str(DEFAULT_ROOT))
     p.add_argument("--out", help="folder to write the website to (default: site/)"); p.set_defaults(func=cmd_site)
+    p = sub.add_parser("search-list", help="write the list the assistant connection searches")
+    p.add_argument("--root", default=str(DEFAULT_ROOT)); p.add_argument("--out", required=True); p.set_defaults(func=cmd_searchlist)
     p = sub.add_parser("serve", help="run the website on this computer and rebuild it as files change")
     p.add_argument("--root", default=str(DEFAULT_ROOT)); p.add_argument("--port", type=int, default=8765)
     p.add_argument("--open", action="store_true", help="open it in your browser")

@@ -73,7 +73,8 @@ def inline(text, link=None):
         href = link(match.group(2)) if link else None
         return f'<a href="{esc(href)}">{match.group(1)}</a>' if href else match.group(1)
 
-    out = re.sub(r"`([^`]+)`", keep, esc(text))
+    # \x00 marks where code goes below, so it can't be in the text itself
+    out = re.sub(r"`([^`]+)`", keep, esc(text).replace("\x00", ""))
     out = re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", r'<a href="\2">\1</a>', out)
     out = re.sub(r"\[([^\]]+)\]\(([A-Za-z0-9_./-]+)\)", relative, out)
     out = re.sub(r'(?<![="\w>])(https?://[^\s<]+[^\s<.,;:)])', r'<a href="\1">\1</a>', out)
@@ -1571,6 +1572,14 @@ def build(root, out):
     snl.write(out / "manifest.webmanifest", manifest())
     snl.write(out / "sw.js", service_worker(out))
     return out / "index.html"
+
+
+def search_list(root):
+    """What the assistant connection (service/) searches: one short entry for each project."""
+    items = enrich(Path(root).resolve(), snl.catalog(root), [])
+    return [{"path": item["path"], "title": item["title"], "kind": item["type"], "topic": snl.TOPICS[item["topic"]],
+             "level": snl.LEVELS.get(item["level"], item["level"]), "owner": str(item["meta"].get("owner", "")),
+             "summary": item["summary"], "words": plain(item["text"], 4000)} for item in items]
 
 
 WORKER = r"""// Keeps the library readable without a connection. The network always comes first, so a page is never

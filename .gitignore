@@ -40,3 +40,10 @@ site/
 
 # Big downloads kept on your computer only (see 'Large data' in CONTRIBUTING.md)
 raw/
+
+# The member service (service/): installed parts, local state and its keys
+node_modules/
+.wrangler/
+.dev.vars*
+catalog/
+service/*.filled.json

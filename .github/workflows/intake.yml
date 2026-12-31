@@ -1,0 +1,41 @@
+name: members' changes
+# Adds what members send from the library website or their assistant (see service/README.md). The
+# service leaves each change on its own branch and then sends the signal that starts this. The checks
+# in tools/intake.py decide whether it goes in. Off until the MEMBER_SERVICE setting is "on".
+on:
+  repository_dispatch:  # always runs the version of this file that is on main
+    types: [change]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: intake  # one at a time; each run takes everything that is waiting
+  cancel-in-progress: false
+jobs:
+  intake:
+    if: vars.MEMBER_SERVICE == 'on' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      added: ${{ steps.intake.outputs.added }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0  # to undo changes and date each page
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - id: intake
+        run: python -I tools/intake.py
+        env:
+          TRANSFER_URL: ${{ vars.TRANSFER_URL }}
+          TZ: America/Los_Angeles
+  website:
+    needs: intake
+    if: always() && needs.intake.outputs.added == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/members-website.yml
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

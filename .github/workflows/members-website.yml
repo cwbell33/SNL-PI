@@ -1,0 +1,43 @@
+name: members' website
+# Rebuilds the members' website, the assistant connection and the side door on Cloudflare from what is
+# on main (see service/README.md). Off until the MEMBER_SERVICE setting is "on".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:  # from intake.yml, because its own saves don't count as a push
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: members-website
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: vars.MEMBER_SERVICE == 'on' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0  # for "What's new" and each page's last-updated date
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -I tools/snl.py site --out site
+      - run: python -I tools/snl.py search-list --out catalog/catalog.json
+      # Nothing the installed parts bring along is run, and the versions are fixed by package-lock.json.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: service
+      - run: node deploy.mjs
+        working-directory: service
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          SERVICE_SETTINGS: ${{ vars.SERVICE_SETTINGS }}

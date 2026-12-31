@@ -26,3 +26,4 @@ jobs:
       - run: python -I trusted/tools/snl.py check --root proposed --trusted-people trusted/governance/contributors.json
       # The proposed tests, so a change to the checker is tested before it is merged.
       - run: python -I proposed/tests/test_snl.py
+      - run: python -I proposed/tests/test_intake.py

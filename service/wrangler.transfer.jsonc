@@ -1,0 +1,10 @@
+// The side door for big files. No sign-in, so it is given nothing else: no member list, no library key.
+{
+  "name": "snl-transfer",
+  "main": "src/transfer.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "kv_namespaces": [{ "binding": "TRANSFERS", "id": "TRANSFERS_ID" }]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "snl-member-service",
+  "private": true,
+  "description": "Sign-in, permissions, saving and the assistant connection for the members' library",
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-force-exit --test-timeout=60000 \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "jose": "6.3.1",
+    "zod": "4.2.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "wrangler": "4.177.0"
+  }
+}
