@@ -1541,9 +1541,11 @@ SCRIPT = r"""(function () {
     }, 2000);
   }
   // The published site keeps pages for reading offline (sw.js). The local one always shows the latest save.
-  if (here && location.protocol === 'https:' && 'serviceWorker' in navigator) {
-    navigator.serviceWorker.register(new URL('sw.js', here).href).catch(function () { /* not essential */ });
-  }
+  try {
+    if (here && location.protocol === 'https:' && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register(new URL('sw.js', here).href).catch(function () { /* not essential */ });
+    }
+  } catch (e) { /* refused inside some embedded pages: the site works without it */ }
   // Links from before the library had its own page: index.html#topic-housing.
   if (document.querySelector('.startcard') && /^#(topic-|pinned$|directory$)/.test(location.hash)) {
     location.replace('library.html' + location.hash);
