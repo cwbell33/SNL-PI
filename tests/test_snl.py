@@ -256,6 +256,12 @@ class Checks(unittest.TestCase):
             kept = (out / "sw.js").read_text(encoding="utf-8")
             self.assertNotIn("index.html", kept, "a private library isn't kept on the device")
 
+    def test_a_private_library_is_never_published_by_the_public_website(self):
+        text = (snl.DEFAULT_ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        build, deploy = text.split("jobs:\n")[1].split("\n  deploy:\n")
+        self.assertRegex(build, r"(?m)^    if: github\.event\.repository\.private == false$")
+        self.assertIn("needs: build", deploy)
+
     def test_the_assistants_search_list_covers_every_project(self):
         listed = {item["path"]: item for item in website.search_list(snl.DEFAULT_ROOT)}
         self.assertEqual(set(listed), {item["path"] for item in snl.catalog(snl.DEFAULT_ROOT)})
