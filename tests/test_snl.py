@@ -249,6 +249,7 @@ class Checks(unittest.TestCase):
                 text = page.read_text(encoding="utf-8")
                 self.assertIsNone(re.search(r"github\.com/[^/\"]+/[^/\"]+/(issues|edit|blob|commit|tree)|github\.com/signup", text), page.name)
                 self.assertIn("member.js", text, page.name)
+                self.assertIn('manifest.webmanifest" crossorigin="use-credentials"', text, page.name)
                 for target in re.findall(r'href="((?:\.\./)?[a-z]+\.html)', text):
                     self.assertTrue((page.parent / target).resolve().is_file(), f"{page.name} links to {target}")
             kept = (out / "sw.js").read_text(encoding="utf-8")

@@ -279,12 +279,16 @@ def badges(item):
     return " ".join(out)
 
 
+SIGNED_IN = ' crossorigin="use-credentials"'
+
+
 def head(title, prefix):
     return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             f'<title>{esc(title)}</title>\n<link rel="stylesheet" href="{prefix}style.css">\n'
             + (f'<link rel="stylesheet" href="{prefix}member.css">\n' if MEMBERS else "") +
-            f'<link rel="manifest" href="{prefix}manifest.webmanifest">\n'
+            # Behind a sign-in, the browser has to be told to fetch this file as the person signed in.
+            f'<link rel="manifest" href="{prefix}manifest.webmanifest"{SIGNED_IN if MEMBERS else ""}>\n'
             f'<link rel="icon" type="image/png" href="{prefix}icons/icon-192.png">\n'
             f'<link rel="apple-touch-icon" href="{prefix}icons/apple-touch-icon.png">\n'
             '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">\n'
