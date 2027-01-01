@@ -1,6 +1,7 @@
 // The members' website: the library's pages, and the small set of requests behind its buttons.
 import { fixSignIn, isPanel, needsYou, overview } from './admin.js';
 import { mustBeActive, person } from './access.js';
+import { finishConnecting, startConnecting, takeKey } from './connect.js';
 import { getChange, goodPath, listChanges, send, sendFiles, undo } from './changes.js';
 import { contents, files } from './github.js';
 import { answer, body, fromOurPage, json, Stop } from './http.js';
@@ -90,6 +91,9 @@ async function api(request, env, path) {
   if (path === 'members') return json(await invite(env, member, input));
   if (path === 'members/vouch') return json(await vouch(env, member, input.id));
   if (path === 'members/remove') return json(await remove(env, member, input.id));
+  if (path === 'admin/connect/start') return json(await startConnecting(env, member, input, url.origin));
+  if (path === 'admin/connect/key') return json(await takeKey(env, member, input));
+  if (path === 'admin/connect/finish') return json(await finishConnecting(env, member));
   if (path === 'admin/sign-in') return json(await fixSignIn(env, member));
   if (path === 'members/level') return json(await setLevel(env, member, input.id, input));
   throw new Stop(404, "There's nothing here.");
@@ -105,7 +109,9 @@ async function page(request, env) {
   const instead = pathname === '/' ? '/index.html' : isPanel(pathname) && !may ? '/no-such-page' : null;
   const found = await env.ASSETS.fetch(instead ? new Request(new URL(instead, request.url), request) : request);
   const shown = new Response(found.body, found);
-  shown.headers.set('Content-Security-Policy', pathname.startsWith('/files/') ? FILE_RULES : PAGE_RULES);
+  // The admin page alone may send a form, and only to GitHub, to connect the library (see connect.js).
+  const rules = may && isPanel(pathname) ? PAGE_RULES.replace("form-action 'none'", 'form-action https://github.com') : PAGE_RULES;
+  shown.headers.set('Content-Security-Policy', pathname.startsWith('/files/') ? FILE_RULES : rules);
   shown.headers.set('X-Content-Type-Options', 'nosniff');
   shown.headers.set('Referrer-Policy', 'same-origin');
   shown.headers.set('X-Frame-Options', 'DENY');

@@ -497,11 +497,32 @@
         line('Sign-in list', { working: 'Codes go to exactly the people on the member list.', 'not connected': 'Adding or removing someone here doesn’t update who gets a code yet. The library still turns away anyone who isn’t a member.', 'not answering': 'Cloudflare didn’t answer. Look again in a few minutes.', 'out of step': off + '.' }[signIn.state], badge(signIn.state)),
         line('Places', here.length + ' of the free plan’s ' + state.places + ' used.', null));
       $('notyet').hidden = state.saving.state !== 'not connected';
+      connecting(state.connect);
     };
+    // Connecting GitHub: our service describes the connection, and GitHub asks the admin to approve it.
+    var connecting = function (c) {
+      $('connectbox').hidden = c.step === 'done'; $('connect').hidden = c.step !== 'start'; $('choose').hidden = c.step !== 'install';
+      if (c.install) { $('chooselink').href = c.install; }
+    };
+    var connectStep = function (path, input) {
+      problem($('connectproblem'));
+      return api('admin/connect/' + path, input).then(function (c) { if (c.step === 'done') { tell('Connected to GitHub.'); } return load(); }, function (e) { return load().then(function () { problem($('connectproblem'), e.message); }); });
+    };
+    $('connect').addEventListener('submit', function (event) {
+      event.preventDefault(); problem($('connectproblem'));
+      busy($('connect').querySelector('[type="submit"]'), function () {
+        return api('admin/connect/start', { organization: $('organization').value }).then(function (r) {
+          var form = el('form', { method: 'post', action: r.action, hidden: true }, [el('input', { type: 'hidden', name: 'manifest', value: r.manifest })]);
+          document.body.append(form); form.submit();
+        }, function (e) { problem($('connectproblem'), e.message); });
+      });
+    });
+    $('chosen').addEventListener('click', function () { busy(this, function () { return connectStep('finish', {}); }); });
+    $('restart').addEventListener('click', function () { connecting({ step: 'start' }); $('organization').focus(); });
     var happened = function (r) {
       var who = r.who || 'someone';
       return { invite: r.by + ' added ' + who, vouch: r.by + ' vouched for ' + who, remove: r.by + ' removed ' + who, level: r.by + ' set ' + who + '’s level to ' + (LEVELS[r.more] || r.more).toLowerCase(),
-        download: r.by + ' made a download link for ' + r.more, 'first admin': who + ' was set up as the first admin', 'sign-in list': r.by + ' put the sign-in list right' }[r.action] || r.by + ': ' + r.action;
+        connect: r.by + ' connected saving to ' + r.more, download: r.by + ' made a download link for ' + r.more, 'first admin': who + ' was set up as the first admin', 'sign-in list': r.by + ' put the sign-in list right' }[r.action] || r.by + ': ' + r.action;
     };
     var load = function () {
       return Promise.all([me, api('members'), api('changes?limit=100'), api('admin')]).then(function (got) {
@@ -529,7 +550,12 @@
         all('[data-loading]').forEach(function (e) { e.remove(); }); adminBody.hidden = false;
       }).catch(function (e) { all('[data-loading]').forEach(function (x) { x.remove(); }); problem($('adminproblem'), e.message); });
     };
-    load(); document.addEventListener('snl-change', load);
+    var back = new URLSearchParams(location.search);
+    if (back.get('code') || back.get('installed')) {
+      history.replaceState(null, '', location.pathname); // the code works once, so a reload shouldn't send it again
+      if (back.get('code')) { connectStep('key', { code: back.get('code'), state: back.get('state') }); } else { connectStep('finish', {}); }
+    } else { load(); }
+    document.addEventListener('snl-change', load);
     var invite = $('invite');
     invite.addEventListener('submit', function (event) {
       event.preventDefault();

@@ -3,6 +3,7 @@
 import { mustBeActive } from './access.js';
 import { byteLength, clear, files, leave, outcome, startChecks, takeBack } from './github.js';
 import { Stop } from './http.js';
+import { connection } from './vault.js';
 import { KEEP_SECONDS, makeSecret } from './links.js';
 
 const PLACE = /^library\/(questions|datasets|analysis|visualizations|maps)\/[a-z0-9][a-z0-9-]*\/[^\\\0]+$/;
@@ -49,6 +50,7 @@ async function withinToday(env, member, bytes) {
 /** Record a change, hand it to the library's checks, and return its id. */
 export async function send(env, member, { via, tool, action, title, note = '', data = {}, parts = {}, bytes = 0, projects = [], effect = null }) {
   const id = newId();
+  await connection(env); // before anything is written down
   await withinToday(env, member, bytes);
   title = oneLine(title, 100, 'title');
   if (!title) throw new Stop(400, 'Give the change a short title.');

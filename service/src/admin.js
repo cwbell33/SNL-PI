@@ -1,6 +1,7 @@
 // The admin control panel: is everything working, what needs an admin, and who changed the member list.
 // The people and changes it also shows come from members.js and changes.js.
 import { mustBeAdmin } from './access.js';
+import { connectStep } from './connect.js';
 import { files } from './github.js';
 import { Stop } from './http.js';
 import { signInList, tellAccess } from './members.js';
@@ -20,11 +21,11 @@ export async function needsYou(env, admin) {
 
 /** "working" only after really asking, so the panel never says so on the strength of a setting. */
 async function saving(env) {
-  if (!env.GITHUB_PRIVATE_KEY) return { state: 'not connected' };
   try {
     await files(env, true);
     return { state: 'working' };
   } catch (error) {
+    if (error.notConnected) return { state: 'not connected' };
     console.error('panel: library', error.message);
     return { state: 'not answering' };
   }
@@ -58,8 +59,8 @@ async function record(env) {
 
 export async function overview(env, admin) {
   mustBeAdmin(admin);
-  const [library, list, lines] = await Promise.all([saving(env), signIn(env), record(env)]);
-  return { saving: library, signIn: list, places: 50, record: lines };
+  const [library, list, lines, connect] = await Promise.all([saving(env), signIn(env), record(env), connectStep(env)]);
+  return { saving: library, connect, signIn: list, places: 50, record: lines };
 }
 
 /** Put Cloudflare's sign-in list right, from ours. */

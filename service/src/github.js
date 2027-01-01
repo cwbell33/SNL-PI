@@ -2,10 +2,11 @@
 // this one library and nothing else.
 import { importPKCS8, SignJWT } from 'jose';
 import { Stop } from './http.js';
+import { connection } from './vault.js';
 
 const enc = new TextEncoder();
 let pass = null; // { key, value, until }: the short-lived pass GitHub gives us for an hour
-let listing = null; // { at, repo, files }
+let listing = null; // { at, files }
 
 const fromBase64 = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
 
@@ -22,19 +23,23 @@ export function modernKey(pem) {
   return `-----BEGIN ${label}-----\n${btoa(String.fromCharCode(...all)).replace(/.{64}/g, '$&\n')}\n-----END ${label}-----`;
 }
 
-async function passFor(env) {
-  if (pass && pass.key === env.GITHUB_INSTALLATION_ID && pass.until > Date.now()) return pass.value;
-  const key = await importPKCS8(modernKey(env.GITHUB_PRIVATE_KEY || ''), 'RS256');
+/** Shows GitHub that a request comes from this service. Good for five minutes. */
+async function proof(app, key) {
   const now = Math.floor(Date.now() / 1000);
-  const proof = await new SignJWT({}).setProtectedHeader({ alg: 'RS256' }).setIssuer(String(env.GITHUB_APP_ID))
-    .setIssuedAt(now - 30).setExpirationTime(now + 300).sign(key);
-  const response = await send(env, `/app/installations/${env.GITHUB_INSTALLATION_ID}/access_tokens`, {
-    method: 'POST', pass: proof,
-    body: { repositories: [env.GITHUB_REPO.split('/')[1]], permissions: { contents: 'write' } },
+  return new SignJWT({}).setProtectedHeader({ alg: 'RS256' }).setIssuer(String(app)).setIssuedAt(now - 30).setExpirationTime(now + 300)
+    .sign(await importPKCS8(key, 'RS256'));
+}
+
+async function passFor(env, { app, installation, key, repo: full }) {
+  const mine = `${app}/${installation}`;
+  if (pass && pass.key === mine && pass.until > Date.now()) return pass.value;
+  const response = await send(env, `/app/installations/${installation}/access_tokens`, {
+    method: 'POST', pass: await proof(app, key),
+    body: { repositories: [full.split('/')[1]], permissions: { contents: 'write' } },
   });
   if (!response.ok) throw new Error(`GitHub refused our key: ${response.status}`);
   const made = await response.json();
-  pass = { key: env.GITHUB_INSTALLATION_ID, value: made.token, until: Date.parse(made.expires_at) - 5 * 60 * 1000 };
+  pass = { key: mine, value: made.token, until: Date.parse(made.expires_at) - 5 * 60 * 1000 };
   return pass.value;
 }
 
@@ -42,27 +47,53 @@ function send(env, path, { method = 'GET', pass: bearer, body, accept = 'applica
   return fetch((env.GITHUB_API || 'https://api.github.com') + path, {
     method,
     headers: {
-      Accept: accept, Authorization: `Bearer ${bearer}`, 'User-Agent': 'member-library-service', 'X-GitHub-Api-Version': '2022-11-28',
-      ...(body ? { 'Content-Type': 'application/json' } : {}),
+      Accept: accept, 'User-Agent': 'member-library-service', 'X-GitHub-Api-Version': '2022-11-28',
+      ...(bearer ? { Authorization: `Bearer ${bearer}` } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}),
     },
     body: body ? JSON.stringify(body) : undefined,
   });
 }
 
 async function repo(env, path, options = {}) {
-  const response = await send(env, `/repos/${env.GITHUB_REPO}${path}`, { ...options, pass: await passFor(env) });
+  const link = await connection(env);
+  const response = await send(env, `/repos/${link.repo}${path}`, { ...options, pass: await passFor(env, link) });
   if (response.ok || (options.missingIsFine && (response.status === 404 || response.status === 422))) return response;
   if (response.status === 403 || response.status === 429) throw new Stop(503, 'The library is busy. Try again in a few minutes.');
   throw new Error(`GitHub ${options.method || 'GET'} ${path.split('?')[0]}: ${response.status}`);
 }
 
+/** Trade GitHub's one-time code for a key made for this service (see connect.js). */
+export async function newApp(env, code) {
+  const response = await send(env, `/app-manifests/${code}/conversions`, { method: 'POST' });
+  if (!response.ok) return null;
+  const made = await response.json();
+  return { id: String(made.id), slug: made.slug, owner: made.owner.login, key: modernKey(made.pem) };
+}
+
+/** What a new key really opens in this organization, or null if nothing has been chosen yet. */
+export async function whatItOpens(env, { app, key, organization }) {
+  const asking = async (path, options) => {
+    const response = await send(env, path, options);
+    if (!response.ok) throw new Error(`GitHub ${path.split('?')[0]}: ${response.status}`);
+    return response.json();
+  };
+  const ours = await proof(app, key);
+  const place = (await asking('/app/installations?per_page=100', { pass: ours })).find((p) => p.account.login.toLowerCase() === organization.toLowerCase());
+  if (!place) return null;
+  const { token } = await asking(`/app/installations/${place.id}/access_tokens`, { method: 'POST', pass: ours });
+  const { total_count: count, repositories: [first] } = await asking('/installation/repositories?per_page=1', { pass: token });
+  const opens = { installation: String(place.id), permissions: place.permissions, count, repo: first?.full_name, private: first?.private === true };
+  if (count !== 1) return opens;
+  return { ...opens, isLibrary: (await send(env, `/repos/${first.full_name}/contents/governance/contributors.json`, { pass: token })).ok };
+}
+
 /** Every file in the library now: Map of path -> { id, size }. Remembered for a few seconds. */
 export async function files(env, fresh = false) {
-  if (!fresh && listing && listing.repo === env.GITHUB_REPO && Date.now() - listing.at < 15000) return listing.files;
+  if (!fresh && listing && Date.now() - listing.at < 15000) return listing.files;
   const found = await (await repo(env, '/git/trees/main?recursive=1')).json();
   if (found.truncated) throw new Error('the library has outgrown one file listing');
   listing = {
-    at: Date.now(), repo: env.GITHUB_REPO,
+    at: Date.now(),
     files: new Map(found.tree.filter((f) => f.type === 'blob').map((f) => [f.path, { id: f.sha, size: f.size }])),
   };
   return listing.files;
@@ -112,9 +143,3 @@ export async function clear(env, id) {
 }
 
 export const byteLength = (text) => enc.encode(text).length;
-
-/** For tests: forget what is remembered between requests. */
-export function forget() {
-  pass = null;
-  listing = null;
-}

@@ -9,6 +9,6 @@
   "assets": { "directory": "../catalog", "binding": "CATALOG", "run_worker_first": true },
   "d1_databases": [{ "binding": "DB", "database_name": "snl-members", "database_id": "MEMBERS_DATABASE_ID", "migrations_dir": "migrations" }],
   "kv_namespaces": [{ "binding": "TRANSFERS", "id": "TRANSFERS_ID" }],
-  "vars": { "ACCESS_TEAM": "", "ACCESS_AUD": "", "GITHUB_REPO": "", "GITHUB_APP_ID": "", "GITHUB_INSTALLATION_ID": "", "TRANSFER_URL": "" }
-  // Secret: GITHUB_PRIVATE_KEY
+  "vars": { "ACCESS_TEAM": "", "ACCESS_AUD": "", "TRANSFER_URL": "" }
+  // Secret: LOCK_KEY, the same as the library's
 }

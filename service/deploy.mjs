@@ -6,7 +6,7 @@ import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const NEEDED = ['CF_ACCOUNT_ID', 'MEMBERS_DATABASE_ID', 'TRANSFERS_ID', 'ACCESS_TEAM', 'ACCESS_AUD_LIBRARY', 'ACCESS_AUD_ASSISTANT', 'ACCESS_AUD_PAGES',
-  'ACCESS_GROUP_ID', 'GITHUB_REPO', 'GITHUB_APP_ID', 'GITHUB_INSTALLATION_ID', 'TRANSFER_URL', 'ASSISTANT_URL', 'PAGES_URL'];
+  'ACCESS_GROUP_ID', 'TRANSFER_URL', 'ASSISTANT_URL', 'PAGES_URL'];
 
 /** A service's settings file with this library's own values filled in. */
 export function filled(service, template, settings) {

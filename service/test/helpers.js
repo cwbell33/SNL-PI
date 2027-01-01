@@ -4,13 +4,15 @@
 import { execFile, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { generateKeyPairSync } from 'node:crypto';
-import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { createRequire } from 'node:module';
 import { exportJWK, generateKeyPair, jwtVerify, SignJWT } from 'jose';
+import { modernKey } from '../src/github.js';
+import { lock } from '../src/vault.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, '..', '..');
@@ -48,18 +50,28 @@ function listen(handler) {
 }
 
 /** The parts of GitHub the service uses, answered from a real repository. */
-function fakeGitHub(origin, appKey, seen, broken) {
+function fakeGitHub(origin, appKey, seen, broken, hub) {
   const git = (args, input) => execFileSync('git', args, { cwd: origin, input, maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'ignore'] });
   const name = (args, input) => git(args, input).toString().trim();
   return async (request, raw) => {
     const url = new URL(request.url, 'http://x');
     const bearer = (request.headers.authorization || '').replace('Bearer ', '');
     seen.push(`${request.method} ${url.pathname}`);
+    if (url.pathname === `/app-manifests/${hub.code}/conversions` && request.method === 'POST' && !bearer) {
+      hub.code = null; // works once
+      return { status: 201, body: { id: 42, slug: 'org-library', owner: { login: hub.owner }, pem: hub.pem, client_secret: 'unused', webhook_secret: null } };
+    }
+    if (url.pathname === '/app/installations') {
+      await jwtVerify(bearer, appKey, { issuer: '42', algorithms: ['RS256'] });
+      const other = { id: 5, account: { login: 'someone-else' }, permissions: {} };
+      return { body: hub.installed ? [other, { id: 77, account: { login: 'org' }, permissions: hub.permissions }] : [other] };
+    }
+    if (url.pathname === '/installation/repositories' && bearer === 'example-pass') return { body: { total_count: hub.repositories.length, repositories: hub.repositories.slice(0, 1) } };
     if (url.pathname === '/app/installations/77/access_tokens') {
       const { payload } = await jwtVerify(bearer, appKey, { issuer: '42', algorithms: ['RS256'] });
       if (payload.exp - payload.iat > 600) return { status: 401 };
-      const asked = JSON.parse(raw);
-      if (JSON.stringify(asked) !== JSON.stringify({ repositories: ['library'], permissions: { contents: 'write' } })) return { status: 422 };
+      const asked = raw.length ? JSON.parse(raw) : null; // only the first look asks for everything it may open
+      if (asked && JSON.stringify(asked) !== JSON.stringify({ repositories: ['library'], permissions: { contents: 'write' } })) return { status: 422 };
       return { status: 201, body: { token: 'example-pass', expires_at: new Date(Date.now() + 3600e3).toISOString() } };
     }
     if (bearer !== 'example-pass') return { status: 401 };
@@ -96,6 +108,7 @@ function fakeGitHub(origin, appKey, seen, broken) {
       if (broken.has('answer')) return { status: 500, body: {} }; // it arrived, but the answer got lost
       return { status: 201, body: {} };
     }
+    if (request.method === 'GET' && path === '/contents/governance/contributors.json') return { body: {} };
     if (request.method === 'GET' && path === '/contents/result.json') {
       try {
         return { body: git(['show', `${url.searchParams.get('ref')}:result.json`], undefined), type: 'application/json' };
@@ -113,7 +126,7 @@ function fakeGitHub(origin, appKey, seen, broken) {
 }
 
 /** 'site' serves a built website, and 'library' starts from a copy of a real library instead of a tiny one. */
-export async function start({ access = true, site = null, library: real = null } = {}) {
+export async function start({ access = true, connected = true, site = null, library: real = null } = {}) {
   const folder = mkdtempSync(join(tmpdir(), 'snl-service-'));
   const origin = join(folder, 'origin.git'), copy = join(folder, 'copy');
   const git = (cwd, ...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.org', ...args], { cwd, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
@@ -152,7 +165,12 @@ export async function start({ access = true, site = null, library: real = null }
   // GitHub's key, in the older wrapping GitHub really uses
   const app = generateKeyPairSync('rsa', { modulusLength: 2048 });
   const seen = [], accessCalls = [], broken = new Set();
-  const github = await listen(fakeGitHub(origin, app.publicKey, seen, broken));
+  // What GitHub knows about the connection. Tests change this to see what is refused.
+  const hub = {
+    code: 'a-one-time-code', pem: app.privateKey.export({ type: 'pkcs1', format: 'pem' }), owner: 'Org', permissions: { contents: 'write', metadata: 'read' },
+    repositories: [{ full_name: 'org/library', private: true }], installed: true,
+  };
+  const github = await listen(fakeGitHub(origin, app.publicKey, seen, broken, hub));
   const signInList = { include: [] };
   const cloudflare = await listen(async (request, raw) => {
     if (broken.has('access')) return { status: 500, body: { success: false } };
@@ -177,8 +195,7 @@ export async function start({ access = true, site = null, library: real = null }
     modules: true, compatibilityDate: '2026-12-01', d1Databases: { DB: 'members' },
   };
   const settings = {
-    ACCESS_TEAM: team.url, GITHUB_API: github.url, GITHUB_REPO: 'org/library', GITHUB_APP_ID: '42', GITHUB_INSTALLATION_ID: '77',
-    GITHUB_PRIVATE_KEY: app.privateKey.export({ type: 'pkcs1', format: 'pem' }),
+    ACCESS_TEAM: team.url, GITHUB_API: github.url, LOCK_KEY: Buffer.alloc(32, 7).toString('base64'),
     ...(access ? { CF_API: cloudflare.url, CF_ACCOUNT_ID: 'acct', ACCESS_GROUP_ID: 'grp', ACCESS_API_TOKEN: 'example' } : {}),
   };
   const pages = { '/index.html': ['<h1>Library</h1>', 'text/html'], '/files/x/drawing.svg': ['<svg xmlns="http://www.w3.org/2000/svg"><script>steal()</script></svg>', 'image/svg+xml'], '/files/x/app/index.html': ['<script>steal()</script>', 'text/html'] };
@@ -220,8 +237,14 @@ export async function start({ access = true, site = null, library: real = null }
     return { status: response.status, body: Buffer.from(await response.arrayBuffer()), type: 'application/octet-stream' };
   });
   const db = await flare.getD1Database('DB', 'library');
-  for (const statement of readFileSync(join(here, '..', 'migrations', '0001_start.sql'), 'utf8').replace(/--.*$/gm, '').split(';')) {
-    if (statement.trim()) await db.prepare(statement).run();
+  for (const layout of readdirSync(join(here, '..', 'migrations')).sort()) {
+    for (const statement of readFileSync(join(here, '..', 'migrations', layout), 'utf8').replace(/--.*$/gm, '').split(';')) {
+      if (statement.trim()) await db.prepare(statement).run();
+    }
+  }
+  if (connected) {
+    await db.prepare(`INSERT INTO connection (id, organization, asked_by, asked_at, app_id, app_slug, locked_key, installation_id, repo, connected_at)
+      VALUES (1, 'org', 'id-max', '2026-01-01', '42', 'org-library', ?1, '77', 'org/library', '2026-01-01')`).bind(await lock(settings, modernKey(hub.pem))).run();
   }
   const member = (id, level, status = 'active', handle = id) => db.prepare(
     "INSERT INTO members (id, email, handle, name, level, status, met, created_at, joined_at) VALUES (?1, ?2, ?3, ?3, ?4, ?5, 'in person', '2026-01-01T00:00:00Z', ?6)")
@@ -242,7 +265,7 @@ export async function start({ access = true, site = null, library: real = null }
     return { status: response.status, data, headers: response.headers };
   };
   return {
-    ask, note, db, seen, broken, accessCalls, signInList, flare, stranger, team, folder,
+    ask, note, db, seen, broken, accessCalls, signInList, hub, flare, stranger, team, folder,
     /** A request from the website, as this person's browser would send it. */
     async web(who, path, input, extra = {}) {
       return ask(`${WEBSITE}${path}`, {

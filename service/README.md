@@ -36,6 +36,8 @@ sets it up. Nothing here holds a key, and none should ever be added.
 | `src/members.js` | Inviting, joining, changing levels and removing |
 | `src/changes.js` | Sending, following and undoing changes, and the limits |
 | `src/github.js` | The only code that talks to GitHub |
+| `src/connect.js`, `src/vault.js` | Connecting the library to GitHub, and keeping its key locked |
+| `src/admin.js` | What the Admin page shows |
 | `src/library.js`, `src/assistant.js`, `src/pages.js`, `src/transfer.js` | The four parts above |
 | `src/links.js`, `src/http.js` | One-time links, and how answers and errors are sent |
 | `migrations/` | The member list's layout |
@@ -53,14 +55,15 @@ Never paste a key into a chat, a file or a GitHub page.
 
 1. **You:** create a Cloudflare account, turn on two-step sign-in, and choose the free Zero Trust plan. It asks for payment details but doesn't charge.
 2. **You:** move the library to a private repository in a GitHub organization, and turn on two-step sign-in for everyone in it.
-3. **You:** create a GitHub App in that organization. Give it one permission, "Contents: read and write", and install it on this repository only.
-4. **You:** make a Cloudflare key for setting up, and give it to the assistant through its secure form. It needs to edit Workers Scripts, D1, Workers KV Storage, Access apps and policies, and Access groups.
-5. **Assistant:** create the member list and the upload store, and apply `migrations/`.
-6. **Assistant:** create three Access applications, one for each address with a sign-in. Allow only the "Library members" group. Turn on Managed OAuth for the assistant connection.
-7. **Assistant:** put the addresses and ids in the `SERVICE_SETTINGS` and `TRANSFER_URL` variables. `deploy.mjs` lists what it needs.
-8. **You:** store the keys: `GITHUB_PRIVATE_KEY` and `ACCESS_API_TOKEN` on Cloudflare, and `CLOUDFLARE_API_TOKEN` on GitHub. `ACCESS_API_TOKEN` only needs to edit Access groups and end sign-ins.
-9. **Assistant:** add the first admin to the member list, set `MEMBER_SERVICE` to `on`, and run the "members' website" workflow.
-10. **Both:** try to get in without signing in, with an email that isn't on the list, and as a removed member. All three must fail.
+3. **You:** make a Cloudflare key for setting up, and give it to the assistant through its secure form. It needs to edit Workers Scripts, D1, Workers KV Storage, Access apps and policies, and Access groups.
+4. **Assistant:** create the member list and the upload store, and apply `migrations/`.
+5. **Assistant:** create three Access applications, one for each address with a sign-in. Allow only the "Library members" group. Turn on Managed OAuth for the assistant connection.
+6. **Assistant:** put the addresses and ids in the `SERVICE_SETTINGS` and `TRANSFER_URL` variables. `deploy.mjs` lists what it needs.
+7. **Assistant:** put the services on Cloudflare, give the library and the assistant connection the same random `LOCK_KEY` without showing it, and add the first admin to the member list.
+8. **You:** sign in, open the Admin page, and choose Connect GitHub. It makes a key that opens this one repository and stores it locked, so nobody handles it. To connect a different repository later, the assistant clears the `connection` table first.
+9. **You:** store two more keys: `ACCESS_API_TOKEN` on Cloudflare, which only needs to edit Access groups and end sign-ins, and `CLOUDFLARE_API_TOKEN` on GitHub.
+10. **Assistant:** set `MEMBER_SERVICE` to `on`, and run the "members' website" workflow.
+11. **Both:** try to get in without signing in, with an email that isn't on the list, and as a removed member. All three must fail.
 
 ## If something goes wrong
 

@@ -5,7 +5,7 @@ import { filled } from '../deploy.mjs';
 
 const settings = {
   CF_ACCOUNT_ID: 'acct', MEMBERS_DATABASE_ID: 'db', TRANSFERS_ID: 'kv', ACCESS_TEAM: 'https://snl.cloudflareaccess.com', ACCESS_AUD_LIBRARY: 'a1',
-  ACCESS_AUD_ASSISTANT: 'a2', ACCESS_AUD_PAGES: 'a3', ACCESS_GROUP_ID: 'g', GITHUB_REPO: 'o/r', GITHUB_APP_ID: 1, GITHUB_INSTALLATION_ID: 2, TRANSFER_URL: 'https://t.example', ASSISTANT_URL: 'https://a.example/mcp', PAGES_URL: 'https://p.example',
+  ACCESS_AUD_ASSISTANT: 'a2', ACCESS_AUD_PAGES: 'a3', ACCESS_GROUP_ID: 'g', TRANSFER_URL: 'https://t.example', ASSISTANT_URL: 'https://a.example/mcp', PAGES_URL: 'https://p.example',
 };
 const config = (service, change = {}) => filled(service, readFileSync(new URL(`../wrangler.${service}.jsonc`, import.meta.url), 'utf8'), { ...settings, ...change });
 
