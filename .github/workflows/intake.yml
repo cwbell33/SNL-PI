@@ -1,7 +1,8 @@
 name: members' changes
 # Adds what members send from the library website or their assistant (see service/README.md). The
 # service leaves each change on its own branch and then sends the signal that starts this. The checks
-# in tools/intake.py decide whether it goes in. Off until the MEMBER_SERVICE setting is "on".
+# in tools/intake.py decide whether it goes in. Runs only in a private library that holds its own
+# service/settings.json. Setting the variable MEMBER_SERVICE to "off" stops it.
 on:
   repository_dispatch:  # always runs the version of this file that is on main
     types: [change]
@@ -13,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   intake:
-    if: vars.MEMBER_SERVICE == 'on' && github.ref == 'refs/heads/main'
+    if: github.event.repository.private == true && vars.MEMBER_SERVICE != 'off' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
@@ -26,10 +27,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - id: settings
+        run: python -I service/settings.py
       - id: intake
+        if: steps.settings.outputs.ready == 'true'
         run: python -I tools/intake.py
         env:
-          TRANSFER_URL: ${{ vars.TRANSFER_URL }}
+          TRANSFER_URL: ${{ steps.settings.outputs.transfer_url }}
           TZ: America/Los_Angeles
   website:
     needs: intake

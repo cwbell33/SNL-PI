@@ -1,6 +1,7 @@
 name: members' website
 # Rebuilds the members' website, the assistant connection and the side door on Cloudflare from what is
-# on main (see service/README.md). Off until the MEMBER_SERVICE setting is "on".
+# on main (see service/README.md). Runs only in a private library that holds its own
+# service/settings.json. Setting the variable MEMBER_SERVICE to "off" stops it.
 on:
   push:
     branches: [main]
@@ -16,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: vars.MEMBER_SERVICE == 'on' && github.ref == 'refs/heads/main'
+    if: github.event.repository.private == true && vars.MEMBER_SERVICE != 'off' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -28,16 +29,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - id: settings
+        run: python -I service/settings.py
+      - name: Is the Cloudflare key here?
+        if: steps.settings.outputs.ready == 'true'
+        run: test -n "$KEY" || { echo "::error::Add the key named CLOUDFLARE_API_TOKEN under Settings, Secrets and variables, Actions."; exit 1; }
+        env:
+          KEY: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - uses: actions/setup-node@v4
+        if: steps.settings.outputs.ready == 'true'
         with:
           node-version: "22"
       - run: python -I tools/snl.py site --members --out site
+        if: steps.settings.outputs.ready == 'true'
       - run: python -I tools/snl.py search-list --out catalog/catalog.json
+        if: steps.settings.outputs.ready == 'true'
       # Nothing the installed parts bring along is run, and the versions are fixed by package-lock.json.
       - run: npm ci --ignore-scripts --no-audit --no-fund
+        if: steps.settings.outputs.ready == 'true'
         working-directory: service
       - run: node deploy.mjs
+        if: steps.settings.outputs.ready == 'true'
         working-directory: service
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          SERVICE_SETTINGS: ${{ vars.SERVICE_SETTINGS }}

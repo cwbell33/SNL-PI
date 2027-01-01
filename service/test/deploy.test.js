@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { filled } from '../deploy.mjs';
 
@@ -28,4 +31,24 @@ test('settings that would weaken the sign-in are refused', () => {
   assert.throws(() => config('library', { ACCESS_AUD_ASSISTANT: 'a1' }), /separate Access application/);
   assert.throws(() => config('library', { ACCESS_AUD_LIBRARY: '' }), /missing: ACCESS_AUD_LIBRARY/);
   assert.throws(() => config('library', { ACCESS_TEAM: 'https://evil.example' }), /cloudflareaccess/);
+});
+
+test('the automatic jobs run only where the service is set up, and read the side door safely', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'snl-settings-')), out = join(folder, 'out');
+  const run = (content) => {
+    writeFileSync(out, '');
+    if (content) writeFileSync(join(folder, 'settings.json'), JSON.stringify(content));
+    execFileSync('python3', ['-I', join(folder, 'settings.py')], { env: { ...process.env, GITHUB_OUTPUT: out }, stdio: 'pipe' });
+    return readFileSync(out, 'utf8');
+  };
+  try {
+    copyFileSync(new URL('../settings.py', import.meta.url), join(folder, 'settings.py'));
+    assert.equal(run(), 'ready=false\n');
+    assert.equal(run({ TRANSFER_URL: 'https://t.example' }), 'ready=true\ntransfer_url=https://t.example\n');
+    assert.throws(() => run({ TRANSFER_URL: 'https://t.example\nready=true' }), /should look like/);
+  } finally { rmSync(folder, { recursive: true }); }
+  for (const name of ['intake', 'members-website']) {
+    const text = readFileSync(new URL(`../../.github/workflows/${name}.yml`, import.meta.url), 'utf8');
+    assert.match(text, /^ {4}if: github\.event\.repository\.private == true && vars\.MEMBER_SERVICE != 'off' && github\.ref == 'refs\/heads\/main'$/m, name);
+  }
 });

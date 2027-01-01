@@ -5,7 +5,7 @@ import { Stop } from './http.js';
 import { connection } from './vault.js';
 
 const enc = new TextEncoder();
-let pass = null; // { key, value, until }: the short-lived pass GitHub gives us for an hour
+let pass = null; // { key, value, repo, until }: the short-lived pass GitHub gives us for an hour, and the library's name now
 let listing = null; // { at, files }
 
 const fromBase64 = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
@@ -30,17 +30,18 @@ async function proof(app, key) {
     .sign(await importPKCS8(key, 'RS256'));
 }
 
-async function passFor(env, { app, installation, key, repo: full }) {
-  const mine = `${app}/${installation}`;
-  if (pass && pass.key === mine && pass.until > Date.now()) return pass.value;
+async function passFor(env, { app, installation, key, repoId }) {
+  const mine = `${app}/${installation}/${repoId}`;
+  if (pass && pass.key === mine && pass.until > Date.now()) return pass;
   const response = await send(env, `/app/installations/${installation}/access_tokens`, {
     method: 'POST', pass: await proof(app, key),
-    body: { repositories: [full.split('/')[1]], permissions: { contents: 'write' } },
+    body: { repository_ids: [repoId], permissions: { contents: 'write' } },
   });
   if (!response.ok) throw new Error(`GitHub refused our key: ${response.status}`);
   const made = await response.json();
-  pass = { key: mine, value: made.token, until: Date.parse(made.expires_at) - 5 * 60 * 1000 };
-  return pass.value;
+  // The name comes from GitHub each time, so renaming the repository doesn't break anything.
+  pass = { key: mine, value: made.token, repo: made.repositories[0].full_name, until: Date.parse(made.expires_at) - 5 * 60 * 1000 };
+  return pass;
 }
 
 function send(env, path, { method = 'GET', pass: bearer, body, accept = 'application/vnd.github+json' } = {}) {
@@ -55,8 +56,8 @@ function send(env, path, { method = 'GET', pass: bearer, body, accept = 'applica
 }
 
 async function repo(env, path, options = {}) {
-  const link = await connection(env);
-  const response = await send(env, `/repos/${link.repo}${path}`, { ...options, pass: await passFor(env, link) });
+  const now = await passFor(env, await connection(env));
+  const response = await send(env, `/repos/${now.repo}${path}`, { ...options, pass: now.value });
   if (response.ok || (options.missingIsFine && (response.status === 404 || response.status === 422))) return response;
   if (response.status === 403 || response.status === 429) throw new Stop(503, 'The library is busy. Try again in a few minutes.');
   throw new Error(`GitHub ${options.method || 'GET'} ${path.split('?')[0]}: ${response.status}`);
@@ -82,7 +83,7 @@ export async function whatItOpens(env, { app, key, organization }) {
   if (!place) return null;
   const { token } = await asking(`/app/installations/${place.id}/access_tokens`, { method: 'POST', pass: ours });
   const { total_count: count, repositories: [first] } = await asking('/installation/repositories?per_page=1', { pass: token });
-  const opens = { installation: String(place.id), permissions: place.permissions, count, repo: first?.full_name, private: first?.private === true };
+  const opens = { installation: String(place.id), permissions: place.permissions, count, repo: first?.full_name, repoId: first?.id, private: first?.private === true };
   if (count !== 1) return opens;
   return { ...opens, isLibrary: (await send(env, `/repos/${first.full_name}/contents/governance/contributors.json`, { pass: token })).ok };
 }

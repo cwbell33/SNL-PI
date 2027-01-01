@@ -83,10 +83,10 @@ test('the key is locked away, and what it opens is checked with GitHub before an
   };
   await attempt({ installed: false }, /no repository has been chosen/);
   await attempt({ permissions: { contents: 'write', metadata: 'read', administration: 'write' } }, /more than it needs/);
-  await attempt({ repositories: [{ full_name: 'org/library', private: true }, { full_name: 'org/other', private: true }] }, /can open 2 repositories/);
+  await attempt({ repositories: [{ id: 9, full_name: 'org/library', private: true }, { full_name: 'org/other', private: true }] }, /can open 2 repositories/);
   await attempt({ repositories: [] }, /can open 0/);
   await attempt({ repositories: [{ full_name: 'org/library', private: false }] }, /is public/);
-  await attempt({ repositories: [{ full_name: 'org/recipes', private: true }] }, /doesn't hold the library/);
+  await attempt({ repositories: [{ id: 3, full_name: 'org/recipes', private: true }], holdsLibrary: false }, /doesn't hold the library/);
   refused(await s.web('ann', '/api/changes', change), 503, /isn't connected/);
 
   assert.deepEqual(good(await finish('mia')), { step: 'done', repo: 'org/library' });
@@ -104,4 +104,15 @@ test('once connected, members can save, and nobody can point the library somewhe
     refused(await s.web('max', `/api/admin/connect/${step}`, input), 409, /already connected/);
   }
   assert.equal(JSON.stringify(await row()), before);
+});
+
+test('renaming the repository afterwards breaks nothing', async () => {
+  const other = await start();
+  try {
+    other.hub.repositories[0].full_name = 'org/members-library';
+    const sent = good(await other.web('ann', '/api/changes', change)).change;
+    await other.checks();
+    assert.equal(good(await other.web('ann', `/api/changes/${sent}`)).status, 'live');
+    assert.ok(!other.seen.some((call) => call.includes('/repos/org/library')));
+  } finally { await other.stop(); }
 });

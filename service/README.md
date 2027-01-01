@@ -58,16 +58,16 @@ Never paste a key into a chat, a file or a GitHub page.
 3. **You:** make a Cloudflare key for setting up, and give it to the assistant through its secure form. It needs to edit Workers Scripts, D1, Workers KV Storage, Access apps and policies, and Access groups.
 4. **Assistant:** create the member list and the upload store, and apply `migrations/`.
 5. **Assistant:** create three Access applications, one for each address with a sign-in. Allow only the "Library members" group. Turn on Managed OAuth for the assistant connection.
-6. **Assistant:** put the addresses and ids in the `SERVICE_SETTINGS` and `TRANSFER_URL` variables. `deploy.mjs` lists what it needs.
+6. **Assistant:** put the addresses and ids in `service/settings.json`, in the private repository only. `deploy.mjs` lists what it needs. None of them are keys.
 7. **Assistant:** put the services on Cloudflare, give the library and the assistant connection the same random `LOCK_KEY` without showing it, and add the first admin to the member list.
 8. **You:** sign in, open the Admin page, and choose Connect GitHub. It makes a key that opens this one repository and stores it locked, so nobody handles it. To connect a different repository later, the assistant clears the `connection` table first.
 9. **You:** store two more keys: `ACCESS_API_TOKEN` on Cloudflare, which only needs to edit Access groups and end sign-ins, and `CLOUDFLARE_API_TOKEN` on GitHub.
-10. **Assistant:** set `MEMBER_SERVICE` to `on`, and run the "members' website" workflow.
+10. **Assistant:** run the "members' website" workflow.
 11. **Both:** try to get in without signing in, with an email that isn't on the list, and as a removed member. All three must fail.
 
 ## If something goes wrong
 
-- **Turn it off:** set `MEMBER_SERVICE` to anything but `on`. Nothing new is added to the library.
+- **Turn it off:** on GitHub, add a repository variable named `MEMBER_SERVICE` with the value `off`. Nothing new is added to the library until you remove it.
 - **Is it working?** An admin can open the Admin page on the website. It checks saving and the sign-in list each time it is opened. Nobody else can open it.
 - **Lock someone out:** remove them on the Admin page, under People. If Cloudflare's own list couldn't be updated, the Overview says so and has a button to fix it.
 - **A key may have leaked:** delete it where it was made, on Cloudflare or GitHub, then make a new one.

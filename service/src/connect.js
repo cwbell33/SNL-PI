@@ -82,7 +82,8 @@ export async function finishConnecting(env, admin) {
   if (!opens.private) throw new Stop(409, `${opens.repo} is public. Make it private first, or choose the private one.`);
   if (!opens.isLibrary) throw new Stop(409, `${opens.repo} doesn't hold the library.`);
   await env.DB.batch([
-    env.DB.prepare('UPDATE connection SET installation_id = ?1, repo = ?2, connected_at = ?3 WHERE id = 1 AND connected_at IS NULL').bind(opens.installation, opens.repo, now()),
+    env.DB.prepare('UPDATE connection SET installation_id = ?1, repo = ?2, repo_id = ?3, connected_at = ?4 WHERE id = 1 AND connected_at IS NULL')
+      .bind(opens.installation, opens.repo, opens.repoId, now()),
     env.DB.prepare("INSERT INTO log (at, member, action, detail) VALUES (?1, ?2, 'connect', ?3)").bind(now(), admin.id, opens.repo),
   ]);
   return connectStep(env);

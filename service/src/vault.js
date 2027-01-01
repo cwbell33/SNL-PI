@@ -23,11 +23,11 @@ export async function unlock(env, locked) {
   return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: MARK }, await locker(env), text));
 }
 
-/** { repo, app, installation, key }. Refuses, in words a member can use, until an admin has connected the library. */
+/** { repoId, app, installation, key }. Refuses, in words a member can use, until an admin has connected the library. */
 export async function connection(env) {
   if (held && held.until > Date.now()) return held.value;
   const row = await env.DB.prepare('SELECT * FROM connection WHERE id = 1 AND connected_at IS NOT NULL').first();
   if (!row) throw Object.assign(new Stop(503, "Saving isn't connected yet, so nothing was changed."), { notConnected: true });
-  held = { value: { repo: row.repo, app: row.app_id, installation: row.installation_id, key: await unlock(env, row.locked_key) }, until: Date.now() + 5 * 60 * 1000 };
+  held = { value: { repoId: row.repo_id, app: row.app_id, installation: row.installation_id, key: await unlock(env, row.locked_key) }, until: Date.now() + 5 * 60 * 1000 };
   return held.value;
 }

@@ -71,11 +71,11 @@ function fakeGitHub(origin, appKey, seen, broken, hub) {
       const { payload } = await jwtVerify(bearer, appKey, { issuer: '42', algorithms: ['RS256'] });
       if (payload.exp - payload.iat > 600) return { status: 401 };
       const asked = raw.length ? JSON.parse(raw) : null; // only the first look asks for everything it may open
-      if (asked && JSON.stringify(asked) !== JSON.stringify({ repositories: ['library'], permissions: { contents: 'write' } })) return { status: 422 };
-      return { status: 201, body: { token: 'example-pass', expires_at: new Date(Date.now() + 3600e3).toISOString() } };
+      if (asked && JSON.stringify(asked) !== JSON.stringify({ repository_ids: [9], permissions: { contents: 'write' } })) return { status: 422 };
+      return { status: 201, body: { token: 'example-pass', expires_at: new Date(Date.now() + 3600e3).toISOString(), ...(asked ? { repositories: hub.repositories } : {}) } };
     }
     if (bearer !== 'example-pass') return { status: 401 };
-    const path = url.pathname.replace('/repos/org/library', '');
+    const path = url.pathname.replace(`/repos/${hub.repositories[0]?.full_name}`, '');
     const input = raw.length ? JSON.parse(raw) : null;
     if (request.method === 'GET' && path === '/git/trees/main') {
       if (broken.has('listing')) return { status: 500, body: {} };
@@ -108,7 +108,7 @@ function fakeGitHub(origin, appKey, seen, broken, hub) {
       if (broken.has('answer')) return { status: 500, body: {} }; // it arrived, but the answer got lost
       return { status: 201, body: {} };
     }
-    if (request.method === 'GET' && path === '/contents/governance/contributors.json') return { body: {} };
+    if (request.method === 'GET' && path === '/contents/governance/contributors.json') return hub.holdsLibrary ? { body: {} } : { status: 404, body: {} };
     if (request.method === 'GET' && path === '/contents/result.json') {
       try {
         return { body: git(['show', `${url.searchParams.get('ref')}:result.json`], undefined), type: 'application/json' };
@@ -168,7 +168,7 @@ export async function start({ access = true, connected = true, site = null, libr
   // What GitHub knows about the connection. Tests change this to see what is refused.
   const hub = {
     code: 'a-one-time-code', pem: app.privateKey.export({ type: 'pkcs1', format: 'pem' }), owner: 'Org', permissions: { contents: 'write', metadata: 'read' },
-    repositories: [{ full_name: 'org/library', private: true }], installed: true,
+    repositories: [{ id: 9, full_name: 'org/library', private: true }], installed: true, holdsLibrary: true,
   };
   const github = await listen(fakeGitHub(origin, app.publicKey, seen, broken, hub));
   const signInList = { include: [] };
@@ -243,8 +243,8 @@ export async function start({ access = true, connected = true, site = null, libr
     }
   }
   if (connected) {
-    await db.prepare(`INSERT INTO connection (id, organization, asked_by, asked_at, app_id, app_slug, locked_key, installation_id, repo, connected_at)
-      VALUES (1, 'org', 'id-max', '2026-01-01', '42', 'org-library', ?1, '77', 'org/library', '2026-01-01')`).bind(await lock(settings, modernKey(hub.pem))).run();
+    await db.prepare(`INSERT INTO connection (id, organization, asked_by, asked_at, app_id, app_slug, locked_key, installation_id, repo, repo_id, connected_at)
+      VALUES (1, 'org', 'id-max', '2026-01-01', '42', 'org-library', ?1, '77', 'org/library', 9, '2026-01-01')`).bind(await lock(settings, modernKey(hub.pem))).run();
   }
   const member = (id, level, status = 'active', handle = id) => db.prepare(
     "INSERT INTO members (id, email, handle, name, level, status, met, created_at, joined_at) VALUES (?1, ?2, ?3, ?3, ?4, ?5, 'in person', '2026-01-01T00:00:00Z', ?6)")
