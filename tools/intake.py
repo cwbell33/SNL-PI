@@ -469,6 +469,9 @@ def take(root, change_id, today):
             message = apply(root, change, load, today)
             git(root, "add", "-A")
             if run(root, "diff", "--cached", "--quiet").returncode == 0:
+                # Someone who was already an admin here before they joined the website: both lists now agree.
+                if change["action"] == "set_member":
+                    return {"ok": True, "commit": text(root, "rev-parse", "HEAD")}
                 raise Refused("the library already says this, so nothing changed")
         except Refused as why:
             problems = why.problems[:MAX_PROBLEMS]

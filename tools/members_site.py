@@ -111,7 +111,7 @@ def welcome_page():
     rules = "".join(f'<label class="tick rule"><input type="checkbox" name="rule" value="{key}"> '
                     f"<span><strong>{esc(short)}</strong> {esc(more)}</span></label>" for key, short, more in RULES)
     return page("Welcome", "", (
-        '<div class="narrowform"><h1>Welcome</h1><p class="lead">Pick a tag and agree to three rules. It takes a minute.</p>'
+        '<div class="narrowform"><h1>Welcome</h1><p class="lead" id="welcomelead">Pick a tag and agree to three rules. It takes a minute.</p>'
         '<form id="welcomeform" novalidate autocomplete="off">'
         '<div class="field"><label for="handle">Your tag</label><p class="hint" id="handlehint">It marks what you add, '
         'and other members see it. Letters and numbers, with hyphens if you like. You can&#x27;t change it later.</p>'
@@ -273,6 +273,9 @@ def admin_page():
         '<label class="choice"><input type="radio" name="met" value="in person"><span>I&#x27;ve met them</span></label>'
         '<label class="choice"><input type="radio" name="met" value="online"><span>Only online</span></label></fieldset>'
         '<p class="hint" id="methint">Someone you only know online needs a second admin to agree.</p>'
+        '<div class="field"><label for="tag">Tag they already have <span class="hint">(optional)</span></label><p class="hint" id="taghint">'
+        'Only for someone who was in the library before this website. They keep that tag and the credit for their work.</p>'
+        '<input id="tag" maxlength="39" autocapitalize="none" spellcheck="false" aria-describedby="taghint"></div>'
         '<p class="problem" id="inviteproblem" role="alert" hidden></p><div class="sent" id="invited" role="status" hidden></div>'
         '<div class="buttons"><button type="submit" class="button primary">Add them</button></div></form></section></div>'
         '<div data-part="changes" hidden><section><h2>Changes in the last week</h2><p class="hint">Look for anything that shouldn&#x27;t be here: personal '

@@ -61,7 +61,7 @@ Never paste a key into a chat, a file or a GitHub page.
 6. **Assistant:** put the addresses and ids in `service/settings.json`, in the private repository only. `deploy.mjs` lists what it needs. None of them are keys.
 7. **Assistant:** put the services on Cloudflare, give the library and the assistant connection the same random `LOCK_KEY` without showing it, and add the first admin to the member list.
 8. **You:** sign in, open the Admin page, and choose Connect GitHub. It makes a key that opens this one repository and stores it locked, so nobody handles it. To connect a different repository later, the assistant clears the `connection` table first.
-9. **You:** store two more keys: `ACCESS_API_TOKEN` on Cloudflare, which only needs to edit Access groups and end sign-ins, and `CLOUDFLARE_API_TOKEN` on GitHub.
+9. **You:** store two more keys: `ACCESS_API_TOKEN` on Cloudflare, which needs only Edit and Revoke for "Access: Organizations, Identity Providers, and Groups" (choose the type Secret: any other type is readable, and the next update erases it), and `CLOUDFLARE_API_TOKEN` on GitHub.
 10. **Assistant:** run the "members' website" workflow.
 11. **Both:** try to get in without signing in, with an email that isn't on the list, and as a removed member. All three must fail.
 

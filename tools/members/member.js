@@ -122,6 +122,13 @@
       };
       setTimeout(look, 6000);
     };
+    me.then(function (m) {
+      if (!m.keepsTag) { return; }
+      $('handle').value = m.handle; $('handle').readOnly = true;
+      $('welcomelead').textContent = 'Agree to three rules and you’re in. It takes a minute.';
+      $('handlehint').textContent = 'You already have this tag in the library, so you keep it and the credit for your work.';
+      if (m.name) { $('name').value = m.name; }
+    }, function () {});
     joinForm.addEventListener('submit', function (event) {
       event.preventDefault();
       var box = $('joinproblem'), handle = $('handle').value.trim();
@@ -521,7 +528,7 @@
     $('restart').addEventListener('click', function () { connecting({ step: 'start' }); $('organization').focus(); });
     var happened = function (r) {
       var who = r.who || 'someone';
-      return { invite: r.by + ' added ' + who, vouch: r.by + ' vouched for ' + who, remove: r.by + ' removed ' + who, level: r.by + ' set ' + who + '’s level to ' + (LEVELS[r.more] || r.more).toLowerCase(),
+      return { invite: r.by + ' added ' + who + (r.more ? ', who keeps the tag they had' : ''), vouch: r.by + ' vouched for ' + who, remove: r.by + ' removed ' + who, level: r.by + ' set ' + who + '’s level to ' + (LEVELS[r.more] || r.more).toLowerCase(),
         connect: r.by + ' connected saving to ' + r.more, download: r.by + ' made a download link for ' + r.more, 'first admin': who + ' was set up as the first admin', 'sign-in list': r.by + ' put the sign-in list right' }[r.action] || r.by + ': ' + r.action;
     };
     var load = function () {
@@ -564,9 +571,9 @@
       if (!met) { problem(box, 'Choose how you know them.'); return; }
       problem(box); $('invited').hidden = true;
       busy(invite.querySelector('[type="submit"]'), function () {
-        return api('members', { email: email, met: met.value }).then(function (r) {
+        return api('members', { email: email, met: met.value, tag: $('tag').value.trim() }).then(function (r) {
           $('invited').textContent = r.status === 'waiting' ? 'Added. Another admin needs to vouch for them before they can sign in.'
-            : 'Added. Tell them to open ' + ROOT.replace(/^https?:\/\/|\/$/g, '') + ' and sign in with that email.' + (r.todo ? ' ' + r.todo : '');
+            : 'Added. Tell them to open ' + ROOT.replace(/^https?:\/\/|\/$/g, '') + ' and sign in with that email.' + ($('tag').value.trim() ? ' They start as a contributor. You can change that once they’ve joined.' : '') + (r.todo ? ' ' + r.todo : '');
           $('invited').hidden = false; invite.reset(); return load();
         }, function (e) { problem(box, e.message); });
       });

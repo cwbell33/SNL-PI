@@ -333,6 +333,16 @@ class Intake(unittest.TestCase):
         people = {p["handle"]: p for p in json.loads(self.now("governance/contributors.json"))["contributors"]}
         self.assertEqual((people["ann"]["level"], people["ann"]["reviews"]), ("trusted", ["data"]))
 
+    def test_a_role_the_library_already_has_is_not_an_error(self):
+        self.added("set_member", member="max", via="website", handle="max", reviews=["data"])
+        self.added("set_member", member="max", via="website", handle="max", reviews=["data", "claims"])
+        before = self.sh(self.origin, "rev-parse", "main")
+        change_id = self.send("set_member", member="max", via="website", handle="max", level="maintainer")
+        outcome = intake.process(self.root, TODAY)[change_id]
+        self.assertTrue(outcome["ok"], outcome)
+        self.assertEqual(self.sh(self.origin, "rev-parse", "main"), before)
+        self.refused("only an admin", "set_member", member="ann", via="website", handle="max", level="maintainer")
+
     def test_broken_packets_are_refused_not_fatal(self):
         change_id = "change000000009999"
         for content in (b"not json", b"[]", b'{"id": "other"}', b'{"id": "' + change_id.encode() + b'", "data": 3}'):

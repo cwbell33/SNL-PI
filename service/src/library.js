@@ -67,6 +67,7 @@ async function api(request, env, path) {
   if (request.method === 'GET') {
     if (path === 'me') {
       // Joining finishes once the library's checks have run, so look before answering.
+      if (member.status === 'invited' && member.joined_at) return json({ ...face(member), keepsTag: true, assistant: env.ASSISTANT_URL || '' });
       if (member.status === 'invited' && member.handle) {
         await listChanges(env, { ...member, status: 'active', level: 'contributor' }, { mine: true, limit: 3 });
         return json({ ...face(await person(request, env)), assistant: env.ASSISTANT_URL || '' });

@@ -9,8 +9,8 @@ const EMAIL = /^[^\s@"'<>,;]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
 const now = () => new Date().toISOString();
 
 /** Change the member list and record who did it. Both happen or neither does. */
-async function change(env, statement, admin, action, detail) {
-  await env.DB.batch([statement, env.DB.prepare('INSERT INTO log (at, member, action, detail) VALUES (?1, ?2, ?3, ?4)').bind(now(), admin.id, action, detail)]);
+async function change(env, statements, admin, action, detail) {
+  await env.DB.batch([...[statements].flat(), env.DB.prepare('INSERT INTO log (at, member, action, detail) VALUES (?1, ?2, ?3, ?4)').bind(now(), admin.id, action, detail)]);
 }
 
 /** How someone looks to other members. */
@@ -64,8 +64,29 @@ export async function listMembers(env, admin) {
   }));
 }
 
+/** The tags the library's own list already holds, by their lower-case spelling. */
+async function tagsInLibrary(env) {
+  const people = (await files(env, true)).get('governance/contributors.json');
+  const { contributors } = JSON.parse(new TextDecoder().decode(await contents(env, people.id)));
+  return new Map(contributors.map((p) => [String(p.handle).toLowerCase(), String(p.handle)]));
+}
+
+/**
+ * Someone who was in the library before this website keeps the tag they have there. An admin has to say so,
+ * because nobody may claim an existing tag for themselves. Returns the tag as the library spells it.
+ */
+async function keptTag(env, asked, already) {
+  if (already?.joined_at && already.handle.toLowerCase() !== asked.toLowerCase()) throw new Stop(409, `They already have a tag here: ${already.handle}.`);
+  const tag = (await tagsInLibrary(env)).get(asked.toLowerCase());
+  if (!tag) throw new Stop(404, `Nobody in the library has the tag ${asked.slice(0, 40)}. Check the spelling, or leave it empty so they can choose one.`);
+  const other = await env.DB.prepare(`SELECT id FROM members WHERE handle = ?1 AND id != ?2
+      AND (status != 'removed' OR agreed_at IS NOT NULL OR EXISTS (SELECT 1 FROM changes WHERE member = members.id))`).bind(tag, already?.id ?? '').first();
+  if (other) throw new Stop(409, `Someone on the member list already has the tag ${tag}.`);
+  return tag;
+}
+
 /** One admin is enough for someone they have met. Someone known only online needs a second. */
-export async function invite(env, admin, { email, name, met }) {
+export async function invite(env, admin, { email, name, met, tag }) {
   mustBeAdmin(admin);
   email = String(email || '').trim().toLowerCase();
   if (!EMAIL.test(email)) throw new Stop(400, "That doesn't look like an email address.");
@@ -73,14 +94,22 @@ export async function invite(env, admin, { email, name, met }) {
   name = oneLine(name, 60, 'name') || null;
   const already = await env.DB.prepare('SELECT * FROM members WHERE email = ?1').bind(email).first();
   if (already && already.status !== 'removed') throw new Stop(409, 'That person is already on the list.');
+  tag = String(tag ?? '').trim();
+  if (tag) tag = await keptTag(env, tag, already);
   const status = met === 'online' ? 'waiting' : 'invited';
   // Someone coming back starts again as a contributor, whatever they were before.
   const id = already ? already.id : newId();
-  await change(env, already
+  const steps = [already
     ? env.DB.prepare("UPDATE members SET status = ?2, met = ?3, vouched = ?4, level = 'contributor', agreed_at = NULL WHERE id = ?1")
       .bind(id, status, met, JSON.stringify([admin.id]))
     : env.DB.prepare('INSERT INTO members (id, email, name, status, met, vouched, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)')
-      .bind(id, email, name, status, met, JSON.stringify([admin.id]), now()), admin, 'invite', id);
+      .bind(id, email, name, status, met, JSON.stringify([admin.id]), now())];
+  if (tag) {
+    // Free it first from an invitation that came to nothing, such as one sent to a mistyped address.
+    steps.push(env.DB.prepare("UPDATE members SET handle = NULL, joined_at = NULL WHERE handle = ?1 AND id != ?2 AND status = 'removed'").bind(tag, id),
+      env.DB.prepare('UPDATE members SET handle = ?2, joined_at = COALESCE(joined_at, ?3) WHERE id = ?1').bind(id, tag, now()));
+  }
+  await change(env, steps, admin, 'invite', tag ? `${id} keeps-tag` : id);
   return { status, todo: status === 'waiting' ? 'A second admin needs to vouch for them.' : await told(env) };
 }
 
@@ -156,12 +185,11 @@ export async function join(env, member, { handle, name, agree }) {
   if (pending) return { change: pending.id };
   // A tag already in the library belongs to whoever has it there, even someone who isn't on our list,
   // because the library decides what a change may do from the tag on it.
-  const people = (await files(env, true)).get('governance/contributors.json');
-  const taken = JSON.parse(new TextDecoder().decode(await contents(env, people.id))).contributors.map((p) => String(p.handle).toLowerCase());
+  const taken = await tagsInLibrary(env);
   const other = await env.DB.prepare('SELECT id FROM members WHERE handle = ?1 AND id != ?2').bind(handle, member.id).first();
   const returning = Boolean(member.joined_at) && member.handle.toLowerCase() === handle.toLowerCase();
-  if (other || (taken.includes(handle.toLowerCase()) && !returning)) throw new Stop(409, 'Someone already uses that tag. Choose another.');
-  if (member.joined_at && !returning) throw new Stop(409, `Use the tag you had before: ${member.handle}.`);
+  if (other || (taken.has(handle.toLowerCase()) && !returning)) throw new Stop(409, 'Someone already uses that tag. Choose another.');
+  if (member.joined_at && !returning) throw new Stop(409, `Use the tag you already have: ${member.handle}.`);
   await env.DB.prepare("UPDATE members SET handle = ?2, name = ?3, agreed_at = ?4 WHERE id = ?1 AND status = 'invited'").bind(member.id, returning ? member.handle : handle, name, now()).run();
   if (returning) {
     await env.DB.prepare("UPDATE members SET status = 'active' WHERE id = ?1 AND status = 'invited'").bind(member.id).run();

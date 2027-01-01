@@ -170,6 +170,46 @@ test('an admin adds someone they met; someone known online needs a second admin'
   for (const email of ['nope', 'a@b', '"x"@example.org', 'a b@example.org']) assert.equal((await s.web('max', '/api/members', { email, met: 'in person' })).status, 400, email);
 });
 
+test('someone who was in the library before keeps their tag, but only if an admin says it is theirs', async () => {
+  const add = (who, email, tag, met = 'in person') => s.web(who, '/api/members', { email, met, tag });
+  const row = (email) => s.db.prepare('SELECT * FROM members WHERE email = ?1').bind(email).first();
+  for (const [tag, status, words] of [['nobody', 404, /Nobody in the library/], ['../x', 404, /Nobody/], ['ann', 409, /already has the tag/]]) {
+    const response = await add('max', 'veteran@example.org', tag);
+    assert.equal(response.status, status, tag);
+    assert.match(response.data.error, words);
+  }
+  assert.equal(await row('veteran@example.org'), null, 'nobody is added when the tag is wrong');
+  assert.equal((await add('ann', 'veteran@example.org', 'olduser')).status, 403, 'admins only');
+
+  // A mistyped address holds on to nothing once it is removed
+  good(await add('max', 'typo@example.org', 'olduser'));
+  assert.equal((await add('max', 'veteran@example.org', 'olduser')).status, 409);
+  good(await s.web('max', '/api/members/remove', { id: (await row('typo@example.org')).id }));
+  good(await add('max', 'veteran@example.org', 'OldUser'));
+  assert.equal((await row('typo@example.org')).handle, null);
+  const { record: [latest] } = good(await s.web('max', '/api/admin'));
+  assert.deepEqual([latest.action, latest.who, latest.more], ['invite', 'olduser', 'keeps-tag']);
+
+  const me = good(await s.web('veteran', '/api/me'));
+  assert.deepEqual([me.handle, me.keepsTag, me.status, me.level], ['olduser', true, 'invited', 'contributor'], 'spelled as the library has it');
+  assert.equal((await s.web('veteran', '/api/changes')).status, 403, 'nothing until they agree to the rules');
+  assert.match((await s.web('veteran', '/api/join', { handle: 'other', agree: true })).data.error, /tag you already have/);
+  assert.deepEqual(good(await s.web('veteran', '/api/join', { handle: 'olduser', name: 'Vet', agree: true })), { joined: true });
+  assert.equal(good(await s.web('veteran', '/api/me')).status, 'active');
+  assert.equal((await s.web('veteran', '/api/members')).status, 403, 'the role is not handed over with the tag');
+
+  // The library already lists them as an admin, so making them one here changes nothing there. It still has to work.
+  const { id } = await row('veteran@example.org');
+  assert.equal(JSON.parse(s.now('governance/contributors.json')).contributors.find((p) => p.handle === 'olduser').level, 'maintainer');
+  const change = good(await s.web('max', '/api/members/level', { id, level: 'admin' })).change;
+  await s.checks();
+  assert.equal(good(await s.web('max', `/api/changes/${change}`)).status, 'live');
+  assert.equal((await s.web('veteran', '/api/members')).status, 200);
+  good(await s.web('max', '/api/members/remove', { id }));
+  await s.checks();
+  assert.equal((await add('max', 'other@example.org', 'olduser')).status, 409, 'a tag with work behind it is not passed to another address');
+});
+
 test('the admin panel says what is really working, what needs an admin, and who did what', async () => {
   const look = async () => good(await s.web('max', '/api/admin'));
   const waiting = async (who) => good(await s.web(who, '/api/me')).waiting;
