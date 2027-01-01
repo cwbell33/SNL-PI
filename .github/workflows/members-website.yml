@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: python -I tools/snl.py site --out site
+      - run: python -I tools/snl.py site --members --out site
       - run: python -I tools/snl.py search-list --out catalog/catalog.json
       # Nothing the installed parts bring along is run, and the versions are fixed by package-lock.json.
       - run: npm ci --ignore-scripts --no-audit --no-fund

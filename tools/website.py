@@ -20,6 +20,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 import claim_form
+import members_site
 import snl
 
 MARKER = ".snl-site"
@@ -28,6 +29,9 @@ TABLES = {".csv": ",", ".tsv": "\t"}
 PREVIEW_ROWS = 50
 EMBED_ROWS = 5000  # rows a page carries for searching, sorting and charts; the download has all
 DEFAULT_REPO = "https://github.com/cwbell33/SNL-PI"
+# True while building the members' website (tools/members_site.py), which saves changes through its own
+# service (service/) instead of sending people to GitHub.
+MEMBERS = False
 OVERVIEW_ROWS = 4  # how many of each kind the Library page opens with, before "See all"
 # The kinds of work, in the order people meet them: (type, one, several, what it is, icon strokes on a 24 by 24
 # drawing). Each has its own color in STYLE (.k-question and so on) and its own look on the Library page.
@@ -279,6 +283,7 @@ def head(title, prefix):
     return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             f'<title>{esc(title)}</title>\n<link rel="stylesheet" href="{prefix}style.css">\n'
+            + (f'<link rel="stylesheet" href="{prefix}member.css">\n' if MEMBERS else "") +
             f'<link rel="manifest" href="{prefix}manifest.webmanifest">\n'
             f'<link rel="icon" type="image/png" href="{prefix}icons/icon-192.png">\n'
             f'<link rel="apple-touch-icon" href="{prefix}icons/apple-touch-icon.png">\n'
@@ -300,16 +305,22 @@ TABS = (("index.html", "Home", "M4 11l8-7 8 7M6 10v10h12V10"),
 UNDER_MORE = ("data.html", "todo.html", "skills.html", "changes.html")
 
 
+def scripts(prefix):
+    return (f'<script src="{prefix}app.js"></script>\n'
+            + (f'<script src="{prefix}editor.js"></script>\n<script src="{prefix}member.js"></script>\n' if MEMBERS else "") + "</body>\n</html>\n")
+
+
 def top(prefix, search=False, current=""):
     box = ('<label class="search"><span class="sr">Search the library</span>'
            '<input id="q" type="search" placeholder="Search titles, text, bills, owners" '
            'autocomplete="off"></label>') if search else ""
+    pages, tabs_shown = (members_site.PAGES, members_site.TABS) if MEMBERS else (SITE_PAGES, TABS)
     links = "".join(f'<a href="{prefix}{href}"' + (' aria-current="page"' if href == current else "")
-                    + f">{esc(label)}</a>" for href, label in SITE_PAGES)
-    tab = "more.html" if current in UNDER_MORE else current
+                    + f">{esc(label)}</a>" for href, label in pages)
+    tab = "more.html" if current in (members_site.UNDER_YOU if MEMBERS else UNDER_MORE) else current
     tabs = "".join(f'<a href="{prefix}{href}"' + (' aria-current="page"' if href == tab else "")
                    + f'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>{esc(label)}</a>'
-                   for href, label, icon in TABS)
+                   for href, label, icon in tabs_shown)
     return (f'<header class="top"><div class="wrap bar"><a class="brand" href="{prefix}index.html">'
             f'Seattle New Liberal Policy Institute<span>Member research library</span></a>'
             f'<nav class="sitenav" aria-label="Site">{links}</nav>{box}</div></header>\n'
@@ -317,6 +328,10 @@ def top(prefix, search=False, current=""):
 
 
 def foot(note):
+    if MEMBERS:
+        return (f'<footer class="wrap foot">Updated {date.today().isoformat()} · {esc(note)}. Private: for members '
+                f'only. Tags such as <span class="badge review">{esc(snl.REVIEW_TAGS["unchecked"])}</span> mean no '
+                'person has verified that part yet; treat it as unreviewed.</footer>\n')
     return (f'<footer class="wrap foot">Updated {date.today().isoformat()} · {esc(note)}. Tags such as '
             f'<span class="badge review">{esc(snl.REVIEW_TAGS["unchecked"])}</span> mean no person has '
             f'verified that part yet; treat it as unreviewed. Comments and reports go to the GitHub '
@@ -500,14 +515,15 @@ def ics(events, repo):
              "CALSCALE:GREGORIAN"]
     for item in events:
         start = date.fromisoformat(item["next_date"])
-        link = f"{repo}/tree/main/{item['path']}"
+        link = item["path"] if MEMBERS else f"{repo}/tree/main/{item['path']}"
         bill, body = item["meta"].get("bill"), item["meta"].get("deciding_body")
         summary = (f"{bill}: " if snl.filled(bill) else "") + item["title"]
         detail = (f"Decided by {body}. " if snl.filled(body) else "") + f"Research: {link}"
         lines += ["BEGIN:VEVENT", f"UID:{item['path'].replace('/', '-')}-{item['next_date']}@snl-library",
                   f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{start:%Y%m%d}",
                   f"DTEND;VALUE=DATE:{date.fromordinal(start.toordinal() + 1):%Y%m%d}",
-                  f"SUMMARY:{ics_text(summary)}", f"DESCRIPTION:{ics_text(detail)}", f"URL:{link}", "END:VEVENT"]
+                  f"SUMMARY:{ics_text(summary)}", f"DESCRIPTION:{ics_text(detail)}"] + (
+                      [] if MEMBERS else [f"URL:{link}"]) + ["END:VEVENT"]
     lines.append("END:VCALENDAR")
     return "\r\n".join(ics_fold(line) for line in lines) + "\r\n"
 
@@ -532,9 +548,9 @@ def library_page(root, items, repo=DEFAULT_REPO):
               'aria-pressed="false">Saved for later</button></div>'
             + '<p id="nomatch" class="empty" role="status" hidden>No matches. Try fewer or different words.</p>'
             + "".join(sections)
-            + f'<p><a class="button small" href="{esc(issue_link(repo, "question.yml", "[Question idea] "))}">'
+            + f'<p><a class="button small" href="{"add.html#question" if MEMBERS else esc(issue_link(repo, "question.yml", "[Question idea] "))}">'
               'Suggest a research question</a></p>'
-            + "</main>" + foot(plural(len(items), "project")) + '<script src="app.js"></script>\n</body>\n</html>\n')
+            + "</main>" + foot(plural(len(items), "project")) + scripts(""))
 
 
 # ---------- Project pages ----------
@@ -648,7 +664,7 @@ def actions(item):
             '<button type="button" class="act" data-read aria-pressed="false" hidden>Mark as read</button>'
             f'<button type="button" class="act" data-copy="{esc(citation(item))}">Copy citation</button>'
             '<button type="button" class="act" data-print hidden>Print handout</button>'
-            '<a class="act" href="#take-part">Comment or report</a></div>')
+            + ("" if MEMBERS else '<a class="act" href="#take-part">Comment or report</a>') + "</div>")
 
 
 HANDOUT_FACTS = (("owner", "Owner"), ("bill", "Bill or ordinance"), ("deciding_body", "Deciding body"),
@@ -672,7 +688,7 @@ def handout(item, link, repo):
             + bottom_line(item, link).replace('"bl-', '"handout-bl-')
             + '<dl class="facts">' + "".join(f"<dt>{esc(k)}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>"
             + (f'<h2>Sources</h2>{markdown(sources, link)}' if sources.strip() else "")
-            + f'<p class="hint">Cite as: {esc(citation(item))}<br>Online: {esc(address)}</p></section>')
+            + f'<p class="hint">Cite as: {esc(citation(item))}' + ("" if MEMBERS else f"<br>Online: {esc(address)}") + "</p></section>")
 
 
 def load_glossary(root):
@@ -749,6 +765,8 @@ def assistant_requests(item):
 
 
 def take_part(item, repo):
+    if MEMBERS:
+        return members_site.take_part(item)
     path, title = item["path"], item["title"]
     forms = [("Comment or ask a question", "comment.yml", "[Comment] "),
              ("Report an error", "error.yml", "[Error] "),
@@ -842,14 +860,14 @@ def project(root, item, out, pages=None, repo=DEFAULT_REPO, glossary=None):
     kind = kind_of(item)
     several = next((name for key, _, name, _, _ in KINDS if key == kind), "Other")
     parts = [head(f"{item['title']} · Library", "../") + top("../"),
-             '<main id="main" class="wrap narrow">',
+             f'<main id="main" class="wrap narrow"{members_site.about(item) if MEMBERS else ""}>',
              f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../library.html">Library</a> › '
              f'<a href="../library.html#kind-{kind}">{esc(several)}</a></nav>',
              f'<p class="kicker kindline k-{kind}">{kind_icon(kind)}<a href="../library.html#topic-{item["topic"]}">'
              f'{esc(where_of(item))}</a></p>',
              f'<h1>{esc(item["title"])}</h1><p class="badges">{badges(item)}'
              + (' <span class="badge pin">Pinned</span>' if item["pinned"] else "") + "</p>",
-             actions(item), define(bottom_line(item, link), glossary or {}, used)]
+             (members_site.edit_bar(item) if MEMBERS else "") + actions(item), define(bottom_line(item, link), glossary or {}, used)]
     if item["problems"]:
         parts.append(f'<details class="todo"><summary><strong>Fails checks:</strong> {len(item["problems"])} '
                      "thing(s) to fix before it can merge (show details)</summary><ul>"
@@ -894,10 +912,11 @@ def project(root, item, out, pages=None, repo=DEFAULT_REPO, glossary=None):
     if files:
         parts.append('<section><h2>All files</h2><ul class="files">' + "".join(
             f'<li><a href="{esc(file_link(path, rel))}">{esc(rel)}</a> '
-            f'<span class="hint">{max(1, f.stat().st_size // 1024)} KB</span></li>' for rel, f in files)
+            f'<span class="hint">{max(1, f.stat().st_size // 1024)} KB</span>'
+            + (members_site.edit_file(path, rel) if MEMBERS else "") + "</li>" for rel, f in files)
             + "</ul></section>")
     parts.append(handout(item, link, repo))
-    parts.append("</main>" + foot(path) + '<script src="../app.js"></script>\n</body>\n</html>\n')
+    parts.append((members_site.source_rows(item) if MEMBERS else "") + "</main>" + foot(path) + scripts("../"))
     return "\n".join(parts)
 
 
@@ -905,8 +924,7 @@ def project(root, item, out, pages=None, repo=DEFAULT_REPO, glossary=None):
 
 def site_page(title, current, body, note):
     return (head(f"{title} · Seattle New Liberal Policy Institute", "") + top("", False, current)
-            + f'<main id="main" class="wrap">{body}</main>' + foot(note)
-            + '<script src="app.js"></script>\n</body>\n</html>\n')
+            + f'<main id="main" class="wrap">{body}</main>' + foot(note) + scripts(""))
 
 
 def link_to(item):
@@ -987,7 +1005,16 @@ def check_form(repo):
     ticks = "".join(f'<label class="tick"><input type="checkbox" name="confirm" value="{esc(text)}"> '
                     f"<span>{esc(text)}</span></label>" for text in CHECK_CONFIRM)
     tried = esc(CHECK_TRIED)
-    return (f'<form id="checkform" data-new="{esc(repo)}/issues/new" '
+    if MEMBERS:
+        send = members_site.CHECK_SEND
+        ticks = ticks.replace(esc(CHECK_CONFIRM[1]), esc(members_site.CHECK_CONFIRM))
+    else:
+        send = ('<div class="buttons"><a class="button primary big" id="sendcheck" target="_blank" '
+                f'rel="noopener" href="{esc(repo)}/issues/new">Send my check</a></div>'
+                '<p class="hint">GitHub opens with your answer filled in. Sign in if asked, then tap '
+                '<strong>Create</strong>. That part is public.</p>')
+    where = "" if MEMBERS else f'data-new="{esc(repo)}/issues/new" '
+    return (f'<form id="checkform" {where}'
             f'data-labels="{esc(json.dumps(claim_form.FIELDS))}" autocomplete="off" novalidate hidden>'
             f'<fieldset class="choices"><legend>2. Does it say that?</legend>{choices}</fieldset>'
             '<div class="field"><label for="found">3. <span id="ask">Where did you see it?</span></label>'
@@ -1001,10 +1028,7 @@ def check_form(repo):
             '<input id="checkname" name="name" maxlength="60"></div>'
             f'<div class="field" id="confirms" data-tried="{tried}">{ticks}</div>'
             '<p id="checkproblem" class="problem" role="alert" hidden></p>'
-            '<div class="buttons"><a class="button primary big" id="sendcheck" target="_blank" '
-            f'rel="noopener" href="{esc(repo)}/issues/new">Send my check</a></div>'
-            '<p class="hint">GitHub opens with your answer filled in. Sign in if asked, then tap '
-            '<strong>Create</strong>. That part is public.</p></form>'
+            f'{send}</form>'
             '<div id="checksent" class="sent" role="status" tabindex="-1" hidden>'
             '<h2>Did you tap Create on GitHub?</h2>'
             '<p class="hint">Your check counts once it is created there. A reply on GitHub confirms it.</p>'
@@ -1041,8 +1065,8 @@ def claim_card(item, row, repo, tier="", glossary=None):
             f'<p><strong>Look in:</strong> {inline(row["source"])}</p>'
             f'<p><strong>Where:</strong> {inline(row["page, table or field"] or "Not given")}</p>'
             f"{before}{missing}<div class=\"buttons\">{source}"
-            f'<a class="button primary" data-record href="{esc(github_form(repo, item["path"], row))}">2. Record what I '
-            f"found</a></div>{hint}</article>")
+            f'<a class="button primary" data-record href="{"#" if MEMBERS else esc(github_form(repo, item["path"], row))}">'
+            f"2. Record what I found</a></div>{hint}</article>")
 
 
 # ---------- Skills: what members can ask their AI assistant ----------
@@ -1074,7 +1098,8 @@ def skills_page(root, repo):
     body = ['<h1>What your assistant can do</h1>'
             '<p>If you use Claude Code or Codex with a copy of the library, just ask in your own words. These are '
             'the jobs it has written instructions for, called skills. You never need their names: copy a sentence, '
-            f'or say your own. <a href="{esc(guide)}">How to get set up</a>.</p>'
+            + ('or say your own. <a href="more.html#assistant">Connect your assistant</a>.</p>' if MEMBERS else
+               f'or say your own. <a href="{esc(guide)}">How to get set up</a>.</p>') +
             '<p class="hint">No assistant? You can still <a href="check.html">check a claim</a> for free in your '
             'browser. An assistant can be wrong: read what it gives you before you rely on it.</p>']
     listed = {n for _, names in SKILL_GROUPS for n in names}
@@ -1083,8 +1108,8 @@ def skills_page(root, repo):
         cards = "".join(
             f'<article class="skill"><p class="say">&ldquo;{esc(skills[n][0])}&rdquo;</p><p>{esc(skills[n][1])}</p>'
             f'<div class="buttons"><button type="button" class="button" data-copy="{esc(skills[n][0])}">Copy</button>'
-            f'<a class="hint" href="{esc(repo)}/blob/main/.claude/skills/{quote(n)}/SKILL.md">Read its instructions'
-            "</a></div></article>" for n in names if n in skills)
+            + ("" if MEMBERS else f'<a class="hint" href="{esc(repo)}/blob/main/.claude/skills/{quote(n)}/SKILL.md">'
+                                  "Read its instructions</a>") + "</div></article>" for n in names if n in skills)
         if cards:
             body.append(f'<section><h2>{esc(title)}</h2><div class="skills">{cards}</div></section>')
     if not skills:
@@ -1193,8 +1218,9 @@ def claims_page(root, items, repo):
     flagged = counts["flagged"]
     body = ['<h1>Check a claim</h1>'
             '<p>Does the source really say that? Open it, look, and tell us what you see. No expertise needed. '
-            'To send it you need a free <a href="https://github.com/signup">GitHub account</a>.</p>'
-            f'<p class="hint">{counts["done"]} of {plural(counts["total"], "claim")} checked and supported so far.'
+            + ("" if MEMBERS else 'To send it you need a free <a href="https://github.com/signup">GitHub account</a>.')
+            + "</p>"
+            + f'<p class="hint">{counts["done"]} of {plural(counts["total"], "claim")} checked and supported so far.'
             + (f" {flagged} found a problem and wait for the owner to fix." if flagged else "")
             + ' <span id="mychecks"></span></p>']
     if waiting:
@@ -1258,6 +1284,8 @@ def start_page(root, items, repo):
              (issue_link(repo, "source.yml", "[Source] "), "Share a source",
               "Know a study or dataset we should use?"),
              ("join.html", "More ways to help", "Add data, write a brief, review work or improve this site."))
+    if MEMBERS:
+        tiles = members_site.TILES
     body.append('<section><h2>Other quick ways to help</h2><div class="tiles">' + "".join(
         f'<a class="tile" href="{esc(href)}"><strong>{esc(title)}</strong><span>{esc(text)}</span></a>'
         for href, title, text in tiles) + "</div></section>")
@@ -1525,7 +1553,8 @@ def changes_page(root, items, repo):
         mark = ' <span class="badge draft">Correction</span>' if CORRECTION.match(subject) else ""
         entries.append(f'<li class="row"><span class="when">{esc(when)}</span><span class="what">'
                        f'{esc(subject)}{mark}<span class="hint">{", ".join(link_to(i) for i in touched)}</span>'
-                       f'</span><a class="hint" href="{esc(repo)}/commit/{esc(short)}">{esc(short)}</a></li>')
+                       + "</span>" + ("" if MEMBERS else f'<a class="hint" href="{esc(repo)}/commit/{esc(short)}">'
+                                                         f"{esc(short)}</a>") + "</li>")
     body = ('<h1>What\'s new and corrected</h1><p class="hint">Recent changes to the research, newest first. '
             'Corrections are marked, because errors are fixed, dated and logged in the open.</p>'
             + (f'<ul class="rows changes">{"".join(entries)}</ul>' if entries
@@ -1535,8 +1564,18 @@ def changes_page(root, items, repo):
 
 # ---------- Build ----------
 
-def build(root, out):
-    """Write the website into 'out' and return the path of its home page."""
+def build(root, out, members=False):
+    """Write the website into 'out' and return the path of its home page. With 'members', it is the private
+    version that service/ puts behind a sign-in, with ways to save changes built in."""
+    global MEMBERS
+    MEMBERS = members
+    try:
+        return write_site(root, out)
+    finally:
+        MEMBERS = False
+
+
+def write_site(root, out):
     root, out = Path(root).resolve(), Path(out).resolve()
     if out == root or out in root.parents:
         sys.exit("--out must be a new folder, not the repository or a folder above it")
@@ -1554,12 +1593,14 @@ def build(root, out):
         snl.write(out / "pages" / item["page"], project(root, item, out, pages, repo, glossary))
     snl.write(out / "index.html", start_page(root, items, repo))
     snl.write(out / "library.html", library_page(root, items, repo))
-    snl.write(out / "more.html", more_page(repo))
+    snl.write(out / "more.html", members_site.you_page() if MEMBERS else more_page(repo))
     snl.write(out / "offline.html", offline_page())
     snl.write(out / "todo.html", todo_page(items, snl.read_people_safely(root)))
     snl.write(out / "check.html", claims_page(root, items, repo))
     snl.write(out / "skills.html", skills_page(root, repo))
-    snl.write(out / "join.html", join_page(root, repo))
+    snl.write(out / "join.html", members_site.ways_page() if MEMBERS else join_page(root, repo))
+    if MEMBERS:
+        members_site.write_extras(root, out, items)
     snl.write(out / "data.html", data_page(root, items))
     snl.write(out / "changes.html", changes_page(root, items, repo))
     events = upcoming(items)
@@ -1570,7 +1611,7 @@ def build(root, out):
     snl.write(out / "app.js", SCRIPT.replace("__OVERVIEW__", str(OVERVIEW_ROWS)))
     shutil.copytree(str(ICONS), str(out / "icons"))
     snl.write(out / "manifest.webmanifest", manifest())
-    snl.write(out / "sw.js", service_worker(out))
+    snl.write(out / "sw.js", members_site.WORKER if MEMBERS else service_worker(out))
     return out / "index.html"
 
 
@@ -1891,7 +1932,7 @@ SCRIPT = r"""(function () {
       if (!picked()) { return ['Choose what you found.', field('result')[0]]; }
       if (!note) { return ['Add a sentence, such as the page or table you looked at.', found]; }
       if (note.split(' ').length > maxWords) { return ['Shorten your note to ' + maxWords + ' words or fewer.', found]; }
-      if (EMAIL.test(note) || PHONE.test(note)) { return ['Take out the email address or phone number: this is public.', found]; }
+      if (EMAIL.test(note) || PHONE.test(note)) { return ['Take out the email address or phone number.', found]; }
       if (EMAIL.test(nameBox.value)) { return ['Use a name, not an email address: this is public.', nameBox]; }
       var left = field('confirm').filter(function (b) { return !b.checked; });
       if (left.length) { return ['Tick both boxes to confirm.', left[0]]; }
@@ -1954,6 +1995,18 @@ SCRIPT = r"""(function () {
       if (bad) {
         event.preventDefault();
         checkProblem.textContent = bad[0]; checkProblem.hidden = false; bad[1].focus();
+        return;
+      }
+      if (window.snlSendCheck) {  // the members' website (member.js) saves it itself
+        var card = current;
+        event.preventDefault();
+        window.snlSendCheck({
+          project: card.getAttribute('data-project'), claim: card.getAttribute('data-number'), claim_text: card.getAttribute('data-text'),
+          result: picked().value.split(':')[0], found: tidy(found.value), opened: true
+        }, sendLink, checkProblem, function () {
+          checks.sent[card.id] = picked().value.split(':')[0]; delete checks.drafts[card.id];
+          saveChecks(checks); showMine(); showClaim(null, true);
+        });
         return;
       }
       sendLink.href = form.getAttribute('data-new') + '?title=' + encodeURIComponent(title()) +

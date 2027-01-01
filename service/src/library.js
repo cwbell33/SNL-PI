@@ -11,7 +11,7 @@ const MAX_EDIT = 512 * 1024;
 const PAGE_RULES = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
   + "connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 // Members' own files are shown or downloaded, but nothing inside them may run on this address, where
-// people are signed in. Interactive pages get an address of their own.
+// people are signed in. Interactive pages have an address of their own (pages.js).
 const FILE_RULES = "sandbox; default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'";
 
 const text = (value, limit) => String(value ?? '').slice(0, limit);
@@ -67,9 +67,9 @@ async function api(request, env, path) {
       // Joining finishes once the library's checks have run, so look before answering.
       if (member.status === 'invited' && member.handle) {
         await listChanges(env, { ...member, status: 'active', level: 'contributor' }, { mine: true, limit: 3 });
-        return json(face(await person(request, env)));
+        return json({ ...face(await person(request, env)), assistant: env.ASSISTANT_URL || '' });
       }
-      return json(face(member));
+      return json({ ...face(member), assistant: env.ASSISTANT_URL || '' });
     }
     if (path === 'file') return json(await readForEdit(env, member, url.searchParams.get('path')));
     if (path === 'changes') return json(await listChanges(env, member, { mine: url.searchParams.get('mine') === '1', limit: url.searchParams.get('limit') }));
@@ -94,9 +94,12 @@ async function api(request, env, path) {
 async function page(request, env) {
   await person(request, env);
   if (request.method !== 'GET' && request.method !== 'HEAD') throw new Stop(405, "That isn't something this address does.");
-  const found = await env.ASSETS.fetch(request);
+  const { pathname } = new URL(request.url);
+  // Interactive pages run code that members wrote, so they open on an address where nobody is signed in to save.
+  if (/^\/files\/.+\.html?$/i.test(pathname) && env.PAGES_URL) return Response.redirect(env.PAGES_URL + pathname, 302);
+  const found = await env.ASSETS.fetch(pathname === '/' ? new Request(new URL('/index.html', request.url), request) : request);
   const shown = new Response(found.body, found);
-  shown.headers.set('Content-Security-Policy', new URL(request.url).pathname.startsWith('/files/') ? FILE_RULES : PAGE_RULES);
+  shown.headers.set('Content-Security-Policy', pathname.startsWith('/files/') ? FILE_RULES : PAGE_RULES);
   shown.headers.set('X-Content-Type-Options', 'nosniff');
   shown.headers.set('Referrer-Policy', 'same-origin');
   shown.headers.set('X-Frame-Options', 'DENY');

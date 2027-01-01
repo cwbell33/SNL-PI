@@ -74,7 +74,7 @@ def ledgers(root):
     return found
 
 
-def record(root, login, fields, today=None):
+def record(root, login, fields, today=None, judge=True):
     """Write one check into its ledger (and the sender into the member list, if new).
     If someone else checked the claim first, nobody is turned away: the weightier check goes on the
     claim's row (see RANK) and the other under "Other checks".
@@ -143,7 +143,7 @@ def record(root, login, fields, today=None):
         others.append(new)
     path.write_bytes(snl.set_other_checks(text, others).encode("utf-8"))
     snl.write(root / "INDEX.md", snl.index_text(root))
-    if snl.check(root):
+    if judge and snl.check(root):  # the member service judges the whole change itself
         raise Refused("saving it would break the library's checks. The maintainer will look")
     return {"claim": claim, "result": result, "project": project, "handle": handle, "joined": joined,
             "second": someone_else, "earlier": current if someone_else else ""}

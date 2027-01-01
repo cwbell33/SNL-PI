@@ -1566,7 +1566,7 @@ def cmd_site(args):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import website  # tools/website.py, next to this file
     out = Path(args.out).resolve() if args.out else DEFAULT_ROOT / "site"
-    page = website.build(Path(args.root).resolve(), out)
+    page = website.build(Path(args.root).resolve(), out, members=args.members)
     print(f"Built the website. Open this file in your browser:\n  {page}")
 
 
@@ -1708,6 +1708,7 @@ def main(argv=None):
     sub.add_parser("doctor").set_defaults(func=cmd_doctor)
     p = sub.add_parser("site"); p.add_argument("--root", default=str(DEFAULT_ROOT))
     p.add_argument("--out", help="folder to write the website to (default: site/)"); p.set_defaults(func=cmd_site)
+    p.add_argument("--members", action="store_true", help="build the private members' version that service/ runs")
     p = sub.add_parser("search-list", help="write the list the assistant connection searches")
     p.add_argument("--root", default=str(DEFAULT_ROOT)); p.add_argument("--out", required=True); p.set_defaults(func=cmd_searchlist)
     p = sub.add_parser("serve", help="run the website on this computer and rebuild it as files change")

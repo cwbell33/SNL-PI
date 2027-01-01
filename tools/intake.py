@@ -261,7 +261,7 @@ def apply_claim_check(root, member, data):
         claim_form.record(root, member, {
             "confirm": "- [x] opened the source\n- [x] agree", "project": str(data.get("project", "")),
             "claim": str(data.get("claim", "")), "claim_text": str(data.get("claim_text", "")),
-            "result": str(data.get("result", "")), "found": str(data.get("found", ""))})
+            "result": str(data.get("result", "")), "found": str(data.get("found", ""))}, judge=False)
     except claim_form.Refused as why:
         raise Refused(str(why))
 
@@ -399,7 +399,7 @@ def apply(root, change, load, today):
         raise Refused(*problems)
     with tempfile.TemporaryDirectory() as folder:
         try:
-            website.build(root, Path(folder) / "site")
+            website.build(root, Path(folder) / "site", members=True)
         except (Exception, SystemExit) as why:  # noqa: B014 - any failure here would stop the website updating
             print(f"website build failed: {type(why).__name__}")
             raise Refused("the website can't show this version. Nothing was changed, and an admin should look")

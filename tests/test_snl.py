@@ -238,6 +238,22 @@ class Checks(unittest.TestCase):
 
     # Fix 6: Windows encodings
 
+    def test_the_members_website_never_sends_people_to_github(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "site"
+            website.build(snl.DEFAULT_ROOT, out, members=True)
+            self.assertFalse(website.MEMBERS, "the public website is the default")
+            pages = [p for p in out.rglob("*.html") if "files" not in p.relative_to(out).parts]
+            self.assertTrue({"welcome.html", "edit.html", "add.html", "admin.html"} <= {p.name for p in pages})
+            for page in pages:
+                text = page.read_text(encoding="utf-8")
+                self.assertIsNone(re.search(r"github\.com/[^/\"]+/[^/\"]+/(issues|edit|blob|commit|tree)|github\.com/signup", text), page.name)
+                self.assertIn("member.js", text, page.name)
+                for target in re.findall(r'href="((?:\.\./)?[a-z]+\.html)', text):
+                    self.assertTrue((page.parent / target).resolve().is_file(), f"{page.name} links to {target}")
+            kept = (out / "sw.js").read_text(encoding="utf-8")
+            self.assertNotIn("index.html", kept, "a private library isn't kept on the device")
+
     def test_the_assistants_search_list_covers_every_project(self):
         listed = {item["path"]: item for item in website.search_list(snl.DEFAULT_ROOT)}
         self.assertEqual(set(listed), {item["path"] for item in snl.catalog(snl.DEFAULT_ROOT)})

@@ -15,6 +15,7 @@ sets it up. Nothing here holds a key, and none should ever be added.
 | --- | --- | --- |
 | `snl-library` | The members' website and its buttons | Signed-in members |
 | `snl-assistant` | The connection for Codex and Claude Code | Signed-in members |
+| `snl-pages` | Interactive maps and models, kept apart from the website | Signed-in members |
 | `snl-transfer` | Moves big files, with links that expire | Anyone holding a link |
 
 ## What protects it
@@ -35,10 +36,10 @@ sets it up. Nothing here holds a key, and none should ever be added.
 | `src/members.js` | Inviting, joining, changing levels and removing |
 | `src/changes.js` | Sending, following and undoing changes, and the limits |
 | `src/github.js` | The only code that talks to GitHub |
-| `src/library.js`, `src/assistant.js`, `src/transfer.js` | The three parts above |
+| `src/library.js`, `src/assistant.js`, `src/pages.js`, `src/transfer.js` | The four parts above |
 | `src/links.js`, `src/http.js` | One-time links, and how answers and errors are sent |
 | `migrations/` | The member list's layout |
-| `deploy.mjs` | Puts all three on Cloudflare |
+| `deploy.mjs` | Puts all four on Cloudflare |
 
 ## Trying a change to it
 
@@ -55,7 +56,7 @@ Never paste a key into a chat, a file or a GitHub page.
 3. **You:** create a GitHub App in that organization. Give it one permission, "Contents: read and write", and install it on this repository only.
 4. **You:** make a Cloudflare key for setting up, and give it to the assistant through its secure form. It needs to edit Workers Scripts, D1, Workers KV Storage, Access apps and policies, and Access groups.
 5. **Assistant:** create the member list and the upload store, and apply `migrations/`.
-6. **Assistant:** create two Access applications, one for each address with a sign-in. Allow only the "Library members" group. Turn on Managed OAuth for the assistant connection.
+6. **Assistant:** create three Access applications, one for each address with a sign-in. Allow only the "Library members" group. Turn on Managed OAuth for the assistant connection.
 7. **Assistant:** put the addresses and ids in the `SERVICE_SETTINGS` and `TRANSFER_URL` variables. `deploy.mjs` lists what it needs.
 8. **You:** store the keys: `GITHUB_PRIVATE_KEY` and `ACCESS_API_TOKEN` on Cloudflare, and `CLOUDFLARE_API_TOKEN` on GitHub. `ACCESS_API_TOKEN` only needs to edit Access groups and end sign-ins.
 9. **Assistant:** add the first admin to the member list, set `MEMBER_SERVICE` to `on`, and run the "members' website" workflow.

@@ -89,8 +89,19 @@ test('nobody can overwrite a version they have not seen, or claim a file is new'
 });
 
 test("a member's own page cannot run code where people are signed in", async () => {
-  const file = await s.web('ann', '/files/x/app/index.html');
-  assert.equal(file.status, 200);
+  // Interactive pages open somewhere else, and that address can't save or read anything but library files
+  const moved = await s.web('ann', '/files/x/app/index.html');
+  assert.deepEqual([moved.status, moved.headers.get('Location')], [302, 'https://pages.test/files/x/app/index.html']);
+  const there = async (path, init = {}, audience = 'pages', who = 'ann') => s.ask(`https://pages.test${path}`, { ...init, headers: { 'Cf-Access-Jwt-Assertion': await s.note(`${who}@example.org`, { audience }) } });
+  const shown = await there('/files/x/app/index.html');
+  assert.equal(shown.status, 200);
+  assert.match(shown.headers.get('Content-Security-Policy'), /connect-src 'self';.*form-action 'none'/);
+  for (const path of ['/', '/index.html', '/api/me', '/api/members', '/files/../api/me']) refused(await there(path), 404);
+  refused(await there('/files/x/app/index.html', { method: 'POST', body: 'x' }), 405);
+  refused(await there('/files/x/app/index.html', {}, 'website'), 401);
+  refused(await there('/files/x/app/index.html', {}, 'pages', 'gone'), 403);
+  refused(await s.ask(`${WEBSITE}/api/me`, { headers: { 'Cf-Access-Jwt-Assertion': await s.note('ann@example.org', { audience: 'pages' }) } }), 401);
+  const file = await s.web('ann', '/files/x/drawing.svg');
   assert.match(file.headers.get('Content-Security-Policy'), /^sandbox; default-src 'none'/);
   assert.doesNotMatch(file.headers.get('Content-Security-Policy'), /script|allow-/);
   const page = await s.web('ann', '/index.html');

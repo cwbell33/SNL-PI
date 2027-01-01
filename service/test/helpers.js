@@ -4,7 +4,7 @@
 import { execFile, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { generateKeyPairSync } from 'node:crypto';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,7 +49,7 @@ function listen(handler) {
 
 /** The parts of GitHub the service uses, answered from a real repository. */
 function fakeGitHub(origin, appKey, seen, broken) {
-  const git = (args, input) => execFileSync('git', args, { cwd: origin, input, maxBuffer: 1 << 28 });
+  const git = (args, input) => execFileSync('git', args, { cwd: origin, input, maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'ignore'] });
   const name = (args, input) => git(args, input).toString().trim();
   return async (request, raw) => {
     const url = new URL(request.url, 'http://x');
@@ -111,7 +111,8 @@ function fakeGitHub(origin, appKey, seen, broken) {
   };
 }
 
-export async function start({ access = true } = {}) {
+/** 'site' serves a built website, and 'library' starts from a copy of a real library instead of a tiny one. */
+export async function start({ access = true, site = null, library: real = null } = {}) {
   const folder = mkdtempSync(join(tmpdir(), 'snl-service-'));
   const origin = join(folder, 'origin.git'), copy = join(folder, 'copy');
   const git = (cwd, ...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.org', ...args], { cwd, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
@@ -138,6 +139,9 @@ export async function start({ access = true } = {}) {
   }));
   for (const name of ['AGENTS.md', 'CONTRIBUTING.md', 'governance/data-policy.md', 'glossary.md']) put(name, `# ${name}\n`);
   put('tools/secret-plan.py', 'print(1)\n');
+  if (real) {
+    for (const name of ['library', 'templates', 'approved', 'publications', 'glossary.md', 'GET-INVOLVED.md']) cpSync(join(real, name), join(copy, name), { recursive: true });
+  }
   put('library/questions/old/README.md', question({ title: 'Old', cleaned: 'ann', source: '| c | s | p1 | 2026-12-04 | ann |' }));
   await python('import snl, pathlib; r = pathlib.Path("."); snl.write(r / "INDEX.md", snl.index_text(r.resolve()))');
   git(copy, 'add', '-A');
@@ -172,20 +176,28 @@ export async function start({ access = true } = {}) {
     GITHUB_PRIVATE_KEY: app.privateKey.export({ type: 'pkcs1', format: 'pem' }),
     ...(access ? { CF_API: cloudflare.url, CF_ACCOUNT_ID: 'acct', ACCESS_GROUP_ID: 'grp', ACCESS_API_TOKEN: 'example' } : {}),
   };
-  const pages = { '/index.html': ['<h1>Library</h1>', 'text/html'], '/files/x/app/index.html': ['<script>steal()</script>', 'text/html'] };
-  const [library, assistant, transfer] = await Promise.all(['library', 'assistant', 'transfer'].map(bundle));
+  const pages = { '/index.html': ['<h1>Library</h1>', 'text/html'], '/files/x/drawing.svg': ['<svg xmlns="http://www.w3.org/2000/svg"><script>steal()</script></svg>', 'image/svg+xml'], '/files/x/app/index.html': ['<script>steal()</script>', 'text/html'] };
+  const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', png: 'image/png', svg: 'image/svg+xml', json: 'application/json', webmanifest: 'application/manifest+json' };
+  const assets = (request) => {
+    const { pathname } = new URL(request.url);
+    if (site) {
+      try {
+        return new Response(readFileSync(join(site, decodeURIComponent(pathname))), { headers: { 'Content-Type': TYPES[pathname.split('.').pop()] || 'text/plain' } });
+      } catch { return new Response('not here', { status: 404 }); }
+    }
+    return pages[pathname] ? new Response(pages[pathname][0], { headers: { 'Content-Type': pages[pathname][1] } }) : new Response('no', { status: 404 });
+  };
+  const [library, assistant, transfer, interactive] = await Promise.all(['library', 'assistant', 'transfer', 'pages'].map(bundle));
   const flare = new Miniflare(convertV4MiniflareOptions({
     host: '127.0.0.1', port: 0,
     workers: [
       {
-        ...shared, name: 'library', script: library, bindings: { ...settings, ACCESS_AUD: 'website' }, routes: ['library.test/*'],
+        ...shared, name: 'library', script: library, bindings: { ...settings, ACCESS_AUD: 'website', ASSISTANT_URL: 'https://assistant.test/mcp', PAGES_URL: 'https://pages.test' }, routes: ['library.test/*'],
         serviceBindings: {
-          ASSETS: (request) => {
-            const found = pages[new URL(request.url).pathname];
-            return found ? new Response(found[0], { headers: { 'Content-Type': found[1] } }) : new Response('no', { status: 404 });
-          },
+          ASSETS: assets,
         },
       },
+      { ...shared, name: 'pages', script: interactive, bindings: { ...settings, ACCESS_AUD: 'pages' }, routes: ['pages.test/*'], serviceBindings: { ASSETS: assets } },
       {
         ...shared, name: 'assistant', script: assistant, bindings: { ...settings, ACCESS_AUD: 'assistant', TRANSFER_URL: 'https://transfer.test' },
         routes: ['assistant.test/*'], kvNamespaces: { TRANSFERS: 'transfers' },

@@ -1,0 +1,12 @@
+// Interactive pages members made. A separate address, so their code never runs where people are signed in to save.
+{
+  "name": "snl-pages",
+  "main": "src/pages.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "assets": { "directory": "../site", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none" },
+  "d1_databases": [{ "binding": "DB", "database_name": "snl-members", "database_id": "MEMBERS_DATABASE_ID", "migrations_dir": "migrations" }],
+  "vars": { "ACCESS_TEAM": "", "ACCESS_AUD": "" }
+}

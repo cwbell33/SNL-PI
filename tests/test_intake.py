@@ -264,6 +264,15 @@ class Intake(unittest.TestCase):
         self.assertIn(b"| bo | supported | page 3 |", self.now(path))
         self.refused("someone checks the claim", files={path: self.now(path).replace(b"The claim", b"A bigger claim")})
 
+    def test_a_problem_elsewhere_in_the_library_stops_nobody(self):
+        path = "library/questions/old/reviews/claims-ledger.md"
+        self.added(files={path: self.ledger()})
+        self.write("library/questions/broken/README.md", "# No details at the top\n")
+        self.save("A mistake made outside the service")
+        self.assertTrue(intake.snl.check(self.root))
+        self.added("claim_check", member="bo", via="website", project="library/questions/old", claim="C1",
+                   claim_text="The claim", result="supported", found="page 3")
+
     def test_a_person_records_opening_a_source(self):
         self.added(files={"library/questions/p/README.md": new_question()})
         self.added("opened_source", member="bo", via="website", project="library/questions/p", source="s")

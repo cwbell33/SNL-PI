@@ -1,0 +1,40 @@
+/* Forms, the save notice and the admin page, on top of style.css. */
+#namefield { display: none; } /* the sign-in already says who it is */
+.narrowform { max-width: 640px; margin: 0 auto; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 18px 12px; max-width: 640px; }
+.editbar { margin: 10px 0; }
+.field select, .field input[type="email"], .field input[type="date"] { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: var(--bg); color: var(--ink); min-height: 44px; }
+.field input:focus-visible, .field select:focus-visible, .rowselect:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.field textarea { field-sizing: content; min-height: 4.6em; max-height: 70vh; line-height: 1.5; resize: vertical; }
+details.field { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; background: var(--panel); }
+details.field > summary { cursor: pointer; font-weight: 600; }
+details.field > label { display: block; font-weight: 600; margin: 12px 0 6px; }
+fieldset.rules { border: 0; margin: 18px 0; padding: 0; } .rules legend { font-weight: 600; padding: 0; }
+.rule span { flex: 1; }
+.pickone { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.pickone .button[aria-current="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.changed > label::after { content: " · changed"; color: var(--accent); font-weight: 400; font-size: .85rem; }
+.theirs { background: var(--draft-soft); border-radius: 8px; padding: 8px 12px; margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 40vh; overflow-y: auto; }
+.source { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin: 10px 0; }
+.source p { margin: 4px 0; overflow-wrap: anywhere; } .source .field { margin: 10px 0; }
+.source.new { border-color: var(--accent); }
+.savebar { position: sticky; bottom: 0; background: linear-gradient(transparent, var(--bg) 30%); padding: 18px 0 10px; z-index: 3; margin: 0; }
+.similar { margin: 8px 0; padding: 8px 14px; background: var(--accent-soft); border-radius: 8px; font-size: .95rem; }
+.similar ul { margin: 4px 0; padding-left: 18px; }
+.mebox { font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
+.connect details { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 16px; margin: 8px 0; max-width: 720px; }
+.connect summary { cursor: pointer; font-weight: 600; }
+.copyline { display: flex; gap: 8px; align-items: center; } .copyline code { flex: 1; min-width: 0; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 8px 10px; border-radius: 8px; }
+.changelist .row, .people .row { align-items: flex-start; }
+.changelist .what, .people .what { flex: 1; min-width: 200px; } .changelist .what .hint, .people .what .hint { display: block; margin: 0; overflow-wrap: anywhere; }
+.rowbuttons { flex-basis: 100%; margin: 2px 0 0; } .rowbuttons:empty { display: none; }
+.badge.live { background: var(--accent-soft); color: var(--accent); }
+.rowselect { font: inherit; font-size: .9rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); min-height: 40px; }
+.notice { position: fixed; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 7; background: var(--ink); color: var(--bg); border-radius: 12px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 6px 24px rgb(0 0 0 / .25); }
+.notice span { flex: 1; } .notice a, .notice button { color: inherit; background: none; border: 0; font: inherit; font-weight: 600; text-decoration: underline; padding: 4px; cursor: pointer; }
+/* Nothing reached by keyboard or by a link ends up behind the tab bar. */
+@media (max-width: 760px) { html { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); } }
+@media (min-width: 761px) { .notice { left: auto; right: 24px; bottom: 24px; max-width: 420px; } }
+dialog { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--ink); max-width: min(440px, calc(100vw - 32px)); padding: 6px 20px 14px; }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+.openedcell { white-space: nowrap; } .openedcell .button { margin-top: 4px; }

@@ -59,7 +59,7 @@ test('a new member picks a tag, agrees to the rules, and is in once the library 
   good(await s.web('newbie', '/api/join', { handle: 'rainier', name: 'Rainier', agree: true }));
   assert.equal(good(await s.web('newbie', '/api/me')).status, 'invited');
   await s.checks();
-  assert.deepEqual(good(await s.web('newbie', '/api/me')), { handle: 'rainier', name: 'Rainier', level: 'contributor', status: 'active' });
+  assert.deepEqual(good(await s.web('newbie', '/api/me')), { handle: 'rainier', name: 'Rainier', level: 'contributor', status: 'active', assistant: 'https://assistant.test/mcp' });
   const people = s.now('governance/contributors.json');
   assert.match(people, /"rainier"/);
   assert.doesNotMatch(people, /@/);
