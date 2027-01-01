@@ -66,6 +66,7 @@ function fakeGitHub(origin, appKey, seen, broken) {
     const path = url.pathname.replace('/repos/org/library', '');
     const input = raw.length ? JSON.parse(raw) : null;
     if (request.method === 'GET' && path === '/git/trees/main') {
+      if (broken.has('listing')) return { status: 500, body: {} };
       const tree = name(['ls-tree', '-r', '-l', 'main']).split('\n').map((line) => {
         const [info, file] = line.split('\t');
         const [mode, type, sha, size] = info.split(/\s+/);
@@ -152,7 +153,11 @@ export async function start({ access = true, site = null, library: real = null }
   const app = generateKeyPairSync('rsa', { modulusLength: 2048 });
   const seen = [], accessCalls = [], broken = new Set();
   const github = await listen(fakeGitHub(origin, app.publicKey, seen, broken));
+  const signInList = { include: [] };
   const cloudflare = await listen(async (request, raw) => {
+    if (broken.has('access')) return { status: 500, body: { success: false } };
+    if (request.method === 'GET') return { body: { success: true, result: signInList } };
+    if (request.method === 'PUT') signInList.include = JSON.parse(raw).include;
     accessCalls.push({ call: `${request.method} ${request.url}`, body: JSON.parse(raw) });
     return { body: { success: true } };
   });
@@ -185,7 +190,7 @@ export async function start({ access = true, site = null, library: real = null }
         return new Response(readFileSync(join(site, decodeURIComponent(pathname))), { headers: { 'Content-Type': TYPES[pathname.split('.').pop()] || 'text/plain' } });
       } catch { return new Response('not here', { status: 404 }); }
     }
-    return pages[pathname] ? new Response(pages[pathname][0], { headers: { 'Content-Type': pages[pathname][1] } }) : new Response('no', { status: 404 });
+    return pages[pathname] ? new Response(pages[pathname][0], { headers: { 'Content-Type': pages[pathname][1] } }) : new Response(`asked for ${pathname}`, { status: 404 });
   };
   const [library, assistant, transfer, interactive] = await Promise.all(['library', 'assistant', 'transfer', 'pages'].map(bundle));
   const flare = new Miniflare(convertV4MiniflareOptions({
@@ -237,7 +242,7 @@ export async function start({ access = true, site = null, library: real = null }
     return { status: response.status, data, headers: response.headers };
   };
   return {
-    ask, note, db, seen, broken, accessCalls, flare, stranger, team, folder,
+    ask, note, db, seen, broken, accessCalls, signInList, flare, stranger, team, folder,
     /** A request from the website, as this person's browser would send it. */
     async web(who, path, input, extra = {}) {
       return ask(`${WEBSITE}${path}`, {

@@ -250,6 +250,7 @@ class Checks(unittest.TestCase):
                 self.assertIsNone(re.search(r"github\.com/[^/\"]+/[^/\"]+/(issues|edit|blob|commit|tree)|github\.com/signup", text), page.name)
                 self.assertIn("member.js", text, page.name)
                 self.assertIn('manifest.webmanifest" crossorigin="use-credentials"', text, page.name)
+                self.assertRegex(text, r'<a class="adminlink"[^>]* data-admin-only hidden', page.name)
                 for target in re.findall(r'href="((?:\.\./)?[a-z]+\.html)', text):
                     self.assertTrue((page.parent / target).resolve().is_file(), f"{page.name} links to {target}")
             kept = (out / "sw.js").read_text(encoding="utf-8")

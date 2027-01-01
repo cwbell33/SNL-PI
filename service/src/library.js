@@ -1,4 +1,5 @@
 // The members' website: the library's pages, and the small set of requests behind its buttons.
+import { fixSignIn, isPanel, needsYou, overview } from './admin.js';
 import { mustBeActive, person } from './access.js';
 import { getChange, goodPath, listChanges, send, sendFiles, undo } from './changes.js';
 import { contents, files } from './github.js';
@@ -69,12 +70,14 @@ async function api(request, env, path) {
         await listChanges(env, { ...member, status: 'active', level: 'contributor' }, { mine: true, limit: 3 });
         return json({ ...face(await person(request, env)), assistant: env.ASSISTANT_URL || '' });
       }
-      return json({ ...face(member), assistant: env.ASSISTANT_URL || '' });
+      const waiting = member.level === 'admin' && member.status === 'active' ? { waiting: await needsYou(env, member) } : {};
+      return json({ ...face(member), assistant: env.ASSISTANT_URL || '', ...waiting });
     }
     if (path === 'file') return json(await readForEdit(env, member, url.searchParams.get('path')));
     if (path === 'changes') return json(await listChanges(env, member, { mine: url.searchParams.get('mine') === '1', limit: url.searchParams.get('limit') }));
     if (path.startsWith('changes/')) return json(await getChange(env, member, path.slice(8)));
     if (path === 'members') return json(await listMembers(env, member));
+    if (path === 'admin') return json(await overview(env, member));
     throw new Stop(404, "There's nothing here.");
   }
   const input = await body(request, 1024 * 1024);
@@ -87,17 +90,20 @@ async function api(request, env, path) {
   if (path === 'members') return json(await invite(env, member, input));
   if (path === 'members/vouch') return json(await vouch(env, member, input.id));
   if (path === 'members/remove') return json(await remove(env, member, input.id));
+  if (path === 'admin/sign-in') return json(await fixSignIn(env, member));
   if (path === 'members/level') return json(await setLevel(env, member, input.id, input));
   throw new Stop(404, "There's nothing here.");
 }
 
 async function page(request, env) {
-  await person(request, env);
+  const member = await person(request, env);
   if (request.method !== 'GET' && request.method !== 'HEAD') throw new Stop(405, "That isn't something this address does.");
   const { pathname } = new URL(request.url);
   // Interactive pages run code that members wrote, so they open on an address where nobody is signed in to save.
   if (/^\/files\/.+\.html?$/i.test(pathname) && env.PAGES_URL) return Response.redirect(env.PAGES_URL + pathname, 302);
-  const found = await env.ASSETS.fetch(pathname === '/' ? new Request(new URL('/index.html', request.url), request) : request);
+  const may = member.status === 'active' && member.level === 'admin';
+  const instead = pathname === '/' ? '/index.html' : isPanel(pathname) && !may ? '/no-such-page' : null;
+  const found = await env.ASSETS.fetch(instead ? new Request(new URL(instead, request.url), request) : request);
   const shown = new Response(found.body, found);
   shown.headers.set('Content-Security-Policy', pathname.startsWith('/files/') ? FILE_RULES : PAGE_RULES);
   shown.headers.set('X-Content-Type-Options', 'nosniff');

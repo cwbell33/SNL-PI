@@ -170,6 +170,36 @@ test('an admin adds someone they met; someone known online needs a second admin'
   for (const email of ['nope', 'a@b', '"x"@example.org', 'a b@example.org']) assert.equal((await s.web('max', '/api/members', { email, met: 'in person' })).status, 400, email);
 });
 
+test('the admin panel says what is really working, what needs an admin, and who did what', async () => {
+  const look = async () => good(await s.web('max', '/api/admin'));
+  const waiting = async (who) => good(await s.web(who, '/api/me')).waiting;
+  const before = { max: await waiting('max'), mia: await waiting('mia') };
+  good(await s.web('max', '/api/members', { email: 'panel@example.org', met: 'online' }));
+  assert.deepEqual({ max: await waiting('max'), mia: await waiting('mia') }, { max: before.max, mia: before.mia + 1 }, 'whoever vouched already is not asked again');
+
+  good(await s.web('max', '/api/admin/sign-in', {}));
+  let now = await look();
+  assert.deepEqual([now.saving, now.signIn], [{ state: 'working' }, { state: 'working' }]);
+  const { record: [latest, earlier] } = now;
+  assert.deepEqual([latest.by, latest.action], ['max', 'sign-in list']);
+  assert.deepEqual([earlier.by, earlier.action, earlier.who], ['max', 'invite', 'panel@example.org']);
+  assert.doesNotMatch(JSON.stringify(now), /id-(max|mia|ann)/, 'no ids of people');
+
+  // Someone is missing from Cloudflare's list, and someone is on it who shouldn't be
+  s.signInList.include = [...s.signInList.include.slice(1), { email: { email: 'old@example.org' } }, { everyone: {} }];
+  assert.deepEqual((await look()).signIn, { state: 'out of step', missing: 1, extra: 2 });
+  good(await s.web('max', '/api/admin/sign-in', {}));
+  assert.deepEqual((await look()).signIn, { state: 'working' });
+
+  s.broken.add('listing').add('access');
+  now = await look();
+  assert.deepEqual([now.saving, now.signIn], [{ state: 'not answering' }, { state: 'not answering' }]);
+  assert.equal((await s.web('max', '/api/admin/sign-in', {})).status, 502);
+  s.broken.clear();
+  const bare = await start({ access: false });
+  try { assert.deepEqual(good(await bare.web('max', '/api/admin')).signIn, { state: 'not connected' }); } finally { await bare.stop(); }
+});
+
 test('a new admin gets the power only once the library agrees, and a removed one loses it at once', async () => {
   const change = good(await s.web('max', '/api/members/level', { id: 'id-bo', level: 'admin' })).change;
   assert.equal((await s.web('bo', '/api/members')).status, 403, 'not yet');

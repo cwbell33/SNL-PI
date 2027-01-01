@@ -65,6 +65,7 @@ Never paste a key into a chat, a file or a GitHub page.
 ## If something goes wrong
 
 - **Turn it off:** set `MEMBER_SERVICE` to anything but `on`. Nothing new is added to the library.
-- **Lock someone out:** remove them on the website's admin page. If Cloudflare's own list couldn't be updated, the page says so.
+- **Is it working?** An admin can open the Admin page on the website. It checks saving and the sign-in list each time it is opened. Nobody else can open it.
+- **Lock someone out:** remove them on the Admin page, under People. If Cloudflare's own list couldn't be updated, the Overview says so and has a button to fix it.
 - **A key may have leaked:** delete it where it was made, on Cloudflare or GitHub, then make a new one.
 - **"Worker exceeded resource limits":** the free plan's processing limit was reached. If it keeps happening, the paid plan removes it.

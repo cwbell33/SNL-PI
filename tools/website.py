@@ -327,7 +327,7 @@ def top(prefix, search=False, current=""):
                    for href, label, icon in tabs_shown)
     return (f'<header class="top"><div class="wrap bar"><a class="brand" href="{prefix}index.html">'
             f'Seattle New Liberal Policy Institute<span>Member research library</span></a>'
-            f'<nav class="sitenav" aria-label="Site">{links}</nav>{box}</div></header>\n'
+            f'<nav class="sitenav" aria-label="Site">{links}</nav>{members_site.admin_link(prefix, current) if MEMBERS else ""}{box}</div></header>\n'
             f'<nav class="tabs" aria-label="Main">{tabs}</nav>\n')
 
 
@@ -2566,7 +2566,7 @@ abbr.term:focus::after { content: attr(data-def); position: absolute; left: 0; t
   .sitenav, .brand span { display: none; }
   .bar { gap: 8px; padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: 10px; }
   .brand { font-size: .98rem; }
-  .kinds { grid-template-columns: 1fr 1fr; }
+  .kinds { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
   .kind-tile { font-size: .95rem; }
   .search, .search input { width: 100%; }
   .tabs { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--panel); border-top: 1px solid var(--line); padding: 4px env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

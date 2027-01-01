@@ -192,10 +192,16 @@ def add_page(root, items):
         f'</section></div><script type="application/json" id="adddata">{data}</script>'), "add")
 
 
+def admin_link(prefix, current):
+    """Stays hidden until the service says the person signed in is an admin, and the service won't open the page for anyone else."""
+    here = ' aria-current="page"' if current == "admin.html" else ""
+    return f'<a class="adminlink" href="{prefix}admin.html" data-admin-only hidden{here}>Admin<span class="howmany" data-admin-waiting hidden></span></a>'
+
+
 def you_page():
     return page("You", "more.html", (
         '<h1>You</h1><p id="mebox" class="mebox"><strong data-me-handle>…</strong> <span class="badge" data-me-level></span></p>'
-        '<div data-admin-only hidden>' + morelist((("admin.html", "Members and changes", "Add or remove people, and look over the week"),)) + "</div>"
+        '<div data-admin-only hidden>' + morelist((("admin.html", "Admin", "People, changes, and whether everything is working"),)) + "</div>"
         '<section><h2>Your recent changes</h2><div id="mychanges">' + waiting("Loading…") + "</div></section>"
         '<section id="assistant"><h2>Connect your AI assistant</h2><p>Codex or Claude can search the library and send '
         'changes for you. It signs in as you, with the same emailed code. It can&#x27;t sign off checks or reviews.</p>'
@@ -233,12 +239,23 @@ def ways_page():
                 "ways to help")
 
 
+ADMIN_PARTS = (("overview", "Overview"), ("people", "People"), ("changes", "Changes"), ("record", "Record"))
+
+
 def admin_page():
-    return page("Members and changes", "admin.html", (
-        '<h1>Members and changes</h1><p class="problem" id="adminproblem" role="alert" hidden></p>'
-        '<p id="duty" class="lead"></p>' + waiting("Loading…") + '<div id="adminbody" hidden>'
+    parts = "".join(f'<a class="button" href="#{key}" data-part-link="{key}">{esc(label)}</a>' for key, label in ADMIN_PARTS)
+    return page("Admin", "admin.html", (
+        '<h1>Admin</h1><p class="problem" id="adminproblem" role="alert" hidden></p>' + waiting("Loading…") + '<div id="adminbody" hidden>'
+        f'<nav class="pickone adminparts" aria-label="Parts of the admin page">{parts}</nav>'
+        '<div data-part="overview"><p id="duty" class="lead"></p>'
+        '<section><h2>Needs an admin</h2><ul class="rows people" id="needs"></ul></section>'
+        '<section><h2>Is everything working?</h2><ul class="rows people" id="working"></ul></section></div>'
+        '<div data-part="people" hidden>'
         '<section id="waitingbox" hidden><h2>Waiting for a second admin</h2><div id="waitinglist" class="people"></div></section>'
+        '<section><h2>Members <span class="count" id="membercount"></span></h2><ul class="rows people" id="people"></ul></section>'
         '<section><h2>Add someone</h2><form id="invite" class="panel" novalidate autocomplete="off">'
+        '<p class="theirs" id="notyet" hidden>Saving isn&#x27;t connected yet, so new people couldn&#x27;t finish joining. Wait until the '
+        'overview says it is working.</p>'
         '<div class="field"><label for="email">Their email</label><p class="hint" id="emailhint">Only admins see it. They sign in '
         'with a code sent there.</p><input id="email" type="email" maxlength="200" aria-describedby="emailhint"></div>'
         '<fieldset class="choices"><legend>How do you know them?</legend>'
@@ -246,10 +263,11 @@ def admin_page():
         '<label class="choice"><input type="radio" name="met" value="online"><span>Only online</span></label></fieldset>'
         '<p class="hint" id="methint">Someone you only know online needs a second admin to agree.</p>'
         '<p class="problem" id="inviteproblem" role="alert" hidden></p><div class="sent" id="invited" role="status" hidden></div>'
-        '<div class="buttons"><button type="submit" class="button primary">Add them</button></div></form></section>'
-        '<section><h2>Members <span class="count" id="membercount"></span></h2><ul class="rows people" id="people"></ul></section>'
-        '<section><h2>Changes in the last week</h2><p class="hint">Look for anything that shouldn&#x27;t be here: personal '
-        'details, copied text, or facts with no source.</p><ul class="rows changelist" id="allchanges"></ul></section></div>'), "members and changes")
+        '<div class="buttons"><button type="submit" class="button primary">Add them</button></div></form></section></div>'
+        '<div data-part="changes" hidden><section><h2>Changes in the last week</h2><p class="hint">Look for anything that shouldn&#x27;t be here: personal '
+        'details, copied text, or facts with no source.</p><ul class="rows changelist" id="allchanges"></ul></section></div>'
+        '<div data-part="record" hidden><section><h2>Who did what</h2><p class="hint">Changes to the member list, and download links '
+        'made for assistants. The newest 50.</p><ul class="rows people" id="record"></ul></section></div></div>'), "admin")
 
 
 def write_extras(root, out, items):

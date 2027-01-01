@@ -18,19 +18,29 @@ export function face(member) {
   return { handle: member.handle, name: member.name, level: member.level, status: member.status };
 }
 
+const connected = (env) => Boolean(env.ACCESS_API_TOKEN && env.ACCESS_GROUP_ID && env.CF_ACCOUNT_ID);
+
+async function access(env, method, path, body) {
+  const response = await fetch(`${env.CF_API || 'https://api.cloudflare.com/client/v4'}/accounts/${env.CF_ACCOUNT_ID}/access${path}`, {
+    method, headers: { Authorization: `Bearer ${env.ACCESS_API_TOKEN}`, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body),
+  });
+  if (!response.ok) throw new Error(`Cloudflare Access ${method} ${path.split('/')[1]}: ${response.status}`);
+  return method === 'GET' ? response.json() : null;
+}
+
+/** The addresses Cloudflare sends sign-in codes to, or null if it isn't connected. */
+export async function signInList(env) {
+  if (!connected(env)) return null;
+  const { result } = await access(env, 'GET', `/groups/${env.ACCESS_GROUP_ID}`);
+  return result.include.map((rule) => String(rule.email?.email ?? 'a rule that is not one address').toLowerCase());
+}
+
 /** Cloudflare's own list of who may ask for a sign-in code, rebuilt from ours. Returns false if it isn't connected. */
 export async function tellAccess(env, removedEmail = null) {
-  if (!env.ACCESS_API_TOKEN || !env.ACCESS_GROUP_ID || !env.CF_ACCOUNT_ID) return false;
-  const base = `${env.CF_API || 'https://api.cloudflare.com/client/v4'}/accounts/${env.CF_ACCOUNT_ID}/access`;
-  const call = async (method, path, body) => {
-    const response = await fetch(base + path, {
-      method, headers: { Authorization: `Bearer ${env.ACCESS_API_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-    });
-    if (!response.ok) throw new Error(`Cloudflare Access ${method} ${path.split('/')[1]}: ${response.status}`);
-  };
+  if (!connected(env)) return false;
   const { results } = await env.DB.prepare("SELECT email FROM members WHERE status IN ('invited', 'active') ORDER BY email").all();
-  await call('PUT', `/groups/${env.ACCESS_GROUP_ID}`, { name: 'Library members', include: results.map((m) => ({ email: { email: m.email } })) });
-  if (removedEmail) await call('POST', '/organizations/revoke_user', { email: removedEmail });
+  await access(env, 'PUT', `/groups/${env.ACCESS_GROUP_ID}`, { name: 'Library members', include: results.map((m) => ({ email: { email: m.email } })) });
+  if (removedEmail) await access(env, 'POST', '/organizations/revoke_user', { email: removedEmail });
   return true;
 }
 
@@ -40,7 +50,7 @@ async function told(env, removedEmail) {
     return (await tellAccess(env, removedEmail)) ? null : "Also update the list in Cloudflare: it isn't connected yet.";
   } catch (error) {
     console.error('access list', error.message);
-    return "Saved here, but Cloudflare's list couldn't be updated. Update it there by hand.";
+    return "Saved here, but Cloudflare's sign-in list couldn't be updated. Use Fix it on the Admin overview.";
   }
 }
 
@@ -100,10 +110,16 @@ export async function remove(env, admin, id) {
   const todo = await told(env, member.email);
   // The library keeps its own note of who is an admin or reviewer. Lower that too, in case they ever return.
   if (member.level !== 'contributor' && member.handle) {
-    await send(env, admin, {
-      via: 'website', tool: '', action: 'set_member', title: `Remove ${member.handle}'s ${member.level} role`,
-      data: { handle: member.handle, level: 'member', reviews: [] },
-    });
+    try {
+      await send(env, admin, {
+        via: 'website', tool: '', action: 'set_member', title: `Remove ${member.handle}'s ${member.level} role`,
+        data: { handle: member.handle, level: 'member', reviews: [] },
+      });
+    } catch (error) {
+      // They are already locked out, so don't let this look as if nothing happened.
+      console.error('remove role', error.message);
+      return { status: 'removed', todo: [`${member.handle} is removed and locked out, but the library still lists their ${member.level} role.`, todo].filter(Boolean).join(' ') };
+    }
   }
   return { status: 'removed', todo };
 }

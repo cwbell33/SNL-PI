@@ -50,11 +50,24 @@ test('someone invited but not joined can only join', async () => {
   refused(await s.ask('https://assistant.test/mcp', { method: 'POST', headers, body: '{}' }), 403, /Finish joining/);
 });
 
+test('the admin panel opens for admins, and looks like a missing page to everyone else', async () => {
+  const addresses = ['/admin.html', '/admin', '/Admin.HTML', '/%61dmin.html', '/admin%2Ehtml', '//admin.html', '/x/../admin.html', '/admin.html/', '/admin.html?x=1'];
+  assert.match((await s.web('max', '/admin.html')).data, /asked for \/admin\.html/);
+  for (const who of ['ann', 'newbie']) {
+    for (const address of addresses) {
+      const page = (await s.web(who, address)).data;
+      assert.match(page, /asked for \/no-such-page/, `${who}: ${address}`);
+    }
+  }
+  assert.match((await s.web('ann', '/administration.html')).data, /asked for \/administration\.html/, 'only the panel');
+});
+
 test('an ordinary member cannot use anything meant for admins', async () => {
-  refused(await s.web('ann', '/api/members'), 403, /Only an admin/);
+  for (const path of ['/api/members', '/api/admin']) refused(await s.web('ann', path), 403, /Only an admin/);
+  assert.equal((await s.web('ann', '/api/me')).data.waiting, undefined);
   for (const [path, input] of [
     ['/api/members', { email: 'friend@example.org', met: 'in person' }], ['/api/members/vouch', { id: 'id-later' }],
-    ['/api/members/remove', { id: 'id-max' }], ['/api/members/level', { id: 'id-ann', level: 'admin' }],
+    ['/api/members/remove', { id: 'id-max' }], ['/api/members/level', { id: 'id-ann', level: 'admin' }], ['/api/admin/sign-in', {}],
   ]) refused(await s.web('ann', path, input), 403, /Only an admin/);
   assert.equal((await s.db.prepare("SELECT level FROM members WHERE id = 'id-ann'").first()).level, 'contributor');
 });

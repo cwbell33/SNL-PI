@@ -29,11 +29,19 @@ fieldset.rules { border: 0; margin: 18px 0; padding: 0; } .rules legend { font-w
 .changelist .what, .people .what { flex: 1; min-width: 200px; } .changelist .what .hint, .people .what .hint { display: block; margin: 0; overflow-wrap: anywhere; }
 .rowbuttons { flex-basis: 100%; margin: 2px 0 0; } .rowbuttons:empty { display: none; }
 .badge.live { background: var(--accent-soft); color: var(--accent); }
+.adminlink { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: .95rem; font-weight: 600; }
+.adminlink[aria-current="page"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.adminlink .howmany { background: var(--accent); color: var(--bg); border-radius: 999px; min-width: 1.5em; padding: 0 .4em; text-align: center; font-size: .85rem; }
 .rowselect { font: inherit; font-size: .9rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); min-height: 40px; }
 .notice { position: fixed; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 7; background: var(--ink); color: var(--bg); border-radius: 12px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 6px 24px rgb(0 0 0 / .25); }
 .notice span { flex: 1; } .notice a, .notice button { color: inherit; background: none; border: 0; font: inherit; font-weight: 600; text-decoration: underline; padding: 4px; cursor: pointer; }
 /* Nothing reached by keyboard or by a link ends up behind the tab bar. */
-@media (max-width: 760px) { html { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); } }
+@media (max-width: 760px) {
+  html { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .brand { flex: 1 1 200px; } .adminlink { padding: 6px 12px; font-size: .9rem; }
+  .adminparts { flex-wrap: nowrap; gap: 6px; } .adminparts .button { flex: 1 1 auto; padding-left: 6px; padding-right: 6px; text-align: center; justify-content: center; }
+}
+@media (max-width: 350px) { .adminparts { flex-wrap: wrap; } .adminparts .button { flex: 1 1 40%; } }
 @media (min-width: 761px) { .notice { left: auto; right: 24px; bottom: 24px; max-width: 420px; } }
 dialog { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--ink); max-width: min(440px, calc(100vw - 32px)); padding: 6px 20px 14px; }
 dialog::backdrop { background: rgb(0 0 0 / .45); }

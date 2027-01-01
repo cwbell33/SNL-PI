@@ -53,7 +53,8 @@
     if (found.status === 'active' && here === 'welcome.html') { location.replace(ROOT + 'index.html'); }
     all('[data-me-handle]').forEach(function (e) { e.textContent = found.name && found.name !== found.handle ? found.name + ' (' + found.handle + ')' : found.handle; });
     all('[data-me-level]').forEach(function (e) { e.textContent = { contributor: 'Contributor', reviewer: 'Reviewer', admin: 'Admin' }[found.level]; });
-    all('[data-admin-only]').forEach(function (e) { e.hidden = found.level !== 'admin'; });
+    all('[data-admin-only]').forEach(function (e) { e.hidden = found.level !== 'admin' || found.status !== 'active'; });
+    all('[data-admin-waiting]').forEach(function (e) { e.hidden = !found.waiting; e.textContent = found.waiting || ''; e.setAttribute('aria-label', found.waiting + ' waiting for you'); });
     return found;
   });
   me.catch(function (error) { if (error.status) { tell(error.message, 'Reload', function () { location.reload(); }); } });
@@ -471,8 +472,39 @@
           ask('Remove ' + name + '?', 'They lose access at once, on the website and through their assistant. Their work stays.', 'Remove').then(function (ok) { if (ok) { act(b, 'members/remove', { id: m.id }); } });
         } } })])]);
     };
+    var PARTS = ['overview', 'people', 'changes', 'record'];
+    var show = function () {
+      var part = PARTS.indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'overview';
+      all('[data-part]').forEach(function (e) { e.hidden = e.getAttribute('data-part') !== part; });
+      all('[data-part-link]').forEach(function (e) { e.setAttribute('aria-current', String(e.getAttribute('data-part-link') === part)); });
+    };
+    window.addEventListener('hashchange', show); show();
+    var line = function (title, text, side) { return el('li', { className: 'row' }, [el('div', { className: 'what' }, [el('strong', { text: title }), el('span', { className: 'hint', text: text })]), side]); };
+    var people = function (n) { return n === 1 ? '1 person' : n + ' people'; };
+    var overview = function (state, here, waitingForMe, changes) {
+      var say = { working: 'Working', 'not connected': 'Not connected yet', 'not answering': 'Not answering', 'out of step': 'Out of step' }, signIn = state.signIn, needs = [];
+      var badge = function (s) { return el('span', { className: 'badge ' + (s === 'working' ? 'live' : 'draft'), text: say[s] }); };
+      var go = function (part, text) { return el('a', { className: 'button small', href: '#' + part, text: text }); };
+      var stuck = changes.filter(function (c) { return c.stuck; }).length, off = [signIn.missing ? people(signIn.missing) + ' can’t get a sign-in code' : '', signIn.extra ? people(signIn.extra) + ' can get a code but ' + (signIn.extra === 1 ? 'isn’t a member, so the library still turns them away' : 'aren’t members, so the library still turns them away') : ''].filter(Boolean).join('. ');
+      if (waitingForMe) { needs.push(line(people(waitingForMe) + ' waiting for a second admin', 'Vouch for them if you know them, or turn them down.', go('people', 'Look'))); }
+      if (stuck) { needs.push(line((stuck === 1 ? '1 change is' : stuck + ' changes are') + ' taking longer than usual', 'The library’s checks should finish within a few minutes.', go('changes', 'Look'))); }
+      if (signIn.state === 'out of step') {
+        needs.push(line('The sign-in list is out of step', off + '.', el('button', { type: 'button', className: 'button small primary', text: 'Fix it', on: { click: function () { act(this, 'admin/sign-in', {}, function () { tell('The sign-in list matches the member list again.'); }); } } })));
+      }
+      $('needs').replaceChildren.apply($('needs'), needs.length ? needs : [el('li', { className: 'empty', text: 'Nothing right now.' })]);
+      $('working').replaceChildren(
+        line('Saving', { working: 'Edits, claim checks and joining reach the library.', 'not connected': 'You can look around, but edits, claim checks and joining won’t work yet.', 'not answering': 'GitHub didn’t answer. Anything people type is kept. Look again in a few minutes.' }[state.saving.state], badge(state.saving.state)),
+        line('Sign-in list', { working: 'Codes go to exactly the people on the member list.', 'not connected': 'Adding or removing someone here doesn’t update who gets a code yet. The library still turns away anyone who isn’t a member.', 'not answering': 'Cloudflare didn’t answer. Look again in a few minutes.', 'out of step': off + '.' }[signIn.state], badge(signIn.state)),
+        line('Places', here.length + ' of the free plan’s ' + state.places + ' used.', null));
+      $('notyet').hidden = state.saving.state !== 'not connected';
+    };
+    var happened = function (r) {
+      var who = r.who || 'someone';
+      return { invite: r.by + ' added ' + who, vouch: r.by + ' vouched for ' + who, remove: r.by + ' removed ' + who, level: r.by + ' set ' + who + '’s level to ' + (LEVELS[r.more] || r.more).toLowerCase(),
+        download: r.by + ' made a download link for ' + r.more, 'first admin': who + ' was set up as the first admin', 'sign-in list': r.by + ' put the sign-in list right' }[r.action] || r.by + ': ' + r.action;
+    };
     var load = function () {
-      return Promise.all([me, api('members'), api('changes?limit=100')]).then(function (got) {
+      return Promise.all([me, api('members'), api('changes?limit=100'), api('admin')]).then(function (got) {
         self = got[0];
         var here = got[1].filter(function (m) { return m.status === 'active' || m.status === 'invited'; }), waitingFor = got[1].filter(function (m) { return m.status === 'waiting'; });
         admins = here.filter(function (m) { return m.level === 'admin' && m.status === 'active'; }).map(function (m) { return m.handle; }).sort();
@@ -490,6 +522,10 @@
         }));
         var recent = got[2].filter(function (c) { return Date.now() - Date.parse(c.sent) < 7 * 864e5; });
         $('allchanges').replaceChildren.apply($('allchanges'), recent.length ? recent.map(function (c) { return changeRow(c, true, true); }) : [el('li', { className: 'empty', text: 'Nothing this week.' })]);
+        $('record').replaceChildren.apply($('record'), got[3].record.length ? got[3].record.map(function (r) { return el('li', { className: 'row' }, [el('div', { className: 'what' }, [el('span', { text: happened(r) }), el('span', { className: 'hint', text: ago(r.at) })])]); }) : [el('li', { className: 'empty', text: 'Nothing yet.' })]);
+        var forMe = waitingFor.filter(function (m) { return m.vouched.indexOf(self.handle) < 0; }).length;
+        overview(got[3], here, forMe, got[2]);
+        all('[data-admin-waiting]').forEach(function (e) { e.hidden = !forMe; e.textContent = forMe || ''; });
         all('[data-loading]').forEach(function (e) { e.remove(); }); adminBody.hidden = false;
       }).catch(function (e) { all('[data-loading]').forEach(function (x) { x.remove(); }); problem($('adminproblem'), e.message); });
     };
